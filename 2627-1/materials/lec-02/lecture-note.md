@@ -19,12 +19,12 @@ Số hiệu `01.k` chỉ ghi chú Bài 01, `02.k` chỉ ghi chú này.
 
 - **Xác suất có điều kiện và kỳ vọng.** Với $\Pr(F)>0$, $\Pr(E\mid F)=\Pr(E\cap F)/\Pr(F)$. Biến ngẫu nhiên rời rạc $Y$ có kỳ vọng hữu hạn khi $\sum_y\lvert y\rvert\Pr(Y=y)<\infty$, và khi đó $\mathbb E[Y]=\sum_y y\Pr(Y=y)$. Với biến ngẫu nhiên không rời rạc, như lợi tức của nhiệm vụ tiếp diễn, kỳ vọng hiểu theo nghĩa tích phân; trong mọi ví dụ của chương, lợi tức nhận đếm được giá trị, nên kỳ vọng tính bằng tổng ở trên.
 - **Tổng hình học.** Với $\gamma\ne1$, $\sum_{k=0}^{n-1}\gamma^k=(1-\gamma^n)/(1-\gamma)$; với $0\le\gamma<1$, $\sum_{k=0}^{\infty}\gamma^k=1/(1-\gamma)$.
-- **Tác tử, môi trường, vòng tương tác** (Định nghĩa 01.1). Tác tử (agent) nhận quan sát $O_t$ và chọn hành động $A_t$; môi trường (environment) gồm mọi thứ ngoài tác tử, trả phần thưởng (reward) $R_{t+1}$ và quan sát $O_{t+1}$. Ranh giới đặt ở giới hạn điều khiển của tác tử: cảm biến và luật phần thưởng thuộc môi trường.
-- **Trạng thái, quan sát, lịch sử** (Định nghĩa 01.2, Nhận xét 01.3). Trạng thái (state) $S_t$ là cấu hình mà luật của môi trường dùng tới; quan sát (observation) $O_t$ là phần thông tin tác tử nhận; lịch sử $H_t=(O_0,A_0,R_1,\dots,O_t)$; tập hành động hợp lệ tại $s$ là $\mathcal A(s)$; khi $O_t=S_t$ ở mọi bước, tác tử quan sát đầy đủ. Hai trạng thái có thể cho cùng quan sát.
+- **Tác tử, môi trường, vòng tương tác** (Định nghĩa 01.2). Tác tử (agent) nhận quan sát $O_t$ và chọn hành động $A_t$; môi trường (environment) gồm mọi thứ ngoài tác tử, trả phần thưởng (reward) $R_{t+1}$ và quan sát $O_{t+1}$. Ranh giới đặt ở giới hạn điều khiển của tác tử: cảm biến và luật phần thưởng thuộc môi trường.
+- **Trạng thái, quan sát, lịch sử** (Định nghĩa 01.3, Nhận xét 01.4). Trạng thái (state) $S_t$ là cấu hình mà luật của môi trường dùng tới; quan sát (observation) $O_t$ là phần thông tin tác tử nhận; lịch sử $H_t=(O_0,A_0,R_1,\dots,O_t)$; tập hành động hợp lệ tại $s$ là $\mathcal A(s)$; khi $O_t=S_t$ ở mọi bước, tác tử quan sát đầy đủ. Hai trạng thái có thể cho cùng quan sát.
 - **Tín hiệu học** (Định nghĩa 01.5, Nhận xét 01.6). Phần thưởng là một số đánh giá chuyển vừa xảy ra, không cho biết hành động đúng; phản hồi có thể trễ nhiều bước; dữ liệu tương tác không độc lập cùng phân phối, và hành động thay đổi dữ liệu về sau.
 - **Lượt, lợi tức không chiết khấu, giả thuyết phần thưởng** (Định nghĩa 01.7, 01.8, Mệnh đề 01.9, Nhận xét 01.10). Một lượt (episode) kết thúc tại $T$; $G_t=R_{t+1}+\cdots+R_T$ thỏa $G_t=R_{t+1}+G_{t+1}$, $G_T=0$. Giả thuyết phần thưởng (reward hypothesis) phát biểu rằng mọi mục tiêu mô tả được bằng việc làm lớn nhất kỳ vọng của tổng phần thưởng; đây là một giả thuyết mô hình hóa.
-- **Chính sách và hàm giá trị trên lịch sử** (Định nghĩa 01.11, 01.12, Nhận xét 01.19). Chính sách (policy) gán cho mỗi lịch sử $h$ một phân phối $\pi(\cdot\mid h)$ trên các hành động hợp lệ; giá trị của $h$ dưới $\pi$ là $v_\pi(h)=\mathbb E_\pi[G_t\mid H_t=h]$; dưới ba điều kiện của Nhận xét 01.19, giá trị trong Tic-tac-toe chỉ phụ thuộc thế cờ cuối.
-- **Mô hình** (Định nghĩa 01.14, Nhận xét 01.15). Mô hình (model) là một mô tả do người thiết kế cung cấp hoặc tác tử học được, cho dự báo $(\widehat S_{t+1},\widehat R_{t+1})$ của phản hồi; dự báo có thể sai. Phương pháp có mô hình dùng nó để lập kế hoạch; phương pháp phi mô hình thì không.
+- **Chính sách và hàm giá trị trên lịch sử** (Định nghĩa 01.12, 01.13, Mệnh đề 01.14). Chính sách (policy) gán cho mỗi lịch sử $h$ một phân phối $\pi(\cdot\mid h)$ trên các hành động hợp lệ; giá trị của $h$ dưới $\pi$ là $v_\pi(h)=\mathbb E_\pi[G_t\mid H_t=h]$; dưới ba điều kiện của Mệnh đề 01.14, giá trị trong Tic-tac-toe chỉ phụ thuộc thế cờ cuối.
+- **Mô hình** (Định nghĩa 01.18, Nhận xét 01.19). Mô hình (model) là một mô tả do người thiết kế cung cấp hoặc tác tử học được, cho dự báo $(\widehat S_{t+1},\widehat R_{t+1})$ của phản hồi; dự báo có thể sai. Phương pháp có mô hình dùng nó để lập kế hoạch; phương pháp phi mô hình thì không.
 
 ## Bảng ký hiệu
 
@@ -70,7 +70,7 @@ Giáo trình *Học máy thống kê* mô tả quá trình quyết định Marko
 <!-- note-topic-id: lec-02-part-02 -->
 ## 1. Vòng tương tác và tín hiệu thưởng
 
-Ở Bài 01, chính sách được định nghĩa trên lịch sử quan sát (Định nghĩa 01.11) và giá trị là kỳ vọng của lợi tức không chiết khấu khi biết lịch sử, $v_\pi(h)=\mathbb E_\pi[G_t\mid H_t=h]$ (Định nghĩa 01.12). Hai định nghĩa đó đúng cho mọi môi trường, nhưng đối số của chúng dài thêm sau mỗi bước, và tổng không chiết khấu chỉ dùng được khi lượt chắc chắn kết thúc. Bài toán xuyên suốt của chương là một mê cung lấy từ bài giảng gốc (trang 25–26).
+Ở Bài 01, chính sách được định nghĩa trên lịch sử quan sát (Định nghĩa 01.12) và giá trị là kỳ vọng của lợi tức không chiết khấu khi biết lịch sử, $v_\pi(h)=\mathbb E_\pi[G_t\mid H_t=h]$ (Định nghĩa 01.13). Hai định nghĩa đó đúng cho mọi môi trường, nhưng đối số của chúng dài thêm sau mỗi bước, và tổng không chiết khấu chỉ dùng được khi lượt chắc chắn kết thúc. Bài toán xuyên suốt của chương là một mê cung lấy từ bài giảng gốc (trang 25–26).
 
 ::: example Ví dụ 02.1 (Mê cung $8\times8$)
 **Dữ kiện.** Lưới $8\times8$ có 27 ô đi được và 37 ô tường. Ô ghi bằng tọa độ (cột, hàng), cả hai đánh số từ $0$, hàng tăng xuống dưới. Tác tử xuất phát tại $(0,2)$. Đích $\mathrm G$ nằm ngoài lưới, bên phải ô $(7,6)$, ghi là $(8,6)$.
@@ -103,7 +103,7 @@ Trên sơ đồ, tác tử gửi $A_t$ và nhận $R_{t+1}$, $O_{t+1}$. Bên tro
 
 ### 1.1 Ranh giới tác tử–môi trường trên mê cung
 
-Nhắc lại: theo Định nghĩa 01.1, tác tử chỉ quyết định $A_t$, còn môi trường quyết định $R_{t+1}$ và $O_{t+1}$; mọi thứ tác tử không thay đổi được tùy ý thuộc môi trường, kể cả cơ chế tính phần thưởng. Trên mê cung, tác tử là phần chọn hướng; bản đồ, luật đứng yên khi gặp tường và quy tắc trừ $1$ mỗi bước thuộc môi trường, dù tác tử có thể biết rõ các luật đó. Với một robot thật, động cơ và cảm biến cũng thuộc môi trường, vì bộ điều khiển chỉ chọn được tín hiệu điều khiển.
+Nhắc lại: theo Định nghĩa 01.2, tác tử chỉ quyết định $A_t$, còn môi trường quyết định $R_{t+1}$ và $O_{t+1}$; mọi thứ tác tử không thay đổi được tùy ý thuộc môi trường, kể cả cơ chế tính phần thưởng. Trên mê cung, tác tử là phần chọn hướng; bản đồ, luật đứng yên khi gặp tường và quy tắc trừ $1$ mỗi bước thuộc môi trường, dù tác tử có thể biết rõ các luật đó. Với một robot thật, động cơ và cảm biến cũng thuộc môi trường, vì bộ điều khiển chỉ chọn được tín hiệu điều khiển.
 
 <!-- note-topic-id: lec-02-topic-01 -->
 ### 1.2 Mẫu chuyển
@@ -122,7 +122,7 @@ Một cách trực quan, một bước gồm thông tin tác tử có trước k
 Cho tập quan sát $\mathcal O$ và tập hành động $\mathcal A$. Tại thời điểm $t$ trước khi lượt kết thúc, tác tử có quan sát $O_t\in\mathcal O$ và chọn hành động (action) $A_t\in\mathcal A$; môi trường trả phần thưởng $R_{t+1}\in\mathbb R$ và quan sát mới $O_{t+1}\in\mathcal O$. Bộ bốn $(O_t,A_t,R_{t+1},O_{t+1})$ là một **mẫu chuyển** (transition). Nếu sau bước này môi trường ở trạng thái kết thúc thì lượt kết thúc tại $T=t+1$ và không còn hành động nào sau $T$.
 :::
 
-Định nghĩa 02.1 cắt dãy $O_0,A_0,R_1,O_1,\dots$ của vòng tương tác (Định nghĩa 01.1) thành các bộ bốn chồng nhau. Chỉ số $t+1$ của phần thưởng nói rằng môi trường sinh $R_{t+1}$ cùng lúc với $O_{t+1}$, sau khi tác tử đã chọn $A_t$, nên tác tử chưa biết $R_{t+1}$ khi chọn $A_t$. Viết $R_t$ cho phần thưởng của $A_t$ là lỗi thường gặp; nó làm lệch mọi tổng về sau một bước.
+Định nghĩa 02.1 cắt dãy $O_0,A_0,R_1,O_1,\dots$ của vòng tương tác (Định nghĩa 01.2) thành các bộ bốn chồng nhau. Chỉ số $t+1$ của phần thưởng nói rằng môi trường sinh $R_{t+1}$ cùng lúc với $O_{t+1}$, sau khi tác tử đã chọn $A_t$, nên tác tử chưa biết $R_{t+1}$ khi chọn $A_t$. Viết $R_t$ cho phần thưởng của $A_t$ là lỗi thường gặp; nó làm lệch mọi tổng về sau một bước.
 
 Mẫu chuyển của Ví dụ 02.2 là $(O_0,A_0,R_1,O_1)=((0,2),\text{Đông},-1,(1,2))$.
 
@@ -150,7 +150,7 @@ Phần thưởng không cho biết hành động đúng (Định nghĩa 01.5): t
 
 ![Một quỹ đạo ba bước của trò chơi: các quan sát O0, O1, O2, O3 nối bằng ba mũi tên. Mũi tên thứ nhất ghi A0 và R1 bằng 0, mũi tên thứ hai ghi A1 và R2 bằng 0, mũi tên thứ ba ghi A2 và R3 bằng +1 và dẫn tới quan sát kết thúc O3. Chú thích: kết quả cuối liên quan tới cả chuỗi hành động.](img/lec-02/delayed-feedback.svg)
 
-Hình trên minh họa phần thưởng trễ (delayed reward) trên một ván cờ ba nước, với phần thưởng $0$ ở nước chưa kết thúc và $+1$ khi thắng, cách gán của Nhận xét 01.10. Phần thưởng khác $0$ gắn với mũi tên cuối, trong khi kết quả của ván phụ thuộc cả ba hành động $A_0,A_1,A_2$. Trên mê cung, phần thưởng đến ngay sau mỗi bước, nhưng cái giá của bước Nam tại $(4,1)$ chỉ hiện ra khi cộng cả hai bước thừa, đi và về.
+Hình trên minh họa phần thưởng trễ (delayed reward) trên một ván cờ ba nước, với phần thưởng $0$ ở nước chưa kết thúc và $+1$ khi thắng, cách gán của Định nghĩa 01.11. Phần thưởng khác $0$ gắn với mũi tên cuối, trong khi kết quả của ván phụ thuộc cả ba hành động $A_0,A_1,A_2$. Trên mê cung, phần thưởng đến ngay sau mỗi bước, nhưng cái giá của bước Nam tại $(4,1)$ chỉ hiện ra khi cộng cả hai bước thừa, đi và về.
 
 ::: exercise Bài tập 02.1 (Ghi một mẫu chuyển)
 Mê cung $8\times8$ của Ví dụ 02.1 (đứng yên khi gặp tường, phần thưởng $-1$ mỗi bước); quan sát là tọa độ. Tác tử đi theo đường 16 bước, nên tại $t=7$ nó ở $(6,1)$. Ô $(6,2)$ trống, ô $(7,1)$ là tường.
@@ -184,7 +184,7 @@ Giả sử tác tử của mê cung $8\times8$ chỉ có một cảm biến báo
 <!-- note-topic-id: lec-02-topic-03 -->
 ### 2.1 Trạng thái, quan sát và biểu diễn
 
-Nhắc lại (Định nghĩa 01.2): trạng thái $S_t$ là cấu hình của môi trường mà luật chuyển dùng tới, còn quan sát $O_t$ là phần thông tin tác tử nhận. Từ chương này, trạng thái là biến do người mô hình chọn để mô tả môi trường: có thể lấy toàn bộ cấu hình, hoặc một biến nhỏ hơn như tọa độ ô, và lựa chọn đó quyết định trạng thái có tính Markov hay không.
+Nhắc lại (Định nghĩa 01.3): trạng thái $S_t$ là cấu hình của môi trường mà luật chuyển dùng tới, còn quan sát $O_t$ là phần thông tin tác tử nhận. Từ chương này, trạng thái là biến do người mô hình chọn để mô tả môi trường: có thể lấy toàn bộ cấu hình, hoặc một biến nhỏ hơn như tọa độ ô, và lựa chọn đó quyết định trạng thái có tính Markov hay không.
 
 Một cách trực quan, còn một đối tượng thứ ba: dữ liệu tác tử tự tính ra từ những gì đã nhận để đưa vào quy tắc chọn hành động. Ba đối tượng trùng nhau khi quan sát là tọa độ. Với cảm biến bốn ô kề, quan sát không xác định được trạng thái, và biểu diễn do tác tử tính từ các mã đã nhận. Để làm rõ ba đối tượng này, xem ví dụ sau.
 
@@ -218,7 +218,7 @@ Trong (2.1), $A_t$ và mọi tín hiệu sau nó chưa có khi tính $X_t$. Ba t
 
 - **Chỉ dùng quan sát hiện tại:** $X_t=\phi(O_t)$ với $\phi$ không đổi theo $t$, chẳng hạn $X_t=O_t$ khi tác tử dùng luôn mã của Ví dụ 02.4.
 - **Cửa sổ hữu hạn:** $m$ quan sát gần nhất cùng các hành động xen giữa, chẳng hạn $X_t=(O_t,A_{t-1},O_{t-1})$ khi $m=2$, với quy ước $X_0=(O_0,\varnothing,\varnothing)$.
-- **Toàn bộ dữ liệu:** $X_t=(O_{0:t},A_{0:t-1},R_{1:t})$, tức lịch sử quan sát của Định nghĩa 01.2; kích thước tăng theo $t$.
+- **Toàn bộ dữ liệu:** $X_t=(O_{0:t},A_{0:t-1},R_{1:t})$, tức lịch sử quan sát của Định nghĩa 01.3; kích thước tăng theo $t$.
 
 Với mê cung có bản đồ cố định, ta chọn $\mathcal S$ là 27 ô đi được và $\mathcal S^+=\mathcal S\cup\{\mathrm G\}$; khi tác tử nhận tọa độ và dùng luôn tọa độ, $X_t=O_t=S_t$.
 
@@ -265,11 +265,11 @@ $$
 **Quỹ đạo** (trajectory) của một lượt kết thúc tại $T<\infty$ là $\tau=H_T$.
 :::
 
-Lịch sử quan sát $H_t=(O_0,A_0,R_1,\dots,O_t)$ của Định nghĩa 01.2 trùng (2.2) khi $O_t=S_t$. Từ đây tới hết chương, $H_t$ chỉ lịch sử trạng thái, dùng để phát biểu tính Markov của môi trường. Khi quan sát một phần, tác tử không có $H_t$ mà chỉ có dữ liệu khả dụng của (2.1), như dãy mã trong Ví dụ 02.5. Quỹ đạo $\tau=H_T$ trùng quỹ đạo của Định nghĩa 01.7 khi lượt kết thúc vì môi trường vào trạng thái kết thúc. Một tương tác không kết thúc không có quỹ đạo theo nghĩa này; khi đó ta chỉ xét các $H_t$ hữu hạn.
+Lịch sử quan sát $H_t=(O_0,A_0,R_1,\dots,O_t)$ của Định nghĩa 01.3 trùng (2.2) khi $O_t=S_t$. Từ đây tới hết chương, $H_t$ chỉ lịch sử trạng thái, dùng để phát biểu tính Markov của môi trường. Khi quan sát một phần, tác tử không có $H_t$ mà chỉ có dữ liệu khả dụng của (2.1), như dãy mã trong Ví dụ 02.5. Quỹ đạo $\tau=H_T$ trùng quỹ đạo của Định nghĩa 01.7 khi lượt kết thúc vì môi trường vào trạng thái kết thúc. Một tương tác không kết thúc không có quỹ đạo theo nghĩa này; khi đó ta chỉ xét các $H_t$ hữu hạn.
 
 ### 2.4 Quan sát đầy đủ và quan sát một phần
 
-Nhắc lại: tác tử quan sát đầy đủ khi $O_t=S_t$ (Định nghĩa 01.2). Về mặt ý tưởng, tác tử chỉ cần đọc lại được trạng thái từ quan sát, dù quan sát viết dưới dạng khác.
+Nhắc lại: tác tử quan sát đầy đủ khi $O_t=S_t$ (Định nghĩa 01.3). Về mặt ý tưởng, tác tử chỉ cần đọc lại được trạng thái từ quan sát, dù quan sát viết dưới dạng khác.
 
 ::: remark Nhận xét 02.4 (Quan sát đầy đủ theo nghĩa tổng quát)
 Môi trường được **quan sát đầy đủ** (full observability) khi có hàm $g:\mathcal O\to\mathcal S^+$ với $S_t=g(O_t)$ ở mọi $t$; trường hợp $g$ là hàm đồng nhất là định nghĩa của Bài 01. Ngược lại, môi trường được **quan sát một phần** (partial observability): có một quan sát ứng với hai trạng thái khác nhau có thể xảy ra. Với cảm biến bốn ô kề, mã $(1,0,1,0)$ ứng với đúng năm ô $(2,1)$, $(3,1)$, $(5,1)$, $(2,6)$, $(7,6)$, nên mê cung được quan sát một phần. Phân loại này tương đối với biến đã chọn làm trạng thái: cùng một cảm biến có thể cho quan sát đầy đủ với một lựa chọn và quan sát một phần với lựa chọn lớn hơn.
@@ -317,7 +317,7 @@ Vế trái của (2.3) dự báo cặp (trạng thái kế tiếp, phần thư�
 
 Với trạng thái là tọa độ trong Ví dụ 02.6, lấy $t=17$, $s=(7,6)$, $a=\text{Đông}$, $s'=\mathrm G$, $r=-1$: vế trái bằng $0$ với $h$ và $1$ với $h'$, nên không thể cùng bằng vế phải. Với trạng thái (ô, $k$), vế trái chỉ phụ thuộc ô cuối và $k$, đúng như vế phải.
 
-Cấu hình đầy đủ của mọi môi trường có tính Markov, vì theo Định nghĩa 01.2, luật chuyển chỉ dùng cấu hình hiện tại, hành động và yếu tố ngẫu nhiên riêng của bước đó. Tính Markov mất khi biến được chọn bỏ đi phần cấu hình mà luật chuyển cần, như tọa độ thiếu bit $k$. Trong mê cung gốc không có chìa khóa, tọa độ có tính Markov vì luật chuyển và phần thưởng chỉ phụ thuộc ô hiện tại và hướng đi.
+Cấu hình đầy đủ của mọi môi trường có tính Markov, vì theo Định nghĩa 01.3, luật chuyển chỉ dùng cấu hình hiện tại, hành động và yếu tố ngẫu nhiên riêng của bước đó. Tính Markov mất khi biến được chọn bỏ đi phần cấu hình mà luật chuyển cần, như tọa độ thiếu bit $k$. Trong mê cung gốc không có chìa khóa, tọa độ có tính Markov vì luật chuyển và phần thưởng chỉ phụ thuộc ô hiện tại và hướng đi.
 
 Sutton và Barto (2018, §3.1, trang 49) viết rằng tính Markov là ràng buộc lên trạng thái: trạng thái phải chứa mọi khía cạnh của quá khứ có ảnh hưởng tới tương lai. Hai nhầm lẫn thường gặp:
 
@@ -457,7 +457,7 @@ và lựa chọn tại $t$ không phụ thuộc dữ liệu quá khứ khi đã 
 - quy tắc không đổi theo $t$, tức chính sách dừng; chúng ta chỉ xét trường hợp này;
 - khi đã biết $X_t$, lựa chọn không phụ thuộc dữ liệu quá khứ, nên tác tử muốn nhớ quá khứ phải đưa ký ức vào biểu diễn theo (2.1).
 
-Khi $X_t$ là lịch sử quan sát của Định nghĩa 01.2, ta được lại chính sách trên lịch sử của Bài 01, và chính sách xác định ở đây trùng chính sách xác định của Định nghĩa 01.11. Khi $X_t$ gọn hơn lịch sử, chẳng hạn mã bốn ô kề, chính sách chỉ được dùng phần thông tin còn giữ trong $X_t$.
+Khi $X_t$ là lịch sử quan sát của Định nghĩa 01.3, ta được lại chính sách trên lịch sử của Bài 01, và chính sách xác định ở đây trùng chính sách xác định của Định nghĩa 01.12. Khi $X_t$ gọn hơn lịch sử, chẳng hạn mã bốn ô kề, chính sách chỉ được dùng phần thông tin còn giữ trong $X_t$.
 
 Với $X_t=S_t$ khi quan sát đầy đủ, ta viết $\pi(a\mid s)$. Quy tắc thứ hai của Ví dụ 02.7 là $\pi(\text{Bắc}\mid(1,2))=\pi(\text{Đông}\mid(1,2))=0{,}5$. Phản ví dụ: gán $\pi(\text{Bắc}\mid x)=0{,}6$ và $\pi(\text{Đông}\mid x)=0{,}6$ không cho chính sách, vì tổng vượt $1$.
 
@@ -789,9 +789,9 @@ Mỗi giả thiết có vai trò riêng.
 - **Bỏ tính dừng.** Với hạn chót cố định và trạng thái là ô, $\mathbb E_\pi[G_t\mid S_t=s]$ phụ thuộc thời gian còn lại, tức phụ thuộc $t$; hành động tốt ở ô $s$ cũng có thể đổi theo thời gian còn lại (Nhận xét 02.15).
 - **Bỏ kỳ vọng hữu hạn.** Nhận xét 02.15 cho một môi trường kết thúc với xác suất $1$ mà $\mathbb E[T]=\infty$.
 
-Với $\gamma=1$, Định nghĩa 01.12 cho giá trị trên lịch sử $v_\pi(h)$; với $\gamma<1$, thay lợi tức trong định nghĩa đó bằng lợi tức chiết khấu. Dưới tính Markov và tính dừng, với chính sách trên trạng thái, $v_\pi(h)$ của mọi lịch sử khả hữu $h$ chỉ phụ thuộc trạng thái cuối $s$ của $h$ và bằng $v_\pi(s)$.
+Với $\gamma=1$, Định nghĩa 01.13 cho giá trị trên lịch sử $v_\pi(h)$; với $\gamma<1$, thay lợi tức trong định nghĩa đó bằng lợi tức chiết khấu. Dưới tính Markov và tính dừng, với chính sách trên trạng thái, $v_\pi(h)$ của mọi lịch sử khả hữu $h$ chỉ phụ thuộc trạng thái cuối $s$ của $h$ và bằng $v_\pi(s)$.
 
-Kết quả này tổng quát hóa Nhận xét 01.19. Trong Tic-tac-toe, ba điều kiện quan sát đầy đủ, đối thủ chỉ phụ thuộc thế cờ và chính sách chỉ phụ thuộc thế cờ cho $v_\pi(h)=v_\pi(s)$; chúng ứng với ba giả thiết đầu của Định nghĩa 02.14.
+Kết quả này tổng quát hóa Mệnh đề 01.14. Trong Tic-tac-toe, ba điều kiện quan sát đầy đủ, đối thủ chỉ phụ thuộc thế cờ và chính sách chỉ phụ thuộc thế cờ cho $v_\pi(h)=v_\pi(s)$; chúng ứng với ba giả thiết đầu của Định nghĩa 02.14.
 
 Tóm lại, lợi tức thuộc một lượt, còn giá trị thuộc một trạng thái và một chính sách.
 
@@ -849,7 +849,7 @@ r(s,a)&=\sum_{s'}\sum_rr\,p(s',r\mid s,a).
 $$
 Công thức thứ nhất cộng xác suất của mọi cặp có cùng trạng thái kế tiếp $s'$; công thức thứ hai lấy trung bình phần thưởng, với trọng số là xác suất của từng cặp $(s',r)$. Trong Ví dụ 02.13, $p((1,2),-1\mid(0,2),\text{Đông})=1$, nên $p((1,2)\mid(0,2),\text{Đông})=1$ và $r((0,2),\text{Đông})=-1$.
 
-**Hàm động lực và mô hình.** Hàm động lực là mô hình đúng của môi trường. Mô hình theo nghĩa của Định nghĩa 01.14 là xấp xỉ $\hat p$ của $p$ mà tác tử mang theo để lập kế hoạch; $\hat p$ có thể sai và trùng $p$ khi người thiết kế cung cấp đúng hàm động lực.
+**Hàm động lực và mô hình.** Hàm động lực là mô hình đúng của môi trường. Mô hình theo nghĩa của Định nghĩa 01.18 là xấp xỉ $\hat p$ của $p$ mà tác tử mang theo để lập kế hoạch; $\hat p$ có thể sai và trùng $p$ khi người thiết kế cung cấp đúng hàm động lực.
 
 **Hàm động lực không phụ thuộc chính sách.** Với chính sách chỉ dùng trạng thái, tức $X_t=S_t$, $p$ không phụ thuộc chính sách; lập luận có hai bước:
 
@@ -1127,7 +1127,7 @@ $$
 
 **Dẫn ngược lý thuyết.**
 
-- Định nghĩa 01.1: ranh giới.
+- Định nghĩa 01.2: ranh giới.
 - Định nghĩa 02.5: lý do đưa $b$ vào trạng thái.
 - Nhận xét 02.4: quan sát đầy đủ, và trường hợp chỉ có pin.
 - Định nghĩa 02.8: chính sách.
@@ -1255,7 +1255,7 @@ Xác định phát biểu nào phụ thuộc chính sách, phát biểu nào ch�
 2. Hàm giá trị: $v_\pi((4,1))=-11$ (Định nghĩa 02.14).
 3. Hàm động lực: $p((4,2),-1\mid(4,1),\text{Nam})=1$ (Định nghĩa 02.16), không phụ thuộc chính sách.
 4. Quan sát, hay biểu diễn nếu tác tử dùng luôn mã này (Định nghĩa 02.2): Bắc $(4,0)$ là tường, Đông $(5,1)$, Nam $(4,2)$, Tây $(3,1)$ trống.
-5. Ranh giới (Định nghĩa 01.1): bản đồ và cơ chế tính phần thưởng thuộc môi trường.
+5. Ranh giới (Định nghĩa 01.2): bản đồ và cơ chế tính phần thưởng thuộc môi trường.
 
 **Kiểm tra lại.** $v_\pi((4,1))=-1+v_\pi((5,1))=-1+(-10)=-11$ theo Ví dụ 02.12.
 :::

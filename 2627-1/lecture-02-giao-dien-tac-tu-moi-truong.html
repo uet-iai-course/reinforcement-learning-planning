@@ -27,7 +27,7 @@
 <p><strong>Nhắc lại:</strong> lượt (episode) kết thúc tại $T$; lợi tức $G_t=R_{t+1}+G_{t+1}$, $G_T=0$ (Bài 01).</p>
 <p><strong>Nhắc lại:</strong> chính sách $\pi(\cdot\mid h)$, giá trị $v_\pi(h)$ trên lịch sử $h$ (Bài 01).</p>
 <p><strong>Ký hiệu:</strong> $t=0,1,\dots$; $\mathcal A$ gồm Bắc, Đông, Nam, Tây; ô (cột, hàng) từ $0$; $\mathbb E_\pi$ lấy theo $\pi$ và môi trường.</p>
-<aside class="notes"><p>Ba dòng nhắc lại lấy từ ghi chú Bài 01: vòng tương tác (Định nghĩa 01.1), lượt và lợi tức không chiết khấu, chính sách và giá trị trên lịch sử quan sát. Xác suất có điều kiện $\Pr(E\mid F)=\Pr(E\cap F)/\Pr(F)$ với $\Pr(F)&gt;0$ và kỳ vọng của biến rời rạc được dùng trong mọi định nghĩa về sau.</p><p>$R_{t+1}$ là phần thưởng của chuyển từ $t$ sang $t+1$, nhận sau $A_t$. Tọa độ ghi (cột, hàng), hàng tăng xuống: ô $(0,2)$ ở cột $0$, hàng $2$. Kỳ vọng mang chỉ số $\pi$ vì lợi tức ngẫu nhiên do hai nguồn: hành động rút theo $\pi$ và chuyển của môi trường.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 25–26 (mê cung $8\times8$).</p></aside>
+<aside class="notes"><p>Ba dòng nhắc lại lấy từ ghi chú Bài 01: vòng tương tác (Định nghĩa 01.2), lượt và lợi tức không chiết khấu, chính sách và giá trị trên lịch sử quan sát. Xác suất có điều kiện $\Pr(E\mid F)=\Pr(E\cap F)/\Pr(F)$ với $\Pr(F)&gt;0$ và kỳ vọng của biến rời rạc được dùng trong mọi định nghĩa về sau.</p><p>$R_{t+1}$ là phần thưởng của chuyển từ $t$ sang $t+1$, nhận sau $A_t$. Tọa độ ghi (cột, hàng), hàng tăng xuống: ô $(0,2)$ ở cột $0$, hàng $2$. Kỳ vọng mang chỉ số $\pi$ vì lợi tức ngẫu nhiên do hai nguồn: hành động rút theo $\pi$ và chuyển của môi trường.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 25–26 (mê cung $8\times8$).</p></aside>
 </section>
 <section data-slide-id="L02-01-03">
 <h2>Mục tiêu học tập</h2>
@@ -83,7 +83,7 @@
 <p><strong>Ví dụ.</strong> Mê cung: tác tử chọn hướng; bản đồ, luật gặp tường, phần thưởng $-1$ thuộc môi trường.</p>
 <p><strong>Ví dụ.</strong> Robot: bộ điều khiển là tác tử; động cơ, cảm biến thuộc môi trường.</p>
 </div></div>
-<aside class="notes"><p>Theo Định nghĩa 01.1, ranh giới đặt ở giới hạn quyền điều khiển của tác tử, không ở vỏ máy (Sutton và Barto, 2018, §3.1, trang 50). Tác tử có thể biết rõ luật gặp tường và quy tắc trừ $1$ mỗi bước, nhưng không đổi được chúng, nên chúng vẫn thuộc môi trường, kể cả cơ chế tính phần thưởng. Mũi tên trên của hình mang $A_t$ sang môi trường; mũi tên dưới mang $R_{t+1}$ và $O_{t+1}$ về tác tử. Vòng khép lại khi $O_{t+1}$ thành thông tin của bước $t+1$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 4, 10, 20.</p></aside>
+<aside class="notes"><p>Theo Định nghĩa 01.2, ranh giới đặt ở giới hạn quyền điều khiển của tác tử, không ở vỏ máy (Sutton và Barto, 2018, §3.1, trang 50). Tác tử có thể biết rõ luật gặp tường và quy tắc trừ $1$ mỗi bước, nhưng không đổi được chúng, nên chúng vẫn thuộc môi trường, kể cả cơ chế tính phần thưởng. Mũi tên trên của hình mang $A_t$ sang môi trường; mũi tên dưới mang $R_{t+1}$ và $O_{t+1}$ về tác tử. Vòng khép lại khi $O_{t+1}$ thành thông tin của bước $t+1$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 4, 10, 20.</p></aside>
 </section>
 <section data-slide-id="L02-02-02">
 <h2>Ví dụ: một bước Đông từ ô $(0,2)$</h2>
@@ -142,7 +142,7 @@
 <img class="figure" src="img/lec-02/delayed-feedback.svg" alt="Một quỹ đạo ba bước của trò chơi: các quan sát O0, O1, O2, O3 nối bằng ba mũi tên ghi A0 và R1 bằng 0, A1 và R2 bằng 0, A2 và R3 bằng cộng 1, dẫn tới quan sát kết thúc O3. Chú thích: kết quả cuối liên quan tới cả chuỗi hành động."/>
 <p><strong>Ví dụ.</strong> Ván cờ: phần thưởng $0$ ở nước chưa kết thúc, $+1$ khi thắng.</p>
 <p>Phần thưởng khác $0$ gắn với nước cuối; kết quả của ván phụ thuộc cả $A_0,A_1,A_2$.</p>
-<aside class="notes"><p>Phần thưởng trễ (delayed reward) là trường hợp phần thưởng khác $0$ chỉ đến sau nhiều bước, trong khi kết quả phụ thuộc cả các hành động trước đó; cách gán là của Nhận xét 01.10, thua nhận $-1$ và hòa nhận $0$. Trên mê cung, phần thưởng đến ngay sau mỗi bước, nhưng cái giá của bước Nam tại $(4,1)$ chỉ hiện ra khi cộng cả hai bước thừa, đi và về. Với cả hai cách gán, đánh giá một hành động cần cả chuỗi phần thưởng sau nó; mạch 5 quy chuỗi đó về một số.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 7–8, 11.</p></aside>
+<aside class="notes"><p>Phần thưởng trễ (delayed reward) là trường hợp phần thưởng khác $0$ chỉ đến sau nhiều bước, trong khi kết quả phụ thuộc cả các hành động trước đó; cách gán là của Ví dụ 01.8, thua nhận $-1$ và hòa nhận $0$. Trên mê cung, phần thưởng đến ngay sau mỗi bước, nhưng cái giá của bước Nam tại $(4,1)$ chỉ hiện ra khi cộng cả hai bước thừa, đi và về. Với cả hai cách gán, đánh giá một hành động cần cả chuỗi phần thưởng sau nó; mạch 5 quy chuỗi đó về một số.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 7–8, 11.</p></aside>
 </section>
 </section>
 <section>
@@ -165,7 +165,7 @@
 <h2>Trạng thái, quan sát và biểu diễn</h2>
 <table><thead><tr><th>Đối tượng</th><th>Ý nghĩa</th><th>Trên mê cung</th></tr></thead><tbody><tr><td>Trạng thái (state) $S_t$</td><td>biến mô tả môi trường, do người mô hình chọn</td><td>ô hiện tại</td></tr><tr><td>Quan sát (observation) $O_t$</td><td>thông tin tác tử nhận</td><td>mã bốn ô kề</td></tr><tr><td>Biểu diễn (representation) $X_t$</td><td>dữ liệu tác tử dùng để chọn</td><td>mã, có thể kèm mã trước</td></tr></tbody></table>
 <p><strong>Lưu ý:</strong> $X_t$ là đối tượng mới so với Bài 01.</p>
-<aside class="notes"><p>Định nghĩa 01.2 gọi trạng thái là cấu hình mà luật chuyển dùng tới. Từ Bài 02, trạng thái là biến do người mô hình chọn, có thể chứa ít thông tin hơn cấu hình. Đối tượng thứ ba là dữ liệu tác tử tự tính ra từ những gì đã nhận để đưa vào quy tắc chọn hành động. Biểu diễn thuộc tác tử, trạng thái thuộc môi trường. Khi tác tử nhận tọa độ và dùng luôn tọa độ, $X_t=O_t=S_t$. Nhầm lẫn thường gặp là coi mã hiện tại là trạng thái chỉ vì đó là tất cả những gì tác tử nhận ở một bước; làm vậy gộp $(2,1)$ với $(3,1)$, trong khi bước Đông từ hai ô này cho hai mã kế tiếp khác nhau, $(1,0,1,0)$ và $(1,0,0,0)$.</p></aside>
+<aside class="notes"><p>Định nghĩa 01.3 gọi trạng thái là cấu hình mà luật chuyển dùng tới. Từ Bài 02, trạng thái là biến do người mô hình chọn, có thể chứa ít thông tin hơn cấu hình. Đối tượng thứ ba là dữ liệu tác tử tự tính ra từ những gì đã nhận để đưa vào quy tắc chọn hành động. Biểu diễn thuộc tác tử, trạng thái thuộc môi trường. Khi tác tử nhận tọa độ và dùng luôn tọa độ, $X_t=O_t=S_t$. Nhầm lẫn thường gặp là coi mã hiện tại là trạng thái chỉ vì đó là tất cả những gì tác tử nhận ở một bước; làm vậy gộp $(2,1)$ với $(3,1)$, trong khi bước Đông từ hai ô này cho hai mã kế tiếp khác nhau, $(1,0,1,0)$ và $(1,0,0,0)$.</p></aside>
 </section>
 <section data-slide-id="L02-03-12">
 <h2>Biểu diễn từ thông tin khả dụng</h2>

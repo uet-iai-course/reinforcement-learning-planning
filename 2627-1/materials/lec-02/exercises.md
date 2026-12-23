@@ -61,7 +61,7 @@ Xét bài toán lái xe. Hành động của người lái có thể được đ
 :::
 
 ::: hint Gợi ý Bài tập 02.14
-Nhắc lại Định nghĩa 01.1 và đoạn sau nó: mọi thứ tác tử không điều khiển được thuộc môi trường, kể cả luật phần thưởng (Sutton và Barto, 2018, §3.1, trang 50).
+Nhắc lại Định nghĩa 01.2 và đoạn sau nó: mọi thứ tác tử không điều khiển được thuộc môi trường, kể cả luật phần thưởng (Sutton và Barto, 2018, §3.1, trang 50).
 :::
 
 ::: solution Lời giải Bài tập 02.14
@@ -72,7 +72,7 @@ Nhắc lại Định nghĩa 01.1 và đoạn sau nó: mọi thứ tác tử khô
 - Mức 3: $A_t$ là tín hiệu co cơ. Cơ, xương và tay chân của người lái, bàn đạp, vô lăng và toàn bộ xe thuộc môi trường; Sutton và Barto (2018, §3.1, trang 50) xếp cơ, xương và giác quan của người hay động vật vào môi trường.
 - Mức 4: $A_t$ là điểm đến. Mọi thao tác lái để tới điểm đó thuộc môi trường.
 
-**Câu (b).** Ranh giới đặt ở giới hạn điều khiển tuyệt đối của tác tử: hành động là đại lượng tác tử đặt được tùy ý ở mỗi bước, còn mọi thứ tác tử không thay đổi được tùy ý thuộc môi trường (Định nghĩa 01.1; Sutton và Barto, 2018, §3.1, trang 50). Ranh giới đo giới hạn điều khiển, không đo hiểu biết: tác tử có thể biết rõ động lực học của xe mà xe vẫn thuộc môi trường. Trong giới hạn đó, mức được chọn phụ thuộc quyết định cần học: một tác tử chọn lộ trình đặt hành động ở mức 4, một tác tử điều khiển bàn đạp và vô lăng đặt hành động ở mức 1.
+**Câu (b).** Ranh giới đặt ở giới hạn điều khiển tuyệt đối của tác tử: hành động là đại lượng tác tử đặt được tùy ý ở mỗi bước, còn mọi thứ tác tử không thay đổi được tùy ý thuộc môi trường (Định nghĩa 01.2; Sutton và Barto, 2018, §3.1, trang 50). Ranh giới đo giới hạn điều khiển, không đo hiểu biết: tác tử có thể biết rõ động lực học của xe mà xe vẫn thuộc môi trường. Trong giới hạn đó, mức được chọn phụ thuộc quyết định cần học: một tác tử chọn lộ trình đặt hành động ở mức 4, một tác tử điều khiển bàn đạp và vô lăng đặt hành động ở mức 1.
 
 **Câu (c).** Không có mức đúng duy nhất. Theo Sutton và Barto (2018, §3.1, trang 50), ranh giới được xác định khi người mô hình hóa chọn trạng thái, hành động và phần thưởng, tức chọn bài toán quyết định cần giải. Trong một hệ phức tạp, nhiều tác tử có thể hoạt động cùng lúc, mỗi tác tử một ranh giới, và quyết định của tác tử cấp cao là một phần trạng thái của tác tử cấp thấp. Ví dụ: tác tử ở mức 4 chọn điểm đến, còn tác tử ở mức 1 nhận điểm đến đó như một phần trạng thái và điều khiển bàn đạp, vô lăng. Lựa chọn này vẫn bị ràng buộc bởi câu (b): hành động phải nằm trong giới hạn điều khiển tuyệt đối của tác tử, và cơ chế tính phần thưởng luôn ở phía môi trường.
 
