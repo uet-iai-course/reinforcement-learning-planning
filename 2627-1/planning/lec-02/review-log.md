@@ -3929,3 +3929,124 @@ Người viết G3 sửa.
   Kết quả khớp lời giải.
 - **02.23:** $v'=v-\Phi$ khớp `so-lieu.md`.
 - Kết luận: **chấp nhận**. Commit G3.
+
+### Storyboard (G4)
+
+Người viết bàn giao lúc 00:03. Điều phối viên chấp nhận để chấm. Bản bàn giao:
+- 70 trang (trần 72), chia theo mạch 10/8/11/9/13/7…; tổng 120 phút.
+- Trung vị 30, không trang nào vượt trần.
+- Lệch dàn ý ghi ở mục 7 của storyboard.
+
+Điều phối viên đã chốt:
+- Bài tổng hợp 02.21 dời về cuối mạch 6, theo TB32.
+- Gymnasium coi là đã kiểm.
+
+Bản đóng băng: `scratchpad/lec02/frozen/storyboard-v1.md`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 00:06 | cổng NT storyboard (chỉ đọc) | general-purpose | opus | high | `scratchpad/lec02/ra/cong-nt-v1.md` |
+| 00:06 | chấm storyboard vòng 1: toàn bài và mạch 1–7 | `run_review.sh` (MAXJ=3) → `codex_review.py --engine auto` | — | — | `nhan-xet-*-storyboard-*-vong1.md` |
+
+**Cổng NT, storyboard bản 1** (bàn giao 00:15): **không qua**. 0 chặn bàn giao; 2 nghiêm trọng; 10 trung bình.
+- Nghiêm trọng N1, `3-02`: định nghĩa tính Markov thiếu các yếu tố NT31.
+- Nghiêm trọng N2, chép nguyên văn: `1-05` (DUPNOTE); `3-06`, `6-01` (NOTECOPY).
+- Mật độ, số liệu, NT-RL-18 và vị trí bài 02.21 đều đạt.
+Kết luận: **yêu cầu sửa**. Gửi người viết storyboard cùng các nhận xét của vòng chấm 1, sau khi vòng chấm xong; không sửa tệp trong lúc người chấm còn đọc.
+
+**Chấm storyboard vòng 1** (toàn bài và mạch 1–5; mạch 6–7 còn chạy):
+
+| Phần | Điểm |
+|---|---|
+| Toàn bài | 7,5–8 |
+| Mạch 1 | 7,5–8 |
+| Mạch 2 | 7,0–8 |
+| Mạch 3 | 7,5–8 |
+| Mạch 4 | 7,0–8 |
+| Mạch 5 | 7,0–8 |
+
+Tiêu chí thấp nhất: Mạch dẫn dắt, 7,0–7,5.
+
+Câu hỏi cho tác giả: điều phối viên tự chốt, ghi ở `scratchpad/lec02/quyet-dinh-sb-v1.md`. Năm luật mới thêm vào `tools/courses/rl-plan/luat-co-dinh.md`:
+- mệnh đề có nhiều câu tính là một phần tử;
+- bài khái niệm không có thuật toán giữ bảng tổng kết ba cột;
+- trang "So sánh" hoặc "Tổng kết" có hình vẫn dùng trần 60;
+- được nêu giới hạn cụ thể, nhưng không nêu tên bài sau;
+- phản ví dụ dựng trên ví dụ chung được chấp nhận.
+
+Kết luận: **yêu cầu sửa**. Người viết storyboard sửa mạch 1–5 và phần chung, gộp cả cổng NT.
+
+**Chấm storyboard vòng 1, mạch 6–7:** mạch 6 được 7,0–8; mạch 7 được 7,0–8 (tiêu chí Tổng kết). Câu hỏi cho tác giả, điều phối viên tự chốt:
+- Hình ở `6-11` là tùy chọn.
+- Trình tự theo NT-RL-14.
+- Sơ đồ neo ở Tổng kết được ghi nhãn.
+- Bảng tổng kết được bốn cột nếu vẫn trong trần 60.
+- Câu nêu giới hạn không nêu tên bài sau.
+
+Kết luận: **yêu cầu sửa**, gửi người viết storyboard sau khi xong mạch 1–5.
+
+**Storyboard bản 2** (bàn giao 01:00):
+- 71 trang, trung vị 30, không trang nào vượt trần.
+- Đã áp cổng NT (N1, N2) và các điểm trừ vòng 1 của cả 7 mạch.
+- Mạch 6 thêm trang `6-08` (ví dụ tổng co lại, có số, đặt trước mệnh đề).
+- Mạch 7 giữ bảng ba cột; giới hạn ghi ở `7-02`.
+
+Liên kết "Trùng trang chiếu" của 02.21 (`#/6/13`, `#/6/14`) để G6 sửa theo deck. Kết luận: **chấp nhận để chấm vòng 2**.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 01:01 | chấm storyboard vòng 2, toàn bài + mạch 1–7 (`--prev` vòng 1) | `run_review.sh` (MAXJ=3) | — | — | `nhan-xet-*-storyboard-*-vong2.md` |
+| 01:01 | cổng NT kiểm lại (tiếp tục) | general-purpose | opus | high | `ra/cong-nt-v2.md` |
+| 01:01 | G5b người vẽ hình deck (tiếp tục) | general-purpose | opus | high | `img/lec-02/` |
+
+**Cổng NT kiểm lại bản 2:** **không qua**. N1, N2 và 10 mục trung bình của vòng trước đã sửa. Còn mở:
+- 1 lỗi nghiêm trọng: `6-05` viết "thứ tự đổi" mà không kèm điều kiện $c>12{,}5$.
+- 1 lỗi trung bình: `7-02` dùng nhãn "Giới hạn:", không có trong danh sách được phép.
+- 8 lỗi nhẹ.
+
+Mật độ đạt: 12 trang đúng bằng trần. Hai lỗi chưa sửa ngay; chúng sẽ vào lượt sửa sau vòng chấm 2, để không đổi bản đang chấm.
+
+**G5b, hình deck** (bàn giao 01:10): 23 hình, gồm 11 hình mới và 12 bản `-slide`; 3 hình có lớp hiện dần. Chữ nhỏ nhất ≥ 16 px; người vẽ đã tự xem ảnh. Điều phối viên chốt: phần thưởng luôn tô màu `\tA`, sửa hai hình. Kết luận: **chấp nhận**, kèm sửa màu.
+
+**Chấm storyboard vòng 2** (mạch 7 còn chạy). Điểm từng phần: toàn bài 8,0–8,5; mạch 1 8,0–8,5; mạch 2 8,0–8,5; mạch 3 8,0–8,5; mạch 4 8,0–8,5; mạch 5 8,5; mạch 6 8,0–9. So với vòng 1, điểm tăng khoảng 0,5–1. Điều phối viên tự chốt các câu hỏi cho tác giả: `scratchpad/lec02/quyet-dinh-sb-v2.md`. Kết luận: **yêu cầu sửa**, ra bản 3.
+
+**Chấm vòng 2, mạch 7:** 8,0–8,5. **Toàn bài:** PLATEAU: yes, đứng điểm lần thứ nhất, nên đổi chiến lược. Chiến lược mới: chuỗi giới hạn → nhu cầu giữa các mạch, mỗi mắt xích nêu bằng số trên xe đua; chuỗi này ghi thành nhãn trên sơ đồ neo ở `1-04` và `7-01`.
+
+Hai câu hỏi cho tác giả ở mạch 7, điều phối viên đã chốt:
+- Không viết "cụm danh từ:" như một nhãn.
+- Ô kết quả ghi "$v_\pi$, $q_\pi$ xác định và hữu hạn".
+
+Bản 3 của mạch 1–6 do người viết bàn giao lúc 01:40: 71 trang, trung vị 30, kèm 21 lệnh sửa hình. Kết luận: **chấp nhận**. Năm hình phải tách nhãn thì trung vị mới giữ được ở 30.
+
+**Storyboard bản 3** (bàn giao 01:44): 71 trang, trung vị 30. Riêng `3-04` lên 48, nằm trong trần 50 của trang ý tưởng chứng minh. Mạch 7 đã sửa. Chuỗi năm giới hạn đã nêu giống nhau ở cuối mạch trước, đầu mạch sau và trên nhãn sơ đồ neo; có 22 lệnh sửa hình. Kết luận: **chấp nhận để chấm vòng 3**.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 01:45 | chấm storyboard vòng 3, toàn bài + mạch 1–7 (`--prev` vòng 2) | `run_review.sh` (MAXJ=3) | — | — | `nhan-xet-*-storyboard-*-vong3.md` |
+| 01:46 | người vẽ hình áp 22 lệnh sửa hình (tiếp tục) | general-purpose | opus | high | `img/lec-02/` |
+
+**Hình deck, lượt 2** (bàn giao 01:58): đã áp đủ 22 lệnh sửa hình. Nhãn dài ở sáu hình đã tách, giảm từ 59 âm tiết xuống 0. Nhãn mũi tên ở `1-04` và `7-01` giống hệt nhau. Chữ nhỏ nhất ≥ 16 px.
+
+Điều phối viên đồng ý cả ba chỗ người vẽ hình tự chốt:
+- `2-01`: bỏ nhãn trùng.
+- `4-07`: mũi tên ghi số thật.
+- `5-03`: màu #2E7D32 cho $S_2=\mathrm M$; ô ¼+¼ ở `5-04` dùng cùng màu. Đã ghi vào brief của người dựng deck.
+
+Kết luận: **chấp nhận**.
+
+**Chấm storyboard vòng 3:**
+
+| Phần | Điểm |
+|---|---|
+| toàn bài | 8,5–9 |
+| mạch 1 | 8,5 |
+| mạch 2 | 8,0–8,5 |
+| mạch 3 | 8,0–8,5 |
+| mạch 4 | 8,0–8,5 |
+| mạch 5 | 8,5–9 |
+| mạch 6 | 8,5–9 |
+| mạch 7 | 8,0–9 |
+
+Cả 8 phần báo PLATEAU: yes. Toàn bài đứng điểm lần hai; mạch 1–7 đứng điểm lần đầu.
+
+Quyết định của điều phối viên: làm bản 4 bằng một lượt gọn cuối, rồi chuyển sang G5, không mở vòng 4. Chiến lược đổi cho các mạch (hình thay chữ trên trang thật) áp ở G5. Câu hỏi cho tác giả đã chốt ở `scratchpad/lec02/quyet-dinh-sb-v3.md`. Điểm còn thiếu ghi vào de-xuat-tac-gia.
