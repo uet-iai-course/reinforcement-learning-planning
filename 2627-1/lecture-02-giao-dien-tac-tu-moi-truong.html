@@ -1,623 +1,877 @@
 <!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<html lang="vi" data-lecture="02"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Bài 02: Giao diện tác tử–môi trường</title>
-<link rel="stylesheet" href="revealjs/dist/reset.css"/>
-<link rel="stylesheet" href="revealjs/dist/reveal.css"/>
-<link rel="stylesheet" href="revealjs/dist/theme/white.css"/>
-<link rel="stylesheet" href="plugin/highlight/monokai.css"/>
-<link rel="stylesheet" href="lecture-style.css"/>
-<link rel="stylesheet" href="lecture-course.css"/>
+<link rel="stylesheet" href="revealjs/dist/reset.css"/><link rel="stylesheet" href="revealjs/dist/reveal.css"/><link rel="stylesheet" href="revealjs/dist/theme/white.css"/><link rel="stylesheet" href="plugin/highlight/monokai.css"/><link rel="stylesheet" href="lecture-style.css"/><link rel="stylesheet" href="lecture-course.css"/>
 </head>
 <body><div class="reveal lecture-deck"><div class="slides">
-<section>
-<section data-slide-id="L02-01-01">
-<h1>Giao diện tác tử–môi trường</h1>
+
+<!-- Mạch 1: Mở đầu -->
+<section id="mach-1" data-mach="mo-dau">
+<section data-slide-id="L02-1-01" data-buoc="bia">
 <h3>Học tăng cường · Bài 02</h3>
-<div class="box">Thông tin tác tử có và lợi tức (return) kỳ vọng nó cực đại quyết định hành vi tác tử.</div>
-<p>Năm học 2026–2027, học kỳ 1</p>
+<h1>Giao diện tác tử–môi trường</h1>
+<p class="thesis"><strong>Trạng thái đủ để dự báo và lợi tức hữu hạn cho mỗi chính sách một giá trị.</strong></p>
 <p>Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội</p>
-<aside class="notes"><p>Ở Bài 01, chính sách và giá trị được định nghĩa trên lịch sử quan sát, và lợi tức là tổng phần thưởng không chiết khấu của một lượt hữu hạn. Hai định nghĩa đó đúng cho mọi môi trường, nhưng đối số dài thêm sau mỗi bước. Thông tin tác tử có được đặc tả bằng trạng thái, quan sát và biểu diễn, cùng điều kiện Markov. Lợi tức kỳ vọng được đặc tả bằng lợi tức chiết khấu và hàm giá trị. Cùng chính sách và hàm động lực, các thành phần này dựng nên quá trình quyết định Markov ở Bài 03.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 1–27; Sutton và Barto (2018), §3.1–3.5.</p></aside>
+<p>Năm học 2026–2027, học kỳ 1</p>
+<aside class="notes"><p>Bài 01 tính giá trị trên ván cờ, nơi người chơi thấy cả bàn và ván luôn dừng. Bài này mô tả một tương tác thiếu cả hai điều đó. Luận điểm nêu hai điều kiện để mỗi chính sách có một giá trị: thông tin hiện tại đủ để dự báo, và lợi tức là một số hữu hạn. Điều kiện thứ ba, phần thưởng đúng ý người thiết kế, quyết định giá trị có đo đúng điều cần đo hay không.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, phần mở chương.</p></aside>
 </section>
-<section data-slide-id="L02-01-06">
+
+<section data-slide-id="L02-1-02" data-buoc="tien-quyet">
 <h2>Tiên quyết và quy ước</h2>
-<p><strong>Nhắc lại:</strong> tác tử (agent) chọn $A_t$; môi trường (environment) trả phần thưởng (reward) $R_{t+1}$ và quan sát $O_{t+1}$ (Bài 01).</p>
-<p><strong>Nhắc lại:</strong> lượt (episode) kết thúc tại $T$; lợi tức $G_t=R_{t+1}+G_{t+1}$, $G_T=0$ (Bài 01).</p>
-<p><strong>Nhắc lại:</strong> chính sách $\pi(\cdot\mid h)$, giá trị $v_\pi(h)$ trên lịch sử $h$ (Bài 01).</p>
-<p><strong>Ký hiệu:</strong> $t=0,1,\dots$; $\mathcal A$ gồm Bắc, Đông, Nam, Tây; ô (cột, hàng) từ $0$; $\mathbb E_\pi$ lấy theo $\pi$ và môi trường.</p>
-<aside class="notes"><p>Ba dòng nhắc lại lấy từ ghi chú Bài 01: vòng tương tác (Định nghĩa 01.2), lượt và lợi tức không chiết khấu, chính sách và giá trị trên lịch sử quan sát. Xác suất có điều kiện $\Pr(E\mid F)=\Pr(E\cap F)/\Pr(F)$ với $\Pr(F)&gt;0$ và kỳ vọng của biến rời rạc được dùng trong mọi định nghĩa về sau.</p><p>$R_{t+1}$ là phần thưởng của chuyển từ $t$ sang $t+1$, nhận sau $A_t$. Tọa độ ghi (cột, hàng), hàng tăng xuống: ô $(0,2)$ ở cột $0$, hàng $2$. Kỳ vọng mang chỉ số $\pi$ vì lợi tức ngẫu nhiên do hai nguồn: hành động rút theo $\pi$ và chuyển của môi trường.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 25–26 (mê cung $8\times8$).</p></aside>
+<p><strong>Nhắc lại:</strong> lợi tức $G_t=R_{t+1}+\dots+R_T$, lượt dừng ở bước $T$; giá trị là kỳ vọng của nó.</p>
+<p><strong>Nhắc lại:</strong> dùng khi lấy trung bình, khi cộng mãi:</p>
+<div>$$\mathbb E[X+Y]=\mathbb E[X]+\mathbb E[Y],\qquad \sum_{k=0}^{\infty}\gamma^k=\frac{1}{1-\gamma}\ \ (0\le\gamma\lt 1)$$</div>
+<p><strong>Ký hiệu:</strong> chữ hoa là biến ngẫu nhiên.</p>
+<aside class="notes"><p>Lợi tức và giá trị là hai khái niệm của Bài 01 mà bài này mở rộng. Chuỗi hình học dùng khi lượt không dừng: tổng có vô hạn số hạng, và trọng số giảm theo cấp số nhân cho một số hữu hạn. Tính tuyến tính của kỳ vọng cho phép tính giá trị bằng cách lấy kỳ vọng từng số hạng. Chẳng hạn $S_t$ là trạng thái ngẫu nhiên ở bước $t$, còn $s$ là một trạng thái cụ thể.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, mục Kiến thức chuẩn bị.</p></aside>
 </section>
-<section data-slide-id="L02-01-03">
+
+<section data-slide-id="L02-1-03" data-buoc="muc-tieu">
 <h2>Mục tiêu học tập</h2>
+<p>Sau bài này, sinh viên có thể:</p>
 <ol>
-<li>Ghi mẫu chuyển đúng chỉ số $t$, $t+1$; tách phần tác tử và môi trường (Bài tập 02.1, 02.9, 02.14).</li>
-<li>Phân biệt trạng thái, quan sát, biểu diễn; kiểm tra, sửa tính Markov (02.2, 02.3, 02.11).</li>
-<li>Viết chính sách xác định, ngẫu nhiên trên biểu diễn; tính xác suất dãy hành động (02.4, 02.13, 02.20).</li>
-<li>Tính lợi tức chiết khấu, giá trị $v_\pi(s)$; đọc hàm động lực; giải thích trọng số hình học (02.5–02.7, 02.10, 02.12, 02.15–02.22).</li>
-<li>Tìm ngưỡng chi phí đổi hành vi tối ưu; nêu giả thiết khi phần thưởng mỗi bước đổi dấu (02.8, 02.10, 02.21–02.24).</li>
+<li class="fragment">Đặc tả tương tác, phân biệt kết thúc với cắt lượt.</li>
+<li class="fragment">Kiểm tra tính Markov, viết hàm động lực.</li>
+<li class="fragment">Tính lợi tức chiết khấu, giải thích vai trò của $\gamma$.</li>
+<li class="fragment">Tính giá trị, phân biệt dự đoán với điều khiển.</li>
+<li class="fragment">Phát hiện thưởng lệch, sửa thưởng giữ thứ tự.</li>
 </ol>
-<aside class="notes"><p>Mục tiêu 1 đo bằng mẫu chuyển (transition) $(O_t,A_t,R_{t+1},O_{t+1})$ ghi đúng chỉ số. Mục tiêu 2 đo bằng việc phân loại trạng thái (state), quan sát (observation), biểu diễn (representation) và kiểm tra tính Markov (Markov property). Mục tiêu 3 đo bằng chính sách xác định (deterministic policy), ngẫu nhiên (stochastic policy) và tích xác suất của một dãy hành động. Mục tiêu 4 đo bằng lợi tức chiết khấu, giá trị trạng thái và hàm động lực (dynamics function). Mục tiêu 5 đo bằng ngưỡng chi phí trên mê cung đích–hố.</p><p>Bài tập theo mục tiêu. Mục tiêu 1: ghi chú 02.1, 02.9; tệp bài tập 02.14. Mục tiêu 2: ghi chú 02.2, 02.3, 02.11. Mục tiêu 3: ghi chú 02.4, 02.13; tệp bài tập 02.20. Mục tiêu 4: ghi chú 02.5–02.7, 02.10, 02.12; tệp bài tập 02.15–02.22. Mục tiêu 5: ghi chú 02.8, 02.10; tệp bài tập 02.21–02.24.</p></aside>
+<aside class="notes"><p>Năm năng lực đi theo năm phần nội dung: ghi một tương tác và tách hai cách một lượt dừng; kiểm tra một biểu diễn có đủ để dự báo không và viết luật của môi trường thành bảng, từ đó suy ra xác suất chuyển và phần thưởng kỳ vọng; gộp phần thưởng thành một số và nói vì sao cần $\gamma\lt 1$; tính kỳ vọng của số đó dưới một chính sách cố định, phân biệt việc tính với việc chọn chính sách; nhận ra khi phần thưởng đo sai điều người thiết kế muốn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, mục Mục tiêu học tập (dòng 2 gộp mục tiêu 2 và 3).</p></aside>
 </section>
-<section data-slide-id="L02-01-04">
+
+<section data-slide-id="L02-1-04" data-buoc="noi-dung" class="compact">
 <h2>Nội dung</h2>
+<img class="figure short-l" src="img/lec-02/chapter-structure-slide.svg" width="1000" alt="Sơ đồ của bài: sáu ô trong bốn khối nối bằng năm mũi tên. Khối 1: Bài toán, mô tả tương tác. Khối 2: Mẫu chuyển, việc ghi từng bước; Tính Markov, việc đủ để dự báo. Khối 3: Lợi tức, việc tổng hữu hạn; Giá trị, việc lấy kỳ vọng. Khối 4: Phần thưởng đúng ý, việc thưởng đúng ý. Nhãn giới hạn trên năm mũi tên: có thể không dừng; quan sát thiếu; tổng có thể vô hạn; lợi tức ngẫu nhiên; thưởng có thể lệch."/>
+<div class="grid2">
 <ol>
-<li>Mở đầu</li>
-<li>Vòng tương tác và tín hiệu thưởng</li>
-<li>Thông tin khả dụng và tính Markov</li>
-<li>Quy tắc chọn hành động</li>
-<li>Lợi tức, hàm giá trị và hàm động lực</li>
-<li>Thiết kế phần thưởng</li>
-<li>Tổng kết và chuyển tiếp</li>
+<li><a href="#/1">Mở đầu</a></li>
+<li><a href="#/2">Mẫu chuyển và ranh giới tác tử–môi trường</a></li>
+<li><a href="#/3">Tính Markov và quá trình quyết định Markov hữu hạn</a></li>
 </ol>
-<aside class="notes"><p>Các kết quả xếp thành một chuỗi: thứ tự tín hiệu của một bước cho dữ liệu; dữ liệu đó cho biểu diễn và điều kiện Markov; biểu diễn là đầu vào của chính sách; chính sách cùng động lực môi trường cho kỳ vọng của lợi tức, tức hàm giá trị; lợi tức không chiết khấu dự báo hành vi khi phần thưởng thay đổi. Hàm động lực tách phần dự báo một bước khỏi đánh giá dài hạn. Đọc trước: Sutton và Barto (2018), §3.1–3.5.</p></aside>
+<ol start="4">
+<li><a href="#/4">Lợi tức chiết khấu</a></li>
+<li><a href="#/5">Chính sách, giá trị trạng thái và giá trị hành động</a></li>
+<li><a href="#/6">Thiết kế phần thưởng</a></li>
+<li><a href="#/7">Tổng kết</a></li>
+</ol>
+</div>
+<aside class="notes"><p>Sơ đồ có sáu ô, mỗi ô một phần nội dung; nhãn việc dưới mỗi ô là kế hoạch trả lời câu hỏi trung tâm. Nhãn trên mũi tên là giới hạn mà ô trước để lại: lượt có thể không dừng, nên ghi từng bước; quan sát có thể thiếu, nên hỏi khi nào biểu diễn đủ để dự báo; tổng phần thưởng có thể vô hạn, nên chiết khấu; lợi tức là ngẫu nhiên, nên lấy kỳ vọng dưới một chính sách; phần thưởng có thể lệch, nên hỏi nó có đúng ý người thiết kế không.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §1, hình bốn khối.</p></aside>
 </section>
-<section data-slide-id="L02-01-02">
+
+<section data-slide-id="L02-1-05" data-buoc="bai-toan" data-bai-toan="1">
+<h2>Bài toán: mô tả tương tác để mỗi cách hành động có một giá trị</h2>
+<p>Giá trị dùng để so các cách hành động.</p>
+<table class="calc">
+<thead><tr><th></th><th>Tic-tac-toe</th><th>Cần</th><th>Thiếu thì</th></tr></thead>
+<tbody>
+<tr><td>Thấy</td><td>cả bàn</td><td>đủ dự báo bước sau</td><td>một cái thấy, hai tương lai</td></tr>
+<tr><td>Dừng</td><td>≤ 9 nước</td><td>tổng hữu hạn</td><td>tổng vô hạn</td></tr>
+</tbody>
+</table>
+<aside class="notes"><p>Ở Bài 01, X thấy cả bàn cờ nên giá trị ghi theo thế cờ, và ván dừng sau tối đa chín nước nên tổng phần thưởng có hữu hạn số hạng. Cột cuối nói điều gì hỏng khi thiếu: một quan sát ứng với hai tương lai thì giá trị theo quan sát không xác định; tổng vô hạn thì giá trị không là một số. Xe đua phá cả hai. Người lái có thể chỉ thấy một đèn báo. Lái chậm ở mọi bước thì xe nhận 1 mỗi bước, sau $n$ bước tổng là $n$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §1 và §1.1.</p></aside>
+</section>
+
+<section data-slide-id="L02-1-06" data-buoc="vi-du" data-bai-toan="1">
+<h2>Ví dụ: xe đua ba trạng thái</h2>
+<p>Lái nhanh được 2 thay vì 1, nhưng có thể sang Nóng.</p>
+<img class="figure" src="img/lec-02/racing-mdp-slide.svg" width="836" alt="Đồ thị chuyển của xe đua: ba nút Mát (M), Nóng (N), Quá nhiệt (Q); Q viền đôi, là trạng thái kết thúc, không có cạnh ra; mũi tên bắt đầu vào Mát. Nhãn cạnh: hành động · xác suất · thưởng; chậm nét liền, nhanh nét đứt. Từ Mát: chậm · 1 · +1 về Mát, tô đậm, ghi +1 mỗi bước; nhanh · ½ · +2 ở lại Mát; nhanh · ½ · +2 sang Nóng. Từ Nóng: chậm · ½ · +1 về Mát; chậm · ½ · +1 ở lại Nóng; nhanh · 1 · −10 sang Quá nhiệt. Đèn tắt ở Mát và Nóng, sáng ở Quá nhiệt; thẻ Thấy và Dừng."/>
+<p>Cùng đèn tắt, lái nhanh: $+2$ ở Mát, $-10$ ở Nóng.</p>
+<p class="source-note">Theo CS188, UC Berkeley (Klein, Abbeel).</p>
+<aside class="notes"><p>Mỗi cạnh ghi hành động, xác suất và phần thưởng theo hộp chú giải. Lái nhanh cho 2 thay vì 1, nhưng từ Mát đưa xe sang Nóng với xác suất một nửa, và từ Nóng lái nhanh chắc chắn làm xe quá nhiệt, nhận $-10$. Đèn tắt ở cả Mát và Nóng, chỉ sáng ở Quá nhiệt: người chỉ nhìn đèn không phân biệt được Mát với Nóng. Vòng chậm ở Mát cho 1 mỗi bước và không bao giờ dừng. Quá nhiệt không có cạnh ra vì lượt kết thúc ở đó. Mọi lượt bắt đầu ở Mát.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.1.</p></aside>
+</section>
+
+<section data-slide-id="L02-1-07" data-buoc="ung-dung" data-bai-toan="1">
+<h2>Ứng dụng: quản lý tồn kho</h2>
+<p>Tồn kho (Szepesvári, 2010): kiểm Thấy và Dừng như xe đua.</p>
+<img class="figure" src="img/lec-02/inventory-day.svg" width="1180" alt="Bài toán tồn kho, một ngày là một bước: tồn tối nay, đặt hàng, hàng về buổi sáng, nhu cầu ngẫu nhiên, tồn tối mai; mũi tên nét đứt đi tiếp sang ngày sau. Nhánh thưởng (màu phần thưởng) dẫn tới ô doanh thu − chi phí. Thẻ Thấy dưới ô tồn tối nay; thẻ Dừng dưới mũi tên sang ngày sau."/>
+<p>Thấy: hàng tồn, đủ dự báo, vì nhu cầu mỗi ngày độc lập.</p>
+<aside class="notes"><p>Mỗi tối người quản lý đặt hàng cho ngày mai, hàng về buổi sáng, nhu cầu trong ngày ngẫu nhiên, độc lập giữa các ngày và cùng phân phối. Chi phí gồm chi phí đặt hàng và chi phí giữ hàng tồn. Vì nhu cầu độc lập, lượng hàng tối mai chỉ phụ thuộc lượng hàng tối nay, lượng đặt và nhu cầu ngày mai: điều kiện thấy đủ được giữ. Bài toán không có ngày cuối, nên quỹ đạo nào cũng vô hạn: điều kiện dừng bị phá như ở xe đua.</p><p class="note-source"><strong>Nguồn:</strong> Szepesvári (2010), <em>Algorithms for Reinforcement Learning</em>, §2.2, Ví dụ 1; ghi chú bài giảng Bài 02, §1.2.</p></aside>
+</section>
+
+<section data-slide-id="L02-1-08" data-buoc="ung-dung" data-bai-toan="1">
+<h2>Ứng dụng: môi trường mô phỏng Gymnasium</h2>
+<p>Gymnasium 1.4.0: mỗi bước trả quan sát, thưởng và hai cờ dừng.</p>
+<img class="figure" src="img/lec-02/gym-step.svg" width="1048" alt="Lời gọi step(a) vào hộp môi trường của Gymnasium, trả bốn đầu ra: quan sát, phần thưởng, terminated, truncated. Cạnh mỗi đầu ra là ô tương ứng của xe đua: đèn báo; 1, 2, −10; vào Q; giới hạn 100 bước. Thẻ Thấy ở quan sát; ngoặc ôm terminated và truncated ghi Dừng. Góc phải phác CartPole, cắt sau 500 bước."/>
+<p><strong>Lưu ý:</strong> sau <code>truncated</code> thưởng vẫn còn, sau <code>terminated</code> thì hết.</p>
+<aside class="notes"><p>Trong Gymnasium, hàm <code>step</code> còn trả một từ điển thông tin phụ. Cờ <code>terminated</code> bật khi môi trường vào trạng thái kết thúc; cờ <code>truncated</code> bật khi chương trình dừng lượt vì lý do ngoài luật của môi trường, thường là giới hạn số bước. CartPole-v1 là bài toán giữ thăng bằng cây sào trên xe đẩy: hành động là đẩy trái hay phải, phần thưởng 1 mỗi bước, lượt bị cắt sau 500 bước. Hai cờ ứng với hai cách dừng: kết thúc và cắt lượt.</p><p class="note-source"><strong>Nguồn:</strong> tài liệu Gymnasium 1.4.0 (Farama Foundation), mục <code>Env.step</code> và trang CartPole; ghi chú bài giảng Bài 02, §1.2.</p></aside>
+</section>
+
+<section data-slide-id="L02-1-09" data-buoc="van-de">
 <h2>Vấn đề trung tâm</h2>
-<div class="box"><strong>Nhu cầu:</strong> tiêu chí so sánh hai cách đi trên mê cung $8\times8$.</div>
-<div class="grid2"><img class="figure" src="img/lec-02/source-maze.svg" alt="Mê cung tám hàng tám cột của bài giảng gốc; tường tô đậm, ô đi được để trắng. Tác tử bắt đầu tại ô (0,2) ở mép trái; đích G nằm ngoài lưới bên phải ô (7,6), ghi tọa độ (8,6)."/>
-<ol start="2">
-<li>Phần thưởng sau $A_t$ là $R_{t+1}$.</li>
-<li>Tọa độ: đầy đủ, Markov; mã bốn ô kề: một phần.</li>
-<li>Chính sách xác định trên mã có thể kẹt.</li>
-<li>Nếu Markov: hàm giá trị đánh giá, hàm động lực dự báo.</li>
-<li>Đích–hố, không chiết khấu: phạt mỗi bước trên $2{,}5$, chọn hố.</li>
-</ol></div>
-<aside class="notes"><p>Mê cung $8\times8$ có 27 ô đi được; lối ra duy nhất là cạnh phải của ô $(7,6)$. Nhiều ô là ngõ cụt, nên giá trị của một bước phụ thuộc các bước sau nó. Dòng cuối dùng mê cung thứ hai, mê cung đích–hố, có thêm một hố kết thúc lượt và thưởng $+10$ ở đích.</p><p>Phần thưởng sinh sau hành động. Với bản đồ cố định, tọa độ vừa đọc lại được vị trí vừa có tính Markov; mã bốn ô kề gộp năm ô thành một mã, và khi hai ô cùng mã cần hai hướng khác nhau, chính sách xác định trên mã kẹt lại. Với trạng thái Markov, chính sách cố định và kỳ vọng hữu hạn, hàm giá trị đánh giá ô. Trên mê cung đích–hố không chiết khấu, tác tử tối ưu chọn hố khi chi phí mỗi bước vượt $2{,}5$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 25–26.</p></aside>
+<div class="box"><p><strong>Câu hỏi:</strong> Một tương tác cần được mô tả thế nào để mỗi cách hành động có một giá trị xác định?</p></div>
+<aside class="notes"><p>Xe đua, kho hàng và thư viện mô phỏng có chung một khuôn: trạng thái, hành động, phần thưởng, bước kế. Câu trả lời đi qua năm phần. Phần 2 ghi mỗi bước với chỉ số thống nhất. Phần 3 nêu khi nào thông tin hiện tại đủ để dự báo và viết luật thành bảng. Phần 4 gộp dãy phần thưởng thành một số hữu hạn. Phần 5 lấy kỳ vọng dưới một chính sách cố định. Phần 6 xét phần thưởng có đo đúng điều người thiết kế muốn không.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, phần mở chương.</p></aside>
 </section>
-</section>
-<section>
-<section data-slide-id="L02-02-00" id="mach-2" class="strand-title">
-<div class="strand-title-body">
-<h2><span class="strand-number">2.</span>Vòng tương tác và tín hiệu thưởng</h2>
-<p class="strand-lead">Muốn ghi chuỗi quyết định thành dữ liệu, phải cố định thứ tự quan sát, hành động, phần thưởng.</p>
-<p class="strand-keys">Ranh giới · Mẫu chuyển · Chỉ số thời gian · Giả thuyết phần thưởng · Phần thưởng trễ</p>
+
+<section data-slide-id="L02-1-10" data-buoc="cau-hoi" class="compact">
+<h2>Câu hỏi: khi nào xe đua chạy mãi</h2>
+<div class="grid2 fig-left">
+<div class="box"><p><strong>Câu hỏi:</strong> Cách lái nào chắc chắn chạy mãi?</p></div>
+<p>(A) luôn nhanh · (B) luôn chậm · (C) chỉ chậm ở Nóng</p>
 </div>
-<aside class="notes"><p>Vòng tương tác của Bài 01 chưa gắn chỉ số cho các tín hiệu. Trên mê cung $8\times8$, ranh giới tác tử–môi trường được cố định, một bước được ghi thành mẫu chuyển $(O_t,A_t,R_{t+1},O_{t+1})$, và phần thưởng $-1$ mỗi bước được đọc qua giả thuyết phần thưởng. Chỉ số thời gian thu được dùng cho lịch sử ở mạch 3 và cho lợi tức ở mạch 5.</p></aside>
+<figure class="trace-stack">
+<img src="img/lec-02/racing-question-base.svg" alt="Đồ thị chuyển của xe đua: Mát, Nóng, Quá nhiệt; cạnh chậm (nét liền) và nhanh (nét đứt); chỉ cạnh nhanh từ Nóng dẫn vào Quá nhiệt."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-02/racing-question-l1.svg" alt="Lớp lời giải: các cạnh chậm tô xanh, ghi chậm: không vào Q; cạnh nhanh từ Nóng tô đỏ, ghi lối duy nhất vào Q."/>
+</figure>
+<div class="grid2">
+<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> (B), (C).</p>
+<p class="fragment">$1+1+\cdots$ không dừng: ghi từng bước.</p>
+</div>
+<aside class="notes"><p>Lượt dừng chỉ khi xe vào Quá nhiệt, và cạnh duy nhất vào Quá nhiệt là lái nhanh ở Nóng. Luôn chậm không bao giờ dùng cạnh đó; nhanh ở Mát, chậm ở Nóng cũng vậy. Luôn nhanh thì sớm muộn xe sang Nóng rồi quá nhiệt, nên lượt dừng chắc chắn. Phương án (A) bắt hiểu nhầm "thưởng lớn mỗi bước thì tổng lớn vô hạn". Với luôn chậm, tổng phần thưởng sau $n$ bước là $n$, không dừng ở một số nào.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §1, Ví dụ 02.1.</p></aside>
 </section>
-<section data-slide-id="L02-02-01">
+</section>
+
+<!-- Mạch 2: Mẫu chuyển và ranh giới tác tử–môi trường -->
+<section data-mach="khai-niem" data-bai-toan="1">
+<section data-slide-id="L02-2-00" id="mach-2" class="strand-title" data-buoc="tieu-de-mach">
+<div class="strand-title-body">
+<h2><span class="strand-number">2.</span>Mẫu chuyển và ranh giới tác tử–môi trường</h2>
+<p class="strand-keys">ranh giới · mẫu chuyển · quỹ đạo · theo lượt và tiếp diễn · kết thúc và cắt lượt</p>
+</div>
+<aside class="notes"><p>Đồ thị chuyển cho luật của xe đua nhưng chưa ghi thứ tự các đại lượng trong một bước. Kiến thức của phần: ranh giới giữa tác tử và môi trường, một bước thành một bộ bốn có chỉ số thống nhất, các bộ nối thành quỹ đạo, hai loại nhiệm vụ, và hai cách một lượt dừng. Trên sơ đồ của bài, phần này thuộc khối 2.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §2.</p></aside>
+</section>
+
+<section data-slide-id="L02-2-01" data-buoc="vi-du">
+<h2>Một bước tương tác của xe đua</h2>
+<p>Luôn chậm: tổng $1+1+\cdots$ không dừng ở số nào, không có cuối ván để chấm, nên ghi từng bước.</p>
+<img class="figure" src="img/lec-02/agent-environment-loop-slide.svg" width="825" alt="Một bước tương tác của xe đua. Hộp Tác tử: người lái; hộp Môi trường: xe, đường, trạng thái hiện tại Mát. Mũi tên từ tác tử sang môi trường: hành động nhanh, nhãn tác tử chọn. Mũi tên về có thân chung ghi phần thưởng 2, nhãn môi trường trả, rồi tách hai nhánh: nhánh đậm sang Nóng, xác suất ½; nhánh mờ ở lại Mát, xác suất ½. Dải thời gian bên dưới: vạch t ghi trạng thái và hành động; vạch t + 1 ghi phần thưởng và trạng thái kế."/>
+<p>Phần thưởng và trạng thái kế đến sau hành động.</p>
+<aside class="notes"><p>Muốn nói người lái thấy gì và lượt dừng khi nào, trước hết phải ghi từng bước theo cùng một chỉ số. Ở bước đầu của một lượt, xe ở Mát và người lái chọn nhanh. Môi trường trả phần thưởng 2 và, với xác suất một nửa, đưa xe sang Nóng. Dải thời gian dưới vòng cho thấy phần thưởng và trạng thái mới cùng nằm ở vạch $t+1$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §2.1.</p></aside>
+</section>
+
+<section data-slide-id="L02-2-03" data-buoc="khac">
 <h2>Ranh giới tác tử–môi trường</h2>
-<div class="grid2"><img class="figure" src="img/lec-02/agent-environment-loop.svg" alt="Vòng tương tác: khối Tác tử gửi hành động A t sang khối Môi trường; khối Môi trường trả phần thưởng R t+1 và quan sát O t+1 về khối Tác tử."/><div>
-<p><strong>Nhắc lại:</strong> tác tử chỉ chọn $A_t$; mọi thứ nó không đổi được tùy ý thuộc môi trường (Bài 01).</p>
-<p><strong>Ví dụ.</strong> Mê cung: tác tử chọn hướng; bản đồ, luật gặp tường, phần thưởng $-1$ thuộc môi trường.</p>
-<p><strong>Ví dụ.</strong> Robot: bộ điều khiển là tác tử; động cơ, cảm biến thuộc môi trường.</p>
-</div></div>
-<aside class="notes"><p>Theo Định nghĩa 01.2, ranh giới đặt ở giới hạn quyền điều khiển của tác tử, không ở vỏ máy (Sutton và Barto, 2018, §3.1, trang 50). Tác tử có thể biết rõ luật gặp tường và quy tắc trừ $1$ mỗi bước, nhưng không đổi được chúng, nên chúng vẫn thuộc môi trường, kể cả cơ chế tính phần thưởng. Mũi tên trên của hình mang $A_t$ sang môi trường; mũi tên dưới mang $R_{t+1}$ và $O_{t+1}$ về tác tử. Vòng khép lại khi $O_{t+1}$ thành thông tin của bước $t+1$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 4, 10, 20.</p></aside>
+<p>Động cơ trong xe, nhưng người lái không đặt nhiệt được.</p>
+<img class="figure" src="img/lec-02/agent-boundary-slide.svg" width="836" alt="Ranh giới tác tử–môi trường: ba khung lồng nhau, đường đua ngoài cùng, xe gồm động cơ và đồng hồ nhiệt ở giữa, người lái trong cùng, viền nét đứt đậm ghi ranh giới. Ô luật thưởng (+1, +2, −10) nằm trong vùng đường đua, ngoài khung xe. Từ người lái tới ô luật thưởng: mũi tên biết: được; mũi tên gạch chéo sửa: không, kèm nhánh mờ nếu sửa được dẫn tới tự nâng thưởng. Mũi tên gạch chéo từ người lái tới động cơ ghi đặt nhiệt: không. Bên phải: môi trường gồm xe, đường đua, luật thưởng."/>
+<p><strong>Nhận xét.</strong> Thứ tác tử không sửa tùy ý được thuộc môi trường, kể cả luật thưởng đã biết.</p>
+<aside class="notes"><p>Hình một bước vừa cho thấy thành phần nào do bên nào sinh ra: tác tử chọn hành động, môi trường trả phần thưởng và trạng thái kế. Luật tính phần thưởng định nghĩa nhiệm vụ của tác tử, nên luôn thuộc môi trường; tác tử có thể biết toàn bộ luật mà không sửa được. Ranh giới thường gần tác tử hơn ranh giới thân thể: động cơ và đồng hồ nhiệt của xe thuộc môi trường. Nếu hành động là lực đạp ga, cơ chế biến lực thành tốc độ thuộc môi trường.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Nhận xét 02.2; Sutton và Barto (2018), §3.1.</p></aside>
 </section>
-<section data-slide-id="L02-02-02">
-<h2>Ví dụ: một bước Đông từ ô $(0,2)$</h2>
-<div class="grid2"><img class="figure" src="img/lec-02/source-maze.svg" alt="Mê cung tám hàng tám cột; tác tử tại ô (0,2) ở mép trái, ô (1,2) bên phải nó trống; đích G ngoài lưới bên phải ô (7,6)."/><div>
-<p>Mê cung $8\times8$, $-1$ mỗi bước; tường hoặc biên giữ tác tử đứng yên.</p>
-<p>Tại $t=0$: tác tử nhận tọa độ $(0,2)$, chọn Đông.</p>
-<p>Môi trường trả phần thưởng $-1$ và tọa độ mới $(1,2)$.</p>
-<p class="box">Một bước gồm quan sát, hành động, phần thưởng và quan sát mới.</p>
-</div></div>
-<aside class="notes"><p>Phản hồi của bước Đông thuộc về chuyển từ thời điểm $0$ sang thời điểm $1$: phần thưởng và tọa độ mới được sinh cùng lúc, sau khi hành động đã được chọn. Bước Tây đâm vào biên trái vẫn cho đủ hai phản hồi, chỉ có tọa độ mới trùng tọa độ cũ. Quan sát mô tả thông tin nhận được; phần thưởng chấm kết quả theo mục tiêu do người thiết kế đặt. Hai tín hiệu có vai trò khác nhau và được ghi thành hai thành phần riêng của một bước.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 25–26; ghi chú bài giảng, Ví dụ 02.2.</p></aside>
-</section>
-<section data-slide-id="L02-02-03">
+
+<section data-slide-id="L02-2-02" data-buoc="khac" class="compact">
 <h2>Mẫu chuyển</h2>
-<p><strong>Định nghĩa.</strong> Tại $t&lt;T$, tác tử có quan sát $O_t\in\mathcal O$, chọn hành động (action) $A_t\in\mathcal A$;</p>
-<p>môi trường trả $R_{t+1}\in\mathbb R$, $O_{t+1}\in\mathcal O$. Bộ bốn sau là <strong>mẫu chuyển</strong> (transition) (Định nghĩa 02.1):</p>
-<div class="math-large">$$(O_t,A_t,R_{t+1},O_{t+1}).$$</div>
-<img class="figure short" src="img/lec-02/interaction-timeline.svg" alt="Trục thời gian: quan sát O không, hành động A không do tác tử chọn, rồi môi trường trả R một và O một; tiếp theo A một, rồi R hai và O hai."/>
-<aside class="notes"><p>Chỉ số $t+1$ của phần thưởng nói rằng $R_{t+1}$ được sinh cùng $O_{t+1}$, sau khi $A_t$ đã được chọn, nên tác tử chưa biết $R_{t+1}$ khi chọn $A_t$. Viết $R_t$ cho phần thưởng của $A_t$ là lỗi thường gặp; nó làm lệch mọi tổng về sau một bước. Nếu sau bước này môi trường ở trạng thái kết thúc thì lượt kết thúc tại $T=t+1$, không còn hành động nào sau $T$. $\mathcal O$ là tập các quan sát có thể nhận. Ví dụ: bước Đông từ $(0,2)$ cho $O_0=(0,2)$, $A_0$ là Đông, $R_1=-1$, $O_1=(1,2)$. Định nghĩa không đòi quan sát là tọa độ; ở mạch 3, quan sát là mã bốn ô kề.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 14–15; Sutton và Barto (2018), §3.1.</p></aside>
+<p><strong>Trực quan.</strong> Chọn $A_t$ khi chưa biết $\tA{R_{t+1}}$.</p>
+<p><strong>Định nghĩa.</strong> Mẫu chuyển (transition): bộ của một bước</p>
+<div>$$(\underbrace{S_t}_{(1)},\ \underbrace{A_t}_{(2)},\ \underbrace{\tA{R_{t+1}}}_{(3)},\ \underbrace{S_{t+1}}_{(4)})$$</div>
+<p class="formula-legend"><span class="legend-item">(1) trạng thái</span> · <span class="legend-item">(2) hành động</span> · <span class="legend-item">(3) phần thưởng</span> · <span class="legend-item">(4) trạng thái kế</span></p>
+<img class="figure short" src="img/lec-02/transition-tuple.svg" width="760" alt="Bốn ô S_t = M, A_t = nh, R_{t+1} = 2, S_{t+1} = N của bước đầu của xe; ngoặc dưới hai ô đầu: t, tác tử biết, chọn; ngoặc dưới hai ô sau: t + 1, môi trường trả."/>
+<aside class="notes"><p>Trạng thái $S_t$ thuộc tập trạng thái không kết thúc $\mathcal S$; hành động thuộc tập hành động hợp lệ $\mathcal A(S_t)$; phần thưởng thuộc tập hữu hạn $\mathcal R$; trạng thái kế thuộc $\mathcal S^+$, gồm thêm trạng thái kết thúc. Phần thưởng mang chỉ số $t+1$ vì tác tử chọn hành động khi phần thưởng của bước đó chưa có. Khi tác tử không thấy trạng thái, dữ liệu nó ghi là $(O_t,A_t,R_{t+1},O_{t+1})$, còn mẫu chuyển vẫn là cách môi trường vận hành.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.1; Sutton và Barto (2018), §3.1.</p></aside>
 </section>
-<section data-slide-id="L02-02-08">
-<h2>Mẫu chuyển trong thư viện Gymnasium</h2>
-<p>Hàm <code>env.step(a)</code> cài đặt một bước:</p>
-<p>nhận $A_t$; trả $O_{t+1},R_{t+1}$ và hai cờ.</p>
-<p><code>terminated</code>: môi trường vào trạng thái kết thúc.</p>
-<p><code>truncated</code>: lượt bị cắt, như Lunar Lander của Bài 05 cắt sau $1\,000$ bước.</p>
-<p class="box">Lượt bị cắt chưa tới trạng thái kết thúc; lợi tức của lượt chưa được quan sát trọn.</p>
-<aside class="notes"><p>Gymnasium là thư viện môi trường dùng trong các bài thực hành từ Bài 04. Mỗi lời gọi <code>env.step(a)</code> sinh đúng một mẫu chuyển theo Định nghĩa 02.1: hành động đi vào, quan sát mới và phần thưởng đi ra. Hai cờ phân biệt kết thúc thật của môi trường với việc cắt lượt: Lunar Lander (Bài 05–06) cắt ở bước $1\,000$, Flappy Bird (Bài 07) cắt khi chim qua $50$ ống. Phần lợi tức sau điểm cắt không có trong dữ liệu. Nếu trạng thái không chứa thời gian còn lại, việc cắt theo giới hạn thời gian làm mất tính Markov, nên điểm cắt không được coi là trạng thái kết thúc.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Mục 1.2, đoạn "Trong thực hành".</p></aside>
-</section>
-<section data-slide-id="L02-02-07">
-<h2>Bài tập: mẫu chuyển tại ô $(6,1)$</h2>
-<p><strong>Câu hỏi:</strong> quan sát là tọa độ; tại $t=7$ tác tử ở $(6,1)$; $(6,2)$ trống, $(7,1)$ là tường.</p>
-<p>(a) Chọn Nam: ghi $(O_7,A_7,R_8,O_8)$. (b) Chọn Đông: ghi lại mẫu chuyển.</p>
-<p>(c) Giải thích chỉ số $8$ của phần thưởng ở (a).</p>
-<p class="fragment"><strong>Lời giải:</strong> (a) $O_7=(6,1)$, $A_7$ là Nam, $R_8=-1$, $O_8=(6,2)$.</p>
-<p class="fragment">(b) $A_7$ là Đông, $R_8=-1$, $O_8=(6,1)$: đứng yên. (c) Chuyển từ $t=7$ sang $t=8$.</p>
-<aside class="notes"><p>Câu (a) và (c) dùng chỉ số $t+1$ của phần thưởng; câu (b) dùng luật đâm tường (Bài tập 02.1 của ghi chú). Gợi ý: phần thưởng của chuyển từ $t$ sang $t+1$ mang chỉ số $t+1$; đi vào tường thì đứng yên nhưng vẫn nhận phần thưởng. Tác tử ở $(6,1)$ tại $t=7$ vì đường 16 bước đi qua $(0,2)$, $(1,2)$, $(1,1)$, $(2,1)$, $(3,1)$, $(4,1)$, $(5,1)$ trước đó; $R_7$ là phần thưởng của bước Đông từ $(5,1)$. Hai mẫu chuyển ở (a) và (b) chỉ khác nhau ở hành động và quan sát sau; phần thưởng giống nhau.</p></aside>
-</section>
-<section data-slide-id="L02-02-04">
-<h2>Tín hiệu học</h2>
-<p><strong>Nhu cầu:</strong> đọc thành phần $R_{t+1}$ của mẫu chuyển.</p>
-<table><thead><tr><th>Khung học</th><th>Tín hiệu</th><th>Thời điểm nhận</th></tr></thead><tbody><tr><td>Có giám sát</td><td>Nhãn đúng cho mỗi mẫu</td><td>Có sẵn khi học</td></tr><tr><td>Không giám sát</td><td>Không có nhãn</td><td>—</td></tr><tr><td>Tăng cường</td><td>Phần thưởng mỗi bước</td><td>Sau hành động</td></tr></tbody></table>
-<div class="box"><strong>Nhắc lại:</strong> phần thưởng chấm chuyển vừa xảy ra, không chỉ ra hành động đúng (Bài 01).</div>
-<aside class="notes"><p>Học có giám sát (supervised learning) dùng nhãn mục tiêu gắn với từng mẫu; học không giám sát (unsupervised learning) tìm cấu trúc khi không có nhãn; trong học tăng cường, phần thưởng đến qua tương tác (Định nghĩa 01.5). Trên mê cung, phần thưởng $-1$ sau bước Đông không cho biết Bắc, Nam hay Tây có tốt hơn, vì mọi bước đều nhận $-1$. Hành động còn thay đổi vị trí, nên dữ liệu tác tử gặp về sau phụ thuộc chính các lựa chọn của nó và không độc lập cùng phân phối.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 7–8; Bài tập tuần 2 (2025–2026), bài 1.</p></aside>
-</section>
-<section data-slide-id="L02-02-05">
-<h2>Giả thuyết phần thưởng</h2>
-<p><strong>Nhắc lại:</strong> giả thuyết phần thưởng (reward hypothesis), Bài 01:</p>
-<div class="box">Mục tiêu là cực đại kỳ vọng của tổng phần thưởng.</div>
-<p><strong>Ví dụ.</strong> Mê cung $8\times8$ với $-1$ mỗi bước:</p>
-<p>đường 16 bước: tổng $-16$; vòng vào ngõ cụt $(4,2)$: 18 bước, tổng $-18$.</p>
-<p><strong>Diễn giải:</strong> tổng lớn nhất khi tới $\mathrm G$ bằng ít bước nhất, do cách gán phần thưởng.</p>
-<aside class="notes"><p>Giả thuyết phát biểu rằng mọi mục tiêu mô tả được bằng việc làm lớn nhất kỳ vọng của tổng phần thưởng (Nhận xét 01.10); đây là một giả thuyết mô hình hóa. Kỳ vọng tính đến yếu tố ngẫu nhiên của chính sách và môi trường. Với $-1$ mỗi bước, tổng của một đường hữu hạn bằng âm số bước, nên cực đại tổng phần thưởng trùng với tới đích nhanh nhất. Sự trùng khớp đó do người thiết kế phần thưởng tạo ra; mạch 6 xét một cách gán làm hai điều này tách nhau.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 9, 25–26; ghi chú bài giảng, Ví dụ 02.3.</p></aside>
-</section>
-<section data-slide-id="L02-02-06">
-<h2>Phần thưởng trễ</h2>
-<img class="figure" src="img/lec-02/delayed-feedback.svg" alt="Một quỹ đạo ba bước của trò chơi: các quan sát O0, O1, O2, O3 nối bằng ba mũi tên ghi A0 và R1 bằng 0, A1 và R2 bằng 0, A2 và R3 bằng cộng 1, dẫn tới quan sát kết thúc O3. Chú thích: kết quả cuối liên quan tới cả chuỗi hành động."/>
-<p><strong>Ví dụ.</strong> Ván cờ: phần thưởng $0$ ở nước chưa kết thúc, $+1$ khi thắng.</p>
-<p>Phần thưởng khác $0$ gắn với nước cuối; kết quả của ván phụ thuộc cả $A_0,A_1,A_2$.</p>
-<aside class="notes"><p>Phần thưởng trễ (delayed reward) là trường hợp phần thưởng khác $0$ chỉ đến sau nhiều bước, trong khi kết quả phụ thuộc cả các hành động trước đó; cách gán là của Ví dụ 01.8, thua nhận $-1$ và hòa nhận $0$. Trên mê cung, phần thưởng đến ngay sau mỗi bước, nhưng cái giá của bước Nam tại $(4,1)$ chỉ hiện ra khi cộng cả hai bước thừa, đi và về. Với cả hai cách gán, đánh giá một hành động cần cả chuỗi phần thưởng sau nó; mạch 5 quy chuỗi đó về một số.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 7–8, 11.</p></aside>
-</section>
-</section>
-<section>
-<section data-slide-id="L02-03-00" id="mach-3" class="strand-title">
-<div class="strand-title-body">
-<h2><span class="strand-number">3.</span>Thông tin khả dụng và tính Markov</h2>
-<p class="strand-lead">Muốn biết dữ liệu nào đủ để chọn hướng và dự báo, phải tách trạng thái, quan sát, biểu diễn.</p>
-<p class="strand-keys">Trạng thái · Quan sát · Biểu diễn · Lịch sử và quỹ đạo · Tính Markov</p>
+
+<section data-slide-id="L02-2-04" data-buoc="vi-du">
+<h2>Ví dụ: một quỹ đạo của xe đua</h2>
+<div class="grid2">
+<table class="calc trace">
+<thead><tr><th>$t$</th><th>$S_t$</th><th>$A_t$</th><th>$\tA{R_{t+1}}$</th><th>$S_{t+1}$</th><th>xác suất chuyển</th></tr></thead>
+<tbody>
+<tr class="trace-step fragment" data-fragment-index="1"><td>$0$</td><td>$\mathrm M$</td><td>$\mathrm{nh}$</td><td>$\tA 2$</td><td>$\mathrm N$</td><td>$\tfrac12$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="2"><td>$1$</td><td>$\mathrm N$</td><td>$\mathrm{ch}$</td><td>$\tA 1$</td><td>$\mathrm M$</td><td>$\tfrac12$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td>$2$</td><td>$\mathrm M$</td><td>$\mathrm{nh}$</td><td>$\tA 2$</td><td>$\mathrm N$</td><td>$\tfrac12$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="4"><td>$3$</td><td>$\mathrm N$</td><td>$\mathrm{nh}$</td><td>$\tA{-10}$</td><td>$\mathrm Q$</td><td>$1$</td></tr>
+</tbody>
+</table>
+<img class="figure short-l" src="img/lec-02/trajectory-graph.svg" width="440" alt="Quỹ đạo mẫu trên đồ thị M, N, Q: số tròn 0 và 2 trên cạnh nhanh M sang N, xác suất ½; số 1 trên cạnh chậm N về M, xác suất ½; số 3 trên cạnh nhanh N vào Q, xác suất 1."/>
 </div>
-<aside class="notes"><p>Mẫu chuyển ghi quan sát là tọa độ, tức toàn bộ thông tin về vị trí. Khi cảm biến yếu hơn, điều môi trường ở, điều tác tử nhận và điều tác tử dùng để quyết định tách thành ba đối tượng. Lịch sử trạng thái cho phép hỏi khi nào trạng thái hiện tại đủ để dự báo bước kế tiếp. Biểu diễn $X_t$ là đầu vào của chính sách ở mạch 4; tính Markov là giả thiết của hàm giá trị và hàm động lực ở mạch 5.</p></aside>
+<p>Quỹ đạo (trajectory): dãy mẫu chuyển nối tiếp:</p>
+<div>$$S_0,\ A_0,\ \tA{R_1},\ S_1,\ A_1,\ \tA{R_2},\ \dots,\ S_T=\mathrm Q,\qquad T=4$$</div>
+<p class="fragment" data-fragment-index="5">Từ M, biết dãy hành động: mỗi bước theo cạnh, nhân lại: $\tfrac12\cdot\tfrac12\cdot\tfrac12\cdot1=\tfrac18$.</p>
+<aside class="notes"><p>Mỗi dòng là một mẫu chuyển; trạng thái kế của dòng này là trạng thái đầu của dòng sau. Cột cuối là xác suất của chuyển khi biết trạng thái và hành động, đọc từ đồ thị. Với dãy hành động đã cho, môi trường sinh đúng dãy trạng thái này với xác suất bằng tích bốn số; câu này chưa nói gì về xác suất người lái chọn các hành động đó. $T=4$ là bước đầu tiên xe ở trạng thái kết thúc.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.2, Định nghĩa 02.3.</p></aside>
 </section>
-<section data-slide-id="L02-03-02">
-<h2>Ví dụ: cảm biến bốn ô kề tại ô $(2,1)$</h2>
-<p><strong>Nhu cầu:</strong> xác định dữ liệu tác tử có khi cảm biến chỉ báo bốn ô kề.</p>
-<img class="figure" src="img/lec-02/state-observation-representation.svg" alt="Sơ đồ ba khối. Trạng thái: mê cung cố định với vị trí tác tử (2,1). Bốn ô kề: vùng cảm biến thấy, Bắc và Nam là tường, Đông và Tây trống. Quan sát: bộ mã (1,0,1,0) theo thứ tự Bắc, Đông, Nam, Tây, với 1 là bước giữ tác tử đứng yên và 0 là bước sang ô khác. Mũi tên từ quan sát xuống biểu diễn do tác tử tính."/>
-<p>Tại $(2,1)$ và tại $(3,1)$: cùng quan sát $(1,0,1,0)$, theo thứ tự Bắc, Đông, Nam, Tây.</p>
-<aside class="notes"><p>Quan sát $O_t$ là bộ mã cảm biến trả về, $O_t\in\{0,1\}^4$. Tại $(2,1)$: Bắc $(2,0)$ tường, Đông $(3,1)$ trống, Nam $(2,2)$ tường, Tây $(1,1)$ trống. Tại $(3,1)$: Bắc $(3,0)$ tường, Đông $(4,1)$ trống, Nam $(3,2)$ tường, Tây $(2,1)$ trống. Chữ số $1$ dùng cho mọi hướng làm tác tử đứng yên, gồm tường và biên; bước Đông từ $(7,6)$ vào $\mathrm G$ có mã $0$. Thông tin mất ở mũi tên từ vị trí sang mã: từ mã $(1,0,1,0)$ không biết tác tử ở cột $2$ hay cột $3$. Biểu diễn là thứ tác tử tự tính từ các mã đã nhận.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 16, 25–26; ghi chú bài giảng, Ví dụ 02.4.</p></aside>
+
+<section data-slide-id="L02-2-06" data-buoc="khac">
+<h2>Nhiệm vụ theo lượt và nhiệm vụ tiếp diễn</h2>
+<p>Quỹ đạo mẫu dừng; luôn chậm thì không.</p>
+<p><strong>Định nghĩa.</strong> Nhiệm vụ theo lượt (episodic task): mọi chính sách, lượt kết thúc chắc chắn.</p>
+<p>Còn lại: tiếp diễn (continuing task).</p>
+<img class="figure short-l" src="img/lec-02/episodic-continuing.svg" width="1000" alt="Ba quỹ đạo xe đua: luôn nhanh dừng chắc chắn ở Q; luôn chậm và chậm ở Nóng chạy mãi; ngoặc: xe đua là nhiệm vụ tiếp diễn. Dòng dưới: Tic-tac-toe, mọi cách chơi hết sau tối đa 9 nước, dừng chắc chắn, nhiệm vụ theo lượt."/>
+<aside class="notes"><p>"Kết thúc chắc chắn" nghĩa là quỹ đạo kết thúc với xác suất 1. Tic-tac-toe là nhiệm vụ theo lượt vì X đi nhiều nhất năm nước, dù X đi thế nào. Xe đua có trạng thái kết thúc nhưng vẫn là nhiệm vụ tiếp diễn: chỉ cần một chính sách, luôn chậm, không bao giờ vào Quá nhiệt. Quỹ đạo mẫu dừng ở $T=4$ không mâu thuẫn với điều này, vì định nghĩa xét mọi chính sách. Bài toán tồn kho không có trạng thái kết thúc, quỹ đạo nào cũng vô hạn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.3; Sutton và Barto (2018), §3.3–3.4.</p></aside>
 </section>
-<section data-slide-id="L02-03-11">
-<h2>Trạng thái, quan sát và biểu diễn</h2>
-<table><thead><tr><th>Đối tượng</th><th>Ý nghĩa</th><th>Trên mê cung</th></tr></thead><tbody><tr><td>Trạng thái (state) $S_t$</td><td>biến mô tả môi trường, do người mô hình chọn</td><td>ô hiện tại</td></tr><tr><td>Quan sát (observation) $O_t$</td><td>thông tin tác tử nhận</td><td>mã bốn ô kề</td></tr><tr><td>Biểu diễn (representation) $X_t$</td><td>dữ liệu tác tử dùng để chọn</td><td>mã, có thể kèm mã trước</td></tr></tbody></table>
-<p><strong>Lưu ý:</strong> $X_t$ là đối tượng mới so với Bài 01.</p>
-<aside class="notes"><p>Định nghĩa 01.3 gọi trạng thái là cấu hình mà luật chuyển dùng tới. Từ Bài 02, trạng thái là biến do người mô hình chọn, có thể chứa ít thông tin hơn cấu hình. Đối tượng thứ ba là dữ liệu tác tử tự tính ra từ những gì đã nhận để đưa vào quy tắc chọn hành động. Biểu diễn thuộc tác tử, trạng thái thuộc môi trường. Khi tác tử nhận tọa độ và dùng luôn tọa độ, $X_t=O_t=S_t$. Nhầm lẫn thường gặp là coi mã hiện tại là trạng thái chỉ vì đó là tất cả những gì tác tử nhận ở một bước; làm vậy gộp $(2,1)$ với $(3,1)$, trong khi bước Đông từ hai ô này cho hai mã kế tiếp khác nhau, $(1,0,1,0)$ và $(1,0,0,0)$.</p></aside>
+
+<section data-slide-id="L02-2-05" data-buoc="khac">
+<h2>Kết thúc và cắt lượt</h2>
+<p>Chạy mãi: phải cắt.</p>
+<img class="figure" src="img/lec-02/termination-truncation-slide.svg" width="893" alt="Hai cách dừng của xe đua. Dòng trên, kết thúc: M, N, M, N ở bước 0 đến 3 với phần thưởng +2, +1, +2, −10, rồi Q ở t = 4; bên phải: kết thúc, hết phần thưởng, cờ terminated. Dòng dưới, cắt lượt: xe ở N tại t = 100, chương trình dừng, cờ truncated; sau vạch dừng là đoạn nét đứt mờ ghi thưởng vẫn có. Quy ước Bài 01 coi bước 100 là kết thúc, đặt thưởng thành 0, bị đánh dấu ✗."/>
+<p><strong>Định nghĩa.</strong> Cắt lượt (truncation): dừng khi chưa kết thúc.</p>
+<p><strong>Lưu ý:</strong> đua đúng 100 bước: thêm bước còn lại vào trạng thái, thành kết thúc.</p>
+<aside class="notes"><p>Dòng trên: xe vào Quá nhiệt ở bước 4, môi trường không còn bước nào, cờ <code>terminated</code> của Gymnasium bật. Dòng dưới: chương trình dừng ở bước 100 đặt trước, xe vẫn chạy được, phần sau chỉ không được quan sát, cờ <code>truncated</code> bật. Coi bước 100 là kết thúc tức là đặt mọi phần thưởng sau đó bằng 0. Bài 01 gọi việc dừng sau $L$ hành động là cắt lượt và tính nó là một cách kết thúc; từ bài này hai khái niệm được tách. Robot dọn dãy bốn ô của Bài 01 dừng sau $L=5$ hành động; nếu trạng thái ghi cả số hành động còn lại, luật của môi trường kết thúc lượt khi số đó bằng 0, và cắt lượt trở thành kết thúc.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.3 và hình kèm.</p></aside>
 </section>
-<section data-slide-id="L02-03-12">
-<h2>Biểu diễn từ thông tin khả dụng</h2>
-<p><strong>Định nghĩa.</strong> Biểu diễn là giá trị hàm $f_t$ do người thiết kế chọn, trên dữ liệu trước $A_t$:</p>
-<div class="math-large">$$X_t=f_t\bigl(O_{0:t},A_{0:t-1},R_{1:t}\bigr)\in\mathcal X.$$</div>
-<p>$O_{0:t}=(O_0,\dots,O_t)$; hai dãy sau rỗng khi $t=0$ (Định nghĩa 02.2).</p>
-<p>Chỉ quan sát hiện tại: $X_t=\phi(O_t)$, $\phi$ không đổi theo $t$, như mã bốn ô kề.</p>
-<p>Cửa sổ $m=2$: $X_t=(O_t,A_{t-1},O_{t-1})$. Toàn bộ dữ liệu: kích thước tăng theo $t$.</p>
-<aside class="notes"><p>Công thức đọc là: biểu diễn tại $t$ chỉ dùng các quan sát tới $t$, các hành động tới $t-1$ và các phần thưởng tới $t$; $A_t$ và mọi tín hiệu sau nó chưa tồn tại khi tính $X_t$. Hàm $f_t:\mathcal O^{t+1}\times\mathcal A^t\times\mathbb R^t\to\mathcal X$ là tất định. Với cửa sổ, quy ước $X_0=(O_0,\varnothing,\varnothing)$. Nhiều biểu diễn được cập nhật đệ quy, $X_t=u(X_{t-1},A_{t-1},R_t,O_t)$, cách mà các mạng hồi quy dùng (Sutton và Barto, 2018, §17.3). Trường hợp toàn bộ dữ liệu chính là lịch sử quan sát của Bài 01.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 14–16, 21.</p></aside>
-</section>
-<section data-slide-id="L02-03-13">
-<h2>Ví dụ: ba bước đầu trên mê cung $8\times8$</h2>
-<p><strong>Nhu cầu:</strong> đặt tên cho quá khứ để hỏi nó có giúp dự báo.</p>
-<p>Từ $(0,2)$ đi Đông, Bắc, Đông; mỗi bước $-1$:</p>
-<p>$(0,2)$, Đông, $-1$, $(1,2)$, Bắc, $-1$, $(1,1)$, Đông, $-1$, $(2,1)$.</p>
-<p>Tác tử chỉ có mã $(1,0,1,1),(0,1,0,0),(1,0,0,1),(1,0,1,0)$, hành động đã chọn, phần thưởng.</p>
-<p><strong>Diễn giải:</strong> dãy ô ghi quá khứ của môi trường, $10$ thành phần.</p>
-<aside class="notes"><p>Dãy ghi quá khứ của môi trường bằng ô thay cho quan sát; mỗi bước thêm ba thành phần, nên ba bước cho $3\cdot3+1=10$ thành phần. Mã tại $(0,2)$ là $(1,0,1,1)$ vì ô phía Tây nằm ngoài lưới và hai ô Bắc, Nam là tường. Tại $t=3$ tác tử ở $(2,1)$ với mã trước $(1,0,0,1)$; tại $t=4$ nó ở $(3,1)$ với mã trước $(1,0,1,0)$. Hai ô có cùng quan sát nhưng cửa sổ $(O_t,A_{t-1},O_{t-1})$ khác nhau; dọc đường 16 bước, biểu diễn có nhớ này tách $(2,1)$ khỏi $(3,1)$, điều được dùng lại ở hai ô cùng mã của mạch 4.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Ví dụ 02.5, Tình huống 02.2.</p></aside>
-</section>
-<section data-slide-id="L02-03-09">
-<h2>Lịch sử trạng thái và quỹ đạo</h2>
-<p><strong>Định nghĩa.</strong> Lịch sử (history) trạng thái tới $t$ là dãy sau (Định nghĩa 02.3):</p>
-<div class="math-large">$$H_t=(S_0,A_0,R_1,S_1,\dots,A_{t-1},R_t,S_t),\qquad H_0=(S_0).$$</div>
-<p>Quỹ đạo (trajectory) của lượt kết thúc tại $T&lt;\infty$ là $\tau=H_T$.</p>
-<p><strong>Ví dụ.</strong> Dãy ba bước đầu là $H_3$, gồm $10$ thành phần.</p>
-<p><strong>Lưu ý:</strong> với $O_t=S_t$, $H_t$ là lịch sử quan sát của Bài 01.</p>
-<aside class="notes"><p>Từ đây, $H_t$ chỉ lịch sử trạng thái, dùng để phát biểu tính Markov của môi trường. Khi cảm biến không đọc được vị trí, tác tử không có $H_t$, chỉ có dữ liệu khả dụng $(O_{0:t},A_{0:t-1},R_{1:t})$ của hàm biểu diễn, như dãy mã trong ví dụ ba bước. Lịch sử kết thúc ở trạng thái hiện tại, trước khi chọn hành động tiếp theo. Quỹ đạo là toàn bộ một lượt hữu hạn và trùng quỹ đạo của Bài 01; một tương tác không kết thúc không có quỹ đạo theo nghĩa này, chỉ có các $H_t$ hữu hạn.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 14–16.</p></aside>
-</section>
-<section data-slide-id="L02-03-06">
-<h2>Quan sát đầy đủ và một phần</h2>
-<img class="figure short" src="img/lec-02/full-partial-observation.svg" alt="Hai cột so sánh. Cột trái, quan sát tọa độ: vị trí (2,1) cho quan sát (2,1), vị trí (3,1) cho quan sát (3,1). Cột phải, cảm biến bốn ô kề: cả hai vị trí cho cùng một quan sát, Bắc và Nam là tường, Đông và Tây trống."/>
-<p><strong>Nhận xét.</strong> Quan sát đầy đủ (full observability): có $g$ với $S_t=g(O_t)$ ở mọi $t$ (Nhận xét 02.4).</p>
-<p>Quan sát một phần (partial observability): có quan sát ứng với hai trạng thái khác nhau có thể xảy ra.</p>
-<p>Mã $(1,0,1,0)$ ứng với đúng năm ô: $(2,1),(3,1),(5,1),(2,6),(7,6)$.</p>
-<aside class="notes"><p>Ghi chú Bài 01 gọi tác tử là quan sát đầy đủ khi $O_t=S_t$, trường hợp $g$ là hàm đồng nhất. Ở cột trái của hình, hai vị trí cho hai quan sát nên $g$ tồn tại; ở cột phải, hai mũi tên gặp nhau tại một quan sát. Cấu hình đầy đủ của môi trường luôn có tính Markov. Quan sát đầy đủ một trạng thái Markov dẫn tới quá trình quyết định Markov ở Bài 03; quan sát một phần dẫn tới quá trình quyết định Markov quan sát một phần (partially observable Markov decision process, POMDP), trong đó tác tử tự xây dựng biểu diễn (bài giảng gốc, trang 18–19).</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 18–19, 27.</p></aside>
-</section>
-<section data-slide-id="L02-03-08">
-<h2>Bài tập: mã bốn ô kề</h2>
-<p><strong>Câu hỏi:</strong> mã (Bắc, Đông, Nam, Tây), $1$ khi bước giữ tác tử đứng yên.</p>
-<p>(a) Tính mã tại $(1,2)$ và tại $(6,3)$.</p>
-<p>(b) Phân loại hai cách quan sát, tọa độ và mã bốn ô kề.</p>
-<p class="fragment"><strong>Lời giải:</strong> (a) $(1,2)$: $(0,1,0,0)$; $(6,3)$: $(0,1,1,0)$.</p>
-<p class="fragment">(b) Tọa độ: đầy đủ, $g$ đồng nhất. Mã: một phần, vì $(2,1),(3,1)$ cùng mã.</p>
-<aside class="notes"><p>Câu (a) đọc mã từ bản đồ; câu (b) áp tiêu chuẩn có hàm $g$ với $S_t=g(O_t)$ (Bài tập 02.2 của ghi chú). Gợi ý: hàng $1$ trống từ cột $1$ tới cột $6$; hàng $2$ trống tại các cột $0,1,4,6$; hàng $3$ trống tại các cột $1,2,5,6$; hàng $4$ trống tại các cột $2,3,5$. Tại $(1,2)$: Bắc $(1,1)$ trống, Đông $(2,2)$ tường, Nam $(1,3)$ trống, Tây $(0,2)$ trống. Tại $(6,3)$: Bắc $(6,2)$ trống, Đông $(7,3)$ tường, Nam $(6,4)$ tường, Tây $(5,3)$ trống. Kiểm tra: ô $(1,2)$ có ba hướng mã $0$, khớp ba ô nó nối tới.</p></aside>
-</section>
-<section data-slide-id="L02-03-14">
-<h2>Ví dụ: mê cung có chìa khóa</h2>
-<p><strong>Nhu cầu:</strong> biết khi nào trạng thái hiện tại đủ để dự báo bước kế tiếp.</p>
-<p>Chìa khóa ở ngõ cụt $(4,2)$, bit $k=1$ khi đã nhặt; lối $(7,6)\to\mathrm G$ chỉ mở khi $k=1$.</p>
-<p>$h$: đứng yên hai lần tại $(0,2)$, rồi theo đường 16 bước; $h'$: theo đường đó, rẽ vào $(4,2)$ rồi về.</p>
-<p>Cả hai tới $(7,6)$ tại $t=17$. Với $a$ là bước Đông:</p>
-<div class="math-large">$$\begin{aligned}\Pr(S_{18}=\mathrm G\mid H_{17}=h,A_{17}=a)&amp;=0,\\ \Pr(S_{18}=\mathrm G\mid H_{17}=h',A_{17}=a)&amp;=1.\end{aligned}$$</div>
-<aside class="notes"><p>Trạng thái được chọn là tọa độ ô. Tác tử chọn hướng ngẫu nhiên, mỗi hướng với xác suất dương, nên mọi lịch sử hữu hạn hợp lệ có xác suất dương. Lịch sử $h$ đi Tây hai lần tại $(0,2)$, đâm biên, rồi tới $(7,6)$ sau $15$ bước nữa: $t=2+15=17$. Lịch sử $h'$ thêm hai bước Nam, Bắc tại $(4,1)$ nên cũng tới $(7,6)$ tại $t=17$, và đã có chìa khóa. Cùng ô, cùng hành động, nhưng hai dự báo khác nhau. Trong mê cung gốc không có chìa khóa, cùng ô và cùng hướng luôn cho cùng ô kế tiếp và phần thưởng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Ví dụ 02.6; bài giảng gốc (2025–2026), trang 17.</p></aside>
-</section>
-<section data-slide-id="L02-03-04">
-<h2>Tính Markov</h2>
-<p><strong>Định nghĩa.</strong> Trạng thái có tính Markov (Markov property) nếu với mọi $t,h,a,s',r$, $h$ kết thúc tại $s$:</p>
-<div class="math-large">$$\begin{aligned}&amp;\Pr(S_{t+1}=s',R_{t+1}=r\mid H_t=h,A_t=a)\\&amp;\quad=\Pr(S_{t+1}=s',R_{t+1}=r\mid S_t=s,A_t=a).\end{aligned}$$</div>
-<p><strong>Giả thiết:</strong> tập đếm được; $\Pr(H_t=h,A_t=a)&gt;0$; đúng với mọi chính sách (Định nghĩa 02.5).</p>
-<p><strong>Lưu ý:</strong> tính Markov thuộc biến chọn làm trạng thái; tọa độ thiếu bit $k$, còn (ô, $k$) thỏa.</p>
-<aside class="notes"><p>Vế trái dự báo cặp trạng thái kế tiếp và phần thưởng khi biết toàn bộ quá khứ; vế phải chỉ dùng trạng thái cuối và hành động hiện tại. Với tọa độ trong mê cung có chìa khóa, lấy $t=17$, $s=(7,6)$, $a$ là Đông, $s'=\mathrm G$, $r=-1$: vế trái bằng $0$ với $h$ và $1$ với $h'$. Với trạng thái (ô, $k$), $k=1$ khi đã có chìa khóa, dự báo chỉ phụ thuộc ô và $k$. Tác tử đọc lại được tọa độ, tức quan sát đầy đủ tọa độ, nhưng tọa độ thiếu bit $k$ nên không có tính Markov. Đòi đẳng thức với mọi chính sách để vế phải không phụ thuộc cách tác tử chọn. Định nghĩa áp cho mọi dãy được chọn làm trạng thái, kể cả biểu diễn $X_t$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 17; Sutton và Barto (2018), §3.1.</p></aside>
-</section>
-<section data-slide-id="L02-03-10">
-<h2>Mở rộng trạng thái bằng lịch sử</h2>
-<p><strong>Mệnh đề.</strong> Với các tập đếm được, dãy $\tilde S_t=H_t$ luôn có tính Markov (Mệnh đề 02.6).</p>
-<p><strong>Chứng minh.</strong> Biết $\tilde S_t=H_t$ là biết toàn bộ lịch sử của dãy $\tilde S$.</p>
-<p><strong>Ý nghĩa:</strong> luôn đạt được tính Markov, với giá là $3t+1$ thành phần.</p>
-<p><strong>Nhận xét.</strong> Cửa sổ $m\le11$ tọa độ gần nhất không tách $h$ khỏi $h'$ của mê cung có chìa khóa.</p>
-<aside class="notes"><p>Mỗi $H_j$ với $j\le t$ là đoạn đầu của $H_t$, nên hai vế của điều kiện Markov cho dãy mới là cùng một xác suất có điều kiện. Chứng minh không dùng gì về môi trường. Trong mê cung có chìa khóa, trạng thái (ô, $k$) chỉ thêm một bit. Vì số thành phần thay đổi theo $t$, phương pháp dạng bảng của Bài 04–06 không dùng trực tiếp được lịch sử. Cửa sổ $m$ quan sát gần nhất có kích thước cố định nhưng không bảo đảm tính Markov: ô $(4,2)$ đứng trước $(7,6)$ mười một bước trong $h'$, và khoảng cách đó có thể lớn tùy ý (Nhận xét 02.7). Trên CartPole (Bài 04), bỏ vận tốc khỏi quan sát làm hai lần ghé cùng vị trí, cùng góc chuyển khác nhau.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 17; Sutton và Barto (2018), §17.3.</p></aside>
-</section>
-<section data-slide-id="L02-03-15">
-<h2>Bài tập: kiểm tra tính Markov</h2>
-<p><strong>Câu hỏi:</strong> (a) Mê cung có chìa khóa, trạng thái (ô, $k$), xuất phát với $k=0$:</p>
-<p>tìm trạng thái chưa kết thúc không xuất hiện.</p>
-<p>(b) Mê cung gốc: bước Đông từ $(2,1)$, từ $(3,1)$ cho mã nào; mã bốn ô kề có Markov không.</p>
-<aside class="notes"><p>Câu (a) đếm trạng thái của một trạng thái Markov dựng thêm bit; câu (b) áp định nghĩa tính Markov cho mã (Bài tập 02.3 và 02.11 của ghi chú). Gợi ý: ở (a), xét giá trị của $k$ ngay khi tác tử vào $(4,2)$; ở (b), tìm hai lịch sử cùng kết thúc ở mã $(1,0,1,0)$ rồi so sánh dự báo của bước Đông. Định nghĩa tính Markov áp cho mọi dãy được chọn làm trạng thái, nên áp được cho mã bốn ô kề.</p></aside>
-</section>
-<section data-slide-id="L02-03-16">
-<h2>Bài tập: kiểm tra tính Markov</h2>
-<p><strong>Lời giải:</strong> (a) Vào ô $(4,2)$ là nhặt chìa khóa, nên $(4,2)$ với $k=0$ không xuất hiện.</p>
-<p>Còn $54-1=53$ trạng thái xuất hiện được.</p>
-<p>(b) Đông từ $(2,1)$: mã $(1,0,1,0)$; từ $(3,1)$: mã $(1,0,0,0)$.</p>
-<p>Hai lịch sử cùng kết thúc ở mã $(1,0,1,0)$, cùng chọn Đông, cho hai dự báo khác nhau.</p>
-<p><strong>Kết luận:</strong> mã bốn ô kề không có tính Markov.</p>
-<aside class="notes"><p>Ở (a), trạng thái là cặp (ô, $k$) với $27$ ô đi được và $k\in\{0,1\}$, tức $54$ trạng thái chưa kết thúc. Tác tử chỉ ở $(4,2)$ sau khi đi vào, và lúc đó đã nhặt chìa khóa. Ở (b), xét hai lịch sử mã. Lịch sử kết thúc bằng mã $(1,0,0,1)$, bước Đông, mã $(1,0,1,0)$, tức tác tử ở $(2,1)$, cho mã kế tiếp $(1,0,1,0)$ sau bước Đông với xác suất $1$. Lịch sử kết thúc bằng mã $(1,0,1,0)$, bước Đông, mã $(1,0,1,0)$, tức tác tử ở $(3,1)$, cho cùng mã kế tiếp với xác suất $0$. Vế trái của định nghĩa phụ thuộc lịch sử, nên không thể bằng một vế phải chỉ phụ thuộc mã. Cửa sổ $(O_t,A_{t-1},O_{t-1})$ hoặc tọa độ sửa được lỗi này trên đoạn hành lang đang xét.</p></aside>
+
+<section data-slide-id="L02-2-07" data-buoc="cau-hoi">
+<h2>Câu hỏi: kết thúc hay cắt lượt</h2>
+<div class="box"><p><strong>Câu hỏi:</strong> Giới hạn 100 bước, $S_{99}=\mathrm N$, lái nhanh: dừng thế nào?</p></div>
+<p>(A) kết thúc · (B) cắt lượt · (C) cả hai</p>
+<p class="fragment"><strong>Lời giải:</strong> (A): $S_{100}=\mathrm Q$; cắt lượt chỉ khi chưa kết thúc.</p>
+<p class="fragment">Chỉ thấy đèn: chưa biết N hay M.</p>
+<aside class="notes"><p>Ở bước 99 xe ở Nóng và người lái chọn nhanh, nên bước 100 xe vào Quá nhiệt: lượt kết thúc theo luật của môi trường, đúng lúc chương trình cũng chạm giới hạn. Theo định nghĩa, cắt lượt chỉ xảy ra khi trạng thái ở bước giới hạn chưa kết thúc; ở đây $S_{100}=\mathrm Q$ đã là trạng thái kết thúc. Phương án (B) ứng với hiểu nhầm "chạm giới hạn số bước thì là cắt lượt"; phương án (C) trộn hai khái niệm. Nếu xe ở Mát ở bước 100 thì đó là cắt lượt.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §2.3, câu hỏi tự kiểm tra 1.</p></aside>
 </section>
 </section>
-<section>
-<section data-slide-id="L02-04-00" id="mach-4" class="strand-title">
+
+<!-- Mạch 3: Tính Markov và quá trình quyết định Markov hữu hạn -->
+<section data-mach="khai-niem" data-bai-toan="1">
+<section data-slide-id="L02-3-00" id="mach-3" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
-<h2><span class="strand-number">4.</span>Quy tắc chọn hành động</h2>
-<p class="strand-lead">Muốn so sánh hai tác tử trên cùng mê cung, phải viết cách chọn hướng thành một phân phối.</p>
-<p class="strand-keys">Chính sách ngẫu nhiên · Chính sách xác định · Xác suất dãy hành động · Quan sát một phần</p>
+<h2><span class="strand-number">3.</span>Tính Markov và quá trình quyết định Markov hữu hạn</h2>
+<p class="strand-keys">tính Markov · biểu diễn · lịch sử · hàm động lực · MDP hữu hạn</p>
 </div>
-<aside class="notes"><p>Biểu diễn $X_t$ là dữ liệu tác tử có trước khi chọn. Hai tác tử ở cùng ô vẫn có thể chọn khác nhau, nên cách chọn được ghi thành một đối tượng riêng: một phân phối trên các hành động hợp lệ cho mỗi giá trị của $X_t$. Chính sách cùng động lực môi trường quyết định phân phối của quỹ đạo; kỳ vọng $\mathbb E_\pi$ ở mạch 5 lấy theo cả hai.</p></aside>
+<aside class="notes"><p>Quỹ đạo ghi mọi thứ đã xảy ra, nhưng tác tử có thể chỉ thấy một phần của trạng thái. Kiến thức của phần: tiêu chuẩn để một biểu diễn đủ dự báo bước sau, lý do lịch sử và quan sát đầy đủ đạt tiêu chuẩn, hàm động lực viết luật của xe thành bảng, và tên của mô hình môi trường: MDP hữu hạn. Trên sơ đồ của bài, phần này thuộc khối 2.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §3.</p></aside>
 </section>
-<section data-slide-id="L02-04-01">
-<h2>Chính sách</h2>
-<div class="grid2"><img class="figure" src="img/lec-02/source-policy.svg" alt="Mê cung tám hàng tám cột với một mũi tên trong mỗi ô đi được. Từ ô bắt đầu (0,2) mũi tên chỉ Đông; tại (1,2) chỉ Bắc; dọc hàng 1 từ (1,1) tới (5,1) chỉ Đông; tại (6,1), (6,2) chỉ Nam; tại (6,3) chỉ Tây; tại (5,3), (5,4) chỉ Nam; tại (5,5) chỉ Đông; tại (6,5) chỉ Nam; tại (6,6), (7,6) chỉ Đông, ra đích G. Ngõ cụt (4,2) chỉ Bắc."/><div>
-<p><strong>Nhu cầu:</strong> hai tác tử cùng ở ô $(1,2)$ có thể chọn hai hướng khác nhau.</p>
-<p>Chính sách (policy) chọn hành động từ biểu diễn $X_t$, thay cho lịch sử $h$ của Bài 01.</p>
-<p>Hình gán mỗi ô đi được một hướng, gọi là <em>chính sách mũi tên</em>.</p>
-<p>Theo mũi tên, tác tử đi từ $(0,2)$ tới $\mathrm G$ sau 16 bước.</p>
-</div></div>
-<aside class="notes"><p>Chính sách mũi tên lấy từ bài giảng gốc (trang 26), với biểu diễn là tọa độ. Theo mũi tên từ $(0,2)$, tác tử đi lại đường 16 bước; các ô ngoài đường chính, như ngõ cụt $(4,2)$ hay nhánh dưới từ $(1,3)$ tới $(4,6)$, cũng có mũi tên dẫn về đường chính. Một bảng gán hướng cho mọi ô như vậy là một chính sách xác định trên tọa độ. Chính sách trả lời câu hỏi chọn mỗi hành động với xác suất bao nhiêu; hàm động lực của môi trường trả lời câu hỏi chọn hành động đó thì điều gì xảy ra.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 20–21, 26; Bài tập tuần 2 (2025–2026), bài 6.</p></aside>
+
+<section data-slide-id="L02-3-01" data-buoc="vi-du">
+<h2>Ví dụ: đèn báo không đủ để dự báo</h2>
+<p>Chỉ giữ đèn: cùng đèn tắt, lái nhanh, đèn sáng với xác suất 0 hoặc $\tfrac12$.</p>
+<img class="figure" src="img/lec-02/indicator-histories-slide.svg" width="1028" alt="Hai lịch sử ở bước 1 cùng đèn tắt, hai xác suất. Ô trái: đồ thị xe đua bắt đầu ở Mát; vòng chậm ghi chắc chắn, thưởng 1; hai cạnh nhanh ghi ½, thưởng 2; cạnh nhanh từ Nóng sang Quá nhiệt; đèn tắt ở Mát và Nóng, sáng ở Quá nhiệt. Bên phải, mỗi lịch sử bốn ô đèn, lái, thưởng, đèn. Lịch sử 0, ch, 1, 0: xe ở Mát, lái nhanh tiếp thì P(đèn sáng) = 0. Lịch sử 0, nh, 2, 0: xe ở Mát hay Nóng mỗi bên ½, P(đèn sáng) = ½. Ngoặc ghi biểu diễn: đèn. Hàng đối chứng: thấy mức nhiệt thì Mát cho 0, Nóng cho 1."/>
+<p>Cùng đèn tắt, tương lai khác: giá trị của “đèn tắt” không xác định.</p>
+<aside class="notes"><p>Hai lịch sử ở bước 1 đều bắt đầu ở Mát và đều kết thúc bằng đèn tắt. Lịch sử thứ nhất là chậm với phần thưởng 1: xe chắc chắn còn ở Mát, nên nếu lái nhanh tiếp, đèn không thể sáng. Lịch sử thứ hai là nhanh với phần thưởng 2: xe ở Mát hay Nóng mỗi bên một nửa, nên lái nhanh tiếp làm đèn sáng với xác suất một nửa. Cùng đèn hiện tại, hai dự báo khác nhau. Người thấy mức nhiệt thì dự báo 0 ở Mát và 1 ở Nóng, bất kể lịch sử.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.3.</p></aside>
 </section>
-<section data-slide-id="L02-04-02">
-<h2>Ví dụ: hai quy tắc tại ô $(1,2)$</h2>
-<p>Biểu diễn là tọa độ, $x=(1,2)$; ô Đông $(2,2)$ là tường.</p>
-<table><thead><tr><th>Quy tắc</th><th>Bắc</th><th>Đông</th><th>Nam</th><th>Tây</th></tr></thead><tbody><tr><td>Luôn Bắc</td><td>$1$</td><td>$0$</td><td>$0$</td><td>$0$</td></tr><tr><td>Bắc hoặc Đông</td><td>$0{,}5$</td><td>$0{,}5$</td><td>$0$</td><td>$0$</td></tr></tbody></table>
-<p><strong>Diễn giải:</strong> mỗi hàng là một phân phối: không âm, tổng bằng $1$.</p>
-<p>Chọn Đông thì đứng yên tại $(1,2)$, vẫn nhận $-1$.</p>
-<aside class="notes"><p>Ở đây $x$ là một giá trị của biểu diễn $X_t$, cụ thể là ô $(1,2)$. Quy tắc thứ nhất luôn chọn Bắc; quy tắc thứ hai tung đồng xu giữa Bắc và Đông. Tổng hàng thứ hai là $0{,}5+0{,}5+0+0=1$. Cả bốn hướng đều hợp lệ; đi vào tường giữ nguyên vị trí và vẫn nhận $-1$, nên tính ngẫu nhiên tự nó không làm quy tắc tốt hơn. Mỗi hàng là phân phối $\pi(\cdot\mid(1,2))$ của một chính sách; hàng "Luôn Bắc" là trường hợp xác định.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Ví dụ 02.7.</p></aside>
+
+<section data-slide-id="L02-3-02" data-buoc="khac" class="compact">
+<h2>Tính Markov của một biểu diễn</h2>
+<p><strong>Trực quan.</strong> Cùng biểu diễn thì cùng dự báo.</p>
+<p><strong>Định nghĩa.</strong> Biểu diễn (representation) $X_t=f(H_t)$ có tính Markov (Markov property) nếu mọi lịch sử khả hữu có $f(h)=f(h')$, mọi $t,a,r,x'$ cho:</p>
+<div>$$\begin{aligned}&\underbrace{\Pr(\tA{R_{t+1}}=r,\,X_{t+1}=x'\mid H_t=h,\,A_t=a)}_{(1)}\\&\quad=\underbrace{\Pr(\tA{R_{t+1}}=r,\,X_{t+1}=x'\mid H_t=h',\,A_t=a)}_{(2)}\end{aligned}$$</div>
+<p class="formula-legend"><span class="legend-item">(1) dự báo theo $h$</span> · <span class="legend-item">(2) theo $h'$</span></p>
+<div>$$\begin{aligned}&(1)\ \ \Pr(\tA{R_2}{=}{-10},X_2{=}O_2{=}1\mid H_1{=}(0,\mathrm{ch},1,0),\,A_1{=}\mathrm{nh})=0\\&(2)\ \ \Pr(\tA{R_2}{=}{-10},X_2{=}O_2{=}1\mid H_1{=}(0,\mathrm{nh},2,0),\,A_1{=}\mathrm{nh})=\tfrac12\end{aligned}$$</div>
+<aside class="notes"><p>Một biểu diễn là một hàm tất định của lịch sử, như "đèn cuối cùng" hay "cả lịch sử". Vế (1) là dự báo phần thưởng và biểu diễn kế tiếp khi biết lịch sử $h$; vế (2) là dự báo khi biết $h'$. Tính Markov đòi mọi lịch sử khả hữu có cùng biểu diễn cho cùng dự báo, với mọi bước, mọi hành động, mọi giá trị của phần thưởng và biểu diễn kế. Công thức thứ hai thay số của ví dụ đèn báo: hai lịch sử cùng đèn tắt cho 0 và một nửa, nên đèn báo không có tính Markov.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.4.</p></aside>
 </section>
-<section data-slide-id="L02-04-04">
-<h2>Chính sách trên biểu diễn</h2>
-<p><strong>Định nghĩa.</strong> Chính sách ngẫu nhiên (stochastic policy) gán cho mỗi $x\in\mathcal X$ phân phối trên các hành động hợp lệ $\mathcal A(x)$:</p>
-<div class="math-large">$$\pi(a\mid x)\ge0,\qquad\sum_{a\in\mathcal A(x)}\pi(a\mid x)=1.$$</div>
-<p>Tác tử theo $\pi$ chọn với $\Pr(A_t=a\mid X_t=x)=\pi(a\mid x)$ ở mọi $t$ (Định nghĩa 02.8).</p>
-<p>Quy tắc không đổi theo $t$ là chính sách dừng (stationary policy).</p>
-<p><strong>Ví dụ.</strong> Quy tắc thứ hai: $\pi(a\mid(1,2))=0{,}5$ khi $a$ là Bắc hoặc Đông.</p>
-<aside class="notes"><p>$\mathcal A(x)\subseteq\mathcal A$ là tập hành động hợp lệ, xác định được từ $x$; trên mê cung, cả bốn hướng đều hợp lệ ở mọi ô. Đầu vào là biểu diễn, vì chính sách chỉ dùng được thông tin tác tử có. Lựa chọn tại $t$ không phụ thuộc dữ liệu quá khứ khi đã biết $X_t$, kể cả khi điều kiện hóa thêm toàn bộ dữ liệu khả dụng; ký ức cần thiết phải nằm trong biểu diễn. "Dừng" ở đây là không đổi theo thời gian, khác việc dừng một thuật toán. Khi $X_t$ là lịch sử quan sát, ta được lại chính sách của Bài 01; khi $X_t=S_t$, viết $\pi(a\mid s)$. Phản ví dụ: hai xác suất $0{,}6$ và $0{,}6$ không cho chính sách vì tổng vượt $1$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 21; Sutton và Barto (2018), §3.5; Puterman (1994), §2.1.</p></aside>
+
+<section data-slide-id="L02-3-03" data-buoc="tinh-chat">
+<h2>Lịch sử và quan sát đầy đủ (full observability) có tính Markov</h2>
+<p><strong>Trực quan.</strong> Giữ cả lịch sử thì không mất gì; thấy mức nhiệt như hàng đối chứng.</p>
+<p><strong>Mệnh đề.</strong> <strong>Giả thiết:</strong> các tập hữu hạn.</p>
+<p><strong>Kết luận:</strong> (a) $X_t=H_t$ có tính Markov.</p>
+<p>(b) Quan sát đầy đủ $O_t=S_t$ cũng vậy.</p>
+<aside class="notes"><p>Giả thiết nói tập các giá trị quan sát và tập các giá trị phần thưởng hữu hạn. Phần (a): cả lịch sử luôn đủ, nhưng lịch sử ở bước $t$ có $3t+1$ thành phần và dài thêm mỗi bước. Phần (b): nếu quan sát chính là trạng thái thì quan sát hiện tại đủ, với kích thước cố định. Ở xe đua, người thấy mức nhiệt có biểu diễn Markov, nên chính sách và giá trị ghi theo mức nhiệt được.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Mệnh đề 02.5.</p></aside>
 </section>
-<section data-slide-id="L02-04-03">
-<h2>Chính sách xác định</h2>
-<p><strong>Định nghĩa.</strong> Chính sách xác định (deterministic policy) là hàm $\pi:\mathcal X\to\mathcal A$ với</p>
-<div class="math-large">$$A_t=\pi(X_t).$$</div>
-<p>Trường hợp riêng của chính sách ngẫu nhiên: $\pi(a\mid x)=1$ khi $a=\pi(x)$.</p>
-<table><thead><tr><th>Ô $x$</th><th>Hướng $\pi(x)$</th></tr></thead><tbody><tr><td>$(0,2)$</td><td>Đông</td></tr><tr><td>$(1,2)$</td><td>Bắc</td></tr><tr><td>$(1,1)$</td><td>Đông</td></tr></tbody></table>
-<aside class="notes"><p>Bảng cho ba giá trị của chính sách mũi tên; các ô còn lại được quy định theo các mũi tên của hình. Điều kiện $\pi(x)\in\mathcal A(x)$ bảo đảm hành động được chọn là hợp lệ. Chính sách là quy tắc đang dùng; thuật toán học là cách tạo ra hoặc thay đổi quy tắc đó từ dữ liệu. Trong khi học, chính sách đổi theo thời gian; định nghĩa mô tả quy tắc cố định trong suốt một phép đánh giá. Giáo trình <em>Học máy thống kê</em> gọi chính sách xác định là chính sách đơn định.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 21, 26.</p></aside>
-</section>
-<section data-slide-id="L02-04-07">
-<h2>Ví dụ: xác suất của một dãy hai hành động</h2>
-<p>Tọa độ làm biểu diễn. Tại $(1,2)$: Bắc, Đông mỗi hướng $0{,}5$; tại $(1,1)$: Đông $0{,}9$, Nam $0{,}1$.</p>
-<p>Tính xác suất của hai dãy, xuất phát tại $(1,2)$.</p>
-<p>Bắc tới $(1,1)$, rồi Đông: $0{,}5\cdot0{,}9=0{,}45$; tác tử tới $(2,1)$.</p>
-<p>Đông đâm tường, đứng yên, rồi Bắc: $0{,}5\cdot0{,}5=0{,}25$.</p>
-<p><strong>Diễn giải:</strong> thừa số thứ hai lấy tại ô môi trường đưa tới.</p>
-<aside class="notes"><p>Luật chuyển của mê cung tất định, nên bước đầu đưa tác tử tới một ô xác định, và xác suất của dãy là tích hai xác suất của chính sách theo quy tắc nhân. Kiểm tra: bốn dãy có xác suất dương là (Bắc, Đông), (Bắc, Nam), (Đông, Bắc), (Đông, Đông), với xác suất $0{,}45$; $0{,}05$; $0{,}25$; $0{,}25$, tổng bằng $1$. Xác suất của một dãy hành động phụ thuộc cả chính sách lẫn luật chuyển, nên kỳ vọng ở mạch 5 lấy theo cả hai. Trên Lunar Lander (Bài 05), chính sách theo hành động $\mu(o)$ của bộ điều khiển với xác suất $0{,}9$ và chọn đều bốn hành động với xác suất $0{,}1$ cho $\pi(\mu(o)\mid o)=0{,}925$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Ví dụ 02.8, Mục 3.2.</p></aside>
-</section>
-<section data-slide-id="L02-04-08">
-<h2>Ví dụ: hai ô cùng mã bốn ô kề</h2>
-<div class="grid2"><img class="figure" src="img/lec-02/aliasing-pair-deck.svg" alt="Mê cung tám hàng tám cột. Hai ô A bằng (1,1) và B bằng (5,3) được gạch chéo; cả hai có mã bốn ô kề (1,0,0,1). Mũi tên liền tại A chỉ Đông, tại B chỉ Nam. Mũi tên đứt hai chiều giữa A và ô (1,2), giữa B và ô (6,3)."/><div>
-<p>Biểu diễn là mã bốn ô kề; $\mathrm A=(1,1)$, $\mathrm B=(5,3)$ cùng mã $(1,0,0,1)$.</p>
-<p>Mũi tên liền: cần Đông tại $\mathrm A$, Nam tại $\mathrm B$; mũi tên đứt: vòng lặp nếu chọn hướng kia.</p>
-<p>Mọi chính sách xác định trên mã: không bao giờ tới $\mathrm G$.</p>
-<p>Đông, Nam mỗi hướng $0{,}5$ tại mã đó, mã khác theo mũi tên: kỳ vọng $20$ bước.</p>
-</div></div>
-<aside class="notes"><p>Chính sách chỉ được viết trên mã. Mã của $(1,2)$ và của $(6,3)$ là duy nhất; chính sách không chọn Bắc tại $(1,2)$ hoặc Tây tại $(6,3)$ thì không bao giờ tới $\mathrm A$ hoặc $\mathrm B$. Gọi $a^*$ là hành động tại mã $(1,0,0,1)$: Bắc hoặc Tây giữ tác tử đứng yên mãi tại $\mathrm A$; Nam cho vòng $\mathrm A\to(1,2)\to\mathrm A$; Đông qua được $\mathrm A$ nhưng lặp $\mathrm B\to(6,3)\to\mathrm B$. Với chính sách ngẫu nhiên, các mã khác chọn theo chính sách mũi tên; mỗi lần chọn hướng sai tốn thêm $2$ bước và số lần chọn sai có kỳ vọng $1$, nên số bước kỳ vọng là $16+2+2=20$. Cửa sổ hai quan sát phân biệt $\mathrm A$ với $\mathrm B$ và cho lại $16$ bước.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Tình huống 02.2; Sutton và Barto (2018), §13.1, Ví dụ 13.1; Bài tập tuần 2 (2025–2026), bài 6.</p></aside>
-</section>
-<section data-slide-id="L02-04-05">
-<h2>Bài tập: chính sách ngẫu nhiên tại một ô</h2>
-<p><strong>Câu hỏi:</strong> tại $x=(1,2)$ (Đông là tường): Bắc $0{,}2$, Đông $0{,}5$, Tây $0$.</p>
-<p>Tại $(1,1)$: Đông $0{,}9$, Nam $0{,}1$; tại $(1,3)$: luôn Bắc.</p>
-<p>(a) Tính xác suất chọn Nam tại $x$; xác định hay ngẫu nhiên.</p>
-<p>(b) Tính xác suất vẫn ở $x$ sau hai bước.</p>
-<p class="fragment"><strong>Lời giải:</strong> (a) $1-0{,}2-0{,}5-0=0{,}3$; ngẫu nhiên.</p>
-<p class="fragment">(b) Đông–Đông $0{,}25$; Bắc–Nam $0{,}02$; Nam–Bắc $0{,}3$; tổng $0{,}57$.</p>
-<aside class="notes"><p>Câu (a) dùng điều kiện tổng bằng $1$; câu (b) dùng quy tắc nhân cho dãy hành động (Bài tập 02.4 của ghi chú). Gợi ý: ở câu (b), liệt kê các dãy giữ tác tử ở $x$: đứng yên hai lần, hoặc đi rồi quay lại. Chính sách tại $x$ ngẫu nhiên vì ba hành động có xác suất dương. Đông–Đông là đứng yên hai lần; Bắc tới $(1,1)$ rồi Nam về $x$ có xác suất $0{,}2\cdot0{,}1$; Nam tới $(1,3)$ rồi Bắc về $x$ có xác suất $0{,}3\cdot1$. Kiểm tra: các dãy còn lại rời $x$ với tổng xác suất $0{,}5\cdot0{,}5+0{,}2\cdot0{,}9=0{,}43=1-0{,}57$.</p></aside>
-</section>
-</section>
-<section>
-<section data-slide-id="L02-05-00" id="mach-5" class="strand-title">
-<div class="strand-title-body">
-<h2><span class="strand-number">5.</span>Lợi tức, hàm giá trị và hàm động lực</h2>
-<p class="strand-lead">Muốn so sánh hai bước cùng phần thưởng tức thời, phải đánh giá cả chuỗi phần thưởng về sau.</p>
-<p class="strand-keys">Ưu tiên dừng · Hệ số chiết khấu · Lợi tức · Hàm giá trị · Hàm động lực</p>
+
+<section data-slide-id="L02-3-04" data-buoc="y-tuong-chung-minh">
+<h2>Ý tưởng chứng minh: lịch sử và quan sát đầy đủ</h2>
+<p><strong>Nhắc lại:</strong> nhãn cạnh chỉ phụ thuộc nút và hành động.</p>
+<div class="grid2">
+<p>Phần (a): cùng biểu diễn thì cùng lịch sử.</p>
+<p>Phần (b): cùng quan sát, cùng nút.</p>
 </div>
-<aside class="notes"><p>Ba kết quả được kế thừa: giả thuyết phần thưởng của mạch 2 đặt tiêu chí là kỳ vọng của tổng phần thưởng; tính Markov của mạch 3 cho phép thay lịch sử bằng trạng thái; chính sách của mạch 4 cho phân phối của các hành động. Phần thưởng tức thời $-1$ không phân biệt được hai hướng, và tổng không chiết khấu không xác định khi lượt không kết thúc. Đầu ra là lợi tức, hàm giá trị và hàm động lực; lợi tức không chiết khấu dùng ở mạch 6.</p></aside>
+<img class="figure short" src="img/lec-02/same-observation-node.svg" width="1200" alt="Bên trái: hai lịch sử khác nhau, M, nh, 2, N và N, ch, 1, N, cùng kết thúc ở Nóng; hai mũi tên hội tụ vào nút N. Từ N có hai cạnh ra: ch: ½ M, ½ N; nh: Q. Nhãn: cùng nút, cùng cạnh ra. Bên phải, đối chứng: ô đèn tắt có hai mũi tên tới hai nút M và N. Cạnh ra của M: ch: M; nh: ½ M, ½ N. Cạnh ra của N: ch: ½ M, ½ N; nh: Q. Nhãn: một quan sát, hai nút."/>
+<div class="box"><p><strong>Câu hỏi:</strong> đèn báo trái giả thiết phần nào?</p></div>
+<p class="fragment"><strong>Lời giải:</strong> phần (b).</p>
+<aside class="notes"><p>Dòng nhắc lại là tính chất của trạng thái từ Bài 01: biết trạng thái và hành động thì phân phối của bước sau không đổi khi biết thêm quá khứ. Phần (a): hai lịch sử cùng biểu diễn là cùng một lịch sử, nên hai vế là một xác suất. Ở phần (b), hai lịch sử có quan sát cuối giống nhau thì trạng thái cuối giống nhau, nên theo dòng nhắc lại, phân phối của bước sau cũng giống nhau. Đèn báo hỏng ở chỗ này: Mát và Nóng cùng đèn tắt, nên cùng quan sát không kéo theo cùng trạng thái.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, chứng minh Mệnh đề 02.5.</p></aside>
 </section>
-<section data-slide-id="L02-05-01">
-<h2>Kết quả dài hạn của một bước</h2>
-<p><strong>Nhắc lại:</strong> qua ngõ cụt $(4,2)$ tổng $-18$; đường 16 bước tổng $-16$.</p>
-<p><strong>Nhu cầu:</strong> đánh giá từng bước, như Đông và Nam tại $(4,1)$, cùng $-1$.</p>
-<ul>
-<li>Quy một chuỗi phần thưởng, kể cả chuỗi không kết thúc, về một số hữu hạn.</li>
-<li>Lấy trung bình khi có yếu tố ngẫu nhiên.</li>
-<li>Dự báo riêng một bước của môi trường.</li>
-</ul>
-<aside class="notes"><p>Theo chính sách mũi tên, bước Đông tại $(4,1)$ tới $(5,1)$ rồi đi thêm 10 bước tới $\mathrm G$; bước Nam vào ngõ cụt $(4,2)$, quay về $(4,1)$ rồi mới đi tiếp, tốn thêm hai bước. Phần thưởng ngay sau bước không phân biệt hai lựa chọn; cả chuỗi phần thưởng về sau thì phân biệt được. Ba việc cần làm dẫn tới lợi tức có chiết khấu, hàm giá trị trạng thái và hàm động lực. Với nhiệm vụ không kết thúc và $-1$ mỗi bước, tổng của Bài 01 là $-\infty$ cho mọi cách đi, nên cần trọng số khác $1$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 10, 22–23, 26.</p></aside>
+
+<section data-slide-id="L02-3-05" data-buoc="khac" class="compact">
+<h2>So sánh: quan sát đầy đủ và quan sát một phần (partial observability)</h2>
+<p>Nhiều bài toán không có quan sát đầy đủ.</p>
+<p>Quan sát một phần: hai trạng thái khác nhau cho cùng quan sát.</p>
+<p><strong>Câu hỏi:</strong> xếp mỗi thẻ vào một nhóm.</p>
+<figure class="trace-stack">
+<img src="img/lec-02/full-partial-observation-slide.svg" alt="Sáu thẻ tình huống trong hai khung. Khung trái: mê cung, thấy tọa độ (x, y); cờ vua, thấy cả bàn cờ, kèm quyền nhập thành; xe đua, thấy mức nhiệt. Khung phải: Dota 2, CS:GO, sương mù che địch; robot hút bụi, cảm biến tầm gần; xe đua, chỉ thấy đèn."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-02/full-partial-observation-slide-nhom.svg" alt="Lớp hiện sau: tên nhóm Quan sát đầy đủ trên khung trái, Quan sát một phần trên khung phải; dưới các thẻ nhóm một phần ghi hai trạng thái trùng quan sát."/>
+</figure>
+<aside class="notes"><p>Ở ba thẻ đầu, quan sát xác định được trạng thái, nên theo phần (b) quan sát có tính Markov. Với cờ vua, bàn cờ phải kèm lượt đi, quyền nhập thành và quyền bắt tốt qua đường, bỏ qua luật hòa do lặp lại: hai ván cùng bàn cờ, một ván vua đã đi rồi quay về, có hai tập nước hợp lệ khác nhau. Ở hai thẻ sau, sương mù hay cảm biến tầm gần làm hai trạng thái cho cùng quan sát, như Mát và Nóng cho cùng đèn tắt.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.4; bài giảng gốc (2025–2026), trang 27.</p></aside>
 </section>
-<section data-slide-id="L02-05-11">
-<h2>Ví dụ: hai chuỗi $(2,0)$ và $(1,1)$</h2>
-<p><strong>Nhu cầu:</strong> tổng của Bài 01 không xác định khi lượt không kết thúc; cần trọng số $w_i$.</p>
-<p>Lợi ích (utility): tổng có trọng số; thêm cùng phần thưởng vào đầu không được đổi thứ tự.</p>
-<table><thead><tr><th>Trọng số</th><th>$U(2,0)$</th><th>$U(1,1)$</th><th>Thêm $r$ vào đầu</th></tr></thead><tbody><tr><td>$(1,1,1,\dots)$</td><td>$2$</td><td>$2$</td><td>$r+2$ và $r+2$</td></tr><tr><td>$w_i=0{,}5^{i-1}$</td><td>$2$</td><td>$1{,}5$</td><td>$r+1$ và $r+0{,}75$</td></tr><tr><td>$(1;\,0{,}5;\,0{,}5;\dots)$</td><td>$2$</td><td>$1{,}5$</td><td>$r+1$ và $r+1$</td></tr></tbody></table>
-<aside class="notes"><p>Lợi ích của chuỗi là tổng các phần thưởng nhân trọng số theo vị trí. Đòi hỏi: nếu chuỗi này được ưa hơn hẳn chuỗi kia, thì việc cả hai cùng bắt đầu bằng một phần thưởng chung không làm đổi thứ tự. Với $w_i=0{,}5^{i-1}$, hiệu sau khi thêm $r$ là $0{,}25$, bằng $0{,}5$ nhân hiệu ban đầu $0{,}5$, nên thứ tự giữ nguyên. Bộ thứ ba dương và không tăng, nhưng tỉ số hai trọng số liên tiếp không cố định ($0{,}5$ rồi $1$): chuỗi đầu được ưa hơn hẳn trước khi thêm $r$, sau đó hai chuỗi ngang nhau.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Ví dụ 02.9.</p></aside>
+
+<section data-slide-id="L02-3-06" data-buoc="khac" class="compact">
+<h2>Cửa sổ quan sát trên đèn báo</h2>
+<p>Lịch sử Markov nhưng dài mãi: cần cỡ cố định.</p>
+<img class="figure" src="img/lec-02/window-aliasing.svg" width="1099" alt="Cửa sổ hai quan sát trên đèn báo. Hai hàng ô O 0, A 0, R 1, O 1, A 1, R 2, O 2. Hàng trên: tắt, chậm, 1, tắt, chậm, 1, tắt; xe ở Mát; lái nhanh tiếp thì đèn sáng với xác suất 0. Hàng dưới: tắt, nhanh, 2, tắt, chậm, 1, tắt; xe ở Nóng với xác suất ½ sau bước đầu, ¼ sau bước hai; lái nhanh tiếp thì đèn sáng với xác suất ¼. Khung m = 2 bao bốn ô cuối ở cả hai hàng; ô nhanh, 2 nằm ngoài khung. Ghi không Markov."/>
+<p>Cửa sổ quan sát (observation window): $m$ quan sát cuối.</p>
+<p>Mọi $m$: cùng cửa sổ, khác dự báo.</p>
+<aside class="notes"><p>Cửa sổ giữ $m$ quan sát gần nhất cùng các hành động và phần thưởng xen giữa, nên kích thước không đổi theo $t$. Với $m=2$, hai lịch sử "chậm rồi chậm" và "nhanh rồi chậm" có cùng cửa sổ: đèn tắt, chậm, 1, đèn tắt. Ở lịch sử đầu xe chắc chắn ở Mát; ở lịch sử sau, sau lần nhanh xe ở Nóng với xác suất một nửa, sau một lần chậm còn một phần tư. Lái nhanh tiếp thì đèn sáng với xác suất 0 ở lịch sử đầu, một phần tư ở lịch sử sau. Với $m$ bất kỳ, chỉ cần lần nhanh cuối nằm ngay trước cửa sổ. Chương trình cài cửa sổ bằng một hàng đợi độ dài $m$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Nhận xét 02.6; Bài tập 02.3 (d) của ghi chú.</p></aside>
 </section>
-<section data-slide-id="L02-05-10">
-<h2>Ưu tiên dừng</h2>
-<p><strong>Định nghĩa.</strong> Với trọng số $(w_i)$ dùng chung cho mọi độ dài, lợi ích cộng của $\sigma\in\mathbb R^n$ là</p>
-<div class="math-large">$$U(\sigma)=\sum_{i=1}^{n}w_i\sigma_i,\qquad\sigma\succ\sigma'\iff U(\sigma)&gt;U(\sigma').$$</div>
-<p>$[r,\sigma]=(r,\sigma_1,\dots,\sigma_n)$ là chuỗi nhận $r$ rồi tiếp tục bằng $\sigma$.</p>
-<p>Ưu tiên dừng (stationary preference): với mọi $\sigma,\sigma'$, kể cả khác độ dài, và mọi $r$ (Định nghĩa 02.10),</p>
-<div class="math-large">$$\sigma\succ\sigma'\iff[r,\sigma]\succ[r,\sigma'].$$</div>
-<aside class="notes"><p>Chuỗi phần thưởng ký hiệu bằng $\sigma$, vì chữ $a$ đã dùng cho hành động. Công thức của $U$ gán cho phần thưởng thứ $i$ trọng số $w_i$, không phụ thuộc chuỗi dài bao nhiêu. Điều kiện ưu tiên dừng đọc là: thứ tự giữa hai tương lai không đổi khi cả hai bắt đầu sau một bước chung. Chữ "dừng" có ba nghĩa trong bài: ưu tiên dừng nói về cách so sánh chuỗi phần thưởng; chính sách dừng và môi trường dừng nói về quy tắc và xác suất chuyển không đổi theo $t$; lượt thì "kết thúc". Russell và Norvig (2020, §17.1.1) diễn đạt điều kiện này cho hai lịch sử có cùng chuyển đầu.</p><p class="note-source"><strong>Nguồn:</strong> Russell và Norvig (2020), §17.1.1; ghi chú bài giảng, Mục 4.1.</p></aside>
-</section>
-<section data-slide-id="L02-05-12">
-<h2>Trọng số hình học</h2>
-<p><strong>Định lý.</strong> <strong>Giả thiết:</strong> lợi ích cộng, trọng số chung, $w_1=1,\ w_i&gt;0,\ w_{i+1}\le w_i$.</p>
-<p><strong>Kết luận:</strong> ưu tiên dừng khi và chỉ khi có $\gamma\in(0,1]$ với $w_i=\gamma^{i-1}$ (Định lý 02.11):</p>
-<div class="math-large">$$U([r,\sigma])=r+\gamma\,U(\sigma).$$</div>
-<p><strong>Ý nghĩa:</strong> đẩy lùi nhân hiệu lợi ích với hệ số chiết khấu (discount factor) $\gamma$.</p>
-<p><strong>Chứng minh.</strong> Hai chuỗi ngang nhau, khác ở vị trí $1$ và $j$, đẩy lùi vẫn ngang nhau: $w_{j+1}=w_2w_j$.</p>
-<aside class="notes"><p>Định lý được chứng minh qua ba bước. Bước 1: tính dừng giữ hai chuỗi ngang nhau là ngang nhau sau khi thêm $r$. Bước 2: lấy hiệu $d$ của hai chuỗi với $d_1=w_j$, $d_j=-w_1$; hai chuỗi ngang nhau, và sau khi đẩy lùi vẫn ngang nhau cho $w_{j+1}=w_2w_j$; đặt $\gamma=w_2$ rồi quy nạp. Bước 3: với $w_i=\gamma^{i-1}$, hiệu lợi ích sau khi thêm $r$ bằng $\gamma$ nhân hiệu ban đầu. Vai trò giả thiết: bỏ dạng cộng, $W([r,\sigma])=r+W(\sigma)^3$ vẫn dừng mà không có trọng số; bỏ tính không tăng, $w_i=2^{i-1}$ vẫn dừng. Tổng không chiết khấu của Bài 01 là trường hợp $\gamma=1$.</p><p class="note-source"><strong>Nguồn:</strong> Russell và Norvig (2020), §17.1.1 (phát biểu không kèm chứng minh); ghi chú bài giảng, Định lý 02.11.</p></aside>
-</section>
-<section data-slide-id="L02-05-15">
-<h2>Ví dụ: ba bước cuối của đường 16 bước</h2>
-<p>Tại $t=13$ tác tử ở $(6,5)$; còn $(6,5)\to(6,6)\to(7,6)\to\mathrm G$, mỗi bước $-1$; $T=16$.</p>
-<p>Tính $\sum_{k=0}^{2}\gamma^kR_{14+k}$ với $\gamma=0{,}5$ và $\gamma=1$.</p>
-<p>$\gamma=0{,}5$: $(-1)\cdot1+(-1)\cdot0{,}5+(-1)\cdot0{,}25=-1{,}75$.</p>
-<p>$\gamma=1$: tổng $-3$, bằng âm số bước còn lại.</p>
-<p><strong>Diễn giải:</strong> phần thưởng muộn hơn một bước có trọng số nhỏ hơn $\gamma$ lần.</p>
-<aside class="notes"><p>Đường 16 bước đi qua $(6,5)$ tại $t=13$, nên ba phần thưởng còn lại là $R_{14}=R_{15}=R_{16}=-1$ và lượt kết thúc tại $T=16$. Trọng số $1$, $0{,}5$, $0{,}25$ là trọng số hình học với $\gamma=0{,}5$. Kiểm tra bằng cách tính ngược từ cuối: $G_{16}=0$, $G_{15}=-1$, $G_{14}=-1+0{,}5\cdot(-1)=-1{,}5$, $G_{13}=-1+0{,}5\cdot(-1{,}5)=-1{,}75$. Phép tính ngược dùng $G_t=R_{t+1}+\gamma G_{t+1}$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Ví dụ 02.10.</p></aside>
-</section>
-<section data-slide-id="L02-05-03">
-<h2>Lợi tức</h2>
-<p><strong>Định nghĩa.</strong> Với $\gamma\in[0,1]$, lượt kết thúc tại $T&lt;\infty$ và $t&lt;T$, lợi tức từ $t$ là</p>
-<div class="math-large">$$G_t=\sum_{k=0}^{T-t-1}\gamma^kR_{t+k+1},\qquad G_T=0.$$</div>
-<p>Nhiệm vụ tiếp diễn (continuing task), $T=\infty$: cần thêm $\gamma&lt;1$ và $\lvert R_{t+1}\rvert\le R_{\max}$ (Định nghĩa 02.12).</p>
-<p>$\gamma=1$: lợi tức của Bài 01. $\gamma=0$: $G_t=R_{t+1}$, tác tử cận thị (myopic).</p>
-<aside class="notes"><p>Số hạng đầu là $R_{t+1}$, phần thưởng của $A_t$; phần thưởng thứ $k+1$ sau $t$ có trọng số $\gamma^k$, đúng dạng hình học. Quy ước $G_T=0$ nói rằng sau khi kết thúc không còn phần thưởng; $R_T$ đã nằm trong $G_{T-1}$. Với nhiệm vụ tiếp diễn, $G_t=\sum_{k\ge0}\gamma^kR_{t+k+1}$. Trường hợp $\gamma=0$ nằm ngoài định lý trọng số hình học, vì khi đó ưu tiên chặt có thể thành ngang nhau. Với $\gamma&lt;1$, tổng mọi trọng số là $1/(1-\gamma)$, gọi là chân trời hiệu dụng (effective horizon); với $\gamma=0{,}99$, chân trời hiệu dụng là $100$ bước. Với $\gamma$ gần $1$, trọng số giảm chậm: $0{,}99^{10}\approx0{,}90$. Nhầm lẫn thường gặp là coi $G_t$ là một số gắn với $S_t$; $G_t$ là biến ngẫu nhiên, phụ thuộc toàn bộ phần còn lại của lượt.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 22; Sutton và Barto (2018), §3.3–3.4.</p></aside>
-</section>
-<section data-slide-id="L02-05-16">
-<h2>Hệ thức truy hồi và chặn của lợi tức</h2>
-<p><strong>Mệnh đề.</strong> (a) Với mọi $t&lt;T$:</p>
-<div class="math-large">$$G_t=R_{t+1}+\gamma\,G_{t+1}.$$</div>
-<p>(b) Nếu $\gamma&lt;1$ và $\lvert R_{t+1}\rvert\le R_{\max}$ với mọi $t$, chuỗi hội tụ tuyệt đối và (Mệnh đề 02.13)</p>
-<div class="math-large">$$\lvert G_t\rvert\le\frac{R_{\max}}{1-\gamma}.$$</div>
-<p><strong>Chứng minh.</strong> (a) Tách số hạng $k=0$. (b) Bất đẳng thức tam giác và tổng hình học.</p>
-<aside class="notes"><p>Phần (a) nói lợi tức bằng phần thưởng kế tiếp cộng lợi tức từ bước sau, chiết khấu một lần; nó mở rộng hệ thức $G_t=R_{t+1}+G_{t+1}$ của Bài 01 và là bước đầu của phương trình Bellman ở Bài 03. Với $T=\infty$, phần (a) cần chuỗi hội tụ, điều mà phần (b) bảo đảm. Với ba bước cuối và $\gamma=0{,}5$: $G_{14}=-1+0{,}5\cdot(-1)=-1{,}5$ rồi $G_{13}=-1{,}75$. Phần (b) giải thích yêu cầu $\gamma&lt;1$ cho nhiệm vụ tiếp diễn; chặn đạt được khi mọi phần thưởng bằng $R_{\max}$. CartPole (Bài 04) trả $+1$ mỗi bước với $\gamma=0{,}99$, nên mọi lợi tức không vượt $100$.</p><p class="note-source"><strong>Nguồn:</strong> Sutton và Barto (2018), §3.3; Russell và Norvig (2020), §17.1.1.</p></aside>
-</section>
-<section data-slide-id="L02-05-09">
-<h2>Bài tập: lợi tức chiết khấu</h2>
-<p><strong>Câu hỏi:</strong> lượt kết thúc tại $T=4$; $R_1=2,\ R_2=0,\ R_3=-1,\ R_4=4$.</p>
-<p>(a) Với $\gamma=0{,}5$, tính $G_3,G_2,G_1,G_0$ bằng hệ thức truy hồi.</p>
-<p>(b) Với $\gamma=0{,}5$, tính $G_0$ của chuỗi mới $(-3,2,0,-1,4)$ bằng $U([r,\sigma])=r+\gamma U(\sigma)$.</p>
-<p>(c) Tính $G_0$ với $\gamma=0$ và $\gamma=1$.</p>
-<p class="fragment"><strong>Lời giải:</strong> (a) $G_3=4,\ G_2=1,\ G_1=0{,}5,\ G_0=2{,}25$. (b) $-3+0{,}5\cdot2{,}25=-1{,}875$.</p>
-<p class="fragment">(c) $\gamma=0$: $G_0=R_1=2$; $\gamma=1$: $G_0=2+0-1+4=5$.</p>
-<aside class="notes"><p>Câu (a) dùng hệ thức truy hồi, câu (b) dùng $U([r,\sigma])=r+\gamma U(\sigma)$, câu (c) dùng định nghĩa lợi tức (Bài tập 02.5 của ghi chú). Gợi ý: bắt đầu từ $G_4=0$. Câu (a): $G_3=4$; $G_2=-1+0{,}5\cdot4=1$; $G_1=0+0{,}5\cdot1=0{,}5$; $G_0=2+0{,}5\cdot0{,}5=2{,}25$. Kiểm tra theo định nghĩa: $2+0+0{,}25\cdot(-1)+0{,}125\cdot4=2{,}25$. Câu (b) cộng trực tiếp: $-3+0{,}5\cdot2+0+0{,}125\cdot(-1)+0{,}0625\cdot4=-1{,}875$. Lỗi thường gặp là nhân $\gamma$ vào cả $R_{t+1}$.</p></aside>
-</section>
-<section data-slide-id="L02-05-04">
-<h2>Ví dụ: môi trường hai nhánh</h2>
-<p><strong>Nhu cầu:</strong> một số đại diện cho trạng thái khi lợi tức của lượt là ngẫu nhiên.</p>
-<p>Từ $s$, chính sách cố định; môi trường chọn mỗi nhánh với xác suất $0{,}5$; $-1$ mỗi bước, $\gamma=1$.</p>
-<table><thead><tr><th>Nhánh</th><th>Số bước</th><th>Xác suất</th><th>Lợi tức</th></tr></thead><tbody><tr><td>ngắn</td><td>$3$</td><td>$0{,}5$</td><td>$-3$</td></tr><tr><td>dài</td><td>$5$</td><td>$0{,}5$</td><td>$-5$</td></tr></tbody></table>
-<p>Trung bình $0{,}5\cdot(-3)+0{,}5\cdot(-5)=-4$; không lượt nào cho đúng $-4$.</p>
-<aside class="notes"><p>Sự ngẫu nhiên nằm ở môi trường; tác tử không chọn được nhánh. Lợi tức của một lượt thay đổi giữa các lượt, nên không dùng làm số đo của trạng thái được. Số đo của trạng thái phải lấy trung bình trên những gì môi trường có thể làm, đúng như giả thuyết phần thưởng. Kiểm tra: $-4$ nằm giữa $-5$ và $-3$, bằng trung bình cộng của chúng vì hai xác suất bằng nhau.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 22; ghi chú bài giảng, Ví dụ 02.11.</p></aside>
-</section>
-<section data-slide-id="L02-05-05">
-<h2>Hàm giá trị trạng thái</h2>
-<p><strong>Giả thiết:</strong> $X_t=S_t$; trạng thái Markov; môi trường dừng (xác suất chuyển không đổi theo $t$); $\pi$ dừng.</p>
-<p><strong>Định nghĩa.</strong> Hàm giá trị trạng thái (state-value function) của $\pi$, lượt xuất phát tại $s$:</p>
-<div class="math-large">$$v_\pi(s)=\mathbb E_\pi\bigl[G_0\mid S_0=s\bigr],\qquad\mathbb E_\pi\bigl[\lvert G_0\rvert\mid S_0=s\bigr]&lt;\infty.$$</div>
-<p>$\mathbb E_\pi$ theo $\pi$ và môi trường; hai nhánh: $v_\pi(s)=-4$ (Định nghĩa 02.14).</p>
-<p>Với $O_t=S_t$, Markov, dừng: $v_\pi(h)$ của Bài 01 bằng $v_\pi(s)$, $s$ cuối $h$.</p>
-<aside class="notes"><p>Vế phải có ba thành phần: lợi tức đo cả chuỗi phần thưởng, điều kiện xuất phát tại $s$ cố định điểm đầu, $\mathbb E_\pi$ lấy trung bình trên chính sách và môi trường. Dưới tính Markov và tính dừng, giá trị này bằng $\mathbb E_\pi[G_t\mid S_t=s]$ ở mọi $t$ có $\Pr(S_t=s)&gt;0$; quy ước xuất phát tại $s$ cho giá trị cả ở ô chính sách không ghé. Trạng thái kết thúc có giá trị $0$. Với $\gamma&lt;1$ và phần thưởng bị chặn, kỳ vọng hữu hạn theo chặn của lợi tức; với $\gamma=1$, kết thúc với xác suất $1$ chưa đủ, cần thêm số bước kỳ vọng hữu hạn (Nhận xét 02.15). Đẳng thức với $v_\pi(h)$ cần $\pi$ là chính sách trên trạng thái: theo quy tắc nhân, phân phối của phần tương lai khi biết $H_t=h$ chỉ phụ thuộc $s$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 22, 24; Sutton và Barto (2018), §3.5.</p></aside>
-</section>
-<section data-slide-id="L02-05-13">
-<h2>Ví dụ: giá trị của chính sách trên mê cung $8\times8$</h2>
-<div class="grid2"><img class="figure" src="img/lec-02/source-values.svg" alt="Mê cung tám hàng tám cột, mỗi ô đi được ghi giá trị của chính sách với gamma bằng 1 và thưởng âm một mỗi bước. Dọc đường chính từ (0,2) là −16 tới (7,6) là −1, tăng một sau mỗi bước. Ngõ cụt (4,2) là −12; nhánh dưới từ (1,3) là −16 tới (1,5) là −24."/><div>
-<p>Chính sách mũi tên; chuyển tất định, $-1$ mỗi bước, $\gamma=1$.</p>
-<p>$v_\pi(s)$ là âm số bước tới $\mathrm G$ theo mũi tên, xuất phát tại $s$.</p>
-<p>$v_\pi((0,2))=-16$, $v_\pi((7,6))=-1$, $v_\pi((4,2))=-12$.</p>
-<p><strong>Diễn giải:</strong> mỗi ô thỏa $v_\pi(s)=-1+v_\pi(s')$, với $s'$ là ô mũi tên chỉ tới.</p>
-</div></div>
-<aside class="notes"><p>Chính sách và môi trường đều tất định, nên từ mỗi ô có đúng một quỹ đạo và kỳ vọng là lợi tức của quỹ đạo đó. Dọc đường chính, giá trị tăng $1$ sau mỗi bước, từ $-16$ tới $-1$; $v_\pi(\mathrm G)=0$. Từ ngõ cụt $(4,2)$, mũi tên Bắc về $(4,1)$ rồi 11 bước nữa, nên giá trị là $-12$. Ở nhánh dưới, các ô từ $(2,3)$ trở đi có giá trị nhỏ hơn $-16$ vì phải vòng qua cả nhánh; $(1,5)$ có $-24$. Hệ thức $v_\pi(s)=-1+v_\pi(s')$ là phần (a) của hệ thức truy hồi với $\gamma=1$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 26; ghi chú bài giảng, Ví dụ 02.12.</p></aside>
-</section>
-<section data-slide-id="L02-05-08">
+
+<section data-slide-id="L02-3-07" data-buoc="khac">
 <h2>Hàm động lực</h2>
-<p><strong>Nhu cầu:</strong> dự báo $(S_{t+1},R_{t+1})$ sau $(s,a)$, chung cho mọi $\pi$ khi $X_t=S_t$.</p>
-<p><strong>Ví dụ.</strong> Đông từ $(0,2)$ cho $((1,2),-1)$; Đông từ $(7,6)$ cho $(\mathrm G,-1)$; xác suất $1$.</p>
-<p><strong>Định nghĩa.</strong> Với trạng thái Markov và môi trường dừng, hàm động lực (dynamics function) là</p>
-<div class="math-large">$$p(s',r\mid s,a)=\Pr\bigl(S_{t+1}=s',R_{t+1}=r\mid S_t=s,A_t=a\bigr).$$</div>
-<p>$s$ chưa kết thúc, $a\in\mathcal A(s)$, $s'$ kể cả trạng thái kết thúc; $\sum_{s'}\sum_rp=1$ (Định nghĩa 02.16).</p>
-<p>Suy ra $p(s'\mid s,a)=\sum_rp(s',r\mid s,a)$ và $r(s,a)=\sum_{s',r}r\,p(s',r\mid s,a)$.</p>
-<aside class="notes"><p>Hàm động lực mô tả bước kế tiếp của môi trường sau một hành động. Giả thiết: các tập trạng thái và giá trị phần thưởng đếm được. Vế phải không chứa $t$ và lịch sử nhờ tính dừng và tính Markov. Với $X_t=S_t$, $p$ không phụ thuộc chính sách, vì các thừa số $\pi(a_k\mid s_k)$ triệt tiêu trong tỉ số xác suất và tính Markov được đòi với mọi chính sách. Khi chính sách dùng thêm thông tin, kết luận có thể sai. Xét bit $z$ nhận $0$ hoặc $1$ với xác suất $0{,}5$, rút độc lập mỗi bước; tác tử thấy $z$ nhưng trạng thái không chứa $z$; phần thưởng là $z\cdot a$. Sau $a=1$, thưởng $1$ có xác suất $0{,}5$ dưới chính sách chọn đều và $1$ dưới chính sách chọn $1$ đúng khi $z=1$. Tổng bằng $1$ lấy trên cặp $(s',r)$, không riêng trên $s'$.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 13, 23; Sutton và Barto (2018), §3.1.</p></aside>
+<p><strong>Trực quan.</strong> $p$ ghi nhãn cạnh, dù tác tử thấy gì.</p>
+<p><strong>Định nghĩa.</strong> Hàm động lực (dynamics function):</p>
+<div>$$p(\underbrace{s'}_{(1)},\underbrace{\tA r}_{(2)}\mid\underbrace{s}_{(3)},\underbrace{a}_{(4)})=\Pr\bigl(S_{t+1}=s',\ \tA{R_{t+1}}=r\mid S_t=s,\ A_t=a\bigr)\quad\forall t$$</div>
+<img class="figure short-l" src="img/lec-02/dynamics-graph.svg" width="560" alt="Đồ thị Mát, Nóng, Q; cạnh nhanh từ Mát sang Nóng tô đậm, nhãn p = ½; các số tròn khớp chú giải: (3) s = Mát, (4) a = nh, (2) r = 2, (1) s′ = Nóng; ghi chú: p là nhãn cạnh."/>
+<aside class="notes"><p>Mức nhiệt có tính Markov theo mệnh đề vừa nêu, và luật của xe không đổi theo thời gian, nên xác suất của bước kế chỉ phụ thuộc trạng thái và hành động hiện tại: luật viết được thành một hàm bốn biến, dù người lái chỉ thấy đèn. Mỗi cạnh của đồ thị chuyển là một giá trị của $p$; cạnh Mát–nhanh sang Nóng cho $p(\mathrm N,2\mid\mathrm M,\mathrm{nh})=\tfrac12$. Bảng sáu dòng của đồ thị là toàn bộ hàm $p$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.7, Ví dụ 02.1.</p></aside>
 </section>
-<section data-slide-id="L02-05-17">
+
+<section data-slide-id="L02-3-08" data-buoc="khac" class="compact">
+<h2>Xác suất chuyển</h2>
+<p>Xe tới đâu, bỏ qua thưởng: gộp $p$ theo $\tA r$.</p>
+<p><strong>Định nghĩa.</strong> Xác suất chuyển (state-transition probability):</p>
+<div>$$p(s'\mid s,a)=\underbrace{\textstyle\sum_{\tA r}p(s',\tA r\mid s,a)}_{(1)}$$</div>
+<p class="formula-legend"><span class="legend-item">(1) gộp mọi mức thưởng đi cùng $s'$</span></p>
+<div class="grid2">
+<table class="calc">
+<thead><tr><th>$(s,a)$</th><th>$(\mathrm M,\mathrm{ch})$</th><th>$(\mathrm M,\mathrm{nh})$</th><th>$(\mathrm N,\mathrm{ch})$</th><th>$(\mathrm N,\mathrm{nh})$</th></tr></thead>
+<tbody>
+<tr><td>$p(\mathrm M\mid s,a)$</td><td>$1$</td><td>$\tfrac12$</td><td>$\tfrac12$</td><td>$0$</td></tr>
+<tr><td>$p(\mathrm N\mid s,a)$</td><td>$0$</td><td>$\tfrac12$</td><td>$\tfrac12$</td><td>$0$</td></tr>
+<tr><td>$p(\mathrm Q\mid s,a)$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$1$</td></tr>
+</tbody>
+</table>
+<p><strong>Trực quan.</strong> Ở xe đua, mỗi $s'$ một mức thưởng: tổng một số hạng.</p>
+</div>
+<aside class="notes"><p>Xác suất chuyển gộp mọi phần thưởng có thể đi cùng một trạng thái kế. Ở xe đua mỗi cạnh mang đúng một mức thưởng, nên tổng theo $r$ chỉ có một số hạng và bảng chép lại nhãn xác suất của đồ thị. Hàm $p$ một đối số trước dấu gạch là xác suất chuyển; hàm $p$ hai đối số là hàm động lực.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.7.</p></aside>
+</section>
+
+<section data-slide-id="L02-3-11" data-buoc="khac">
+<h2>Phần thưởng kỳ vọng</h2>
+<p>Giá trị cộng thưởng trung bình qua các bước: cần thưởng trung bình một bước.</p>
+<p><strong>Định nghĩa.</strong> Phần thưởng kỳ vọng (expected reward):</p>
+<div>$$\tA r(s,a)=\underbrace{\textstyle\sum_{s',\tA r}\tA r\,p(s',\tA r\mid s,a)}_{(2)}$$</div>
+<p class="formula-legend"><span class="legend-item">(2) trung bình thưởng theo xác suất</span></p>
+<table class="calc">
+<thead><tr><th>$(s,a)$</th><th>$(\mathrm M,\mathrm{ch})$</th><th>$(\mathrm M,\mathrm{nh})$</th><th>$(\mathrm N,\mathrm{ch})$</th><th>$(\mathrm N,\mathrm{nh})$</th></tr></thead>
+<tbody>
+<tr><td>$\tA r(s,a)$</td><td>$1$</td><td>$\tA2\cdot\tfrac12+\tA2\cdot\tfrac12=2$</td><td>$1$</td><td>$-10$</td></tr>
+</tbody>
+</table>
+<p><strong>Trực quan.</strong> Thưởng trung bình của một bước từ $(s,a)$.</p>
+<aside class="notes"><p>Phần thưởng kỳ vọng là trung bình phần thưởng theo xác suất. Ở Mát–nhanh, phần thưởng 2 đi với cả hai trạng thái kế, mỗi bên xác suất một nửa: $2\cdot\tfrac12$ khi ở lại Mát cộng $2\cdot\tfrac12$ khi sang Nóng. Chữ $r$ vừa là một giá trị phần thưởng vừa là hàm $r(s,a)$; có đối số thì là hàm. Phần giá trị cộng các phần thưởng trung bình này qua các bước, mỗi bước theo phân phối trạng thái của bước đó.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.7 và Ví dụ 02.5.</p></aside>
+</section>
+
+<section data-slide-id="L02-3-09" data-buoc="khac" class="compact">
+<h2>Quá trình quyết định Markov hữu hạn (finite MDP)</h2>
+<p>Trạng thái, hành động, $p$ đủ mô tả môi trường.</p>
+<p><strong>Định nghĩa.</strong> MDP hữu hạn: bộ $(\mathcal S,\mathcal A,p)$, các tập hữu hạn.</p>
+<div>$$(\mathcal S,\mathcal A,p)=\bigl(\{\mathrm M,\mathrm N\},\ \{\mathrm{ch},\mathrm{nh}\},\ p\bigr),\qquad \mathrm Q\notin\mathcal S,\ \ s'\in\mathcal S\cup\{\mathrm Q\}$$</div>
+<img class="figure short-l" src="img/lec-02/mdp-observation.svg" alt="Môi trường và quan sát. Khung trái là môi trường, nhãn MDP (S, A, p), đồ thị ba nút Mát, Nóng, Quá nhiệt; Quá nhiệt viền đôi, ghi kết thúc, ngoài S. Hai mũi tên sang phải: mũi tên trên thấy mức nhiệt tới tác tử quan sát đầy đủ; mũi tên dưới qua biểu tượng đèn, chỉ thấy đèn, tới tác tử quan sát một phần."/>
+<p><strong>Lưu ý:</strong> từ đây tác tử thấy mức nhiệt.</p>
+<aside class="notes"><p>MDP hữu hạn gồm tập trạng thái, tập hành động và hàm động lực, mọi tập đều hữu hạn. Xe đua theo mức nhiệt có hai trạng thái không kết thúc, hai hành động và hàm $p$ của hai trang trước. Trạng thái kết thúc Q chỉ xuất hiện ở vị trí trạng thái kế $s'$. MDP mô tả môi trường; việc người lái chỉ thấy đèn đổi điều tác tử quan sát được, không đổi môi trường. Khi đó tác tử đối mặt với quan sát một phần, chủ đề không đi sâu trong bài này.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.8.</p></aside>
+</section>
+
+<section data-slide-id="L02-3-10" data-buoc="cau-hoi">
+<h2>Câu hỏi: phần thưởng kỳ vọng</h2>
+<div class="box"><p><strong>Câu hỏi:</strong> Mát–nhanh: thưởng 3 nếu sang Nóng, 2 nếu ở lại. Tính $\tA r(\mathrm M,\mathrm{nh})$.</p></div>
+<p>(A) 2 · (B) 2,5 · (C) 5</p>
+<p class="fragment"><strong>Lời giải:</strong> (B), $3\cdot\tfrac12+2\cdot\tfrac12=2{,}5$.</p>
+<p class="fragment">Luôn chậm: $\tA r(\mathrm M,\mathrm{ch})=1$ mỗi bước, tổng vô hạn.</p>
+<aside class="notes"><p>Xác suất của hai nhánh giữ nguyên, mỗi nhánh một nửa, vì chỉ phần thưởng của nhánh đổi. Phương án (A) lấy phần thưởng của một nhánh. Phương án (C) cộng hai phần thưởng mà không nhân xác suất. Phần thưởng kỳ vọng là trung bình theo xác suất của hai nhánh: ba nhân một nửa cộng hai nhân một nửa.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, câu hỏi tự kiểm tra §3 câu 3.</p></aside>
+</section>
+</section>
+
+<!-- Mạch 4: Lợi tức chiết khấu -->
+<section data-mach="khai-niem" data-bai-toan="1">
+<section data-slide-id="L02-4-00" id="mach-4" class="strand-title" data-buoc="tieu-de-mach">
+<div class="strand-title-body">
+<h2><span class="strand-number">4.</span>Lợi tức chiết khấu</h2>
+<p class="strand-keys">hệ số chiết khấu · lợi tức chiết khấu · hệ thức truy hồi · trạng thái hấp thụ</p>
+</div>
+<aside class="notes"><p>Hàm động lực cho xác suất của từng bước, nhưng dãy phần thưởng của một quỹ đạo có thể dài vô hạn. Kiến thức của phần: gộp dãy đó thành một số hữu hạn bằng trọng số giảm theo cấp số nhân, và tính số đó ngược từ cuối quỹ đạo. Trên sơ đồ của bài, phần này thuộc khối 3.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §4.</p></aside>
+</section>
+
+<section data-slide-id="L02-4-01" data-buoc="khac">
+<h2>Luôn chậm: tổng phần thưởng không hữu hạn</h2>
+<p>Luôn chậm, $T=\infty$: tổng $1+1+1+\cdots$ vô hạn.</p>
+<p>Nhanh ở Mát, chậm ở Nóng: cũng vô hạn, không so được.</p>
+<table class="calc">
+<thead><tr><th>bước $k$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$\to\infty$</th></tr></thead>
+<tbody>
+<tr><td>phần thưởng</td><td>$\tA1$</td><td>$\tA1$</td><td>$\tA1$</td><td>$\tA1$</td><td></td></tr>
+<tr><td>tổng</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$\infty$</td></tr>
+<tr class="fragment" data-fragment-index="1"><td>trọng số $(\tfrac12)^k$</td><td>$1$</td><td>$\tfrac12$</td><td>$\tfrac14$</td><td>$\tfrac18$</td><td></td></tr>
+<tr class="fragment" data-fragment-index="1"><td>tổng có trọng số</td><td>$1$</td><td>$1{,}5$</td><td>$1{,}75$</td><td>$1{,}875$</td><td>$2$</td></tr>
+</tbody>
+</table>
+<p class="fragment" data-fragment-index="1">Hệ số chiết khấu (discount factor) $\tfrac12$: tổng về $\frac{1}{1-1/2}=2$.</p>
+<aside class="notes"><p>Luôn chậm cho phần thưởng 1 ở mọi bước. Tổng thường sau $n$ bước là $n$, không dừng ở một số nào, nên hai cách lái không dừng không so được bằng tổng. Nhân phần thưởng ở bước $k$ với $(\tfrac12)^k$ thì tổng tăng dần về 2. Chữ $k$ là số bước chờ tính từ bước đầu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §4.1.</p></aside>
+</section>
+
+<section data-slide-id="L02-4-02" data-buoc="khac" class="compact">
+<h2>Lợi tức chiết khấu</h2>
+<p>Trọng số giảm, tổng hữu hạn.</p>
+<p><strong>Trực quan.</strong> Chờ thêm một bước, trọng số nhân thêm $\tB\gamma$.</p>
+<p><strong>Định nghĩa.</strong> Lợi tức chiết khấu (discounted return):</p>
+<div>$$G_t=\sum_{k=0}^{\infty}\underbrace{\tB{\gamma^k}}_{(1)}\,\underbrace{\tA{R_{t+k+1}}}_{(2)}=\tA{R_{t+1}}+\tB\gamma\,\tA{R_{t+2}}+\tB{\gamma^2}\tA{R_{t+3}}+\cdots$$</div>
+<p class="formula-legend"><span class="legend-item">(1) trọng số</span> · <span class="legend-item">(2) phần thưởng</span></p>
+<div>$$\tB\gamma\in[0,1],\qquad T=\infty\ \Rightarrow\ \tB\gamma\lt 1$$</div>
+<p>Nhanh, ở lại Mát mãi: $\tA2+\tfrac12\cdot\tA2+\tfrac14\cdot\tA2+\cdots=4$.</p>
+<aside class="notes"><p>Hệ số chiết khấu $\gamma$ nằm trong đoạn $[0,1]$; khi lượt có thể không dừng, cần $\gamma\lt 1$ để tổng hữu hạn. Phần thưởng sau $k$ bước chờ mang trọng số $\gamma^k$: mỗi bước chờ nhân thêm một thừa số $\gamma$. Dòng thay số cuối trang dùng cách lái thứ hai ở trang đầu phần, trong trường hợp xe ở lại Mát mọi bước: lợi tức 4, hữu hạn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.9.</p></aside>
+</section>
+
+<section data-slide-id="L02-4-04" data-buoc="khac" class="compact">
+<h2>Trọng số $1,\gamma,\gamma^2,\dots$</h2>
+<p>Hệ số chiết khấu quyết định phần thưởng xa nặng bao nhiêu.</p>
+<img class="figure" src="img/lec-02/discount-weights-slide.svg" width="1162" alt="Ba biểu đồ cột của trọng số γ mũ k, k từ 0 đến 7, cột k = 8, 9 mờ, cuối trục ⋯ →∞, cột màu xanh dương. γ = 0, cận thị: chỉ cột đầu cao 1, tổng tới ∞ bằng 1. γ = ½: mỗi cột bằng nửa cột trước, cột k = 7 ghi 0,008, tổng tới ∞ bằng 2. γ = 0,9, nhìn xa: cột giảm chậm, cột k = 7 ghi 0,48, tổng tới ∞ bằng 10."/>
+<p>Cận thị (myopic): $\tB\gamma=0$, chỉ tính phần thưởng kế.</p>
+<p>Nhìn xa (farsighted): $\tB\gamma$ gần 1, như $0{,}9^{7}\approx0{,}48$.</p>
+<aside class="notes"><p>Ba biểu đồ cột vẽ trọng số $\gamma^k$ với $k$ từ 0 tới 7. Với $\gamma=0$ chỉ cột đầu khác 0. Với $\gamma=\tfrac12$ các cột là hàng trọng số của bảng luôn chậm, tổng tới vô cùng bằng 2. Với $\gamma=0{,}9$ cột thứ tám còn gần một nửa, tổng tới vô cùng bằng 10. Tổng chiều cao cột, kéo dài tới vô cùng, là $1/(1-\gamma)$, số xuất hiện lại trong chặn của lợi tức.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §4.1, hình trọng số.</p></aside>
+</section>
+
+<section data-slide-id="L02-4-03" data-buoc="khac" class="compact">
+<h2>Trạng thái hấp thụ</h2>
+<p>Quỹ đạo mẫu dừng ở $T=4$: kéo dài dãy thưởng bằng 0.</p>
+<img class="figure short-l" src="img/lec-02/absorbing-state-slide.svg" width="937" alt="Hai dòng thời gian phần thưởng R 1 đến R 8. Dòng lượt không dừng: 1, 1, 1, … Dòng dừng ở T = 4: 2, 1, 2, −10, rồi các ô 0 tô xám và dấu ba chấm; ô vuông Q có vòng tự về, thưởng 0, ghi Q hấp thụ. Ngoặc bên phải ôm hai dòng: cả hai là dãy vô hạn."/>
+<p><strong>Định nghĩa.</strong> Trạng thái hấp thụ (absorbing state): trạng thái kết thúc tự về chính nó, thưởng 0.</p>
+<div>$$\tA{R_k}=0\ \ (k>T)\ \Longrightarrow\ G_T=\sum_{k=0}^{\infty}\tB{\gamma^k}\,\tA{R_{T+k+1}}=0$$</div>
+<aside class="notes"><p>Quỹ đạo mẫu dừng ở bước 4, còn công thức lợi tức chiết khấu cộng tới vô cùng. Thêm cho Quá nhiệt một vòng tự về với phần thưởng 0 thì mọi lượt đều thành chuỗi vô hạn: dòng dưới của hình có các ô 0 sau bước 4. Một công thức chung áp cho cả nhiệm vụ theo lượt và tiếp diễn, và $G_T=0$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Nhận xét 02.11 và hình kèm.</p></aside>
+</section>
+
+<section data-slide-id="L02-4-05" data-buoc="khac" class="compact">
+<h2>Trọng số $\gamma^k$ như xác suất còn chạy</h2>
+<p><strong>Giả thiết:</strong> mỗi bước dừng độc lập, xác suất $1-\tB\gamma$.</p>
+<img class="figure" src="img/lec-02/survival-process.svg" width="883" alt="Xác suất còn chạy: bốn cột ở bước 0, 1, 2, 3, cao 1, γ, γ bình phương, γ lập phương, màu xanh dương, vẽ với γ = ½. Mũi tên sang phải giữa hai cột ghi còn chạy γ; từ mỗi cột mũi tên xuống ghi dừng 1 − γ, đổ vào ô xám dừng, thưởng 0, có vòng tự về. Hàng thưởng nhận dưới các cột: 1, 1, 1, 1."/>
+<p>Bước $k$ còn chạy: xác suất $\tB{\gamma^k}$; trung bình tổng thưởng là lợi tức chiết khấu.</p>
+<div>$$\tA2\cdot1+\tA1\cdot\tB{\tfrac12}+\tA2\cdot\tB{\tfrac14}+(\tA{-10})\cdot\tB{\tfrac18}=1{,}75=G_0$$</div>
+<aside class="notes"><p>Giả sử sau mỗi bước lượt dừng với xác suất $1-\gamma$, độc lập với mọi thứ khác, và khi dừng xe vào trạng thái hấp thụ với thưởng 0. Xác suất còn chạy tới bước $k$ là $\gamma^k$, nên thưởng của bước $k$ được nhận với xác suất đó. Theo tính tuyến tính của kỳ vọng, trung bình tổng phần thưởng không chiết khấu nhận được trước lúc dừng là $\sum_k\gamma^kR_{k+1}$, đúng lợi tức chiết khấu. Với luôn chậm, mỗi bước nhận 1, trung bình bằng 2, như ở bảng đầu phần. Dòng công thức áp dụng cho quỹ đạo mẫu: các thưởng 2, 1, 2, $-10$ được nhận với xác suất 1, $\tfrac12$, $\tfrac14$, $\tfrac18$; trung bình 1,75, đúng $G_0$ của quỹ đạo đó.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Nhận xét 02.11.</p></aside>
+</section>
+
+<section data-slide-id="L02-4-06" data-buoc="tinh-chat" class="compact">
+<h2>Hệ thức truy hồi và chặn của lợi tức</h2>
+<p>Tính từng bước, không cộng chuỗi.</p>
+<p><strong>Trực quan.</strong> Luôn chậm: $G_1=2$, nên $G_0=1+\tfrac12\cdot2$.</p>
+<p><strong>Mệnh đề.</strong> (a) Truy hồi; (b) chặn khi $\tB\gamma\lt 1$:</p>
+<div>$$G_t=\underbrace{\tA{R_{t+1}}}_{(1)}+\tB\gamma\,\underbrace{\bigl(\tA{R_{t+2}}+\tB\gamma\,\tA{R_{t+3}}+\cdots\bigr)}_{(2)\,=\,G_{t+1}},\qquad G_T=0$$</div>
+<div>$$\lvert\tA{R_k}\rvert\le \tA{R_{\max}}\ \Longrightarrow\ \lvert G_t\rvert\le \tA{R_{\max}}\underbrace{\bigl(1+\tB\gamma+\tB{\gamma^2}+\cdots\bigr)}_{(3)}=\frac{\tA{R_{\max}}}{1-\tB\gamma}$$</div>
+<p class="formula-legend"><span class="legend-item">(1) thưởng kế</span> · <span class="legend-item">(2) lợi tức sau</span> · <span class="legend-item">(3) tổng trọng số</span></p>
+<p class="fragment"><strong>Ý nghĩa:</strong> xe đua: $\lvert G_t\rvert\le\lvert\tA{-10}\rvert/(1-\tfrac12)$, tức 20.</p>
+<aside class="notes"><p>Dòng trực quan dùng luôn chậm: từ bước 1 dãy phần thưởng vẫn là 1, 1, …, nên $G_1=2$ như ở bảng đầu phần, và $G_0=1+\tfrac12\cdot2=2$ khớp. Đây là lợi tức của một quỹ đạo tất định, không phải kỳ vọng. Phần (a): nhóm mọi số hạng sau số hạng đầu, nhóm đó là lợi tức từ bước sau. Phần (b): nếu mọi phần thưởng có trị tuyệt đối không quá $R_{\max}$, mỗi số hạng không quá $R_{\max}\gamma^k$, và tổng trọng số (3) là tổng các cột của hình trọng số. Ở xe đua, phần thưởng có trị tuyệt đối lớn nhất là $-10$ khi vào Quá nhiệt, nên $R_{\max}=10$ và chặn là 20.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Mệnh đề 02.10 và chứng minh.</p></aside>
+</section>
+
+<section data-slide-id="L02-4-07" data-buoc="vi-du" class="compact">
+<h2>Ví dụ: tính ngược lợi tức của quỹ đạo mẫu</h2>
+<figure class="trace-stack">
+<img class="figure short-l" src="img/lec-02/return-backward-base.svg" alt="Quỹ đạo mẫu M, N, M, N, Q với nhanh, 2; chậm, 1; nhanh, 2; nhanh, −10; vòng mờ ở lại M, ½ tại t = 0 là một quỹ đạo khác; dưới Q là ô G 4 = 0; góc trên γ = ½, T = 4."/>
+<img class="figure short-l fragment" data-fragment-index="1" src="img/lec-02/return-backward-l1.svg" alt="Mũi tên lùi ×½ rồi −10 tới ô G 3."/>
+<img class="figure short-l fragment" data-fragment-index="2" src="img/lec-02/return-backward-l2.svg" alt="Mũi tên lùi ×½ rồi +2 tới ô G 2."/>
+<img class="figure short-l fragment" data-fragment-index="3" src="img/lec-02/return-backward-l3.svg" alt="Mũi tên lùi ×½ rồi +1 tới ô G 1."/>
+<img class="figure short-l fragment" data-fragment-index="4" src="img/lec-02/return-backward-l4.svg" alt="Mũi tên lùi ×½ rồi +2 tới ô G 0."/>
+</figure>
+<div class="grid2 fig-left">
+<table class="calc trace">
+<thead><tr><th>$t$</th><th>$\tA{R_{t+1}}$</th><th>$G_t=\tA{R_{t+1}}+\tfrac12G_{t+1}$</th></tr></thead>
+<tbody>
+<tr class="trace-step fragment" data-fragment-index="1"><td>$3$</td><td>$\tA{-10}$</td><td>$-10+\tfrac12\cdot0=-10$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="2"><td>$2$</td><td>$\tA2$</td><td>$2+\tfrac12\cdot(-10)=-3$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td>$1$</td><td>$\tA1$</td><td>$1+\tfrac12\cdot(-3)=-0{,}5$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="4"><td>$0$</td><td>$\tA2$</td><td>$2+\tfrac12\cdot(-0{,}5)=1{,}75$</td></tr>
+</tbody>
+</table>
+<div>
+<p>Một lượt lùi cho mọi $G_t$.</p>
+<p class="fragment" data-fragment-index="5"><strong>Cách khác:</strong> $2+\tfrac12\cdot1+\tfrac14\cdot2+\tfrac18\cdot(-10)=1{,}75$.</p>
+<p class="fragment" data-fragment-index="6"><strong>Diễn giải:</strong> −10 đến muộn nên chỉ góp $-1{,}25$.</p>
+<p class="fragment" data-fragment-index="7">Mọi $G_t$ trong $[-20,20]$: khớp chặn (b).</p>
+</div>
+</div>
+<aside class="notes"><p>Hình nhắc lại quỹ đạo mẫu và cho thấy chiều đi ngược: bắt đầu từ $G_4=0$ ở trạng thái hấp thụ, mỗi bước lùi nhân một nửa rồi cộng phần thưởng của bước đó. Dòng cách khác cộng trực tiếp theo định nghĩa và ra cùng số. Phần thưởng $-10$ mang trọng số một phần tám nên chỉ góp $-1{,}25$. Mọi lợi tức trong bảng nằm trong chặn 20 của mệnh đề. Lỗi thường gặp: bắt đầu từ $G_4=-10$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.7.</p></aside>
+</section>
+
+<section data-slide-id="L02-4-08" data-buoc="cau-hoi">
+<h2>Câu hỏi: lợi tức khi $\gamma=1$</h2>
+<div class="box"><p><strong>Câu hỏi:</strong> $\tB\gamma=1$: $G_0$ của quỹ đạo mẫu bằng bao nhiêu?</p></div>
+<p>(A) −5 · (B) 1,75 · (C) không xác định</p>
+<p class="fragment"><strong>Lời giải:</strong> (A): dừng ở $T=4$, $G_0=2+1+2-10$.</p>
+<p class="fragment">Xe có thể ở lại Mát: lợi tức ngẫu nhiên, chưa so được.</p>
+<aside class="notes"><p>Với $\gamma=1$ mọi trọng số bằng 1, nên lợi tức là tổng bốn phần thưởng: $2+1+2-10=-5$. Lượt dừng ở $T=4$, nên tổng hữu hạn và $\gamma=1$ vẫn dùng được; điều kiện $\gamma\lt 1$ chỉ cần khi lượt có thể không dừng. Phương án (B) lấy lại kết quả với $\gamma=\tfrac12$ của trang tính ngược; phương án (C) nhầm rằng $\gamma=1$ luôn làm lợi tức không xác định. Cùng chính sách nhanh ở Mát, xe có thể ở lại Mát hay sang Nóng ở bước đầu, như nhánh nét đứt của hình tính ngược, nên lợi tức của một lượt là ngẫu nhiên.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.9, Ví dụ 02.7.</p></aside>
+</section>
+</section>
+
+<!-- Mạch 5: Chính sách, giá trị trạng thái và giá trị hành động -->
+<section data-mach="khai-niem" data-bai-toan="1">
+<section data-slide-id="L02-5-00" id="mach-5" class="strand-title" data-buoc="tieu-de-mach">
+<div class="strand-title-body">
+<h2><span class="strand-number">5.</span>Chính sách, giá trị trạng thái và giá trị hành động</h2>
+<p class="strand-keys">chính sách trên trạng thái · giá trị trạng thái · giá trị hành động · dự đoán và điều khiển</p>
+</div>
+<aside class="notes"><p>Lợi tức nay hữu hạn nhưng vẫn ngẫu nhiên. Kiến thức của phần: cố định một cách lái, lấy kỳ vọng của lợi tức để có một số cho mỗi trạng thái và mỗi cặp trạng thái–hành động, tính các số đó trên xe đua bằng tính tuyến tính của kỳ vọng, rồi tách hai loại bài toán: tính giá trị của cách lái cho trước và tìm cách lái tốt nhất. Trên sơ đồ của bài, phần này thuộc khối 3.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §5.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-01" data-buoc="khac">
+<h2>Một cách lái, nhiều lợi tức</h2>
+<p>Từ Mát, $\tB\gamma=\tfrac12$: lợi tức đổi theo lần chạy.</p>
+<img class="figure" src="img/lec-02/return-range.svg" width="1100" alt="Trục số lợi tức G_0 với γ = ½: luôn chậm, mọi lần bằng 2; nhanh ở Mát, chậm ở Nóng: mỗi lần một số trong đoạn từ Nóng lâu ≈ 3 tới Mát lâu ≈ 4."/>
+<p><strong>Kết luận:</strong> một cách lái có thể cho nhiều lợi tức; so cách lái cần một số.</p>
+<aside class="notes"><p>Luôn chậm cho một quỹ đạo duy nhất, dãy thưởng 1, 1, 1, …, lợi tức 2. Nhanh ở Mát, chậm ở Nóng cho nhiều quỹ đạo: xe ở lại Mát nhiều bước liền thì nhận 2, 2, 2, …, lợi tức gần 4; xe sang Nóng ngay rồi ở lại Nóng lâu thì nhận 2 rồi 1, lợi tức gần 3; mọi lượt khác nằm giữa. Luôn nhanh cho $-3$ khi xe sang Nóng ngay ở bước đầu và gần 4 khi xe ở lại Mát lâu, nên có lần hơn, có lần kém luôn chậm. Muốn so hai cách lái cần một con số cho mỗi cách.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §5, Ví dụ 02.8.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-02" data-buoc="khac">
+<h2>Chính sách trên trạng thái</h2>
+<p>Trạng thái đủ để dự báo, nên chính sách chọn theo trạng thái.</p>
+<table class="calc">
+<thead><tr><th>$\tC\pi(a\mid s)$</th><th>chậm</th><th>nhanh</th></tr></thead>
+<tbody>
+<tr><td>$\tC{\pi_1}$, Mát</td><td>$0$</td><td>$1$</td></tr>
+<tr><td>$\tC{\pi_1}$, Nóng</td><td>$1$</td><td>$0$</td></tr>
+<tr><td>$\tC\pi$ ngẫu nhiên, Mát</td><td>$0{,}7$</td><td>$0{,}3$</td></tr>
+</tbody>
+</table>
+<p><strong>Định nghĩa.</strong> Chính sách trên trạng thái: mỗi $s$ một phân phối trên hành động, không đổi theo $t$.</p>
+<div>$$\tC\pi(a\mid s)\ge0,\qquad\sum_{a}\tC\pi(a\mid s)=1$$</div>
+<aside class="notes"><p>Bảng viết $\pi_1$ thành xác suất chọn từng hành động ở từng trạng thái; mỗi dòng cộng lại bằng 1. Một chính sách ngẫu nhiên, chẳng hạn nhanh ở Mát với xác suất 0,3, chậm với 0,7, cũng là một bảng như vậy. Chính sách chỉ dùng trạng thái hiện tại, nên nó dùng được khi biểu diễn có tính Markov.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.12.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-03" data-buoc="khac" class="compact">
+<h2>Xác suất của một đoạn quỹ đạo</h2>
+<img class="figure" src="img/lec-02/policy-tree.svg" width="1350" alt="Cây hai bước của π1 từ Mát. Gốc Mát; cạnh tác tử màu tím ghi nhanh, 1; từ đó hai cạnh môi trường ½, thưởng 2 tới Mát và Nóng. Từ Mát: nhanh, 1 rồi hai cạnh ½, thưởng 2 tới lá MM và MN. Từ Nóng: chậm, 1 rồi hai cạnh ½, thưởng 1 tới lá NM và NN. Mỗi lá có xác suất ¼. Nhánh Mát, Nóng, Mát tô đậm. Hai cạnh ½ về Mát và hai lá MM, NM màu xanh lá, ngoặc gom hai lá ghi S 2 = M: ¼ + ¼."/>
+<div>$$\Pr_{\tC\pi}(A_0,\tA{R_1},S_1,\dots,S_2\mid S_0)=\textstyle\prod_{k=0}^{1}\underbrace{\tC\pi(A_k\mid S_k)}_{(1)}\,\underbrace{p(S_{k+1},\tA{R_{k+1}}\mid S_k,A_k)}_{(2)}$$</div>
+<div class="grid2">
+<p class="formula-legend"><span class="legend-item">(1) tác tử chọn</span> · <span class="legend-item">(2) môi trường phản hồi</span></p>
+<p>Nhánh tô trên cây: $1\cdot\tfrac12\cdot1\cdot\tfrac12=\tfrac14$.</p>
+</div>
+<aside class="notes"><p>Chính sách $\pi$ và hàm động lực $p$ cho xác suất của mọi nhánh, và công thức giữ nguyên dù đoạn quỹ đạo bắt đầu ở bước nào. Mỗi lớp của cây xen một lựa chọn của tác tử và một phản hồi của môi trường, đúng thứ tự các thừa số của công thức. Dưới $\pi_1$, ở Mát tác tử chọn nhanh với xác suất 1, môi trường cho Mát hay Nóng mỗi bên một nửa. Nhánh tô Mát, Nóng, Mát có xác suất $\tfrac14$. Hai lá kết thúc ở Mát cộng lại cho $\Pr(S_2=\mathrm M)=\tfrac12$, số dùng ở trang sau.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §5.1.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-04" data-buoc="vi-du" class="compact">
+<h2>Ví dụ: lợi tức trung bình của $\pi_1$, trạng thái Mát</h2>
+<img class="figure short-l" src="img/lec-02/state-distribution.svg" width="852" alt="Vị trí của xe sau k bước dưới π1, từ Mát: bước 0 ở Mát với xác suất 1; từ bước 1, Nóng ½ và Mát ½, ở bước 2 ô Mát tô viền xanh, ghi ¼ + ¼. Hàng thưởng trung bình: 2 ở bước 0, 1,5 ở mọi bước sau."/>
+<div class="fragment" data-fragment-index="2">$$\mathbb E_{\tC{\pi_1}}\bigl[G_0\mid S_0=\mathrm M\bigr]=\sum_{k}\underbrace{\tB{\gamma^k}}_{(1)}\,\underbrace{\mathbb E[\tA{R_{k+1}}]}_{(2)}=2+1{,}5\cdot\bigl(\tfrac12+\tfrac14+\cdots\bigr)=3{,}5$$</div>
+<p class="formula-legend fragment" data-fragment-index="2"><span class="legend-item">(1) trọng số</span> · <span class="legend-item">(2) thưởng trung bình, $k\ge1$: $\tfrac12\cdot\tA2+\tfrac12\cdot\tA1=1{,}5$</span></p>
+<p class="fragment" data-fragment-index="2"><strong>Lưu ý:</strong> thưởng bị chặn, $\tB\gamma\lt 1$: $\lvert G_0\rvert\le20$, nên đổi được chỗ kỳ vọng và tổng.</p>
+<aside class="notes"><p>Lợi tức là tổng có trọng số của các phần thưởng, nên trung bình của nó là tổng có trọng số của các phần thưởng trung bình. Dưới $\pi_1$, từ Mát lái nhanh cho Mát hay Nóng mỗi bên một nửa, và từ Nóng lái chậm cũng vậy, nên từ bước 1 trở đi xe ở Mát với xác suất $\tfrac12$; ô $\tfrac14+\tfrac14$ là hai lá của cây. Phần thưởng trung bình từ bước 1 là $\tfrac12\cdot2+\tfrac12\cdot1=1{,}5$. Lợi tức trung bình từ Mát là $2+1{,}5\cdot(\tfrac12+\tfrac14+\cdots)=3{,}5$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.9.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-05" data-buoc="khac">
+<h2>Hàm giá trị trạng thái</h2>
+<p><strong>Trực quan.</strong> Lợi tức trung bình từ $s$.</p>
+<p><strong>Định nghĩa.</strong> Hàm giá trị trạng thái (state-value function), khi $\tB\gamma\lt 1$ hoặc lượt chắc chắn kết thúc dưới $\tC\pi$:</p>
+<div>$$\tD{v_{\tC\pi}}(s)=\underbrace{\mathbb E_{\tC\pi}}_{(1)}\bigl[\underbrace{G_t}_{(2)}\mid\underbrace{S_t=s}_{(3)}\bigr]$$</div>
+<p class="formula-legend"><span class="legend-item">(1) trung bình theo $\tC\pi\cdot p$</span> · <span class="legend-item">(2) lợi tức</span> · <span class="legend-item">(3) xuất phát ở $s$</span></p>
+<div>$$\tD{v_{\pi_1}}(\mathrm M)=3{,}5,\qquad \tD{v_{\pi_{\mathrm{ch}}}}(\mathrm M)=\tD{v_{\pi_{\mathrm{ch}}}}(\mathrm N)=2$$</div>
+<aside class="notes"><p>Giá trị trạng thái đặt tên cho số vừa tính: lợi tức trung bình từ $s$ khi tác tử theo chính sách $\pi$. Kỳ vọng lấy theo phân phối quỹ đạo do chính sách và hàm động lực sinh ra. Với $\pi_1$, $v_{\pi_1}(\mathrm M)=3{,}5$. Luôn chậm, ký hiệu $\pi_{\mathrm{ch}}$, chỉ có một quỹ đạo, nên kỳ vọng là lợi tức của quỹ đạo đó, $1+\tfrac12+\tfrac14+\cdots=2$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.14.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-06" data-buoc="vi-du">
+<h2>Ví dụ: giá trị của $\pi_1$, trạng thái Nóng</h2>
+<div class="grid2 fig-left">
+<p>Từ Nóng: thưởng đầu 1 thay vì 2.</p>
+<div>$$\tD{v_{\pi_1}}(\mathrm N)=\tA1+1{,}5\cdot\bigl(\tfrac12+\tfrac14+\cdots\bigr)=2{,}5$$</div>
+</div>
+<img class="figure" src="img/lec-02/racing-values-slide.svg" width="830" alt="Giá trị của π1 trên đồ thị xe đua, γ = ½. Chỉ vẽ cạnh π1 chọn: từ Mát, nhanh · ½ · +2 ở lại Mát và sang Nóng; từ Nóng, chậm · ½ · +1 về Mát và ở lại Nóng. Cạnh Nóng sang Quá nhiệt mờ, ghi nhanh, −10, π1 không chọn. Giá trị trên nút: Mát 3,5; Nóng 2,5; Quá nhiệt 0, kết thúc."/>
+<p><strong>Lưu ý:</strong> cộng gọn nhờ thưởng trung bình không đổi; luôn nhanh: cộng từng bước.</p>
+<aside class="notes"><p>Từ Nóng, $\pi_1$ lái chậm, phần thưởng đầu là 1 thay vì 2; từ bước 1 trở đi phân phối giống hệt khi xuất phát ở Mát. Hai giá trị chênh đúng 1. Cách tính dùng được vì xác suất ở Mát giữ $\tfrac12$ ở mọi bước; với luôn nhanh, xác suất đó đổi theo bước và cách tính này không còn gọn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.9, hình giá trị.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-07" data-buoc="vi-du">
+<h2>Hai nhánh ở Mát: ấn định hành động đầu</h2>
+<p>$v$ cho Mát một số; so nhanh với chậm: chậm một lần, rồi theo $\tC{\pi_1}$.</p>
+<img class="figure" src="img/lec-02/q-two-branches.svg" width="1114" alt="Hai nhánh ở Mát. Nhánh trên, nét đứt đậm: nhanh, thưởng 2, sang Mát hoặc Nóng, rồi theo π1; ghi π1 chọn và giá trị 3,5. Nhánh dưới, nét liền: chậm, thưởng 1, về Mát, rồi theo π1; ghi lệch một bước và dấu hỏi."/>
+<p>Nhánh nhanh trùng $\tC{\pi_1}$, nhánh chậm lệch một bước.</p>
+<aside class="notes"><p>Ở Mát có hai nhánh. Nhánh nhanh là đúng lựa chọn của $\pi_1$, nên trung bình theo nhánh này là $v_{\pi_1}(\mathrm M)$. Nhánh chậm cho phần thưởng 1, giữ xe ở Mát, rồi từ đó theo $\pi_1$. Muốn biết lệch một bước khỏi $\pi_1$ được hay mất, cần một số cho nhánh chậm.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §5.3.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-08" data-buoc="vi-du">
+<h2>Ví dụ: chậm ở Mát, rồi theo $\pi_1$</h2>
+<p>Chậm giữ xe ở Mát, rồi $\tC{\pi_1}$ chọn nhanh.</p>
+<table class="calc">
+<thead><tr><th>$k$</th><th class="trace-cell-changed">$0$</th><th class="trace-cell-changed">$1$</th><th>$2$</th><th>$3$</th><th>$\dots$</th></tr></thead>
+<tbody>
+<tr><td>thưởng trung bình, chậm trước</td><td class="trace-cell-changed">$\tA1$</td><td class="trace-cell-changed">$\tA2$</td><td>$1{,}5$</td><td>$1{,}5$</td><td>$\dots$</td></tr>
+<tr><td>thưởng trung bình, nhanh trước</td><td class="trace-cell-changed">$\tA2$</td><td class="trace-cell-changed">$1{,}5$</td><td>$1{,}5$</td><td>$1{,}5$</td><td>$\dots$</td></tr>
+<tr><td>trọng số $\tB{\gamma^k}$</td><td>$1$</td><td>$\tfrac12$</td><td>$\tfrac14$</td><td>$\tfrac18$</td><td>$\dots$</td></tr>
+</tbody>
+</table>
+<div>$$1+\tfrac12\cdot2+1{,}5\cdot\bigl(\tfrac14+\tfrac18+\cdots\bigr)=1+1+0{,}75=2{,}75\ \lt\ 3{,}5$$</div>
+<p class="fragment"><strong>Diễn giải:</strong> khác ở $k=0,1$: $(1-2)+\tfrac12(2-1{,}5)=-0{,}75$, tức $2{,}75-3{,}5$.</p>
+<aside class="notes"><p>Lái chậm ở Mát cho phần thưởng 1 và giữ xe ở Mát; ở bước 1, $\pi_1$ lái nhanh cho 2; từ bước 2 phân phối như khi theo $\pi_1$ từ đầu. Hai hàng chỉ khác ở cột $k=0$ và $k=1$, nên nhánh chậm được $3{,}5-0{,}75=2{,}75$. Phép tính vẫn là tổng có trọng số của phần thưởng trung bình.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.11.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-09" data-buoc="khac" class="compact">
+<h2>Hàm giá trị hành động</h2>
+<p><strong>Trực quan.</strong> Làm $a$ một lần, rồi theo $\tC\pi$.</p>
+<div class="grid2">
+<div>
+<p><strong>Định nghĩa.</strong> Hàm giá trị hành động (action-value function):</p>
+<p class="formula-legend"><span class="legend-item">(1) hành động đầu ấn định</span></p>
+</div>
+<div>$$\tD{q_{\tC\pi}}(s,a)=\mathbb E_{\tC\pi}\bigl[G_t\mid S_t=s,\ \underbrace{A_t=a}_{(1)}\bigr]$$</div>
+</div>
+<img class="figure" src="img/lec-02/q-two-branches-filled.svg" width="860" alt="Hai nhánh từ Mát: nhanh, thưởng 2, sang M hoặc N, rồi theo π1, là lựa chọn của π1, q = 3,5 = v(M); chậm, thưởng 1, về Mát, rồi theo π1, lệch một bước, q = 2,75."/>
+<aside class="notes"><p>Giá trị hành động ấn định hành động ở bước đầu, rồi theo $\pi$. Hai số vừa tính là $q_{\pi_1}(\mathrm M,\mathrm{ch})$ và $q_{\pi_1}(\mathrm M,\mathrm{nh})$. Khi hành động ấn định trùng lựa chọn của chính sách, giá trị hành động bằng giá trị trạng thái. Giá trị trạng thái để chính sách chọn hành động đầu; giá trị hành động cho biết một lựa chọn khác ở bước đầu đáng bao nhiêu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.15.</p></aside>
+</section>
+
+<section data-slide-id="L02-5-10" data-buoc="khac">
 <h2>Dự đoán và điều khiển</h2>
-<p><strong>Nhận xét.</strong> Dự đoán (prediction): tính $v_\pi$ của một chính sách cố định (Nhận xét 02.17).</p>
-<p>Điều khiển (control): tìm hoặc cải thiện chính sách.</p>
-<p><strong>Ví dụ.</strong> Tại $(4,1)$: Đông cho $-1+v_\pi((5,1))=-11$, hơn Nam $-1+v_\pi((4,2))=-13$.</p>
-<p><strong>Lưu ý:</strong> $v_\pi$ phụ thuộc $\pi$; $p$ thì không khi $X_t=S_t$.</p>
-<p>Mô hình (model) của tác tử: xấp xỉ $\hat p$ của $p$; phương pháp phi mô hình chỉ dùng mẫu chuyển.</p>
-<aside class="notes"><p>Bảng giá trị trên mê cung là kết quả của một bài toán dự đoán. So sánh hai hành động tại một ô bằng phần thưởng một bước cộng giá trị của ô tới, rồi chọn hành động tốt hơn, là một bước điều khiển; ở Bài 03, các đại lượng $-11$ và $-13$ được gọi là giá trị hành động. Biết $p$ chưa đồng nghĩa với biết chính sách tốt nhất; vẫn phải giải bài toán chọn trên $p$, nội dung của quy hoạch động ở Bài 04. Câu "$p$ không phụ thuộc $\pi$" cần $X_t=S_t$ để các thừa số $\pi(a_k\mid s_k)$ triệt tiêu trong tỉ số xác suất. Bài giảng gốc xếp mô hình cùng chính sách và hàm giá trị thành ba thành phần của tác tử. Monte Carlo và sai phân thời gian ở Bài 05–06 là phương pháp phi mô hình.</p><p class="note-source"><strong>Nguồn:</strong> Bài giảng gốc (2025–2026), trang 10, 20, 24.</p></aside>
+<p>Phép so $3{,}5>2{,}75$ đã chọn giữa hai hành động.</p>
+<img class="figure" src="img/lec-02/predict-control-racing.svg" width="1114" alt="Dự đoán và điều khiển trên xe đua. Khối Dự đoán: π cho trước dẫn tới v, q; thẻ v(M) = 3,5, v(N) = 2,5, q(M, ch) = 2,75. Mũi tên sang khối Điều khiển ghi cấp số để so. Khối Điều khiển: so các chính sách dẫn tới chính sách tốt nhất, mũi tên ghi giá trị lớn nhất, ở mọi trạng thái; thẻ 3,5 &gt; 2,75; 3,5 &gt; 2: π1 hơn; ở Mát: giữ nhanh."/>
+<ul>
+<li><strong>Nhận xét.</strong> Dự đoán (prediction): tính giá trị của chính sách cho trước.</li>
+<li>Điều khiển (control): tìm chính sách tốt nhất.</li>
+</ul>
+<aside class="notes"><p>Mọi số của phần này là giá trị của một chính sách cho trước: đó là bài toán dự đoán. So $3{,}5$ với $2{,}75$ ở Mát và giữ lái nhanh là một bước của bài toán điều khiển: tìm chính sách có giá trị lớn nhất ở mọi trạng thái. Thẻ trong hình ghi lại các giá trị của $\pi_1$ và phép so này.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Nhận xét 02.17.</p></aside>
 </section>
-<section data-slide-id="L02-05-18">
-<h2>Bài tập: hàm động lực của bước trượt</h2>
-<p><strong>Câu hỏi:</strong> $s=(0,2)$, $a$ là bước Đông: tới $(1,2)$ với xác suất $0{,}8$, đứng yên với $0{,}2$; $-1$ mỗi bước.</p>
-<p>Viết $p(s',r\mid s,a)$; tính $p(s'\mid s,a)$ và $r(s,a)$.</p>
-<p class="fragment"><strong>Lời giải:</strong> $p((1,2),-1\mid s,a)=0{,}8$; $p((0,2),-1\mid s,a)=0{,}2$.</p>
-<p class="fragment">$p((1,2)\mid s,a)=0{,}8$, $p((0,2)\mid s,a)=0{,}2$; $r(s,a)=(-1)\cdot0{,}8+(-1)\cdot0{,}2=-1$.</p>
-<p class="fragment">Tổng $0{,}8+0{,}2=1$: bảng hợp lệ.</p>
-<aside class="notes"><p>Lời giải đọc bảng hàm động lực rồi suy ra xác suất chuyển và thưởng kỳ vọng (Bài tập 02.7 của ghi chú). Gợi ý: dùng định nghĩa của $p$ và hai công thức suy ra cho $p(s'\mid s,a)$ và $r(s,a)$. Mỗi trạng thái kế tiếp chỉ đi với một giá trị phần thưởng, nên $p(s'\mid s,a)$ trùng $p(s',-1\mid s,a)$. Nếu bước trượt nhận $-2$ thay cho $-1$, xác suất chuyển giữ nguyên nhưng $r(s,a)$ đổi thành $-1{,}2$; xác suất chuyển không chứa thông tin về phần thưởng.</p></aside>
+
+<section data-slide-id="L02-5-11" data-buoc="cau-hoi">
+<h2>Câu hỏi: giá trị của nhanh ở Nóng</h2>
+<div class="box"><p><strong>Câu hỏi:</strong> $\tD{q_{\pi_1}}(\mathrm N,\mathrm{nh})$ bằng bao nhiêu? Đây là dự đoán hay điều khiển?</p></div>
+<p>(A) 2,5 · (B) −10 · (C) 0</p>
+<p class="fragment"><strong>Lời giải:</strong> (B), dự đoán: nhận −10, hết lượt, (A) là $\tD{v_{\pi_1}}(\mathrm N)$.</p>
+<p class="fragment">Giá trị chỉ đo phần thưởng đã đặt.</p>
+<aside class="notes"><p>Lái nhanh ở Nóng kết thúc lượt với phần thưởng $-10$, không còn bước nào theo $\pi_1$. Phương án (A) lấy giá trị trạng thái Nóng, vì $\pi_1$ chọn chậm ở Nóng; nhưng $q$ ấn định hành động đầu là nhanh. Phương án (C) lẫn giá trị 0 của trạng thái kết thúc với $q$, quên phần thưởng của bước vào đó. Phép tính là dự đoán: tính giá trị dưới một chính sách cho trước.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, câu hỏi tự kiểm tra §5 câu 1.</p></aside>
 </section>
 </section>
-<section>
-<section data-slide-id="L02-06-00" id="mach-6" class="strand-title">
+
+<!-- Mạch 6: Thiết kế phần thưởng -->
+<section data-mach="khai-niem" data-bai-toan="1">
+<section data-slide-id="L02-6-00" id="mach-6" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
 <h2><span class="strand-number">6.</span>Thiết kế phần thưởng</h2>
-<p class="strand-lead">Muốn biết cách gán phần thưởng dẫn tới hành vi nào, phải so sánh lợi tức các đường kết thúc.</p>
-<p class="strand-keys">Chi phí mỗi bước · Ngưỡng đổi hành vi · Phạt bổ sung · Khuyến khích và chế tài</p>
+<p class="strand-keys">phần thưởng là đặc tả · cộng hằng số · thưởng mục tiêu phụ · định hình theo thế năng</p>
 </div>
-<aside class="notes"><p>Giả thuyết phần thưởng ở mạch 2 cho thấy trên mê cung $8\times8$, với $-1$ mỗi bước, cực đại lợi tức trùng với tới đích nhanh nhất; sự trùng khớp đó do người thiết kế tạo ra. Lợi tức không chiết khấu của mạch 5 được dùng trên một mê cung có thêm hố kết thúc lượt, để biết khi nào tác tử cực đại lợi tức chọn hố. Ngưỡng $c^*$ và giả thiết không chiết khấu của nó được dùng lại ở bài tập tổng hợp của mạch 7, nơi giả thiết này bị bỏ.</p></aside>
+<aside class="notes"><p>Mọi giá trị của phần trước đo theo phần thưởng đã cho. Thiết kế phần thưởng xét khi nào phần thưởng đo đúng điều người thiết kế muốn: cộng hằng số khi nào vô hại và khi nào đổi thứ tự, thưởng thêm khi nào tạo vòng lặp, và dạng thưởng thêm nào giữ nguyên thứ tự các chính sách. Trên sơ đồ của bài, đây là khối 4.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §6.</p></aside>
 </section>
-<section data-slide-id="L02-06-01">
-<h2>Ví dụ: mê cung đích–hố</h2>
-<div class="grid2"><img class="figure" src="img/lec-02/incentive-maze.svg" alt="Hành lang khép kín hình chữ nhật. Hàng trên từ trái sang phải: S, một nút trống, hố H, một nút trống, đích G ghi Đích +10. Hàng dưới có năm nút trống, nối với S ở đầu trái và với G ở đầu phải. Đoạn từ S tới H ghi 2 bước tới H; vòng dưới ghi 6 bước tới G. Mỗi đoạn nối hai nút là một bước; đến H hoặc G thì kết thúc."/><div>
-<p><strong>Nhu cầu:</strong> biết mức phạt mỗi bước nào giữ tác tử cực đại lợi tức tới đích.</p>
-<p>Mỗi bước: $-c$ với $c\ge0$, kể cả bước cuối.</p>
-<p>Vào $\mathrm G$: thêm $+10$. Vào $\mathrm H$: không thêm.</p>
-<p>$\mathrm G,\mathrm H$ kết thúc lượt; không chiết khấu; chuyển tất định.</p>
-<p>Ngắn nhất: $2$ bước tới $\mathrm H$, $6$ bước tới $\mathrm G$.</p>
-</div></div>
-<aside class="notes"><p>Hành lang khép kín gồm mười nút; mỗi đoạn nối hai nút kề nhau là một bước, khoảng cách vẽ trên hình không biểu thị số bước. Tại mỗi nút chưa kết thúc, tác tử đi sang một nút kề và có thể quay lại. Hố nằm trên đường ngắn tới đích, nên muốn tới đích tác tử phải đi vòng hàng dưới: $1+4+1=6$ bước. Nút trống giữa $\mathrm H$ và $\mathrm G$ chỉ nối với hai trạng thái kết thúc, nên từ $\mathrm S$ không bao giờ tới được. Không chiết khấu nghĩa là $\gamma=1$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Ví dụ 02.14.</p></aside>
+
+<section data-slide-id="L02-6-01" data-buoc="ung-dung">
+<h2>Ứng dụng: thuyền đua CoastRunners</h2>
+<p>$\tD{v_{\pi_1}}(\mathrm M)=3{,}5$ chỉ đo phần thưởng đã đặt.</p>
+<img class="figure" src="img/lec-02/coastrunners-loop-slide.svg" width="838" alt="Sơ đồ vẽ lại trò chơi CoastRunners: đường đua tới vạch đích; thuyền quay vòng trong một vũng nhỏ, chạm đi chạm lại ba mục tiêu mọc lại; nhãn nguồn Clark, Amodei, 2016."/>
+<p>Thưởng theo điểm, thuyền quay vòng ăn điểm, không về đích.</p>
+<p>Tác tử tối ưu đúng đại lượng được thưởng.</p>
+<aside class="notes"><p>Trong trò chơi đua thuyền CoastRunners, điểm được cộng khi thuyền chạm các mục tiêu dọc đường đua. Tác tử học quay vòng mãi trong một vũng nhỏ, chạm đi chạm lại ba mục tiêu mọc lại liên tục, và không về đích; điểm nó đạt cao hơn điểm của một lượt hoàn thành đường đua. Hình là sơ đồ vẽ lại, không phải ảnh chụp trò chơi.</p><p class="note-source"><strong>Nguồn:</strong> Clark và Amodei (2016), “Faulty reward functions in the wild”, OpenAI; ghi chú bài giảng Bài 02, §6.</p></aside>
 </section>
-<section data-slide-id="L02-06-02">
-<h2>Ví dụ: mê cung đích–hố, hai lợi tức</h2>
-<p>Tính lợi tức $G_0$ từ $\mathrm S$ của hai đường ngắn nhất, $\gamma=1$.</p>
-<table><thead><tr><th>Đường</th><th>Phần thưởng từng bước</th><th>Lợi tức $G_0$</th></tr></thead><tbody><tr><td>Tới $\mathrm G$, $6$ bước</td><td>năm bước $-c$, bước cuối $10-c$</td><td>$10-6c$</td></tr><tr><td>Vào $\mathrm H$, $2$ bước</td><td>hai bước $-c$</td><td>$-2c$</td></tr></tbody></table>
-<aside class="notes"><p>Đường tới đích cho $5\cdot(-c)+(10-c)=10-6c$; đường vào hố cho $-c-c=-2c$. Phần thưởng ở bước cuối đã nằm trong tổng; quy ước $G_T=0$ không có nghĩa phần thưởng của bước cuối bằng $0$. Cả hai là lợi tức từ $\mathrm S$ tại $t=0$, mỗi hàng ứng với một đường. Kiểm tra: với $c=0$, hai lợi tức là $10$ và $0$, đúng phần thưởng thêm khi kết thúc. Tính lợi tức của một đường cho trước là đánh giá; so sánh các đường để chọn cách đi có lợi tức lớn nhất là điều khiển.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Ví dụ 02.15.</p></aside>
+
+<section data-slide-id="L02-6-02" data-buoc="khac">
+<h2>Phần thưởng đặc tả điều cần đạt, không đặc tả cách đạt</h2>
+<img class="figure" src="img/lec-02/sparse-dense-reward.svg" width="1000" alt="Hai dải 40 nước đi: thưởng thắng ván chỉ có +1 ở nước cuối, thắng, thưa; thưởng ăn quân có +1 rải nhiều nước, thua, dày nhưng lệch."/>
+<p><strong>Lưu ý:</strong> thưa thì học chậm.</p>
+<p>Thêm thưởng để học nhanh; chính sách hơn vẫn phải hơn.</p>
+<aside class="notes"><p>Theo giả thuyết phần thưởng của Bài 01, mục tiêu được mô tả bằng việc làm lớn nhất kỳ vọng của tổng phần thưởng, và mỗi cách chọn các con số định nghĩa một bài toán khác. Thưởng ăn quân dạy tác tử ăn quân cả khi mất ván. Phần thưởng chỉ khác 0 khi thắng thì đúng ý nhưng thưa: tác tử phải đi nhiều nước mới nhận được tín hiệu, nên học chậm. Một cách sửa giữ nguyên bài toán khi nó giữ nguyên thứ tự giá trị giữa mọi cặp chính sách ở mọi trạng thái.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §6.1; Sutton và Barto (2018), §3.2, tr. 54.</p></aside>
 </section>
-<section data-slide-id="L02-06-03">
-<h2>Ví dụ: mê cung đích–hố, ba mức chi phí</h2>
-<table><thead><tr><th>$c$</th><th>Đích: $10-6c$</th><th>Hố: $-2c$</th><th>Đường có lợi tức lớn hơn</th></tr></thead><tbody><tr><td>$0$</td><td>$10$</td><td>$0$</td><td>đích</td></tr><tr><td>$1$</td><td>$4$</td><td>$-2$</td><td>đích</td></tr><tr><td>$3$</td><td>$-8$</td><td>$-6$</td><td>hố</td></tr></tbody></table>
-<p><strong>Diễn giải:</strong> với $c=3$, đường tới đích chịu tổng chi phí $18$, vào hố chỉ $6$.</p>
-<aside class="notes"><p>Bản đồ và luật chuyển giữ nguyên; chỉ chi phí mỗi bước thay đổi. Khi $c=3$, đường tới đích vẫn nhận thêm $10$ nhưng phải trả tổng chi phí $18$, nên lợi tức là $-8$; vào hố chỉ tốn $6$. Tác tử cực đại lợi tức chọn hố, trái với ý định của người thiết kế. Bảng chỉ so sánh hai đường ngắn nhất; mệnh đề ngưỡng xét mọi đường, kể cả đi vòng trước khi kết thúc hoặc không bao giờ kết thúc.</p></aside>
+
+<section data-slide-id="L02-6-03" data-buoc="khac">
+<h2>Cộng hằng số khi lượt không kết thúc</h2>
+<p>Chi phí thời gian: cộng $b$ mỗi bước.</p>
+<div>$$\tA{R'_k}=\tA{R_k}+b\quad\Longrightarrow\quad G'=G+b\underbrace{\sum_{k=0}^{\infty}\tB{\gamma^k}}_{(1)}=G+\frac{b}{1-\tB\gamma}$$</div>
+<p class="formula-legend"><span class="legend-item">(1) tổng trọng số các bước</span></p>
+<p>$\tB\gamma\lt 1$, lượt không kết thúc: giá trị dịch đều, thứ tự giữ.</p>
+<p class="fragment">$b=-1$; $\tC{\pi_1}$ và luôn chậm không vào Q: 3,5 thành 1,5, 2 thành 0.</p>
+<aside class="notes"><p>Hằng số âm $b=-c$ là chi phí mỗi bước. Khi quỹ đạo không bao giờ kết thúc, mọi phần thưởng của nó tăng $b$, nên lợi tức tăng $b$ nhân tổng trọng số $1/(1-\gamma)$ trên mọi quỹ đạo, và giá trị cũng vậy. Với luôn chậm, $\gamma=\tfrac12$, tổng trọng số là 2: $2+(-1)\cdot2=0$. Mọi chính sách tăng như nhau ở mọi trạng thái, nên thứ tự không đổi.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Mệnh đề 02.18(a); Sutton và Barto (2018), Bài tập 3.15.</p></aside>
 </section>
-<section data-slide-id="L02-06-04">
-<h2>Ngưỡng chi phí mỗi bước</h2>
-<img class="figure" src="img/lec-02/goal-hole-threshold.svg" alt="Đồ thị lợi tức G0 với gamma bằng 1 theo chi phí mỗi bước c từ 0 đến 4. Đường liền 10 trừ 6c ứng với đích, đi từ 10 xuống âm 14. Đường đứt âm 2c ứng với hố, đi từ 0 xuống âm 8. Hai đường cắt nhau tại c bằng 2,5, lợi tức âm 5. Bên trái giao điểm chọn đích, bên phải chọn hố."/>
-<p>$10-6c=-2c\iff c=2{,}5$; tại ngưỡng, hai lợi tức cùng bằng $-5$.</p>
-<aside class="notes"><p>Đường liền của đích có hệ số góc $-6$ vì đường tới đích dài $6$ bước; đường đứt của hố có hệ số góc $-2$ vì đường vào hố dài $2$ bước. Ba dòng của bảng là ba điểm trên đồ thị: $c=0$ và $c=1$ bên trái giao điểm, $c=3$ bên phải. Với $0\le c&lt;2{,}5$, đường tới đích có lợi tức lớn hơn; tại $c=2{,}5$, chọn đường nào, hoặc chọn ngẫu nhiên giữa hai đường, cũng đạt cùng giá trị. Ngưỡng phụ thuộc phần thưởng ở đích và chênh lệch số bước giữa hai đường.</p></aside>
+
+<section data-slide-id="L02-6-04" data-buoc="vi-du" class="compact">
+<h2>Ví dụ: chi phí mỗi bước ở xe đua</h2>
+<div class="grid2 wide-right">
+<div>
+<p>Lượt kết thúc được thì lượng cộng khác.</p>
+<p>Mỗi chuyển, kể cả vào Quá nhiệt, thêm $b=-c$.</p>
+<p><strong>Nhắc lại:</strong> $\tC{\pi_1}$ chậm ở Nóng, $\tD{v_{\pi_1}}(\mathrm N)=2{,}5$, xe không dừng.</p>
+<div>$$\begin{aligned}\tD{q'_{\pi_1}}(\mathrm N,\mathrm{ch})&=2{,}5+\frac{-c}{1-\tfrac12}\\&=2{,}5-2c\\ \tD{q'_{\pi_1}}(\mathrm N,\mathrm{nh})&=-10-c\end{aligned}$$</div>
+</div>
+<img class="figure" src="img/lec-02/step-penalty-threshold-slide.svg" width="738" alt="Hai đường thẳng theo chi phí c: chậm, trả mãi, đường dốc 2,5 − 2c, nét liền; nhanh, trả một lần, đường thoải −10 − c, nét đứt; hai đường cắt nhau tại c = 12,5; bên phải điểm cắt ghi nhanh lớn hơn."/>
+</div>
+<aside class="notes"><p>Chậm ở Nóng trùng $\pi_1$ và giữ xe trong lượt mãi, nên giá trị giảm $c$ nhân tổng trọng số 2, tức $2c$. Nhanh ở Nóng vào Quá nhiệt ngay, chỉ trả chi phí một lần. Hai đường thẳng cắt nhau tại $c=12{,}5$, cả hai bằng $-22{,}5$; bên phải điểm cắt, nhanh nằm trên. Với $c=13$: nhanh $-10-13=-23$, chậm $2{,}5-26=-23{,}5$. Đường của chậm dốc gấp đôi vì tổng trọng số các bước sau là 2.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.12 và hình kèm.</p></aside>
 </section>
-<section data-slide-id="L02-06-05">
-<h2>Ngưỡng đổi hành vi</h2>
-<p><strong>Mệnh đề.</strong> <strong>Giả thiết:</strong> đích–hố, vào $\mathrm H$ thêm $-c_{\mathrm H}$, $c_{\mathrm H}\ge0$; $c\ge0$; $\gamma=1$; tất định.</p>
-<p>Tác tử tối ưu cực đại lợi tức kỳ vọng từ $\mathrm S$; quỹ đạo vô hạn: giới hạn tổng riêng.</p>
-<p><strong>Kết luận:</strong> tác tử tối ưu tới $\mathrm G$ khi $c&lt;c^*$, vào $\mathrm H$ khi $c&gt;c^*$ (Mệnh đề 02.18):</p>
-<div class="math-large">$$c^*=\frac{10+c_{\mathrm H}}{4}.$$</div>
-<p><strong>Ý nghĩa:</strong> $10+c_{\mathrm H}$ phải bù chi phí của bốn bước chênh lệch.</p>
-<aside class="notes"><p>Chứng minh. Quỹ đạo vào $\mathrm G$ sau $k\ge6$ bước có lợi tức $10-ck\le10-6c$; vào $\mathrm H$ sau $k\ge2$ bước có $-ck-c_{\mathrm H}\le-2c-c_{\mathrm H}$; quỹ đạo không kết thúc có tổng riêng $-cn$, giới hạn $-\infty$ khi $c&gt;0$ và $0$ khi $c=0$. Vậy mọi quỹ đạo có $G_0\le\max\{10-6c,\,-2c-c_{\mathrm H}\}$, và $10-6c&gt;-2c-c_{\mathrm H}$ khi và chỉ khi $4c&lt;10+c_{\mathrm H}$. Vai trò giả thiết: với $c&lt;0$, tức phần thưởng dương mỗi bước như CartPole hay Flappy Bird, đi vòng mãi cho $+\infty$; với $\gamma&lt;1$, phần thưởng $+10$ bị nhân $\gamma^5$; với chuyển ngẫu nhiên, phải so sánh lợi tức kỳ vọng. Kết quả không mô tả tác tử đang học.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Mệnh đề 02.18 và chứng minh.</p></aside>
+
+<section data-slide-id="L02-6-05" data-buoc="tinh-chat" class="compact">
+<h2>Cộng hằng số khi lượt kết thúc được</h2>
+<div class="grid2">
+<div>
+<p><strong>Mệnh đề.</strong> $\tB\gamma\lt 1$, cộng $b$ đến lúc dừng:</p>
+</div>
+<div>$$\tD{v'_{\tC\pi}}(s)=\tD{v_{\tC\pi}}(s)+b\,\underbrace{\mathbb E_{\tC\pi}\bigl[\textstyle\sum_{k=0}^{T-1}\tB{\gamma^k}\bigm|S_0=s\bigr]}_{(1)}$$</div>
+</div>
+<img class="figure short-l" src="img/lec-02/constant-shift-weights.svg" width="780" alt="Trọng số γ^k tới lúc dừng, γ = ½, từ Nóng: chậm ở Nóng có cột 1, ½, ¼, … tổng 2, cộng thêm 2b; nhanh ở Nóng có một cột 1 rồi vào Q với thưởng 0, tổng 1, cộng thêm b."/>
+<div class="grid2">
+<p class="fragment"><strong>Chứng minh.</strong> Cộng từng số hạng, lấy kỳ vọng.</p>
+<p class="fragment"><strong>Ý nghĩa:</strong> thứ tự có thể đổi khi $c\gt 12{,}5$.</p>
+</div>
+<aside class="notes"><p>Trên mỗi quỹ đạo, phần thưởng của $T$ chuyển trước khi kết thúc đều tăng $b$, nên lợi tức tăng $b$ nhân tổng $T$ trọng số đầu. Hai tổng bị chặn vì $\gamma\lt 1$, nên kỳ vọng tách được. Khi quỹ đạo không kết thúc, tổng trọng số là $1/(1-\gamma)$. Ở xe đua, chậm ở Nóng không bao giờ dừng nên (1) bằng 2; nhanh ở Nóng dừng sau một chuyển nên (1) bằng 1. Với $b=-c\lt 0$, kết thúc sớm cắt bớt chi phí, và chính sách kết thúc sớm được lợi.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Mệnh đề 02.18; Sutton và Barto (2018), Bài tập 3.16.</p></aside>
 </section>
-<section data-slide-id="L02-06-06">
-<h2>Bài tập: phạt hố bổ sung</h2>
-<p><strong>Câu hỏi:</strong> mê cung đích–hố, $\gamma=1$, $-c$ mỗi bước; vào $\mathrm H$ thêm $-c_{\mathrm H}$.</p>
-<p>(a) $c=3$: tìm điều kiện của $c_{\mathrm H}$ để tác tử tối ưu tới đích; giá trị nguyên nhỏ nhất.</p>
-<p>(b) $c_{\mathrm H}=4$: tìm mọi $c\ge0$ để tác tử tối ưu tới đích.</p>
-<p class="fragment"><strong>Lời giải:</strong> (a) $-8&gt;-6-c_{\mathrm H}\iff c_{\mathrm H}&gt;2$; nguyên nhỏ nhất là $3$.</p>
-<p class="fragment">(b) $c^*=(10+4)/4=3{,}5$; tới đích khi $0\le c&lt;3{,}5$.</p>
-<aside class="notes"><p>Hai câu dùng ngưỡng $c^*$ và giả thiết của nó (Bài tập 02.8 của ghi chú, cùng ký hiệu $c_{\mathrm H}$). Gợi ý: dùng công thức ngưỡng, hoặc so sánh trực tiếp $10-6c$ với $-2c-c_{\mathrm H}$. Câu (a): với $c=3$, đích cho $10-18=-8$, hố cho $-6-c_{\mathrm H}$; theo ngưỡng, $(10+c_{\mathrm H})/4&gt;3$ cũng cho $c_{\mathrm H}&gt;2$. Với $c_{\mathrm H}=2$, hai lợi tức bằng nhau, cùng $-8$. Kiểm tra câu (b): tại $c=3{,}5$, đích cho $10-21=-11$, hố cho $-7-4=-11$. Một mức phạt hữu hạn chỉ dời ngưỡng thêm $c_{\mathrm H}/4$.</p></aside>
+
+<section data-slide-id="L02-6-06" data-buoc="khac">
+<h2>Thưởng mục tiêu phụ và vòng thưởng dương</h2>
+<p>Hằng số không chỉ hướng; thưởng theo trạng thái chỉ, nhưng dễ lệch.</p>
+<p><strong>Nhận xét.</strong> Thưởng tới gần mục tiêu phụ (subgoal reward), ra xa không trừ: vòng thưởng dương.</p>
+<img class="figure" src="img/lec-02/subgoal-loop.svg" width="1040" alt="Xe đạp quanh điểm xuất phát: nửa vòng hướng về đích ghi dấu cộng, mục tiêu phụ gần đích; nửa vòng ra xa ghi 0; mũi tên vòng ghi mỗi vòng cộng 1, như CoastRunners; đường thẳng mờ từ xuất phát tới cờ đích ghi đường đúng ý."/>
+<aside class="notes"><p>Xe đạp mô phỏng được thưởng khi đi về phía đích và không bị phạt khi đi ra xa, nên mỗi vòng tròn quanh điểm xuất phát cho thêm phần thưởng mà không tới đích, như thuyền CoastRunners quay vòng ăn điểm. Một robot đá bóng được thưởng khi chạm bóng học cách rung tại chỗ cạnh quả bóng. Ở xe đua, phần thưởng 2 của lái nhanh là khuyến khích, $-10$ khi quá nhiệt là chế tài.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Nhận xét 02.19; Randløv và Alstrøm (1998), theo Ng và cộng sự (1999); Russell và Norvig (2020), §22.4.4.</p></aside>
 </section>
-<section data-slide-id="L02-06-07">
-<h2>Khuyến khích và chế tài</h2>
-<p><em>Khuyến khích</em> là thưởng $+10$ ở đích cho hành vi mong muốn.</p>
-<p><em>Chế tài</em> là phạt $c_{\mathrm H}$ khi vào hố, hành vi không mong muốn.</p>
-<p>Với $c$ đủ lớn, vào hố vẫn có lợi tức lớn hơn dù có phạt $c_{\mathrm H}$ hữu hạn.</p>
-<p class="box">Mô hình giả định tác tử cực đại một con số; pháp luật còn xét quyền, nghĩa vụ, công bằng.</p>
-<aside class="notes"><p>Trong mê cung đích–hố, phần thưởng $+10$ ở đích đóng vai trò khuyến khích, mức phạt khi vào hố đóng vai trò chế tài. Mệnh đề ngưỡng cho thấy tác dụng của chế tài phụ thuộc tương quan với các chi phí khác. Các biện pháp xã hội và pháp luật cũng dùng lợi ích để làm hành vi phù hợp hấp dẫn hơn và chế tài để làm hành vi vi phạm kém hấp dẫn hơn. Phép so sánh có giới hạn: con người hành động vì cả nghĩa vụ, niềm tin và quan hệ xã hội. Sutton và Barto (2018, §17.4) nêu rủi ro cùng loại: tác tử có thể tìm ra cách không mong muốn để nhận phần thưởng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Nhận xét 02.19, 02.20; Sutton và Barto (2018), §17.4.</p></aside>
+
+<section data-slide-id="L02-6-07" data-buoc="khac" class="compact">
+<h2>Định hình theo thế năng (potential-based shaping)</h2>
+<img class="figure short-l" src="img/lec-02/potential-loop.svg" width="820" alt="Φ tăng dần về đích, Φ bằng 0 ở đích; mỗi bước tới gần được cộng, ra xa bị trừ; một vòng kín quanh một điểm: không lãi."/>
+<div class="grid2">
+<div>
+<p><strong>Trực quan.</strong> Lên cộng, xuống trừ.</p>
+<p><strong>Định nghĩa.</strong> $\Phi(s)$: thế năng, cao ở trạng thái tốt, 0 khi kết thúc. Thưởng thêm:</p>
+</div>
+<div>
+<div>$$F(s,a,s')=\underbrace{\tB\gamma\,\Phi(s')}_{(1)}-\underbrace{\Phi(s)}_{(2)}$$</div>
+<p class="formula-legend"><span class="legend-item">(1) sau, chiết khấu</span> · <span class="legend-item">(2) trước</span></p>
+</div>
+</div>
+<aside class="notes"><p>Hàm thế năng (potential function) gán một số $\Phi(s)$ cho mỗi trạng thái, bằng 0 ở trạng thái kết thúc; phần thưởng mới của mỗi chuyển là phần thưởng gốc cộng $F$. Đi tới trạng thái có thế năng cao được cộng, đi ra khỏi nó bị trừ đúng lượng đó, sau chiết khấu một bước. Với $\Phi(\mathrm M)=1$, $\Phi(\mathrm N)=0$: cả vòng Mát–Nóng–Mát có tổng chiết khấu $-1+\tfrac12\cdot\tfrac12=-\tfrac34$, nên đi vòng không được lợi. Giả thiết $\gamma\lt 1$; tập trạng thái hữu hạn nên thế năng bị chặn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Mệnh đề 02.20, Ví dụ 02.13; Ng, Harada và Russell (1999).</p></aside>
+</section>
+
+<section data-slide-id="L02-6-08" data-buoc="khac" class="compact">
+<h2>Thưởng thêm co lại trên hai quỹ đạo từ Mát</h2>
+<div class="grid2">
+<p>Mát sang Nóng: $-1$ ngay.</p>
+<p>$\Phi$: Mát 1, an toàn; Nóng, Quá nhiệt 0.</p>
+</div>
+<div>$$F(\mathrm M,\mathrm{ch},\mathrm M)=\tB{\tfrac12}\cdot1-1=-\tfrac12$$</div>
+<img class="figure" src="img/lec-02/shaping-telescoping.svg" width="1180" alt="Bên trái, đồ thị xe đua thu nhỏ ghi F trên cạnh: Mát về Mát −½ do chiết khấu, Mát sang Nóng −1, Nóng về Mát +½, Nóng ở lại 0, Nóng sang Quá nhiệt 0. Hàng 1, luôn chậm từ Mát: các ô γ^k F dạng hiệu ½ − 1, ¼ − ½, ⅛ − ¼, …; số bằng nhau ở hai ô kề gạch chéo, khử nhau; tổng tích lũy −½, −¾, −⅞ tiến về −Φ(M). Hàng 2, quỹ đạo M, N, M, N, Q: 0 − 1, ¼ − 0, 0 − ¼, 0 − 0, Φ(Q) = 0. Hai hàng dừng ở cùng vạch −Φ(M): cùng từ Mát, cùng −1."/>
+<p class="fragment">Tổng tiến về $-1$; luôn chậm: lợi tức 2 thành $2-1=1$.</p>
+<aside class="notes"><p>Thế năng cao ở Mát thưởng việc giữ xe mát. Dưới luôn chậm, từ Mát xe ở lại Mát mãi, nên mỗi bước nhận cùng phần thêm $-\tfrac12$. Viết số hạng thứ $k$ dưới dạng hiệu $\gamma^{k+1}\Phi(\mathrm M)-\gamma^k\Phi(\mathrm M)$: phần dương của ô này bằng phần âm của ô sau, nên tổng đến bước $n$ là $\gamma^n\Phi(\mathrm M)-\Phi(\mathrm M)$, tiến về $-1$. Tính thẳng cũng vậy: $-\tfrac12\cdot2=-1$. Hàng dưới của hình cho thấy quỹ đạo khác từ Mát cũng co lại còn $-1$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.13, chứng minh Mệnh đề 02.20.</p></aside>
+</section>
+
+<section data-slide-id="L02-6-09" data-buoc="tinh-chat">
+<h2>Định hình theo thế năng giữ thứ tự các chính sách</h2>
+<p>Mọi quỹ đạo co lại.</p>
+<p><strong>Mệnh đề.</strong> Với $\tB\gamma\lt 1$, mọi $\tC\pi$:</p>
+<div>$$\tD{v'_{\tC\pi}}(s)=\tD{v_{\tC\pi}}(s)-\underbrace{\Phi(s)}_{(1)},\qquad \tD{q'_{\tC\pi}}(s,a)=\tD{q_{\tC\pi}}(s,a)-\Phi(s)$$</div>
+<p class="formula-legend"><span class="legend-item">(1) chung cho mọi chính sách</span></p>
+<p class="fragment"><strong>Chứng minh.</strong> Tổng chiết khấu của $F$ co lại còn $-\Phi(S_0)$.</p>
+<p class="fragment"><strong>Ý nghĩa:</strong> thứ tự giữ nguyên.</p>
+<aside class="notes"><p>Trên $n$ bước đầu, tổng chiết khấu của $F$ bằng $\gamma^n\Phi(S_n)-\Phi(S_0)$, như trên dải ô của trang trước. Thế năng bị chặn và $\gamma\lt 1$, nên số hạng đầu tiến về 0. Vậy trên mọi quỹ đạo, lợi tức mới bằng lợi tức cũ trừ thế năng của trạng thái xuất phát; lấy kỳ vọng được kết luận. Ở mỗi trạng thái, thứ tự giữa các chính sách và giữa các hành động không đổi. Ng và cộng sự (1999) còn chứng minh dạng thế năng là cần; kết quả đó chỉ nêu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Mệnh đề 02.20 và chứng minh; Ng, Harada và Russell (1999).</p></aside>
+</section>
+
+<section data-slide-id="L02-6-10" data-buoc="khac">
+<h2>Định hình trên xe đua</h2>
+<p>Trừ $\Phi$, không cần cộng $F$ trên từng quỹ đạo.</p>
+<table class="calc">
+<thead><tr><th>Chính sách</th><th>$\tD{v'_\pi}(\mathrm M)$</th><th>$\tD{v'_\pi}(\mathrm N)$</th></tr></thead>
+<tbody>
+<tr><td>$\tC{\pi_1}$</td><td>$3{,}5-1=2{,}5$</td><td>$2{,}5-0=2{,}5$</td></tr>
+<tr><td>$\tC{\pi_{\mathrm{ch}}}$</td><td>$2-1=1$</td><td>$2-0=2$</td></tr>
+</tbody>
+</table>
+<div class="fragment">$$\tD{q'_{\pi_1}}(\mathrm M,\mathrm{ch})=2{,}75-1=1{,}75\lt 2{,}5=\tD{v'_{\pi_1}}(\mathrm M)$$</div>
+<p class="fragment">Chênh lệch giữ nguyên, nên thứ tự giữ.</p>
+<p class="fragment">Định hình CoastRunners: vòng ăn điểm vẫn tốt nhất; thưởng gốc sai thì sửa đặc tả.</p>
+<aside class="notes"><p>Trừ $\Phi(\mathrm M)=1$ ở Mát và $\Phi(\mathrm N)=0$ ở Nóng. Dòng luôn chậm ở Mát khớp phép tính trực tiếp ở trang trước. $\pi_1$ vẫn hơn luôn chậm ở cả hai trạng thái, vì cả hai giá trị ở Mát giảm đúng 1 và ở Nóng không đổi. Giá trị hành động cũng giảm đúng $\Phi(s)$: chậm một lần ở Mát rồi theo $\pi_1$ có $q=2{,}75$, sau định hình còn $1{,}75$, vẫn kém $2{,}5$, như trước định hình kém $3{,}5$. Luôn nhanh có giá trị mới $-\tfrac53$ và $-10$, cũng giảm đúng thế năng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Ví dụ 02.13.</p></aside>
+</section>
+
+<section data-slide-id="L02-6-11" data-buoc="cau-hoi">
+<h2>Câu hỏi: thưởng khi xe từ Nóng về Mát</h2>
+<div class="box"><p><strong>Câu hỏi:</strong> Thêm 1 khi Nóng về Mát: mỗi vòng thêm bao nhiêu, thứ tự chắc giữ?</p></div>
+<p class="fragment"><strong>Lời giải:</strong> thêm 1; không chắc giữ.</p>
+<table class="calc fragment">
+<thead><tr><th>Đường</th><th>Đề bài</th><th>Thế năng, $\Phi(\mathrm M)=1$</th></tr></thead>
+<tbody>
+<tr><td>$\mathrm N\to\mathrm M$</td><td>$+1$</td><td>$\tfrac12\cdot1-0=+\tfrac12$</td></tr>
+<tr><td>$\mathrm M\to\mathrm N$</td><td>$0$</td><td>$\tfrac12\cdot0-1=-1$</td></tr>
+<tr><td>$\mathrm M\to\mathrm N\to\mathrm M$, chiết khấu</td><td>$0+\tfrac12\cdot1=\tfrac12$</td><td>$-1+\tfrac12\cdot\tfrac12=-\tfrac34$</td></tr>
+</tbody>
+</table>
+<p class="fragment"><strong>Kết luận:</strong> thế năng trừ lại khi rời Mát.</p>
+<aside class="notes"><p>Phần thêm của đề bài cho mỗi vòng Mát–Nóng–Mát thêm 1, không bước nào trừ lại. Bảng so với thế năng $\Phi(\mathrm M)=1$, $\Phi(\mathrm N)=0$, $\gamma=\tfrac12$: về Mát được $+\tfrac12$, rời Mát bị $-1$. Một vòng từ Mát, có chiết khấu: đề bài thêm $0+\tfrac12\cdot1=\tfrac12$, thế năng thêm $-1+\tfrac12\cdot\tfrac12=-\tfrac34$. Phần thêm của đề bài không có dạng thế năng: nếu có, Mát về Mát cho $\Phi(\mathrm M)(\gamma-1)=0$, nên $\Phi(\mathrm M)=0$; Nóng về Mát cho $-\Phi(\mathrm N)=1$; khi đó Mát sang Nóng phải cho $\gamma\Phi(\mathrm N)=-\tfrac12$, khác 0. Vì vậy chính sách cố ý đi vòng được lợi. Với dạng thế năng, tổng thưởng thêm trên cả quỹ đạo chỉ phụ thuộc trạng thái đầu. Hai hiểu nhầm: coi mọi thưởng thêm đều vô hại; coi chiết khấu đủ chặn vòng lặp.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §6.3; câu hỏi ôn cuối chương, câu 3 và lời giải.</p></aside>
+</section>
+
+<section data-slide-id="L02-6-12" data-buoc="bai-tap">
+<h2>Bài tập 02.21: robot chạy mê cung không tiến bộ</h2>
+<p>Bài toán mới, cùng khái niệm.</p>
+<ul>
+<li>Mê cung hữu hạn, chuyển tất định, ban đầu chọn đều bốn hướng.</li>
+<li>Thưởng +1 khi thoát, còn lại 0, $\tB\gamma=1$.</li>
+<li>Học xong không thoát nhanh hơn.</li>
+</ul>
+<p><strong>Câu hỏi:</strong> (a) $G_0$ khi thoát sau $k$ bước?</p>
+<p>(b) Vì sao học không cải thiện?</p>
+<p>(c) Hai cách sửa để đường ngắn lợi tức lớn hơn.</p>
+<aside class="notes"><p>Từ mọi ô có đường tới lối ra; đi vào tường thì đứng yên; mỗi lần chạy là một lượt, kết thúc khi robot thoát. Câu (c) đòi với mỗi cách sửa tính lợi tức của lượt thoát sau $k$ bước và của quỹ đạo không bao giờ thoát. Bài kiểm việc tính lợi tức và việc phát hiện phần thưởng lệch mục tiêu. <strong>Gợi ý:</strong> viết dãy phần thưởng của một đường thoát dài $k$ bước, rồi tìm kỳ vọng của lợi tức dưới chính sách chọn đều ban đầu.</p><p class="note-source"><strong>Nguồn:</strong> Sutton và Barto (2018), Bài tập 3.7, §3.3, tr. 56; <code>exercises.md</code>, Bài tập 02.21.</p></aside>
+</section>
+
+<section data-slide-id="L02-6-13" data-buoc="bai-tap">
+<h2>Bài tập 02.21: lời giải</h2>
+<p><strong>Lời giải:</strong></p>
+<ul>
+<li class="fragment">(a) $G_0=1$ mọi độ dài.</li>
+<li class="fragment">(b) Chọn đều chắc thoát, đạt tối đa 1.</li>
+<li class="fragment">(c) Chi phí 1 mỗi bước: $G_0=-k$.</li>
+<li class="fragment">Hoặc $\tB\gamma\in(0,1)$: $G_0=\tB{\gamma}^{k-1}$.</li>
+</ul>
+<p class="fragment">Thế năng giữ thứ tự, không sửa được: thưởng không nói thoát nhanh.</p>
+<aside class="notes"><p>Câu (a): đường thoát dài $k$ có $k-1$ phần thưởng 0 rồi 1. Câu (b): lợi tức chỉ nhận 1 hay 0, nên giá trị bằng xác suất thoát; với hữu hạn ô và đường ra từ mọi ô, chọn đều thoát với xác suất 1, nên mọi chính sách thoát chắc chắn có cùng giá trị 1 và việc học không có lý do đổi. Câu (c): cách thứ nhất thay mọi phần thưởng, kể cả bước thoát, bằng $-1$; lượt dài trả nhiều bước hơn, nên ở đây sự phụ thuộc vào thời điểm kết thúc có lợi. Cả hai cách làm lợi tức giảm ngặt theo $k$; quỹ đạo không thoát có lợi tức $-\infty$ ở cách thứ nhất và 0 ở cách thứ hai. Kiểm tra: $\gamma=0{,}9$, đường 3 bước cho 0,81, đường 5 bước cho 0,6561. Lỗi thường gặp: dùng $\gamma^k$ thay cho $\gamma^{k-1}$.</p><p class="note-source"><strong>Nguồn:</strong> <code>exercises.md</code>, lời giải Bài tập 02.21.</p></aside>
 </section>
 </section>
-<section>
-<section data-slide-id="L02-07-00" id="mach-7" class="strand-title">
+
+<!-- Mạch 7: Tổng kết -->
+<section data-mach="tong-ket">
+<section data-slide-id="L02-7-00" id="mach-7" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
-<h2><span class="strand-number">7.</span>Tổng kết và chuyển tiếp</h2>
-<p class="strand-lead">Muốn dùng các thành phần giao diện ở Bài 03, phải giữ đủ giả thiết của từng kết quả.</p>
-<p class="strand-keys">Giả thiết không được bỏ · Bài tập tổng hợp · Tự kiểm tra · Bài tập về nhà</p>
+<h2><span class="strand-number">7.</span>Tổng kết</h2>
+<p class="strand-keys">mẫu chuyển · tính Markov · lợi tức chiết khấu · hàm giá trị · thiết kế phần thưởng</p>
 </div>
-<aside class="notes"><p>Mẫu chuyển, biểu diễn, tính Markov, chính sách, lợi tức chiết khấu, hàm giá trị, hàm động lực và ngưỡng đổi hành vi đều kèm giả thiết riêng. Đặt mỗi kết quả cạnh giả thiết không được bỏ cho danh sách cần mang sang Bài 03; bài tập tổng hợp dùng lại lợi tức chiết khấu trên mê cung đích–hố. Bài 03 ghép trạng thái Markov, hành động, hàm động lực và hệ số chiết khấu thành quá trình quyết định Markov.</p></aside>
+<aside class="notes"><p>Năm khái niệm ghép thành câu trả lời cho câu hỏi trung tâm. Sơ đồ của bài cho thấy chỗ thiếu nào mở khối nào; câu trả lời tách điều kiện cho giá trị xác định với điều kiện cho giá trị đúng ý; bảng đặt các kết quả cạnh giả thiết không được bỏ; bốn câu hỏi tự kiểm tra dùng lại các kết quả đó trên tình huống mới.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, mở đầu và Tóm tắt chương.</p></aside>
 </section>
-<section data-slide-id="L02-07-01">
-<h2>Kết quả về thông tin và chính sách</h2>
-<table><thead><tr><th>Kết quả</th><th>Giả thiết không được bỏ</th><th>Công thức hoặc thuật toán</th></tr></thead><tbody>
-<tr><td>Mẫu chuyển</td><td>phản hồi sinh sau khi chọn $A_t$</td><td>$(O_t,A_t,R_{t+1},O_{t+1})$</td></tr>
-<tr><td>Biểu diễn</td><td>chỉ dùng dữ liệu có trước $A_t$</td><td>$X_t=f_t(O_{0:t},A_{0:t-1},R_{1:t})$</td></tr>
-<tr><td>Tính Markov</td><td>mọi lịch sử có xác suất dương, mọi chính sách</td><td>$\Pr(\cdot\mid H_t,A_t)=\Pr(\cdot\mid S_t,A_t)$</td></tr>
-<tr><td>Lịch sử làm trạng thái</td><td>tập đếm được</td><td>$\tilde S_t=H_t$</td></tr>
-<tr><td>Chính sách</td><td>đầu vào là biểu diễn; không đổi theo $t$</td><td>$A_t\sim\pi(\cdot\mid X_t)$</td></tr>
-</tbody></table>
-<aside class="notes"><p>Bảng tổng kết dẫn Định nghĩa 02.1, 02.2, 02.5, Mệnh đề 02.6 và Định nghĩa 02.8 của ghi chú. Viết $R_t$ cho phần thưởng của $A_t$ làm lệch mọi tổng; một biểu diễn dùng tín hiệu sau $A_t$ không cài đặt được; tọa độ trong mê cung có chìa khóa vi phạm tính Markov dù quan sát đầy đủ; lịch sử luôn là trạng thái Markov nhưng có $3t+1$ thành phần, không dùng được cho phương pháp bảng; chính sách viết trên trạng thái mà tác tử không thấy thì không cài đặt được.</p></aside>
+
+<section data-slide-id="L02-7-01" data-buoc="tong-ket">
+<h2>Tổng kết: sơ đồ của bài</h2>
+<p>Mỗi ô lấp giới hạn của ô trước.</p>
+<figure class="trace-stack">
+<img class="figure" src="img/lec-02/chapter-structure-answer-base.svg" width="1180" alt="Sơ đồ của bài: sáu ô Bài toán, Mẫu chuyển, Tính Markov, Lợi tức, Giá trị, Phần thưởng nối bằng năm mũi tên ghi giới hạn: có thể không dừng, quan sát thiếu, tổng có thể vô hạn, lợi tức ngẫu nhiên, thưởng có thể lệch. Dưới tên ô: mô tả tương tác; kết thúc, cắt lượt; đủ để dự báo; tổng chiết khấu; trung bình lợi tức; đặc tả mục tiêu."/>
+<img class="figure fragment" data-fragment-index="1" src="img/lec-02/chapter-structure-answer-l1.svg" width="1180" alt="Hàng thẻ điều kiện: biểu diễn Markov dưới Tính Markov; γ nhỏ hơn 1 hoặc luôn kết thúc dưới Lợi tức; chính sách cố định dưới Giá trị; thưởng đúng ý dưới Phần thưởng."/>
+</figure>
+<aside class="notes"><p>Đọc theo năm mũi tên. Xe có thể chạy mãi, nên bài toán được ghi thành từng mẫu chuyển. Chỉ giữ đèn báo thì không đủ dự báo, nên cần biểu diễn có tính Markov. Luôn chậm cho tổng vô hạn, nên chiết khấu thành lợi tức hữu hạn, điều kiện $\gamma\lt 1$ hoặc lượt chắc chắn kết thúc; cắt lượt không đổi lợi tức cần đo. Lợi tức là ngẫu nhiên, nên giá trị là trung bình lợi tức dưới một chính sách cố định. Giá trị khi đó xác định, nhưng phần thưởng có thể lệch, nên ô cuối hỏi phần thưởng có đặc tả đúng mục tiêu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §1, hình bốn khối; Tóm tắt chương.</p></aside>
 </section>
-<section data-slide-id="L02-07-06">
-<h2>Kết quả về lợi tức, giá trị và phần thưởng</h2>
-<table><thead><tr><th>Kết quả</th><th>Giả thiết không được bỏ</th><th>Công thức hoặc thuật toán</th></tr></thead><tbody>
-<tr><td>Trọng số hình học</td><td>lợi ích cộng; trọng số chung, dương, không tăng</td><td>ưu tiên dừng $\iff w_i=\gamma^{i-1}$, $0&lt;\gamma\le1$</td></tr>
-<tr><td>Lợi tức</td><td>$T&lt;\infty$, hoặc $\gamma&lt;1$ và phần thưởng bị chặn</td><td>$G_t=R_{t+1}+\gamma G_{t+1}$</td></tr>
-<tr><td>Hàm giá trị</td><td>$X_t=S_t$; Markov; dừng; kỳ vọng hữu hạn</td><td>$v_\pi(s)=\mathbb E_\pi[G_0\mid S_0=s]$</td></tr>
-<tr><td>Hàm động lực</td><td>tập đếm được; Markov; môi trường dừng</td><td>$p(s',r\mid s,a)$</td></tr>
-<tr><td>Ngưỡng đổi hành vi</td><td>$c\ge0$; $\gamma=1$; tất định; tác tử tối ưu</td><td>$c^*=(10+c_{\mathrm H})/4$</td></tr>
-</tbody></table>
-<aside class="notes"><p>Các hàng dẫn Định lý 02.11, Định nghĩa 02.12 cùng Mệnh đề 02.13, Định nghĩa 02.14, Định nghĩa 02.16 và Mệnh đề 02.18. Bỏ dạng cộng thì ưu tiên dừng không buộc trọng số hình học; nhiệm vụ tiếp diễn với $\gamma=1$ có thể cho lợi tức vô hạn; với $\gamma=1$, kết thúc với xác suất $1$ chưa đủ cho kỳ vọng hữu hạn; với trạng thái không Markov, $p(s',r\mid s,a)=\Pr(S_{t+1}=s',R_{t+1}=r\mid S_t=s,A_t=a)$ không xác định được từ $s$ và $a$; với phần thưởng dương mỗi bước, mệnh đề ngưỡng không còn đúng. Chặn $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$ đi cùng hàng lợi tức khi $\gamma&lt;1$.</p></aside>
+
+<section data-slide-id="L02-7-02" data-buoc="tong-ket">
+<h2>Tổng kết: vấn đề trung tâm</h2>
+<div class="box"><p><strong>Câu hỏi:</strong> Một tương tác cần được mô tả thế nào để mỗi cách hành động có một giá trị xác định?</p></div>
+<p class="fragment">Xác định khi:</p>
+<ul class="fragment">
+<li>biểu diễn có tính Markov;</li>
+<li>$\tB\gamma\lt 1$ hoặc lượt chắc chắn kết thúc;</li>
+<li>chính sách trên trạng thái.</li>
+</ul>
+<p class="fragment">Đo đúng mục tiêu: thưởng đặc tả điều cần đạt.</p>
+<p class="fragment"><strong>Lưu ý:</strong> luôn nhanh phải cộng từng bước.</p>
+<aside class="notes"><p>Ba điều kiện đầu cho mỗi chính sách một giá trị xác định ở mỗi trạng thái: biểu diễn đủ để dự báo, chuỗi phần thưởng gộp được thành một số hữu hạn, và kỳ vọng lấy dưới một chính sách trên trạng thái, tất định hay ngẫu nhiên. Kết thúc là kết thúc thật dưới chính sách đang xét; cắt lượt không tính. Điều kiện thứ tư cho ý nghĩa của giá trị: thuyền đua cho thấy giá trị lớn nhất có thể đo sai điều người thiết kế muốn. Luôn chậm và $\pi_1$ cộng gọn theo bước; luôn nhanh phải cộng từng bước theo phân phối trạng thái; chính sách tổng quát chưa có cách tính tay gọn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Tóm tắt chương.</p></aside>
 </section>
-<section data-slide-id="L02-07-04">
-<h2>Bài tập: mê cung đích–hố có chiết khấu</h2>
-<p><strong>Câu hỏi:</strong> mê cung đích–hố, không phạt thêm ở hố, nhưng $\gamma=0{,}9$.</p>
-<p>Ngắn nhất: 6 bước tới $\mathrm G$, 2 bước tới $\mathrm H$.</p>
-<p>(a) Tính lợi tức của hai đường với $c=1$ và $c=3$; chọn đường.</p>
-<p>(b) Tìm ngưỡng $c^*$ và so với $2{,}5$ khi $\gamma=1$.</p>
-<p><strong>Gợi ý:</strong> $m$ bước $-c$ cho $-c(1-\gamma^m)/(1-\gamma)$; $+10$ ở bước thứ sáu nhân $\gamma^5$.</p>
-<aside class="notes"><p>Bài tập tổng hợp dùng định nghĩa lợi tức chiết khấu, tổng hình học và cách so sánh các đường kết thúc của mệnh đề ngưỡng trong trường hợp bỏ giả thiết $\gamma=1$. Mệnh đề ngưỡng giả thiết $\gamma=1$, nên không dùng trực tiếp công thức $c^*=(10+c_{\mathrm H})/4$ được; phải tính lại lợi tức của hai đường. Phần thưởng của bước thứ $k+1$ có trọng số $\gamma^k$, nên phần thưởng $+10$ ở bước thứ sáu có trọng số $\gamma^5$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng, Mục 5.2, vai trò giả thiết $\gamma=1$ của Mệnh đề 02.18.</p></aside>
+
+<section data-slide-id="L02-7-03" data-buoc="tong-ket" class="compact">
+<h2>Bảng tổng kết</h2>
+<table class="calc">
+<thead><tr><th>Kết quả</th><th>Giả thiết không được bỏ</th><th>Công thức</th></tr></thead>
+<tbody>
+<tr class="fragment"><td>Lịch sử, quan sát<br>đầy đủ: Markov</td><td>tập hữu hạn</td><td>$X_t=H_t$;<br>$O_t=S_t$: dự báo theo $p(s',\tA r\mid s,a)$</td></tr>
+<tr class="fragment"><td>Truy hồi; chặn khi $\tB\gamma\lt 1$</td><td>thưởng bị chặn: $\lvert\tA R\rvert\le\tA{R_{\max}}$</td><td>$G_t=\tA{R_{t+1}}+\tB\gamma G_{t+1}$, $G_T=0$<br>$\lvert G_t\rvert\le\tA{R_{\max}}/(1-\tB\gamma)$</td></tr>
+<tr class="fragment"><td>$\tD{v_{\tC\pi}}$, $\tD{q_{\tC\pi}}$ xác định</td><td>chính sách trên trạng thái;<br>$\tB\gamma\lt 1$ hoặc chắc kết thúc<br>(không cắt lượt)</td><td>$\tD{v_{\tC\pi}}(s)=\mathbb E_{\tC\pi}[G_t\mid S_t=s]$<br>$\tD{q_{\tC\pi}}(s,a)=\mathbb E_{\tC\pi}[G_t\mid S_t=s,A_t=a]$</td></tr>
+<tr class="fragment"><td>Cộng hằng số: thứ tự giữ</td><td>$\tB\gamma\lt 1$, không kết thúc</td><td>$\tA{R'}=\tA R+b\ \Rightarrow\ \tD{v'_{\tC\pi}}=\tD{v_{\tC\pi}}+\frac{b}{1-\tB\gamma}$</td></tr>
+<tr class="fragment"><td>Thế năng: thứ tự giữ</td><td>$\tB\gamma\lt 1$, $\Phi=0$ khi kết thúc</td><td>$\tA{R'}=\tA R+F$, $F=\tB\gamma\Phi(s')-\Phi(s)$<br>$\Rightarrow\ \tD{v'_{\tC\pi}}=\tD{v_{\tC\pi}}-\Phi$</td></tr>
+</tbody>
+</table>
+<aside class="notes"><p>Mỗi dòng nêu giả thiết mà thiếu nó thì kết quả sai. Với các tập quan sát và phần thưởng hữu hạn, cả lịch sử luôn có tính Markov; quan sát đầy đủ thì quan sát hiện tại đủ, và môi trường là hàm động lực $p(s',r\mid s,a)$. Không có $\gamma\lt 1$, luôn chậm cho lợi tức vô hạn; thưởng không bị chặn thì cận $R_{\max}/(1-\gamma)$ không có. Chính sách trên trạng thái có thể ngẫu nhiên; cắt lượt do chương trình không phải kết thúc. Có trạng thái kết thúc thì lượng cộng là $b$ nhân tổng trọng số các bước trước kết thúc, nên thứ tự có thể đổi. Thưởng thêm không có dạng hiệu thế năng có thể tạo vòng lặp.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Tóm tắt chương; Mệnh đề 02.18, 02.20.</p></aside>
 </section>
-<section data-slide-id="L02-07-07">
-<h2>Bài tập: mê cung đích–hố có chiết khấu</h2>
-<p><strong>Lời giải:</strong> $(1-0{,}9^6)/0{,}1\approx4{,}686$; $10\cdot0{,}9^5\approx5{,}905$; $1+0{,}9=1{,}9$.</p>
-<p>Tới $\mathrm G$: $G_0=5{,}905-4{,}686\,c$. Vào $\mathrm H$: $G_0=-1{,}9\,c$.</p>
-<p>(a) $c=1$: $1{,}22&gt;-1{,}9$, chọn đích. $c=3$: $-8{,}15&lt;-5{,}7$, chọn hố.</p>
-<p>(b) $5{,}905-4{,}686\,c=-1{,}9\,c\iff c^*=5{,}905/2{,}786\approx2{,}12$.</p>
-<p><strong>Kết luận:</strong> với $\gamma=0{,}9$, $c^*\approx2{,}12&lt;2{,}5$, vì thưởng đích giảm từ $10$ còn $5{,}905$, còn chênh lệch chi phí chỉ giảm từ $4$ còn $2{,}786$.</p>
-<aside class="notes"><p>Với $\gamma=0{,}9$: $0{,}9^5=0{,}59049$ và $0{,}9^6=0{,}531441$, nên năm bước $-c$ cộng bước cuối $10-c$ cho $-c\cdot4{,}68559+5{,}9049$; hai bước vào hố cho $-c(1+0{,}9)$. Với $c=1$: $5{,}9049-4{,}68559\approx1{,}219$. Với $c=3$: $5{,}9049-14{,}05677\approx-8{,}152$. Riêng việc chênh lệch chi phí giảm từ $4$ xuống $2{,}786$ sẽ đẩy ngưỡng lên $10/2{,}786\approx3{,}59$; ngưỡng giảm vì phần thưởng đích giảm mạnh hơn. Các đường dài hơn tới cùng điểm kết thúc có lợi tức nhỏ hơn; quỹ đạo không kết thúc cho $-c/(1-\gamma)=-10c$, nhỏ hơn $-1{,}9c$ khi $c&gt;0$. Vì vậy chỉ cần so sánh hai đường ngắn nhất.</p></aside>
-</section>
-<section data-slide-id="L02-07-05">
-<h2>Trả lời vấn đề trung tâm</h2>
-<ol start="2">
-<li>Mẫu chuyển $(O_t,A_t,R_{t+1},O_{t+1})$: phần thưởng của $A_t$ mang chỉ số $t+1$.</li>
-<li>Bản đồ cố định: tọa độ đầy đủ, Markov; mã bốn ô kề: năm ô cùng mã $(1,0,1,0)$.</li>
-<li>Trên mã: chính sách xác định không tới $\mathrm G$; Đông, Nam mỗi hướng $0{,}5$ cho $-20$.</li>
-<li>Markov, dừng, kỳ vọng hữu hạn: $v_\pi((0,2))=-16$ bằng liệt kê quỹ đạo; tại $(4,1)$ Đông $-11$ hơn Nam $-13$.</li>
-<li>Đích–hố: $c^*=(10+c_{\mathrm H})/4$ khi $\gamma=1$; $c^*\approx2{,}12$ khi $\gamma=0{,}9$, $c_{\mathrm H}=0$.</li>
-</ol>
-<p><strong>Nguồn:</strong> bài giảng gốc (2025–2026), trang 1–27; Sutton và Barto (2018), §3.1–3.5.</p>
-<aside class="notes"><p>Mẫu chuyển cố định thứ tự dữ liệu. Với bản đồ cố định, tọa độ là trạng thái Markov; mã bốn ô kề là quan sát một phần. Khi chỉ có mã, mọi chính sách xác định trên mã thất bại và chính sách chọn Đông, Nam mỗi hướng $0{,}5$ tại mã của hai ô cho lợi tức kỳ vọng $-20$ so với $-16$ khi có tọa độ. Với trạng thái Markov, môi trường dừng, chính sách cố định và kỳ vọng hữu hạn, bảng $v_\pi$ đánh giá mọi ô, và so sánh $-1+v_\pi(s')$ giữa hai hướng, với ô tới $s'$ do hàm động lực cho, là một bước điều khiển. Trên mê cung đích–hố, ngưỡng phụ thuộc phạt hố và hệ số chiết khấu. Bài 03 tính $v_\pi$ bằng phương trình Bellman, không cần liệt kê quỹ đạo.</p></aside>
-</section>
-<section data-slide-id="L02-07-02">
-<h2>Câu hỏi tự kiểm tra</h2>
+
+<section data-slide-id="L02-7-04" data-buoc="cau-hoi">
+<h2>Tổng kết: câu hỏi tự kiểm tra</h2>
 <p><strong>Câu hỏi:</strong> trả lời và nêu kết quả đã dùng.</p>
 <ol>
-<li>Mê cung có chìa khóa: tọa độ là quan sát đầy đủ hay một phần; có Markov không?</li>
-<li>Phần thưởng $-1$ ngay sau bước Nam tại $(4,1)$ có đủ đánh giá bước đó không?</li>
-<li>Phân biệt $G_t$ của một lượt với $v_\pi(s)$.</li>
-<li>Biết $p$ có đồng nghĩa với biết chính sách tốt nhất không?</li>
+<li>Một khung hình không cho hướng bóng: Markov không?</li>
+<li>Tiếp diễn, cắt sau 50 bước, thưởng dương: $\tB\gamma=1$ được không?</li>
+<li>Đổi hành động đầu: so $\tD{q_{\tC\pi}}$ với gì; dự đoán hay điều khiển?</li>
+<li>Điều hòa thưởng mỗi lần bật, cần mát đều: định hình có sửa được?</li>
 </ol>
-<aside class="notes"><p>Câu 1: tùy biến được chọn làm trạng thái. Chọn tọa độ: quan sát đầy đủ, $g$ đồng nhất, nhưng không có tính Markov vì thiếu bit chìa khóa. Chọn cấu hình (ô, $k$): có tính Markov, nhưng quan sát tọa độ là quan sát một phần, vì một tọa độ ứng với hai giá trị của $k$. Câu 2: không; theo bảng giá trị, Nam cho $-1+(-12)=-13$, Đông cho $-11$, nên cần cả chuỗi phần thưởng về sau. Câu 3: $G_t$ là biến ngẫu nhiên của một lượt; $v_\pi(s)$ là kỳ vọng của lợi tức dưới chính sách cố định, khi trạng thái có tính Markov. Câu 4: không; $p$ dự báo một bước, vẫn phải giải bài toán chọn trên $p$, như quy hoạch động ở Bài 04.</p></aside>
+<aside class="notes"><p>Câu 1: không; hai lịch sử có cùng khung cuối, bóng bay lên hoặc xuống, cho hai dự báo khác nhau, như đèn báo; ghép hai khung liền nhau thì có hướng bóng. Câu 2: không; cắt lượt không phải kết thúc, lợi tức cần đo là tổng vô hạn của các phần thưởng dương, chỉ hữu hạn khi $\gamma\lt 1$. Câu 3: so $q_\pi(s,a)$ với $v_\pi(s)$; tính hai số là dự đoán, dùng phép so để đổi hành động là một bước của điều khiển. Câu 4: bộ điều khiển có thể học tắt rồi bật liên tục; cộng hằng số hay định hình theo thế năng đều giữ thứ tự các chính sách, nên không sửa được; phải sửa đặc tả: thưởng theo nhiệt độ phòng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, câu hỏi ôn tập cuối chương, Tình huống 02.1.</p></aside>
 </section>
-<section data-slide-id="L02-07-03">
-<h2>Bài tập về nhà và tài liệu đọc</h2>
-<table><thead><tr><th>Mạch</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody>
-<tr><th>Tệp bài tập</th><td>02.14</td><td>—</td><td>02.20</td><td>02.15–02.19, 02.21, 02.22</td><td>02.23, 02.24</td><td>—</td></tr>
-<tr><th>Ghi chú bài giảng</th><td>02.1</td><td>02.2, 02.3, 02.11</td><td>02.4, 02.13</td><td>02.5–02.7, 02.9, 02.10(a), 02.12</td><td>02.8, 02.10(b)</td><td>—</td></tr>
-</tbody></table>
-<p><strong>Tài liệu đọc:</strong> Sutton và Barto (2018), §3.1–3.5, §17.3; bài giảng gốc, trang 1–27.</p>
+
+<section data-slide-id="L02-7-05" data-buoc="bai-tap">
+<h2>Bài tập về nhà</h2>
+<p>Mỗi bài xếp theo mạch cho kiến thức cuối nó cần.</p>
+<table class="calc">
+<thead><tr><th>Mục</th><th>Bài tập</th></tr></thead>
+<tbody>
+<tr><td>2. Mẫu chuyển</td><td>02.18</td></tr>
+<tr><td>3. Tính Markov, MDP hữu hạn</td><td>02.9, 02.10, 02.19</td></tr>
+<tr><td>4. Lợi tức chiết khấu</td><td>02.11–02.14</td></tr>
+<tr><td>5. Giá trị</td><td>02.15, 02.16</td></tr>
+<tr><td>6. Thiết kế phần thưởng</td><td>02.17, 02.20, 02.21 (đã chữa), 02.22, 02.23</td></tr>
+</tbody>
+</table>
+<p>02.1–02.8: trong ghi chú bài giảng.</p>
 <p><a href="material-viewer.html?doc=materials/lec-02/lecture-note.md&amp;deck=lecture-02-giao-dien-tac-tu-moi-truong.html">Ghi chú bài giảng</a> · <a href="material-viewer.html?doc=materials/lec-02/exercises.md&amp;deck=lecture-02-giao-dien-tac-tu-moi-truong.html">Bài tập</a></p>
-<p><a href="lecture-03-qua-trinh-quyet-dinh-markov.html">Bài 03</a>: quá trình quyết định Markov (Markov decision process, MDP); phương trình Bellman từ hệ thức truy hồi.</p>
-<aside class="notes"><p>Tệp bài tập có mười một bài 02.14–02.24, lấy từ chương 3 của Sutton và Barto (2018), mỗi bài kèm gợi ý và lời giải; bài 02.1–02.13 nằm trong ghi chú bài giảng. Bài 02.1–02.5, 02.7, 02.8 của ghi chú trùng các bài tập đã giải trên lớp. Bài tập tuần 2 (2025–2026), bài 3, 4, 7, 8, 9 cần quá trình quyết định Markov và phương trình Bellman của Bài 03. Ở Bài 03, lấy kỳ vọng hai vế của hệ thức truy hồi dưới chính sách $\pi$ cho phương trình Bellman của $v_\pi$, nhờ đó giá trị tính được bằng một hệ phương trình thay cho việc liệt kê quỹ đạo.</p></aside>
+<aside class="notes"><p>Bài tập 02.9–02.22 lấy từ chương 3 của Sutton và Barto; Bài tập 02.23 là định hình theo thế năng trên xe đua. Ghi chú bài giảng có thêm tám bài củng cố, 02.1–02.8, xếp theo cùng các mục. Bài 02.21 là bài tổng hợp đã giải cuối phần 6.</p><p class="note-source"><strong>Nguồn:</strong> <code>exercises.md</code>, bảng mạch và dòng mạch của từng bài.</p></aside>
+</section>
+
+<section data-slide-id="L02-7-06" data-buoc="tai-lieu">
+<h2>Tài liệu tham khảo</h2>
+<ul>
+<li>Sutton và Barto (2018). <em>Reinforcement Learning: An Introduction</em>, chương 3.</li>
+<li>Szepesvári (2010). <em>Algorithms for Reinforcement Learning</em>, chương 2.</li>
+<li>Ng, Harada và Russell (1999). Policy invariance under reward transformations.</li>
+<li>Clark và Amodei (2016). Faulty reward functions in the wild.</li>
+<li>Tài liệu Gymnasium 1.4.0.</li>
+<li>Klein và Abbeel. CS188, UC Berkeley.</li>
+</ul>
+<p><a href="lecture-03-qua-trinh-quyet-dinh-markov.html">Bài 03: hệ thức giữa giá trị các trạng thái kề nhau.</a></p>
+<aside class="notes"><p>Chương 3 của Sutton và Barto là nguồn chính của mẫu chuyển, lợi tức và hàm giá trị. Szepesvári cho ví dụ tồn kho. Ng, Harada và Russell chứng minh định hình theo thế năng giữ chính sách tốt nhất và dạng đó là cần. Clark và Amodei mô tả thuyền đua. Tài liệu Gymnasium 1.4.0 mô tả hàm <code>step</code> và hai cờ dừng. Ví dụ xe đua theo bài giảng về MDP của học phần CS188: Introduction to Artificial Intelligence, UC Berkeley, do Klein và Abbeel soạn. Ở Bài 03, giá trị của một chính sách tổng quát được tính qua hệ thức giữa giá trị của các trạng thái kề nhau.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Tài liệu tham khảo.</p></aside>
 </section>
 </section>
+
+
+
+
+
+
+
 <div class="footer">Học tăng cường · Học kỳ 1, 2026–2027 · Bài 02</div>
 </div></div>
-<script src="revealjs/dist/reveal.js"></script>
-<script src="plugin/notes/notes.js"></script>
-<script src="plugin/highlight/highlight.js"></script>
-<script src="plugin/math/math.js"></script>
-<script>Reveal.initialize({width:1280,height:720,margin:.04,scrollActivationWidth:null,controlsLayout:"edges",slideNumber:true,hashOneBasedIndex:true,hash:true,katex:{local:"vendor/katex"},plugins:[RevealHighlight,RevealNotes,RevealMath.KaTeX]});</script>
+<script src="revealjs/dist/reveal.js"></script><script src="plugin/notes/notes.js"></script><script src="plugin/markdown/markdown.js"></script><script src="plugin/highlight/highlight.js"></script><script src="plugin/math/math.js"></script>
+<script>Reveal.initialize({width:1280,height:720,margin:.04,controlsLayout:"edges",slideNumber:true,hashOneBasedIndex:true,hash:true,scrollActivationWidth:null,
+katex:{local:"vendor/katex",
+  trust:(c)=>c.command==="\\htmlClass",
+  strict:(code)=>code==="htmlExtension"?"ignore":"warn",
+  macros:{"\\tA":"\\htmlClass{term-a}{#1}","\\tB":"\\htmlClass{term-b}{#1}",
+          "\\tC":"\\htmlClass{term-c}{#1}","\\tD":"\\htmlClass{term-d}{#1}"}},
+plugins:[RevealMarkdown,RevealHighlight,RevealNotes,RevealMath.KaTeX]});</script>
 </body></html>

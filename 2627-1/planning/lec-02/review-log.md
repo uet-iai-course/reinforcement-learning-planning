@@ -4050,3 +4050,168 @@ Kết luận: **chấp nhận**.
 Cả 8 phần báo PLATEAU: yes. Toàn bài đứng điểm lần hai; mạch 1–7 đứng điểm lần đầu.
 
 Quyết định của điều phối viên: làm bản 4 bằng một lượt gọn cuối, rồi chuyển sang G5, không mở vòng 4. Chiến lược đổi cho các mạch (hình thay chữ trên trang thật) áp ở G5. Câu hỏi cho tác giả đã chốt ở `scratchpad/lec02/quyet-dinh-sb-v3.md`. Điểm còn thiếu ghi vào de-xuat-tac-gia.
+
+**Storyboard bản 4** (bàn giao 02:24): 71 trang, trung vị 30. Đã áp các điểm trừ của vòng 3 nằm trong trần. Riêng dòng "hai đầu mút" không áp, vì không lật được cách hiểu sai; lý do ghi trong `xu-ly-v3`. Kết luận: **chấp nhận**. Commit 7b542db (đã đẩy).
+
+## G5: deck
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 02:27 | người viết HTML deck | general-purpose | opus | high | `lecture-02-giao-dien-tac-tu-moi-truong.html` |
+| 02:27 | người vẽ hình, áp 24 lệnh sửa hình của bản 4 (tiếp tục) | general-purpose | opus | high | `img/lec-02/` |
+
+**Hình deck, lượt 3** (bàn giao 02:33). Người vẽ hình đã áp đủ 24 lệnh sửa và thêm hình mới `mdp-observation.svg`. Không đổi tên tệp nào. Không còn nhãn dài, chữ nhỏ nhất ≥ 16 px. Điều phối viên đã xem ảnh chụp `mdp-observation` và `chapter-structure-slide`: nhãn đúng chuỗi giới hạn và đọc được. Kết luận: **chấp nhận**.
+
+**Deck bản 1** (bàn giao 02:49): 71 trang, đóng băng ở `scratchpad/lec02/frozen/deck-v1.html`.
+
+Kiểm máy, điều phối viên tự chạy:
+
+| Lệnh kiểm | Kết quả |
+|---|---|
+| `deck_lint` | 4 mục: NOTECOPY ×3 ở `1-04`; SYLL40 48 ở `3-04` |
+| `order_check` | 6/6 |
+| `footer_check` | 0 |
+| `formula_overflow` | [] |
+| Playwright, 71 trang × 2 cỡ | 0 lỗi, 0 yêu cầu hỏng, 0 katex-error |
+| Bellman | 0 lần |
+
+- Trung vị 30. Trang có hình: trung vị 28.
+- NOTECOPY ở `1-04` là tên các mục trong mục lục, chấp nhận như ở Bài 01.
+- `3-04` là trang ý tưởng chứng minh, có trần 50.
+
+Điều phối viên đã xem ba tờ ảnh ghép ở cỡ rộng và tự tính lại:
+- $v_{\pi_1}(\mathrm M)=3{,}5$;
+- $q_{\pi_1}(\mathrm M,\mathrm{ch})=2{,}75$;
+- ngưỡng $c=12{,}5$;
+- giá trị sau định hình $(2{,}5;\,2{,}5)$ và $(1;\,2)$;
+- $b/(1-\gamma)=-2$.
+
+Tất cả đúng. Người viết lệch storyboard 8 chỗ để vừa khung 16:9: chấp nhận.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 02:52 | chấm deck vòng 1, mạch 1–7 (mạch 7 theo tiêu chí Tổng kết) | `run_review.sh` (MAXJ=3) | — | — | `nhan-xet-*-mach*-vong1.md` |
+| 02:53 | rà độ chính xác deck (chỉ đọc) | general-purpose | opus | high | `ra/deck-do-chinh-xac-v1.md` |
+
+**Rà độ chính xác deck v1** (bàn giao 02:58): 0 chặn bàn giao, 0 nghiêm trọng, 4 trung bình, 9 nhẹ. Mọi số liệu đã được tính lại bằng Fraction và đều đúng. Bốn mục trung bình:
+- `5-05`: thiếu giả thiết $\gamma<1$ hoặc lượt kết thúc. Đã kiểm với Định nghĩa 02.14, dòng 570 của ghi chú.
+- `7-03`: thiếu cùng giả thiết đó.
+- `4-05`: thiếu giả thiết dừng độc lập với xác suất $1-\gamma$.
+- `7-04`: ghi chú diễn giả viết "hoặc thưởng thế năng", sai.
+
+Kết luận: **chấp nhận cả bốn**. Gộp vào lượt sửa sau vòng chấm 1.
+
+**Chấm deck vòng 1** (Claude CLI thay Codex, 02:52–03:15). Điểm từng mạch:
+
+| Mạch | Điểm |
+|---|---|
+| 1 | 7,5–8 |
+| 2 | 7,0–8 |
+| 3 | 7,5–8 |
+| 4 | 7,5–8,5 |
+| 5 | 7,5–8,5 |
+| 6 | 7,5–8,5 |
+| 7 | 7,0–8 |
+
+Mạch dẫn dắt thấp nhất ở mọi mạch. Câu hỏi cho tác giả: điều phối viên tự chốt, ghi ở `scratchpad/lec02/quyet-dinh-deck-v1.md`. Kết luận: **yêu cầu sửa**. Người viết deck nhận vai biên tập, gộp phần sửa này với 4 mục trung bình của vòng rà độ chính xác.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 03:17 | biên tập deck v1→v2 (tiếp tục tác tử người viết deck) | general-purpose | opus | high | deck HTML |
+
+**Deck bản 2** (bàn giao 03:31): 71 trang.
+- Rà độ chính xác: đã sửa 4 mục trung bình và 9 mục nhẹ.
+- Mạch dẫn dắt: thêm câu dẫn có lý do và câu chuyển mạch; đổi thứ tự `4-04`/`4-03`.
+- Không làm, vì hết chỗ trong trần: thêm "Hệ quả:" ở mạch 3; thêm "Q ngoài $\mathcal S$".
+- `7-06` giữ dòng nhắc bài sau ở Tài liệu tham khảo, đúng NT9.
+
+Kiểm máy (điều phối viên chạy lại `deck_lint`): trung vị 30. Kết quả `order_check`, Playwright, `footer_check` và `formula_overflow` lấy theo báo cáo của người biên tập; điều phối viên chưa chạy lại bốn kiểm này.
+
+Kết luận: **chấp nhận**. Bước tiếp:
+- Khoảng 30 việc sửa hình: giao người vẽ hình.
+- Kiểm lại độ chính xác của bản 2: giao người rà.
+- Chấm vòng 2 sau khi hình xong.
+
+**Kiểm lại độ chính xác deck v2** (bàn giao 03:36): đủ 13 phát hiện đã sửa. Không có phát hiện mức trung bình trở lên; còn 8 phát hiện nhẹ, đáng chú ý ở `7-02`, `3-07`, `2-04` và `5-02`. Kết luận: **yêu cầu sửa** cả 8. Người biên tập chỉ sửa HTML; người vẽ hình sửa SVG song song trên tệp riêng.
+Người biên tập đã sửa 8 phát hiện nhẹ, bàn giao lúc 03:34. Kết quả kiểm: `deck_lint` trung vị 30, `order_check` đạt 6/6. Kết luận: **chấp nhận**.
+
+**Hình deck, lượt 4** (bàn giao 03:43): khoảng 30 việc sửa hình theo vòng 1, có 12 tệp mới. Chữ nhỏ nhất ≥ 16 px ở độ rộng mới. Kết luận: **chấp nhận**. Người biên tập gắn hình mới vào HTML.
+
+Người biên tập đã gắn 11 hình mới (bàn giao 03:55). Kiểm sau khi gắn: `deck_lint` trung vị 30, `order_check` 6/6, Playwright toàn deck sạch. Điều phối viên chốt hai chỗ:
+- Nhãn "mỗi vòng: không lãi" trong `potential-loop` sai khi $\gamma<1$, $\Phi<0$: **yêu cầu sửa**, giao người vẽ hình.
+- Ba trang `2-02`, `5-09`, `6-07` mất dòng "Trực quan.": **yêu cầu sửa**, khôi phục theo NT31 nếu trang có công thức trung tâm.
+
+**Deck bản 2b** (03:58): đã khôi phục ba dòng "Trực quan." và sửa nhãn `potential-loop` thành "$\gamma=1$: tổng 0".
+
+Điều phối viên tự kiểm máy:
+
+| Kiểm | Kết quả |
+|---|---|
+| `deck_lint` | 4 mục đã chấp nhận; trung vị 30; 24/64 trang trên 30; 35 trang có hình |
+| `order_check` | 6/6 |
+| `footer_check` | 0 |
+| `formula_overflow` | [] |
+| Playwright, 71 × 2 cỡ | 0 lỗi |
+
+Điều phối viên đã xem các tờ ảnh ghép w0 và w2.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 03:59 | chấm deck vòng 2, mạch 1–7 (`--prev` vòng 1) | `run_review.sh` (MAXJ=3) | — | — | `nhan-xet-*-mach*-vong2.md` |
+
+**Chấm deck vòng 2.** Điểm từng mạch:
+
+| Mạch | Điểm |
+|---|---|
+| 1 | 8,0–8,5 |
+| 2 | 7,5–8,5 |
+| 3 | 8,0–8,5 |
+| 4 | 8,5–9 |
+| 5 | 8,0–8,5 |
+| 6 | 8,0–9 |
+| 7 | 7,5–8,5 |
+
+Mạch 3, 5, 6 báo PLATEAU: yes lần 1, nên đổi chiến lược:
+- mạch 3 dùng trang 72 để tách `3-08`;
+- mạch 5 và 6 đổi trang yếu nhất thành hình hoặc bảng có số.
+
+Phát hiện **nghiêm trọng**: ví dụ xe đua trùng hoàn toàn với MDP xe đua của CS188 (UC Berkeley, Klein–Abbeel) nhưng không ghi nguồn (GC25). Cách xử lý: deck thêm dòng nguồn ở `1-06` và mục Tài liệu tham khảo; ghi chú bài giảng sửa ở G6. Các quyết định khác ghi ở `scratchpad/lec02/quyet-dinh-deck-v2.md`. Kết luận: **yêu cầu sửa** (bản 3).
+
+**Deck bản 3** (bàn giao 04:34): 72 trang. Mạch 2 sắp lại thứ tự. Tách `3-08`, có trang mới `3-11`. Trang `5-01` và `6-11` đổi thành hình hoặc bảng có số. Đã thêm nguồn CS188 ở `1-06` và `7-06`. Đã thống nhất điều kiện "$\gamma<1$ hoặc lượt chắc chắn kết thúc".
+
+Người biên tập không áp ba đề xuất, điều phối viên đồng ý cả ba:
+- "Mạch" ở `7-05` và việc bỏ dòng Bài 03 ở `7-06`, vì NT15;
+- vế bộ đếm thêm vào câu hỏi `2-07`, vì vượt trần;
+- "như cộng hằng số" ở `6-13`, vì sai.
+
+Kiểm máy: `deck_lint` trung vị 30; `order_check` 6/6. Kết luận: **chấp nhận**.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 04:36 | người vẽ hình, 12 lệnh sửa (tiếp tục) | general-purpose | opus | high | `img/lec-02/` |
+| 04:36 | kiểm lại độ chính xác v3 (tiếp tục, chỉ đọc) | general-purpose | opus | high | `ra/deck-do-chinh-xac-v3.md` |
+
+**Kiểm lại độ chính xác v3** (bàn giao 04:41): 1 mục trung bình, 5 mục nhẹ.
+- Mục trung bình ở `5-01`: "mỗi cách lái" sai với luôn chậm.
+- Ở `6-05`, `6-09` và hàng 5 của `7-03`, giả thiết rộng hơn ghi chú.
+
+Quyết định: đưa giả thiết ở các trang này về $\gamma<1$ như ghi chú. Kết luận: **yêu cầu sửa**.
+
+**Hình deck, lượt 5** (bàn giao 04:49): đã làm đủ 12 lệnh sửa và thêm hình mới `same-observation-node.svg` cho `3-04`. Nhãn ở `5-01` đã rút ngắn. Kết luận: **chấp nhận**. Người biên tập gắn hình vào `3-04` (trang Ý tưởng chứng minh có hình, trần 40) và đổi bố cục `5-03` từ `short-l` để chữ không còn 13,1 px.
+
+**Deck bản 3b, cuối chu kỳ 1** (04:55): 72 trang.
+- `3-04` đã gắn hình mới; trang Ý tưởng chứng minh có hình, nên trần là 40.
+- `5-03` đổi sang bố cục `.figure`.
+- `1-04` đổi sang bố cục `short-l`.
+
+Điều phối viên kiểm máy:
+
+| Kiểm | Kết quả |
+|---|---|
+| `deck_lint` | NOTECOPY ×3 ở `1-04` (đã chấp nhận); FIG30 40 ở `3-04` (trần 40 cho trang Ý tưởng chứng minh có hình, công cụ chưa biết trần này); trung vị 30; 36 trang có hình |
+| `order_check` | 6/6 |
+| `footer_check` | 0 |
+| `formula_overflow` | [] |
+| Playwright | 72 × 2 cỡ, 0 lỗi |
+
+Điều phối viên đã xem tờ ảnh ghép w0 và n1. Kết luận: **chấp nhận**. Commit và đẩy chu kỳ 1.
