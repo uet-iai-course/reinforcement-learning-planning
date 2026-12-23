@@ -2063,3 +2063,37 @@ Quy trình `planning/quy-trinh-dung-bai.md` (NT-RL-17), tự động hoàn toàn
 | 13:40 | số liệu (G1) | general-purpose | opus | high | script số liệu và hàm Python trong scratchpad |
 | 13:45 | người viết ghi chú (G2), `no-ai-slop` Edit | general-purpose | opus | high | `materials/lec-01/lecture-note.md` |
 | 13:45 | người vẽ hình SVG (G2) | general-purpose | opus | high | `img/lec-01/*.svg` |
+
+**Hình SVG (G2, 13:56).** Điều phối viên xem ảnh ghép của mọi hình: chữ đọc được, không chồng, số khớp `so-lieu.md`. **Chấp nhận**: sơ đồ neo sáu khối (thay bốn khối của dàn ý: bài toán, tác tử–môi trường, phần thưởng–lợi tức, chính sách–giá trị, cập nhật giá trị, ε-tham lam) với biến thể tô khối `so-do-neo-1..6.svg`; `chapter-map.svg` giữ nguyên và không dùng trong bản dựng lại; hai hình chạy tay `bon-the-co-sau-nuoc-di-van-1/2.svg`; hình cập nhật dùng nút a–g theo cấu trúc Hình 1.1. Lưu ý cho deck: `cay-tro-choi-p.svg` cần khung cao ≥ 570 px để chữ ≥ 16 px; nếu không, deck dùng hai mức của cây hay bảng.
+
+### Ghi chú bản 1 (G2)
+
+Người viết bàn giao 14:05: phần chính 15 976 từ `prose`, Đọc thêm 2 116, mã 580 (`count_note_words.py`), `note_checks.py`: GC27, GC30 (theo GC-RL-4), GC21 đạt; GC28 38 cụm lặp, GC25 17 trích dẫn chờ rà. Điều phối viên: **chấp nhận để rà**, nhưng phần chính vượt vùng nhắm 9 500–13 000; biên tập viên phải cắt về ≤ 14 000 và đưa Bài tập 01.4, 01.5 (bị chuyển Đọc thêm làm đứt bộ đếm) về phần chính hay sang `exercises.md`. Bản đóng băng v1 trong scratchpad phiên.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 14:07 | rà ghi chú: sinh viên | general-purpose | opus | high | báo cáo trong scratchpad |
+| 14:07 | rà ghi chú: chuyên gia Học tăng cường | general-purpose | opus | high | báo cáo trong scratchpad |
+| 14:07 | rà ghi chú: độ chính xác | general-purpose | opus | high | báo cáo trong scratchpad |
+| 14:07 | rà ghi chú: phê bình, `no-ai-slop` Detect | general-purpose | opus | high | báo cáo trong scratchpad |
+| 14:07 | rà ghi chú: mạch và liên kết | general-purpose | opus | high | báo cáo trong scratchpad |
+
+**Năm báo cáo rà ghi chú v1 (14:30).** Sinh viên 0/4/15/26 (chặn/nghiêm trọng/trung bình/nhẹ); chuyên gia 0/2/6/9; độ chính xác 0/0/3/11 (mọi số khớp, ba khối mã chạy đạt); phê bình (`no-ai-slop` Detect) 0/1/19/24; mạch và liên kết 0/2/7/11. Điều phối viên đọc lại đoạn mâu thuẫn ở dòng 640–660 và 880–900 của bản đóng băng: **chấp nhận** phát hiện chung của năm vai ($V=1$ ở §5.1 trái "giá trị của thế cờ kết thúc bằng 0" ở Nhận xét 01.15 khi chưa nói $V(\tilde s)$ ước lượng $\mathbb E[R_{t+1}+v(S_{t+1})]$). Quyết định gộp (15 mục) trong bản giao việc biên tập viên; báo cáo và bảng xử lý trong scratchpad phiên. **Chấp nhận** mọi phát hiện nghiêm trọng; hình cây trò chơi được sửa để không lộ đáp số Bài tập 01.7.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 14:32 | biên tập viên ghi chú, `no-ai-slop` Edit | general-purpose | opus | high | `materials/lec-01/lecture-note.md` |
+| 14:33 | người vẽ hình (tiếp tục, SendMessage) | general-purpose | opus | high | `img/lec-01/cay-tro-choi-p.svg` |
+| 14:38 | người viết storyboard (G4, sớm, song song biên tập ghi chú — khác tệp) | general-purpose | opus | high | `planning/lec-01/storyboard.md` |
+
+**Ghi chú v2 (biên tập xong).** Phần chính 13 998 từ `prose`, Đọc thêm 1 942, mã 577; ba khối mã chạy đạt; `note_checks.py` 6/6 mục có câu hỏi tự kiểm tra; viewer 1600×900 sạch (biên tập viên kiểm). Đổi số: Ví dụ 01.5 → 01.8 (§4.3), Ví dụ 01.6–01.8 → 01.5–01.7, Bài tập 01.4, 01.5 về phần chính, Bài tập 01.6 ↔ 01.7, Nhận xét 01.14 → Mệnh đề 01.14; bảng xử lý từng phát hiện trong scratchpad phiên. Điều phối viên: **chấp nhận để kiểm lại**; hai sửa hình còn lại (nhãn $O_{t+1}$ của `agent-environment.svg`, "mô hình" ở khối 4 sơ đồ neo) giao người vẽ.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 14:47 | kiểm lại ghi chú v2 (vai độ chính xác, tiếp tục) | general-purpose | opus | high | báo cáo trong scratchpad |
+| 14:47 | người vẽ hình (tiếp tục): hai nhãn | general-purpose | opus | high | `agent-environment.svg`, `so-do-neo*.svg` |
+| 14:47 | người viết bài tập (G3), `no-ai-slop` Edit | general-purpose | opus | high | `materials/lec-01/exercises.md` |
+
+**Hình (sửa nhãn).** `agent-environment.svg` ghi "quan sát $O_{t+1}$" (Định nghĩa 01.2); khối 4 sơ đồ neo "Chính sách, giá trị và mô hình". **Chấp nhận**. Khối 2 giữ "$S_t, A_t, R_{t+1}$": ghi chú dùng cả trạng thái và quan sát, $O_t=S_t$ ở Tic-tac-toe; không đổi.
+
+**Ghi chú bản cuối G2.** Kiểm lại vai độ chính xác: đạt (0 nghiêm trọng, 0 trung bình, 4 nhẹ, đã sửa). Phần chính 14 022 từ `prose`, Đọc thêm 1 942, mã 577. Điều phối viên chạy viewer bằng Playwright ở 1600×900 và 390×844: 0 lỗi console, 0 request lỗi, 0 `.katex-error`, 0 ảnh hỏng, 0 tràn ngang, 48 khối thu gọn; xem ảnh chụp. **Chấp nhận** ghi chú và hình; commit G2.
