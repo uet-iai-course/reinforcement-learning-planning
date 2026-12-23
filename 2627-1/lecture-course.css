@@ -180,3 +180,147 @@
 .reveal.lecture-deck .slides section.compact h2 { margin-bottom: .45em; }
 .reveal.lecture-deck .slides section.compact th,
 .reveal.lecture-deck .slides section.compact td { padding: .12em .45em; line-height: 1.15; }
+
+/* ============================================================================
+   Giả mã và vết chạy tay cho deck dựng lại (thêm 2026-12-23, theo mẫu Bài 12–13 của
+   ds-foundation-algorithms). Chỉ dùng tên lớp mới; deck cũ không có các lớp này nên không đổi.
+   Cỡ chữ: trong .lecture-deck (section .8em) giả mã .94em = .752em, bảng vết .94em = .752em,
+   đều trên mức tối thiểu .75em; không thu chữ để vừa trang, quá dài thì tách trang.
+   ============================================================================ */
+
+/* Giả mã: pre.algo-listing > code.hljs.nohighlight[data-noescape][data-trim].
+   "nohighlight" để RevealHighlight không tô màu và giữ các span bên dưới; data-noescape để
+   giữ thẻ span; data-trim bỏ dòng trống đầu, cuối. Chữ cùng phông thân bài thay cho phông đơn
+   cách của theme (giả mã kiểu giáo trình, chữ tiếng Việt có dấu đọc rõ và hẹp hơn, đủ chỗ cho
+   hai cột). Thụt lề mỗi cấp bằng một ký tự tab (rộng 1.25em): dấu cách của phông thân bài
+   hẹp, thụt lề bằng dấu cách khó thấy cấp. Viền trái xanh đánh dấu khối giả mã. */
+.reveal pre.algo-listing {
+    width: auto;
+    margin: .35em 0;
+    padding: .35em .7em .35em .6em;
+    font-family: var(--r-main-font, "Source Sans Pro", Helvetica, sans-serif);
+    font-size: .94em;
+    line-height: 1.35;
+    tab-size: 1.25em;
+    text-align: left;
+    background: #edf4ff;
+    border-left: 5px solid #2F3E7A;
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.reveal pre.algo-listing code,
+.reveal pre.algo-listing code.hljs {
+    display: block;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    font-family: inherit;
+    font-size: 1em;
+    white-space: pre;
+    background: transparent;
+    color: #1f2933;
+}
+
+/* Tên chương trình con trong giả mã (dòng tiêu đề và lời gọi): span.algo-name. */
+.reveal pre.algo-listing .algo-name {
+    font-weight: 700;
+    color: #2F3E7A;
+}
+
+/* Chú thích cuối dòng bắt đầu bằng ▷: span.algo-comment, màu xám đậm đủ tương phản. */
+.reveal pre.algo-listing .algo-comment {
+    color: #4f5966;
+    font-style: italic;
+}
+
+/* Dòng thay đổi so với thuật toán trước: bọc trọn một dòng trong span.line-changed (cả tab
+   thụt lề đầu dòng và chú thích cuối dòng nằm trong span, dấu xuống dòng nằm sau span).
+   Nền vàng kèm vạch cam ở mép trái và chữ đậm, không dựa vào màu. */
+.reveal pre.algo-listing .line-changed {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 100%;
+    background: #fff2b8;
+    box-shadow: -.3em 0 0 #B15A2B; /* vạch nằm trong lề trái của pre, chữ giữ thẳng hàng */
+    font-weight: 600;
+}
+
+/* Hai cột: div.algo-listing-cols chứa hai pre.algo-listing (chương trình chính và chương trình
+   con), mỗi cột rộng đúng bằng giả mã của nó và không co dưới bề rộng đó: giả mã quá rộng sẽ
+   tràn khung để kiểm tra máy bắt được, khi đó tách trang thay vì thu chữ. Thêm lớp code-left
+   khi cột phải là chữ hoặc hình (cột giả mã rộng theo nội dung, cột kia lấy phần còn lại). */
+.reveal .algo-listing-cols {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    justify-content: start;
+    align-items: start;
+    gap: .6em;
+}
+
+.reveal .algo-listing-cols.code-left {
+    grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.reveal .algo-listing-cols > * {
+    margin-top: 0;
+}
+
+.reveal .algo-listing-cols.code-left > :last-child {
+    min-width: 0;
+}
+
+/* Vết chạy tay: table.trace, mỗi bước một hàng tr.trace-step.fragment với
+   data-fragment-index tăng dần; hàng đầu (giá trị khởi tạo) không là fragment. Fragment kiểu
+   mặc định fade-in của Reveal chỉ thêm hàng: hàng chưa hiện vẫn giữ chỗ (visibility: hidden),
+   nên bảng không nhảy khi lật. Có thể ghép với lớp calc (ô không ngắt dòng). */
+.reveal table.trace {
+    font-variant-numeric: tabular-nums;
+}
+
+.reveal table.trace th,
+.reveal table.trace td {
+    white-space: nowrap;
+}
+
+/* Bảng gộp viền (border-collapse) vẽ viền của hàng ẩn: ẩn luôn viền đó cho tới khi hàng hiện. */
+.reveal table.trace tr.trace-step.fragment:not(.visible) > * {
+    border-color: transparent;
+}
+
+/* Hàng vừa hiện (Reveal gắn current-fragment): vạch cam ở mép trái ô đầu. */
+.reveal table.trace tr.trace-step.current-fragment > :first-child {
+    box-shadow: inset 4px 0 0 #B15A2B;
+}
+
+/* Ô đổi giá trị ở bước này: td.trace-cell-changed (hoặc span.trace-cell-changed trong ô hay
+   trong giả mã). Nền vàng, viền xanh và chữ đậm, không dựa vào màu. */
+.reveal .trace-cell-changed {
+    background: #fff2b8;
+    outline: 2px solid #2F3E7A;
+    outline-offset: -2px;
+    font-weight: 700;
+}
+
+.reveal span.trace-cell-changed {
+    padding: 0 .15em;
+    border-radius: 3px;
+}
+
+/* Chồng lớp hình chạy tay: figure.trace-stack chứa các img cùng viewBox; lớp đầu là trạng thái
+   ban đầu, các lớp sau là img.fragment với data-fragment-index tăng dần, chỉ vẽ thêm phần đổi.
+   Mọi lớp nằm cùng một ô lưới nên trùng khung. */
+.reveal figure.trace-stack {
+    display: grid;
+    margin: .3em 0;
+}
+
+.reveal figure.trace-stack > img {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 390px;
+    margin: 0;
+    object-fit: contain;
+}

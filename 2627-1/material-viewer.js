@@ -5,6 +5,9 @@
   const DECK_PATTERN = /^lecture-(\d{2})-[a-z0-9-]+\.html$/;
   const TOPIC_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
   const TOPIC_COMMENT_PATTERN = /^[ \t]*<!--\s*note-topic-id:\s*([^\s]+)\s*-->[ \t]*$/gm;
+  // Dấu <!-- note-collapsed --> đứng ngay trước một tiêu đề "## " làm mục cấp hai đó thu gọn được (phần Đọc thêm).
+  const COLLAPSE_COMMENT_PATTERN = /^[ \t]*<!--\s*note-collapsed\s*-->[ \t]*$/gm;
+  const COLLAPSE_TOKEN = "notecollapsedsectionmarker";
   // Danh sách duy nhất các loại khối ::: và nhãn mặc định; mọi regex bên dưới sinh từ đây.
   const DIRECTIVE_LABELS = Object.freeze({
     definition: "Định nghĩa",
@@ -142,7 +145,186 @@
       }
       seen.add(topicId);
     }
-    return markdown.replace(TOPIC_COMMENT_PATTERN, "");
+    return markdown
+      .replace(TOPIC_COMMENT_PATTERN, "")
+      .replace(COLLAPSE_COMMENT_PATTERN, `\n${COLLAPSE_TOKEN}\n`);
+  }
+
+  // Bọc mục cấp hai sau mỗi dấu thu gọn trong <details>: tiêu đề nằm trong <summary>,
+  // nội dung kéo tới tiêu đề cấp hai kế tiếp hoặc hết tài liệu.
+  function collapseMarkedSections() {
+    const markers = Array.from(contentElement.querySelectorAll("p"))
+      .filter((paragraph) => paragraph.textContent.trim() === COLLAPSE_TOKEN);
+    markers.forEach((marker) => {
+      const heading = marker.nextElementSibling;
+      marker.remove();
+      if (!heading || heading.tagName !== "H2") {
+        throw new Error("Dấu note-collapsed phải đứng ngay trước một tiêu đề cấp hai (##).");
+      }
+      const details = document.createElement("details");
+      details.className = "material-section material-section--collapsed";
+      const summary = document.createElement("summary");
+      const body = document.createElement("div");
+      body.className = "material-section__body";
+      heading.before(details);
+      let node = heading.nextSibling;
+      while (node && !(node.nodeType === Node.ELEMENT_NODE && node.tagName === "H2")) {
+        const next = node.nextSibling;
+        body.appendChild(node);
+        node = next;
+      }
+      summary.appendChild(heading);
+      details.append(summary, body);
+    });
+  }
+
+  // Khối mã ```python fold (chỉ khối có từ "fold"; khối ```python thường giữ nguyên): mỗi hàm hoặc lớp cấp ngoài cùng thu gọn thành <details>, <summary> chỉ chứa
+  // dòng tiêu đề (kèm decorator và các dòng nối của chữ ký); phần mã trước hàm đầu tiên và mã
+  // cấp ngoài cùng giữa hai hàm vẫn hiện như mã thường. Khối không có def/class giữ nguyên.
+  const CODE_HEADER_PATTERN = /^(?:async[ \t]+)?(?:def|class)[ \t]/;
+  const PYTHON_FOLD_INFO_PATTERN = /^python[ \t]+fold(?:[ \t]|$)/;
+  const CODE_FOLD_SOURCE_CLASS = "code-fold-source";
+
+  function splitPythonSource(source) {
+    const lines = source.replace(/\n$/, "").split("\n");
+    const isTopLevel = (line) => line.trim() !== "" && !/^[ \t]/.test(line);
+    const isTopComment = (line) => /^#/.test(line);
+    // Chú thích ở cột 0 thuộc thân hàm nếu dòng mã kế tiếp (bỏ dòng trống và chú thích) thụt lề.
+    const commentBelongsToBody = (index) => {
+      for (let k = index + 1; k < lines.length; k += 1) {
+        if (lines[k].trim() === "" || isTopComment(lines[k])) {
+          continue;
+        }
+        return !isTopLevel(lines[k]);
+      }
+      return false;
+    };
+    const segments = [];
+    let index = 0;
+    while (index < lines.length) {
+      let start = index;
+      while (index < lines.length && /^@/.test(lines[index])) {
+        index += 1;
+      }
+      if (index < lines.length && CODE_HEADER_PATTERN.test(lines[index])) {
+        // Tiêu đề kéo tới dòng kết thúc bằng ":" (bỏ chú thích cuối dòng), kể cả chữ ký nhiều dòng.
+        while (index < lines.length && !/:\s*(?:#.*)?$/.test(lines[index])) {
+          index += 1;
+        }
+        const headerEnd = Math.min(index, lines.length - 1);
+        index = headerEnd + 1;
+        while (index < lines.length && (!isTopLevel(lines[index]) || (isTopComment(lines[index]) && commentBelongsToBody(index)))) {
+          index += 1;
+        }
+        let bodyEnd = index;
+        while (bodyEnd > headerEnd + 1 && lines[bodyEnd - 1].trim() === "") {
+          bodyEnd -= 1;
+        }
+        segments.push({
+          kind: "function",
+          header: lines.slice(start, headerEnd + 1).join("\n"),
+          body: lines.slice(headerEnd + 1, bodyEnd).join("\n")
+        });
+        continue;
+      }
+      index = start;
+      while (index < lines.length) {
+        if (CODE_HEADER_PATTERN.test(lines[index]) || /^@/.test(lines[index])) {
+          break;
+        }
+        index += 1;
+      }
+      if (index === start) {
+        index += 1;
+      }
+      const plain = lines.slice(start, index);
+      while (plain.length > 0 && plain[plain.length - 1].trim() === "") {
+        plain.pop();
+      }
+      const previous = segments[segments.length - 1];
+      if (plain.length > 0 && previous && previous.kind === "plain") {
+        previous.text += `\n${plain.join("\n")}`;
+      } else if (plain.length > 0) {
+        segments.push({ kind: "plain", text: plain.join("\n") });
+      }
+    }
+    return segments;
+  }
+
+  function codeElement(text) {
+    const code = document.createElement("code");
+    code.className = "language-python";
+    code.textContent = text;
+    return code;
+  }
+
+  function collapsePythonCode() {
+    contentElement.querySelectorAll(`pre > code.language-python.${CODE_FOLD_SOURCE_CLASS}`).forEach((code) => {
+      const segments = splitPythonSource(code.textContent);
+      if (!segments.some((segment) => segment.kind === "function")) {
+        return;
+      }
+      const group = document.createElement("div");
+      group.className = "code-fold-group";
+      segments.forEach((segment) => {
+        if (segment.kind === "plain") {
+          const pre = document.createElement("pre");
+          pre.className = "code-fold-plain";
+          pre.appendChild(codeElement(segment.text));
+          group.appendChild(pre);
+          return;
+        }
+        const details = document.createElement("details");
+        details.className = "code-fold";
+        const summary = document.createElement("summary");
+        summary.title = "Bấm để mở hoặc thu gọn thân hàm";
+        summary.appendChild(codeElement(segment.header));
+        details.appendChild(summary);
+        if (segment.body !== "") {
+          const pre = document.createElement("pre");
+          pre.className = "code-fold-body";
+          pre.appendChild(codeElement(segment.body));
+          details.appendChild(pre);
+        }
+        group.appendChild(details);
+      });
+      code.parentElement.replaceWith(group);
+    });
+  }
+
+  // Mở mọi <details> chứa đích của một liên kết trong trang trước khi cuộn tới đích.
+  function revealTarget(hash) {
+    if (!hash || hash.length < 2) {
+      return;
+    }
+    let target;
+    try {
+      target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch (error) {
+      return;
+    }
+    if (!target || !contentElement.contains(target)) {
+      return;
+    }
+    let ancestor = target.parentElement;
+    while (ancestor && ancestor !== contentElement) {
+      if (ancestor.tagName === "DETAILS" && !ancestor.open) {
+        ancestor.open = true;
+      }
+      ancestor = ancestor.parentElement;
+    }
+    target.scrollIntoView();
+  }
+
+  function setupInPageLinks() {
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link) {
+        revealTarget(link.getAttribute("href"));
+      }
+    });
+    window.addEventListener("hashchange", () => revealTarget(window.location.hash));
+    revealTarget(window.location.hash);
   }
 
   function protectMath(markdown) {
@@ -218,6 +400,14 @@
       renderer: {
         html(token) {
           return escapeHtml(token.text);
+        },
+        // ```python fold: Marked chỉ giữ từ đầu của chuỗi thông tin, nên đánh dấu khối cần thu gọn ở đây.
+        code(token) {
+          if (!PYTHON_FOLD_INFO_PATTERN.test(token.lang || "")) {
+            return false;
+          }
+          const text = token.text.replace(/\n$/, "");
+          return `<pre><code class="language-python ${CODE_FOLD_SOURCE_CLASS}">${escapeHtml(text)}\n</code></pre>\n`;
         }
       },
       extensions: [directive]
@@ -423,8 +613,11 @@
         warnings.push("Không tải được KaTeX; nội dung văn bản vẫn được giữ nguyên.");
         console.error(mathError);
       }
+      collapsePythonCode();
+      collapseMarkedSections();
       buildTableOfContents();
       setupTocToggle();
+      setupInPageLinks();
       preparePrinting();
 
       if (warnings.length === 0) {
