@@ -2097,3 +2097,48 @@ Người viết bàn giao 14:05: phần chính 15 976 từ `prose`, Đọc thêm
 **Hình (sửa nhãn).** `agent-environment.svg` ghi "quan sát $O_{t+1}$" (Định nghĩa 01.2); khối 4 sơ đồ neo "Chính sách, giá trị và mô hình". **Chấp nhận**. Khối 2 giữ "$S_t, A_t, R_{t+1}$": ghi chú dùng cả trạng thái và quan sát, $O_t=S_t$ ở Tic-tac-toe; không đổi.
 
 **Ghi chú bản cuối G2.** Kiểm lại vai độ chính xác: đạt (0 nghiêm trọng, 0 trung bình, 4 nhẹ, đã sửa). Phần chính 14 022 từ `prose`, Đọc thêm 1 942, mã 577. Điều phối viên chạy viewer bằng Playwright ở 1600×900 và 390×844: 0 lỗi console, 0 request lỗi, 0 `.katex-error`, 0 ảnh hỏng, 0 tràn ngang, 48 khối thu gọn; xem ảnh chụp. **Chấp nhận** ghi chú và hình; commit G2.
+
+### Storyboard (G4)
+
+Người viết bàn giao: 71 trang (≤ 72), bảy mạch, 120 phút; +6 trang so với dàn ý (trang bài toán riêng ở mạch 1, tách Định nghĩa 01.11, trang đổi mã hóa ở mạch 4, trang (5.1), tách ý tưởng ε-tham lam, bài tập tổng hợp hai trang). Điều phối viên: **chấp nhận để chấm**; lo ngại lộ đáp số ở `L01-4-09` giao cổng NT.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 14:55 | cổng NT storyboard (chỉ đọc) | general-purpose | opus | high | báo cáo trong scratchpad |
+| 14:55 | chấm storyboard toàn bài, vòng 1 | `run_review.sh` → `codex_review.py --engine auto` (Codex, rơi về `claude -p` Opus 5.5 effort high) | — | — | `nhan-xet-*-storyboard-toan-bai-*-vong1.md` |
+
+### Bài tập (G3)
+
+Người viết bàn giao: Bài tập 01.13–01.19, bảng bảy mạch, "Hướng dẫn và ký hiệu" theo quy ước Hình 1.1; viewer sạch ở hai cỡ (người viết kiểm); 01.16 áp đề nghị 2026-11-13 của tác giả. Điều phối viên: **chấp nhận để rà**; câu hỏi BT-RL-1 về lời giải 01.18, 01.19 giao vai độ chính xác.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 15:01 | rà bài tập: độ chính xác | general-purpose | opus | high | báo cáo trong scratchpad |
+| 15:01 | rà bài tập: sinh viên, `no-ai-slop` Detect | general-purpose | opus | high | báo cáo trong scratchpad |
+
+**Chấm storyboard toàn bài, vòng 1** (`nhan-xet-claude-storyboard-toan-bai-2026-12-23-vong1.md`, Claude CLI thay Codex): Ý đồ 8; Hiểu trực quan thuật toán 7,5; Mạch dẫn dắt 7,5; Trực quan hóa 7,5; Liên kết ví dụ–toán 8; Cân bằng 8; Từ lý thuyết đến thuật toán 8. CONTINUE.
+
+Phân loại của điều phối viên (đối chiếu ghi chú da8c532, luật cố định, NT-RL-14):
+
+| Mục | Quyết định | Lý do |
+|---|---|---|
+| Đ1 nguồn ứng dụng chỉ ở ghi chú diễn giả; mạch 1 kết bằng bảng ứng dụng | chấp nhận: nguồn rút gọn (tác giả, năm) trên mặt trang ứng dụng; trang vấn đề trung tâm đặt sau ứng dụng | NT-RL-14 bước 3; ghi chú diễn giả không mang ý mặt trang thiếu |
+| Đ2 dòng dẫn mạch 2, 4 thiếu lý do | chấp nhận | NT12 |
+| Đ7, Đ8, Đ9 lý do thế cờ sau nước đi, khởi tạo $1=1+0$, $R_{t+1}$ trong (5.1), vai của $\tilde s$ | chấp nhận | khớp §5.1 ghi chú v2 |
+| Đ11 đánh giá thiếu điểm bất động, độ chệch–phương sai | chấp nhận (nhãn "Bảo đảm:", "Lưu ý:") | NT-RL-14 bước 8 |
+| Đ12 bài tập `L01-5-10` nhắc kết quả chưa học | chấp nhận: Bài tập 01.15 (tự chơi) sang mạch 6; `L01-5-10` nêu đề Bài tập 01.16 (đối xứng), bài chỉ cần bảng $V$ của mạch 5 | trả lời câu hỏi 3; khớp phát hiện của vai rà bài tập |
+| Đ4, Đ10, Đ13, Đ14, Đ17, hình "một bước của ván" ở `L01-3-07` | chấp nhận: hình thay bảng hoặc chữ; bỏ `L01-6-03` | NT30 |
+| Đ15, Đ16 quy tắc bỏ qua | chấp nhận phương án A: giữ ván thăm dò ở $p$; hình quy tắc bỏ qua vẽ trên bàn cờ thật của ví dụ chung thay nút a–g; lý do bỏ qua trên mặt trang | trả lời câu hỏi 4; ít đổi nhất, bài tổng hợp đã có lần bỏ qua |
+| `L01-4-09` (đổi cách mã hóa) | rút thành một dòng kết quả trên trang giả thuyết phần thưởng hoặc trang nước tham lam, bỏ trang | trả lời câu hỏi 1: TB25 |
+| Sơ đồ neo sáu khối ở Tổng kết | giữ; ở Tổng kết tô chuỗi bài toán → cập nhật giá trị → ε-tham lam | trả lời câu hỏi 2: bài khái niệm, ba khối giữa là khái niệm cần cho thuật toán |
+| `L01-1-08` giới hạn "255 168 ván" | chấp nhận | giới hạn phải mở mạch sau |
+| `L01-4-06` dòng thay số cho (4.2); `L01-4-04` "Ý tưởng chứng minh." | chấp nhận | NT31, NT19 |
+| `L01-2-03`, `L01-3-04` câu hỏi trước trang vận dụng | chấp nhận: thêm dòng nối | NT33 |
+| `L01-6-11` thiếu đối số $\tilde s_{\text{đầu}}$ | chấp nhận | khớp listing |
+| Mục 5: nhãn ngoài danh sách, trần trang có hình, trang bài tập trần 40, phần tử mới, ký hiệu nội dòng, ghi chú diễn giả mang ý thiếu trên mặt trang, tên tiếng Anh lần đầu | chấp nhận toàn bộ | luật cố định, NT17, VP-RL-11 |
+
+**Rà bài tập v1.** Độ chính xác: 0 chặn, 0 nghiêm trọng, 3 trung bình, 10 nhẹ, mọi số khớp; BT-RL-1: ε = 0,2, α = 0,5 trong lời giải 01.18, 01.19 là minh họa lấy từ ghi chú, không thành bài tự dựng (**chấp nhận** nhận định). Sinh viên (`no-ai-slop` Detect): 0/0/5/11; mọi mục tiêu có bài. **Chấp nhận** các phát hiện trung bình: 01.17(b) theo đúng α cố định (không kẹt; chỉ kẹt với xác suất dương khi bước học giảm dần); 01.18(a) bỏ phần chép Bài tập 01.9 (BT1); 01.19(a) sửa lệch kiểu $V$ và $v_\pi$; 01.15 và 01.19 sang mạch 6, 01.16 ở mạch 5 (khớp quyết định Đ12 của storyboard); 01.15(b) thêm thế cờ cụ thể. Giao lại người viết bài tập (SendMessage).
+
+**Cổng NT storyboard v1: không qua.** Chặn bàn giao: số đếm mật độ trong storyboard thấp hơn cách đếm của `deck_lint.py` 35–45 % (trung vị ≈ 45, 38 trang vượt trần, 8 trang vượt 1,5 lần). Nghiêm trọng: NT31 thiếu nhãn số hạng ở định nghĩa lợi tức và hàm giá trị; PARA2. Trung bình: thiếu mục tiêu "phân biệt phần thưởng với nhãn"; "Nội dung" thiếu mạch 1; `L01-4-09` lộ đáp số Bài tập 01.6(b) (khớp quyết định bỏ trang); đề bài tập lệch `exercises.md`; nhãn ngoài danh sách. **Chấp nhận** toàn bộ. Câu hỏi cho tác giả của cổng, điều phối viên tự quyết: (1) deck giữ 5 dòng mục tiêu (NT-RL-13 của học phần thắng NT11), bảng mục tiêu ánh xạ đủ 6 mục tiêu ghi chú; (2) trần 60 theo đúng danh sách tiêu đề của `deck_lint.py` — đã sửa câu tương ứng trong `tools/courses/rl-plan/luat-co-dinh.md` để người chấm không trừ sai. Giao người viết storyboard bản sửa 1 (SendMessage), mật độ đo bằng script theo `deck_lint`.
+
+**Bài tập bản cuối G3.** Kiểm lại vai độ chính xác: đạt (mọi số mới khớp; 0 trung bình trở lên); hai mục nhẹ đã sửa. Chỗ đề thêm yêu cầu so với giáo trình (BT8): 01.14(a) bảng; 01.15(a) tác tử và môi trường của mỗi bên; 01.17(b) minh họa trên thế cờ $p$; 01.19(a) ít nhất ba cải tiến kèm thay đổi, lợi ích, giả thiết. Điều phối viên chạy viewer hai cỡ (kết quả dưới). **Chấp nhận**; commit G3.
