@@ -28,12 +28,43 @@ Quy tắc nội dung không đổi: `NGUYEN-TAC-HOC-PHAN.md` (GC-RL, BT-RL, NT-R
   - gặp lỗi hạ tầng không tự khắc phục được: push bị từ chối sau hai lần thử, Codex và Claude CLI đều hết hạn mức, máy hết bộ nhớ lặp lại.
 - **Báo cáo tiến độ 15 phút một lần** (mục 7), bằng một tác vụ định kỳ của phiên.
 - **Mô hình.** Điều phối viên chạy Opus 5.5 ở mức `high`. Mọi vai là `Agent`, `subagent_type: "general-purpose"`, `model: "opus"`, mức `high`. Chấm độc lập dùng `../tools/deck/codex_review.py --engine auto` (Codex trước, hết hạn mức thì Claude CLI).
-- **Tải máy** (15 GiB dùng chung với các phiên khác): tối đa khoảng 5 tác tử chạy cùng lúc, tối đa 2 tiến trình `claude -p` chấm cùng lúc (trình khởi chạy có `MAXJ=2`). Kiểm `free -h` trước mỗi đợt. Tác tử chết không bàn giao thì tiếp tục bằng `SendMessage` từ tệp đã lưu cuối và ghi vào nhật ký.
+- **Tải máy và tác tử bị ngắt:** xem mục 1a (người dùng 2026-12-23: "Nhớ kiểm soát bộ nhớ và khởi tạo lại sub agent khi bị ngắt giữa chừng").
 - **Git.**
   - Mỗi giai đoạn đạt thì commit và push không cần hỏi.
   - Stage đúng đường dẫn, chạy `git diff --check` và `git diff --cached --check`.
   - Kiểm `git log origin/main..HEAD` trước khi push, xác nhận bằng `git branch -r --contains HEAD`, rồi kiểm Pages build.
   - Không đụng thay đổi đang chờ của phiên khác.
+
+## 1a. Kiểm soát bộ nhớ và khởi tạo lại tác tử
+
+Máy có 15 GiB RAM, dùng chung với các phiên Claude khác. Mỗi tác tử hay tiến trình `claude -p` tốn khoảng 200–600 MB.
+
+- **Trần đồng thời:**
+  - khoảng 5 tác tử chạy cùng lúc;
+  - tối đa 2 tiến trình `claude -p` chấm cùng lúc: `run_review.sh` chờ khi đã có ≥ 2 tiến trình `claude -p --model`, kể cả của phiên khác;
+  - các việc còn lại xếp hàng đợi.
+- **Trước mỗi đợt khởi chạy:** chạy `free -h`.
+  - Bộ nhớ khả dụng dưới 3 GiB: chưa khởi chạy, chờ 2 phút rồi kiểm lại.
+  - Dưới 1,5 GiB: chỉ còn một tác tử ghi và một tiến trình chấm.
+  - Báo cáo 15 phút ghi mức bộ nhớ khả dụng.
+- **Thiết kế để tiếp tục được:**
+  - Mỗi bản giao việc yêu cầu tác tử lưu kết quả xuống tệp sau từng phần: người viết sau mỗi đoạn khoảng 150 dòng; người rà ghi báo cáo theo từng mục; người chấm có tệp `--out` riêng.
+  - Bản giao việc nằm trong scratchpad (`lecNN/brief-*.md`), nên khởi tạo lại không phụ thuộc vào ngữ cảnh đã mất.
+- **Phát hiện tác tử bị ngắt:**
+  - thông báo của tác tử báo lỗi hoặc bị hủy;
+  - tác tử kết thúc mà không bàn giao;
+  - tệp đầu ra không đổi quá 20 phút trong khi tác tử còn được tính là đang chạy;
+  - tiến trình `claude -p` mất mà không có báo cáo, hoặc báo cáo thiếu bảng điểm.
+
+  Điều phối viên rà các dấu hiệu này ở mỗi lần báo cáo 15 phút.
+- **Khởi tạo lại:**
+  1. Tác tử còn nhận được tin: `SendMessage` cho chính nó, nêu tệp đã lưu cuối và phần còn lại.
+  2. Không nhận được: tạo tác tử mới cùng vai, cùng mô hình và mức (`general-purpose`, `opus`, `high`), cùng bản giao việc, thêm dòng "tiếp tục từ <tệp>, phần đã xong: …, không làm lại phần đã xong".
+  3. Tiến trình chấm bị ngắt: chạy lại đúng lệnh qua `run_review.sh`, cùng `--out`.
+  4. Trước khi giao tiếp, đọc phần đã lưu dưới dạng diff, vì phần cuối có thể bị cắt dở.
+- **Giới hạn khởi tạo lại:** một việc bị ngắt hai lần thì chia nhỏ: mỗi tác tử một mạch hoặc một mục `##`, một bản giao việc ngắn hơn. Lần thứ ba thì ghi vào `de-xuat-tac-gia-*.md` và chuyển sang việc khác của bài.
+- **Ghi nhật ký:** mỗi lần ngắt và khởi tạo lại ghi một hàng trong `review-log.md` (vai, thời điểm, dấu hiệu, cách tiếp tục, tệp tiếp tục). Thời gian mất tính vào hộp của giai đoạn.
+- **Dọn dẹp:** chỉ dừng các tiến trình do phiên này khởi chạy, theo mã tác vụ hay mã tiến trình. Không dừng tiến trình của phiên khác.
 
 ## 2. Chuẩn bị chung (G0, một lần trước bài đầu tiên; không tính vào 12 giờ)
 
