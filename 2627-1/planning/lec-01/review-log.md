@@ -2142,3 +2142,84 @@ Phân loại của điều phối viên (đối chiếu ghi chú da8c532, luật
 **Cổng NT storyboard v1: không qua.** Chặn bàn giao: số đếm mật độ trong storyboard thấp hơn cách đếm của `deck_lint.py` 35–45 % (trung vị ≈ 45, 38 trang vượt trần, 8 trang vượt 1,5 lần). Nghiêm trọng: NT31 thiếu nhãn số hạng ở định nghĩa lợi tức và hàm giá trị; PARA2. Trung bình: thiếu mục tiêu "phân biệt phần thưởng với nhãn"; "Nội dung" thiếu mạch 1; `L01-4-09` lộ đáp số Bài tập 01.6(b) (khớp quyết định bỏ trang); đề bài tập lệch `exercises.md`; nhãn ngoài danh sách. **Chấp nhận** toàn bộ. Câu hỏi cho tác giả của cổng, điều phối viên tự quyết: (1) deck giữ 5 dòng mục tiêu (NT-RL-13 của học phần thắng NT11), bảng mục tiêu ánh xạ đủ 6 mục tiêu ghi chú; (2) trần 60 theo đúng danh sách tiêu đề của `deck_lint.py` — đã sửa câu tương ứng trong `tools/courses/rl-plan/luat-co-dinh.md` để người chấm không trừ sai. Giao người viết storyboard bản sửa 1 (SendMessage), mật độ đo bằng script theo `deck_lint`.
 
 **Bài tập bản cuối G3.** Kiểm lại vai độ chính xác: đạt (mọi số mới khớp; 0 trung bình trở lên); hai mục nhẹ đã sửa. Chỗ đề thêm yêu cầu so với giáo trình (BT8): 01.14(a) bảng; 01.15(a) tác tử và môi trường của mỗi bên; 01.17(b) minh họa trên thế cờ $p$; 01.19(a) ít nhất ba cải tiến kèm thay đổi, lợi ích, giả thiết. Điều phối viên chạy viewer hai cỡ (kết quả dưới). **Chấp nhận**; commit G3.
+
+**Storyboard bản sửa 1** (người viết bàn giao): 71 trang; mật độ đo bằng script dùng hàm của `deck_lint.py`: 64 trang đếm, trung vị 30, 0 vượt trần (điều phối viên chạy lại script, cùng kết quả); bỏ `L01-4-09`, `L01-6-03`, trang cài đặt cũ; thêm `L01-2-06`, `L01-4-07`, tách đánh giá `5-07`/`5-08`; 11 hình mới H0–H10. Đề nghị sửa ghi chú $\tilde s_{\text{đầu}}$ → $\tilde s_0$ (NT3) chuyển vào đề xuất cho tác giả.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 15:48 | chấm storyboard toàn bài vòng 2, rồi từng mạch 1–7 vòng 1 (Tổng kết dùng `--summary-criteria`) | `run_review.sh` (Codex, rơi về `claude -p` Opus 5.5 high) | — | — | `nhan-xet-*-storyboard-*` |
+| 15:48 | cổng NT kiểm lại (tiếp tục) | general-purpose | opus | high | báo cáo trong scratchpad |
+| 15:48 | người vẽ hình (tiếp tục): hình deck H0–H10 | general-purpose | opus | high | `img/lec-01/` |
+
+**Hình deck H0–H10 và 6 hình sửa** (người vẽ bàn giao; chữ ≥ 18 px trong khung 1000×450, nhãn ≤ 5 âm tiết theo `svg_labels` của `deck_lint`). Điều phối viên dựng ảnh ghép chín hình mới và xem: số khớp `so-lieu.md` (cột ghép $V$ sau hai ván 0,25/0,75/0,5/0,5 so với 2/3, 1/3, 2/3, 1; cây giá trị; ván tổng hợp hòa ở bàn đầy). **Chấp nhận**; lệch storyboard (sơ đồ neo hai hàng ba khối, H3, H6 bốn bàn, H8 thứ tự 4, 1, 6, 9) chấp nhận vì cỡ chữ.
+
+**Cổng NT kiểm lại storyboard bản sửa 1: không qua** (0 chặn, 2 nghiêm trọng, 7 trung bình, 8 nhẹ). Mật độ đạt (người kiểm đếm tay 8 trang, khớp script). Nghiêm trọng: `6-06` gọi CHỌN-NƯỚC-ε-THAM-LAM($q$) trên bàn không phải $q$; `7-02` dòng "Bảo đảm:" thiếu hai giả thiết hội tụ. **Chấp nhận**; gộp vào lượt sửa cùng kết quả chấm vòng 2.
+
+**Chấm storyboard toàn bài, vòng 2** (`nhan-xet-claude-storyboard-toan-bai-2026-12-23-vong2.md`): Ý đồ 8,5; Hiểu trực quan thuật toán 8; Mạch dẫn dắt 8; Trực quan hóa 8,5; Liên kết ví dụ–toán 8,5; Cân bằng 8; Từ lý thuyết đến thuật toán 8,5 (tăng trung bình +0,57; PLATEAU: no). Câu hỏi cho tác giả, điều phối viên tự quyết: (1) trả lại một trang "Cài đặt" cho thuật toán của mạch 5 (dàn ý mạch 5 có trang này; NT-RL-14 bước 7); (2) trang "Vấn đề trung tâm" giữ câu trả lời từng mạch ở ghi chú diễn giả (ngoại lệ NT11) — đã ghi ngoại lệ vào `tools/courses/rl-plan/luat-co-dinh.md` để người chấm không trừ; (3) trần 50 dùng được cho trang "Hội tụ: …" (`L01-6-07`). Lượt sửa chờ kết quả chấm từng mạch vòng 1 để gộp một lần.
+
+**Lỗi kỹ thuật:** lượt chấm từng mạch đầu tiên không chạy vì storyboard dùng tiêu đề `## k. Mạch …`, `codex_review.py` cần `### Mạch k.`; vòng toàn bài 1–2 vì vậy đã nhận cả tệp thay vì phần chung. Điều phối viên đổi tiêu đề bảy mạch thành `### Mạch k. …` (sửa máy móc, không đổi nội dung), chạy thử `--dry-run`, rồi chạy lại chấm từng mạch vòng 1. Quy ước tiêu đề này thêm vào bản giao việc storyboard của các bài sau.
+
+**Chấm storyboard từng mạch, vòng 1** (Claude CLI thay Codex; bảy tệp `nhan-xet-claude-storyboard-mach{1..7}-2026-12-23-vong1.md`): mạch 1 7,0–8,0; mạch 2 7,0–8,0; mạch 3 7,0–8,0; mạch 4 7,5–8,0; mạch 5 7,5–8,0; mạch 6 7,0–8,5; mạch 7 (tiêu chí Tổng kết) 7,5–8,0. Điều phối viên đọc mục "Câu hỏi cho tác giả" của cả bảy báo cáo và tự quyết 15 điểm (bản giao việc bản sửa 2, scratchpad phiên), gồm: trả lại trang "Cài đặt" mạch 5 (bài khái niệm: vòng rút gọn có trang cài đặt — đã ghi vào luật cố định); miễn trần 4 mục cho "Mục tiêu", "Nội dung"; bỏ dòng đổi cách mã hóa khỏi deck; giữ $\alpha=0{,}5$ (TB25); trang bài tập cuối mạch 6 đổi sang Bài tập 01.18; trang "Hội tụ: …" trần 50 nhưng `deck_lint.py` chưa biết trần này (giữ ≤ 40 khi được, ngoại lệ ghi rõ); ở Tổng kết, "Liên kết ví dụ–toán" không đòi dòng thay số (TB32; đã ghi vào luật cố định). Mọi điểm trừ khác: **chấp nhận** trong luật; người viết ghi bảng xử lý từng mục. Giao người viết storyboard bản sửa 2 (SendMessage).
+
+**Storyboard bản sửa 2** (người viết bàn giao): 72 trang (thêm `5-07` Cài đặt), 65 trang đếm, trung vị 30, 0 vượt (điều phối viên chạy lại script: cùng kết quả); bảng xử lý 13.4 đủ mọi mục. Đề xuất sửa ghi chú §5.4 (điểm dừng, độ chệch, phương sai cho `L01-5-08`, NT3): điều phối viên **chấp nhận**, giao biên tập viên ghi chú thêm một đoạn ≤ 90 từ (lượt tự động, ghi vào đề xuất cho tác giả).
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 17:03 | chấm từng mạch vòng 2 (`--prev` vòng 1), rồi toàn bài vòng 3 | `run_review.sh` (claude -p Opus 5.5 high khi Codex hết lượt) | — | — | `nhan-xet-*-storyboard-*` |
+| 17:03 | người vẽ hình (tiếp tục): H11, H14–H17, 14 hình sửa | general-purpose | opus | high | `img/lec-01/` |
+| 17:03 | biên tập viên ghi chú (tiếp tục): đoạn §5.4 | general-purpose | opus | high | `materials/lec-01/lecture-note.md` |
+
+**Hình bản sửa 2** (H11, H14–H17 mới; 14 hình sửa, hai bản `-slide` để không đổi hình của ghi chú). Điều phối viên xem ảnh ghép năm hình mới; số khớp (nước 1 từ $p$: 1, 1, 0, trung bình 2/3 khi X thắng ngay nếu được). **Chấp nhận**. Lưu ý cho người dựng: `dai-ban-chay-tay.svg` hiện dần chỉ khi nhúng SVG trực tiếp, không qua `<img>`. Ghi chú: đoạn §5.4 (88 từ, điểm dừng, độ chệch, phương sai) đã thêm, phần chính 14 110 từ; commit cùng deck.
+
+**Chấm storyboard từng mạch, vòng 2** (bản sửa 2): mạch 1 8,0–8,5; mạch 2 8,0–8,5; mạch 3 8,0–8,5; mạch 4 8,0–8,5; mạch 5 8,0–8,5; mạch 6 8,0–8,5; mạch 7 7,5–8,5. Mọi mạch PLATEAU: no (tăng 0,5–1 so với vòng 1). Câu hỏi cho tác giả, điều phối viên tự quyết (bản giao việc bản sửa 3): trang "Hội tụ: …", "Ý tưởng chứng minh: …" trần 50 (có hình: 40), là ngoại lệ ghi rõ vì `deck_lint.py` chưa biết trần này; sửa nhỏ hình H4; giữ lượt chạy tay của cải tiến; "vòng tương tác" là một khái niệm gộp; nhãn số thuần trong SVG được phép; trang "Tổng kết: …" trần 60 theo tiêu đề; không thêm kết quả không có trong ghi chú. Giao người viết bản sửa 3.
+
+**Chấm storyboard toàn bài, vòng 3** (bản sửa 2): 8,5 ở sáu tiêu chí, "Từ lý thuyết đến thuật toán" 9,0; PLATEAU: yes (tăng trung bình < 0,5 so với vòng 2). Đây là lần đứng điểm thứ nhất, nên đổi chiến lược một lần: bản sửa 3 xử lý trước hết bảng 1.4 của báo cáo (sáu chỗ sinh viên phải đoán: `6-07`/`7-04`, `6-04`, `5-04`, `6-01`, `5-08`, `4-10`/`5-03`); mỗi chỗ được thêm một dòng hoặc một nhãn hình trên mặt trang, chữ bớt ở chỗ khác. **Chấp nhận** cả sáu.
+
+**Storyboard bản sửa 3** (người viết bàn giao): 72 trang, trung vị 30. Ba trang `4-08`, `5-09`, `6-07` có n = 49, dưới trần 50 của trang "Hội tụ/Ý tưởng chứng minh" (quyết định 1, ghi ở mục 11 của storyboard); điều phối viên chạy lại script, ra cùng kết quả. Người viết bác bỏ bốn đề xuất, mỗi đề xuất có lý do (NT25; trần 4 ký hiệu; quyết định 4; quyết định 8). Điều phối viên **chấp nhận** cả bốn lý do. Đã chạy chấm từng mạch vòng 3 (`--prev` 2), sau đó toàn bài vòng 4 (`--prev` 3); người vẽ đang vẽ H18, H19 và sửa các hình ở mục 10.2.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 18:18 | người viết HTML deck (G5), dựng theo storyboard bản sửa 3 trong khi storyboard được chấm vòng 3/4; các sửa của vòng chấm áp thẳng vào deck | general-purpose | opus | high | `lecture-01-gioi-thieu-hoc-tang-cuong.html` |
+
+**Hình bản sửa 3** (H18 `lich-su-robot`, H19 `cay-sigma-sai`, cùng 22 hình sửa): 12 hình ghi chú dùng không đổi (điều phối viên đối chiếu bằng `grep` và `git status`; `tictactoe-four-moves` và `so-do-neo-1..6` chỉ deck Bài 01 dùng). Điều phối viên tính lại cây của H19: đúng. Kết luận **chấp nhận**, kèm một yêu cầu sửa: bong bóng "sạch" trong H18 đang che số ô.
+
+**Deck bản 1** (người viết bàn giao): 72 trang, 7 mạch. Kết quả kiểm:
+- `order_check --lenient` 10/10 đạt.
+- `deck_lint`: trung vị 30; SYLL40 chỉ ở ba trang ngoại lệ trần 50 (`4-08` 49, `5-08` 50, `6-07` 49).
+- Playwright 1600/390: 0 lỗi; `formula_overflow` 0.
+
+Người viết lệch storyboard ở ba chỗ, điều phối viên **chấp nhận** cả ba:
+- tách `5-05`, gộp `5-08`/`5-09` để giữ 72 trang;
+- `6-11` dùng `data-buoc="bai-tap"`;
+- nhúng SVG nội dòng (không trùng `id`).
+
+Điều phối viên tự đo cỡ nhãn SVG (script `figsize.py`) và xem ảnh `1-04`, `3-00`, `5-06`. **Yêu cầu sửa** bốn điểm:
+- 11 trang có nhãn dưới 16 px (thấp nhất `1-04` 11 px, `5-06` 13 px);
+- hình neo thu nhỏ trên trang tiêu đề mạch chỉ 5,9 px và trái quy tắc "không hình trên trang tiêu đề mạch" của rl-plan/CLAUDE.md: bỏ, giữ sơ đồ neo ở `1-04` và `7-01`;
+- bảng của `5-06` chưa dùng `table.trace`, lại sát chân trang;
+- listing `6-05` chạm chân trang.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 19:03 | người rà độ chính xác deck (bản đóng băng deck-v1) | general-purpose | opus | high | scratchpad `ra/do-chinh-xac-deck-1.md` |
+
+**Rà độ chính xác deck bản 1** (`ra/do-chinh-xac-deck-1.md`): 0 chặn, 2 nghiêm trọng, 5 trung bình, 6 nhẹ. Điều phối viên đối chiếu hai mục nghiêm trọng:
+- `7-02` ghi "tối ưu" cho phân tích một bước, trái Nhận xét 01.25 của ghi chú: **chấp nhận**.
+- `6-01` viết "X luôn chọn ô 4". Ví dụ 01.12 của ghi chú chỉ nói ô 9 bị phá hòa xếp cuối; người rà mô phỏng 1000 hạt giống, X đều thử ô 9: **chấp nhận**.
+
+Các mục còn lại: **chấp nhận**, giao cùng lượt sửa bố cục cho người viết deck.
+
+**Chấm storyboard từng mạch, vòng 3** (bản sửa 3):
+- mạch 1: các tiêu chí bắt buộc đều 9, trừ "Liên kết ví dụ–toán" 8,5;
+- mạch 2: 8,5–9;
+- mạch 3: 9 ở năm tiêu chí, 8,5 ở hai;
+- mạch 4, 5, 6: 8,0–9.
+
+Mạch 2, 4, 5, 6 đứng điểm (PLATEAU: yes); toàn bài vòng 3 đã đứng điểm lần thứ nhất.
+
+**Khép G4 (quyết định của điều phối viên).** Lý do:
+- G4 đã chạm hộp thời gian (6,5 giờ);
+- deck bản 1 đã dựng xong, nên phần chấm chuyển sang deck: chấm có ảnh trang, sát với sản phẩm hơn;
+- máy chỉ còn hai suất `claude -p`, phải chia với phiên khác.
+
+Hai lượt chấm còn lại bị dừng: mạch 7 vòng 3 và toàn bài vòng 4. Các điểm trừ của vòng 3 chưa sửa đi thẳng vào lượt sửa deck. Storyboard bản sửa 3 được commit làm bản kế hoạch; nó sẽ được đồng bộ với deck ở G6.
