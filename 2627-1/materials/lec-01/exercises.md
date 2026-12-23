@@ -1,6 +1,6 @@
 # Bài tập Bài 01 — Giới thiệu Học tăng cường
 
-Bảy bài, Bài tập 01.13–01.19, được đánh số tiếp theo mười hai bài tập của [ghi chú bài giảng](material-viewer.html?doc=materials/lec-01/lecture-note.md&deck=lecture-01-gioi-thieu-hoc-tang-cuong.html) (Bài tập 01.1–01.12) và không lặp đề bài nào của ghi chú. Mọi bài lấy từ bài tập chương 1 và chương 2 của Sutton và Barto (2018); mỗi bài ghi số bài, mục và trang của sách, và dữ kiện được chép lại trong khối đề. Các bài chia theo ba mức: nhận biết (01.13); tính toán hoặc chứng minh (01.14); vận dụng vào bài toán Học tăng cường (reinforcement learning) (01.15–01.19). Mỗi bài được xếp vào mạch của bộ trang chiếu cung cấp kiến thức cuối cùng bài đó cần; bài của ghi chú đứng sau chữ "ghi chú".
+Bảy bài, Bài tập 01.13–01.19, được đánh số tiếp theo mười hai bài tập của [ghi chú bài giảng](material-viewer.html?doc=materials/lec-01/lecture-note.md&deck=lecture-01-gioi-thieu-hoc-tang-cuong.html) (Bài tập 01.1–01.12) và không lặp đề bài nào của ghi chú. Mọi bài lấy từ bài tập chương 1 và chương 2 của Sutton và Barto (2018); mỗi bài ghi số bài, mục và trang của sách, và dữ kiện được chép lại trong khối đề. Các bài chia theo ba mức: nhận biết (01.13); tính toán hoặc chứng minh (01.14); vận dụng vào bài toán Học tăng cường (reinforcement learning) (01.15–01.19). Mỗi bài được xếp vào mạch của bộ trang chiếu cung cấp kiến thức cuối cùng bài đó cần; bài của ghi chú đứng sau chữ "ghi chú". Bài tập 01.16 và 01.18 trùng trang đề trong bộ trang chiếu; trang chiếu không có lời giải của hai bài này.
 
 | Mạch | Mở phần | Bài tập |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ Coi bên kia là một phần của tác tử vì hai bên dùng cùng thuật t
 
 ### Bài tập 01.16. Đối xứng của bàn cờ Tic-tac-toe
 
-**Mức độ:** vận dụng; mục tiêu học tập 4 và 5; mạch 5.
+**Mức độ:** vận dụng; mục tiêu học tập 4 và 5; mạch 5. Trùng trang chiếu [Bài tập: đối xứng của bàn cờ](lecture-01-gioi-thieu-hoc-tang-cuong.html#/5/12).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 1.2, §1.5, trang 12.
 
@@ -271,7 +271,7 @@ Kết quả hội tụ của sách cần $\varepsilon>0$ để mọi nước cò
 
 ### Bài tập 01.18. Học cả từ nước thăm dò
 
-**Mức độ:** vận dụng; mục tiêu học tập 5 và 6; mạch 6.
+**Mức độ:** vận dụng; mục tiêu học tập 5 và 6; mạch 6. Trùng trang chiếu [Bài tập: học cả từ nước thăm dò](lecture-01-gioi-thieu-hoc-tang-cuong.html#/6/10).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 1.4, §1.5, trang 13.
 
