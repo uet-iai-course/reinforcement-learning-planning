@@ -3887,3 +3887,45 @@ Quyết định: 19 mục, ghi trong `scratchpad/lec02/quyet-dinh-ra-v1.md`. M�
 **Điều phối viên kiểm viewer** ở 1600×900 và 390×844: 0 `.katex-error`, 0 yêu cầu hỏng, 0 ảnh hỏng, không tràn ngang. Console có 1 lỗi CSP, đến từ script mà `reloadserver` chèn vào, không phải của trang.
 
 Kết luận: **chấp nhận** ghi chú bản 2 cùng hình. Commit G2.
+
+**G3, người viết bài tập** (bàn giao lúc 23:33; sửa lần hai lúc 23:35).
+- 14 bài, đánh số 02.9–02.22.
+- Lần hai sửa hai chỗ:
+  - Bỏ tiếng Việt khỏi `\text{}` ở các bài về robot thu gom lon. Dùng ký hiệu của Bài 03: $\mathrm H,\mathrm L,\mathrm{tim},\mathrm{cho},\mathrm{sac}$.
+  - Đánh số lại cho liên tục theo mức. Bảng đổi số ghi vào `outline.md`, ngay trước mục 8. Bài tổng hợp nay là 02.21.
+- Viewer: 0 cảnh báo KaTeX.
+- Kết luận: **chấp nhận làm bản nháp 1**. Hai vai rà chạy trên bản đóng băng `exercises-v1.md`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Tệp ghi |
+|---|---|---|---|---|---|
+| 23:35 | rà bài tập: độ chính xác (tiếp tục vai do-chinh-xac) | general-purpose | opus | high | `ra/bai-tap-do-chinh-xac.md` |
+| 23:35 | rà bài tập: sinh viên (tiếp tục vai sinh-vien) | general-purpose | opus | high | `ra/bai-tap-sinh-vien.md` |
+
+**Hai vai rà bài tập** (bàn giao 23:39–23:41):
+- `sinh-vien`: 0 lỗi nghiêm trọng, 8 trung bình, 9 nhẹ.
+- `do-chinh-xac`: 4 lỗi nhẹ. Mọi số tính lại đều khớp, đề khớp Sutton–Barto, không có Bellman.
+
+Điều phối viên chốt 7 mục, đều là **yêu cầu sửa**:
+- Bài 02.20 chuyển sang mạch 6.
+- Sửa chỗ tự mâu thuẫn ở 02.17(c).
+- Bỏ câu dẫn tới Bài 03.
+- Thêm "Kiểm tra lại" độc lập khi có (GC23).
+- Ghi đường tính cho các lượng dịch −5 và −3.
+- Làm rõ đề ở 02.20 và 02.21.
+- Thêm Bài tập 02.23 về định hình theo thế năng, vì mục tiêu 6 chưa có bài nào (phát hiện của vai sinh viên).
+
+Người viết G3 sửa.
+
+**Bài tập bản 2** (người viết G3 bàn giao lúc 23:47): đã áp đủ 21 phát hiện và 7 quyết định; thêm Bài tập 02.23 về định hình theo thế năng.
+- **Nguồn 02.23:** Ng và cộng sự (1999), không lấy từ giáo trình chuẩn. Đây là ngoại lệ của BT-RL-1, chấp nhận vì mục tiêu 6 chưa có bài nào.
+- **Thứ tự theo mức:** 02.9 nhận biết; 02.10–02.17 tính toán hoặc chứng minh; 02.18–02.23 vận dụng.
+- **Viewer:** 0 lỗi, 0 cảnh báo.
+- **Điều phối viên tính lại 02.17(c):**
+  - $T=K+2$;
+  - $\mathbb E[2^{-T}]=\tfrac14\cdot\tfrac23=\tfrac16$;
+  - lượng cộng thêm $=2b(1-\tfrac16)=-5$ với $b=-3$;
+  - từ Nóng là $-3$.
+
+  Kết quả khớp lời giải.
+- **02.23:** $v'=v-\Phi$ khớp `so-lieu.md`.
+- Kết luận: **chấp nhận**. Commit G3.

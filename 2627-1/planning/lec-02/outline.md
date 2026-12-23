@@ -415,6 +415,9 @@ Nguồn: Sutton và Barto (2018), số trang in (trang PDF trừ 22). Mức: NB 
 
 Sửa chung ở G5: viết lại "Hướng dẫn và ký hiệu" theo xe đua và ký hiệu mới (mục 3), dẫn Nhận xét 02.2 cho "luật phần thưởng thuộc môi trường" thay Định nghĩa 01.1 cũ (dòng 64, 75 của tệp hiện có); bảng `Mạch | Mở phần | Bài tập` theo bảy mạch mới, liên kết `#/N/1`; câu mở đổi số bài theo bảng trên (14 bài). Trang "Bài tập về nhà" ở mạch 7 xếp mỗi bài vào mạch cung cấp kiến thức cuối cùng nó cần: mạch 2: 02.9; mạch 3: 02.10–02.13; mạch 4: 02.14–02.17; mạch 5: 02.18, 02.19; mạch 6: 02.20–02.22. Bài 02 không có mạch thuật toán, nên không có trang "Bài tập: …" trong mạch 2–6 (TB22: mạch khái niệm chỉ có "Câu hỏi:"); chỉ bài tập tổng hợp ở mạch 7.
 
+
+**Đánh số lại sau G3** (điều phối viên, 2026-12-23): `exercises.md` sắp các bài theo mức, số tăng liên tục. Trong mục 2, mục 7 và các mục khác của dàn ý, số bài tập `exercises.md` (02.9–02.22) đọc theo bảng sau. Số cũ trong dàn ý đổi sang số mới như sau: 13→9, 12→10, 14→11, 15→12, 16→13, 17→14, 18→15, 19→16, 21→17, 9→18, 10→19, 11→20, 20→21, 22→22. Bài tổng hợp, Sutton–Barto 3.7, giờ là **Bài tập 02.21**.
+
 ## 8. Rủi ro và quyết định cần điều phối viên chốt
 
 Lượt dựng lại chạy tự động hoàn toàn; điều phối viên chốt từng mục, ghi lý do vào `review-log.md`. Mỗi mục một khuyến nghị (KN).
