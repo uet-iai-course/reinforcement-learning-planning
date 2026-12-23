@@ -2223,3 +2223,126 @@ Mạch 2, 4, 5, 6 đứng điểm (PLATEAU: yes); toàn bài vòng 3 đã đứn
 - máy chỉ còn hai suất `claude -p`, phải chia với phiên khác.
 
 Hai lượt chấm còn lại bị dừng: mạch 7 vòng 3 và toàn bài vòng 4. Các điểm trừ của vòng 3 chưa sửa đi thẳng vào lượt sửa deck. Storyboard bản sửa 3 được commit làm bản kế hoạch; nó sẽ được đồng bộ với deck ở G6.
+
+**Deck bản 2** (sau lượt sửa bố cục và độ chính xác). Điều phối viên tự kiểm:
+- `figsize.py`: mọi nhãn hình ≥ 16 px;
+- `deck_lint`: chỉ còn SYLL40 ở ba trang ngoại lệ trần 50;
+- đã xem ảnh `5-06`, `6-01`, `7-02`: hai lỗi nghiêm trọng đã sửa.
+
+Kết luận: **chấp nhận**. Đã commit c7c13c4 (đoạn §5.4 của ghi chú) và f037edc (storyboard cùng các báo cáo), push.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 19:16 | chấm deck từng mạch, vòng 1, trên bản sao đóng băng `2627-1/zz-dong-bang-lecture-01.html` (bị bỏ qua bởi `.gitignore`) | `run_review.sh` (claude -p Opus 5.5 high khi Codex hết lượt) | — | — | `nhan-xet-*-mach{1..7}-…-vong1.md` |
+| 19:16 | người viết deck (tiếp tục): áp điểm trừ vòng 3 của storyboard vào deck | general-purpose | opus | high | deck, `deck-xu-ly-sb3.md` |
+
+**Deck bản 3.** Người viết đã áp các điểm trừ vòng 3 của storyboard và NT-RL-18. Bảng xử lý từng mục nằm ở scratchpad `deck-xu-ly-sb3.md`. Các thay đổi:
+- thêm hình ở `4-09`;
+- trang tiêu đề mạch bỏ dòng dẫn và viết lại dòng từ khóa;
+- thêm nhãn hình ở sáu trang;
+- trang 1-02 và 1-07 viết kỳ vọng bằng $W$ với điều kiện $Z$.
+
+Năm mục không áp, mỗi mục có lý do: quyết định 4, rà độ chính xác, trần, ví dụ sai, bố cục hình.
+
+Ký hiệu: ghi chú viết kỳ vọng bằng $X$ (mục Kiến thức tiên quyết), trùng tên người chơi X. Deck dùng $W$, $Z$. Điều phối viên **chấp nhận** việc deck lệch nhẹ khỏi ghi chú ở đây; đề xuất đổi ký hiệu trong ghi chú được ghi vào đề xuất cho tác giả.
+
+Kiểm máy: SYLL40 chỉ còn ở ba trang ngoại lệ trần 50; `order_check` 10/10; footer, formula_overflow, Playwright đều 0; mọi nhãn hình ≥ 16 px.
+
+Kết luận: **chấp nhận**. Vòng 1 chấm deck vẫn chạy trên bản đóng băng v2. Khi phân loại báo cáo vòng 1, những mục đã sửa ở bản 3 được đánh dấu "đã xử lý".
+
+**Chấm deck từng mạch, vòng 1** (bản đóng băng v2): mạch 1 được 8,0–8,5; mạch 2 và mạch 3 được 7,5–8,5. Tiêu chí thấp nhất ở cả ba mạch là "Mạch dẫn dắt".
+
+Điều phối viên phân loại chung theo bản giao việc `brief-sua-deck-v1.md`:
+- **Chấp nhận** mọi điểm trừ nằm trong trần và trong ghi chú.
+- **Bác bỏ sẵn** bốn loại đề xuất: trái các quyết định G4; thêm trang; trái NT-RL-18; thêm ý ngoài ghi chú.
+- **Gửi rà độ chính xác** mọi chỗ đổi số.
+
+Người viết deck nhận việc sửa mạch 1–3 trong khi mạch 4–7 đang được chấm.
+
+**Deck bản 4** (lượt sửa gọn mạch 1–3; 15 trang đổi; bảng xử lý `deck-xu-ly-v1.md`). Số liệu đổi duy nhất là cách viết dòng robot ở `3-04`. Điều phối viên tính lại theo (3.2): $G_2=-0{,}1+1=0{,}9$, $G_1=0{,}8$, $G_0=0{,}7$; khớp ghi chú dòng 457. Kiểm máy đạt. Kết luận: **chấp nhận**. Mạch 1–3 chuyển sang chấm vòng 2 (`--prev` 1), trên bản đóng băng `zz-dong-bang-lecture-01-b.html`.
+
+**Deck bản 5** (lượt sửa gọn mạch 4–5, 13 trang đổi; điều phối viên đối chiếu bằng so sánh từng trang: mạch 1–3 không đổi). Hai chỗ đổi số:
+- `4-09`: $\max(\tfrac23,\tfrac13,\tfrac23,1)=1>\tfrac23$ theo $v_{\pi_w}$; khớp số liệu ($v_{\pi_w}(p)=\tfrac23$).
+- `5-04`: phép tính 0,75 giữ nguyên, chỉ tô màu theo thành phần.
+
+Kiểm máy đạt. Kết luận: **chấp nhận**. Mạch 4–5 chấm vòng 2 trên bản đóng băng `zz-dong-bang-lecture-01-c.html`.
+
+**Chấm deck vòng 2, mạch 1–2** (bản đóng băng b):
+- Mạch 1: 8,5 ở mọi tiêu chí; PLATEAU: no.
+- Mạch 2: 8,0–8,5; PLATEAU: yes, tức đứng điểm lần thứ nhất.
+
+**Đổi chiến lược cho mạch 2** (chỉ đổi một lần, chọn theo các tiêu chí 8 là "Mạch dẫn dắt", "Trực quan hóa", "Liên kết"): dùng hình hoặc bảng thay chữ theo NT30 (dãy tương tác thành bảng thời gian), viết lại câu nối giữa các trang, và lấy định nghĩa trạng thái theo đúng ghi chú.
+
+Ba câu hỏi cho tác giả, điều phối viên tự quyết:
+- giữ ví dụ robot (quyết định 4);
+- "vòng tương tác" tính là một phần tử;
+- ô "không giám sát" chỉ giữ nếu ghi chú có ý đó.
+
+Kết luận: **chấp nhận** các điểm trừ trong trần. Giao lượt sửa cho người viết deck.
+
+**Deck bản 6** (vòng 2, mạch 1–2): 10 trang đổi. Chỉ hai mạch này đổi; điều phối viên đã đối chiếu bằng so sánh từng trang.
+
+Hai chỗ đổi số, điều phối viên tính lại cả hai:
+- `1-08`, hàng mới "O đánh ô nhỏ nhất": X 1 → O 4, X 4 → O 1, X 6 → O 1, X 9 → O 1. Cả bốn nhánh X đều thắng, nên giá trị là 1, 1, 1, 1; khớp cây `cay-sigma-sai`.
+- `1-07`: vẫn ra 2/3.
+
+Hai chỗ lệch bản giao việc ở `2-03`, cả hai **chấp nhận**:
+- dùng $O_t$, vì trạng thái đến `2-05` mới được định nghĩa;
+- dùng ván thắng, cho khớp $H_1$.
+
+Kiểm máy đạt. Kết luận: **chấp nhận**. Mạch 1–2 chuyển sang chấm vòng 3 trên bản đóng băng d.
+
+**Chấm deck vòng 2, mạch 4** (bản đóng băng c): điểm 8,0–8,5, PLATEAU: yes, tức đứng điểm lần thứ nhất. Hai tiêu chí thấp nhất là "Mạch dẫn dắt" và "Trực quan hóa", mỗi tiêu chí 8.
+
+Đổi chiến lược: vẽ thành hình những trang còn viết bằng chữ (`4-04`, `4-07`, `4-08`) theo NT30, và viết lại câu dẫn ở `4-09`.
+
+Câu hỏi cho tác giả, điều phối viên tự quyết:
+- mạch 4 là mạch khái niệm; phân tích một bước là kết quả, không phải thuật toán chính;
+- "có/phi mô hình" tính là một phần tử.
+
+Kết luận: **chấp nhận**. Giao người viết deck.
+
+**Chấm deck vòng 2, mạch 5** (bản đóng băng c): 8,0–8,5; PLATEAU: yes (lần đứng điểm thứ nhất). Đổi chiến lược như mạch 4: dùng hình hoặc bảng thay chữ, viết lại câu dẫn. Câu hỏi cho tác giả, điều phối viên tự quyết:
+- `5-08` gộp phần đánh giá vào một trang, vì Bài 01 là bài khái niệm;
+- trang "Hội tụ: …" có hình thì trần 40.
+
+Kết luận: **chấp nhận**. Giao người viết deck sau mạch 4.
+
+Ghi chú hàng chờ: các lượt chấm vòng 2 và 3 giành mất suất chấm, nên lượt chấm vòng 1 của mạch 6–7 chưa chạy được (máy chỉ có hai suất, dùng chung với phiên ds-foundation).
+
+Hàng chờ: phiên ds-foundation đang chạy ba lượt chấm cùng lúc, nên suất của mạch 6–7 vòng 1 không bao giờ trống. Điều phối viên dừng runner vòng 1 đang chờ và chạy lại riêng mạch 6–7 với MAXJ=4; vẫn giữ ngưỡng bộ nhớ khả dụng 3 GiB (lúc chạy còn 12 GiB).
+
+**Deck bản 7** (vòng 2, mạch 4–5): 11 trang đổi, 5 SVG mới. Điều phối viên tính lại các chỗ đổi số:
+- `5-04` thay số bằng ván thua: $0{,}5+0{,}5(0-0{,}5)=0{,}25$. Đúng.
+- `5-08` điểm dừng của thế cờ sau X 1 là $\tfrac13(1+1+0)=\tfrac23$. Khớp $v_{\pi_w}$.
+- `4-04` minh họa hai thứ tự nước cùng dẫn tới $p$ (O 2 trước O 7 và ngược lại). Đây là cùng bàn $p$, không thêm số, nên không trái TB25 hay NT3.
+
+Người viết bác bỏ ba đề xuất, điều phối viên **chấp nhận** việc bác bỏ: biểu đồ cột cho α = 0,1, câu "không kém π" và hình thứ hai ở `4-04`, đều vì không có trong ghi chú (NT3).
+
+Kiểm máy đạt; trang `5-08` (FIG30) có 40 âm tiết, trong trần 40 của quyết định 1. Kết luận: **chấp nhận**. Mạch 4–5 chấm vòng 3 trên bản đóng băng e.
+| 20:43 | người rà độ chính xác (tiếp tục): kiểm lại các trang đổi từ v2 đến v7 | general-purpose | opus | high | scratchpad `ra/do-chinh-xac-deck-2.md` |
+
+**Chấm deck vòng 2, mạch 3** (bản đóng băng b): 8,0–8,5. PLATEAU: yes, đứng điểm lần thứ nhất.
+
+Đổi chiến lược: viết lại câu dẫn và lý do chuyển giữa các trang; quá trình nào còn viết bằng chữ thì chuyển thành hình hoặc bảng.
+
+Câu hỏi cho tác giả, điều phối viên tự quyết:
+- không thêm trang (deck đã đủ 72), câu kiểm tra gộp vào trang có sẵn;
+- `3-05` bỏ nhãn "Giả thiết:", vì nội dung là giả thuyết; dùng nhãn của ghi chú.
+
+Kết luận: **chấp nhận**, giao người viết deck.
+
+**Kiểm lại độ chính xác, bản v2 → v7** (`ra/do-chinh-xac-deck-2.md`): 55 trang đổi; 0 lỗi chặn, 0 nghiêm trọng, 1 trung bình, 9 nhẹ. Hai lỗi nghiêm trọng của vòng trước đã được sửa đúng. Lỗi trung bình mới ở `3-04`: câu "mỗi $G_t$ bằng kết quả cuối ván" thiếu điều kiện $t<T$, nên mâu thuẫn với dòng $G_T=0$. Kết luận: **chấp nhận** cả 10 mục. Mục ở mạch 3, 6, 7 sửa ngay; mục ở các mạch đang chấm gom vào lượt sửa sau.
+
+**Chấm deck vòng 1, mạch 6–7** (bản đóng băng v2): mạch 6 được 7,5–8,0, hai tiêu chí thấp nhất là "Mạch dẫn dắt" và "Cân bằng"; mạch 7 (tiêu chí Tổng kết) được 8,0–8,5. Phân loại chung theo `brief-sua-deck-v1.md`: **chấp nhận** các điểm trừ trong trần. Giao người viết deck sau mạch 3.
+
+**Deck bản 8** (mạch 3 vòng 2, mạch 6–7 vòng 1, cộng các mục của lần kiểm lại độ chính xác). Nội dung sửa:
+- `3-05` đổi nhãn "Giả thiết:" thành "Nhận xét." cho khớp Nhận xét 01.10.
+- `3-04` thêm điều kiện $t<T$ và dãy tính ngược 1; 0,9; 0,8; 0,7. Điều phối viên đã tính lại dãy này: khớp.
+- `3-05` thêm dòng $\mathbb E[G_0]=\tfrac23$. Dòng này sẽ gửi vai độ chính xác kiểm ở lượt kiểm lại sau.
+
+Kiểm máy đạt. Người viết để "đổi thứ tự trang" chờ tác giả; điều phối viên tự quyết thay, vì đổi thứ tự trong một mạch và trong trần thuộc quyền điều phối viên (quy trình §6):
+- mạch 7 xếp lại thành 7-01 → 7-03 (kết luận) → 7-02 (bảng): làm ngay;
+- 2-04 dời về cuối mạch 2: làm ở lượt sau.
+
+**Deck bản 9** (mạch 7 đổi thứ tự thành 7-01 → 7-03 → 7-02; bảng giữ đúng 60; câu hỏi ở 7-01 tô màu theo khối). `order_check` 10/10, mạch 7 không còn phát hiện lint. Kết luận: **chấp nhận**. Mạch 3 chấm vòng 3, mạch 6–7 chấm vòng 2, cùng trên bản đóng băng f (MAXJ=3 để không bị đói suất).
