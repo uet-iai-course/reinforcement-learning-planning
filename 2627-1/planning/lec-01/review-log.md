@@ -2033,3 +2033,33 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 **Đề nghị sửa ghi chú (chờ người dùng quyết định; không sửa `materials/` trong đợt này).** G01: định nghĩa "cây trò chơi (game tree)" trong ghi chú §5.3/§5.4; Nhận xét 01.22: thêm "hoặc khi mọi lượt kết thúc"; `exercises.md` Bài tập 01.15: bỏ câu "$w$ xảy ra được với xác suất dương".
 
 **Quyết định của điều phối viên:** **chấp nhận** deck và các tệp kế hoạch; mọi phát hiện `nghiêm trọng` và `trung bình` của bảng 2026-11-13 và của lượt kiểm lại đã xử lý; phát hiện không sửa có lý do ghi ở bảng xử lý.
+
+## Lượt dựng lại theo NT-RL-14, GC-RL-20 (bắt đầu 2026-12-23)
+
+Quy trình `planning/quy-trinh-dung-bai.md` (NT-RL-17), tự động hoàn toàn (tác giả, 2026-12-23).
+
+### Nhật ký tác tử
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 13:20 | lập kế hoạch (G1) | general-purpose | opus | high | `outline.md` viết lại (412 dòng) |
+| 13:20 | phân tích nguồn (G1, chỉ đọc) | general-purpose | opus | high | báo cáo nguồn trong scratchpad phiên (deck nguồn 45 trang, Sutton và Barto Ch. 1, ứng dụng đã kiểm) |
+
+### Quyết định của điều phối viên về `outline.md` mục 8 (2026-12-23)
+
+Điều phối viên đọc mục 1–3 và 8 của dàn ý; câu chuyện năm câu, mục tiêu (51 âm tiết), bố cục bảy mạch (65 trang) và ví dụ chung khớp NT-RL-14, NT-RL-15, TB25, TB32. **Chấp nhận** dàn ý, với các quyết định:
+
+| # | Quyết định | Lý do |
+|---|---|---|
+| 1 | chấp nhận KN: Tic-tac-toe từ thế cờ $p$ là ví dụ chung duy nhất của deck; robot dãy bốn ô chỉ ở ghi chú (§2.2, §3.2), một dòng kết quả trên deck | TB25; Tic-tac-toe là ví dụ của deck nguồn tr. 28–30 và Sutton và Barto §1.5 |
+| 2 | chấp nhận KN: phần thưởng $1,0,0$ toàn bài; $\pm1$ chỉ ở Ví dụ 01.5 | khởi tạo $0{,}5$ chỉ có nghĩa xác suất thắng với quy ước này |
+| 3 | chấp nhận KN: cặp cập nhật theo Hình 1.1; mục tiêu $0$ khi O kết thúc ván, ghi là quy ước của học phần | câu chữ nguồn không định nghĩa trường hợp này |
+| 4 | chấp nhận KN: ε-tham lam chọn đều trên mọi nước | khớp Bài 06 và Sutton và Barto §2.2 |
+| 5–8 | chấp nhận KN | giữ dẫn chiếu của Bài 02, Bài 06, Bài 11 |
+| 9 | chấp nhận KN; ưu tiên thay bằng bài tập DQN trên Atari nếu mô tả tay robot cần nguồn ngoài | VP6, không số liệu không kiểm được |
+| 10 | chấp nhận: áp ba đề nghị 2026-11-13 vào bản dựng lại; ghi vào `de-xuat-tac-gia-2026-12-23.md` để tác giả thấy | lượt tự động; tác giả xem lại ở bản đã đẩy |
+| 11–13, 15–17 | chấp nhận KN | theo nguồn; G6 sửa Bài 02, Bài 11 bằng bảng 6.1 |
+| 14 | sửa: không đổi VP-RL-11; dùng "tìm kiếm cực tiểu–cực đại (minimax)" ở lần đầu theo VP2 | thay đổi luật học phần là việc của tác giả |
+| 13:40 | số liệu (G1) | general-purpose | opus | high | script số liệu và hàm Python trong scratchpad |
+| 13:45 | người viết ghi chú (G2), `no-ai-slop` Edit | general-purpose | opus | high | `materials/lec-01/lecture-note.md` |
+| 13:45 | người vẽ hình SVG (G2) | general-purpose | opus | high | `img/lec-01/*.svg` |
