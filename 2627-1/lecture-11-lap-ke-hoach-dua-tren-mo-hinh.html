@@ -74,7 +74,7 @@
 <div>
 <p><strong>Nhắc lại:</strong></p>
 <ul>
-<li>Mô hình (Định nghĩa 01.14): nhận $(s,a)$, trả một mẫu $(S',R)$ hoặc phân phối $\hat p(\cdot,\cdot\mid s,a)$ (hình).</li>
+<li>Mô hình (Định nghĩa 01.18): nhận $(s,a)$, trả một mẫu $(S',R)$ hoặc phân phối $\hat p(\cdot,\cdot\mid s,a)$ (hình).</li>
 <li>Q-learning (Định lý 06.21), với động lực dừng: ${Q_t\to q_*}$ hầu chắc chắn khi mọi cặp cập nhật vô hạn lần, bước học Robbins–Monro cho từng cặp $(s,a)$.</li>
 </ul>
 </div>
@@ -451,7 +451,7 @@ $$\Pr\{\bar G(a')\ge\bar G(a)\}\le\exp(-m\Delta^2/B^2).$$
 <section data-slide-id="L11-3-06" class="compact" data-note-topic-id="lec-11-topic-12">
 <h2>Quy tắc cận tin cậy trên</h2>
 <p>Rollout chia đều $m$ mô phỏng, cả cho $\uparrow$ ($0{,}1181$) lẫn $\rightarrow$ ($0{,}3886$).</p>
-<p><strong>Nhắc lại:</strong> chọn lặp lại một bước (multi-armed bandit, Định nghĩa 01.16): $N(a)$ lần chọn, trung bình phần thưởng $\bar r(a)$.</p>
+<p><strong>Nhắc lại:</strong> chọn lặp lại một bước (multi-armed bandit, Định nghĩa 01.26): $N(a)$ lần chọn, trung bình phần thưởng $\bar r(a)$.</p>
 <p><strong>Trực quan.</strong> Ưu tiên trung bình cao hoặc ít mẫu: Ví dụ 11.15, $c_{\mathrm{ucb}}=1$, $t=9$, $\bar r(1)=0{,}6$, $N(1)=6$: $1{,}2051$; $\bar r(2)=0{,}4$, $N(2)=2$: $1{,}4481$; chọn 2.</p>
 <p><strong>Định nghĩa 11.23.</strong> Quy tắc cận tin cậy trên (upper confidence bound, UCB) chọn trước $a$ có $N(a)=0$, rồi theo (3.2):</p>
 $$A_t\in\arg\max_a\Bigl[\bar r(a)+c_{\mathrm{ucb}}\sqrt{\ln t/N(a)}\Bigr].$$

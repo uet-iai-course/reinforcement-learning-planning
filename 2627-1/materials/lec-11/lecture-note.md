@@ -17,7 +17,7 @@ Sau chương này, người học có thể:
 
 Số hiệu `01.k`, …, `10.k` chỉ khối trong ghi chú Bài 01–10; `11.k` chỉ ghi chú này. Công thức đánh số theo mục, như (2.1) là công thức thứ nhất của Mục 2.
 
-- **Mô hình, lập kế hoạch, thăm dò** (Định nghĩa 01.14, 01.16). Mô hình cho dự báo $(\widehat S_{t+1},\widehat R_{t+1})$ hoặc phân phối của chúng khi biết trạng thái và hành động; lập kế hoạch là dùng mô hình để chọn hành động bằng cách xét trước diễn biến tương lai. Khi chọn lặp lại trong tập hữu hạn hành động, $N(a)$ là số lần đã chọn $a$, $\bar r(a)$ là trung bình mẫu phần thưởng của $a$; thăm dò là chọn hành động không tham lam theo $\bar r$.
+- **Mô hình, lập kế hoạch, thăm dò** (Định nghĩa 01.18, 01.26). Mô hình cho dự báo $(\widehat S_{t+1},\widehat R_{t+1})$ hoặc phân phối của chúng khi biết trạng thái và hành động; lập kế hoạch là dùng mô hình để chọn hành động bằng cách xét trước diễn biến tương lai. Khi chọn lặp lại trong tập hữu hạn hành động, $N(a)$ là số lần đã chọn $a$, $\bar r(a)$ là trung bình mẫu phần thưởng của $a$; thăm dò là chọn hành động không tham lam theo $\bar r$.
 - **MDP hữu hạn, động lực, giá trị** (Định nghĩa 03.4, 03.7, 03.9, 03.13; Mệnh đề 03.6, 03.22, 03.23; Bổ đề 03.20; Định lý 03.21, 03.28). $p(s',r\mid s,a)$ cho $p(s'\mid s,a)$, $r(s,a)$; $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ và $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$. Với chính sách Markov dừng, phần tương lai khi biết lịch sử tới $S_t=s$ có cùng phân phối với quá trình xuất phát tại $s$; với $0\le\gamma<1$, $v_\pi$ là nghiệm duy nhất của phương trình Bellman kỳ vọng.
 - **Toán tử Bellman và ánh xạ co** (Định nghĩa 04.1, 04.22; Bổ đề 04.23; Mệnh đề 04.4, 04.24; Định lý 04.5, 04.25). $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$ trên tập chỉ số hữu hạn. Ánh xạ co hệ số $\beta<1$ theo chuẩn vô cùng có điểm bất động duy nhất $\bar V$ và $\lVert V_k-\bar V\rVert_\infty\le\beta^k\lVert V_0-\bar V\rVert_\infty$. Toán tử Bellman tối ưu là $(T_*V)(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[r+\gamma V(s')]$, một ánh xạ co hệ số $\gamma$; $v_*$ là điểm bất động duy nhất của nó, $v_*(s)=\max_aq_*(s,a)$ và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma\max_{a'}q_*(s',a')]$; chính sách tham lam theo $v_*$ tối ưu trên mọi chính sách, kể cả phụ thuộc lịch sử.
 - **Cải thiện chính sách** (Định lý 04.13). Nếu $\pi$ Markov dừng có giá trị chính xác và $\pi'$ Markov dừng xác định thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$, thì $v_{\pi'}\ge v_\pi$, nghiêm ngặt tại $s$ khi điều kiện nghiêm ngặt tại $s$.
@@ -486,7 +486,7 @@ $$0{,}9\,(0{,}8\cdot0{,}5+0{,}2\cdot0)=0{,}36.$$
 Cho một MDP với tập trạng thái $\mathcal S^+$ và tập hành động $\mathcal A(s)$. **Mô hình phân phối** (distribution model) là một hàm gán cho mỗi cặp hợp lệ $(s,a)$ một phân phối $\hat p(\cdot,\cdot\mid s,a)$ trên các cặp (trạng thái kế, phần thưởng).
 :::
 
-Mô hình phân phối và mô hình mẫu (Định nghĩa 11.2) là hai cách hiện thực mô hình của Định nghĩa 01.14. Từ mô hình phân phối luôn rút được mẫu, nên mọi mô hình phân phối cho một mô hình mẫu. Mô hình mẫu dễ xây dựng hơn (Sutton và Barto, 2018, tr. 160). Mô hình đếm (Định nghĩa 11.1) là một mô hình phân phối. Mô hình tất định thuộc cả hai loại.
+Mô hình phân phối và mô hình mẫu (Định nghĩa 11.2) là hai cách hiện thực mô hình của Định nghĩa 01.18. Từ mô hình phân phối luôn rút được mẫu, nên mọi mô hình phân phối cho một mô hình mẫu. Mô hình mẫu dễ xây dựng hơn (Sutton và Barto, 2018, tr. 160). Mô hình đếm (Định nghĩa 11.1) là một mô hình phân phối. Mô hình tất định thuộc cả hai loại.
 
 Theo mô hình đếm của Ví dụ 11.2, $(\mathrm A,\rightarrow)$ có hai trạng thái kế đồng khả năng. Dyna-Q cập nhật cặp này bằng một mẫu; lặp giá trị cập nhật bằng cả phân phối. Chúng ta cần biết mỗi loại cập nhật tốn bao nhiêu lần đánh giá và cho mục tiêu gì.
 
@@ -768,7 +768,7 @@ $$\begin{aligned}&\Pr\{Z\ge0\}\\&\quad\le\exp\Bigl(-\frac{2m^2\Delta^2}{2mB^2}\B
 
 Thuật toán rollout chia đều $m$ mô phỏng cho bốn hành động tại $\mathrm F$, kể cả $\uparrow$ có giá trị $0{,}1181$, kém xa $\rightarrow$. Với $\Delta=q_{\pi_0}(\mathrm F,\rightarrow)-q_{\pi_0}(\mathrm F,\uparrow)=0{,}2704$, sau $m$ mô phỏng mỗi hành động, (3.1) cho xác suất $\bar G(\uparrow)\ge\bar G(\rightarrow)$ không quá $\exp(-0{,}0731\,m)$, nên phần lớn mô phỏng dành cho $\uparrow$ không đổi quyết định.
 
-Một cách trực quan, lựa chọn hành động tại $\mathrm F$ là một bài toán chọn lặp lại một bước (multi-armed bandit) theo Định nghĩa 01.16. Một quy tắc tốt ưu tiên hành động có trung bình cao, hoặc còn ít mẫu nên trung bình có thể sai nhiều, như ví dụ sau.
+Một cách trực quan, lựa chọn hành động tại $\mathrm F$ là một bài toán chọn lặp lại một bước (multi-armed bandit) theo Định nghĩa 01.26. Một quy tắc tốt ưu tiên hành động có trung bình cao, hoặc còn ít mẫu nên trung bình có thể sai nhiều, như ví dụ sau.
 
 ::: example Ví dụ 11.15 (Quy tắc cận tin cậy trên, hai hành động)
 **Dữ kiện.** Bài toán chọn lặp lại một bước. Sau $8$ lần chọn, hành động 1 có $\bar r(1)=0{,}6$, $N(1)=6$; hành động 2 có $\bar r(2)=0{,}4$, $N(2)=2$; $c_{\mathrm{ucb}}=1$. Lần chọn kế tiếp là bước $t=9$, và $\ln9=2{,}1972$.
