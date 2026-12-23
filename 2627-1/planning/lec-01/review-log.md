@@ -2346,3 +2346,103 @@ Kiểm máy đạt. Người viết để "đổi thứ tự trang" chờ tác g
 - 2-04 dời về cuối mạch 2: làm ở lượt sau.
 
 **Deck bản 9** (mạch 7 đổi thứ tự thành 7-01 → 7-03 → 7-02; bảng giữ đúng 60; câu hỏi ở 7-01 tô màu theo khối). `order_check` 10/10, mạch 7 không còn phát hiện lint. Kết luận: **chấp nhận**. Mạch 3 chấm vòng 3, mạch 6–7 chấm vòng 2, cùng trên bản đóng băng f (MAXJ=3 để không bị đói suất).
+
+**Commit theo chu kỳ:** 6725f8a, gồm deck bản 9, hình SVG trong `img/lec-01` và các báo cáo chấm deck vòng 1–2; đã push, trang Pages báo "built 6725f8a".
+
+**Chấm deck vòng 3, mạch 1, 2, 4, 5** (bản đóng băng d và e):
+
+| Mạch | Điểm | Đứng điểm | Xử lý |
+|---|---|---|---|
+| 1 | tiêu chí bắt buộc: Ý đồ 8,5; Mạch dẫn dắt 8,5; Liên kết 9; Cân bằng 9 | lần thứ nhất | đổi chiến lược: viết lại các trang mở và câu dẫn; chấm vòng 4 |
+| 2 | 8,0–8,5 | lần thứ hai | **dừng** |
+| 4 | 8,5 | lần thứ hai | **dừng** |
+| 5 | 8,0–8,5 | lần thứ hai | **dừng** |
+
+- Mạch 2, 4, 5 nhận một lượt sửa cuối gồm: các điểm trừ vòng 3 nằm trong trần, các mục nhẹ còn lại của lần rà độ chính xác, và việc dời 2-04 về cuối mạch 2. Sau lượt này không chấm thêm. Điểm còn thiếu sẽ ghi vào `de-xuat-tac-gia`.
+- Các câu hỏi cho tác giả lặp lại qua các vòng, vì người chấm không biết những quyết định đã chốt. Điều phối viên đã ghi các quyết định này vào `luat-co-dinh.md` (robot, phần tử gộp, mạch khái niệm, trần trang "Hội tụ" có hình, tên trò chơi) để vòng sau không trừ điểm vì chúng.
+
+**Deck bản 10** (lượt sửa cuối của mạch 2, 4, 5; đổi chiến lược mạch 1): 19 trang đổi; 2-04 dời về cuối mạch 2. Chỗ đổi số duy nhất là `5-08`: $\tfrac13\alpha(0-V)+\tfrac23\alpha(1-V)=0\iff V=\tfrac23$. Điều phối viên tính lại: đúng. Kiểm máy đạt. Kết luận: **chấp nhận**. Mạch 1 chấm vòng 4 trên bản đóng băng g.
+| 21:12 | biên tập viên dẫn chéo (G6): sửa chỗ dẫn số hiệu Bài 01 trong Bài 02 và Bài 11 theo ghi chú mới | general-purpose | opus | high | scratchpad `g6-dan-cheo.md`; tệp lec-02, lec-11 |
+
+**Chấm deck vòng 3 mạch 3 và vòng 2 mạch 6** (bản đóng băng f):
+
+| Mạch | Điểm | Đứng điểm | Quyết định |
+|---|---|---|---|
+| 3 | 8,5–9 (9 ở Ý đồ, Hiểu trực quan, Cân bằng) | lần thứ hai | **dừng**; sửa lần cuối không chấm lại |
+| 6 | 8,0–8,5 | lần thứ nhất | đổi chiến lược: hình hoặc bảng cho `6-02`, `6-04`; nghĩa của "bước học giảm dần" và đối chiếu với $\alpha=0{,}5$ cố định ở `6-07` |
+
+Ba đề xuất bị bác bỏ:
+- đưa 0,625 lên `6-04`, vì đó là đáp án câu (c) (quyết định 11);
+- đổi đề bài tập;
+- thêm trang cài đặt cho cải tiến.
+
+**G6, sửa dẫn chéo** (`g6-dan-cheo.md`): 33 chỗ đổi số hiệu trên 30 dòng, ở Bài 02 (ghi chú, bài tập, deck) và Bài 11 (ghi chú, deck). Năm chỗ không theo bảng 6.4 mà dẫn tới khối mang đúng nội dung:
+- Nhận xét 01.10 → Định nghĩa 01.11 ở ghi chú Bài 02, dòng 153;
+- Nhận xét 01.10 → Ví dụ 01.8 ở ghi chú diễn giả deck Bài 02;
+- bài toán bandit → Định nghĩa 01.26, ba chỗ ở Bài 11.
+
+Điều phối viên đối chiếu tiêu đề các khối đích trong ghi chú mới: Định nghĩa 01.2, 01.3, 01.11, 01.18, 01.26, Mệnh đề 01.14, Ví dụ 01.8 đều khớp. Kết luận: **chấp nhận**. Hai commit riêng theo bài: 5f2763c (Bài 02) và b732d86 (Bài 11), đã push.
+
+Ba mục ghi vào đề xuất cho tác giả:
+- ghi chú diễn giả deck Bài 02 vẫn viết "thua nhận $-1$", trong khi Bài 01 dùng (1, 0, 0);
+- ý "luật phần thưởng thuộc môi trường" không còn được nói rõ ở Bài 01 mới;
+- chữ "quỹ đạo" trong Bài 02.
+
+**Deck bản 11.** Lượt sửa này gồm hai phần:
+- **Mạch 3**, lượt sửa cuối: đổi chỗ `3-05` với `3-06`; `3-05` thành "Nhận xét. Giả thuyết cho rằng…".
+- **Mạch 6**, đổi chiến lược: `6-02` thành bảng; `6-04` có nhãn cho bước bỏ cập nhật (0,75; 0,5; 1); `6-07` nêu nghĩa của bước học giảm dần và ghi $\alpha=0{,}5$ dao động, trang đạt 45/50.
+
+Kiểm máy đạt.
+
+Điều phối viên đọc `6-08` và thấy trang dùng $\varepsilon=0{,}1$ (0,025; 40). Giá trị này trái TB25, vì cả bài chỉ dùng một bộ tham số $\varepsilon=0{,}2$, và lệch ghi chú (NT3). **Yêu cầu sửa** về $\varepsilon=0{,}2$: 0,05 và 20 lần, khớp ghi chú §6.2.
+
+**Chấm deck vòng 4, mạch 1** (bản đóng băng g): Ý đồ 8,5; Hiểu trực quan 8,5; Mạch dẫn dắt 8,5; Trực quan hóa 8,5; Liên kết 9; Cân bằng 9; Từ lý thuyết 9. PLATEAU: yes, tức đứng điểm lần thứ hai: **dừng**. Lượt sửa cuối áp các điểm trừ vòng 4; hai tiêu chí bắt buộc còn thiếu (Ý đồ, Mạch dẫn dắt, đều 8,5) được ghi vào đề xuất cho tác giả.
+
+`6-08` đã sửa về $\varepsilon=0{,}2$ (0,05; 20 lần), khớp ghi chú. Kết luận: **chấp nhận**. Mạch 6 chấm vòng 3 trên bản đóng băng i.
+
+**Deck bản 12** (lượt sửa cuối của mạch 1): sửa nhãn và kết luận ở 1-04, 1-05, 1-07, 1-08, 1-09, 1-10; không đổi số. Kiểm máy đạt. Kết luận: **chấp nhận**. Bước kế tiếp: gửi vai độ chính xác kiểm lại các trang đổi từ v7 đến v12.
+
+**Kiểm lại độ chính xác, đợt 3** (bản v7 → v12, `ra/do-chinh-xac-deck-3.md`): 44 trang đổi. Không có lỗi chặn hay nghiêm trọng; 2 lỗi trung bình, 6 lỗi nhẹ.
+
+Hai lỗi trung bình:
+- `6-07` bỏ mất chữ "thích hợp" trong giả thiết về bước học. Với $1/n^2$, bước học vẫn giảm mà không hội tụ, nên câu hiện tại sai.
+- `3-05` nêu sai lý do của $G_0\in\{0,1\}$: lý do đúng là cách mã hóa phần thưởng (1, 0, 0).
+
+Kết luận: **chấp nhận** cả 8 mục; giao người viết deck sửa.
+
+Các số liệu đã được tính lại và khớp: `3-04`, `3-05`, `5-08`, `6-04`, `6-08`, `1-07`, và thứ tự 7-01 → 7-03 → 7-02.
+
+**Chấm deck vòng 2, mạch 7** (bản đóng băng f): 8,5–9 (9 ở Cân bằng và Câu hỏi tự kiểm tra); PLATEAU: yes, tức đứng điểm lần thứ nhất. Đổi chiến lược: viết lại câu dẫn giữa các trang tổng kết và làm gọn bảng. Câu hỏi cho tác giả, điều phối viên tự quyết: không ghi số bài sau (VP); trang "Tổng kết: …" có hình dùng trần 60. Kết luận: **chấp nhận**.
+
+**Deck bản 13.** Người viết đã làm xong ba việc:
+- G6, `exercises.md`: thêm "Trùng trang chiếu" cho Bài tập 01.16 (`#/5/12`) và 01.18 (`#/6/10`). Điều phối viên đối chiếu tiêu đề hai trang đích và thấy đúng bài.
+- Sửa các mục của đợt rà độ chính xác 3 (`3-05`, `6-07`, …), không đổi số.
+- Mạch 7 vòng 2: sửa 7-01, 7-03, 7-02, 7-04.
+
+Kiểm máy đạt. Kết luận: **chấp nhận**. Mạch 7 chuyển sang chấm vòng 3 trên bản đóng băng j.
+| 21:44 | người viết storyboard (tiếp tục), G6: đồng bộ storyboard với deck, mạch 1–5 | general-purpose | opus | high | `planning/lec-01/storyboard.md` |
+
+**Chấm deck vòng 3, mạch 6** (bản đóng băng i): 8,5–9, đạt 9 ở Ý đồ và Liên kết. PLATEAU: yes, tức đứng điểm lần thứ hai, nên **dừng**. Lượt sửa cuối áp các điểm trừ vòng 3.
+
+**Deck bản 14** (lượt sửa cuối mạch 6):
+- `6-02` có bảng có số, đặt trước định nghĩa.
+- `6-04` thêm lý do "vẫn học".
+- `6-06` thêm hàng "chơi tốt nhất" (2/3, 1/3, 2/3, 1). Đây là các giá trị $v_{\pi_w}$ trong số liệu: khớp.
+- `6-08` hỏi số lần trung bình, đáp án 20. Hai phương án nhiễu: 15 là con số của biến thể §1.5 (lựa chọn nhầm có thật), 5.
+
+Kiểm máy đạt. Kết luận: **chấp nhận**. Còn mở chờ vòng 3 của mạch 7: chữ "đích" ở `7-03`, nhãn 15,1 px ở `7-01`.
+
+**Chấm deck vòng 3, mạch 7** (bản đóng băng j): 8,5–9 (9 ở Trả lời câu hỏi trung tâm, Liên kết, Cân bằng, Câu hỏi tự kiểm tra). PLATEAU: yes, tức đứng điểm lần thứ hai: **dừng**. Còn một lượt sửa cuối cho mạch 7, cũng là lượt sửa cuối của cả deck.
+
+**Deck bản 15**, lượt sửa cuối của mạch 7 và của cả deck: `7-02` có huy hiệu 4/5/6; `7-03` không còn chữ "đích" và bỏ nhãn "Bảo đảm:" để giữ trần 60; nhãn `7-01` đạt 16,5 px. Không đổi số. Kiểm toàn bộ (người viết): `deck_lint` còn 7 mục đã chấp nhận, trung vị 30; `order_check` 11/11; footer 0; `formula_overflow` rỗng; Playwright 144 ảnh, 0 lỗi. Bước tiếp: kiểm lại độ chính xác v12 → v15, đồng bộ storyboard cho mạch 6–7, rồi điều phối viên tự kiểm trình duyệt.
+
+**Storyboard đồng bộ với deck bản cuối, cả 7 mạch** (người viết storyboard): bản đồ mạch, 10.0, mục 11 (72 trang, trung vị 30), mục 12; `git diff --check` sạch. Kết luận: **chấp nhận**, sẽ đọc diff trước commit.
+**Kiểm độ chính xác 4** (v12→v15): 0 chặn, 0 nghiêm trọng, 2 trung bình ('sót ô 9' khẳng định chắc chắn ở 6-07/7-02/7-01; 7-03 mất ý giới hạn khi bỏ 'Bảo đảm:'), 2 nhẹ. Kết luận: **yêu cầu sửa**, gửi người viết deck.
+
+**Duyệt cuối G5 của điều phối viên (2026-12-23, 22:10).**
+- Người viết deck đã sửa hai mục trung bình của đợt kiểm độ chính xác 4. Điều phối viên tìm chuỗi trong deck: "có thể sót" có ở `6-07`, `7-01`, `7-02`; không còn chữ "sót ô 9" hay "sót nước tốt" đứng một mình. Trang `7-03` đã có lại ý giới hạn: "$V$ tới xác suất thắng tối ưu, nước tham lam tốt nhất, nếu: …" kèm bốn giả thiết.
+- Kiểm máy (điều phối viên chạy):
+  - `deck_lint`: 0 lỗi chặn; 7 mục nghiêm trọng, cả 7 đã chấp nhận: NOTECOPY ở `1-03`/`1-04`; `5-08` được 40 trên trần 40 của trang "Hội tụ:" có hình; `6-07` được 50 trên trần 50 của trang "Hội tụ:"; trung vị 30.
+  - `footer_check`: 0. `formula_overflow`: rỗng.
+  - Playwright, không hiệu ứng chuyển trang: 72 trang ở 1600×900 và 72 trang ở 390×844; 0 lỗi trang hoặc console, 0 yêu cầu hỏng, 0 `.katex-error`. Điều phối viên đã xem bảng ảnh: mọi trang nằm gọn trong khung.
+- Kết luận: **chấp nhận** deck bản cuối, cùng storyboard đã đồng bộ, `exercises.md` (dòng "Trùng trang chiếu") và thẻ trong `index.html`.
