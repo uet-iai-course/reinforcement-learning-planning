@@ -3762,3 +3762,43 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 **Đề nghị sửa ghi chú (chờ người dùng quyết định; không sửa `materials/` trong đợt này).** Ghi chú Mục 5.2: thêm phép tính bài tổng hợp $\gamma=0{,}9$, $c^*\approx2{,}12$ (hoặc giữ bài chỉ trên deck); `exercises.md`: chuyển 02.20 sang mạch 5 (dùng hàm động lực, Định nghĩa 02.16) và sửa bảng của L02-07-03 theo; ghi chú Mục 2.2: thêm một câu về cập nhật đệ quy $X_t=u(X_{t-1},A_{t-1},R_t,O_t)$ (Sutton và Barto §17.3).
 
 **Quyết định của điều phối viên:** **chấp nhận** deck và các tệp kế hoạch; mọi phát hiện `nghiêm trọng` và `trung bình` của bảng 2026-11-13 và của lượt kiểm lại đã xử lý; phát hiện không sửa có lý do ghi ở bảng xử lý.
+
+## Dựng lại Bài 02 (2026-12-23, quy trình `planning/quy-trinh-dung-bai.md`)
+
+Bắt đầu 22:15. Lượt tự động hoàn toàn (nhật ký yêu cầu thay đổi hàng 71).
+
+| Giờ | Vai | Loại | Mô hình | Effort | Tệp ghi |
+|---|---|---|---|---|---|
+| 22:16 | G1a người lập kế hoạch | general-purpose | opus | high | `planning/lec-02/outline.md` |
+| 22:16 | G1b người phân tích nguồn | general-purpose | opus | high | scratchpad `lec02/phan-tich-nguon.md` |
+
+**G1b phân tích nguồn** (bàn giao 22:27): đã ghi `scratchpad/lec02/phan-tich-nguon.md`.
+- Bản đồ 58 trang pptx: Bài 02 lấy trang 1–43 trừ các trang Bellman/MRP.
+- Sutton–Barto §3.1–3.5.
+- 12 ứng dụng có nguồn; các nguồn chưa kiểm được đã ghi rõ là chưa kiểm.
+- Bài tập 3.1–3.16.
+- Lỗi trong deck nguồn: $R_0$, thiếu $A_t$ trong định nghĩa Markov, $\mathcal P_{11}$.
+
+Kết luận: **chấp nhận**.
+
+Điều phối viên chốt:
+- $q_\pi$ và định nghĩa quá trình quyết định Markov hữu hạn đặt ở Bài 02. Bài 03 nhắc lại rồi đi thẳng vào Bellman.
+- Tính Markov trình bày khớp Định nghĩa 01.3 mới.
+- Ví dụ chung ưu tiên xe đua 3 trạng thái.
+- Bài tập Sutton–Barto 3.7, 3.15, 3.16.
+
+**G1a outline** (bàn giao 22:42): 7 mạch, 68 trang dự kiến; ví dụ chung là xe đua (trang 51 của deck nguồn, $\gamma=\tfrac12$); ghi chú hiện có 17 372 từ, đích ≈ 12 450 từ phần chính; 50 chỗ dẫn "02.k" ở Bài 03; 22 rủi ro, mục nào cũng có KN.
+
+Điều phối viên tự kiểm lại các số $v_{\pi_1}(\mathrm M)=3{,}5$, $v_{\pi_1}(\mathrm N)=2{,}5$, $q_{\pi_1}(\mathrm M,\text{chậm})=2{,}75$: khớp.
+
+Kết luận: **chấp nhận, kèm các điểm chốt**:
+- Ký hiệu hành động là $\mathrm{ch}$/$\mathrm{nh}$, vì NT26 không cho viết tiếng Việt trong `\text{}`.
+- Xe đua ghi nguồn là deck nguồn, kèm hai điểm học phần bổ sung.
+- Chỉ nêu Gymnasium nếu kiểm được trong gói.
+- Câu dẫn sang Bài 04 chỉ đặt ở đoạn liên kết cuối chương.
+- Dùng "tất định".
+- POMDP xuất hiện một lần, trong ngoặc sau tên tiếng Việt.
+- Luận điểm bìa dùng phương án 1.
+- Mỗi mạch có câu nối vào, câu nối ra và một "Câu hỏi:".
+
+| 22:44 | G1c vai số liệu (độc lập) | general-purpose | opus | high | scratchpad `lec02/so-lieu/` |
