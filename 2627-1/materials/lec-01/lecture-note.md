@@ -1089,6 +1089,8 @@ Chi phí và hội tụ của Thuật toán 01.20 như sau.
 - **Chi phí.** Mỗi cập nhật tốn $O(1)$ phép tính, mỗi nước của X xét $\lvert\mathcal A(s)\rvert\le9$ thế cờ. Bảng có tối đa $3^9=19\,683$ ô; khi O đi trước, như ở $p$, số thế cờ sau nước của X đạt được từ bàn trống là $2\,738$.
 - **Hội tụ.** Với nước luôn tham lam, bảng chỉ được sửa ở các thế cờ X chọn, nên không có bảo đảm các giá trị tiến tới xác suất thắng thật.
 
+Phép cập nhật (5.1) đứng yên theo trung bình khi mục tiêu trung bình bằng chính $V(\tilde s)$: các lần dời lên và xuống triệt tiêu nhau. Mục tiêu $V(\tilde s')$ là một ước lượng; nếu $\tilde s'$ chưa được sửa, nó vẫn mang $0{,}5$ khởi tạo, nên mục tiêu có thể lệch khỏi xác suất thắng thật: đó là độ chệch (bias). Một ván có thể kéo giá trị xa giá trị thật: đó là phương sai (variance); sau ván thua của Ví dụ 01.10, $V(\tilde s_1)=0{,}25$, trong khi xác suất thắng sau nước 1 là $\tfrac23$.
+
 ::: exercise Bài tập 01.8 (Ván thứ ba và lan ngược giá trị)
 Thuật toán 01.20 với $\alpha=0{,}5$, phá hòa bằng ô số nhỏ nhất. Bảng sau hai ván từ $p$: $V(\tilde s_1)=0{,}25$, $V(\tilde s_4)=0{,}75$, $V(\tilde s_6)=V(\tilde s_9)=0{,}5$; ở $q$ (sau X 4, O 1), thế cờ sau X 6 có giá trị $1$, sau X 9 có giá trị $0{,}5$.
 
