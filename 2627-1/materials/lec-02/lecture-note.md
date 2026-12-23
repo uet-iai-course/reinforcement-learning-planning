@@ -88,7 +88,7 @@ Khối đầu là bài toán; ba khối sau chứa bốn việc trên. Mũi tên
 | Lượt dừng khi nào | sau tối đa năm nước của X | khi xe quá nhiệt; có thể không bao giờ |
 | Phần thưởng | $1$ ở chuyển thắng, $0$ ở mọi chuyển khác | $1$, $2$ hoặc $-10$ ở mọi bước |
 
-::: example Ví dụ 02.1 (Xe đua ba trạng thái)
+::: example Ví dụ 02.1 (Xe đua ba trạng thái; Klein và Abbeel, CS188)
 **Trạng thái.** Xe ở một trong ba mức nhiệt: Mát ($\mathrm M$), Nóng ($\mathrm N$), Quá nhiệt ($\mathrm Q$). Lượt bắt đầu ở $\mathrm M$. Khi xe vào $\mathrm Q$, lượt kết thúc.
 
 **Hành động.** Ở $\mathrm M$ và $\mathrm N$, người lái chọn chậm ($\mathrm{ch}$) hoặc nhanh ($\mathrm{nh}$).
@@ -1238,6 +1238,7 @@ $$
 
 - Sutton, R. S. và Barto, A. G. (2018), *Reinforcement Learning: An Introduction*, ấn bản 2, MIT Press: §3.1 (tr. 47–52) cho mục 2 và Nhận xét 02.2; §3.2 (tr. 53–54) cho mục 6.1; §3.3–3.4 (tr. 54–57) cho mục 2.3 và mục 4; §3.5 (tr. 58–61) cho mục 5; §16.5 (tr. 436–441) cho Tình huống 02.1 và mục 3.2; §17.3 (tr. 464–468) cho trạng thái niềm tin; §17.4 (tr. 469–472) cho phần thưởng thưa và thưởng mục tiêu phụ.
 - Russell, S. và Norvig, P. (2020), *Artificial Intelligence: A Modern Approach*, ấn bản 4, Pearson: §17.1.1 (tr. 565–567) cho Định lý 02.21; §22.4.4 cho robot đá bóng ở Nhận xét 02.19.
+- Klein, D. và Abbeel, P. (bài giảng trực tuyến), *CS188: Introduction to Artificial Intelligence*, University of California, Berkeley, bài giảng về quá trình quyết định Markov: xe đua ở Ví dụ 02.1.
 - Szepesvári, C. (2010), *Algorithms for Reinforcement Learning*, Morgan & Claypool: §2.2, Ví dụ 1 (quản lý tồn kho) cho mục 1.2.
 - Ng, A. Y., Harada, D. và Russell, S. (1999), "Policy invariance under reward transformations: Theory and application to reward shaping", *Proceedings of ICML*, tr. 278–287: Mệnh đề 02.20, điều kiện cần của định hình theo thế năng, xe đạp đạp vòng tròn.
 - Clark, J. và Amodei, D. (2016), "Faulty reward functions in the wild", bài viết của OpenAI: thuyền đua CoastRunners ở mục 6.
