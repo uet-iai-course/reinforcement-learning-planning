@@ -619,7 +619,7 @@ Khung hữu ích khi tìm được một biểu diễn có tính Markov với k�
 
 ### Bài tập 02.21. Robot chạy mê cung không tiến bộ
 
-**Mức độ:** vận dụng; mục tiêu học tập 4 và 6; mạch 6.
+**Mức độ:** vận dụng; mục tiêu học tập 4 và 6; mạch 6. Trùng trang chiếu [Bài tập 02.21: robot chạy mê cung không tiến bộ](lecture-02-giao-dien-tac-tu-moi-truong.html#/6/13), [lời giải](lecture-02-giao-dien-tac-tu-moi-truong.html#/6/14).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 3.7, §3.3, trang 56.
 

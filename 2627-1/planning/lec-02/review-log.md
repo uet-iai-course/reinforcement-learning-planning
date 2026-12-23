@@ -4215,3 +4215,107 @@ Quyết định: đưa giả thiết ở các trang này về $\gamma<1$ như gh
 | Playwright | 72 × 2 cỡ, 0 lỗi |
 
 Điều phối viên đã xem tờ ảnh ghép w0 và n1. Kết luận: **chấp nhận**. Commit và đẩy chu kỳ 1.
+
+Commit 561d03d, đã đẩy: deck, 46 SVG, nhận xét các vòng 1–2. Bỏ ba bản SVG ghép không dùng.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 04:56 | chấm deck vòng 3, mạch 1–7 (`--prev` vòng 2) | `run_review.sh` (MAXJ=3) | — | — | `nhan-xet-*-mach*-vong3.md` |
+
+## G6: khép bài (chạy song song với chu kỳ 2 của deck)
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 05:04 | biên tập ghi chú: thêm nguồn CS188 cho ví dụ xe đua (GC25) | general-purpose | opus | high | `materials/lec-02/lecture-note.md` |
+
+Quyết định: không vá các tham chiếu "02.k" trong Bài 03. Đánh số của Bài 02 đã đổi toàn bộ, cả định nghĩa và mệnh đề, và Bài 03 sẽ được dựng lại ngay sau. Việc này ghi vào de-xuat-tac-gia.
+Biên tập ghi chú bàn giao 05:06: đã thêm nguồn CS188 vào tiêu đề Ví dụ 02.1 và vào mục Tài liệu tham khảo. Điều phối viên đã xem diff. Kết luận: **chấp nhận**. Commit `2b3f2ef`.
+
+**Chấm deck vòng 3**: 8,0–9 ở cả 7 mạch.
+
+| Mạch | Điểm | Đứng điểm | Xử lý |
+|---|---|---|---|
+| 1 | 8,5–9 | lần 1 | đổi chiến lược, chấm vòng 4 |
+| 2 | 8,5 | không | sửa trong trần, chấm vòng 4 |
+| 3 | 8,0–9 | lần 2 | dừng, lượt gọn cuối |
+| 4 | 8,5–9 | lần 1 | đổi chiến lược, chấm vòng 4 |
+| 5 | 8,5 | lần 2 | dừng, lượt gọn cuối |
+| 6 | 8,5–9 | lần 2 | dừng, lượt gọn cuối |
+| 7 | 8,0–8,5 | không | sửa trong trần, chấm vòng 4 |
+
+Câu hỏi cho tác giả đã chốt ở `scratchpad/lec02/quyet-dinh-deck-v3.md`. Kết luận: **yêu cầu sửa** (bản 4).
+
+**Deck bản 4** (bàn giao 05:25): 72 trang.
+- Mạch 1 và 4 theo chiến lược mới: `1-05` thêm bảng số kèm "Kết luận:"; `4-05` đổi thành hình, công thức có nhãn và "Kết luận:".
+- `7-02` chỉ còn nói điều mạch 3 đã cho thấy.
+- Kiểm máy: sạch. Riêng `3-04` bị báo FIG30, điều phối viên chấp nhận như trước.
+- Câu hỏi của người biên tập: lời giải `6-13` có dùng $\gamma=1$, nằm ngoài Mệnh đề 02.20 không. Đã giao người rà kiểm.
+
+Kết luận: **chấp nhận**. Có 8 lệnh sửa hình; điều phối viên ràng buộc nhãn ≤ 5 âm tiết và bỏ các mục tùy chọn.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 05:27 | người vẽ hình, 8 lệnh (tiếp tục) | general-purpose | opus | high | `img/lec-02/` |
+| 05:27 | kiểm lại độ chính xác bản 4 (tiếp tục, chỉ đọc) | general-purpose | opus | high | `ra/deck-do-chinh-xac-v4.md` |
+
+**Kiểm lại độ chính xác bản 4** (05:31). Có 2 phát hiện trung bình và 5 phát hiện nhẹ:
+- `7-02`, ghi chú diễn giả: câu "thấy trạng thái thì là MDP" sai.
+- `6-13`: lý do "giữ thứ tự" nằm ngoài phạm vi khi $\gamma=1$; kết luận vẫn đúng, nên bài tập 02.21 không phải sửa.
+
+Kết luận: **yêu cầu sửa**.
+Người biên tập sửa xong theo kiểm lại độ chính xác bản 4 (bàn giao 05:31): `6-13` dùng lập luận $1-\Phi(S_0)$, trang ở 39/40. Kết luận: **chấp nhận**.
+
+**Chấm deck vòng 4** (mạch 1, 2, 4, 7):
+
+| Mạch | Điểm | Đứng điểm | Xử lý |
+|---|---|---|---|
+| 1 | 8,5–9 | lần 2 | dừng |
+| 4 | 8,5–9 | lần 2 | dừng |
+| 2 | 8,5–9 | lần 1 | đổi chiến lược, chấm vòng 5 |
+| 7 | 8,0–8,5 | lần 1 | đổi chiến lược, chấm vòng 5 |
+
+Quyết định ghi ở `scratchpad/lec02/quyet-dinh-deck-v4.md`. Kết luận: **yêu cầu sửa** (bản 5).
+
+**Deck bản 5** (bàn giao 06:14), 72 trang. Kiểm máy sạch, còn 4 mục đã chấp nhận từ trước.
+
+Các thay đổi:
+- Mạch 1, 4: sửa gọn lần cuối. `4-05` thêm cách cộng theo lúc dừng, ra 1,75.
+- Mạch 2: viết lại `2-05`; `2-04` thêm dòng tích ⅛.
+- Mạch 7: đổi thứ tự thành 7-01 → 7-03 → 7-02.
+
+Kết luận: **chấp nhận**. Có 6 lệnh sửa hình, trong đó mục 3 (`survival-process`) sửa một chỗ sai: số hạng cuối phải là ⅛.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 06:15 | người vẽ hình, 6 lệnh (tiếp tục) | general-purpose | opus | high | `img/lec-02/` |
+| 06:15 | kiểm lại độ chính xác bản 5 (tiếp tục, chỉ đọc) | general-purpose | opus | high | `ra/deck-do-chinh-xac-v5.md` |
+
+**Kiểm lại độ chính xác bản 5** (bàn giao 06:18): không có lỗi số. Hai mục trung bình của bản 4 đã sửa xong. Còn 4 điểm nhẹ ở `7-02`, `4-05`, ghi chú `7-00` và alt `7-01`. Kết luận: **yêu cầu sửa**.
+
+Người biên tập sửa xong các điểm nhẹ của bản 5 (06:17). Điều phối viên kiểm máy: `deck_lint` còn 4 mục đã chấp nhận, `order_check` 6/6, `footer_check` 0, `formula_overflow` [].
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 06:18 | chấm deck vòng 5, mạch 2, 7 (`--prev` vòng 4) | `run_review.sh` (MAXJ=2) | — | — | `nhan-xet-*-mach{2,7}-vong5.md` |
+
+**Chấm deck vòng 5:**
+- Mạch 2: **9 ở mọi tiêu chí, STOP: passed**.
+- Mạch 7: 8,5–9, đứng điểm lần 2, nên dừng.
+
+G5 kết thúc. Bảng điểm cuối của từng mạch ghi ở `de-xuat-tac-gia-2026-12-24.md` mục 1.
+
+**Kiểm cuối của điều phối viên (06:33):**
+- Playwright, 72 trang × 2 cỡ: 0 lỗi, 0 yêu cầu hỏng, 0 katex-error.
+- Trình xem ghi chú và bài tập, ở 2 cỡ: 0 katex, 0 yêu cầu hỏng, 0 ảnh hỏng, không tràn ngang. Lỗi CSP duy nhất là do script reloadserver chèn vào, không phải lỗi của trang.
+
+**G6, các việc còn lại:**
+- Liên kết "Trùng trang chiếu" của 02.21: `#/6/13`, `#/6/14`. Đã kiểm vị trí bằng `slide_index.py`.
+- Thẻ Bài 2 ở `index.html`: mô tả mới thay mô tả mê cung cũ.
+- Viết `de-xuat-tac-gia-2026-12-24.md`.
+- Người biên tập đồng bộ storyboard với deck cuối.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 06:34 | đồng bộ storyboard với deck (tiếp tục người biên tập deck) | general-purpose | opus | high | `planning/lec-02/storyboard.md` |
+
+Người biên tập đồng bộ xong storyboard (06:39). Cả 72 `data-slide-id` của deck đều có trong storyboard. Mục 8 ghi 13 chỗ lệch so với bản 4. Kết luận: **chấp nhận**. **G6 xong**; commit cuối.
