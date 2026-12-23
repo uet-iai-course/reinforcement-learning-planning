@@ -3802,3 +3802,88 @@ Kết luận: **chấp nhận, kèm các điểm chốt**:
 - Mỗi mạch có câu nối vào, câu nối ra và một "Câu hỏi:".
 
 | 22:44 | G1c vai số liệu (độc lập) | general-purpose | opus | high | scratchpad `lec02/so-lieu/` |
+
+**G1c, kiểm số liệu độc lập** (bàn giao lúc 22:35): tính lại mọi con số trong bảng mục 3 bằng phân số đúng, giải hệ tuyến tính, cộng chuỗi cắt ngắn và chạy Monte Carlo; tất cả khớp. Vai này chỉ ra 7 chỗ đề còn mơ hồ: vòng tự về của Q, chi phí ở chuyển N→Q, ngưỡng tại đúng $c=12{,}5$, công thức $F$, phạm vi của $\gamma=1$, dịch hằng số, câu về đèn báo. Điều phối viên đã chốt cả 7 chỗ ở khối "Chốt số liệu" trong `outline.md`. Kết luận: **chấp nhận**. Commit G1: 7691efc.
+
+**G2** bắt đầu lúc 22:38. Không dùng vai viết mã: Bài 02 không có thuật toán (trình tự trong `brief-chung`), nên không có khối `python fold`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Tệp ghi |
+|---|---|---|---|---|---|
+| 22:38 | G2a người viết ghi chú | general-purpose | opus | high | `materials/lec-02/lecture-note.md` |
+| 22:38 | G2b người vẽ hình | general-purpose | opus | high | `img/lec-02/*.svg` |
+
+**G2b, người vẽ hình** (bàn giao lúc 22:48): 18 SVG trong `img/lec-02/`. Gồm 4 biến thể sơ đồ neo cho deck và 11 hình mới; vẽ lại `chapter-structure`, `agent-environment-loop`, `full-partial-observation`; giữ nguyên hai hình đã được tác giả duyệt. Ở 900 px mọi chữ ≥ 16,5 px; ở 800 px nhỏ nhất 14,7 px, nên trên deck các hình này phải rộng ≥ 900 px.
+
+Điều phối viên xem ảnh chụp ba hình `racing-mdp`, `racing-values`, `step-penalty-threshold`:
+- Các số khớp `so-lieu.md`: $v_{\pi_1}=3{,}5;\ 2{,}5$; giao điểm $(12{,}5;\,-22{,}5)$, vì $2{,}5-2\cdot12{,}5=-22{,}5=-10-12{,}5$.
+- `racing-mdp` không vẽ vòng tự về ở Q, đúng điểm chốt 1.
+- Outline ghi giao điểm "−12,5" là chép nhầm; hình vẽ đúng.
+
+Kết luận: **chấp nhận**.
+
+**G2a, người viết ghi chú** (bàn giao lúc 23:00).
+- Số từ phần chính: 13 189 `prose`, gồm khoảng 350 từ tài liệu tham khảo. Đọc thêm: 1 915.
+- `note_checks.py`: 0 cờ chặn.
+- Viewer: 0 lỗi KaTeX, 16 hình tải được.
+- Chỗ lệch dàn ý: 9 mục, đều có lý do. Điều phối viên chấp nhận cả 9:
+  - đường dẫn hình là `img/lec-02/…` (viewer dùng đường dẫn tương đối, như Bài 01);
+  - bộ MDP viết $(\mathcal S,\mathcal A,p)$, không kèm $\gamma$, theo VP-RL-5;
+  - Bài 01 được dẫn đúng là "Mệnh đề 01.14".
+- Gymnasium đã kiểm trong gói 1.4.0 cài sẵn trên máy, gồm cờ `terminated`/`truncated` và giới hạn 500 bước của CartPole-v1.
+- Kết luận: **chấp nhận làm bản nháp 1**.
+
+Bản đóng băng: `scratchpad/lec02/frozen/lecture-note-v1.md`, 1 270 dòng.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Tệp ghi |
+|---|---|---|---|---|---|
+| 23:01 | rà ghi chú: sinh-vien | general-purpose | opus | high | `scratchpad/lec02/ra/sinh-vien.md` |
+| 23:01 | rà ghi chú: chuyen-gia | general-purpose | opus | high | `ra/chuyen-gia.md` |
+| 23:01 | rà ghi chú: do-chinh-xac | general-purpose | opus | high | `ra/do-chinh-xac.md` |
+| 23:01 | rà ghi chú: phe-binh (`no-ai-slop` Detect) | general-purpose | opus | high | `ra/phe-binh.md` |
+| 23:01 | rà ghi chú: mach-lien-ket | general-purpose | opus | high | `ra/mach-lien-ket.md` |
+
+**Năm vai rà ghi chú bản 1** (bàn giao 23:06–23:10):
+
+| Vai | Chặn | Nghiêm trọng | Trung bình | Nhẹ |
+|---|---|---|---|---|
+| sinh-vien | 0 | 2 | 11 | 17 |
+| chuyen-gia | 0 | 1 | 6 | 11 |
+| do-chinh-xac | 0 | 1 | 4 | 8 |
+| phe-binh | 0 | 1 | 16 | 30 |
+| mach-lien-ket | 0 | 1 | 9 | 7 |
+
+Điều phối viên xem bản đóng băng tại các dòng 206–222 và 330–396, và xác nhận các lỗi nghiêm trọng:
+- Định nghĩa 02.7 đặt giả thiết "quan sát đầy đủ", mâu thuẫn với dòng 394.
+- Câu hỏi tự kiểm tra §6 nói "nhiệm vụ tiếp diễn"; Định nghĩa 02.3 gọi xe đua là nhiệm vụ tiếp diễn.
+- Ví dụ 02.11 dùng hệ thức một bước, trái chốt 7.
+- Giá trị $v_{\pi_{\mathrm{nh}}}$ không có đường tính tại chỗ.
+- Hình `indicator-histories.svg` so hai lịch sử ở hai bước khác nhau.
+
+Quyết định: 19 mục, ghi trong `scratchpad/lec02/quyet-dinh-ra-v1.md`. Mục 16, giữ đoạn đã được tác giả duyệt, là **bác bỏ** đề xuất cắt của vai phê bình; mọi mục còn lại là **chấp nhận** hoặc **yêu cầu sửa**. Biên tập viên là người viết G2a. Người vẽ hình sửa `indicator-histories.svg`.
+
+**Sửa hình `indicator-histories.svg`:** hai lịch sử cùng bước 1, $(0,\mathrm{ch},1,0)$ cho xác suất 0 và $(0,\mathrm{nh},2,0)$ cho xác suất $\tfrac12$. Điều phối viên đã xem ảnh chụp: số đúng, vì chỉ đi nhanh ở N mới tới Q; nhãn nhỏ nhất 16,5 px. Kết luận: **chấp nhận**.
+
+**Biên tập ghi chú bản 1 → bản 2** (người viết G2a làm biên tập viên, bàn giao 23:20).
+- **Số từ:** phần chính giảm từ 13 296 xuống 12 966 `prose`, Đọc thêm còn 1 954.
+- **Xử lý:** 117 dòng, gồm 76 sửa, 26 gộp rồi sửa, 15 bác bỏ có lý do (GC24 dữ kiện tự chứa, GC-RL-6, Q15, Q16). Bảng chi tiết ở `scratchpad/lec02/xu-ly-ghi-chu-v1.md`.
+- **Kiểm máy:** `note_checks.py` sạch; viewer 0 lỗi.
+- **Điều phối viên kiểm mẫu:**
+  - Định nghĩa 02.7 không còn giả thiết "quan sát đầy đủ" (Q1).
+  - Chỗ dịch hằng số nói đúng "không có trạng thái kết thúc" (Q18).
+  - $v_{\pi_{\mathrm{nh}}}(\mathrm M)=4-7\cdot\tfrac23=-\tfrac23$ được tính ngay tại chỗ (Q3).
+  - Không còn hệ thức một bước (Q2).
+- **Kết luận:** **chấp nhận** làm bản 2, chờ vai độ chính xác kiểm lại phần đã đổi.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Tệp ghi |
+|---|---|---|---|---|---|
+| 23:21 | kiểm lại độ chính xác v1→v2 (tiếp tục vai do-chinh-xac) | general-purpose | opus | high | `scratchpad/lec02/ra/kiem-lai-v2.md` |
+| 23:21 | G3 người viết bài tập | general-purpose | opus | high | `materials/lec-02/exercises.md` |
+| 23:21 | G4 người viết storyboard | general-purpose | opus | high | `planning/lec-02/storyboard.md` |
+
+**Kiểm lại độ chính xác bản 1 → bản 2** (bàn giao 23:28):
+- Q1–Q19 đã áp đúng; mọi phát hiện vòng 1 đã xử lý; dẫn chiếu chéo đúng; 0 lỗi từ mức trung bình trở lên.
+- Còn 2 lỗi nhẹ (dòng 526, dòng 1144), biên tập viên đã sửa. Phần chính còn 12 970 từ.
+
+**Điều phối viên kiểm viewer** ở 1600×900 và 390×844: 0 `.katex-error`, 0 yêu cầu hỏng, 0 ảnh hỏng, không tràn ngang. Console có 1 lỗi CSP, đến từ script mà `reloadserver` chèn vào, không phải của trang.
+
+Kết luận: **chấp nhận** ghi chú bản 2 cùng hình. Commit G2.
