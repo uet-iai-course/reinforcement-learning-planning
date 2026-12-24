@@ -22,7 +22,7 @@ Sau chương này, người học có thể:
 - **Kết thúc và cắt ngắn** (Định nghĩa 08.6). Cờ cắt ngắn $U_i\in\{0,1\}$ bằng $1$ khi việc thu thập dừng vì một giới hạn nằm ngoài MDP, chẳng hạn giới hạn $500$ bước của CartPole. Mục tiêu chỉ dùng mặt nạ $(1-Z_i)$, nên một mẫu có $U_i=1$ và $Z_i=0$ vẫn giữ phần bootstrap.
 - **Phạm vi bảo đảm của DQN** (Định nghĩa 08.7, Nhận xét 08.19, 08.21). Bộ nhớ phát lại (replay buffer) giảm tương quan giữa các mẫu liền nhau, và mạng mục tiêu làm chậm sự thay đổi của mục tiêu. DQN vẫn có đủ xấp xỉ hàm, bootstrap và dữ liệu khác chính sách, nên không có bảo đảm hội tụ tổng quát.
 - **Hạ gradient** (Định nghĩa 08.16). Hạ gradient ngẫu nhiên cập nhật $\theta\leftarrow\theta-\eta\,g$ với $g$ là gradient của hàm mất mát trên một mini-batch và $\eta>0$. Khi cần cực đại hóa một hàm, ta đi theo chiều ngược lại, $\theta\leftarrow\theta+\alpha\,\widehat g$.
-- **Chính sách, lợi tức và giá trị hành động** (Định nghĩa 03.8, 03.9, 03.13, 03.16, 04.19, Bổ đề 03.20). Chính sách $\pi$ gán cho mỗi trạng thái $s$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A$; chính sách tất định là trường hợp dồn toàn bộ xác suất vào một hành động. Trong nhiệm vụ có kết thúc, lượt (episode) dừng tại bước ngẫu nhiên $T$, và lợi tức (return) từ bước $t$ là $G_t=\sum_{k=t}^{T-1}\gamma^{\,k-t}R_{k+1}$ với quy ước $G_T=0$. Giá trị hành động $q_\pi(s,a)=\mathbb E_\pi[G_0\mid S_0=s,A_0=a]$ là lợi tức kỳ vọng khi thực hiện $a$ tại $s$ rồi theo $\pi$. Giá trị hành động tối ưu là $q_*(s,a)=\max_\pi q_\pi(s,a)$ (Định nghĩa 04.19); mục tiêu DQN là ước lượng mẫu của vế phải phương trình Bellman tối ưu cho $q_*$. Với chính sách Markov dừng, $\mathbb E_\pi[G_t\mid S_t=s,A_t=a]=q_\pi(s,a)$ ở mọi bước $t$ mà sự kiện $\{S_t=s,A_t=a\}$ có xác suất dương (Bổ đề 03.20(d)).
+- **Chính sách, lợi tức và giá trị hành động** (Định nghĩa 02.3, 02.9, 02.12, 02.15, 04.19, Bổ đề 03.2). Chính sách $\pi$ gán cho mỗi trạng thái $s$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A$; chính sách tất định là trường hợp dồn toàn bộ xác suất vào một hành động. Trong nhiệm vụ có kết thúc, lượt (episode) dừng tại bước ngẫu nhiên $T$, và lợi tức (return) từ bước $t$ là $G_t=\sum_{k=t}^{T-1}\gamma^{\,k-t}R_{k+1}$ với quy ước $G_T=0$. Giá trị hành động $q_\pi(s,a)=\mathbb E_\pi[G_0\mid S_0=s,A_0=a]$ là lợi tức kỳ vọng khi thực hiện $a$ tại $s$ rồi theo $\pi$. Giá trị hành động tối ưu là $q_*(s,a)=\max_\pi q_\pi(s,a)$ (Định nghĩa 04.19); mục tiêu DQN là ước lượng mẫu của vế phải phương trình Bellman tối ưu cho $q_*$. Với chính sách Markov dừng, $\mathbb E_\pi[G_t\mid S_t=s,A_t=a]=q_\pi(s,a)$ ở mọi bước $t$ mà sự kiện $\{S_t=s,A_t=a\}$ có xác suất dương (Bổ đề 03.2(d)).
 - **Chính sách tối ưu tất định** (Định lý 04.25). Trên một MDP hữu hạn có tính Markov, phần thưởng bị chặn và $0\le\gamma<1$, có một chính sách Markov dừng, tất định, tối ưu trên mọi chính sách (Bài 04 gọi là chính sách xác định); chính sách tham lam theo $q_*$ là một chính sách như vậy.
 - **Q-learning dạng bảng** (Định lý 06.21). Q-learning cập nhật $Q(S_t,A_t)\leftarrow Q(S_t,A_t)+\alpha\bigl[R_{t+1}+\gamma\max_{a'}Q(S_{t+1},a')-Q(S_t,A_t)\bigr]$. Trên MDP hữu hạn với phần thưởng bị chặn và $0\le\gamma<1$, nếu mọi cặp được cập nhật vô hạn lần và bước học thỏa điều kiện Robbins–Monro theo cặp, thì $Q_t\to q_*$ hầu chắc chắn.
 - **Bất đẳng thức Jensen** (kiến thức xác suất). Nếu $f:\mathbb R^m\to\mathbb R$ lồi và vector ngẫu nhiên $X$ có $\mathbb E\lVert X\rVert<\infty$, thì $f(\mathbb E[X])\le\mathbb E[f(X)]$.
@@ -509,7 +509,7 @@ Cả hai tình huống dẫn tới cùng một cách làm: thay vì học $Q$ r�
 Cho $\theta\in\mathbb R^d$. Một chính sách tham số hóa (parameterized policy) là một họ $\{\pi_\theta\}$, trong đó với mỗi $s\in\mathcal S$, $\pi_\theta(\cdot\mid s)$ là một phân phối trên $\mathcal A$: hàm xác suất khi $\mathcal A$ hữu hạn, hàm mật độ khi $\mathcal A\subseteq\mathbb R$; và với mỗi $s$, $a$, ánh xạ $\theta\mapsto\pi_\theta(a\mid s)$ khả vi.
 :::
 
-Định nghĩa có hai vai. Để điều khiển, tác tử lấy mẫu $A_t\sim\pi_\theta(\cdot\mid S_t)$ rồi gửi $A_t$ cho môi trường. Để học, chúng ta chỉnh $\theta$ sao cho hành động dẫn tới lợi tức cao có xác suất lớn hơn. Chính sách tham số hóa là một chính sách Markov dừng theo nghĩa của Định nghĩa 03.13, với thêm một tham số khả vi.
+Định nghĩa có hai vai. Để điều khiển, tác tử lấy mẫu $A_t\sim\pi_\theta(\cdot\mid S_t)$ rồi gửi $A_t$ cho môi trường. Để học, chúng ta chỉnh $\theta$ sao cho hành động dẫn tới lợi tức cao có xác suất lớn hơn. Chính sách tham số hóa là một chính sách Markov dừng theo nghĩa của Định nghĩa 02.12, với thêm một tham số khả vi.
 
 Từ mục này, $\theta$ là tham số của chính sách.
 
@@ -1043,7 +1043,7 @@ Với $\gamma<1$, có thể bỏ $T\le T_{\max}$ khi $\lVert\psi_{\theta'}\rVert
 Thay $G_t$ bằng $\mathbb E[G_t\mid S_t,A_t]$, ta được dạng thứ hai: dạng có chiết khấu của phát biểu trong bài giảng gốc (trang 39) và Sutton và Barto (2018, §13.2).
 
 ::: corollary Hệ quả 09.24 (Gradient chính sách, dạng phân bố chiếm dụng)
-**Giả thiết.** (G1)–(G4); MDP hữu hạn ($\mathcal S$ và $\mathcal A$ hữu hạn), như trong Bổ đề 03.20; chính sách Markov dừng; lượt kết thúc do MDP đi vào trạng thái hấp thụ, nơi $q_\pi=0$.
+**Giả thiết.** (G1)–(G4); MDP hữu hạn ($\mathcal S$ và $\mathcal A$ hữu hạn), như trong Bổ đề 03.2; chính sách Markov dừng; lượt kết thúc do MDP đi vào trạng thái hấp thụ, nơi $q_\pi=0$.
 
 **Kết luận.** Với phân bố chiếm dụng chiết khấu $\nu^\pi_\gamma(s)=(1-\gamma)\sum_{t\ge0}\gamma^t\Pr_{\pi_\theta}(S_t=s)$,
 $$
@@ -1056,7 +1056,7 @@ $$
 :::
 
 ::: proof
-**Bước 1.** Theo tính chất tháp và Bổ đề 03.20(d), $\mathbb E[G_t\psi_t]=\mathbb E\bigl[\mathbb E[G_t\mid S_t,A_t]\,\psi_t\bigr]=\mathbb E[q_\pi(S_t,A_t)\psi_t]$.
+**Bước 1.** Theo tính chất tháp và Bổ đề 03.2(d), $\mathbb E[G_t\psi_t]=\mathbb E\bigl[\mathbb E[G_t\mid S_t,A_t]\,\psi_t\bigr]=\mathbb E[q_\pi(S_t,A_t)\psi_t]$.
 
 **Bước 2.** Gom theo trạng thái: $\sum_t\gamma^t\mathbb E[q_\pi(S_t,A_t)\psi_t]=\sum_s\Bigl(\sum_t\gamma^t\Pr(S_t=s)\Bigr)\sum_a\pi_\theta(a\mid s)q_\pi(s,a)\psi_\theta(s,a)$; tổng theo $t$ mở rộng tới vô hạn vì sau $T$ lượt ở trạng thái hấp thụ với $q_\pi=0$.
 
