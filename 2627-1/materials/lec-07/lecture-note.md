@@ -18,11 +18,11 @@ Bài tập 07.1–07.19 nằm trong ghi chú; [tệp bài tập](material-viewer
 <!-- note-topic-id: lec-07-topic-13 -->
 ## Kiến thức tiên quyết
 
-Số hiệu `03.k`, `04.k`, `05.k`, `06.k` chỉ ghi chú Bài 03, Bài 04, Bài 05, Bài 06; `07.k` chỉ ghi chú này.
+Số hiệu `02.k`, `03.k`, `04.k`, `05.k`, `06.k` chỉ ghi chú Bài 02, Bài 03, Bài 04, Bài 05, Bài 06; `07.k` chỉ ghi chú này.
 
-- **Lợi tức và hàm giá trị** (Định nghĩa 03.9, 03.15, 03.16; Bổ đề 03.18; Mệnh đề 03.22; Định nghĩa 04.19; Định lý 04.25(b)). Với lượt (episode) kết thúc ở thời điểm $T$, lợi tức (return) $G_t=\sum_{j=0}^{T-t-1}\gamma^jR_{t+j+1}$ thỏa $G_t=R_{t+1}+\gamma G_{t+1}$, $G_T=0$. Ta có $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$, $q_\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a]$. Với quá trình quyết định Markov (Markov decision process, MDP) hữu hạn, phần thưởng bị chặn và $\gamma<1$, $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)\big[r+\gamma v_*(s')\big]$ với $v_*=\sup_\pi v_\pi$ (Định nghĩa 04.19), và $q_*(s,a)=\max_\pi q_\pi(s,a)$, đạt tại một chính sách tối ưu Markov dừng (Định lý 04.25(b), Mệnh đề 03.22).
-- **Phương trình Bellman dạng ma trận** (Định nghĩa 03.26, Mệnh đề 03.27, Định lý 03.28; Định nghĩa 04.1, 04.3, Mệnh đề 04.4, Hệ quả 04.6). Với $\mathcal S$ hữu hạn, ma trận chuyển $P_\pi$ và phần thưởng kỳ vọng một bước $r_\pi$, toán tử $T_\pi v=r_\pi+\gamma P_\pi v$ với $\gamma<1$ là ánh xạ co (contraction) theo chuẩn vô cùng $\lVert\cdot\rVert_\infty$ (còn gọi là chuẩn cực đại; max norm) và có điểm cố định duy nhất $v_\pi$.
-- **Chuỗi Markov cảm sinh** (Định nghĩa 03.26). Với $\pi$ cố định, chuỗi trạng thái dưới $\pi$ là chuỗi Markov với ma trận chuyển $P_\pi$.
+- **Lợi tức và hàm giá trị** (Định nghĩa 02.9, 02.14, 02.15; Mệnh đề 02.10(a); Mệnh đề 03.3; Định nghĩa 04.19; Định lý 04.25(b)). Với lượt (episode) kết thúc ở thời điểm $T$, lợi tức (return) $G_t=\sum_{j=0}^{T-t-1}\gamma^jR_{t+j+1}$ thỏa $G_t=R_{t+1}+\gamma G_{t+1}$, $G_T=0$. Ta có $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$, $q_\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a]$. Với quá trình quyết định Markov (Markov decision process, MDP) hữu hạn, phần thưởng bị chặn và $\gamma<1$, $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)\big[r+\gamma v_*(s')\big]$ với $v_*=\sup_\pi v_\pi$ (Định nghĩa 04.19), và $q_*(s,a)=\max_\pi q_\pi(s,a)$, đạt tại một chính sách tối ưu Markov dừng (Định lý 04.25(b), Mệnh đề 03.3).
+- **Phương trình Bellman dạng ma trận** (Định nghĩa 03.8, Mệnh đề 03.9, Định lý 03.10; Định nghĩa 04.1, 04.3, Mệnh đề 04.4, Hệ quả 04.6). Với $\mathcal S$ hữu hạn, ma trận chuyển $P_\pi$ và phần thưởng kỳ vọng một bước $r_\pi$, toán tử $T_\pi v=r_\pi+\gamma P_\pi v$ với $\gamma<1$ là ánh xạ co (contraction) theo chuẩn vô cùng $\lVert\cdot\rVert_\infty$ (còn gọi là chuẩn cực đại; max norm) và có điểm cố định duy nhất $v_\pi$.
+- **Chuỗi Markov cảm sinh** (Định nghĩa 03.8). Với $\pi$ cố định, chuỗi trạng thái dưới $\pi$ là chuỗi Markov với ma trận chuyển $P_\pi$.
 - **Phân phối dừng** (Sutton và Barto, 2018, §9.2, §10.3). Chuỗi là tối giản (irreducible) khi từ mọi trạng thái có thể tới mọi trạng thái khác, và không tuần hoàn (aperiodic) khi việc quay lại một trạng thái không bị giới hạn vào bội của một chu kỳ lớn hơn $1$. Khi $\mathcal S$ hữu hạn, chuỗi tối giản có phân phối dừng (stationary distribution) duy nhất $d_\pi$, với $d_\pi^\top P_\pi=d_\pi^\top$ và $d_\pi>0$.
 - **Monte Carlo và TD(0) dạng bảng** (Định nghĩa 05.6, 05.10, 05.20; Thuật toán 05.13, 05.21). Monte Carlo cập nhật $V(S_t)\leftarrow V(S_t)+\alpha[G_t-V(S_t)]$ sau khi lượt kết thúc; TD(0), phương pháp sai phân thời gian (temporal difference, TD) một bước, cập nhật $V(S_t)\leftarrow V(S_t)+\alpha[R_{t+1}+\gamma V(S_{t+1})-V(S_t)]$ ngay sau chuyển, với $V=0$ tại trạng thái kết thúc (terminal state). Mục tiêu chứa ước lượng hiện tại gọi là mục tiêu bootstrap (bootstrap target).
 - **Điều kiện Robbins–Monro** (Định lý 05.30, Nhận xét 05.19; Định nghĩa 06.19). Dãy bước học (step size) dương thỏa $\sum_n\alpha_n=\infty$ và $\sum_n\alpha_n^2<\infty$; $\alpha_n=1/(n+1)$ thỏa, bước hằng không thỏa điều kiện thứ hai.
@@ -523,7 +523,7 @@ Mục tiêu Monte Carlo là $y_t=G_t=\sum_{j=0}^{T-t-1}\gamma^jR_{t+j+1}$: khôn
 ::: proposition Mệnh đề 07.13 (Lợi tức là mục tiêu không chệch)
 **Giả thiết.** $\pi$ cố định; $G_t$ có kỳ vọng hữu hạn; $w$ cố định, không phụ thuộc lượt chứa $S_t$.
 
-**Kết luận.** $\mathbb E_\pi[G_t\mid S_t=s]=v_\pi(s)$ (Định nghĩa 03.15), tức $G_t$ là mục tiêu không chệch (unbiased) của $v_\pi(S_t)$; và $\mathbb E_\pi\big[(G_t-\hat v(S_t,w))\,x(S_t)\mid S_t=s\big]=\big(v_\pi(s)-\hat v(s,w)\big)x(s)$.
+**Kết luận.** $\mathbb E_\pi[G_t\mid S_t=s]=v_\pi(s)$ (Định nghĩa 02.14), tức $G_t$ là mục tiêu không chệch (unbiased) của $v_\pi(S_t)$; và $\mathbb E_\pi\big[(G_t-\hat v(S_t,w))\,x(S_t)\mid S_t=s\big]=\big(v_\pi(s)-\hat v(s,w)\big)x(s)$.
 
 **Điều kiện áp dụng.** Lợi tức sinh bởi chính $\pi$.
 
@@ -785,7 +785,7 @@ Mục tiêu (3.1) là mục tiêu bootstrap; với đặc trưng chỉ thị (H�
 :::
 
 ::: proof Chứng minh Mệnh đề 07.20
-Phương trình Bellman kỳ vọng (Định lý 03.21) cho $v_\pi(s)=\mathbb E_\pi[R_{t+1}+\gamma v_\pi(S_{t+1})\mid S_t=s]$. Trừ đẳng thức này khỏi kỳ vọng của (3.1), số hạng $R_{t+1}$ triệt tiêu. $\square$
+Phương trình Bellman kỳ vọng (Định lý 03.5) cho $v_\pi(s)=\mathbb E_\pi[R_{t+1}+\gamma v_\pi(S_{t+1})\mid S_t=s]$. Trừ đẳng thức này khỏi kỳ vọng của (3.1), số hạng $R_{t+1}$ triệt tiêu. $\square$
 :::
 
 Mệnh đề 07.20 là Mệnh đề 05.25 với bảng $V$ thay bằng $\hat v(\cdot,w)$; với đặc trưng chỉ thị (Hệ quả 07.3), hai mệnh đề trùng nhau. Đổi lại độ chệch, mục tiêu TD cho cập nhật ngay sau chuyển và chỉ phụ thuộc một chuyển ngẫu nhiên $(R_{t+1},S_{t+1})$, nên không mang nhiễu của các phần thưởng $R_{t+2},\dots,R_T$ mà lợi tức mang.
