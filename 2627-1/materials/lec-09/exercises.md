@@ -134,7 +134,7 @@ Biểu thức không chứa $s$ vì $\phi(s,a)$ không phụ thuộc $s$; do đ�
 
 **Câu (c).** Với $Q(s,a)=\phi(s,a)^\top w$, $Q(s,1)=w_1$ và $Q(s,2)=w_2$ ở mọi ô, nên hành động tham lam như nhau ở mọi ô. Khi $w_1>w_2$, $p=1-\epsilon+\epsilon/2=0{,}95$; khi $w_1<w_2$, $p=\epsilon/2=0{,}05$. Chính sách softmax đạt mọi $p\in(0,1)$, vì $\theta_1-\theta_2$ chạy trên $\mathbb R$.
 
-**Kiểm tra lại.** Hai giá trị $0{,}95$ và $0{,}05$ là hai chính sách "chọn phải với xác suất cao $1-\epsilon/2$" và "chọn trái với cùng xác suất cao" mà Sutton và Barto nêu ở Ví dụ 13.1. Nhầm lẫn thường gặp: cho rằng chính sách tất định luôn đủ, như Định lý 04.25 bảo đảm cho MDP hữu hạn với $0\le\gamma<1$. Định lý đó cần chính sách được phép phụ thuộc trạng thái đầy đủ; ở đây đặc trưng gộp ba ô, như hai ô xám của Ví dụ 09.8.
+**Kiểm tra lại.** Hai giá trị $0{,}95$ và $0{,}05$ là hai chính sách "chọn phải với xác suất cao $1-\epsilon/2$" và "chọn trái với cùng xác suất cao" mà Sutton và Barto nêu ở Ví dụ 13.1. Nhầm lẫn thường gặp: cho rằng chính sách tất định luôn đủ, như Định lý 04.18 bảo đảm cho MDP hữu hạn với $0\le\gamma<1$. Định lý đó cần chính sách được phép phụ thuộc trạng thái đầy đủ; ở đây đặc trưng gộp ba ô, như hai ô xám của Ví dụ 09.8.
 :::
 
 ## Mức tính toán hoặc chứng minh
