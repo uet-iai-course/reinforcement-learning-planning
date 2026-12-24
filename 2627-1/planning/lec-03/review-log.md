@@ -2543,3 +2543,45 @@ Lỗi xuất hiện ở cả ba bài, nên nguyên nhân nằm ở viewer chung 
 - Độ dài: phần chính 11 663, Đọc thêm 1 049, mã 353.
 - Ý robot $q_*$ chuyển sang G3 (`chuyen-g3.md`).
 - Kết luận: **chấp nhận**. Commit G2.
+
+## G3 và G4 (chạy song song, mỗi vai ghi tệp riêng)
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 07:59 | người viết bài tập | general-purpose | opus | high | `materials/lec-03/exercises.md` |
+| 08:00 | người viết storyboard | general-purpose | opus | high | `planning/lec-03/storyboard.md` |
+
+**Bài tập v1** (bàn giao 08:11): 614 dòng, tám bài 03.7–03.14. Số liệu khớp, viewer sạch.
+
+Điều phối viên chốt:
+- **Đánh số lại theo mức:** chấp nhận; số tăng dần theo mức. Đã báo số mới cho người viết storyboard. Mục 7 của outline sửa ở G6 cho khớp.
+- **Câu tự thêm trên xe đua** ở 03.9(b)(c), 03.10(b), 03.13(c): chấp nhận, theo tiền lệ 02.15(b). BT-RL-1 cho phép câu phụ trên ví dụ chung.
+- **Ký hiệu robot:** dùng chữ đứng $\mathrm H,\mathrm L$ (VP-RL-5). Đoạn Đọc thêm của ghi chú sửa theo, gộp vào commit G3.
+- **390 px, 35 công thức cuộn ngang:** chấp nhận, đây là giới hạn đã chấp nhận của học phần.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 08:14 | do-chinh-xac (bài tập) | general-purpose | opus | high | `ra/bt-do-chinh-xac.md` |
+| 08:14 | sinh-vien (bài tập) | general-purpose | opus | high | `ra/bt-sinh-vien.md` |
+
+**Hai báo cáo rà bài tập** (bàn giao 08:20 và 08:22):
+- `sinh-vien`: 1 nghiêm trọng, 5 trung bình, 10 nhẹ.
+- `do-chinh-xac`: 1 nghiêm trọng, 1 trung bình, 4 nhẹ.
+
+Phát hiện nghiêm trọng chung của hai vai: lời giải 03.11 giải thích sai phần chênh 0,025. Phần chênh có hai nguồn: làm tròn chính ô giữa (0,673 → 0,7) góp khoảng +0,027, làm tròn các ô kề góp khoảng −0,002. Điều phối viên tính lại: $0{,}9\cdot(2{,}3+0{,}4-0{,}4+0{,}7)/4=0{,}675$; kết quả đúng.
+
+Quyết định: **chấp nhận** mọi phát hiện nghiêm trọng và trung bình, kèm hai việc thêm:
+- thêm một câu về tính dừng vào 03.7 (mục tiêu 2);
+- mục tiêu 3 (giải hệ bằng tay và bằng mã) đã có Bài tập củng cố 03.2–03.4 của ghi chú, nên `exercises.md` không cần thêm bài riêng.
+
+Người viết bài tập sửa (SendMessage, 08:23).
+
+**Bài tập v2** (08:35). Kiểm lại vai `do-chinh-xac`: các đoạn đã đổi đều đúng. Cả 7 phát hiện cũ ở mức nghiêm trọng và trung bình đã sửa đúng. Còn 1 điểm nhẹ ở 03.13: phép kiểm lỗi thứ hai chỉ có tác dụng khi $\gamma>0$. Điểm này chấp nhận, không sửa.
+
+Điều phối viên mở viewer:
+- 1280 px: 0 `.katex-error`, 0 công thức tràn, 0 lỗi trang, 0 request lỗi.
+- 390 px: 35 công thức cuộn ngang; đây là giới hạn đã chấp nhận.
+
+Ký hiệu robot trong Đọc thêm của ghi chú đã chuyển sang chữ đứng; đã đọc diff, nội dung không đổi.
+
+Kết luận: **chấp nhận**. Commit G3, gồm `exercises.md` và đoạn ký hiệu trong ghi chú.

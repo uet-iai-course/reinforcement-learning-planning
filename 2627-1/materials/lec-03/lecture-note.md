@@ -1331,14 +1331,14 @@ Chứng minh sự tồn tại nghiệm của (6.1) dùng tính co của phép l�
 
 ### Phương trình tối ưu cho robot thu gom lon
 
-Robot thu gom lon của Sutton và Barto (2018, Ví dụ 3.9) có hai mức pin, cao ($h$) và thấp ($l$). Ở mức cao, robot tìm lon hoặc chờ; ở mức thấp còn có thể sạc. Tìm lon cho phần thưởng $r_s$; ở mức cao, pin giữ mức cao với xác suất $\alpha$; ở mức thấp, pin giữ mức thấp với xác suất $\beta$, còn với xác suất $1-\beta$ robot cạn pin, được đưa về sạc, nhận $-3$ và về mức cao. Chờ cho $r_w$ và giữ nguyên mức pin; sạc cho $0$ và đưa pin về mức cao. Phương trình (6.1) cho hai phương trình phi tuyến:
+Robot thu gom lon của Sutton và Barto (2018, Ví dụ 3.9) có hai mức pin, cao ($\mathrm H$) và thấp ($\mathrm L$). Ở mức cao, robot tìm lon ($\mathrm{tim}$) hoặc chờ ($\mathrm{cho}$); ở mức thấp còn có thể sạc ($\mathrm{sac}$). Tìm lon cho phần thưởng $r_{\mathrm{tim}}$; ở mức cao, pin giữ mức cao với xác suất $\alpha$; ở mức thấp, pin giữ mức thấp với xác suất $\beta$, còn với xác suất $1-\beta$ robot cạn pin, được đưa về sạc, nhận $-3$ và về mức cao. Chờ cho $r_{\mathrm{cho}}$ và giữ nguyên mức pin; sạc cho $0$ và đưa pin về mức cao. Phương trình (6.1) cho hai phương trình phi tuyến:
 $$
 \begin{aligned}
-v_*(h)&=\max\bigl\{r_s+\gamma[\alpha v_*(h)+(1-\alpha)v_*(l)],\ r_w+\gamma v_*(h)\bigr\},\\
-v_*(l)&=\max\bigl\{\beta r_s-3(1-\beta)+\gamma[(1-\beta)v_*(h)+\beta v_*(l)],\ r_w+\gamma v_*(l),\ \gamma v_*(h)\bigr\}.
+v_*(\mathrm H)&=\max\bigl\{r_{\mathrm{tim}}+\gamma[\alpha v_*(\mathrm H)+(1-\alpha)v_*(\mathrm L)],\ r_{\mathrm{cho}}+\gamma v_*(\mathrm H)\bigr\},\\
+v_*(\mathrm L)&=\max\bigl\{\beta r_{\mathrm{tim}}-3(1-\beta)+\gamma[(1-\beta)v_*(\mathrm H)+\beta v_*(\mathrm L)],\ r_{\mathrm{cho}}+\gamma v_*(\mathrm L),\ \gamma v_*(\mathrm H)\bigr\}.
 \end{aligned}
 $$
-Mỗi nhánh của cực đại là vế phải của (2.1) cho một hành động. Với mọi $r_s$, $r_w$, mọi $\alpha,\beta\in[0,1]$ và $0\le\gamma<1$, hệ có đúng một nghiệm, theo kết quả tồn tại ở §6.2.
+Mỗi nhánh của cực đại là vế phải của (2.1) cho một hành động. Với mọi $r_{\mathrm{tim}}$, $r_{\mathrm{cho}}$, mọi $\alpha,\beta\in[0,1]$ và $0\le\gamma<1$, hệ có đúng một nghiệm, theo kết quả tồn tại ở §6.2. Bài tập 03.13 viết hệ tương ứng cho $q_*$.
 
 **Câu hỏi tự kiểm tra.**
 
