@@ -2668,3 +2668,90 @@ Kết luận: **chấp nhận**.
 Điều phối viên đọc mục 1.1, mục 2 và mục 8, rồi chốt 20 rủi ro ở phần "Chốt của điều phối viên". Kết luận: **chấp nhận**.
 
 **G1 xong.**
+
+### G2: ghi chú
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 16:02 | vai số liệu | general-purpose | opus | high | `scratchpad/lec04/so-lieu/` |
+| 16:02 | người vẽ hình | general-purpose | opus | high | `img/lec-04/` |
+| 16:02 | người viết ghi chú | general-purpose | opus | high | `materials/lec-04/lecture-note.md` |
+
+**Vai số liệu** (bàn giao 16:11): `scratchpad/lec04/so-lieu/`. Đối chiếu tự động với outline: 34 nhóm số, không lệch.
+
+Ghi chú sai và dễ nhầm, đã chuyển người viết:
+- B06: đẳng thức "$TV=V+(1;1)$" chỉ đúng khi $V(\mathrm M)=V(\mathrm N)$.
+- 70 lượt là số đo được, 73 là chặn tiên nghiệm.
+- Với $\gamma=0{,}9$, dừng ở phần dư $10^{-3}$ mà sai số thật vẫn ≈ 0,0085.
+- Xe đua gốc không có hòa.
+- Bài tập 04.9 xuất phát từ $q_{\pi_{\mathrm{nh}}}$.
+
+Điều phối viên tính lại đánh giá lặp cho $\pi_1$: $v_1=(2;1)$, $v_2=(2{,}75;\,1{,}75)$.
+
+Kết luận: **chấp nhận**.
+
+**Hình G2** (bàn giao 16:16): 23 SVG trong `img/lec-04/`. Danh sách ở `scratchpad/lec04/hinh/danh-sach.md`. Điều phối viên xem ảnh ghép 6 hình và tính lại các số trên hình:
+- `contraction-pair`: $\gamma P(U-V)=(1;1)$;
+- `error-halving`: 7/2, 3/2, 3/4, …;
+- `policy-lattice-path`: từ luôn nhanh qua luôn chậm (2; 2) tới $\pi_1$. Đã tính lại $q$ ở cả hai vòng;
+- `sweeps-vs-gamma` (12, 18, 30, 157): chạy lại `sweeps.py`, cùng quy tắc sai số thật ≤ 0,01 đã cho 9 và 70.
+
+Mọi số đúng. Kết luận: **chấp nhận**.
+
+Lưu ý cho deck: chữ hình đạt 16 px chỉ khi hình rộng ≥ 800 px.
+
+**Ghi chú bản 1** (bàn giao 16:28):
+- Số chữ: phần chính 13 622, Đọc thêm 837, mã 715.
+- `note_checks.py`: còn GC28 (lặp tên thuật ngữ và các dòng Đầu vào/Đầu ra), GC25 (9 dòng trích dẫn kết quả không chứng minh). Người viết đã giải thích từng mục.
+- Đông cứng tại `frozen/lecture-note-v1.md` (1 476 dòng).
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 16:28 | rà: sinh-vien | general-purpose | opus | high | `ra/sinh-vien.md` |
+| 16:28 | rà: chuyen-gia | general-purpose | opus | high | `ra/chuyen-gia.md` |
+| 16:28 | rà: do-chinh-xac | general-purpose | opus | high | `ra/do-chinh-xac.md` |
+| 16:28 | rà: phe-binh (no-ai-slop Detect) | general-purpose | opus | high | `ra/phe-binh.md` |
+| 16:28 | rà: mach-lien-ket | general-purpose | opus | high | `ra/mach-lien-ket.md` |
+
+**Năm báo cáo rà bản 1** (xong 16:40):
+
+| Vai | Chặn bàn giao | Nghiêm trọng | Trung bình | Nhẹ |
+|---|---|---|---|---|
+| sinh-vien | 0 | 1 | 7 | 15 |
+| chuyen-gia | 0 | 1 | 4 | 7 |
+| do-chinh-xac | 0 | 0 | 5 | 11 |
+| phe-binh | 0 | 1 | 24 | 48 |
+| mach-lien-ket | 0 | 0 | 8 | 14 |
+
+Rà độ chính xác: không có lỗi số học.
+
+Quyết định ghi trong `scratchpad/lec04/quyet-dinh-ra-v1.md`:
+- Chấp nhận mọi phát hiện, trừ một mục: **bác** mục nghiêm trọng về CSS của hình trong trình xem. Lý do: quyết định của học phần, commit adb055e.
+- Hai mục nghiêm trọng còn lại được sửa: câu về Rust (1987) và nhận xét bị lặp năm lần.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 16:40 | người biên tập ghi chú (người viết, tiếp tục) | general-purpose | opus | high | `lecture-note.md`, `outline.md` §6 |
+
+**Ghi chú bản 2** (bàn giao 16:56):
+- Đã xử lý 146 phát hiện: sửa 145, bác 1 (mục CSS).
+- Số chữ: phần chính 13 206, trên mức nhắm 13 050 khoảng 155 chữ, vẫn dưới trần 16 000. Phần vượt là chỗ bù cho các chữ bắt buộc thêm vào.
+- `outline.md` §6.1 và §6.2 đã sửa số hiệu cho khớp ghi chú.
+- Điều phối viên đọc lại câu về Rust (dòng 133): nay nói đúng là ước lượng tham số.
+- Kết luận: **chấp nhận để rà lại.**
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 16:56 | rà lại độ chính xác bản 2 (tiếp tục) | general-purpose | opus | high | `ra/do-chinh-xac-v2.md` |
+| 16:56 | người vẽ hình: nhãn chain-five-order (tiếp tục) | general-purpose | opus | high | `img/lec-04/` |
+
+**Rà lại độ chính xác bản 2** (17:03):
+- Năm mục trung bình của vòng 1 đã sửa đúng.
+- Chín điểm được giao kiểm đều đạt.
+- Còn 6 mục nhẹ. Người biên tập đã sửa cả 6, cùng chỗ "vùng ô nền lục" ở dòng 631.
+
+Hình `chain-five-order`: nhãn đổi thành "nền lục: giá trị đúng".
+
+Số chữ: phần chính 13 207. Kiểm tra: `note_checks` đạt; viewer có 0 lỗi katex.
+
+**G2 xong.**

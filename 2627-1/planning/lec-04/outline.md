@@ -466,39 +466,41 @@ Số đo bản hiện tại (`count_note_words.py`): raw 25 441, **prose 20 324*
 | Mới | Khối | Mục | Cũ |
 |---|---|---|---|
 | Định nghĩa 04.1 | Toán tử Bellman đánh giá, lượt quét đồng bộ | §2.1 | Định nghĩa 04.1 |
-| Định nghĩa 04.2 | Chuẩn cực đại, ánh xạ co | §2.2 | Định nghĩa 04.3 |
-| Mệnh đề 04.3 | (a) $T_\pi$ đơn điệu; (b) $T_\pi$ co hệ số $\gamma$ | §2.2 | Bổ đề 04.2 → (a); Mệnh đề 04.4 → (b) |
-| Định lý 04.4 | Điểm bất động của ánh xạ co trên $\mathbb R^n$ (chứng minh ở Đọc thêm) | §2.2 | Định lý 04.5 |
-| Hệ quả 04.5 | Lặp $T_\pi$ hội tụ về $v_\pi$ từ mọi $V_0$, $\lVert V_k-v_\pi\rVert\le\gamma^k\lVert V_0-v_\pi\rVert$ | §2.2 | Hệ quả 04.6 (a)(b); (c) bỏ, dùng Mệnh đề 03.9, Định lý 03.10 |
-| Định nghĩa 04.6 | Phần dư Bellman $\Delta_\pi(V)$ | §2.3 | Định nghĩa 04.7 |
-| Hệ quả 04.7 | Chặn sai số theo phần dư (a) $V$, (b) $T_\pi V$, (c) số lượt | §2.3 | Hệ quả 04.8 |
-| Thuật toán 04.8 | ĐÁNH-GIÁ-LẶP (đồng bộ, ngưỡng $\eta$, ngân sách $K$) | §2.4 | Thuật toán 04.9 |
-| Nhận xét 04.9 | Chi phí một lượt quét, số lượt theo $\gamma$ | §2.6 | Nhận xét 04.10, Nhận xét 04.30 |
+| Định nghĩa 04.2 | Khoảng cách theo chuẩn cực đại, ánh xạ co | §2.1 | Định nghĩa 04.3 |
+| Mệnh đề 04.3 | (a) $T_\pi$ đơn điệu; (b) $T_\pi$ co hệ số $\gamma$ | §2.1 | Bổ đề 04.2 → (a); Mệnh đề 04.4 → (b) |
+| Định lý 04.4 | Điểm bất động của ánh xạ co trên $\mathbb R^n$ (chứng minh đủ ở Đọc thêm) | §2.1 | Định lý 04.5 |
+| Hệ quả 04.5 | Lặp $T_\pi$ hội tụ về $v_\pi$ từ mọi $V_0$, $\lVert V_k-v_\pi\rVert\le\gamma^k\lVert V_0-v_\pi\rVert$ (chứng minh qua Định lý 04.4) | §2.1 | Hệ quả 04.6 (a)(b); (c) bỏ, dùng Mệnh đề 03.9, Định lý 03.10 |
+| Định nghĩa 04.6 | Phần dư Bellman $\Delta_\pi(V)$ | §2.2 | Định nghĩa 04.7 |
+| Hệ quả 04.7 | Chặn sai số theo phần dư: (a) cho $V$, (b) cho $T_\pi V$, (c) ngưỡng dừng $\eta=(1-\gamma)\varepsilon$ | §2.2 | Hệ quả 04.8 (cùng ba phần) |
+| Thuật toán 04.8 | ĐÁNH-GIÁ-LẶP (đồng bộ, ngưỡng $\eta$, ngân sách $K$) | §2.3 | Thuật toán 04.9 |
+| Nhận xét 04.9 | Chi phí một lượt quét, số lượt theo $\gamma$ | §2.4 | Nhận xét 04.10, Nhận xét 04.30 |
 | Thuật toán 04.10 | ĐÁNH-GIÁ-TẠI-CHỖ | §3.1 | mới (phần tại chỗ của Thuật toán 04.31) |
-| Mệnh đề 04.11 | Lượt quét tại chỗ co hệ số $\gamma$, cùng điểm bất động | §3.2 | mới |
+| Mệnh đề 04.11 | Lượt quét tại chỗ: (a) co hệ số $\gamma$; (b) cùng điểm bất động $v_\pi$ và hai chặn | §3.2 | mới |
 | Nhận xét 04.12 | Thứ tự quét | §3.2 | phần của Nhận xét 04.33 |
 | Định nghĩa 04.13 | Giá trị nhìn trước $Q_V$ | §4.1 | Định nghĩa 04.11 |
-| Định lý 04.14 | Định lý cải thiện chính sách | §4.2 | Định lý 04.13 |
-| Thuật toán 04.15 | LẶP-CHÍNH-SÁCH (hàm con CẢI-THIỆN-THAM-LAM, phá hòa giữ hành động cũ) | §4.3 | Thuật toán 04.17; Thuật toán 04.14 thành hàm con; quy tắc phá hòa của Định nghĩa 04.12 |
-| Định nghĩa 04.16 | Chính sách ổn định | §4.5 | Định nghĩa 04.16 |
-| Mệnh đề 04.17 | Lặp chính sách dừng sau hữu hạn vòng | §4.5 | Mệnh đề 04.18 |
-| Định lý 04.18 | Chính sách ổn định là tối ưu; phương trình tối ưu có nghiệm; có chính sách tất định tối ưu | §4.5 | Định lý 04.20; phần tồn tại của Định lý 04.25 |
-| Nhận xét 04.19 | Chi phí mỗi vòng; đánh giá gần đúng | §4.5 | Nhận xét 04.15, Nhận xét 04.21 |
-| Định nghĩa 04.20 | Toán tử Bellman tối ưu $T_*$, phần dư $\Delta_*$ | §5.2 | Định nghĩa 04.22 |
-| Mệnh đề 04.21 | (a) khoảng cách hai cực đại; (b) $T_*$ đơn điệu, co | §5.2 | Bổ đề 04.23 → (a); Mệnh đề 04.24 → (b) |
-| Thuật toán 04.22 | LẶP-GIÁ-TRỊ | §5.3 | Thuật toán 04.28 |
-| Hệ quả 04.23 | (a) $v_*$ là điểm bất động duy nhất của $T_*$; (b) hội tụ hình học; (c) chặn theo $\Delta_*$ | §5.3 | phần duy nhất của Định lý 04.25; Hệ quả 04.26 → (b); Hệ quả 04.27 → (c) |
-| Nhận xét 04.24 | So sánh lặp chính sách và lặp giá trị | §5.4 | Nhận xét 04.29 |
-| Định nghĩa 04.25 | Lặp chính sách tổng quát | §5.4 | Định nghĩa 04.34 |
-| Thuật toán 04.26 | Quy hoạch động bất đồng bộ (lịch $\sigma_t$) | §5.5 | Thuật toán 04.31 |
-| Định lý 04.27 | Hội tụ bất đồng bộ khi mọi trạng thái được cập nhật vô hạn lần (cho $T_*$ và $T_\pi$) | §5.5 | Định lý 04.32 |
-| Nhận xét 04.28 | Lịch bỏ sót, lịch ưu tiên | §5.5 | Nhận xét 04.33 (phần lịch) |
+| Định lý 04.14 | Định lý cải thiện chính sách, kể cả chặn $v_{\pi'}-v_\pi\ge T_{\pi'}v_\pi-v_\pi$ | §4.2 | Định lý 04.13 |
+| Thuật toán 04.15 | LẶP-CHÍNH-SÁCH (hàm con CẢI-THIỆN-THAM-LAM, phá hòa giữ hành động cũ) | §4.3 | Thuật toán 04.17; Thuật toán 04.14 thành hàm con; quy tắc phá hòa của Định nghĩa 04.12 (nay nhắc lại Bài 03, sau Định nghĩa 03.16) |
+| Định nghĩa 04.16 | Chính sách ổn định | §4.4 | Định nghĩa 04.16 |
+| Mệnh đề 04.17 | Lặp chính sách dừng sau hữu hạn vòng (dãy $\pi^{(0)},\pi^{(1)},\dots$) | §4.4 | Mệnh đề 04.18 |
+| Định lý 04.18 | Chính sách ổn định là tối ưu; phương trình tối ưu có nghiệm; có chính sách tất định tối ưu | §4.4 | Định lý 04.20; phần tồn tại của Định lý 04.25 |
+| Nhận xét 04.19 | Chi phí mỗi vòng; đánh giá gần đúng | §4.4 | Nhận xét 04.15, Nhận xét 04.21 |
+| Định nghĩa 04.20 | Toán tử Bellman tối ưu $T_*$, phần dư $\Delta_*$ | §5.1 | Định nghĩa 04.22 |
+| Mệnh đề 04.21 | (a) khoảng cách hai cực đại; (b) $T_*$ đơn điệu; (c) $T_*$ co hệ số $\gamma$ | §5.1 | Bổ đề 04.23 → (a); (b) mới; Mệnh đề 04.24 → (c) |
+| Thuật toán 04.22 | LẶP-GIÁ-TRỊ | §5.2 | Thuật toán 04.28 |
+| Hệ quả 04.23 | (a) $v_*$ là điểm bất động duy nhất của $T_*$; (b) hội tụ hình học; (c) chặn theo $\Delta_*$ | §5.2 | phần duy nhất của Định lý 04.25; Hệ quả 04.26 → (b); Hệ quả 04.27 → (c) |
+| Nhận xét 04.24 | So sánh lặp chính sách và lặp giá trị | §5.3 | Nhận xét 04.29 |
+| Định nghĩa 04.25 | Lặp chính sách tổng quát | §5.3 | Định nghĩa 04.34 |
+| Thuật toán 04.26 | Quy hoạch động bất đồng bộ (lịch $\sigma_t$, số bước $L$) | §5.4 | Thuật toán 04.31 |
+| Định lý 04.27 | Hội tụ bất đồng bộ khi mọi trạng thái được cập nhật vô hạn lần (cho $T_*$ và $T_\pi$) | §5.4 | Định lý 04.32 |
+| Nhận xét 04.28 | Chọn lịch cập nhật; lời nguyền số chiều | §5.4 | Nhận xét 04.33 (phần lịch) |
 | Định lý 04.29 | Tối ưu trên chính sách phụ thuộc lịch sử | Đọc thêm | phần lịch sử của Định lý 04.25 |
+| Mệnh đề 04.30 | Hội tụ đơn điệu của lặp chính sách cải biên | Đọc thêm | mới |
+| Mệnh đề 04.31 | Chặn của Singh và Yee cho chính sách tham lam theo bảng gần đúng | Đọc thêm | mới |
 | — | Giới hạn của mô hình gộp | Tình huống 04.2 | Nhận xét 04.35 |
 
 **Đọc câu với Định lý 04.25 cũ** (dẫn ở Bài 06, 07, 09, 11): "có chính sách tất định tối ưu", "không cần chính sách ngẫu nhiên" → Định lý 04.18; "$v_*$ là nghiệm duy nhất", "$T_*$ có điểm bất động" → Hệ quả 04.23(a); "kể cả chính sách nhớ lịch sử" → Định lý 04.29.
 
-**Ví dụ** (bộ đếm riêng): 04.1 xe đua (dữ liệu, năm giá trị); 04.2 một lượt $T_{\pi_1}$; 04.3 cặp co và phản ví dụ $\gamma=1$; 04.4 chạy tay ĐÁNH-GIÁ-LẶP cho $\pi_1$; 04.5 số lượt theo $\gamma$; 04.6 tại chỗ hai thứ tự; 04.7 dãy năm ô (kết quả); 04.8 cải thiện từ luôn nhanh; 04.9 chạy tay LẶP-CHÍNH-SÁCH; 04.10 lặp giá trị từ $v_{\pi_{\mathrm{nh}}}$; 04.11 lịch bỏ sót. Ví dụ 04.1–04.18 cũ không được dẫn ngoài Bài 04 (đã kiểm).
+**Ví dụ** (bộ đếm riêng): 04.1 xe đua (dữ liệu, năm giá trị); 04.2 một lượt $T_{\pi_1}$; 04.3 hai bảng dưới $T_{\pi_1}$, có trường hợp dấu bằng (phản ví dụ $\gamma=1$ ở đoạn sau Mệnh đề 04.3); 04.4 chạy tay ĐÁNH-GIÁ-LẶP cho $\pi_1$; 04.5 số lượt theo $\gamma$; 04.6 tại chỗ hai thứ tự; 04.7 dãy năm ô (kết quả); 04.8 cải thiện từ luôn nhanh; 04.9 chạy tay LẶP-CHÍNH-SÁCH; 04.10 lặp giá trị từ $v_{\pi_{\mathrm{nh}}}$; 04.11 lịch bỏ sót. Ví dụ 04.1–04.18 cũ không được dẫn ngoài Bài 04 (đã kiểm).
 
 **Tình huống:** 04.1 CartPole rời rạc hóa: lặp chính sách và lặp giá trị trên mô hình 324 ô (notebook); 04.2 khi mô hình sai hoặc trạng thái gộp không Markov. Không bài nào khác dẫn Tình huống 04.k.
 
@@ -531,7 +533,7 @@ Viết bằng `scratchpad/lec04/g1a/refs.py` trên ghi chú, bài tập, noteboo
 |  | 1954 | HQ 04.6 → HQ 04.5 [(c) → MĐ 03.9, ĐL 03.10] |
 | `materials/lec-06/lecture-note.md` | 23 | Đ 04.1 → Đ 04.1; Đ 04.3 → Đ 04.2; BĐ 04.2 → MĐ 04.3(a); MĐ 04.4 → MĐ 04.3(b); HQ 04.6 → HQ 04.5 [(c) → MĐ 03.9, ĐL 03.10] |
 |  | 24 | Đ 04.12 → Đ 03.16 + quy tắc phá hòa ở TT 04.15; ĐL 04.13 → ĐL 04.14 |
-|  | 25 | Đ 04.19 → Đ 03.14; Đ 04.22 → Đ 04.20; BĐ 04.23 → MĐ 04.21(a); MĐ 04.24 → MĐ 04.21(b); ĐL 04.25 → ĐL 04.18 / HQ 04.23(a) / ĐL 04.29 (đọc câu) |
+|  | 25 | Đ 04.19 → Đ 03.14; Đ 04.22 → Đ 04.20; BĐ 04.23 → MĐ 04.21(a); MĐ 04.24 → MĐ 04.21(c); ĐL 04.25 → ĐL 04.18 / HQ 04.23(a) / ĐL 04.29 (đọc câu) |
 |  | 86 | ĐL 04.13 → ĐL 04.14 |
 |  | 175 | Đ 04.19 → Đ 03.14; ĐL 04.25 → ĐL 04.18 / HQ 04.23(a) / ĐL 04.29 (đọc câu) |
 |  | 280 | Đ 04.12 → Đ 03.16 + quy tắc phá hòa ở TT 04.15 |
@@ -542,7 +544,7 @@ Viết bằng `scratchpad/lec04/g1a/refs.py` trên ghi chú, bài tập, noteboo
 |  | 397 | ĐL 04.13 → ĐL 04.14 |
 |  | 408 | ĐL 04.13 → ĐL 04.14 |
 |  | 1043 | ĐL 04.25 → ĐL 04.18 / HQ 04.23(a) / ĐL 04.29 (đọc câu) |
-|  | 1045 | MĐ 04.24 → MĐ 04.21(b); BĐ 04.23 → MĐ 04.21(a) |
+|  | 1045 | MĐ 04.24 → MĐ 04.21(c); BĐ 04.23 → MĐ 04.21(a) |
 |  | 1047 | BĐ 04.23 → MĐ 04.21(a) |
 |  | 1519 | Đ 04.19 → Đ 03.14 |
 | `materials/lec-07/lecture-note.md` | 23 | Đ 04.19 → Đ 03.14; ĐL 04.25 → ĐL 04.18 / HQ 04.23(a) / ĐL 04.29 (đọc câu) |
@@ -561,7 +563,7 @@ Viết bằng `scratchpad/lec04/g1a/refs.py` trên ghi chú, bài tập, noteboo
 | `materials/lec-10/lecture-note.md` | 24 | ĐL 04.13 → ĐL 04.14 |
 |  | 381 | ĐL 04.13 → ĐL 04.14 |
 |  | 1083 | ĐL 04.13 → ĐL 04.14 |
-| `materials/lec-11/lecture-note.md` | 22 | Đ 04.1 → Đ 04.1; Đ 04.22 → Đ 04.20; BĐ 04.23 → MĐ 04.21(a); MĐ 04.4 → MĐ 04.3(b); MĐ 04.24 → MĐ 04.21(b); ĐL 04.5 → ĐL 04.4; ĐL 04.25 → ĐL 04.18 / HQ 04.23(a) / ĐL 04.29 (đọc câu) |
+| `materials/lec-11/lecture-note.md` | 22 | Đ 04.1 → Đ 04.1; Đ 04.22 → Đ 04.20; BĐ 04.23 → MĐ 04.21(a); MĐ 04.4 → MĐ 04.3(b); MĐ 04.24 → MĐ 04.21(c); ĐL 04.5 → ĐL 04.4; ĐL 04.25 → ĐL 04.18 / HQ 04.23(a) / ĐL 04.29 (đọc câu) |
 |  | 23 | ĐL 04.13 → ĐL 04.14 |
 |  | 24 | TT 04.28 → TT 04.22; TT 04.31 → TT 04.26; ĐL 04.32 → ĐL 04.27 |
 |  | 81 | ĐL 04.32 → ĐL 04.27 |
@@ -575,11 +577,11 @@ Viết bằng `scratchpad/lec04/g1a/refs.py` trên ghi chú, bài tập, noteboo
 |  | 1466 | BĐ 04.23 → MĐ 04.21(a) |
 |  | 1473 | ĐL 04.5 → ĐL 04.4 |
 |  | 1475 | ĐL 04.25 → ĐL 04.18 / HQ 04.23(a) / ĐL 04.29 (đọc câu) |
-|  | 1478 | Đ 04.22 → Đ 04.20; MĐ 04.24 → MĐ 04.21(b); BĐ 04.23 → MĐ 04.21(a) |
+|  | 1478 | Đ 04.22 → Đ 04.20; MĐ 04.24 → MĐ 04.21(c); BĐ 04.23 → MĐ 04.21(a) |
 |  | 1502 | TT 04.28 → TT 04.22 |
 |  | 1697 | TT 04.28 → TT 04.22 |
 
-Viết tắt chỉ dùng trong bảng này: Đ định nghĩa, ĐL định lý, MĐ mệnh đề, BĐ bổ đề, HQ hệ quả, TT thuật toán. Các dòng đầu chương (lec-05:27, lec-06:23–25, lec-07:23–24, lec-09:25–26, lec-11:22–24) là đoạn tiên quyết: viết lại cả câu theo khối mới, không chỉ đổi số (Bổ đề 04.2 + Mệnh đề 04.4 → Mệnh đề 04.3; Bổ đề 04.23 + Mệnh đề 04.24 → Mệnh đề 04.21). Bài 06 dòng 24, 280 dẫn Định nghĩa 04.12 (tham lam) → Định nghĩa 03.16. Bài 06 dòng 25, 175, 1519, Bài 07 dòng 23, Bài 09 dòng 25 dẫn Định nghĩa 04.19 → Định nghĩa 03.14.
+Viết tắt chỉ dùng trong bảng này: Đ định nghĩa, ĐL định lý, MĐ mệnh đề, BĐ bổ đề, HQ hệ quả, TT thuật toán. Các dòng đầu chương (lec-05:27, lec-06:23–25, lec-07:23–24, lec-09:25–26, lec-11:22–24) là đoạn tiên quyết: viết lại cả câu theo khối mới, không chỉ đổi số (Bổ đề 04.2 + Mệnh đề 04.4 → Mệnh đề 04.3; Bổ đề 04.23 + Mệnh đề 04.24 → Mệnh đề 04.21(a), (c); tính đơn điệu của $T_*$ là 04.21(b)). Bài 06 dòng 24, 280 dẫn Định nghĩa 04.12 (tham lam) → Định nghĩa 03.16. Bài 06 dòng 25, 175, 1519, Bài 07 dòng 23, Bài 09 dòng 25 dẫn Định nghĩa 04.19 → Định nghĩa 03.14.
 
 **Thuật ngữ "chính sách Markov dừng" ngoài Bài 04** (đổi thành "chính sách trên trạng thái" trong lượt đồng bộ của từng bài, không trong Bài 04): ghi chú Bài 05 (6), 07 (1), 09 (5), 10 (14), 11 (13); `exercises.md` Bài 05 (1), 11 (1); deck 05 (6), 06 (1), 09 (2), 10 (3), 11 (7). Trong Bài 04: ghi chú 34, `exercises.md` 2, deck 15, notebook 0.
 

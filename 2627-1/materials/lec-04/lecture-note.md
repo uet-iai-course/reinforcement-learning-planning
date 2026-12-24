@@ -1,1862 +1,1500 @@
 # Bài 04 — Giải MDP bằng quy hoạch động
 
+Ở Bài 03, giá trị của một chính sách là nghiệm của một hệ phương trình tuyến tính, và một chính sách được chứng nhận tối ưu khi giá trị của nó thỏa phương trình Bellman tối ưu. Câu hỏi trung tâm: khi biết hàm động lực, phép lặp nào tính được giá trị của một chính sách và tìm được chính sách tối ưu? Câu trả lời dùng bốn đối tượng của quy hoạch động (dynamic programming):
+
+- toán tử Bellman đánh giá và tính co của nó;
+- đánh giá chính sách lặp, với cập nhật đồng bộ và cập nhật tại chỗ;
+- định lý cải thiện chính sách và thuật toán lặp chính sách;
+- toán tử Bellman tối ưu, thuật toán lặp giá trị và lịch cập nhật bất đồng bộ.
+
 ## Mục tiêu học tập
 
-Sau chương này, người học có thể:
+Sau chương này, sinh viên có thể:
 
-1. Thực hiện một lượt quét (sweep) đánh giá chính sách (policy evaluation), giải giá trị chính xác trên mô hình nhỏ và dùng phần dư Bellman (Bellman residual) để chặn sai số (Bài tập 04.1, 04.8, 04.12, 04.15–04.17).
-2. Tính giá trị nhìn trước một bước (one-step lookahead), lập chính sách tham lam (greedy policy) với quy tắc phá hòa (tie-breaking) và giải thích bằng định lý cải thiện chính sách (policy improvement theorem) vì sao giá trị không giảm (Bài tập 04.2, 04.11, 04.13, 04.18).
-3. Chạy lặp chính sách (policy iteration) tới chính sách ổn định (policy-stable); phân biệt chứng nhận tối ưu với việc chính sách không đổi theo một bảng gần đúng (Bài tập 04.3, 04.16, 04.18, 04.19).
-4. Chạy lặp giá trị (value iteration), trích chính sách tham lam, chọn ngưỡng dừng theo sai số cho phép và đọc chặn hội tụ hình học (Bài tập 04.4, 04.6, 04.9, 04.13, 04.14, 04.17, 04.20, 04.21).
-5. So sánh cập nhật đồng bộ, cập nhật tại chỗ (in-place update) và quy hoạch động bất đồng bộ (asynchronous dynamic programming); nêu điều kiện bao phủ của lịch cập nhật và các điều kiện về mô hình khi áp dụng cho CartPole rời rạc hóa (discretization; Bài tập 04.5–04.7, 04.10).
-
-Bài tập 04.1–04.10 nằm trong ghi chú; [tệp bài tập](material-viewer.html?doc=materials/lec-04/exercises.md&deck=lecture-04-giai-mdp-bang-quy-hoach-dong.html) gồm Bài tập 04.11–04.21.
+1. Viết phương trình Bellman kỳ vọng dưới dạng điểm bất động của toán tử Bellman đánh giá và chứng minh toán tử đó co theo chuẩn cực đại.
+2. Chạy đánh giá chính sách lặp, đồng bộ và tại chỗ, trên một MDP nhỏ và chọn ngưỡng dừng theo sai số cho phép.
+3. Chứng minh định lý cải thiện chính sách và lập chính sách tham lam có quy tắc phá hòa.
+4. Chạy lặp chính sách tới chính sách ổn định và chứng minh chính sách đó tối ưu.
+5. Chạy lặp giá trị, trích chính sách tham lam và chặn sai số theo phần dư.
+6. So sánh lặp chính sách, lặp giá trị và lịch bất đồng bộ theo chi phí và điều kiện hội tụ.
 
 ## Kiến thức tiên quyết
 
-Số hiệu `02.k`, `03.k` chỉ ghi chú Bài 02, Bài 03; `04.k` chỉ ghi chú này.
+Số hiệu `02.k`, `03.k` chỉ ghi chú Bài 02, Bài 03; `04.k` chỉ ghi chú này. Số phương trình như (2.3) của Bài 03 được ghi kèm tên bài.
 
-- **Quá trình quyết định Markov hữu hạn, tính Markov** (Định nghĩa 02.4, 02.8). Một quá trình quyết định Markov (Markov decision process, MDP) hữu hạn gồm tập trạng thái, tập hành động, tập phần thưởng hữu hạn và mô hình $p(s',r\mid s,a)=\Pr(S_{t+1}=s',R_{t+1}=r\mid S_t=s,A_t=a)$. Tính Markov: với mọi chính sách, phân phối của $(S_{t+1},R_{t+1})$ khi biết lịch sử $H_t=(S_0,A_0,R_1,\dots,S_t)$ và $A_t$ chỉ phụ thuộc $(S_t,A_t)$.
-- **Lợi tức chiết khấu** (Định nghĩa 02.9, Mệnh đề 02.10). Lợi tức (return) từ thời điểm $t$ là $G_t=\sum_{j\ge0}\gamma^jR_{t+j+1}$ và thỏa $G_t=R_{t+1}+\gamma G_{t+1}$. Khi $\lvert R_{t+1}\rvert\le R_{\max}$ với mọi $t$ và hệ số chiết khấu (discount factor) $0\le\gamma<1$, chuỗi hội tụ và $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$.
-- **Chính sách và hàm giá trị** (Định nghĩa 02.12, 02.14, 02.15, Bổ đề 03.2). Chính sách Markov dừng (stationary policy) $\pi(a\mid s)$ là một phân phối trên các hành động hợp lệ tại $s$, chỉ phụ thuộc trạng thái hiện tại và không đổi theo thời gian. Chữ "dừng" ở đây chỉ tính chất không đổi theo thời gian của chính sách, khác với việc dừng một thuật toán. Giá trị trạng thái (state value) là $v_\pi(s)=\mathbb E_\pi[G_0\mid S_0=s]$, và với mọi $t$ có $\Pr_\pi(S_t=s)>0$ cũng có $\mathbb E_\pi[G_t\mid S_t=s]=v_\pi(s)$ (Bổ đề 03.2(c)); giá trị hành động (action value) $q_\pi(s,a)$ ấn định hành động đầu là $a$ rồi theo $\pi$ từ bước sau.
-- **Phương trình Bellman kỳ vọng** (Bellman expectation equation; Định lý 03.5, Mệnh đề 03.3, 03.4). Với mọi $s$ và mọi hành động $a$ hợp lệ,
-  $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma v_\pi(s')\bigr]$ và $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$; ghép hai đẳng thức cho phương trình của $v_\pi$ theo chính $v_\pi$.
-- **Đánh giá chính sách bằng hệ tuyến tính** (Mệnh đề 03.9, Định lý 03.10). Trên $n$ trạng thái chưa kết thúc, phương trình Bellman kỳ vọng là hệ tuyến tính $(I-\gamma P_\pi)v_\pi=r_\pi$, với $P_\pi$ là ma trận chuyển giữa các trạng thái chưa kết thúc và $r_\pi$ là vectơ thưởng kỳ vọng một bước dưới $\pi$; khi $0\le\gamma<1$, $I-\gamma P_\pi$ khả nghịch.
-- **Kỳ vọng có điều kiện** (học phần Xác suất thống kê). Nếu $Y$ nhận hữu hạn giá trị và $X$ khả tích thì $\mathbb E[X\mid B]=\sum_y\Pr(Y=y\mid B)\,\mathbb E[X\mid Y=y,B]$, tổng lấy trên các $y$ có $\Pr(Y=y,B)>0$ (kỳ vọng toàn phần); nói riêng, $\mathbb E\bigl[\mathbb E[X\mid Y]\bigr]=\mathbb E[X]$ (luật kỳ vọng lặp).
-- **Giải tích trên $\mathbb R$.** Mỗi dãy Cauchy số thực hội tụ; cực đại của một hàm trên tập hữu hạn khác rỗng luôn đạt tại một phần tử của tập; tổng hữu hạn có trọng số không âm, tổng trọng số bằng $1$, nằm giữa giá trị nhỏ nhất và lớn nhất của các số hạng.
+- **MDP hữu hạn và chính sách trên trạng thái** (Định nghĩa 02.8, 02.12). MDP hữu hạn là bộ $(\mathcal S,\mathcal A,p)$ với tập trạng thái không kết thúc $\mathcal S$, tập hành động hợp lệ $\mathcal A(s)$ và hàm động lực $p(s',r\mid s,a)=\Pr(S_{t+1}=s',R_{t+1}=r\mid S_t=s,A_t=a)$. Chính sách trên trạng thái $\pi$ gán cho mỗi $s$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A(s)$, không phụ thuộc thời điểm; chính sách tất định viết $\pi(s)$.
+- **Giá trị và phương trình Bellman kỳ vọng** (Định nghĩa 02.14, Mệnh đề 03.3, 03.4, Định lý 03.5). $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$, bằng $0$ ở trạng thái kết thúc. Giá trị hành động là $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma v_\pi(s')\bigr]$, phương trình (2.1) của Bài 03, và $v_\pi(s)=\sum_a\pi(a\mid s)\,q_\pi(s,a)$; ghép hai đẳng thức được phương trình Bellman kỳ vọng (2.3) của Bài 03.
+- **Dạng ma trận và nghiệm duy nhất** (Định nghĩa 03.8, Mệnh đề 03.9, Định lý 03.10). Với ma trận chuyển $P_\pi$ và vector phần thưởng $r_\pi$ của $\pi$, $v_\pi=r_\pi+\gamma P_\pi v_\pi$. Khi $0\le\gamma<1$, ma trận $I-\gamma P_\pi$ khả nghịch và $(I-\gamma P_\pi)^{-1}=\sum_{k\ge0}\gamma^kP_\pi^k$, một ma trận có mọi phần tử không âm. Mọi phần tử của $P_\pi$ không âm và mọi tổng hàng không vượt quá $1$, nên $\lVert P_\pi x\rVert_\infty\le\lVert x\rVert_\infty$ với mọi $x\in\mathbb R^n$.
+- **Giải hệ và chi phí** (Thuật toán 03.11, Nhận xét 03.12). Thuật toán ĐÁNH-GIÁ-GIẢI-HỆ lập $P_\pi$, $r_\pi$ rồi giải hệ bằng khử Gauss, khoảng $\tfrac23n^3$ phép tính cho mỗi chính sách.
+- **Giá trị tối ưu, chính sách tham lam, chứng nhận tối ưu** (Định nghĩa 03.14, 03.16, Định lý 03.17). $v_*(s)=\sup_{\pi\in\Pi}v_\pi(s)$, với $\Pi$ là tập mọi chính sách trên trạng thái. Chính sách $\pi$ tham lam theo $v$ khi nó chỉ chọn hành động đạt $\max_a\sum_{s',r}p(s',r\mid s,a)[r+\gamma v(s')]$; khi có nhiều hành động đạt cực đại, một chính sách tham lam tất định chọn theo một quy tắc phá hòa cố định. Nếu $v$ thỏa phương trình Bellman tối ưu (6.1) của Bài 03, thì $v=v_*$ và mọi chính sách tham lam theo $v$ tối ưu.
+
+**Câu hỏi ôn nhanh.**
+
+1. Trên xe đua với $\gamma=\tfrac12$, chính sách luôn nhanh có $v=(-\tfrac23;-10)$. Lái chậm ở Mát cho phần thưởng $1$ và giữ xe ở Mát. Tính $q_{\pi_{\mathrm{nh}}}(\mathrm M,\mathrm{ch})$.
+2. Cho $x=(3;-5)$ và $P=\begin{pmatrix}1/2&1/2\\0&0\end{pmatrix}$. Tính $\lVert x\rVert_\infty$ và $\lVert Px\rVert_\infty$.
+3. Bảng $v=(\tfrac72;\tfrac52)$ của $\pi_1$ có thỏa phương trình Bellman tối ưu ở Nóng không? Từ Nóng, lái chậm cho phần thưởng $1$ và sang Mát hay ở lại Nóng với xác suất $\tfrac12$; lái nhanh cho $-10$ và kết thúc.
+
+::: solution Lời giải câu hỏi ôn nhanh
+1. Theo (2.1) của Bài 03, $q_{\pi_{\mathrm{nh}}}(\mathrm M,\mathrm{ch})=1+\tfrac12\cdot\bigl(-\tfrac23\bigr)=\tfrac23$.
+2. $\lVert x\rVert_\infty=\max\{3;5\}=5$. $Px=(\tfrac12\cdot3+\tfrac12\cdot(-5);\,0)=(-1;0)$, nên $\lVert Px\rVert_\infty=1\le5$.
+3. Có. Lái chậm cho $1+\tfrac12\bigl(\tfrac12\cdot\tfrac72+\tfrac12\cdot\tfrac52\bigr)=1+\tfrac12\cdot3=\tfrac52$, lái nhanh cho $-10$; cực đại là $\tfrac52=v(\mathrm N)$.
+:::
 
 ## Bảng ký hiệu
 
-Bảng gồm các ký hiệu dùng xuyên suốt chương; ký hiệu cục bộ được giới thiệu tại chỗ. Mỗi chữ giữ một nghĩa trong cả chương.
-
 | Ký hiệu | Ý nghĩa | Miền hoặc kiểu |
 |---|---|---|
-| $\mathcal S$, $n$ | tập trạng thái chưa kết thúc; $n=\lvert\mathcal S\rvert$ | tập hữu hạn khác rỗng |
-| $s_{\mathrm{term}}$, $\mathcal S^+$ | trạng thái kết thúc (nếu có); $\mathcal S\cup\{s_{\mathrm{term}}\}$ | phần tử; tập hữu hạn |
-| $\mathcal A(s)$, $m$ | tập hành động hợp lệ tại $s$; $m=\max_s\lvert\mathcal A(s)\rvert$ | tập hữu hạn khác rỗng |
-| $\mathcal R$, $R_{\max}$ | tập phần thưởng; cận $\lvert r\rvert\le R_{\max}$ (ghi chú Bài 03 viết $M$) | tập hữu hạn của $\mathbb R$ |
-| $S_t$, $A_t$, $R_{t+1}$ | trạng thái, hành động, phần thưởng ở bước tương tác $t$ | $t=0,1,2,\dots$ |
-| $p(s',r\mid s,a)$ | mô hình chuyển–thưởng | phân phối trên $\mathcal S^+\times\mathcal R$ với mỗi $(s,a)$ |
-| $p(s'\mid s,a)$, $r(s,a)$ | xác suất chuyển biên; thưởng kỳ vọng một bước | $[0,1]$; $\mathbb R$ |
-| $\hat p$, $\hat r$ | mô hình ước lượng từ mẫu của CartPole rời rạc hóa | như $p(s'\mid s,a)$, $r(s,a)$ |
-| $d$ | số trạng thái kế tiếp tối đa có xác suất dương của một cặp $(s,a)$ | số nguyên dương |
-| $\gamma$ | hệ số chiết khấu | $[0,1)$; $\gamma=1$ chỉ xét như phản ví dụ |
-| $G_t$ | lợi tức từ thời điểm $t$ | biến ngẫu nhiên thực |
-| $\pi(a\mid s)$, $\pi(s)$ | chính sách Markov dừng; hành động của chính sách xác định | phân phối trên $\mathcal A(s)$; phần tử của $\mathcal A(s)$ |
-| $\Pi$ | lớp mọi chính sách, kể cả chính sách phụ thuộc lịch sử | tập |
-| $v_\pi$, $q_\pi$ | giá trị trạng thái và giá trị hành động thật của $\pi$ | $\mathbb R^n$; hàm trên các cặp $(s,a)$ |
-| $v_*$, $q_*$, $\pi_*$ | giá trị tối ưu; một chính sách tối ưu | $\mathbb R^n$; hàm trên các cặp $(s,a)$; chính sách |
-| $V$, $U$; $W$; $V_k$ ($V_j$ ở Mục 5.2) | bảng giá trị bất kỳ; bảng tạm trong một lượt quét; bảng sau $k$ lượt quét (ở Mục 5.2: sau $j$ bước cập nhật) | $\mathbb R^n$, mở rộng bằng $0$ tại $s_{\mathrm{term}}$ |
-| $k$, $i$, $j$ | chỉ số lượt quét; chỉ số vòng cải thiện của lặp chính sách; chỉ số bước cập nhật của lịch bất đồng bộ; $j$ cũng là chỉ số lấy tổng cục bộ (chuỗi Neumann, chứng minh Định lý 04.5) | $0,1,2,\dots$ |
-| $\sigma_j$ | trạng thái được cập nhật ở bước $j$ của lịch | phần tử của $\mathcal S$ |
+| $\mathcal S$, $n$ | tập trạng thái không kết thúc; số phần tử của nó | tập hữu hạn; số nguyên dương |
+| $\mathcal A(s)$, $m$ | tập hành động hợp lệ ở $s$; $m=\max_s\lvert\mathcal A(s)\rvert$ | tập hữu hạn; số nguyên dương |
+| $p(s',r\mid s,a)$; $p(s'\mid s,a)$, $r(s,a)$ | hàm động lực; xác suất chuyển, phần thưởng kỳ vọng một bước | xác suất; $[0,1]$, $\mathbb R$ |
+| $\gamma$, $R_{\max}$ | hệ số chiết khấu; chặn của $\lvert R_{t+1}\rvert$ | $[0,1)$; $\mathbb R_{\ge0}$ |
+| $\pi(a\mid s)$, $\pi(s)$; $\Pi$ | chính sách trên trạng thái; hành động của chính sách tất định; tập các chính sách trên trạng thái | phân phối trên $\mathcal A(s)$; tập |
+| $v_\pi$, $q_\pi$; $v_*$, $q_*$ | giá trị của $\pi$; giá trị tối ưu | $\mathbb R^n$; hàm trên các cặp $(s,a)$ |
+| $P_\pi$, $r_\pi$ | ma trận chuyển, vector phần thưởng của $\pi$ | $\mathbb R^{n\times n}$, $\mathbb R^n$ |
+| $V$, $U$; $V_k$ | bảng giá trị bất kỳ; bảng sau $k$ lượt quét | $\mathbb R^n$ |
+| $\nu$ | trên xe đua: $\tfrac12V(\mathrm M)+\tfrac12V(\mathrm N)$, kỳ vọng của $V$ ở trạng thái kế dưới các nhánh chia đôi | $\mathbb R$ |
+| $\kappa$, $\kappa_k$ | hằng dịch bảng, như trong $V=v_*-\kappa_k(1;1)$ | $\mathbb R$ |
+| $\lVert x\rVert_\infty$ | chuẩn cực đại $\max_s\lvert x(s)\rvert$ | số thực không âm |
+| $T_\pi$, $T_*$ | toán tử Bellman đánh giá, toán tử Bellman tối ưu | ánh xạ $\mathbb R^n\to\mathbb R^n$ |
 | $Q_V(s,a)$ | giá trị nhìn trước một bước tính từ bảng $V$ | $\mathbb R$ |
-| $T_\pi$, $T_*$ | toán tử Bellman đánh giá và toán tử Bellman tối ưu | ánh xạ $\mathbb R^n\to\mathbb R^n$ |
-| $P_\pi$, $r_\pi$ | ma trận chuyển và vectơ thưởng kỳ vọng dưới $\pi$ | $\mathbb R^{n\times n}$; $\mathbb R^n$ |
-| $\lVert\cdot\rVert_\infty$ | chuẩn vô cùng (chuẩn cực đại), $\lVert U\rVert_\infty=\max_s\lvert U(s)\rvert$ | $\mathbb R^n\to[0,\infty)$ |
-| $\Delta_\pi(V)$, $\Delta_*(V)$ | phần dư Bellman của bảng $V$ đối với $T_\pi$, $T_*$ | $[0,\infty)$ |
-| $\theta$, $\kappa$ | ngưỡng dừng trên phần dư; sai số giá trị cho phép | $\theta>0$; $\kappa>0$ |
-| $K$, $I_{\max}$ | ngân sách số lượt quét (Thuật toán 04.9, 04.28) hoặc số bước cập nhật (Thuật toán 04.31); ngân sách số vòng của lặp chính sách | số nguyên không âm ($K\ge1$ ở Thuật toán 04.31); số nguyên dương |
-| $\pi_V$ | chính sách tham lam theo bảng $V$ | chính sách xác định |
-| $\mathrm s_0,\mathrm s_1$; $\mathrm a,\mathrm b$; $\mathrm c_1,\dots,\mathrm c_5$; $\mathrm{trai},\mathrm{phai}$ | tên trạng thái và hành động trong các ví dụ | nhãn, không phải biến |
+| $\Delta_\pi(V)$, $\Delta_*(V)$ | phần dư Bellman của $V$ đối với $T_\pi$, $T_*$ | số thực không âm |
+| $\eta$, $\varepsilon$ | ngưỡng dừng trên phần dư; sai số cho phép | số dương |
+| $K$, $I_{\max}$ | ngân sách lượt quét; ngân sách vòng của lặp chính sách | số nguyên dương |
+| $\pi^{(0)},\pi^{(1)},\dots$ | dãy chính sách qua các vòng của lặp chính sách | chính sách tất định |
+| $\ell$ | số lượt đánh giá mỗi vòng của lặp chính sách cải biên | số nguyên dương |
+| $\sigma_0,\sigma_1,\dots$; $L$ | lịch cập nhật: trạng thái được cập nhật ở mỗi bước; số bước của lịch | dãy phần tử của $\mathcal S$; số nguyên dương |
 
-Các quy ước đọc sau dùng trong cả chương.
+Một bảng $V\in\mathbb R^n$ được mở rộng bằng $V=0$ ở trạng thái kết thúc và viết thành vector cột theo thứ tự cố định của $\mathcal S$, ở xe đua là $(\mathrm M;\mathrm N)$; bất đẳng thức giữa hai bảng hiểu theo từng trạng thái. Giáo trình *Học máy thống kê* ghi $V^\pi$, $V^*$ cho $v_\pi$, $v_*$; Sutton và Barto (2018) ghi $\theta$ cho ngưỡng dừng; phần chữ của notebook thực hành ghi $\phi$ cho góc cột, ở đây là $\theta$ như Bài 03.
 
-- Bất đẳng thức giữa hai bảng hiểu theo từng trạng thái: $U\le V$ nghĩa là $U(s)\le V(s)$ với mọi $s\in\mathcal S$.
-- $R_{t+1}$ là phần thưởng của chuyển từ thời điểm $t$ sang $t+1$, nhận sau hành động $A_t$; kỳ vọng $\mathbb E_\pi$ lấy theo cả chính sách $\pi$ lẫn mô hình $p$.
-- Sau khi vào $s_{\mathrm{term}}$, mọi phần thưởng về sau bằng $0$, nên mọi bảng giá trị tại $s_{\mathrm{term}}$ bằng $0$; phần thưởng của chính chuyển đi vào $s_{\mathrm{term}}$ vẫn được tính.
-- Chỉ số $t$ đếm bước tương tác, còn $k$, $i$ và $j$ đếm bước tính toán; kết thúc một lượt (episode) tương tác khác với việc dừng thuật toán.
+<!-- note-topic-id: lec-04-topic-01 -->
+## 1. Hai bài toán khi biết mô hình
 
-Tên trạng thái và hành động của ví dụ viết chữ đứng, chẳng hạn hành động $\mathrm a$, để phân biệt với biến hành động $a$ viết nghiêng. Chính sách xác định trên mô hình hai trạng thái được viết thành cặp theo thứ tự $(\mathrm s_0,\mathrm s_1)$: $(\mathrm a,\mathrm b)$ chọn $\mathrm a$ tại $\mathrm s_0$ và $\mathrm b$ tại $\mathrm s_1$.
+Định lý 03.10 cho giá trị của chính sách $\pi$ dưới dạng nghiệm của hệ $(I-\gamma P_\pi)v=r_\pi$, và Thuật toán 03.11 giải hệ đó bằng khử Gauss. Định lý 03.17 chứng nhận một bảng $v$ là $v_*$ khi $v$ thỏa phương trình Bellman tối ưu (6.1) của Bài 03. Nhận xét 03.19 nêu bốn giới hạn của phép giải trực tiếp:
 
-Tương ứng ký hiệu:
+- phép lấy cực đại làm (6.1) không còn tuyến tính;
+- có $\prod_s\lvert\mathcal A(s)\rvert$ chính sách tất định để giải và so sánh;
+- mỗi lần đánh giá tốn khoảng $\tfrac23n^3$ phép tính;
+- số trạng thái có thể quá lớn để lưu một vector giá trị.
 
-- Giáo trình *Học máy thống kê* viết $V^\pi$, $Q^\pi$, $T(s,a,s')$ và bộ $\langle S,A,T,R,\gamma\rangle$ cho $v_\pi$, $q_\pi$, $p(s'\mid s,a)$ và $(\mathcal S,\mathcal A,p)$ cùng $\gamma$; phần thưởng $R(s,a,s')$ của một chuyển cho $r(s,a)=\sum_{s'}p(s'\mid s,a)R(s,a,s')$.
-- Bài thực hành CartPole viết $\hat p$, $\hat r$ cho mô hình ước lượng, $\eta$ cho ngưỡng dừng (ở đây $\theta$) và $\varepsilon$ cho sai số cho phép (ở đây $\kappa$). Các ô Markdown của bài thực hành viết $\phi$, $\dot\phi$, $b_\phi$ cho góc cột, vận tốc góc, chỉ số khoảng của góc, và $\ell$ cho số lần áp dụng $T_\pi$ mỗi vòng ở nhiệm vụ 7, như ở đây; riêng mã, dòng in và nhãn đồ thị ghi góc cột là `theta`, $\theta$.
+Định lý 03.17 kiểm được một nghiệm đề xuất của (6.1) nhưng không cho cách tìm nghiệm đó, và Bài 03 chỉ dẫn, không chứng minh, rằng (6.1) có nghiệm.
 
-## 1. Đánh giá chính sách
+Nhắc lại Bài 01: lập kế hoạch là dùng hàm động lực để tìm cách hành động tốt nhất mà không tương tác với môi trường. Chúng ta giải hai bài toán lập kế hoạch bằng quy hoạch động: tính $v_\pi$ của một chính sách cho trước mà không giải hệ, và tìm một chính sách tối ưu mà không liệt kê các chính sách. Cả hai dùng cùng một phép tính: lấy vế phải của một phương trình Bellman, thế vào đó một bảng giá trị đang có, và nhận một bảng mới.
 
-Trong Bài 03, chúng ta đã chứng minh rằng khi mô hình $p(s',r\mid s,a)$ và một chính sách Markov dừng $\pi$ được cho trước, giá trị $v_\pi$ thỏa phương trình Bellman kỳ vọng (Định lý 03.5), và trên $n$ trạng thái chưa kết thúc, phương trình đó là hệ tuyến tính $(I-\gamma P_\pi)v_\pi=r_\pi$ có nghiệm duy nhất khi $0\le\gamma<1$ (Định lý 03.10), giải bằng phép khử Gauss (Gaussian elimination; Thuật toán 03.11). Kết quả này trả lời câu hỏi "chính sách đã cho tốt đến mức nào", với chi phí cỡ $n^3$ phép tính cho mỗi chính sách. Nó chưa trả lời câu hỏi mà tác tử phải trả lời khi hành động: nên chọn hành động nào tại mỗi trạng thái.
+![Năm khối nối bằng mũi tên từ trái sang phải. Khối 1: hai bài toán khi biết mô hình. Khối 2: đánh giá chính sách lặp. Khối 3: cập nhật tại chỗ và thứ tự quét. Khối 4: lặp chính sách. Khối 5: lặp giá trị và quy hoạch động bất đồng bộ. Khối 2 và 3 thuộc bài toán đánh giá, khối 4 và 5 thuộc bài toán tìm chính sách tối ưu.](img/lec-04/anchor-chain.svg)
 
-Xét một mô hình có hai trạng thái $\mathrm s_0$, $\mathrm s_1$. Tại $\mathrm s_0$, hành động $\mathrm a$ cho phần thưởng $1$ và giữ tác tử ở $\mathrm s_0$, còn $\mathrm b$ cho phần thưởng $0$ nhưng đưa tác tử sang $\mathrm s_1$, nơi hai hành động cho phần thưởng $2$ và $3$. Nhìn phần thưởng trước mắt, $\mathrm a$ thắng; nhìn xa hơn, $\mathrm b$ mở đường tới phần thưởng lớn hơn. Để quyết định, chúng ta cần so sánh giá trị dài hạn, mà với $\gamma=0{,}9$ mỗi giá trị là tổng của vô hạn số hạng.
+Mỗi mũi tên của hình nối một thuật toán với một giới hạn của thuật toán đứng trước nó.
 
-Bài toán của chương là bài toán lập kế hoạch (planning): từ mô hình đã biết, tìm chính sách $\pi$ có $v_\pi(s)$ lớn nhất đồng thời tại mọi trạng thái $s$. Quy hoạch động (dynamic programming) là tên chung của nhóm thuật toán giải bài toán này bằng cách biến các phương trình Bellman thành quy tắc cập nhật một bảng giá trị. Chúng ta sẽ chứng minh rằng, với MDP hữu hạn, phần thưởng bị chặn và $0\le\gamma<1$, cả giá trị của một chính sách lẫn giá trị tối ưu đều là điểm bất động (fixed point) duy nhất của một toán tử co (contraction), nên tính được bằng phép lặp có chặn sai số.
+### 1.1 Xe đua và giới hạn của giải hệ
 
-![Sơ đồ năm khối nối nhau từ trái sang phải. Khối "Đánh giá chính sách" ghi "giá trị hiện tại"; khối "Cải thiện chính sách" ghi "lựa chọn mới"; khối "Lặp chính sách" ghi "cặp ổn định"; khối "Lặp giá trị" ghi "bảng tối ưu"; khối "Lịch cập nhật" ghi "phân bổ tính".](img/lec-04/dp04-roadmap.svg)
+::: example Ví dụ 04.1 (Xe đua và năm chính sách; Klein và Abbeel, CS188)
+Nhắc lại: Ví dụ 03.1, 03.7, 03.8 và 03.10.
 
-Năm khối của hình là năm bước của chương, mỗi khối ghi đại lượng nó tạo ra:
+**Môi trường.** Trạng thái Mát ($\mathrm M$), Nóng ($\mathrm N$), Quá nhiệt ($\mathrm Q$); $\mathcal S=\{\mathrm M,\mathrm N\}$, $\mathrm Q$ là trạng thái kết thúc. Ở $\mathrm M$ và $\mathrm N$, người lái chọn chậm ($\mathrm{ch}$) hoặc nhanh ($\mathrm{nh}$); $\gamma=\tfrac12$. Hàm động lực:
 
-- **Đánh giá chính sách** (giá trị hiện tại) cho giá trị của chính sách đang xét (Hệ quả 04.6).
-- **Cải thiện chính sách** (lựa chọn mới) dùng giá trị đó để chọn hành động không kém hơn (Định lý 04.13).
-- **Lặp chính sách** (cặp ổn định) xen kẽ hai bước, dừng sau hữu hạn vòng tại một cặp chính sách và giá trị ổn định, và chính sách đó tối ưu (Mệnh đề 04.18, Định lý 04.20, 04.25).
-- **Lặp giá trị** (bảng tối ưu) gộp hai bước vào một lượt quét và tiến tới bảng tối ưu (Hệ quả 04.26).
-- **Lịch cập nhật** (phân bổ tính) quyết định trạng thái nào được tính lại ở mỗi bước; lặp giá trị bất đồng bộ hội tụ khi mọi trạng thái được cập nhật vô hạn lần (Định lý 04.32).
+| $s$ | $a$ | $s'$ | $r$ | $p(s',r\mid s,a)$ |
+|---|---|---|---:|---:|
+| $\mathrm M$ | chậm | $\mathrm M$ | $1$ | $1$ |
+| $\mathrm M$ | nhanh | $\mathrm M$ | $2$ | $\tfrac12$ |
+| $\mathrm M$ | nhanh | $\mathrm N$ | $2$ | $\tfrac12$ |
+| $\mathrm N$ | chậm | $\mathrm M$ | $1$ | $\tfrac12$ |
+| $\mathrm N$ | chậm | $\mathrm N$ | $1$ | $\tfrac12$ |
+| $\mathrm N$ | nhanh | $\mathrm Q$ | $-10$ | $1$ |
 
-<!-- note-topic-id: lec-04-part-01 -->
-### 1.1 Mô hình hai trạng thái và lợi tức
+**Năm chính sách và giá trị đã biết.**
 
-Ví dụ xuyên suốt của chương là một mô hình hai trạng thái. Mô hình có tập trạng thái $\mathcal S=\{\mathrm s_0,\mathrm s_1\}$, không có trạng thái kết thúc (terminal state), mỗi trạng thái có hai hành động $\mathrm a$, $\mathrm b$, và mọi chuyển đều xác định, tức xảy ra với xác suất $1$.
+| Chính sách | Ở $\mathrm M$ | Ở $\mathrm N$ | $v_\pi(\mathrm M)$ | $v_\pi(\mathrm N)$ |
+|---|---|---|---:|---:|
+| $\pi_1$ | nhanh | chậm | $\tfrac72$ | $\tfrac52$ |
+| $\pi_{\mathrm{ch}}$ (luôn chậm) | chậm | chậm | $2$ | $2$ |
+| $\pi_{\mathrm{nh}}$ (luôn nhanh) | nhanh | nhanh | $-\tfrac23$ | $-10$ |
+| $\pi_2$ | chậm | nhanh | $2$ | $-10$ |
+| $\pi_{\mathrm{deu}}$ (chọn đều) | mỗi hành động $\tfrac12$ | mỗi hành động $\tfrac12$ | $\tfrac{24}{17}$ | $-\tfrac{84}{17}$ |
 
-| Trạng thái $s$ | Hành động | Trạng thái kế tiếp $s'$ | Phần thưởng $r$ |
-|---|---|---|---:|
-| $\mathrm s_0$ | $\mathrm a$ | $\mathrm s_0$ | $1$ |
-| $\mathrm s_0$ | $\mathrm b$ | $\mathrm s_1$ | $0$ |
-| $\mathrm s_1$ | $\mathrm a$ | $\mathrm s_0$ | $2$ |
-| $\mathrm s_1$ | $\mathrm b$ | $\mathrm s_1$ | $3$ |
-
-Hệ số chiết khấu là $\gamma=0{,}9$. Trong ngôn ngữ của mô hình, dòng thứ hai của bảng nói $p(\mathrm s_1,0\mid\mathrm s_0,\mathrm b)=1$, và mọi bộ $(s',r)$ khác có xác suất $0$ dưới cặp $(\mathrm s_0,\mathrm b)$.
-
-![Hai nút tròn s0 và s1. Từ s0, cung "a / 1" vòng về s0 và cung "b / 0" đi sang s1. Từ s1, cung "a / 2" đi về s0 và cung "b / 3" vòng về s1. Nhãn có dạng hành động / phần thưởng; mọi chuyển có xác suất 1.](img/lec-04/dp04-two-state.svg)
-
-Trên hình, mỗi cung mang nhãn "hành động / phần thưởng". Hai cung vòng là hai cách ở lại một trạng thái: $\mathrm a$ tại $\mathrm s_0$ với phần thưởng $1$ mỗi bước, $\mathrm b$ tại $\mathrm s_1$ với phần thưởng $3$ mỗi bước. Hai cung nối là hai cách đổi trạng thái, và cung từ $\mathrm s_0$ sang $\mathrm s_1$ có phần thưởng $0$, thấp nhất trong bốn cung.
-
-Chính sách khởi đầu của chương là chính sách xác định (deterministic policy) $\pi_0=(\mathrm a,\mathrm a)$, tức $\pi_0(\mathrm a\mid s)=1$ tại cả hai trạng thái. Theo $\pi_0$, tác tử xuất phát từ $\mathrm s_1$ rời $\mathrm s_1$ sau bước đầu rồi ở mãi tại $\mathrm s_0$.
-
-::: example Ví dụ 04.1 (Lợi tức cắt ngắn từ $\mathrm s_1$ theo $\pi_0$)
-**Dữ kiện.** Mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$. Chính sách $\pi_0=(\mathrm a,\mathrm a)$; trạng thái đầu $S_0=\mathrm s_1$.
-
-**Quỹ đạo.** Tại $\mathrm s_1$, $\pi_0$ chọn $\mathrm a$, nên $R_1=2$ và $S_1=\mathrm s_0$. Tại $\mathrm s_0$, $\pi_0$ chọn $\mathrm a$, nên $R_2=1$, $S_2=\mathrm s_0$, rồi $R_3=1$, và mọi phần thưởng sau đó đều bằng $1$.
-
-**Tổng ba số hạng đầu.**
-
-$$
-\begin{aligned}
-&R_1+\gamma R_2+\gamma^2R_3\\
-&\quad=2+0{,}9\cdot1+0{,}81\cdot1\\
-&\quad=3{,}71 .
-\end{aligned}
-$$
-
-**Diễn giải.** Số $3{,}71$ là tổng cắt ngắn, chưa phải lợi tức $G_0$, vì còn các số hạng $\gamma^jR_{j+1}$ với $j\ge3$. Để xác định $R_2=1$, ta cần biết trạng thái kế tiếp $S_1=\mathrm s_0$, không chỉ phần thưởng của từng hành động.
-
-**Kiểm tra lại.** Tính từ cuối về đầu: $1+0{,}9\cdot1=1{,}9$, rồi $2+0{,}9\cdot1{,}9=3{,}71$.
+Năm cặp giá trị là năm nghiệm của hệ $(I-\tfrac12P_\pi)v=r_\pi$. Theo Ví dụ 03.10, $v_{\pi_1}$ thỏa phương trình Bellman tối ưu, nên $\pi_1$ tối ưu và $v_*=(\tfrac72;\tfrac52)$.
 :::
 
-Chúng ta cần một cách tính kỳ vọng của tổng vô hạn mà không cộng từng số hạng.
+![Đồ thị chuyển của xe đua. Ba nút Mát, Nóng, Quá nhiệt. Từ Mát: cạnh chậm quay về Mát, xác suất 1, phần thưởng 1; cạnh nhanh về Mát hoặc sang Nóng, mỗi khả năng xác suất một nửa, phần thưởng 2. Từ Nóng: cạnh chậm về Mát hoặc ở lại Nóng, mỗi khả năng xác suất một nửa, phần thưởng 1; cạnh nhanh sang Quá nhiệt, xác suất 1, phần thưởng âm 10. Cạnh chậm từ Nóng về Mát được tô màu.](img/lec-04/racing-mdp-deck.svg)
 
-Bài toán tính $v_\pi$ khi $\pi$ được giữ cố định gọi là đánh giá chính sách (policy evaluation), hay bài toán dự đoán (prediction). Bài toán tìm chính sách tốt nhất gọi là bài toán điều khiển (control). Trong bài toán điều khiển, chính sách có thể thay đổi giữa các bước tính.
+Mỗi cạnh của đồ thị là một dòng của bảng hàm động lực. Một chính sách tất định giữ lại đúng một loại cạnh ở mỗi nút Mát và Nóng; xe đua có $2\cdot2=4$ chính sách tất định.
 
-<!-- note-topic-id: lec-04-part-03 -->
-### 1.2 Lượt quét đồng bộ và toán tử $T_\pi$
+Nhắc lại Nhận xét 02.17: dự đoán là tính giá trị của một chính sách cho trước, điều khiển là tìm một chính sách có giá trị lớn nhất ở mọi trạng thái. Trên xe đua, hai bài toán của chương là:
 
-Về mặt ý tưởng, hệ thức $G_t=R_{t+1}+\gamma G_{t+1}$ gợi ý một cách tính không cần cộng vô hạn số hạng. Nếu đã có một bảng $V$ ước lượng giá trị của mọi trạng thái, ta thay phần đuôi $G_{t+1}$ bằng $V(S_{t+1})$, lấy kỳ vọng theo hành động của chính sách và theo kết quả chuyển của mô hình, và được một ước lượng mới cho từng trạng thái.
+- đánh giá chính sách (policy evaluation), tức bài toán dự đoán: cho $\pi_1$, tính $v_{\pi_1}=(\tfrac72;\tfrac52)$;
+- điều khiển: tìm một chính sách $\pi_*$ có $v_{\pi_*}=v_*$.
 
-![Sơ đồ cập nhật kỳ vọng theo chính sách. Từ nút "Trạng thái hiện tại", chính sách chọn hành động; từ hành động, mô hình dẫn tới "Kết quả chuyển thứ nhất" và "Kết quả chuyển khác". Mỗi kết quả ghi "Phần thưởng + giá trị tiếp nối". Nhãn dưới cùng: "Trung bình theo mô hình".](img/lec-04/dp04-expectation-backup.svg)
+Bài 03 giải bài toán thứ nhất bằng một hệ $2\times2$ và bài toán thứ hai bằng cách giải bốn hệ cho bốn chính sách tất định rồi chứng nhận chính sách tốt nhất (Ví dụ 03.8, 03.10). Cách đó không mở rộng được. Bài thực hành của chương rời rạc hóa (discretization) trạng thái liên tục của CartPole thành $324$ ô, mỗi ô có hai hành động. Một hệ $324$ ẩn tốn khoảng $\tfrac23\cdot324^3\approx2{,}3\cdot10^7$ phép tính, và liệt kê $2^{324}$ chính sách tất định của mô hình đó cần giải $2^{324}$ hệ như vậy.
 
-Hình trên đọc từ trái sang phải. Ở tầng thứ nhất, chính sách gán xác suất cho các hành động; ở tầng thứ hai, mô hình gán xác suất cho các kết quả chuyển. Mỗi lá cộng phần thưởng của chuyển với giá trị tiếp nối đã chiết khấu $\gamma V(s')$, và giá trị mới là trung bình có trọng số của các lá. Phép tính dùng mọi kết quả có thể của mô hình, nên được gọi là cập nhật kỳ vọng (expected update), để phân biệt với cập nhật mẫu (sample update), chỉ dùng một chuyển lấy mẫu. Ví dụ sau thực hiện phép thay này hai lần trên mô hình hai trạng thái.
+<!-- note-topic-id: lec-04-topic-02 -->
+### 1.2 Ứng dụng
 
-::: example Ví dụ 04.2 (Hai lượt quét đồng bộ đánh giá $\pi_0$)
-**Dữ kiện.** Mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$. Chính sách $\pi_0=(\mathrm a,\mathrm a)$. Bảng khởi tạo $V_0=(0,0)$.
+Ba công trình dưới đây dùng một MDP hữu hạn có mô hình lập từ dữ liệu, mỗi công trình cho một mục đích khác.
 
-**Quy tắc.** Theo $\pi_0$, cả hai trạng thái đều chọn $\mathrm a$, và $\mathrm a$ dẫn về $\mathrm s_0$ từ cả hai trạng thái. Giá trị mới của mỗi trạng thái bằng phần thưởng của cung $\mathrm a$ cộng $0{,}9$ nhân giá trị cũ của $\mathrm s_0$. Mọi ô của bảng mới đọc từ cùng một bảng cũ.
+- **Bảo trì mặt đường của bang Arizona** (Golabi, Kulkarni và Way, 1982). Trạng thái là tình trạng xuống cấp của một đoạn đường, hành động là một phương án bảo trì, và xác suất chuyển giữa các tình trạng được ước lượng thành một mô hình Markov cho mạng đường khoảng 7 400 dặm. Chính sách bảo trì được lập bằng quy hoạch tuyến tính (linear programming).
+- **Thay động cơ xe buýt** (Rust, 1987). Ở mỗi thời điểm quyết định, người quản lý đội xe buýt chọn thay động cơ hoặc tiếp tục chạy; trạng thái là số dặm động cơ đã chạy. Mô hình dùng để ước lượng các tham số chi phí từ những quyết định thay động cơ đã ghi lại, bằng thuật toán điểm bất động lồng (nested fixed point).
+- **Điều phối tài xế xe tải ở Schneider National** (Simão và cộng sự, 2009). Mô hình có hơn 6 000 tài xế; số trạng thái quá lớn để lưu một bảng giá trị, nên hàm giá trị được xấp xỉ bằng quy hoạch động xấp xỉ (approximate dynamic programming).
 
-**Lượt quét thứ nhất, đọc $V_0$.**
+![Bảng ba cột ứng dụng, bốn hàng trạng thái, hành động, quy mô, cách giải. Mặt đường Arizona: độ xuống cấp; cách bảo trì; 7 400 dặm; quy hoạch tuyến tính. Động cơ xe buýt: số dặm đã chạy; thay hay giữ; từng động cơ; điểm bất động Bellman. Tài xế Schneider: vị trí tài xế; gán tải hàng; hơn 6 000 tài xế; xấp xỉ hàm giá trị, ô được tô màu.](img/lec-04/applications-dp-deck.svg)
 
-$$
-\begin{aligned}
-V_1(\mathrm s_0)&=1+0{,}9\,V_0(\mathrm s_0)\\
-&=1+0{,}9\cdot0=1,\\
-V_1(\mathrm s_1)&=2+0{,}9\,V_0(\mathrm s_0)\\
-&=2+0{,}9\cdot0=2.
-\end{aligned}
-$$
+Hai hàng đầu của ba cột là trạng thái và hành động của một MDP; hai hàng cuối khác nhau. Ở cột Schneider, ô "cách giải" được tô màu vì số trạng thái vượt khả năng lưu một bảng, nên các thuật toán của chương không chạy được nguyên dạng.
 
-**Lượt quét thứ hai, đọc $V_1=(1,2)$.**
+**Câu hỏi tự kiểm tra.**
 
-$$
-\begin{aligned}
-V_2(\mathrm s_0)&=1+0{,}9\,V_1(\mathrm s_0)\\
-&=1+0{,}9\cdot1=1{,}9,\\
-V_2(\mathrm s_1)&=2+0{,}9\,V_1(\mathrm s_0)\\
-&=2+0{,}9\cdot1=2{,}9.
-\end{aligned}
-$$
+1. Một MDP có $n=10$ trạng thái, mỗi trạng thái $3$ hành động. Có bao nhiêu chính sách tất định? Liệt kê và giải hệ cho từng chính sách tốn khoảng bao nhiêu phép tính?
+2. Trong bài toán thay động cơ xe buýt, vì sao số dặm đã chạy phải nằm trong trạng thái?
 
-| Lượt quét $k$ | $V_k(\mathrm s_0)$ | $V_k(\mathrm s_1)$ |
-|---|---:|---:|
-| $0$ | $0$ | $0$ |
-| $1$ | $1$ | $2$ |
-| $2$ | $1{,}9$ | $2{,}9$ |
-
-**Diễn giải.** Với $V_0=0$, $V_k(s)$ là tổng chiết khấu của $k$ phần thưởng đầu khi xuất phát từ $s$ và theo $\pi_0$. Từ $\mathrm s_1$: $V_2(\mathrm s_1)=2+0{,}9\cdot1$, đúng hai số hạng đầu của tổng trong Ví dụ 04.1.
-
-**Kiểm tra lại.** Ô $\mathrm s_1$ của lượt thứ hai dùng $V_1(\mathrm s_0)=1$ từ bảng cũ. Nếu dùng ngay giá trị mới $V_2(\mathrm s_0)=1{,}9$ thì được $2+0{,}9\cdot1{,}9=3{,}71$, kết quả của một thuật toán khác, cập nhật tại chỗ (in-place update).
+::: solution Lời giải câu hỏi tự kiểm tra
+1. $3^{10}=59\,049$ chính sách. Mỗi hệ tốn khoảng $\tfrac23\cdot10^3\approx667$ phép tính, tổng cộng khoảng $59\,049\cdot667\approx3{,}9\cdot10^7$ phép tính, gấp khoảng $59\,000$ lần một lần đánh giá.
+2. Khả năng hỏng và chi phí bảo dưỡng của động cơ phụ thuộc số dặm đã chạy. Nếu bỏ số dặm khỏi trạng thái, xác suất chuyển không còn là hàm của trạng thái và hành động hiện tại, trái với tính Markov của Định nghĩa 02.4.
 :::
 
-Mỗi lần cập nhật mọi trạng thái một lần gọi là một lượt quét (sweep), và $V_k$ là bảng sau $k$ lượt quét; lặp các lượt quét như vậy để tính $v_\pi$ gọi là đánh giá chính sách lặp (iterative policy evaluation). Hai lượt quét của Ví dụ 04.2 thực hiện cùng một phép biến đổi trên toàn bảng: nhận bảng cũ, trả bảng mới.
+Số hệ phải giải khi liệt kê tăng theo hàm mũ của $n$. Bài toán đánh giá cần một cách tính $v_\pi$ chỉ bằng phép thế một bảng vào vế phải của phương trình Bellman.
+
+<!-- note-topic-id: lec-04-topic-03 -->
+## 2. Đánh giá chính sách lặp
+
+Trên xe đua, phương trình Bellman kỳ vọng của $\pi_1$ tại Mát là $v(\mathrm M)=2+\tfrac12\bigl(\tfrac12v(\mathrm M)+\tfrac12v(\mathrm N)\bigr)$. Bài 03 coi đẳng thức này là một phương trình để giải; ở đây vế phải được dùng như một phép gán, nhận một bảng $V$ đang có và cho một số mới ở Mát. Khi lặp phép gán đó ở mọi trạng thái, chúng ta cần biết:
+
+- dãy bảng có tiến tới $v_{\pi_1}=(\tfrac72;\tfrac52)$ không;
+- dãy tiến nhanh đến mức nào;
+- dừng lúc nào thì sai số dưới một mức cho trước.
+
+### 2.1 Toán tử đánh giá và tính co
+
+Vế phải của phương trình Bellman kỳ vọng nhận một bảng giá trị và trả một bảng giá trị.
 
 ::: definition Định nghĩa 04.1 (Toán tử Bellman đánh giá, lượt quét đồng bộ)
-Cho MDP hữu hạn với tập trạng thái chưa kết thúc $\mathcal S$ gồm $n$ phần tử, trạng thái kết thúc $s_{\mathrm{term}}$ (nếu có) và $\mathcal S^+=\mathcal S\cup\{s_{\mathrm{term}}\}$, tập hành động hợp lệ $\mathcal A(s)$ tại mỗi $s$, tập phần thưởng hữu hạn $\mathcal R$, mô hình $p(s',r\mid s,a)$, hệ số chiết khấu $\gamma\in[0,1]$ và chính sách Markov dừng $\pi$. Mỗi bảng $V\in\mathbb R^n$ được mở rộng lên $\mathcal S^+$ bằng $V(s_{\mathrm{term}})=0$.
+**Giả thiết.** MDP hữu hạn với $\mathcal S=\{s_1,\dots,s_n\}$; chính sách $\pi$ trên trạng thái; $0\le\gamma<1$. Mỗi bảng $V\in\mathbb R^n$ được mở rộng bằng $V(s')=0$ khi $s'$ kết thúc.
 
-**Toán tử Bellman đánh giá.** Toán tử Bellman đánh giá (còn gọi là toán tử Bellman kỳ vọng; Bellman operator) của $\pi$ là ánh xạ $T_\pi:\mathbb R^n\to\mathbb R^n$ cho bởi
-
+**Định nghĩa.** **Toán tử Bellman đánh giá** (Bellman expectation operator) của $\pi$ là ánh xạ $T_\pi:\mathbb R^n\to\mathbb R^n$,
 $$
-(T_\pi V)(s)=\sum_{a\in\mathcal A(s)}\pi(a\mid s)\sum_{s'\in\mathcal S^+,\,r\in\mathcal R}p(s',r\mid s,a)\bigl[r+\gamma V(s')\bigr],\qquad s\in\mathcal S .
-\tag{1.1}
+(T_\pi V)(s)=\sum_{a\in\mathcal A(s)}\underbrace{\pi(a\mid s)}_{\text{(1)}}\sum_{s',r}p(s',r\mid s,a)\bigl[\underbrace{r}_{\text{(2)}}+\underbrace{\gamma V(s')}_{\text{(3)}}\bigr],\qquad s\in\mathcal S .
+\tag{2.1}
 $$
-
-**Lượt quét đồng bộ.** Từ bảng khởi tạo $V_0\in\mathbb R^n$, lượt quét đồng bộ thứ $k+1$ tạo bảng $V_{k+1}=T_\pi V_k$; mọi thành phần của $V_{k+1}$ được tính từ cùng bảng $V_k$, giữ cố định trong suốt lượt quét.
+Từ bảng khởi tạo $V_0$, **lượt quét** (sweep) **đồng bộ** (synchronous update) thứ $k+1$ tạo bảng $V_{k+1}=T_\pi V_k$: mọi thành phần của $V_{k+1}$ được tính từ cùng bảng $V_k$, giữ cố định trong cả lượt.
 :::
 
-Công thức (1.1) có ba tầng:
+Trong (2.1):
 
-- tổng ngoài cùng lấy trung bình theo hành động với trọng số $\pi(a\mid s)$;
-- tổng bên trong lấy trung bình theo kết quả chuyển với trọng số $p(s',r\mid s,a)$;
-- trong ngoặc vuông là phần thưởng của chuyển cộng giá trị tiếp nối chiết khấu $\gamma V(s')$, đọc từ bảng $V$.
+- (1) là xác suất chính sách chọn $a$;
+- (2) là phần thưởng của bước đầu;
+- (3) là giá trị của trạng thái kế đọc từ bảng $V$, chiết khấu một lần.
 
-Trong Ví dụ 04.2, $\pi_0$ và mô hình đều xác định, nên mỗi tổng còn đúng một số hạng và (1.1) rút về $(T_{\pi_0}V)(\mathrm s_0)=1+0{,}9V(\mathrm s_0)$, $(T_{\pi_0}V)(\mathrm s_1)=2+0{,}9V(\mathrm s_0)$.
+Tổng trong cùng là kỳ vọng theo phản hồi $(s',r)\sim p(\cdot,\cdot\mid s,a)$. Theo Mệnh đề 03.9, (2.1) viết gọn thành $T_\pi V=r_\pi+\gamma P_\pi V$.
 
-Toán tử $T_\pi$ gắn trực tiếp với phương trình Bellman kỳ vọng của Bài 03. Vế phải của phương trình đó chính là (1.1) với $V=v_\pi$, nên phương trình Bellman kỳ vọng viết gọn thành
-
+Định lý 03.5 nói rằng vế phải của (2.3) Bài 03 tại $V=v_\pi$ bằng $v_\pi$, tức
 $$
 v_\pi=T_\pi v_\pi .
-\tag{1.2}
+\tag{2.2}
 $$
+Nghiệm của (2.2) là một **điểm bất động** (fixed point) của $T_\pi$: một bảng không đổi khi áp dụng toán tử. Một bảng khác $v_\pi$ thì đổi sau một lượt quét.
 
-Đẳng thức (1.2) nói rằng $v_\pi$ là một điểm bất động của $T_\pi$, tức một bảng không đổi khi áp dụng toán tử. Lượt quét đồng bộ thì áp dụng $T_\pi$ cho một bảng bất kỳ, nói chung chưa phải điểm bất động: trong Ví dụ 04.2, $T_{\pi_0}V_1=(1{,}9;\,2{,}9)\ne V_1$. Mục tiêu cập nhật $r+\gamma V(s')$ được xây từ chính bảng ước lượng $V$; cách xây mục tiêu này gọi là bootstrap (bootstrapping), và đại lượng $r+\gamma V(s')$ là mục tiêu bootstrap (bootstrap target).
+::: example Ví dụ 04.2 (Một lượt quét của $\pi_1$ từ bảng $0$)
+**Dữ kiện.** Xe đua, $\gamma=\tfrac12$; $\pi_1$ lái nhanh ở Mát, chậm ở Nóng. Từ Mát, nhanh cho phần thưởng $2$ và sang Mát hay Nóng, mỗi khả năng xác suất $\tfrac12$; từ Nóng, chậm cho $1$ và sang Mát hay Nóng, mỗi khả năng $\tfrac12$. Bảng đầu $V_0=(0;0)$; $v_{\pi_1}=(\tfrac72;\tfrac52)$.
 
-Khi chính sách ngẫu nhiên, tổng theo hành động trong (1.1) có nhiều số hạng, và ví dụ sau cho thấy toán tử thay đổi theo chính sách dù mô hình giữ nguyên.
-
-::: example Ví dụ 04.3 (Một lượt quét cho chính sách ngẫu nhiên đều)
-**Dữ kiện.** Mô hình hai trạng thái như Ví dụ 04.2: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; $\gamma=0{,}9$. Chính sách ngẫu nhiên đều $\pi_u(\mathrm a\mid s)=\pi_u(\mathrm b\mid s)=\tfrac12$ tại cả hai trạng thái; $V_0=(0,0)$.
-
-**Tính.** Mỗi trạng thái lấy trung bình hai nhánh với trọng số $\tfrac12$:
-
+**Lượt quét thứ nhất.** Theo (2.1), chỉ còn hành động của $\pi_1$:
 $$
 \begin{aligned}
-(T_{\pi_u}V_0)(\mathrm s_0)&=\tfrac12\bigl(1+0{,}9\cdot0\bigr)\\
-&\quad+\tfrac12\bigl(0+0{,}9\cdot0\bigr)=0{,}5,\\
-(T_{\pi_u}V_0)(\mathrm s_1)&=\tfrac12\bigl(2+0{,}9\cdot0\bigr)\\
-&\quad+\tfrac12\bigl(3+0{,}9\cdot0\bigr)=2{,}5.
+V_1(\mathrm M)&=2+\tfrac12\bigl(\tfrac12\cdot0+\tfrac12\cdot0\bigr)=2,\\
+V_1(\mathrm N)&=1+\tfrac12\bigl(\tfrac12\cdot0+\tfrac12\cdot0\bigr)=1.
 \end{aligned}
 $$
 
-**Diễn giải.** Bảng khác $(1,2)$ của $\pi_0$ vì mỗi trạng thái lấy trung bình hai hành động.
-
-**Kiểm tra lại.** Với $V_0=0$, mỗi thành phần của $T_{\pi_u}V_0$ là thưởng kỳ vọng một bước dưới $\pi_u$: $\tfrac{1+0}{2}=0{,}5$ và $\tfrac{2+3}{2}=2{,}5$.
-:::
-
-Lượt quét đồng bộ cần hai mảng, một để đọc và một để ghi; đọc ngay giá trị vừa ghi là cập nhật tại chỗ (Ví dụ 04.2).
-
-Tính chất đầu tiên của $T_\pi$, tính đơn điệu (monotonicity), chỉ dùng dấu của các trọng số trong (1.1): khi bảng tiếp nối không giảm ở mọi trạng thái, giá trị mới cũng không giảm.
-
-::: lemma Bổ đề 04.2 (Tính đơn điệu của $T_\pi$)
-**Giả thiết.** MDP hữu hạn; $\gamma\ge0$; $\pi$ là chính sách Markov dừng; $U,V\in\mathbb R^n$ thỏa $U\le V$ theo từng trạng thái.
-
-**Kết luận.** $T_\pi U\le T_\pi V$ theo từng trạng thái.
-
-**Điều kiện áp dụng.** Chỉ cần các trọng số $\pi(a\mid s)$, $p(s',r\mid s,a)$ không âm và $\gamma\ge0$; không cần $\gamma<1$.
-
-**Phạm vi.** Bổ đề so sánh hai bảng dưới cùng một toán tử; nó không so sánh hai chính sách khác nhau.
-:::
-
-::: proof Chứng minh Bổ đề 04.2
-Cố định $s\in\mathcal S$. Lấy hiệu hai vế của (1.1) với $V$ và với $U$; các phần thưởng $r$ xuất hiện như nhau ở hai vế nên triệt tiêu:
-
+**Lượt quét thứ hai.** Dưới hành động của $\pi_1$ ở cả hai trạng thái, kỳ vọng của $V_1$ ở trạng thái kế là $\nu=\tfrac12\cdot2+\tfrac12\cdot1=\tfrac32$:
 $$
 \begin{aligned}
-&(T_\pi V)(s)-(T_\pi U)(s)\\
-&\qquad=\gamma\sum_a\pi(a\mid s)\sum_{s',r}p(s',r\mid s,a)\bigl[V(s')-U(s')\bigr]\\
-&\qquad\ge0.
+V_2(\mathrm M)&=2+\tfrac12\cdot\tfrac32=\tfrac{11}4,\\
+V_2(\mathrm N)&=1+\tfrac12\cdot\tfrac32=\tfrac74.
 \end{aligned}
 $$
 
-Ở dòng cuối, $\pi(a\mid s)\ge0$, $p(s',r\mid s,a)\ge0$, $\gamma\ge0$, và $V(s')-U(s')\ge0$ với mọi $s'\in\mathcal S$ theo giả thiết; tại $s'=s_{\mathrm{term}}$ hiệu bằng $0$ vì cả hai bảng bằng $0$ ở đó. $\square$
+**Sai số.** $\lVert V_0-v_{\pi_1}\rVert_\infty=\tfrac72$, $\lVert V_1-v_{\pi_1}\rVert_\infty=\max\{\tfrac32;\tfrac32\}=\tfrac32$, $\lVert V_2-v_{\pi_1}\rVert_\infty=\max\{\tfrac34;\tfrac34\}=\tfrac34$.
+
+**Diễn giải.** $V_1\ne V_0$ và $V_2\ne V_1$, nên hai bảng đầu không là điểm bất động.
 :::
 
-Áp dụng lặp lại, tính đơn điệu cho: nếu $V\le T_\pi V$ thì $V\le T_\pi V\le(T_\pi)^2V\le\cdots$.
+![Hai cây một bước của pi 1 với bảng đầu bằng 0. Từ Mát, cạnh nhanh tới hai lá Mát và Nóng, mỗi cạnh xác suất một nửa và phần thưởng 2; kết quả V1 của Mát bằng 2. Từ Nóng, cạnh chậm tới hai lá, mỗi cạnh xác suất một nửa và phần thưởng 1; kết quả V1 của Nóng bằng 1.](img/lec-04/one-step-backup-deck.svg)
 
-<!-- note-topic-id: lec-04-part-06 -->
-### 1.3 Tính co và điểm bất động
+Mỗi cây của hình là một dòng của lượt quét thứ nhất: cạnh gốc mang thành phần (2) của (2.1), các lá mang giá trị $V_0(s')$ của thành phần (3). Toán tử phụ thuộc chính sách. Với cùng $V_0=0$, luôn chậm cho $T_{\pi_{\mathrm{ch}}}V_0=(1;1)$, vì lái chậm ở Mát cho phần thưởng $1$ thay cho $2$.
 
-Ví dụ 04.2 tạo dãy $(0,0)$, $(1,2)$, $(1{,}9;\,2{,}9)$. Để biết dãy này có tiến tới $v_{\pi_0}$ hay không và nhanh đến mức nào, chúng ta cần đo khoảng cách giữa hai bảng và xem $T_{\pi_0}$ thay đổi khoảng cách đó ra sao. Vì một bảng giá trị chỉ tốt khi nó tốt ở mọi trạng thái, ta đo khoảng cách bằng độ chênh lệch lớn nhất trên các trạng thái.
+Để chứng minh dãy bảng tiến tới $v_\pi$ với mọi MDP hữu hạn, chúng ta đo khoảng cách giữa hai bảng và xem một lần áp dụng $T_\pi$ làm khoảng cách đó thay đổi thế nào. Một bảng giá trị chỉ tốt khi nó tốt ở mọi trạng thái, nên khoảng cách lấy độ chênh lớn nhất trên các trạng thái.
 
-::: example Ví dụ 04.4 (Khoảng cách giữa hai bảng giảm sau một lần áp dụng $T_{\pi_0}$)
-**Dữ kiện.** Mô hình hai trạng thái như Ví dụ 04.2, $\gamma=0{,}9$, chính sách $\pi_0=(\mathrm a,\mathrm a)$, nên $(T_{\pi_0}V)(\mathrm s_0)=1+0{,}9V(\mathrm s_0)$ và $(T_{\pi_0}V)(\mathrm s_1)=2+0{,}9V(\mathrm s_0)$. Hai bảng $U=(10,11)$ và $V=(0,0)$.
+::: definition Định nghĩa 04.2 (Khoảng cách theo chuẩn cực đại, ánh xạ co)
+**Định nghĩa.** Khoảng cách giữa hai bảng $U,V\in\mathbb R^n$ là $\lVert U-V\rVert_\infty=\max_{s\in\mathcal S}\lvert U(s)-V(s)\rvert$, với chuẩn cực đại của Bài 03. Ánh xạ $F:\mathbb R^n\to\mathbb R^n$ là **ánh xạ co** (contraction mapping) với **hệ số co** (modulus) $\beta\in[0,1)$ nếu
+$$
+\lVert FU-FV\rVert_\infty\le\beta\,\lVert U-V\rVert_\infty
+$$
+với mọi $U,V\in\mathbb R^n$.
+:::
 
-**Khoảng cách ban đầu.** Chênh lệch là $10$ tại $\mathrm s_0$ và $11$ tại $\mathrm s_1$; độ chênh lớn nhất là $11$.
+$\lVert V-v_\pi\rVert_\infty\le0{,}1$ nghĩa là $V$ lệch giá trị thật không quá $0{,}1$ ở mọi trạng thái.
 
-**Sau một lần áp dụng.**
+::: example Ví dụ 04.3 (Hai bảng dưới $T_{\pi_1}$)
+**Dữ kiện.** Xe đua, $\gamma=\tfrac12$. Dưới $\pi_1$, cả hai trạng thái dùng $\nu=\tfrac12V(\mathrm M)+\tfrac12V(\mathrm N)$, kỳ vọng của $V$ ở trạng thái kế, nên $(T_{\pi_1}V)(\mathrm M)=2+\tfrac12\nu$ và $(T_{\pi_1}V)(\mathrm N)=1+\tfrac12\nu$. Hai bảng $U=(4;0)$, $V=(0;0)$.
 
+**Trước khi áp dụng.** $\lVert U-V\rVert_\infty=\max\{4;0\}=4$.
+
+**Sau khi áp dụng.** Với bảng $U$, $\nu=\tfrac12\cdot4+\tfrac12\cdot0=2$:
 $$
 \begin{aligned}
-T_{\pi_0}U&=(1+9,\;2+9)\\
-&=(10,11),\\
-T_{\pi_0}V&=(1,2).
+T_{\pi_1}U&=\bigl(2+\tfrac12\cdot2;\ 1+\tfrac12\cdot2\bigr)=(3;2),\\
+T_{\pi_1}V&=(2;1).
 \end{aligned}
 $$
+Do đó $\lVert T_{\pi_1}U-T_{\pi_1}V\rVert_\infty=\max\{1;1\}=1\le\tfrac12\cdot4=2$.
 
-Chênh lệch mới là $9$ tại cả hai trạng thái, nên độ chênh lớn nhất là $9$.
+**Dấu bằng.** Với $U=(2;2)$, tức $V$ cộng hằng số $2$ ở mọi trạng thái, $T_{\pi_1}U=(3;2)$ và khoảng cách sau là $1=\tfrac12\cdot2$.
 
-**Diễn giải.** Phần thưởng triệt tiêu khi lấy hiệu; chỉ còn $0{,}9$ nhân chênh lệch cũ tại $\mathrm s_0$: $0{,}9\cdot10=9$. Bảng $U$ không đổi dưới $T_{\pi_0}$, tức $T_{\pi_0}U=U$.
-
-**Kiểm tra lại.** $9\le0{,}9\cdot11=9{,}9$; bất đẳng thức chặt vì chênh lệch cũ lớn nhất nằm tại $\mathrm s_1$.
+**Diễn giải.** Phần thưởng triệt tiêu khi lấy hiệu; chỉ còn $\gamma$ nhân kỳ vọng của chênh lệch cũ ở trạng thái kế. Kỳ vọng đó nhỏ hơn chênh lệch lớn nhất khi chênh lệch dồn vào một trạng thái, và bằng nó khi chênh lệch là hằng số.
 :::
 
-::: definition Định nghĩa 04.3 (Chuẩn vô cùng, ánh xạ co)
-**Chuẩn vô cùng.** Với $U\in\mathbb R^n$, chuẩn vô cùng (còn gọi là chuẩn cực đại; sup norm, max norm, infinity norm) là $\lVert U\rVert_\infty=\max_{s\in\mathcal S}\lvert U(s)\rvert$; khoảng cách giữa hai bảng $U,V$ là $\lVert U-V\rVert_\infty$.
+![Hai nhóm cột. Chênh lệch giữa U và V: 4 ở Mát, 0 ở Nóng. Chênh lệch sau khi áp dụng T của pi 1: 1 ở Mát, 1 ở Nóng, cả hai nằm dưới vạch đứt ở mức gamma nhân khoảng cách cũ, bằng 2.](img/lec-04/contraction-pair-deck.svg)
 
-**Ánh xạ co.** Ánh xạ $F:\mathbb R^n\to\mathbb R^n$ là ánh xạ co với hệ số $\beta\in[0,1)$ theo chuẩn vô cùng nếu $\lVert FU-FV\rVert_\infty\le\beta\lVert U-V\rVert_\infty$ với mọi $U,V\in\mathbb R^n$.
+Hai cột của nhóm sau đều thấp hơn vạch ở mức $\gamma\lVert U-V\rVert_\infty=2$, đúng bất đẳng thức của Định nghĩa 04.2 với $\beta=\tfrac12$. Bất đẳng thức này đúng cho mọi MDP hữu hạn và mọi chính sách:
+
+::: proposition Mệnh đề 04.3 (Tính đơn điệu và tính co của $T_\pi$)
+**Giả thiết.** MDP hữu hạn; chính sách $\pi$ trên trạng thái; $U,V\in\mathbb R^n$.
+
+**Kết luận.** (a) **Tính đơn điệu** (monotonicity): với $\gamma\ge0$, nếu $U\le V$ thì $T_\pi U\le T_\pi V$.
+
+(b) **Tính co**: với $0\le\gamma<1$, $\lVert T_\pi U-T_\pi V\rVert_\infty\le\gamma\lVert U-V\rVert_\infty$, tức $T_\pi$ là ánh xạ co với hệ số $\gamma$.
 :::
 
-Chuẩn vô cùng đo sai số xấu nhất trên các trạng thái: $\lVert V-v_\pi\rVert_\infty\le0{,}1$ nghĩa là $V$ lệch giá trị thật không quá $0{,}1$ tại mọi trạng thái. Một ánh xạ co kéo mọi cặp bảng lại gần nhau theo cùng một tỉ lệ $\beta$. Ánh xạ $F(V)=2V$ trên $\mathbb R$ nhân đôi mọi khoảng cách nên không co. Ví dụ 04.4 là một trường hợp của mệnh đề sau.
-
-::: proposition Mệnh đề 04.4 ($T_\pi$ là ánh xạ co)
-**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $\pi$ là chính sách Markov dừng.
-
-**Kết luận.** Với mọi $U,V\in\mathbb R^n$,
-
+::: proof Chứng minh Mệnh đề 04.3
+**Lộ trình.** Viết hiệu $T_\pi U-T_\pi V$ thành ma trận $\gamma P_\pi$ nhân hiệu $U-V$, rồi dùng hai tính chất của $P_\pi$ đã có ở Bài 03. Theo dạng $T_\pi V=r_\pi+\gamma P_\pi V$, vector $r_\pi$ triệt tiêu khi lấy hiệu:
 $$
-\lVert T_\pi U-T_\pi V\rVert_\infty\le\gamma\,\lVert U-V\rVert_\infty .
+T_\pi U-T_\pi V=\gamma P_\pi(U-V).
 $$
+**Đơn điệu.** Mọi phần tử của $P_\pi$ không âm (Định nghĩa 03.8). Nếu $U-V\le0$ thì mọi thành phần của $P_\pi(U-V)$ không dương; nhân với $\gamma\ge0$ cho $T_\pi U-T_\pi V\le0$, tức là (a).
 
-**Điều kiện áp dụng.** Các trọng số $\pi(a\mid s)$ và $p(s',r\mid s,a)$ không âm, tổng theo hành động và theo kết quả chuyển đều bằng $1$; giá trị tại $s_{\mathrm{term}}$ của mọi bảng bằng $0$.
-
-**Phạm vi.** Hệ số co là $\gamma$ theo chuẩn vô cùng. Khi $\gamma=1$, bất đẳng thức vẫn đúng nhưng không còn là tính co.
+**Co.** Mọi tổng hàng của $P_\pi$ không vượt quá $1$, nên $\lVert P_\pi x\rVert_\infty\le\lVert x\rVert_\infty$ (chứng minh Định lý 03.10). Với $x=U-V$,
+$$
+\lVert T_\pi U-T_\pi V\rVert_\infty=\gamma\lVert P_\pi(U-V)\rVert_\infty\le\gamma\lVert U-V\rVert_\infty ,
+$$
+và $\gamma<1$ cho (b). $\square$
 :::
 
-::: proof Chứng minh Mệnh đề 04.4
-**Bước 1 (hiệu tại một trạng thái).** Cố định $s\in\mathcal S$. Như trong chứng minh Bổ đề 04.2, phần thưởng triệt tiêu và
+Hệ số $\gamma$ xuất hiện vì một lần áp dụng toán tử đẩy chênh lệch giữa hai bảng lùi một bước và chiết khấu nó một lần.
 
-$$
-(T_\pi U)(s)-(T_\pi V)(s)=\gamma\sum_a\pi(a\mid s)\sum_{s',r}p(s',r\mid s,a)\bigl[U(s')-V(s')\bigr].
-$$
+Giả thiết $\gamma<1$ không bỏ được. Với $\gamma=1$ và luôn chậm, (2.1) cho $(T_{\pi_{\mathrm{ch}}}V)(\mathrm M)=1+V(\mathrm M)$, nên không bảng nào thỏa $T_{\pi_{\mathrm{ch}}}V=V$: toán tử không có điểm bất động. Với bảng hằng $V=\kappa(1;1)$, $T_{\pi_{\mathrm{ch}}}V=V+(1;1)$, và dãy lặp tăng mãi; đây là hệ suy biến của Ví dụ 03.5.
 
-**Bước 2 (chặn trị tuyệt đối).** Lấy trị tuyệt đối hai vế:
+Kết quả sau là **định lý điểm bất động Banach** (Banach fixed-point theorem) trên $\mathbb R^n$.
 
-$$
-\begin{aligned}
-\bigl\lvert(T_\pi U)(s)-(T_\pi V)(s)\bigr\rvert
-&\le\gamma\sum_a\pi(a\mid s)\sum_{s',r}p(s',r\mid s,a)\,\bigl\lvert U(s')-V(s')\bigr\rvert &&\text{(i)}\\
-&\le\gamma\sum_a\pi(a\mid s)\sum_{s',r}p(s',r\mid s,a)\,\lVert U-V\rVert_\infty &&\text{(ii)}\\
-&=\gamma\,\lVert U-V\rVert_\infty &&\text{(iii)}.
-\end{aligned}
-$$
+::: theorem Định lý 04.4 (Điểm bất động của ánh xạ co trên $\mathbb R^n$)
+**Giả thiết.** $F:\mathbb R^n\to\mathbb R^n$ là ánh xạ co với hệ số $\beta\in[0,1)$ theo chuẩn cực đại.
 
-Bước (i) là bất đẳng thức tam giác, dùng được vì mọi trọng số không âm; bước (ii) dùng định nghĩa chuẩn vô cùng, với hiệu tại $s_{\mathrm{term}}$ bằng $0$; bước (iii) dùng tổng các trọng số theo hành động và theo kết quả chuyển đều bằng $1$.
+**Kết luận.** (a) $F$ có đúng một điểm bất động $\bar V$.
 
-**Bước 3 (lấy cực đại).** Bất đẳng thức của Bước 2 đúng với mọi $s\in\mathcal S$, nên cực đại theo $s$ của vế trái, tức $\lVert T_\pi U-T_\pi V\rVert_\infty$, cũng không vượt $\gamma\lVert U-V\rVert_\infty$. $\square$
+(b) Với mọi $V_0\in\mathbb R^n$, dãy $V_{k+1}=FV_k$ thỏa $\lVert V_k-\bar V\rVert_\infty\le\beta^k\lVert V_0-\bar V\rVert_\infty$, nên hội tụ về $\bar V$.
 :::
 
-Hệ số $\gamma$ xuất hiện vì mỗi lần áp dụng toán tử, chênh lệch bị đẩy lùi một bước và chiết khấu thêm một lần.
-
-Để chứng minh dãy $V_{k+1}=T_\pi V_k$ có giới hạn, ta dùng định lý điểm bất động Banach (Banach fixed-point theorem) sau.
-
-::: theorem Định lý 04.5 (Điểm bất động của ánh xạ co trên $\mathbb R^n$)
-**Giả thiết.** $F:\mathbb R^n\to\mathbb R^n$ là ánh xạ co với hệ số $\beta\in[0,1)$ theo chuẩn vô cùng.
-
-**Kết luận.**
-
-- (a) $F$ có đúng một điểm bất động $\bar V$, tức $F\bar V=\bar V$.
-- (b) Với mọi $V_0\in\mathbb R^n$, dãy $V_{k+1}=FV_k$ hội tụ về $\bar V$ và $\lVert V_k-\bar V\rVert_\infty\le\beta^k\lVert V_0-\bar V\rVert_\infty$ với mọi $k\ge0$.
-
-**Điều kiện áp dụng.** Hệ số $\beta$ nhỏ hơn $1$ và không phụ thuộc cặp bảng; không gian là $\mathbb R^n$ với $n$ hữu hạn.
-
-**Phạm vi.** Định lý phát biểu cho $\mathbb R^n$ và không cho biết $\bar V$ bằng bao nhiêu; nó chỉ bảo đảm tồn tại, duy nhất và tốc độ hội tụ.
+::: proof Ý tưởng chứng minh Định lý 04.4
+Tính co cho $\lVert V_{j+1}-V_j\rVert_\infty\le\beta^j\lVert V_1-V_0\rVert_\infty$, nên tổng các bước nhảy từ $V_k$ trở đi không vượt quá $\beta^k\lVert V_1-V_0\rVert_\infty/(1-\beta)$. Do đó mỗi dãy số $V_k(s)$ là dãy Cauchy và có giới hạn $\bar V(s)$; giới hạn đó là điểm bất động vì $F$ co nên liên tục. Hai điểm bất động $X$, $Y$ thỏa $\lVert X-Y\rVert_\infty\le\beta\lVert X-Y\rVert_\infty$, nên trùng nhau. $\square$
 :::
 
-::: proof Chứng minh Định lý 04.5
-**Bước 1 (duy nhất).** Giả sử $FX=X$ và $FY=Y$. Khi đó $\lVert X-Y\rVert_\infty=\lVert FX-FY\rVert_\infty\le\beta\lVert X-Y\rVert_\infty$, nên $(1-\beta)\lVert X-Y\rVert_\infty\le0$. Vì $1-\beta>0$, ta có $\lVert X-Y\rVert_\infty=0$, tức $X=Y$.
+::: corollary Hệ quả 04.5 (Đánh giá chính sách lặp hội tụ)
+**Giả thiết.** MDP hữu hạn; chính sách $\pi$ trên trạng thái; $0\le\gamma<1$; $V_0\in\mathbb R^n$ bất kỳ và $V_{k+1}=T_\pi V_k$.
 
-**Bước 2 (dãy lặp có giới hạn).** Áp dụng tính co $j$ lần cho cặp $(V_1,V_0)$ được $\lVert V_{j+1}-V_j\rVert_\infty\le\beta^j\lVert V_1-V_0\rVert_\infty$. Với $l>k$,
-
+**Kết luận.** $v_\pi$ là nghiệm duy nhất của $V=T_\pi V$, và với mọi $k\ge0$,
 $$
-\begin{aligned}
-\lVert V_l-V_k\rVert_\infty
-&\le\sum_{j=k}^{l-1}\lVert V_{j+1}-V_j\rVert_\infty\\
-&\le\lVert V_1-V_0\rVert_\infty\sum_{j=k}^{l-1}\beta^j\\
-&\le\frac{\beta^k}{1-\beta}\lVert V_1-V_0\rVert_\infty.
-\end{aligned}
+\lVert V_k-v_\pi\rVert_\infty\le\gamma^k\lVert V_0-v_\pi\rVert_\infty .
+\tag{2.3}
 $$
-
-Ba bất đẳng thức lần lượt dùng bất đẳng thức tam giác, tính co áp dụng $j$ lần, và tổng cấp số nhân với $0\le\beta<1$.
-
-Vế phải tiến về $0$, nên với mỗi $s$, dãy số thực $V_k(s)$ là dãy Cauchy, do đó hội tụ; đặt $\bar V(s)=\lim_kV_k(s)$. Vì chỉ có $n$ trạng thái, $\lVert V_k-\bar V\rVert_\infty\to0$.
-
-**Bước 3 (giới hạn là điểm bất động).** Với mọi $k$,
-
-$$
-\begin{aligned}
-\lVert F\bar V-\bar V\rVert_\infty
-&\le\lVert F\bar V-FV_k\rVert_\infty+\lVert V_{k+1}-\bar V\rVert_\infty\\
-&\le\beta\lVert\bar V-V_k\rVert_\infty+\lVert V_{k+1}-\bar V\rVert_\infty.
-\end{aligned}
-$$
-
-Dòng đầu dùng bất đẳng thức tam giác và $FV_k=V_{k+1}$, dòng thứ hai dùng tính co.
-
-Vế phải tiến về $0$ theo Bước 2, còn vế trái không phụ thuộc $k$, nên $F\bar V=\bar V$. Cùng với Bước 1, ta có (a).
-
-**Bước 4 (tốc độ).** $\lVert V_k-\bar V\rVert_\infty=\lVert FV_{k-1}-F\bar V\rVert_\infty\le\beta\lVert V_{k-1}-\bar V\rVert_\infty$; lặp lại $k$ lần cho (b). $\square$
 :::
 
-Định lý 04.5 cần hai giả thiết, và mỗi giả thiết bị bỏ đều có phản ví dụ.
-
-- Bỏ $\beta<1$: ánh xạ $F(V)=V+1$ trên $\mathbb R$ thỏa bất đẳng thức với $\beta=1$ nhưng không có điểm bất động; ánh xạ $F(V)=V$ có vô số điểm bất động.
-- Bỏ một hệ số chung cho mọi cặp bảng: ánh xạ $F(V)=\sqrt{V^2+1}$ trên $\mathbb R$ thỏa $\lvert F(x)-F(y)\rvert=\lvert x-y\rvert\,\dfrac{\lvert x+y\rvert}{\sqrt{x^2+1}+\sqrt{y^2+1}}<\lvert x-y\rvert$ khi $x\ne y$, tức mọi khoảng cách giảm nghiêm ngặt, nhưng tỉ lệ giảm tiến về $1$ khi $x,y\to\infty$ nên không có $\beta<1$ chung. Ánh xạ này không có điểm bất động vì $F(V)>\lvert V\rvert\ge V$.
-
-Bước 1 và Bước 2 của chứng minh dùng $1-\beta>0$; Bước 2 còn dùng tính chất mọi dãy Cauchy số thực hội tụ và số trạng thái hữu hạn.
-
-Ghép Mệnh đề 04.4 với Định lý 04.5 được hệ quả sau về đánh giá chính sách; phần (c) dưới đây nhắc lại kết quả về hệ tuyến tính của Bài 03.
-
-::: corollary Hệ quả 04.6 (Nghiệm của bài toán đánh giá chính sách)
-**Giả thiết.** MDP hữu hạn với phần thưởng bị chặn; $0\le\gamma<1$; $\pi$ là chính sách Markov dừng.
-
-**Kết luận.**
-
-- (a) $v_\pi$ là nghiệm duy nhất trong $\mathbb R^n$ của phương trình $V=T_\pi V$.
-- (b) Với mọi $V_0\in\mathbb R^n$, các lượt quét đồng bộ $V_{k+1}=T_\pi V_k$ hội tụ về $v_\pi$ và $\lVert V_k-v_\pi\rVert_\infty\le\gamma^k\lVert V_0-v_\pi\rVert_\infty$.
-- (c) Đặt $P_\pi(s,s')=\sum_a\pi(a\mid s)\sum_rp(s',r\mid s,a)$ với $s,s'\in\mathcal S$ và $r_\pi(s)=\sum_a\pi(a\mid s)\sum_{s',r}p(s',r\mid s,a)\,r$. Ma trận $I-\gamma P_\pi$ khả nghịch và $v_\pi=(I-\gamma P_\pi)^{-1}r_\pi$.
-
-**Điều kiện áp dụng.** Mô hình $p$ được biết đầy đủ; chính sách giữ cố định trong suốt phép tính.
-
-**Phạm vi.** $P_\pi$ chỉ gồm trạng thái chưa kết thúc; tổng mỗi hàng có thể nhỏ hơn $1$.
+::: proof Chứng minh Hệ quả 04.5
+Theo Mệnh đề 04.3(b), $T_\pi$ là ánh xạ co với hệ số $\gamma$. Định lý 04.4 với $F=T_\pi$, $\beta=\gamma$ cho đúng một điểm bất động và (2.3); theo (2.2), điểm bất động đó là $v_\pi$. $\square$
 :::
 
-::: proof Chứng minh Hệ quả 04.6
-**Bước 1 ($v_\pi$ là điểm bất động).** Theo Mệnh đề 02.10(b), $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$, nên $v_\pi$ là một bảng số hữu hạn trong $\mathbb R^n$. Theo phương trình Bellman kỳ vọng (Định lý 03.5), $v_\pi=T_\pi v_\pi$.
+![Cột sai số thật khi đánh giá pi 1 từ bảng 0, k từ 0 đến 4: 7/2, 3/2, 3/4, 3/8, 3/16; đường đứt là chặn gamma mũ k nhân 7/2, nằm trên mọi cột.](img/lec-04/error-halving-deck.svg)
 
-**Bước 2 ((a) và (b)).** Theo Mệnh đề 04.4, $T_\pi$ là ánh xạ co với hệ số $\gamma<1$. Định lý 04.5(a) cho $T_\pi$ đúng một điểm bất động, và theo Bước 1 điểm đó là $v_\pi$. Định lý 04.5(b) với $F=T_\pi$, $\beta=\gamma$ cho (b).
+Mỗi cột của hình là một sai số thật của Ví dụ 04.2 và các lượt tiếp theo, mỗi điểm của đường là vế phải của (2.3) với $\lVert V_0-v_{\pi_1}\rVert_\infty=\tfrac72$. Mọi cột nằm dưới đường.
 
-**Bước 3 (dạng ma trận).** Tách (1.1) thành phần thưởng và phần tiếp nối; số hạng ứng với $s'=s_{\mathrm{term}}$ trong phần tiếp nối bằng $0$:
+<!-- note-topic-id: lec-04-topic-04 -->
+### 2.2 Phần dư và ngưỡng dừng
 
-$$
-(T_\pi V)(s)=r_\pi(s)+\gamma\sum_{s'\in\mathcal S}P_\pi(s,s')V(s'),
-$$
+Chặn (2.3) chứa $v_\pi$, chính đại lượng cần tính, nên không dùng được để quyết định khi nào dừng. Đại lượng tính được từ bảng đang có là mức thay đổi của bảng sau một lần áp dụng toán tử: ở Ví dụ 04.2, bảng thay đổi $2$ ở lượt thứ nhất và $\tfrac34$ ở lượt thứ hai.
 
-tức $T_\pi V=r_\pi+\gamma P_\pi V$.
+::: definition Định nghĩa 04.6 (Phần dư Bellman)
+**Giả thiết.** Như Định nghĩa 04.1.
 
-**Bước 4 (kết luận (c)).** Theo Định lý 03.10(a), $I-\gamma P_\pi$ khả nghịch khi $0\le\gamma<1$. Từ $v_\pi=r_\pi+\gamma P_\pi v_\pi$ (Bước 1 và Bước 3) ta được $(I-\gamma P_\pi)v_\pi=r_\pi$; nhân hai vế với $(I-\gamma P_\pi)^{-1}$ cho (c). $\square$
-:::
-
-Hệ quả 04.6 nói rằng $v_\pi$ tính được bằng hai con đường. Con đường thứ nhất giải một hệ tuyến tính $n$ ẩn; con đường thứ hai lặp toán tử $T_\pi$ từ một bảng bất kỳ. Từ $V_0=0$, dạng $T_\pi V=r_\pi+\gamma P_\pi V$ (Bước 3 của chứng minh) cho $V_k=\sum_{j=0}^{k-1}\gamma^j(P_\pi)^jr_\pi$, tổng riêng $k$ số hạng của chuỗi Neumann $v_\pi=\sum_{j\ge0}\gamma^j(P_\pi)^jr_\pi$ trong Định lý 03.10; trên mô hình hai trạng thái với $\pi_0$, $V_k(\mathrm s_0)=\sum_{j<k}0{,}9^j=10(1-0{,}9^k)$. Con đường thứ hai còn dùng được khi toán tử chứa phép lấy cực đại, tức khi không còn hệ tuyến tính để giải.
-
-::: example Ví dụ 04.5 (Giá trị chính xác của $\pi_0$ và sai số của các lượt quét)
-**Dữ kiện.** Mô hình hai trạng thái, $\gamma=0{,}9$, $\pi_0=(\mathrm a,\mathrm a)$: từ cả hai trạng thái, $\mathrm a$ dẫn về $\mathrm s_0$, với phần thưởng $1$ tại $\mathrm s_0$ và $2$ tại $\mathrm s_1$. Các lượt quét từ $V_0=(0,0)$ cho $V_1=(1,2)$, $V_2=(1{,}9;\,2{,}9)$ (Ví dụ 04.2).
-
-**Hệ tuyến tính.** Với $x=v_{\pi_0}(\mathrm s_0)$, $y=v_{\pi_0}(\mathrm s_1)$, phương trình $v_{\pi_0}=T_{\pi_0}v_{\pi_0}$ là
-
-$$
-\begin{aligned}
-x&=1+0{,}9x,\\
-y&=2+0{,}9x.
-\end{aligned}
-$$
-
-Phương trình thứ nhất chỉ chứa $x$ vì $\mathrm a$ đưa $\mathrm s_0$ về chính nó: $0{,}1x=1$, nên $x=10$. Thế vào phương trình thứ hai, ta được $y=2+9=11$. Vậy $v_{\pi_0}=(10,11)$, chính là bảng $U$ không đổi dưới $T_{\pi_0}$ trong Ví dụ 04.4.
-
-**Sai số của các lượt quét.** Quy nạp theo $k$ từ $V_0=(0,0)$ cho $V_k(\mathrm s_0)=10(1-0{,}9^k)$ và $V_k(\mathrm s_1)=2+0{,}9V_{k-1}(\mathrm s_0)=11-10\cdot0{,}9^k$ với $k\ge1$. Do đó, với mọi $k\ge1$,
-
-$$
-\lVert V_k-v_{\pi_0}\rVert_\infty=10\cdot0{,}9^k .
-$$
-
-**Đối chiếu với Hệ quả 04.6(b).** Chặn là $0{,}9^k\lVert V_0-v_{\pi_0}\rVert_\infty=11\cdot0{,}9^k$, lớn hơn sai số thật $10\cdot0{,}9^k$; chặn đúng nhưng không chặt trong ví dụ này.
-
-**Kiểm tra lại.** $k=2$: $10\cdot0{,}81=8{,}1$, khớp $10-1{,}9=8{,}1$ và $11-2{,}9=8{,}1$.
-:::
-
-Sau hai lượt quét, sai số vẫn là $8{,}1$; để sai số giảm mười lần cần $\lceil\ln10/\ln(1/\gamma)\rceil$ lượt quét, tức $22$ lượt khi $\gamma=0{,}9$ và $230$ lượt khi $\gamma=0{,}99$.
-
-Hai điều kiện của Hệ quả 04.6 có vai trò riêng.
-
-- Bỏ $\gamma<1$: với $\gamma=1$, lượt quét cho $V_k=(k,\,k+1)$ với $k\ge1$, tăng không giới hạn vì tác tử nhận phần thưởng $1$ mãi mãi tại $\mathrm s_0$. Mọi phần thưởng không âm và trong hai bước liên tiếp luôn có ít nhất một phần thưởng dương, nên mọi chính sách có lợi tức vô hạn và phép so sánh giá trị mất nghĩa. Toán tử $T_{\pi_0}$ không còn co: $T_{\pi_0}(V+c\mathbf 1)=T_{\pi_0}V+c\mathbf 1$ với $\mathbf 1$ là bảng bằng $1$ ở mọi trạng thái. Bỏ chiết khấu chỉ dùng được khi có giả thiết thay thế, chẳng hạn mọi chính sách tới trạng thái kết thúc với xác suất $1$.
-- Bỏ chính sách cố định: nếu $\pi$ thay đổi giữa các lượt quét, mỗi lượt quét áp dụng một toán tử khác, và Định lý 04.5 không còn nói gì về dãy thu được.
-
-**Trong thực hành.** Bảng $V$ là một mảng $n$ phần tử, cộng một phần tử bằng $0$ cho $s_{\mathrm{term}}$. Trong bài thực hành CartPole, $n=324$ ô, mô hình ước lượng là mảng cỡ $(2,324,325)$ với ba trục là hành động, ô hiện tại và ô kế tiếp kể cả $s_{\mathrm{term}}$, và Hệ quả 04.6(c) được thực hiện bằng một lời gọi giải hệ với chi phí $O(n^3)$. Tại nghiệm $v$ tìm được, $\lVert T_\pi v-v\rVert_\infty=2{,}1\cdot10^{-14}$, tức nghiệm thỏa (1.2) tới sai số làm tròn. Các bảo đảm của Hệ quả 04.6 thuộc về MDP 324 ô đã ước lượng, không thuộc về CartPole liên tục.
-
-<!-- note-topic-id: lec-04-part-08 -->
-### 1.4 Phần dư Bellman và thuật toán đánh giá chính sách
-
-Hệ quả 04.6(b) cho biết sai số giảm theo $\gamma^k$, nhưng chặn chứa $v_\pi$, chính đại lượng chưa biết. Trong Ví dụ 04.5, ta đo được sai số thật vì mô hình đủ nhỏ để giải hệ bằng tay. Để quyết định khi nào dừng các lượt quét, chúng ta cần một đại lượng tính được từ bảng hiện có. Đại lượng tự nhiên là mức thay đổi của bảng sau một lần áp dụng toán tử: trong Ví dụ 04.2, bảng thay đổi $2$ ở lượt quét thứ nhất và $0{,}9$ ở lượt quét thứ hai.
-
-::: definition Định nghĩa 04.7 (Phần dư Bellman đối với $T_\pi$)
-Cho MDP hữu hạn, $\gamma\in[0,1)$ và chính sách Markov dừng $\pi$. Phần dư Bellman (Bellman residual) của bảng $V\in\mathbb R^n$ đối với $T_\pi$ là
-
+**Định nghĩa.** **Phần dư Bellman** (Bellman residual) của bảng $V\in\mathbb R^n$ đối với $T_\pi$ là
 $$
 \Delta_\pi(V)=\lVert T_\pi V-V\rVert_\infty .
 $$
 :::
 
-Phần dư đo độ lệch của bảng $V$ khỏi phương trình $V=T_\pi V$; nó bằng $0$ khi và chỉ khi $V=v_\pi$ (Hệ quả 04.6(a)). Với lượt quét đồng bộ, $\Delta_\pi(V_k)=\lVert V_{k+1}-V_k\rVert_\infty$, tức mức thay đổi ở lượt quét kế tiếp. Phần dư khác sai số $\lVert V-v_\pi\rVert_\infty$; nhầm hai đại lượng dẫn tới dừng quá sớm khi $\gamma$ gần $1$.
+Phần dư bằng $0$ khi và chỉ khi $V=v_\pi$ (Hệ quả 04.5). Với lượt quét đồng bộ, $\Delta_\pi(V_k)=\lVert V_{k+1}-V_k\rVert_\infty$, mức thay đổi của lượt kế tiếp.
 
-::: example Ví dụ 04.6 (Phần dư và sai số thật của $V_1$)
-**Dữ kiện.** Mô hình hai trạng thái, $\gamma=0{,}9$, $\pi_0=(\mathrm a,\mathrm a)$; $V_1=(1,2)$, $T_{\pi_0}V_1=V_2=(1{,}9;\,2{,}9)$ (Ví dụ 04.2); $v_{\pi_0}=(10,11)$ (Ví dụ 04.5).
+::: corollary Hệ quả 04.7 (Chặn sai số theo phần dư)
+**Giả thiết.** Như Hệ quả 04.5; $V\in\mathbb R^n$ bất kỳ; sai số cho phép $\varepsilon>0$.
 
-**Phần dư.** $\Delta_{\pi_0}(V_1)=\max\{\lvert1{,}9-1\rvert,\ \lvert2{,}9-2\rvert\}=\max\{0{,}9;\ 0{,}9\}=0{,}9$.
+**Kết luận.** (a) $\lVert V-v_\pi\rVert_\infty\le\dfrac{\Delta_\pi(V)}{1-\gamma}$.
 
-**Sai số thật.** $\lVert V_1-v_{\pi_0}\rVert_\infty=\max\{\lvert1-10\rvert,\ \lvert2-11\rvert\}=9$.
+(b) $\lVert T_\pi V-v_\pi\rVert_\infty\le\dfrac{\gamma\,\Delta_\pi(V)}{1-\gamma}$.
 
-**Diễn giải.** Sai số thật bằng phần dư nhân $1/(1-\gamma)=10$; hệ quả sau chỉ ra rằng sai số không bao giờ vượt tích này.
-
-**Kiểm tra lại.** $0{,}9/(1-0{,}9)=9$, đúng bằng sai số thật.
+(c) Với **ngưỡng dừng** (threshold) $\eta=(1-\gamma)\varepsilon$, nếu $\Delta_\pi(V)\le\eta$ thì $\lVert V-v_\pi\rVert_\infty\le\varepsilon$.
 :::
 
-::: corollary Hệ quả 04.8 (Chặn sai số theo phần dư)
-**Giả thiết.** Như Hệ quả 04.6; $V\in\mathbb R^n$ là một bảng bất kỳ.
-
-**Kết luận.**
-
-- (a) $\lVert V-v_\pi\rVert_\infty\le\dfrac{\Delta_\pi(V)}{1-\gamma}$.
-- (b) $\lVert T_\pi V-v_\pi\rVert_\infty\le\dfrac{\gamma\,\Delta_\pi(V)}{1-\gamma}$.
-- (c) Với sai số cho phép $\kappa>0$, nếu $\Delta_\pi(V)\le\theta$ với $\theta=(1-\gamma)\kappa$ thì $\lVert V-v_\pi\rVert_\infty\le\kappa$.
-
-**Điều kiện áp dụng.** Phần dư phải được đo trên chính bảng được dùng làm kết quả; chặn (a) thuộc về $V$, chặn (b) thuộc về bảng mới $T_\pi V$.
-
-**Phạm vi.** Chặn chỉ cho cận trên; sai số thật có thể nhỏ hơn nhiều. Với $\gamma=1$ mẫu số bằng $0$ và kết luận mất nghĩa.
+::: proof Chứng minh Hệ quả 04.7
+Theo bất đẳng thức tam giác, $v_\pi=T_\pi v_\pi$ và Mệnh đề 04.3(b),
+$$
+\lVert V-v_\pi\rVert_\infty\le\lVert V-T_\pi V\rVert_\infty+\lVert T_\pi V-T_\pi v_\pi\rVert_\infty\le\Delta_\pi(V)+\gamma\lVert V-v_\pi\rVert_\infty .
+$$
+Chuyển $\gamma\lVert V-v_\pi\rVert_\infty$ sang vế trái rồi chia cho $1-\gamma>0$ cho (a). Phần (b) là $\lVert T_\pi V-T_\pi v_\pi\rVert_\infty\le\gamma\lVert V-v_\pi\rVert_\infty$ kết hợp với (a). Phần (c) thế $\Delta_\pi(V)\le(1-\gamma)\varepsilon$ vào (a). $\square$
 :::
 
-::: proof Chứng minh Hệ quả 04.8
-**Bước 1 (tách sai số).** Vì $v_\pi=T_\pi v_\pi$ (Hệ quả 04.6(a)),
+Trên xe đua với $\pi_1$, $\Delta_{\pi_1}(V_0)=\lVert(2;1)-(0;0)\rVert_\infty=2$, nên (a) cho $\lVert V_0-v_{\pi_1}\rVert_\infty\le\tfrac2{1/2}=4$, và sai số thật là $\tfrac72\le4$. Ở $V_1$, $\Delta_{\pi_1}(V_1)=\tfrac34$ cho chặn $\tfrac32$, đúng bằng sai số thật. Với mọi $\gamma$, khi $V-v_\pi$ là hằng và $\pi$ không bao giờ kết thúc, (a) đạt dấu bằng, nên thừa số $\tfrac1{1-\gamma}$ không giảm được.
+
+**Câu hỏi.** Một lượt quét làm bảng thay đổi không quá $0{,}03$, với $\gamma=0{,}9$. Sai số của bảng có nhỏ hơn $0{,}03$ không?
+
+Hệ quả 04.7(a) chỉ bảo đảm sai số không vượt quá $0{,}03/(1-0{,}9)=0{,}3$, gấp mười lần phần dư. Trên xe đua với $\pi_1$, $\gamma=0{,}9$ và $V_0=0$, phần dư lần đầu không vượt quá $10^{-3}$ ở $k=70$, nhưng sai số thật của $V_{70}$ là khoảng $0{,}0094$, gấp $9{,}4$ lần mức $10^{-3}$. Ngưỡng $\eta=(1-\gamma)\varepsilon$ của (c) bảo đảm sai số không vượt quá $\varepsilon$; với $\gamma=0{,}9$, ngưỡng đó nhỏ hơn $\varepsilon$ mười lần.
+
+
+### 2.3 Thuật toán, chạy tay và cài đặt
+
+Đánh giá chính sách lặp (iterative policy evaluation) ghép phép quét của Định nghĩa 04.1, bảo đảm hội tụ của Hệ quả 04.5 và phép kiểm dừng của Hệ quả 04.7(c). Khác Thuật toán 03.11, nó không giải hệ: mỗi lượt tốn $O(n^2m)$ phép tính thay cho $\tfrac23n^3$, nhưng cần nhiều lượt.
+
+::: algorithm Thuật toán 04.8 (Đánh giá chính sách lặp, ĐÁNH-GIÁ-LẶP)
+**Đầu vào.** MDP hữu hạn với hàm động lực $p$; chính sách $\pi$ trên trạng thái; $0\le\gamma<1$; ngưỡng $\eta>0$, chọn $\eta=(1-\gamma)\varepsilon$ cho sai số cho phép $\varepsilon$; ngân sách (budget) $K$ lượt quét.
+
+**Đầu ra.** Bảng $V$, phần dư $\Delta=\Delta_\pi(V)$ đo trên chính bảng đó, số lượt $k$ và một nhãn dừng.
+
+`ĐÁNH-GIÁ-LẶP`$(p,\pi,\gamma,\eta,K)$
+1. $V\leftarrow0\in\mathbb R^n$; $k\leftarrow0$.
+2. **Quét:** $W\leftarrow$ `QUÉT-ĐỒNG-BỘ`$(p,\pi,\gamma,V)$.
+3. **Đo phần dư:** $\Delta\leftarrow\lVert W-V\rVert_\infty$.
+4. **Kiểm dừng:** nếu $\Delta\le\eta$, trả $(V,\Delta,k)$ với nhãn "đạt ngưỡng"; nếu $k=K$, trả $(V,\Delta,k)$ với nhãn "hết ngân sách, chưa đạt ngưỡng".
+5. **Nhận bảng:** $V\leftarrow W$; $k\leftarrow k+1$; quay lại dòng 2.
+
+`QUÉT-ĐỒNG-BỘ`$(p,\pi,\gamma,V)$
+1. Với mỗi $s\in\mathcal S$, giữ $V$ cố định: $W(s)\leftarrow\sum_a\pi(a\mid s)\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma V(s')\bigr]$, với $V(s')=0$ khi $s'$ kết thúc.
+2. Trả $W$.
+
+**Chi phí mỗi lượt.** $O(n^2m)$ phép tính với mô hình đặc; bộ nhớ cho hai bảng $V$, $W$.
+:::
+
+Bảng trả về là $V$, bảng đã được đo phần dư, nên Hệ quả 04.7(a) áp dụng cho nó. Với nhãn "đạt ngưỡng", Hệ quả 04.7(c) cho $\lVert V-v_\pi\rVert_\infty\le\varepsilon$. Với nhãn "hết ngân sách, chưa đạt ngưỡng", bảng trả về vẫn có chặn $\Delta/(1-\gamma)$, nhưng chặn đó lớn hơn $\varepsilon$.
+
+::: example Ví dụ 04.4 (ĐÁNH-GIÁ-LẶP cho $\pi_1$)
+**Dữ kiện.** Xe đua, $\gamma=\tfrac12$; $\pi_1$ lái nhanh ở Mát, chậm ở Nóng, nên $T_{\pi_1}V=(2+\tfrac12\nu;\,1+\tfrac12\nu)$ với $\nu=\tfrac12V(\mathrm M)+\tfrac12V(\mathrm N)$; $v_{\pi_1}=(\tfrac72;\tfrac52)$. Sai số cho phép $\varepsilon=0{,}01$, nên $\eta=(1-\tfrac12)\cdot0{,}01=0{,}005$; ngân sách $K=100$.
+
+**Vết chạy.** Mỗi hàng là một lần qua dòng 2–4; cột $W$ là kết quả của **quét**, cột $\Delta$ của **đo phần dư**, cột "chặn" là $\Delta/(1-\gamma)=2\Delta$ của Hệ quả 04.7(a).
+
+| $k$ | $V$ | $W$ | $\Delta$ | chặn $2\Delta$ | sai số thật $\lVert V-v_{\pi_1}\rVert_\infty$ |
+|---:|---|---|---:|---:|---:|
+| $0$ | $(0;0)$ | $(2;1)$ | $2$ | $4$ | $\tfrac72$ |
+| $1$ | $(2;1)$ | $(\tfrac{11}4;\tfrac74)$ | $\tfrac34$ | $\tfrac32$ | $\tfrac32$ |
+| $2$ | $(\tfrac{11}4;\tfrac74)$ | $(\tfrac{25}8;\tfrac{17}8)$ | $\tfrac38$ | $\tfrac34$ | $\tfrac34$ |
+| $3$ | $(\tfrac{25}8;\tfrac{17}8)$ | $(\tfrac{53}{16};\tfrac{37}{16})$ | $\tfrac3{16}$ | $\tfrac38$ | $\tfrac38$ |
+
+**Từ hàng thứ hai.** Hai hàng của $P_{\pi_1}$ đều là $(\tfrac12,\tfrac12)$, nên $W-V$ bằng $\tfrac12$ nhân trung bình hai thành phần của hiệu ở hàng trước, ở cả hai trạng thái. Từ $k=1$, $W-V$ có hai thành phần bằng nhau và $\Delta$ giảm một nửa mỗi hàng: $\Delta=\tfrac3{2^{k+1}}$.
+
+**Kiểm dừng.** $\Delta\le0{,}005$ khi $2^{k+1}\ge600$, lần đầu tại $k=9$ với $\Delta=\tfrac3{1024}\approx0{,}00293$. Thuật toán trả $V_9$ với nhãn "đạt ngưỡng"; sai số thật là $\tfrac3{512}\approx0{,}00586\le0{,}01$.
+
+**Diễn giải.** Sai số thật của $V_8$ là $\tfrac3{256}\approx0{,}0117>0{,}01$, nên ngưỡng $\eta$ không làm thuật toán chạy thừa lượt nào trên ví dụ này.
+:::
+
+Ba hàm dưới đây cài đặt Thuật toán 04.8 với `numpy`, theo quy ước mảng của notebook thực hành; `bellman_pi` và `policy_evaluation` trùng tên hàm trong notebook. Hàm động lực lưu thành hai mảng: `P[a, s, s2]` là $p(s_2\mid s,a)$, cỡ $(\lvert\mathcal A\rvert,n,n+1)$, với cột cuối cho trạng thái kết thúc; `R[a, s]` là $r(s,a)$, cỡ $(\lvert\mathcal A\rvert,n)$. Chính sách tất định là mảng `pi[s]` chứa chỉ số hành động; chính sách ngẫu nhiên là ma trận `pi[s, a]` chứa $\pi(a\mid s)$.
+
+```python fold
+import numpy as np
+
+
+def bellman_pi(V, pi, P, R, gamma):
+    """Một lượt quét đồng bộ: trả T_pi V theo (2.1), dạng r_pi + gamma P_pi V."""
+    n = P.shape[1]
+    V_plus = np.r_[V, 0.0]                      # V(s_term) = 0, cỡ (n+1,)
+    if pi.ndim == 1:                            # chính sách tất định: pi[s] là hành động
+        states = np.arange(n)
+        P_pi, r_pi = P[pi, states], R[pi, states]          # (n, n+1), (n,)
+    else:                                       # chính sách ngẫu nhiên: pi[s, a]
+        P_pi = np.einsum("sa,ast->st", pi, P)
+        r_pi = np.einsum("sa,as->s", pi, R)
+    return r_pi + gamma * P_pi @ V_plus
+```
+
+```python fold
+def residual(V, pi, P, R, gamma):
+    """Phần dư Bellman Delta_pi(V) = ||T_pi V - V||_inf (Định nghĩa 04.6)."""
+    return np.abs(bellman_pi(V, pi, P, R, gamma) - V).max()
+```
+
+```python fold
+def policy_evaluation(pi, P, R, gamma, eta, K):
+    """ĐÁNH-GIÁ-LẶP (Thuật toán 04.8): trả (V, Delta, k, nhãn dừng)."""
+    V, k = np.zeros(P.shape[1]), 0
+    while True:
+        W = bellman_pi(V, pi, P, R, gamma)      # quét
+        delta = np.abs(W - V).max()             # đo phần dư: Delta_pi(V)
+        if delta <= eta:                        # kiểm dừng
+            return V, delta, k, "đạt ngưỡng"
+        if k == K:
+            return V, delta, k, "hết ngân sách, chưa đạt ngưỡng"
+        V, k = W, k + 1                         # nhận bảng
+```
+
+Xe đua với thứ tự trạng thái $(\mathrm M,\mathrm N)$, hành động $0$ là chậm, $1$ là nhanh:
+
+```python
+P = np.zeros((2, 2, 3))                 # cột 2 là Quá nhiệt
+P[0, 0, 0] = 1.0                        # (M, chậm) -> M
+P[1, 0, 0] = P[1, 0, 1] = 0.5           # (M, nhanh) -> M hoặc N
+P[0, 1, 0] = P[0, 1, 1] = 0.5           # (N, chậm) -> M hoặc N
+P[1, 1, 2] = 1.0                        # (N, nhanh) -> Quá nhiệt
+R = np.array([[1.0, 1.0], [2.0, -10.0]])
+pi1 = np.array([1, 0])                  # nhanh ở M, chậm ở N
+V, delta, k, nhan = policy_evaluation(pi1, P, R, 0.5, eta=0.005, K=100)
+```
+
+Lời gọi cuối trả `k = 9`, `V = [3.4941, 2.4941]`, `delta = 0.00293` và nhãn `"đạt ngưỡng"`, như Ví dụ 04.4. Phép so `delta <= eta` dùng số thực dấu phẩy động. Trên xe đua, ngay cả $\eta=10^{-15}$ vẫn đạt ngưỡng ở $k=51$; khi ngưỡng ở cỡ sai số làm tròn của các giá trị trong bảng, phần dư có thể không xuống dưới ngưỡng, và ngân sách $K$ bảo đảm thuật toán dừng.
+
+### 2.4 Chi phí và số lượt quét
+
+::: remark Nhận xét 04.9 (Chi phí một lượt và số lượt quét)
+- **Một lượt.** Dòng 1 của `QUÉT-ĐỒNG-BỘ` duyệt mọi bộ $(s,a,s')$: $O(n^2m)$ phép tính với mô hình đặc, $O(nmd)$ khi mỗi cặp $(s,a)$ có tối đa $d$ trạng thái kế với xác suất dương. Phép giải hệ của Thuật toán 03.11 tốn khoảng $\tfrac23n^3$.
+- **Số lượt.** Theo Mệnh đề 04.3(b), $\Delta_\pi(V_k)=\lVert T_\pi V_k-T_\pi V_{k-1}\rVert_\infty\le\gamma\Delta_\pi(V_{k-1})$, nên $\Delta_\pi(V_k)\le\gamma^k\Delta_\pi(V_0)$. Phép kiểm dừng $\Delta_\pi(V_k)\le(1-\gamma)\varepsilon$ chắc chắn thỏa khi
+$$
+k\ge\frac{\log\bigl(\Delta_\pi(V_0)/((1-\gamma)\varepsilon)\bigr)}{\log(1/\gamma)} .
+$$
+Khi $\gamma$ gần $1$, $\log(1/\gamma)\approx1-\gamma$, nên số lượt tăng như $\tfrac1{1-\gamma}$.
+:::
+
+::: example Ví dụ 04.5 (Số lượt quét theo hệ số chiết khấu)
+**Dữ kiện.** Xe đua, $\pi_1$, $V_0=0$, $\Delta_{\pi_1}(V_0)=2$, sai số cho phép $\varepsilon=0{,}01$.
+
+**$\gamma=\tfrac12$.** Chặn của Nhận xét 04.9 là $\log(2/0{,}005)/\log2\approx8{,}64$, nên đủ $9$ lượt; Ví dụ 04.4 dừng đúng ở $k=9$.
+
+**$\gamma=0{,}9$.** $v_{\pi_1}=(15{,}5;14{,}5)$ (Ví dụ 03.10). Chặn là $\log(2/0{,}001)/\log(1/0{,}9)\approx72{,}1$, tức $73$ lượt; thuật toán dừng ở $k=70$ với sai số thật $0{,}0094$.
+
+**Diễn giải.** Khi $\gamma$ tăng từ $\tfrac12$ lên $0{,}9$, số lượt tăng gần tám lần, còn chi phí mỗi lượt giữ nguyên.
+:::
+
+![Cột số lượt quét đồng bộ để đánh giá pi 1 tới sai số không vượt 0,01, theo gamma từ 0,5 đến 0,95; cột tăng nhanh khi gamma gần 1, hai cột 9 lượt ở gamma 0,5 và 70 lượt ở gamma 0,9 được tô màu.](img/lec-04/sweeps-vs-gamma-deck.svg)
+
+Hai cột tô màu của hình là hai kết quả của Ví dụ 04.5. Chiều cao tăng nhanh khi $\gamma$ gần $1$, theo thừa số $\tfrac1{\log(1/\gamma)}$ của Nhận xét 04.9, khoảng $1{,}4$ với $\gamma=\tfrac12$ và $9{,}5$ với $\gamma=0{,}9$.
+
+**Trong thực hành.** Trong notebook thực hành, bảng $V$ là một mảng $324$ phần tử cho các ô của CartPole rời rạc hóa, và mô hình $P$ cỡ $(2,324,325)$ được ước lượng từ mẫu. Với $\gamma=0{,}99$, $\varepsilon=0{,}01$ và $\eta=10^{-4}$, `policy_evaluation` đánh giá chính sách theo dấu góc (đẩy phải khi $\theta\ge0$, đẩy trái khi $\theta<0$) và dừng sau $218$ lượt với chặn $9{,}605\cdot10^{-3}$ và sai số thật $2{,}197\cdot10^{-3}$ so với nghiệm của hệ (một lần chạy đã nhúng trong notebook, mục 6.3). Với $K=100$, thuật toán trả nhãn "hết ngân sách, chưa đạt ngưỡng", chặn $1{,}845$ và sai số thật $0{,}4248$.
+
+
+**Câu hỏi tự kiểm tra.**
+
+1. Trong chứng minh Mệnh đề 04.3(b), bước nào dùng việc mọi tổng hàng của $P_\pi$ không vượt quá $1$? Với ma trận $P=\begin{pmatrix}1&1\\0&0\end{pmatrix}$, bất đẳng thức của bước đó còn đúng không?
+2. Chạy hai lượt quét đồng bộ của luôn chậm trên xe đua, $\gamma=\tfrac12$, từ $V_0=(0;0)$. Dùng Hệ quả 04.7(a) để chặn sai số của $V_1$, rồi so với sai số thật, biết $v_{\pi_{\mathrm{ch}}}=(2;2)$.
+3. Thuật toán 04.8 trả $V$ thay cho $W$. Nếu trả $W$, chặn nào của Hệ quả 04.7 áp dụng, và với $\gamma=\tfrac12$ chặn đó lớn hay nhỏ hơn chặn của $V$?
+
+::: solution Lời giải câu hỏi tự kiểm tra
+1. Bước $\lVert P_\pi x\rVert_\infty\le\lVert x\rVert_\infty$: thành phần $i$ của $P_\pi x$ không vượt quá $\lVert x\rVert_\infty\sum_j(P_\pi)_{ij}\le\lVert x\rVert_\infty$. Với $P$ đã cho và $x=(1;1)$, $Px=(2;0)$, $\lVert Px\rVert_\infty=2>1$: bất đẳng thức hỏng vì tổng hàng đầu bằng $2$.
+2. Dưới luôn chậm, $(TV)(\mathrm M)=1+\tfrac12V(\mathrm M)$ và $(TV)(\mathrm N)=1+\tfrac12\bigl(\tfrac12V(\mathrm M)+\tfrac12V(\mathrm N)\bigr)$. Ta được $V_1=(1;1)$, $V_2=(\tfrac32;\tfrac32)$. $\Delta(V_1)=\tfrac12$, nên chặn là $\tfrac{1/2}{1/2}=1$; sai số thật $\lVert(1;1)-(2;2)\rVert_\infty=1$, bằng chặn.
+3. Hệ quả 04.7(b): $\lVert W-v_\pi\rVert_\infty\le\gamma\Delta/(1-\gamma)$. Với $\gamma=\tfrac12$, chặn là $\Delta$, nhỏ hơn chặn $2\Delta$ của $V$ một nửa; muốn dùng chặn (b), thuật toán phải ghi rõ bảng trả về là $W$.
+:::
+
+Mỗi lượt quét đồng bộ giữ hai bảng và tính bảng mới hoàn toàn từ bảng cũ: ở lượt thứ nhất của Ví dụ 04.2, phép tính ở Nóng vẫn đọc $V_0(\mathrm M)=0$ dù $V_1(\mathrm M)=2$ đã có.
+
+<!-- note-topic-id: lec-04-topic-05 -->
+## 3. Cập nhật tại chỗ và thứ tự quét
+
+Nếu chỉ giữ một bảng và ghi đè ngay, chúng ta cần biết phép lặp còn hội tụ về $v_\pi$ không. Chúng ta cũng cần biết thứ tự đi qua các trạng thái ảnh hưởng tốc độ đến mức nào.
+
+### 3.1 Dùng ngay giá trị vừa tính
+
+Nếu ở lượt thứ nhất của Ví dụ 04.2, Nóng đọc giá trị mới $V_1(\mathrm M)=2$ thay cho $V_0(\mathrm M)=0$, ta được
 
 $$
+V(\mathrm N)\leftarrow1+\tfrac12\bigl(\tfrac12\cdot2+\tfrac12\cdot0\bigr)=\tfrac32
+$$
+thay cho $1$, gần $v_{\pi_1}(\mathrm N)=\tfrac52$ hơn. **Cập nhật tại chỗ** (in-place update) ghi đè từng thành phần vào một bảng duy nhất theo một **thứ tự quét** (sweep order) cố định; mỗi trạng thái đọc giá trị mới của các trạng thái đứng trước nó trong lượt và giá trị cũ của các trạng thái đứng sau.
+
+![Hai khung cho lượt quét đầu của pi 1 từ bảng 0. Đồng bộ: hai mảng, ô Nóng của mảng mới đọc giá trị cũ của Mát, cho 1. Tại chỗ: một mảng, ô Mát được ghi 2 trước, rồi ô Nóng đọc giá trị mới đó theo mũi tên tô màu, cho 3/2.](img/lec-04/two-arrays-vs-one-deck.svg)
+
+Mũi tên tô màu của hình là chỗ khác duy nhất giữa hai cách quét: phép tính ở Nóng đọc ô Mát vừa ghi. Thuật toán sau chỉ thay hàm quét của Thuật toán 04.8; dòng kiểm dừng giữ nguyên.
+
+::: algorithm Thuật toán 04.10 (Đánh giá chính sách tại chỗ, ĐÁNH-GIÁ-TẠI-CHỖ)
+**Đầu vào.** Như Thuật toán 04.8, thêm một thứ tự quét $s_{(1)},\dots,s_{(n)}$ của mọi trạng thái không kết thúc.
+
+**Đầu ra.** Bảng $V$, mức thay đổi lớn nhất $\Delta$ của lượt cuối, số lượt $k$ và một nhãn dừng.
+
+`ĐÁNH-GIÁ-TẠI-CHỖ`$(p,\pi,\gamma,\eta,K)$
+1. $V\leftarrow0\in\mathbb R^n$; $k\leftarrow0$.
+2. **Quét:** $(V,\Delta)\leftarrow$ `QUÉT-TẠI-CHỖ`$(p,\pi,\gamma,V)$; $k\leftarrow k+1$.
+3. **Kiểm dừng:** nếu $\Delta\le\eta$, trả $(V,\Delta,k)$ với nhãn "đạt ngưỡng"; nếu $k=K$, trả $(V,\Delta,k)$ với nhãn "hết ngân sách, chưa đạt ngưỡng"; nếu không, quay lại dòng 2.
+
+`QUÉT-TẠI-CHỖ`$(p,\pi,\gamma,V)$
+1. $\Delta\leftarrow0$.
+2. Với $i=1,\dots,n$, $s=s_{(i)}$: $x\leftarrow\sum_a\pi(a\mid s)\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma V(s')\bigr]$, đọc $V$ hiện thời; $\Delta\leftarrow\max\{\Delta,\lvert x-V(s)\rvert\}$; $V(s)\leftarrow x$.
+3. Trả $(V,\Delta)$.
+
+**Chi phí mỗi lượt.** Như Thuật toán 04.8; bộ nhớ cho một bảng.
+:::
+
+Ở dòng 3, $\Delta$ so bảng cuối lượt với bảng đầu lượt, và bảng trả về là bảng cuối lượt.
+
+::: example Ví dụ 04.6 (Đánh giá tại chỗ $\pi_1$ theo hai thứ tự)
+**Dữ kiện.** Xe đua, $\gamma=\tfrac12$, $\pi_1$, $V_0=(0;0)$, $v_{\pi_1}=(\tfrac72;\tfrac52)$. Cả hai trạng thái dùng $\nu=\tfrac12V(\mathrm M)+\tfrac12V(\mathrm N)$ của bảng hiện thời: $V(\mathrm M)\leftarrow2+\tfrac12\nu$, $V(\mathrm N)\leftarrow1+\tfrac12\nu$.
+
+**Mát trước Nóng, lượt 1.**
+$$
 \begin{aligned}
-\lVert V-v_\pi\rVert_\infty
-&\le\lVert V-T_\pi V\rVert_\infty+\lVert T_\pi V-T_\pi v_\pi\rVert_\infty\\
-&\le\Delta_\pi(V)+\gamma\lVert V-v_\pi\rVert_\infty.
+V(\mathrm M)&\leftarrow2+\tfrac12\bigl(\tfrac12\cdot0+\tfrac12\cdot0\bigr)=2,\\
+V(\mathrm N)&\leftarrow1+\tfrac12\bigl(\tfrac12\cdot2+\tfrac12\cdot0\bigr)=\tfrac32.
 \end{aligned}
 $$
 
-Dòng đầu dùng bất đẳng thức tam giác, dòng thứ hai dùng Định nghĩa 04.7 và Mệnh đề 04.4.
-
-**Bước 2 (chuyển vế).** Chuyển $\gamma\lVert V-v_\pi\rVert_\infty$ sang vế trái được $(1-\gamma)\lVert V-v_\pi\rVert_\infty\le\Delta_\pi(V)$; chia cho $1-\gamma>0$ cho (a).
-
-**Bước 3 (bảng mới).** $\lVert T_\pi V-v_\pi\rVert_\infty=\lVert T_\pi V-T_\pi v_\pi\rVert_\infty\le\gamma\lVert V-v_\pi\rVert_\infty$ theo Mệnh đề 04.4; thay (a) vào cho (b).
-
-**Bước 4 (ngưỡng).** Nếu $\Delta_\pi(V)\le(1-\gamma)\kappa$ thì theo (a), $\lVert V-v_\pi\rVert_\infty\le(1-\gamma)\kappa/(1-\gamma)=\kappa$. $\square$
-:::
-
-Hệ quả 04.8 đổi câu hỏi "bảng còn cách nghiệm bao xa" thành phép đo "bảng còn thay đổi bao nhiêu", với cái giá là thừa số $1/(1-\gamma)$: bằng $10$ khi $\gamma=0{,}9$ và $100$ khi $\gamma=0{,}99$. Ví dụ 04.6 cho thấy chặn (a) có thể đạt dấu bằng, nên không có thừa số nhỏ hơn $1/(1-\gamma)$ đúng cho mọi bài toán.
-
-Đến đây chúng ta có đủ thành phần cho một thuật toán: quy tắc cập nhật (Định nghĩa 04.1), bảo đảm hội tụ (Hệ quả 04.6) và đại lượng dừng có chặn sai số (Hệ quả 04.8). Khi chạy thuật toán dưới đây trên mô hình hai trạng thái, hai lần lặp đầu cho các bảng của Ví dụ 04.2, và phép kiểm dừng tại $k=1$ là phép tính của Ví dụ 04.6.
-
-::: algorithm Thuật toán 04.9 (Đánh giá chính sách đồng bộ có ngưỡng)
-**Đầu vào.** Mô hình $p(s',r\mid s,a)$ của MDP hữu hạn; chính sách Markov dừng $\pi$; hệ số $\gamma\in[0,1)$.
-
-**Đầu ra.** Bảng $V$, phần dư $\Delta_\pi(V)$ đo trên chính bảng đó, và nhãn "đạt ngưỡng" hoặc "hết ngân sách".
-
-**Giả thiết.** Mô hình được biết đầy đủ; $\pi$ giữ cố định suốt thuật toán.
-
-**Tham số.** Ngưỡng $\theta>0$, chọn $\theta=(1-\gamma)\kappa$ cho sai số cho phép $\kappa$; ngân sách $K\ge0$ là số lần nhận bảng mới tối đa.
-
-**Khởi tạo.** $V(s)=0$ với mọi $s\in\mathcal S$; $V(s_{\mathrm{term}})=0$; bộ đếm $k=0$.
-
-1. Giữ $V$ cố định, tính bảng tạm $W=T_\pi V$ theo (1.1) cho mọi $s\in\mathcal S$.
-2. Đặt $\Delta=\lVert W-V\rVert_\infty$; đây là $\Delta_\pi(V)$.
-3. Nếu $\Delta\le\theta$, trả $(V,\Delta)$ với nhãn "đạt ngưỡng".
-4. Nếu $k=K$, trả $(V,\Delta)$ với nhãn "hết ngân sách".
-5. Gán $V\leftarrow W$, $k\leftarrow k+1$, quay lại bước 1.
-
-**Điều kiện dừng.** Bước 3 hoặc bước 4; với $\gamma<1$, $\Delta_\pi(V_k)=\lVert T_\pi V_k-T_\pi V_{k-1}\rVert_\infty\le\gamma^k\Delta_\pi(V_0)$ theo Mệnh đề 04.4, nên bước 3 xảy ra sau hữu hạn lần lặp khi $K$ đủ lớn.
-
-**Chi phí mỗi bước.** Bước 1 duyệt mọi bộ $(s,a,s')$ có xác suất dương; với mô hình đặc lưu sẵn xác suất chuyển biên $p(s'\mid s,a)=\sum_rp(s',r\mid s,a)$ và thưởng kỳ vọng một bước $r(s,a)$, chi phí là $O(n^2m)$ phép tính, với $m$ là số hành động tối đa tại một trạng thái, và $O(n)$ bộ nhớ cho hai bảng $V$, $W$. Bước 2 tốn $O(n)$.
-:::
-
-Thuật toán trả $V$, bảng đã được đo phần dư, chứ không trả $W$. Như vậy chặn của Hệ quả 04.8(a) áp dụng đúng cho bảng trả về; nếu muốn trả $W$, chặn tương ứng là Hệ quả 04.8(b).
-
-::: example Ví dụ 04.7 (Chạy Thuật toán 04.9 tới ngưỡng trên mô hình hai trạng thái)
-**Dữ kiện.** Mô hình hai trạng thái, $\gamma=0{,}9$, $\pi_0=(\mathrm a,\mathrm a)$; từ $V_0=(0,0)$, lượt quét đồng bộ cho $V_k=\bigl(10(1-0{,}9^k),\ 11-10\cdot0{,}9^k\bigr)$ với $k\ge1$ (Ví dụ 04.5); $v_{\pi_0}=(10,11)$. Sai số cho phép $\kappa=0{,}1$; ngân sách $K=1000$.
-
-**Ngưỡng.** $\theta=(1-0{,}9)\cdot0{,}1=0{,}01$.
-
-**Phần dư theo $k$.** Với $k\ge1$, cả hai thành phần của $V_{k+1}-V_k$ bằng $10\cdot0{,}9^k(1-0{,}9)=0{,}9^k$, nên $\Delta_{\pi_0}(V_k)=0{,}9^k$; riêng $\Delta_{\pi_0}(V_0)=\lVert(1,2)\rVert_\infty=2$.
-
-**Thời điểm dừng.** $0{,}9^{43}\approx0{,}0108>0{,}01$ và $0{,}9^{44}\approx0{,}0097\le0{,}01$. Thuật toán dừng ở $k=44$ với nhãn "đạt ngưỡng" và trả $V_{44}$.
-
-**Kiểm tra lại.** Chặn của Hệ quả 04.8(a) là $0{,}9^{44}/0{,}1\approx0{,}097$, bằng sai số thật $10\cdot0{,}9^{44}$ và không vượt $\kappa=0{,}1$.
-:::
-
-::: remark Nhận xét 04.10 (Những điều Thuật toán 04.9 không làm)
-- Thuật toán không cập nhật tại chỗ: bảng đọc giữ cố định suốt lượt quét.
-- Bước 1 dùng kỳ vọng đầy đủ theo $p$, nên không thực hiện được khi chỉ có bộ mô phỏng (simulator) sinh từng chuyển.
-- Nhãn "hết ngân sách" chỉ báo rằng phép tính đã dừng; sai số của bảng trả về chỉ được chặn bởi $\Delta/(1-\gamma)$.
-:::
-
-**Trong thực hành.** Bảng $V$ và bảng tạm $W$ là hai mảng cỡ $(n,)$; nhãn dừng được trả cùng bảng. Trong bài thực hành CartPole với $\gamma=0{,}99$ và $\kappa=0{,}01$, ngưỡng là $\theta=10^{-4}$. Với $K=10\,000$, thuật toán dừng sau $218$ lần nhận bảng với nhãn "đạt ngưỡng", chặn $9{,}605\cdot10^{-3}$ và sai số thật $2{,}197\cdot10^{-3}$; với $K=100$, nhãn là "hết ngân sách", chặn $1{,}845$ và sai số thật $0{,}4248$, lớn hơn $\kappa$. Cả hai lần chạy đều thỏa Hệ quả 04.8(a).
-
-::: exercise Bài tập 04.1 (Lượt quét thứ ba và chặn sai số)
-Cho mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$. Chính sách $\pi_0=(\mathrm a,\mathrm a)$ và bảng $V_2=(1{,}9;\,2{,}9)$.
-
-(a) Tính bảng đồng bộ $V_3=T_{\pi_0}V_2$.
-
-(b) Tính $\Delta_{\pi_0}(V_2)$ và chặn sai số của $V_2$ theo Hệ quả 04.8(a).
-
-(c) Biết $v_{\pi_0}=(10,11)$, so chặn ở (b) với sai số thật của $V_2$, và giải thích vì sao $V_3$ chưa phải $v_{\pi_0}$.
-:::
-
-::: hint
-Theo $\pi_0$, cả hai trạng thái chọn $\mathrm a$ và $\mathrm a$ dẫn về $\mathrm s_0$; cả hai ô của $V_3$ đọc $V_2(\mathrm s_0)$. Phần dư của $V_2$ là $\lVert V_3-V_2\rVert_\infty$.
-:::
-
-::: solution
-**(a)** $V_3(\mathrm s_0)=1+0{,}9\cdot1{,}9=2{,}71$ và $V_3(\mathrm s_1)=2+0{,}9\cdot1{,}9=3{,}71$, nên $V_3=(2{,}71;\,3{,}71)$.
-
-**(b)** $V_3-V_2=(0{,}81;\,0{,}81)$, nên $\Delta_{\pi_0}(V_2)=0{,}81$. Chặn sai số là $0{,}81/(1-0{,}9)=8{,}1$.
-
-**(c)** Sai số thật là $\max\{10-1{,}9;\ 11-2{,}9\}=8{,}1$, đúng bằng chặn. Bảng $V_3$ còn phần dư $\Delta_{\pi_0}(V_3)=0{,}9^3=0{,}729>0$, nên $V_3$ chưa thỏa $V=T_{\pi_0}V$; theo Hệ quả 04.6(a), chỉ $v_{\pi_0}$ thỏa phương trình đó.
-
-**Kiểm tra lại.** Theo Ví dụ 04.5, $\lVert V_2-v_{\pi_0}\rVert_\infty=10\cdot0{,}9^2=8{,}1$.
-:::
-
-Với mô hình đã biết và $\gamma<1$, các lượt quét đồng bộ $V_{k+1}=T_\pi V_k$ hội tụ về $v_\pi$ với tốc độ $\gamma^k$ vì $T_\pi$ là ánh xạ co (Mệnh đề 04.4, Định lý 04.5, Hệ quả 04.6). Thuật toán 04.9 dừng khi phần dư không vượt $\theta$, và sai số của bảng trả về không quá $\Delta_\pi(V)/(1-\gamma)$ (Hệ quả 04.8). Giá trị $v_\pi$ chỉ nói chính sách $\pi$ tốt đến đâu; nó chưa cho biết đổi hành động tại trạng thái nào thì được chính sách tốt hơn.
-
-## 2. Cải thiện chính sách
-
-Với $v_{\pi_0}=(10,11)$, xét lại lựa chọn tại $\mathrm s_1$: $\pi_0$ chọn $\mathrm a$ với phần thưởng $2$ rồi rời sang $\mathrm s_0$, còn $\mathrm b$ cho phần thưởng $3$ và giữ tác tử ở $\mathrm s_1$. Chúng ta cần đo giá trị dài hạn của từng hành động, rồi cần bảo đảm rằng đổi hành động theo phép đo đó không làm chính sách tệ đi ở trạng thái nào.
-
-<!-- note-topic-id: lec-04-part-02 -->
-### 2.1 Giá trị nhìn trước một bước
-
-Về mặt ý tưởng, để so sánh hai hành động tại $\mathrm s_1$, ta cho tác tử thử từng hành động đúng một lần, rồi từ trạng thái kế tiếp trở đi vẫn theo $\pi_0$. Phần sau bước đầu có giá trị đã biết $v_{\pi_0}(s')$ tại trạng thái kế tiếp $s'$, nên mỗi lựa chọn chỉ cần một phép tính $r+\gamma v_{\pi_0}(s')$, với $r$ là phần thưởng của bước đầu.
-
-![Từ nút s1 có hai nhánh. Nhánh "a / 2" đi tới s0, ghi "Giá trị: 10". Nhánh "b / 3" đi tới s1, ghi "Giá trị: 11". Nhãn chung: "Tiếp tục theo π0".](img/lec-04/dp04-one-step-choice.svg)
-
-Hình trên vẽ hai nhánh xuất phát từ $\mathrm s_1$. Mỗi nhánh mang hành động và phần thưởng của bước đầu; nút cuối nhánh ghi giá trị tiếp nối đọc từ $v_{\pi_0}=(10,11)$. Nhãn "Tiếp tục theo $\pi_0$" nói rằng sau bước đầu, chính sách không đổi.
-
-::: example Ví dụ 04.8 (Hai nhánh tại $\mathrm s_1$)
-**Dữ kiện.** Mô hình hai trạng thái: $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$, $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$, chuyển xác định; $\gamma=0{,}9$; $v_{\pi_0}=(10,11)$ với $\pi_0=(\mathrm a,\mathrm a)$ (Ví dụ 04.5).
-
-**Nhánh $\mathrm a$ (giữ hành động cũ).** Phần thưởng $2$, tới $\mathrm s_0$ có giá trị tiếp nối $10$: $2+0{,}9\cdot10=11$.
-
-**Nhánh $\mathrm b$ (đổi hành động).** Phần thưởng $3$, ở lại $\mathrm s_1$ có giá trị tiếp nối $11$: $3+0{,}9\cdot11=12{,}9$.
-
-**Diễn giải.** Thử $\mathrm b$ một lần rồi theo $\pi_0$ cho $12{,}9$, lớn hơn $v_{\pi_0}(\mathrm s_1)=11$.
-
-**Kiểm tra lại.** Nhánh của hành động cũ cho đúng $v_{\pi_0}(\mathrm s_1)=11$, vì thử hành động mà $\pi_0$ vốn chọn rồi theo $\pi_0$ chính là theo $\pi_0$.
-:::
-
-::: definition Định nghĩa 04.11 (Giá trị nhìn trước một bước)
-Cho MDP hữu hạn, $\gamma\in[0,1)$ và bảng $V\in\mathbb R^n$ mở rộng bằng $V(s_{\mathrm{term}})=0$. Giá trị nhìn trước một bước (one-step lookahead) của hành động $a\in\mathcal A(s)$ tại $s\in\mathcal S$ tính từ $V$ là
-
-$$
-Q_V(s,a)=\sum_{s'\in\mathcal S^+,\,r\in\mathcal R}p(s',r\mid s,a)\bigl[r+\gamma V(s')\bigr].
-\tag{2.1}
-$$
-:::
-
-Định nghĩa 04.11 làm chính xác phép tính của Ví dụ 04.8: hành động đầu được ấn định là $a$, kỳ vọng lấy theo kết quả chuyển của mô hình, và phần tiếp nối được đọc từ bảng $V$. $Q_V$ khác toán tử $T_\pi$ của Định nghĩa 04.1 ở chỗ không lấy trung bình theo hành động; hai đại lượng liên hệ bằng $(T_\pi V)(s)=\sum_a\pi(a\mid s)Q_V(s,a)$.
-
-Khi $V=v_\pi$, phương trình Bellman cho giá trị hành động (Mệnh đề 03.3) cho $Q_{v_\pi}(s,a)=q_\pi(s,a)$, kỳ vọng lợi tức khi chọn $a$ tại $s$ rồi theo $\pi$. Khi $V$ không phải giá trị của chính sách nào, chẳng hạn $V=(0,0)$, $Q_V$ vẫn tính được nhưng không là giá trị hành động của chính sách nào. Trong Ví dụ 04.8, $q_{\pi_0}(\mathrm s_1,\mathrm a)=11$ và $q_{\pi_0}(\mathrm s_1,\mathrm b)=12{,}9$.
-
-Nhầm lẫn thường gặp ở đây là coi $12{,}9$ là giá trị tại $\mathrm s_1$ của chính sách mới chọn $\mathrm b$ tại $\mathrm s_1$. Số $12{,}9$ đo việc chọn $\mathrm b$ một lần rồi quay về $\pi_0$. Chính sách mới chọn $\mathrm b$ ở mọi lần ghé $\mathrm s_1$, nhận $3$ mãi mãi, nên giá trị của nó tại $\mathrm s_1$ là $3/(1-0{,}9)=30$, phải được tính bằng một lần đánh giá mới.
-
-<!-- note-topic-id: lec-04-part-04 -->
-### 2.2 Chính sách tham lam và định lý cải thiện
-
-Ví dụ 04.8 mới xét một trạng thái. Để đổi chính sách, chúng ta tính giá trị nhìn trước tại mọi trạng thái và chọn hành động tốt nhất ở từng trạng thái.
-
-::: example Ví dụ 04.9 (Một bước cải thiện từ $\pi_0$)
-**Dữ kiện.** Mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; $\gamma=0{,}9$; $\pi_0=(\mathrm a,\mathrm a)$, $v_{\pi_0}=(10,11)$, giữ cố định trong cả bước.
-
-**Bốn giá trị nhìn trước.**
-
-| Trạng thái | $q_{\pi_0}(s,\mathrm a)$ | $q_{\pi_0}(s,\mathrm b)$ | Hành động mới |
-|---|---|---|---|
-| $\mathrm s_0$ | $1+0{,}9\cdot10=10$ | $0+0{,}9\cdot11=9{,}9$ | $\mathrm a$ |
-| $\mathrm s_1$ | $2+0{,}9\cdot10=11$ | $3+0{,}9\cdot11=12{,}9$ | $\mathrm b$ |
-
-**Chọn.** Tại $\mathrm s_0$, $10>9{,}9$ nên giữ $\mathrm a$; tại $\mathrm s_1$, $12{,}9>11$ nên đổi sang $\mathrm b$. Chính sách mới là $\pi_1=(\mathrm a,\mathrm b)$.
-
-**Kiểm tra lại.** Cột của hành động cũ $\mathrm a$ cho đúng $v_{\pi_0}=(10,11)$, vì $v_{\pi_0}=T_{\pi_0}v_{\pi_0}$.
-:::
-
-::: definition Định nghĩa 04.12 (Chính sách tham lam, quy tắc phá hòa)
-Cho bảng $V\in\mathbb R^n$. Chính sách xác định $\pi'$ là tham lam (greedy) theo $V$ nếu với mọi $s\in\mathcal S$,
-
-$$
-\pi'(s)\in\arg\max_{a\in\mathcal A(s)}Q_V(s,a),
-$$
-
-trong đó $\arg\max$ là tập các hành động đạt cực đại. Khi tập này có nhiều phần tử, quy tắc phá hòa (tie-breaking) của chương là: nếu có chính sách cũ $\pi$ xác định và $\pi(s)$ thuộc tập cực đại thì giữ $\pi(s)$; nếu không, chọn phần tử đứng đầu trong một thứ tự cố định của $\mathcal A(s)$. Ký hiệu $\pi_V$ chỉ chính sách tham lam theo $V$ chọn bằng quy tắc này.
-:::
-
-Chính sách tham lam nhìn đúng một bước theo bảng $V$ và giao phần còn lại cho $V$. Vì $\mathcal A(s)$ hữu hạn, $\arg\max$ là một tập khác rỗng, còn $\max$ là một con số; viết $\pi'(s)=\arg\max$ là sai khi có hòa. Quy tắc phá hòa ngăn các bước cải thiện liên tiếp đổi qua lại giữa các hành động bằng giá trị.
-
-Về mặt ý tưởng, nếu chọn $\pi'(s)$ một lần rồi theo $\pi$ cho ít nhất $v_\pi(s)$, thì ở lần ghé kế tiếp tác tử lại đứng trước cùng phép so sánh, và chọn $\pi'$ lần nữa vẫn cho ít nhất giá trị cũ. Lặp lập luận này ở mọi lần ghé, ta được $v_{\pi'}\ge v_\pi$. Trên mô hình hai trạng thái, chọn $\mathrm b$ một lần tại $\mathrm s_1$ rồi theo $\pi_0$ cho $12{,}9$, chọn $\mathrm b$ ở mọi lần ghé $\mathrm s_1$ cho $30$, cả hai đều lớn hơn $v_{\pi_0}(\mathrm s_1)=11$.
-
-Định lý cải thiện chính sách (policy improvement theorem) dưới đây cho biết vì sao đổi sang chính sách tham lam an toàn.
-
-::: theorem Định lý 04.13 (Cải thiện chính sách)
-**Giả thiết.** MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$. $\pi$ là chính sách Markov dừng (có thể ngẫu nhiên) với giá trị chính xác $v_\pi$. $\pi'$ là chính sách Markov dừng xác định thỏa, với mọi $s\in\mathcal S$,
-
-$$
-q_\pi\bigl(s,\pi'(s)\bigr)\ge v_\pi(s) .
-\tag{2.2}
-$$
-
-**Kết luận.**
-
-- (a) $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s\in\mathcal S$.
-- (b) Nếu (2.2) nghiêm ngặt tại một trạng thái $s$ thì $v_{\pi'}(s)>v_\pi(s)$.
-- (c) Chính sách tham lam theo $v_\pi$ thỏa (2.2). Nếu thêm $\pi$ xác định, $\pi'=\pi_{v_\pi}$ chọn theo quy tắc phá hòa và $\pi'\ne\pi$, thì (2.2) nghiêm ngặt tại mọi trạng thái mà $\pi'(s)\ne\pi(s)$.
-
-**Điều kiện áp dụng.** $v_\pi$ phải là giá trị chính xác của $\pi$, không phải một bảng gần đúng; $q_\pi$ trong (2.2) được tính từ $v_\pi$ theo (2.1).
-
-**Phạm vi.** Định lý bảo đảm $v_{\pi'}\ge v_\pi$; $\pi'$ có thể chưa tối ưu, và giá trị có thể không tăng nghiêm ngặt tại một số trạng thái.
-:::
-
-::: proof Chứng minh Định lý 04.13
-**Bước 1 (bất đẳng thức đầu tiên).** Vì $\pi'$ xác định, tổng theo hành động trong (1.1) chỉ còn hành động $\pi'(s)$, nên $(T_{\pi'}v_\pi)(s)=Q_{v_\pi}(s,\pi'(s))=q_\pi(s,\pi'(s))$. Giả thiết (2.2) viết lại thành $v_\pi\le T_{\pi'}v_\pi$.
-
-**Bước 2 (lặp bằng tính đơn điệu).** Giả sử $(T_{\pi'})^{j-1}v_\pi\le(T_{\pi'})^jv_\pi$ với một $j\ge1$. Áp dụng Bổ đề 04.2 cho toán tử $T_{\pi'}$ được $(T_{\pi'})^jv_\pi\le(T_{\pi'})^{j+1}v_\pi$. Quy nạp từ Bước 1 cho dãy không giảm
-
+**Mát trước Nóng, lượt 2.**
 $$
 \begin{aligned}
-v_\pi&\le T_{\pi'}v_\pi\\
-&\le(T_{\pi'})^2v_\pi\\
-&\le\cdots\le(T_{\pi'})^kv_\pi.
+V(\mathrm M)&\leftarrow2+\tfrac12\bigl(\tfrac12\cdot2+\tfrac12\cdot\tfrac32\bigr)=\tfrac{23}8,\\
+V(\mathrm N)&\leftarrow1+\tfrac12\bigl(\tfrac12\cdot\tfrac{23}8+\tfrac12\cdot\tfrac32\bigr)=\tfrac{67}{32}.
 \end{aligned}
 $$
 
-**Bước 3 (chuyển qua giới hạn).** Theo Hệ quả 04.6(b) áp dụng cho chính sách $\pi'$ với bảng khởi tạo $v_\pi$, $(T_{\pi'})^kv_\pi\to v_{\pi'}$. Bất đẳng thức không nghiêm ngặt giữa các số thực được giữ khi lấy giới hạn, nên $v_\pi(s)\le v_{\pi'}(s)$ với mọi $s$. Đây là (a).
+**Nóng trước Mát.** Lượt 1 cho $V(\mathrm N)\leftarrow1$, rồi $V(\mathrm M)\leftarrow2+\tfrac12(\tfrac12\cdot0+\tfrac12\cdot1)=\tfrac94$. Lượt 2 cho $V(\mathrm N)\leftarrow\tfrac{29}{16}$, $V(\mathrm M)\leftarrow\tfrac{193}{64}$.
 
-**Bước 4 (tăng nghiêm ngặt).** Theo (a) và Bổ đề 04.2, $v_{\pi'}=T_{\pi'}v_{\pi'}\ge T_{\pi'}v_\pi$. Tại trạng thái $s$ mà (2.2) nghiêm ngặt,
+**So sánh sai số** $\lVert V-v_{\pi_1}\rVert_\infty$:
 
+| Lượt | Đồng bộ | Mát trước Nóng | Nóng trước Mát |
+|---:|---:|---:|---:|
+| $1$ | $\tfrac32$ | $\tfrac32$ | $\tfrac32$ |
+| $2$ | $\tfrac34$ | $\tfrac58$ | $\tfrac{11}{16}$ |
+| $3$ | $\tfrac38$ | $\tfrac{33}{128}$ | $\tfrac{75}{256}$ |
+
+**Diễn giải.** Cả hai thứ tự tại chỗ cần $7$ lượt để sai số dưới $0{,}01$, đồng bộ cần $9$. Ở lượt 3, sai số là $\tfrac{33}{128}\approx0{,}26$ với Mát trước Nóng, $\tfrac{75}{256}\approx0{,}29$ với Nóng trước Mát và $0{,}375$ với lượt đồng bộ.
+:::
+
+Hàm sau cài đặt Thuật toán 04.10; notebook thực hành không có hàm này.
+
+```python fold
+def policy_evaluation_in_place(pi, P, R, gamma, eta, K, order=None):
+    """ĐÁNH-GIÁ-TẠI-CHỖ (Thuật toán 04.10), chính sách tất định pi[s]."""
+    n = P.shape[1]
+    order = range(n) if order is None else order
+    V_plus, k = np.zeros(n + 1), 0              # một bảng; V_plus[n] = 0 cho trạng thái kết thúc
+    while True:
+        delta = 0.0
+        for s in order:                         # quét tại chỗ: đọc V_plus hiện thời
+            x = R[pi[s], s] + gamma * P[pi[s], s] @ V_plus
+            delta = max(delta, abs(x - V_plus[s]))
+            V_plus[s] = x
+        k += 1
+        if delta <= eta:                        # kiểm dừng
+            return V_plus[:n], delta, k, "đạt ngưỡng"
+        if k == K:
+            return V_plus[:n], delta, k, "hết ngân sách, chưa đạt ngưỡng"
+```
+
+### 3.2 Hội tụ và thứ tự quét
+
+Một lượt quét tại chỗ là một ánh xạ $G_\pi:\mathbb R^n\to\mathbb R^n$, từ bảng đầu lượt đến bảng cuối lượt, phụ thuộc thứ tự quét. Ánh xạ này không bằng $T_\pi$, nhưng giữ hai tính chất mà Hệ quả 04.5 và 04.7 cần.
+
+::: proposition Mệnh đề 04.11 (Lượt quét tại chỗ co và có cùng điểm bất động)
+**Giả thiết.** MDP hữu hạn; chính sách $\pi$ trên trạng thái; $0\le\gamma<1$; $G_\pi$ là một lượt `QUÉT-TẠI-CHỖ` với một thứ tự quét cố định của mọi trạng thái không kết thúc.
+
+**Kết luận.** (a) $\lVert G_\pi U-G_\pi V\rVert_\infty\le\gamma\lVert U-V\rVert_\infty$ với mọi $U,V\in\mathbb R^n$.
+
+(b) $v_\pi$ là điểm bất động duy nhất của $G_\pi$. Do đó $\lVert G_\pi^kV_0-v_\pi\rVert_\infty\le\gamma^k\lVert V_0-v_\pi\rVert_\infty$ và $\lVert V-v_\pi\rVert_\infty\le\lVert G_\pi V-V\rVert_\infty/(1-\gamma)$ với mọi $V$.
+:::
+
+::: proof Chứng minh Mệnh đề 04.11
+(a) **Lộ trình.** Mỗi phép gán trong lượt là một thành phần của $T_\pi$ áp dụng cho bảng hiện thời, và bảng hiện thời của hai lần chạy không bao giờ lệch nhau quá $\lVert U-V\rVert_\infty$. Gọi $X_i$, $Y_i$ là bảng hiện thời sau $i$ phép gán khi xuất phát từ $U$, $V$; $X_0=U$, $Y_0=V$, $d=\lVert U-V\rVert_\infty$. Ta chứng minh quy nạp rằng $\lVert X_i-Y_i\rVert_\infty\le d$ và thành phần vừa ghi lệch không quá $\gamma d$. Phép gán thứ $i+1$ ghi vào $s=s_{(i+1)}$ giá trị $(T_\pi X_i)(s)$ và $(T_\pi Y_i)(s)$; theo Mệnh đề 04.3(b),
 $$
-\begin{aligned}
-v_{\pi'}(s)&\ge(T_{\pi'}v_\pi)(s)\\
-&=q_\pi\bigl(s,\pi'(s)\bigr)\\
-&>v_\pi(s).
-\end{aligned}
+\lvert(T_\pi X_i)(s)-(T_\pi Y_i)(s)\rvert\le\gamma\lVert X_i-Y_i\rVert_\infty\le\gamma d\le d .
 $$
+Các thành phần khác giữ nguyên, nên $\lVert X_{i+1}-Y_{i+1}\rVert_\infty\le d$. Cuối lượt, mọi thành phần đã được ghi đúng một lần, mỗi thành phần lệch không quá $\gamma d$, tức là (a).
 
-Ba quan hệ lần lượt dùng Bổ đề 04.2, Bước 1 và (2.2) nghiêm ngặt tại $s$; đây là (b).
-
-**Bước 5 (chính sách tham lam).** Theo Mệnh đề 03.4, $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$, một trung bình có trọng số không âm, tổng trọng số bằng $1$, nên không vượt $\max_aq_\pi(s,a)=q_\pi(s,\pi'(s))$. Vậy chính sách tham lam thỏa (2.2). Khi $\pi$ xác định và $\pi'(s)\ne\pi(s)$, quy tắc phá hòa chỉ đổi hành động khi $\pi(s)$ không thuộc tập cực đại, nên $q_\pi(s,\pi'(s))>q_\pi(s,\pi(s))=v_\pi(s)$. Đây là (c). $\square$
+(b) Với bảng đầu $v_\pi$, phép gán thứ nhất ghi $(T_\pi v_\pi)(s_{(1)})=v_\pi(s_{(1)})$ theo (2.2), nên bảng hiện thời không đổi; lặp lại cho mọi phép gán, $G_\pi v_\pi=v_\pi$. Hai điểm bất động $X$, $Y$ thỏa $\lVert X-Y\rVert_\infty\le\gamma\lVert X-Y\rVert_\infty$ theo (a), nên trùng nhau. Hai chặn còn lại lặp lại chứng minh của Hệ quả 04.5 và 04.7(a) với $G_\pi$ thay cho $T_\pi$; hai chứng minh đó chỉ dùng tính co và điểm bất động. $\square$
 :::
 
-Mỗi giả thiết của Định lý 04.13 có vai trò riêng.
+Chặn của Mệnh đề 04.11 có cùng hệ số $\gamma$ như lượt đồng bộ. Trên xe đua, tỉ số sai số giữa hai lượt tại chỗ liên tiếp tiến về khoảng $0{,}41$, nhỏ hơn $\gamma=0{,}5$ của lượt đồng bộ. Ngưỡng $\eta=(1-\gamma)\varepsilon$ ở dòng 3 của Thuật toán 04.10 vẫn bảo đảm sai số không vượt quá $\varepsilon$: chặn cuối của (b) cho bảng đầu lượt cuối sai số không quá $\varepsilon$, rồi (a) với $U=v_\pi$ cho bảng trả về sai số không quá $\gamma\varepsilon$.
 
-- Bỏ "giá trị chính xác": lấy $\pi=(\mathrm b,\mathrm b)$, có hệ $x=0{,}9y$, $y=3+0{,}9y$ nên $v_\pi=(27,30)$, nhưng thay $v_\pi$ bằng bảng gần đúng $V=(0,0)$. Các giá trị nhìn trước là $1$ và $0$ tại $\mathrm s_0$; $2$ và $3$ tại $\mathrm s_1$, nên chính sách tham lam là $(\mathrm a,\mathrm b)$. Hệ của $(\mathrm a,\mathrm b)$ là $x=1+0{,}9x$, $y=3+0{,}9y$, cho giá trị $(10,30)$: giá trị tại $\mathrm s_0$ giảm từ $27$ xuống $10$.
-- Bỏ $\gamma<1$: Bước 3 cần Hệ quả 04.6(b), không còn đúng khi $\gamma=1$.
-- Bỏ điều kiện (2.2) tại một trạng thái: từ $\pi_0=(\mathrm a,\mathrm a)$, đổi $\mathrm s_0$ sang $\mathrm b$ dù $q_{\pi_0}(\mathrm s_0,\mathrm b)=9{,}9<10$ cho $(\mathrm b,\mathrm a)$; hệ $x=0{,}9y$, $y=2+0{,}9x$ cho $x=1{,}8/0{,}19\approx9{,}47$, $y\approx10{,}53$, thấp hơn $(10,11)$ ở cả hai trạng thái.
-
-Bước 1 dùng $\pi'$ xác định, Bước 2 dùng tính đơn điệu, Bước 3 là nơi duy nhất cần tính co và $\gamma<1$, và Bước 5 dùng phương trình Bellman kỳ vọng của Bài 03.
-
-::: example Ví dụ 04.10 (Đánh giá lại sau cải thiện)
-**Dữ kiện.** Mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$. Từ Ví dụ 04.9, $\pi_1=(\mathrm a,\mathrm b)$ là chính sách tham lam theo $v_{\pi_0}=(10,11)$, với (2.2) nghiêm ngặt tại $\mathrm s_1$ ($12{,}9>11$) và đẳng thức tại $\mathrm s_0$.
-
-**Tính.** Với $x=v_{\pi_1}(\mathrm s_0)$, $y=v_{\pi_1}(\mathrm s_1)$, hệ $v_{\pi_1}=T_{\pi_1}v_{\pi_1}$ là $x=1+0{,}9x$ và $y=3+0{,}9y$, nên $v_{\pi_1}=(10,30)$. Đối chiếu với $v_{\pi_0}=(10,11)$: giá trị tăng nghiêm ngặt tại $\mathrm s_1$ và giữ nguyên tại $\mathrm s_0$, vì đường đi từ $\mathrm s_0$ theo $\mathrm a$ không tới $\mathrm s_1$.
-
-**Kiểm tra lại.** Thế vào hệ: $1+0{,}9\cdot10=10$ và $3+0{,}9\cdot30=30$. Bảng $(10,30)\ge(10,11)$, nghiêm ngặt tại $\mathrm s_1$, như Định lý 04.13(a)–(b).
+::: remark Nhận xét 04.12 (Thứ tự quét)
+- Thứ tự quét đổi tốc độ, không đổi giới hạn: mọi thứ tự cho cùng điểm bất động $v_\pi$.
+- Khi chuyển trạng thái chủ yếu đi theo một hướng, quét ngược hướng đó cho giá trị mới lan xa nhất trong một lượt: mỗi trạng thái đọc giá trị vừa ghi của các trạng thái kế của nó.
+- Bản tại chỗ thường hội tụ nhanh hơn bản hai mảng (Sutton và Barto, 2018, §4.1); Ví dụ 04.6 cho hai thứ tự chênh nhau ít.
+- Cập nhật tại chỗ vẫn cập nhật mọi trạng thái đúng một lần mỗi lượt; một lịch bỏ qua hay lặp lại trạng thái không còn là lượt quét.
 :::
 
-Thuật toán sau viết phép tính của Ví dụ 04.9 thành quy trình cho một mô hình bất kỳ.
+::: example Ví dụ 04.7 (Dãy năm ô, kết quả theo thứ tự quét)
+**Dữ kiện.** Các ô $\mathrm c_1,\dots,\mathrm c_5$; $\mathrm c_5$ kết thúc. Chính sách luôn sang phải; chuyển tất định sang ô kế; phần thưởng $10$ cho chuyển $\mathrm c_4\to\mathrm c_5$, $-1$ cho mọi chuyển khác; $\gamma=0{,}9$; $V_0=0$. Giá trị đúng là $v=(4{,}58;6{,}2;8;10;0)$, với $v(\mathrm c_1)=-1-0{,}9-0{,}81+0{,}729\cdot10=4{,}58$.
 
-::: algorithm Thuật toán 04.14 (Cải thiện chính sách tham lam)
-**Đầu vào.** Mô hình $p$; hệ số $\gamma\in[0,1)$; chính sách xác định $\pi$ và giá trị chính xác $v_\pi$ của nó.
+**Kết quả.**
 
-**Đầu ra.** Chính sách xác định $\pi'$ và cờ "ổn định" nếu $\pi'=\pi$.
+| Cách quét | Số lượt tới $v$ | Số lượt tới mức thay đổi $0$ |
+|---|---:|---:|
+| tại chỗ, ngược: $\mathrm c_4,\mathrm c_3,\mathrm c_2,\mathrm c_1$ | $1$ | $2$ |
+| tại chỗ, xuôi: $\mathrm c_1,\mathrm c_2,\mathrm c_3,\mathrm c_4$ | $4$ | $5$ |
+| đồng bộ | $4$ | $5$ |
 
-**Giả thiết.** $v_\pi$ là giá trị chính xác của $\pi$; trong suốt thuật toán $v_\pi$ giữ cố định.
-
-**Tham số.** Một thứ tự cố định trên mỗi $\mathcal A(s)$ cho quy tắc phá hòa.
-
-**Khởi tạo.** Cờ "ổn định" được bật.
-
-1. Với mỗi $s\in\mathcal S$, tính $Q_{v_\pi}(s,a)$ theo (2.1) cho mọi $a\in\mathcal A(s)$.
-2. Với mỗi $s$: nếu $\pi(s)\in\arg\max_aQ_{v_\pi}(s,a)$, đặt $\pi'(s)=\pi(s)$; nếu không, đặt $\pi'(s)$ là phần tử đầu tiên của $\arg\max$ theo thứ tự cố định và tắt cờ "ổn định".
-3. Trả $\pi'$ và cờ.
-
-**Điều kiện dừng.** Thuật toán dừng sau một lượt qua mọi trạng thái.
-
-**Chi phí mỗi bước.** Bước 1 có cùng chi phí với một lượt quét của Thuật toán 04.9 nhưng cho mọi hành động: $O(n^2m)$ với mô hình đặc; bộ nhớ $O(nm)$ nếu lưu mọi $Q_{v_\pi}(s,a)$, hoặc $O(n)$ nếu chỉ giữ cực đại hiện tại khi duyệt hành động.
+**Diễn giải.** Quét ngược, $\mathrm c_4$ nhận $10$ trước, rồi $\mathrm c_3$ đọc ngay $10$, và cứ thế đến $\mathrm c_1$. Quét xuôi, mỗi ô đọc ô bên phải trước khi ô đó được ghi, nên mọi bảng trùng với bảng đồng bộ.
 :::
 
-::: remark Nhận xét 04.15 (Bước cải thiện không kết thúc bài toán điều khiển)
-Thuật toán 04.14 trả chính sách mới cùng bảng $v_\pi$ của chính sách cũ: sau Ví dụ 04.9, bảng trong tay vẫn là $(10,11)$, trong khi $v_{\pi_1}=(10,30)$. Dùng tiếp $(10,11)$ để cải thiện $\pi_1$ là áp dụng Định lý 04.13 khi giả thiết "giá trị chính xác" không thỏa; phải đánh giá lại $\pi_1$ trước.
+![Dãy năm ô c1 đến c5, c5 là đích. Một hàng quét ngược: sau một lượt cả bốn ô đã bằng giá trị đúng 4,58; 6,2; 8; 10. Bốn hàng quét xuôi: vùng ô đã bằng giá trị đúng, được tô màu, lùi thêm một ô mỗi lượt từ c4 về c1.](img/lec-04/chain-five-order-deck.svg)
+
+Ở bốn hàng quét xuôi của hình, vùng ô nền lục lùi thêm một ô mỗi lượt từ $\mathrm c_4$ về $\mathrm c_1$.
+
+**Câu hỏi tự kiểm tra.**
+
+1. Chạy một lượt tại chỗ, Mát trước Nóng, cho luôn chậm trên xe đua, $\gamma=\tfrac12$, từ $V_0=(0;0)$. So với lượt đồng bộ, biết $T_{\pi_{\mathrm{ch}}}V_0=(1;1)$ và $v_{\pi_{\mathrm{ch}}}=(2;2)$.
+2. Một bảng $X$ không đổi sau một lượt `QUÉT-TẠI-CHỖ`. Vì sao $X=T_\pi X$?
+3. Trên dãy năm ô với chính sách luôn sang phải, thứ tự $\mathrm c_2,\mathrm c_1,\mathrm c_4,\mathrm c_3$ cho bảng nào sau lượt đầu?
+
+::: solution Lời giải câu hỏi tự kiểm tra
+1. Dưới luôn chậm, Mát chuyển về Mát với phần thưởng $1$; Nóng sang Mát hay Nóng, mỗi khả năng $\tfrac12$, phần thưởng $1$. Ta có $V(\mathrm M)\leftarrow1+\tfrac12\cdot0=1$, rồi $V(\mathrm N)\leftarrow1+\tfrac12(\tfrac12\cdot1+\tfrac12\cdot0)=\tfrac54$. Bảng tại chỗ $(1;\tfrac54)$ có sai số $\max\{1;\tfrac34\}=1$, bằng sai số của $(1;1)$, nhưng thành phần Nóng gần $2$ hơn.
+2. Trong lượt đó mỗi phép gán ghi $(T_\pi X)(s)$ vào $s$ khi bảng hiện thời vẫn là $X$, vì không thành phần nào đổi. Bảng không đổi nghĩa là $(T_\pi X)(s)=X(s)$ với mọi $s$; theo Hệ quả 04.5, $X=v_\pi$.
+3. $\mathrm c_2$ đọc $\mathrm c_3=0$: $-1$; $\mathrm c_1$ đọc $\mathrm c_2=-1$: $-1+0{,}9\cdot(-1)=-1{,}9$; $\mathrm c_4$: $10$; $\mathrm c_3$ đọc $\mathrm c_4=10$: $8$. Bảng là $(-1{,}9;-1;8;10;0)$.
 :::
 
-**Trong thực hành.** Hai giá trị bằng nhau về lý thuyết có thể lệch nhau cỡ $10^{-13}$ do làm tròn, nên bài thực hành CartPole coi hành động cũ thuộc tập cực đại khi $Q(s,\pi(s))\ge\max_aQ(s,a)-10^{-9}$; không có dung sai này, quy tắc phá hòa có thể đổi qua lại giữa hai hành động đồng hạng. Bước cải thiện đầu tiên từ chính sách theo dấu góc, tức đẩy xe về phía cột đang nghiêng, đổi hành động tại $173$ trong $324$ ô. Qua các vòng lặp chính sách, giá trị trung bình trên các ô tăng, và tại mọi ô giá trị của chính sách cuối cùng không nhỏ hơn giá trị của chính sách ban đầu, đúng như Định lý 04.13(a) áp dụng ở từng vòng.
+Bảng $v_{\pi_1}=(\tfrac72;\tfrac52)$ cho biết $\pi_1$ tốt đến mức nào, nhưng không cho biết có chính sách nào tốt hơn hay không.
 
-::: exercise Bài tập 04.2 (Cải thiện từ $\pi_1$)
-Cho mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$. Chính sách $\pi_1=(\mathrm a,\mathrm b)$ có giá trị chính xác $v_{\pi_1}=(10,30)$.
+<!-- note-topic-id: lec-04-topic-06 -->
+## 4. Lặp chính sách
 
-(a) Tính $q_{\pi_1}(\mathrm s_0,\mathrm a)$ và $q_{\pi_1}(\mathrm s_0,\mathrm b)$.
+Bài toán thứ hai là điều khiển: tìm $\pi_*$ với $v_{\pi_*}=v_*$ ở mọi trạng thái (Định nghĩa 03.14). Định lý 03.17 chứng nhận rằng một bảng $v$ thỏa phương trình Bellman tối ưu là $v_*$ và mọi chính sách tham lam theo $v$ (Định nghĩa 03.16) đều tối ưu. Chúng ta cần một quy trình đi từ một chính sách bất kỳ đến một chính sách qua được phép kiểm đó, dùng một phép đánh giá chính xác (Thuật toán 03.11).
 
-(b) Xác định hành động của chính sách tham lam tại $\mathrm s_0$ theo Định nghĩa 04.12.
+### 4.1 Giá trị nhìn trước và cải thiện một trạng thái
 
-(c) Giải thích vì sao lựa chọn tại $\mathrm s_0$ khác lựa chọn ở lần cải thiện từ $\pi_0$ trong Ví dụ 04.9.
-:::
+Luôn nhanh có $v_{\pi_{\mathrm{nh}}}=(-\tfrac23;-10)$: lái nhanh ở Nóng làm xe quá nhiệt ngay. Giả sử ở Mát, xe lái chậm trong một bước rồi theo luôn nhanh từ bước sau. Bước chậm cho phần thưởng $1$ và giữ xe ở Mát, nên lợi tức kỳ vọng là $q_{\pi_{\mathrm{nh}}}(\mathrm M,\mathrm{ch})=\tfrac23$ (câu ôn nhanh 1), lớn hơn $v_{\pi_{\mathrm{nh}}}(\mathrm M)=-\tfrac23$. Đổi hành động trong một bước ở Mát làm lợi tức tăng.
 
-::: hint
-Giá trị nhìn trước của $\mathrm b$ tại $\mathrm s_0$ đọc giá trị tiếp nối của $\mathrm s_1$ trong bảng $v_{\pi_1}$, không phải trong bảng $v_{\pi_0}$.
-:::
+::: definition Định nghĩa 04.13 (Giá trị nhìn trước một bước)
+**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $V\in\mathbb R^n$, mở rộng bằng $V(s')=0$ khi $s'$ kết thúc.
 
-::: solution
-**(a)** $q_{\pi_1}(\mathrm s_0,\mathrm a)=1+0{,}9\cdot10=10$ và $q_{\pi_1}(\mathrm s_0,\mathrm b)=0+0{,}9\cdot30=27$.
-
-**(b)** Hành động cũ $\pi_1(\mathrm s_0)=\mathrm a$ không thuộc $\arg\max=\{\mathrm b\}$, nên chính sách tham lam chọn $\mathrm b$ tại $\mathrm s_0$.
-
-**(c)** Phần thưởng tức thời tại $\mathrm s_0$ không đổi: $\mathrm a$ vẫn cho $1$, $\mathrm b$ vẫn cho $0$. Giá trị tiếp nối của $\mathrm s_1$ tăng từ $11$ dưới $\pi_0$ lên $30$ dưới $\pi_1$, nên nhánh $\mathrm b$ tăng từ $9{,}9$ lên $27$ và vượt nhánh $\mathrm a$.
-
-**Kiểm tra lại.** Tại $\mathrm s_1$, $q_{\pi_1}(\mathrm s_1,\mathrm a)=2+9=11<30=q_{\pi_1}(\mathrm s_1,\mathrm b)$, nên chính sách tham lam giữ $\mathrm b$ tại $\mathrm s_1$; chính sách mới là $(\mathrm b,\mathrm b)$.
-:::
-
-Một bước cải thiện tham lam theo $v_\pi$ cho chính sách không kém $\pi$ ở mọi trạng thái, với chi phí của một lượt quét (Định lý 04.13, Thuật toán 04.14). Chính sách mới chưa chắc tốt nhất.
-
-<!-- note-topic-id: lec-04-part-09 -->
-## 3. Lặp chính sách
-
-Bài tập 04.2 cho thấy cải thiện từ $v_{\pi_1}=(10,30)$ lại đổi hành động tại $\mathrm s_0$, vì giá trị tiếp nối của $\mathrm s_1$ đã tăng lên $30$. Chúng ta cần biết quá trình xen kẽ đánh giá và cải thiện có dừng hay không, và chính sách tại điểm dừng tốt đến đâu so với mọi chính sách.
-
-### 3.1 Ba vòng trên mô hình hai trạng thái
-
-Về mặt ý tưởng, lặp chính sách (policy iteration) luân phiên hai việc trên hai đối tượng khác nhau. Đánh giá giữ chính sách cố định và tính giá trị của nó; cải thiện giữ giá trị cố định và chọn lại hành động.
-
-![Chu trình hai khối. Khối trái "Chính sách πᵢ" dẫn sang khối "Đánh giá, πᵢ cố định", tạo "Giá trị chính xác". Khối "Cải thiện, giá trị cố định" tạo πᵢ₊₁; mũi tên quay lại ghi "Chính sách mới được đánh giá lại".](img/lec-04/dp04-policy-iteration.svg)
-
-Trên hình, mỗi mũi tên ghi rõ đại lượng nào được giữ cố định. Chỉ số $i$ đếm vòng đánh giá–cải thiện, khác với $k$ đếm lượt quét bên trong một lần đánh giá bằng Thuật toán 04.9. Mũi tên quay lại nhắc rằng chính sách mới phải được đánh giá trước lần cải thiện kế tiếp.
-
-::: example Ví dụ 04.11 (Lặp chính sách trên mô hình hai trạng thái)
-**Dữ kiện.** Mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$. Chính sách khởi tạo $\pi_0=(\mathrm a,\mathrm a)$. Đánh giá giải chính xác hệ $v=T_\pi v$; cải thiện dùng Thuật toán 04.14 với thứ tự $\mathrm a$ trước $\mathrm b$.
-
-**Vòng $i=0$.** $v_{\pi_0}=(10,11)$ (Ví dụ 04.5); cải thiện cho $\pi_1=(\mathrm a,\mathrm b)$ (Ví dụ 04.9).
-
-**Vòng $i=1$.** $v_{\pi_1}=(10,30)$ (Ví dụ 04.10); cải thiện cho $\pi_2=(\mathrm b,\mathrm b)$ (Bài tập 04.2).
-
-**Vòng $i=2$.** Với $x=v_{\pi_2}(\mathrm s_0)$, $y=v_{\pi_2}(\mathrm s_1)$: $x=0+0{,}9y$ và $y=3+0{,}9y$, nên $y=30$, $x=27$. Bốn giá trị nhìn trước từ $(27,30)$:
-
+**Định nghĩa.** **Giá trị nhìn trước một bước** (one-step lookahead) của $V$ tại $(s,a)$ là
 $$
-\begin{aligned}
-q_{\pi_2}(\mathrm s_0,\mathrm a)&=1+0{,}9\cdot27=25{,}3,\\
-q_{\pi_2}(\mathrm s_0,\mathrm b)&=0+0{,}9\cdot30=27,\\
-q_{\pi_2}(\mathrm s_1,\mathrm a)&=2+0{,}9\cdot27=26{,}3,\\
-q_{\pi_2}(\mathrm s_1,\mathrm b)&=3+0{,}9\cdot30=30.
-\end{aligned}
-$$
-
-Tại cả hai trạng thái, hành động đang chọn $\mathrm b$ đạt cực đại, nên cải thiện trả lại $\pi_2$ và thuật toán dừng.
-
-| Vòng $i$ | Chính sách $\pi_i$ | Giá trị $v_{\pi_i}$ | Sau cải thiện |
-|---|---|---|---|
-| $0$ | $(\mathrm a,\mathrm a)$ | $(10,11)$ | $(\mathrm a,\mathrm b)$ |
-| $1$ | $(\mathrm a,\mathrm b)$ | $(10,30)$ | $(\mathrm b,\mathrm b)$ |
-| $2$ | $(\mathrm b,\mathrm b)$ | $(27,30)$ | $(\mathrm b,\mathrm b)$ |
-
-**Kiểm tra lại.** Cột giá trị không giảm theo từng trạng thái qua các vòng, đúng Định lý 04.13(a). Ba vòng không vượt số chính sách xác định $2\cdot2=4$.
-:::
-
-::: definition Định nghĩa 04.16 (Chính sách ổn định)
-Chính sách Markov dừng xác định $\pi$ là ổn định (policy-stable) nếu Thuật toán 04.14, áp dụng cho $\pi$ và giá trị chính xác $v_\pi$, trả lại chính $\pi$; tương đương, $\pi(s)\in\arg\max_{a\in\mathcal A(s)}q_\pi(s,a)$ với mọi $s\in\mathcal S$.
-:::
-
-Hai cách phát biểu tương đương nhờ quy tắc phá hòa: Thuật toán 04.14 giữ hành động cũ khi và chỉ khi nó thuộc tập cực đại. Trong Ví dụ 04.11, $\pi_2$ ổn định, còn $\pi_1$ không ổn định vì $q_{\pi_1}(\mathrm s_0,\mathrm a)=10<27$. Tính ổn định là tính chất của cặp chính sách và giá trị chính xác của nó.
-
-### 3.2 Thuật toán và dừng hữu hạn
-
-Ví dụ 04.11 là ba vòng của thuật toán dưới đây, chạy bằng tay.
-
-::: algorithm Thuật toán 04.17 (Lặp chính sách)
-**Đầu vào.** Mô hình $p$ của MDP hữu hạn; $\gamma\in[0,1)$; chính sách Markov dừng xác định $\pi_0$.
-
-**Đầu ra.** Chính sách $\pi$, giá trị $v_\pi$ của chính sách đó, và nhãn "ổn định" hoặc "chưa chứng nhận".
-
-**Giả thiết.** Mô hình được biết đầy đủ; mỗi lần đánh giá cho giá trị chính xác.
-
-**Tham số.** Ngân sách $I_{\max}\ge1$ vòng; thứ tự phá hòa cố định trên mỗi $\mathcal A(s)$.
-
-**Khởi tạo.** $\pi\leftarrow\pi_0$, $i\leftarrow0$.
-
-1. Đánh giá chính xác: giải $(I-\gamma P_\pi)v=r_\pi$ (Hệ quả 04.6(c)), được $v_\pi$.
-2. Cải thiện: chạy Thuật toán 04.14 với $(\pi,v_\pi)$, được $\pi'$ và cờ.
-3. Nếu cờ "ổn định" bật, trả $(\pi,v_\pi)$ với nhãn "ổn định".
-4. Gán $i\leftarrow i+1$. Nếu $i=I_{\max}$, trả $(\pi,v_\pi)$ với nhãn "chưa chứng nhận".
-5. Gán $\pi\leftarrow\pi'$, quay lại bước 1.
-
-**Điều kiện dừng.** Bước 3 hoặc bước 4. Theo Mệnh đề 04.18, bước 3 xảy ra sau không quá $\prod_s\lvert\mathcal A(s)\rvert$ vòng khi $I_{\max}$ đủ lớn.
-
-**Chi phí mỗi bước.** Bước 1 tốn $O(n^3)$ với khử Gauss trên ma trận đặc; bước 2 tốn $O(n^2m)$.
-:::
-
-Ở bước 4, thuật toán trả $\pi$ cùng giá trị của chính nó, không trả $\pi'$, vì $\pi'$ chưa được đánh giá; nhãn "chưa chứng nhận" nghĩa là chính sách trả về có thể còn cải thiện được. Mệnh đề sau giải thích vì sao bước 3 chắc chắn xảy ra.
-
-::: proposition Mệnh đề 04.18 (Lặp chính sách dừng sau hữu hạn vòng)
-**Giả thiết.** MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$; Thuật toán 04.17 với đánh giá chính xác và quy tắc phá hòa của Định nghĩa 04.12; $I_{\max}$ không giới hạn.
-
-**Kết luận.** Thuật toán dừng ở bước 3 sau không quá $\prod_{s\in\mathcal S}\lvert\mathcal A(s)\rvert$ vòng, và chính sách trả về là ổn định.
-
-**Điều kiện áp dụng.** Mỗi lần đánh giá trả đúng $v_\pi$; quy tắc phá hòa giữ hành động cũ khi hòa.
-
-**Phạm vi.** Chặn trên là số chính sách xác định, $m^n$ khi mọi trạng thái có $m$ hành động; mệnh đề không bảo đảm số vòng nhỏ.
-:::
-
-::: proof Chứng minh Mệnh đề 04.18
-**Bước 1 (dãy giá trị tăng).** Gọi $\pi_0,\pi_1,\dots$ là các chính sách được đánh giá. Nếu thuật toán chưa dừng ở vòng $i$ thì $\pi_{i+1}\ne\pi_i$, và theo Định lý 04.13(a)–(c), $v_{\pi_{i+1}}\ge v_{\pi_i}$ với dấu lớn hơn nghiêm ngặt ở ít nhất một trạng thái.
-
-**Bước 2 (không lặp lại).** Giả sử $\pi_j=\pi_i$ với $i<j$. Theo Bước 1,
-
-$$
-v_{\pi_i}\le v_{\pi_{i+1}}\le\cdots\le v_{\pi_j}=v_{\pi_i},
-$$
-
-nên mọi bất đẳng thức trong chuỗi là đẳng thức, mâu thuẫn với việc $v_{\pi_{i+1}}$ lớn hơn $v_{\pi_i}$ nghiêm ngặt ở một trạng thái.
-
-**Bước 3 (đếm).** Một chính sách Markov dừng xác định chọn một phần tử của $\mathcal A(s)$ cho mỗi $s$, nên có đúng $\prod_s\lvert\mathcal A(s)\rvert$ chính sách như vậy. Theo Bước 2, các chính sách trong dãy đôi một khác nhau, nên dãy dừng sau không quá chừng đó vòng; khi dừng, cờ "ổn định" bật, tức chính sách trả về ổn định theo Định nghĩa 04.16. $\square$
-:::
-
-Mệnh đề 04.18 dùng hai điều kiện riêng của Thuật toán 04.17, và mỗi điều kiện bị bỏ đều có phản ví dụ.
-
-- Bỏ quy tắc phá hòa: nếu tại một trạng thái hai hành động cho cùng giá trị nhìn trước và bước cải thiện chọn tùy ý trong tập cực đại, bước cải thiện có thể đổi sang hành động kia mà giá trị không tăng nghiêm ngặt ở đâu cả, rồi vòng sau đổi trở lại. Dãy chính sách lặp vô hạn giữa hai chính sách cùng giá trị, và cờ "ổn định" không bao giờ bật. Sutton và Barto (2018, §4.3, Bài tập 4.4) nêu lỗi này của giả mã lặp chính sách.
-- Bỏ đánh giá chính xác: nếu bước 1 trả bảng gần đúng $V=(0,0)$ cho $\pi=(\mathrm a,\mathrm b)$, bước cải thiện trả lại $(\mathrm a,\mathrm b)$ và bật cờ "ổn định", dù $(\mathrm a,\mathrm b)$ không ổn định (Bài tập 04.3).
-
-Quy tắc phá hòa được dùng ở Bước 1 để suy ra giá trị tăng nghiêm ngặt khi chính sách đổi. Đánh giá chính xác được dùng ở Bước 1 để áp dụng Định lý 04.13 và ở Bước 3 để đồng nhất cờ "ổn định" với Định nghĩa 04.16; phản ví dụ thứ hai làm hỏng đúng chỗ này.
-
-### 3.3 Chính sách ổn định là tối ưu
-
-Lặp chính sách dừng ở $(\mathrm b,\mathrm b)$ với giá trị $(27,30)$. Câu hỏi còn lại là có chính sách nào khác cho giá trị lớn hơn tại một trạng thái nào đó hay không. Để trả lời, chúng ta cần nói chính xác "tốt nhất" nghĩa là gì, so với lớp chính sách nào.
-
-Một cách trực quan, "tốt nhất" nghĩa là so tại từng trạng thái xuất phát với mọi cách chọn hành động. Trên mô hình hai trạng thái có bốn chính sách Markov dừng xác định, với giá trị $(10,11)$ cho $(\mathrm a,\mathrm a)$, $(10,30)$ cho $(\mathrm a,\mathrm b)$, khoảng $(9{,}47;\,10{,}53)$ cho $(\mathrm b,\mathrm a)$ và $(27,30)$ cho $(\mathrm b,\mathrm b)$; chính sách $(\mathrm b,\mathrm b)$ đứng đầu tại cả hai trạng thái. Tác tử còn có thể chọn ngẫu nhiên, hoặc chọn theo lịch sử, chẳng hạn đi $\mathrm b$ ở lần đầu ghé $\mathrm s_0$ và đi $\mathrm a$ ở các lần sau, nên phép so sánh phải bao cả những cách đó.
-
-::: definition Định nghĩa 04.19 (Giá trị tối ưu, chính sách tối ưu)
-Cho MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$, và $\Pi$ là lớp mọi chính sách, kể cả chính sách chọn hành động theo toàn bộ lịch sử $(S_0,A_0,R_1,\dots,S_t)$. Với $\pi\in\Pi$, đặt $v_\pi(s)=\mathbb E_\pi[G_0\mid S_0=s]$.
-
-**Giá trị tối ưu.** $v_*(s)=\sup_{\pi\in\Pi}v_\pi(s)$ với mọi $s\in\mathcal S$; $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma v_*(s')\bigr]$.
-
-**Chính sách tối ưu.** $\pi_*\in\Pi$ là tối ưu nếu $v_{\pi_*}(s)=v_*(s)$ với mọi $s\in\mathcal S$.
-:::
-
-Với chính sách Markov dừng, $v_\pi$ ở đây là giá trị của Định nghĩa 02.14; Định nghĩa 04.19 chỉ mở rộng phép lấy kỳ vọng sang các chính sách nhớ lịch sử. Giá trị tối ưu (optimal value) dùng $\sup$ vì cận trên chưa chắc đạt được bởi một chính sách nào. Một chính sách tối ưu (optimal policy) phải thỏa $v_{\pi_*}(s)\ge v_\pi(s)$ với mọi $\pi\in\Pi$ và mọi $s\in\mathcal S$ cùng lúc, nên sự tồn tại của nó cần chứng minh.
-
-Giá trị $v_*(s)\le R_{\max}/(1-\gamma)$ hữu hạn vì mọi lợi tức đều bị chặn bởi số đó. Định lý sau, cùng Mệnh đề 04.18, trả lời câu hỏi tồn tại trên lớp chính sách Markov dừng.
-
-::: theorem Định lý 04.20 (Chính sách ổn định thỏa phương trình Bellman tối ưu)
-**Giả thiết.** MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$; $\pi$ là chính sách Markov dừng xác định ổn định với giá trị chính xác $v_\pi$.
-
-**Kết luận.**
-
-- (a) $v_\pi$ thỏa phương trình Bellman tối ưu (Bellman optimality equation) tại mọi $s\in\mathcal S$:
-
-$$
-v_\pi(s)=\max_{a\in\mathcal A(s)}\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma v_\pi(s')\bigr] .
-\tag{3.1}
-$$
-
-- (b) Với mọi chính sách Markov dừng $\pi'$, kể cả ngẫu nhiên, $v_{\pi'}\le v_\pi$ theo từng trạng thái.
-
-**Điều kiện áp dụng.** $v_\pi$ là giá trị chính xác; tính ổn định được kiểm bằng $v_\pi$, không bằng một bảng gần đúng.
-
-**Phạm vi.** Phần (b) chỉ so sánh với các chính sách Markov dừng.
-:::
-
-::: proof Chứng minh Định lý 04.20
-**Bước 1 (phương trình (3.1)).** Vì $\pi$ xác định, $v_\pi(s)=(T_\pi v_\pi)(s)=q_\pi(s,\pi(s))$. Vì $\pi$ ổn định, $\pi(s)\in\arg\max_aq_\pi(s,a)$, nên $q_\pi(s,\pi(s))=\max_aq_\pi(s,a)$. Thay $q_\pi(s,a)=Q_{v_\pi}(s,a)$ theo (2.1) cho (3.1).
-
-**Bước 2 (một lần áp dụng $T_{\pi'}$ không vượt $v_\pi$).** Với chính sách Markov dừng $\pi'$ bất kỳ và mọi $s$,
-
-$$
-\begin{aligned}
-(T_{\pi'}v_\pi)(s)
-&=\sum_a\pi'(a\mid s)\,q_\pi(s,a)\\
-&\le\max_aq_\pi(s,a)\\
-&=v_\pi(s).
-\end{aligned}
-$$
-
-Đẳng thức đầu dùng Định nghĩa 04.1 và (2.1), bất đẳng thức dùng tính chất trung bình không vượt cực đại, đẳng thức cuối dùng Bước 1.
-
-**Bước 3 (lặp và qua giới hạn).** Từ $T_{\pi'}v_\pi\le v_\pi$, áp dụng Bổ đề 04.2 lặp lại như Bước 2 của chứng minh Định lý 04.13 nhưng theo chiều ngược, được $(T_{\pi'})^kv_\pi\le v_\pi$ với mọi $k$. Theo Hệ quả 04.6(b), vế trái hội tụ về $v_{\pi'}$, nên $v_{\pi'}\le v_\pi$. $\square$
-:::
-
-Phương trình (3.1) đọc bằng lời: giá trị của chính sách ổn định tại mỗi trạng thái bằng giá trị của hành động tốt nhất khi từ bước sau vẫn theo chính sách đó, nên không còn cách lệch một bước nào có lợi.
-
-So với phương trình Bellman kỳ vọng (1.2), trung bình theo chính sách được thay bằng cực đại theo hành động. Phép cực đại đứng ngoài kỳ vọng theo mô hình, vì tác tử chọn hành động trước khi biết kết quả ngẫu nhiên của môi trường; lấy kỳ vọng của cực đại là cho phép tác tử chọn hành động sau khi thấy kết quả, một quyền mà nó không có.
-
-::: example Ví dụ 04.12 (Chứng nhận $(\mathrm b,\mathrm b)$ trên mô hình hai trạng thái)
-**Dữ kiện.** Mô hình hai trạng thái như Ví dụ 04.11, $\gamma=0{,}9$; $\pi_2=(\mathrm b,\mathrm b)$ ổn định với $v_{\pi_2}=(27,30)$ và các giá trị nhìn trước $25{,}3$; $27$ tại $\mathrm s_0$ và $26{,}3$; $30$ tại $\mathrm s_1$ (Ví dụ 04.11). Bốn chính sách Markov dừng xác định có giá trị $(10,11)$, $(10,30)$, $(9{,}47;\,10{,}53)$ và $(27,30)$.
-
-**Phương trình (3.1).** $\max\{25{,}3;\,27\}=27=v_{\pi_2}(\mathrm s_0)$ và $\max\{26{,}3;\,30\}=30=v_{\pi_2}(\mathrm s_1)$.
-
-**Kiểm tra lại.** Trong bốn bảng, $(27,30)$ lớn nhất tại cả hai trạng thái, khớp Định lý 04.20(b).
-:::
-
-Hai điều kiện ở giả thiết của Định lý 04.20 có vai trò riêng.
-
-- Bỏ "giá trị chính xác": theo bảng gần đúng $V=(0,0)$, chính sách $(\mathrm a,\mathrm b)$ không đổi khi cải thiện (phản ví dụ sau Mệnh đề 04.18), nhưng giá trị $(10,30)$ của nó nhỏ hơn $(27,30)$ tại $\mathrm s_0$.
-- Bỏ $\gamma<1$: Bước 3 dùng Hệ quả 04.6(b), không còn đúng khi $\gamma=1$.
-
-::: remark Nhận xét 04.21 (Hai cách đọc sai kết quả của lặp chính sách)
-- Kết luận tối ưu khi chính sách không đổi theo một bảng gần đúng, chẳng hạn bảng sau vài lượt quét của Thuật toán 04.9: Định nghĩa 04.16 đòi giá trị chính xác. Muốn dùng bảng gần đúng, cần một chứng nhận khác: phần dư tối ưu chặn sai số của bảng (Hệ quả 04.27), còn tổn thất của chính sách trích ra có chặn riêng (Nhận xét 04.29).
-- Đồng nhất một vòng của lặp chính sách với một lượt quét: một vòng chứa một lần đánh giá đầy đủ, tương đương vô hạn lượt quét của Thuật toán 04.9 hoặc một lần giải hệ tuyến tính.
-:::
-
-**Trong thực hành.** Trên CartPole rời rạc hóa của bài thực hành, lặp chính sách dừng với nhãn "ổn định" sau $6$ vòng trên MDP 324 ô; số ô đổi hành động qua các vòng là $173$, $87$, $23$, $10$, $1$, $0$. Tại chính sách ổn định, độ lệch lớn nhất giữa hai vế của (3.1) là $4{,}26\cdot10^{-14}$. Số $6$ vòng nhỏ hơn nhiều chặn $2^{324}$ của Mệnh đề 04.18.
-
-::: exercise Bài tập 04.3 (Kết luận dừng từ một bảng gần đúng)
-Cho mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$. Một chương trình giữ chính sách $\pi=(\mathrm a,\mathrm b)$ và bảng gần đúng $V=(0,0)$ thay cho giá trị của $\pi$.
-
-(a) Tính bốn giá trị nhìn trước $Q_V(s,a)$.
-
-(b) Xác định chính sách tham lam theo $V$ với quy tắc phá hòa.
-
-(c) Chương trình kết luận "chính sách không đổi nên đã tối ưu". Đánh giá kết luận này bằng Định nghĩa 04.16 và Ví dụ 04.11.
-:::
-
-::: hint
-Với $V=(0,0)$, giá trị nhìn trước chỉ còn phần thưởng của bước đầu. Để đánh giá kết luận, so giá trị thật của $(\mathrm a,\mathrm b)$ với giá trị của $(\mathrm b,\mathrm b)$.
-:::
-
-::: solution
-**(a)** $Q_V(\mathrm s_0,\mathrm a)=1$, $Q_V(\mathrm s_0,\mathrm b)=0$, $Q_V(\mathrm s_1,\mathrm a)=2$, $Q_V(\mathrm s_1,\mathrm b)=3$.
-
-**(b)** Tại $\mathrm s_0$, $\arg\max=\{\mathrm a\}$ chứa hành động cũ; tại $\mathrm s_1$, $\arg\max=\{\mathrm b\}$ chứa hành động cũ. Chính sách tham lam theo $V$ là $(\mathrm a,\mathrm b)$, trùng $\pi$.
-
-**(c)** Kết luận sai. Định nghĩa 04.16 đòi kiểm tính ổn định bằng $v_\pi$; ở đây $v_{(\mathrm a,\mathrm b)}=(10,30)$ (Ví dụ 04.10), và từ bảng này $q(\mathrm s_0,\mathrm b)=27>10=q(\mathrm s_0,\mathrm a)$, nên $\pi$ không ổn định. Theo Ví dụ 04.11, $(\mathrm b,\mathrm b)$ có giá trị $(27,30)$, lớn hơn $(10,30)$ tại $\mathrm s_0$.
-
-**Kiểm tra lại.** Phép chọn hành động trong (b) đúng đối với bảng $V$; lỗi nằm ở bảng, vì $V=(0,0)$ không phải giá trị của chính sách đang giữ.
-:::
-
-Lặp chính sách dừng sau hữu hạn vòng tại một chính sách ổn định, thỏa phương trình Bellman tối ưu và không kém mọi chính sách Markov dừng (Mệnh đề 04.18, Định lý 04.20); trên mô hình hai trạng thái, đó là $(\mathrm b,\mathrm b)$ với giá trị $(27,30)$ sau ba vòng. Mỗi vòng vẫn đòi một lần đánh giá đầy đủ, và phép so sánh chưa bao gồm các chính sách phụ thuộc lịch sử.
-
-<!-- note-topic-id: lec-04-part-05 -->
-## 4. Lặp giá trị
-
-Trong lặp chính sách trên mô hình hai trạng thái, chỉ để đánh giá $\pi_0$ tới sai số $0{,}1$ đã cần $44$ lượt quét (Ví dụ 04.7); giải hệ thì tốn $O(n^3)$. Trong khi đó, chính sách tham lam có thể đúng từ sớm: theo bảng $V_1=(1,2)$ của Ví dụ 04.2, nhánh $\mathrm a$ tại $\mathrm s_0$ cho $1+0{,}9\cdot1=1{,}9>1{,}8=0+0{,}9\cdot2$ và nhánh $\mathrm b$ tại $\mathrm s_1$ cho $3+0{,}9\cdot2=4{,}8>2{,}9$, nên chính sách tham lam là $(\mathrm a,\mathrm b)$, trùng kết quả của Ví dụ 04.9 từ giá trị chính xác $(10,11)$. Chúng ta cần một cách cải thiện mà không chờ đánh giá xong, kèm bảo đảm vẫn tới giá trị tối ưu.
-
-### 4.1 Gộp cải thiện vào một lượt quét
-
-Về mặt ý tưởng, ta cắt phần đánh giá xuống còn đúng một lượt quét. Tại mỗi trạng thái, ta tính giá trị nhìn trước của mọi hành động từ bảng hiện có, chọn hành động tốt nhất, và lấy luôn giá trị nhìn trước của hành động đó làm giá trị mới. Chọn tham lam rồi đánh giá một lượt quét cho đúng $\max_aQ_V(s,a)$, nên hai bước gộp làm một. Ví dụ sau chạy hai lượt quét như vậy trên mô hình hai trạng thái.
-
-::: example Ví dụ 04.13 (Hai lượt quét lặp giá trị trên mô hình hai trạng thái)
-**Dữ kiện.** Mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$; $V_0=(0,0)$.
-
-**Lượt quét thứ nhất, đọc $V_0$.** Giá trị nhìn trước chỉ còn phần thưởng: $V_1(\mathrm s_0)=\max\{1;\,0\}=1$ và $V_1(\mathrm s_1)=\max\{2;\,3\}=3$, nên $V_1=(1,3)$.
-
-**Lượt quét thứ hai, đọc $V_1=(1,3)$.**
-
-| Trạng thái | Nhánh $\mathrm a$ | Nhánh $\mathrm b$ | Cực đại |
-|---|---|---|---|
-| $\mathrm s_0$ | $1+0{,}9\cdot1=1{,}9$ | $0+0{,}9\cdot3=2{,}7$ | $2{,}7$ |
-| $\mathrm s_1$ | $2+0{,}9\cdot1=2{,}9$ | $3+0{,}9\cdot3=5{,}7$ | $5{,}7$ |
-
-Vậy $V_2=(2{,}7;\,5{,}7)$.
-
-**Diễn giải.** Lượt quét đầu của đánh giá $\pi_0$ cho $(1,2)$ (Ví dụ 04.2), còn lặp giá trị cho $(1,3)$: tại $\mathrm s_1$, phép cực đại chọn $\mathrm b$ thay vì $\mathrm a$ của $\pi_0$. Hành động đạt cực đại là $(\mathrm a,\mathrm b)$ ở lượt quét đầu, $(\mathrm b,\mathrm b)$ ở lượt quét sau.
-
-**Kiểm tra lại.** Với $V_0=0$, $V_k(s)$ là tổng chiết khấu lớn nhất của $k$ phần thưởng đầu từ $s$: từ $\mathrm s_1$, hai bước $\mathrm b,\mathrm b$ cho $3+0{,}9\cdot3=5{,}7$.
-:::
-
-### 4.2 Toán tử Bellman tối ưu và tính co
-
-Hai cột "Nhánh" của Ví dụ 04.13 là các giá trị nhìn trước $Q_{V_1}(s,a)$ của Định nghĩa 04.11, và cột "Cực đại" là bảng mới.
-
-::: definition Định nghĩa 04.22 (Toán tử Bellman tối ưu, phần dư tối ưu)
-Cho MDP hữu hạn và $\gamma\in[0,1)$. Toán tử Bellman tối ưu (Bellman optimality operator) là ánh xạ $T_*:\mathbb R^n\to\mathbb R^n$ cho bởi, với $s\in\mathcal S$,
-
-$$
-\begin{aligned}
-(T_*V)(s)&=\max_{a\in\mathcal A(s)}Q_V(s,a)\\
-&=\max_{a\in\mathcal A(s)}\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma V(s')\bigr].
-\end{aligned}
+Q_V(s,a)=\sum_{s',r}p(s',r\mid s,a)\bigl[\underbrace{r}_{\text{(1)}}+\underbrace{\gamma V(s')}_{\text{(2)}}\bigr],\qquad s\in\mathcal S,\ a\in\mathcal A(s).
 \tag{4.1}
 $$
-
-Lặp giá trị (value iteration) là dãy $V_{k+1}=T_*V_k$ từ một bảng $V_0\in\mathbb R^n$. Phần dư tối ưu của bảng $V$ là $\Delta_*(V)=\lVert T_*V-V\rVert_\infty$.
 :::
 
-Toán tử $T_*$ khác $T_\pi$ đúng ở khối chọn hành động: $T_\pi$ lấy trung bình theo $\pi$, $T_*$ lấy cực đại. Với chính sách tham lam $\pi_V$ theo $V$, hai phép tính trùng nhau tại bảng $V$: $T_*V=T_{\pi_V}V$.
+Trong (4.1), số hạng (1) là phần thưởng của hành động $a$ ở bước đầu, số hạng (2) là giá trị chiết khấu của trạng thái kế, đọc từ bảng $V$. $Q_V(s,a)$ là lợi tức kỳ vọng khi làm $a$ một bước rồi nhận $V(s')$ như giá trị của phần còn lại. Theo Mệnh đề 03.3, $Q_{v_\pi}=q_\pi$; theo (2.1), $(T_\pi V)(s)=\sum_a\pi(a\mid s)Q_V(s,a)$, và với chính sách tất định, $(T_\pi V)(s)=Q_V(s,\pi(s))$.
 
-Phương trình Bellman tối ưu (3.1) viết gọn là $V=T_*V$, nên Định lý 04.20(a) nói rằng giá trị của chính sách ổn định là một điểm bất động của $T_*$.
+::: example Ví dụ 04.8 (Giá trị nhìn trước từ luôn nhanh)
+**Dữ kiện.** Xe đua, $\gamma=\tfrac12$, $V=v_{\pi_{\mathrm{nh}}}=(-\tfrac23;-10)$. Lái nhanh từ Mát hay lái chậm từ Nóng, xe sang Mát hay Nóng mỗi khả năng $\tfrac12$, nên $\nu=\tfrac12(-\tfrac23)+\tfrac12(-10)=-\tfrac{16}3$.
 
-Để chứng minh $T_*$ co, ta cần một bất đẳng thức về cực đại: phép lấy cực đại không làm tăng độ chênh lệch lớn nhất.
-
-::: lemma Bổ đề 04.23 (Cực đại không làm tăng chênh lệch)
-**Giả thiết.** $A$ là tập hữu hạn khác rỗng; $x_a,y_a\in\mathbb R$ với $a\in A$.
-
-**Kết luận.** $\bigl\lvert\max_ax_a-\max_ay_a\bigr\rvert\le\max_a\lvert x_a-y_a\rvert$.
-
-**Điều kiện áp dụng.** $A$ hữu hạn để cực đại đạt tại một phần tử.
-
-**Phạm vi.** Bổ đề so sánh hai cực đại trên cùng một tập chỉ số.
-:::
-
-::: proof Chứng minh Bổ đề 04.23
-**Bước 1 (một chiều).** Gọi $a^\circ$ là phần tử đạt $\max_ax_a$. Khi đó
-
+**Tính $Q_V$.**
 $$
 \begin{aligned}
-\max_ax_a-\max_ay_a
-&=x_{a^\circ}-\max_ay_a\\
-&\le x_{a^\circ}-y_{a^\circ}\\
-&\le\max_a\lvert x_a-y_a\rvert.
+Q_V(\mathrm M,\mathrm{ch})&=1+\tfrac12\cdot\bigl(-\tfrac23\bigr)=\tfrac23,\\
+Q_V(\mathrm M,\mathrm{nh})&=2+\tfrac12\cdot\bigl(-\tfrac{16}3\bigr)=-\tfrac23,\\
+Q_V(\mathrm N,\mathrm{ch})&=1+\tfrac12\cdot\bigl(-\tfrac{16}3\bigr)=-\tfrac53,\\
+Q_V(\mathrm N,\mathrm{nh})&=-10+\tfrac12\cdot0=-10.
 \end{aligned}
 $$
 
-Đẳng thức đầu dùng cách chọn $a^\circ$, bất đẳng thức thứ hai dùng $\max_ay_a\ge y_{a^\circ}$, bất đẳng thức cuối dùng định nghĩa cực đại.
+**Kiểm tra.** Ở hành động mà luôn nhanh chọn, $Q_V$ bằng $V$: $Q_V(\mathrm M,\mathrm{nh})=-\tfrac23=V(\mathrm M)$ và $Q_V(\mathrm N,\mathrm{nh})=-10=V(\mathrm N)$, vì $V=T_{\pi_{\mathrm{nh}}}V$.
 
-**Bước 2 (chiều kia).** Hoán vai trò của $x$ và $y$ cho $\max_ay_a-\max_ax_a\le\max_a\lvert x_a-y_a\rvert$. Hai chiều cùng nhau cho kết luận. $\square$
+**Diễn giải.** Ở cả hai trạng thái, chậm có giá trị nhìn trước lớn hơn $V(s)$, nên chính sách tham lam theo $V$ là luôn chậm, như Bài 03 đã tìm sau Định nghĩa 03.16.
 :::
 
-::: proposition Mệnh đề 04.24 ($T_*$ là ánh xạ co)
+![Cây nhìn trước từ Mát theo giá trị của luôn nhanh. Nhánh chậm, được tô màu, về Mát với phần thưởng 1 và cho Q bằng 2/3. Nhánh nhanh tới Mát hoặc Nóng, mỗi khả năng một nửa, phần thưởng 2, và cho Q bằng âm 2/3, đúng bằng v của Mát.](img/lec-04/lookahead-switch-deck.svg)
+
+Hình là phép tính hai dòng đầu của Ví dụ 04.8 dưới dạng cây: nhánh nhanh, hành động của luôn nhanh, cho đúng $v_{\pi_{\mathrm{nh}}}(\mathrm M)=-\tfrac23$, còn nhánh chậm được tô màu cho giá trị lớn hơn. Đổi sang nhánh chậm chỉ dựa trên một bước, nên phép tính này chưa cho biết giá trị của chính sách mới khi đổi ở mọi bước.
+
+### 4.2 Định lý cải thiện chính sách
+
+Trên xe đua, luôn chậm có $v_{\pi_{\mathrm{ch}}}=(2;2)$, lớn hơn $(-\tfrac23;-10)$ ở cả hai trạng thái. Định lý cải thiện chính sách (policy improvement theorem) nói rằng điều đó đúng cho mọi MDP hữu hạn: nếu đổi một bước không làm giảm lợi tức ở trạng thái nào, thì đổi ở mọi bước cũng không làm giảm.
+
+::: theorem Định lý 04.14 (Định lý cải thiện chính sách)
+**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $\pi$, $\pi'$ là hai chính sách trên trạng thái thỏa
+$$
+\sum_{a\in\mathcal A(s)}\pi'(a\mid s)\,Q_{v_\pi}(s,a)\ \ge\ v_\pi(s)
+\tag{4.2}
+$$
+với mọi $s\in\mathcal S$.
+
+**Kết luận.** $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s$; hơn nữa, $v_{\pi'}-v_\pi\ge T_{\pi'}v_\pi-v_\pi$. Nếu (4.2) chặt ở một trạng thái $s$, thì $v_{\pi'}(s)>v_\pi(s)$.
+:::
+
+Vế trái của (4.2) là $(T_{\pi'}v_\pi)(s)$: lợi tức kỳ vọng khi theo $\pi'$ một bước rồi theo $\pi$. Phần thưởng của nhiều bước theo $\pi'$ được cộng lại bằng chuỗi Neumann của Định lý 03.10; ý chính là mọi số hạng của chuỗi đều không âm.
+
+::: proof Chứng minh Định lý 04.14
+Theo Định lý 03.10, $v_{\pi'}=(I-\gamma P_{\pi'})^{-1}r_{\pi'}$. Viết $v_\pi=(I-\gamma P_{\pi'})^{-1}(I-\gamma P_{\pi'})v_\pi$ rồi lấy hiệu:
+$$
+\begin{aligned}
+v_{\pi'}-v_\pi&=(I-\gamma P_{\pi'})^{-1}\bigl(r_{\pi'}-(I-\gamma P_{\pi'})v_\pi\bigr)\\
+&=(I-\gamma P_{\pi'})^{-1}\bigl(r_{\pi'}+\gamma P_{\pi'}v_\pi-v_\pi\bigr)\\
+&=(I-\gamma P_{\pi'})^{-1}\bigl(T_{\pi'}v_\pi-v_\pi\bigr).
+\end{aligned}
+$$
+Đặt $d=T_{\pi'}v_\pi-v_\pi$. Giả thiết (4.2) nói rằng $d\ge0$ ở mọi thành phần. Theo Định lý 03.10(c),
+$$
+(I-\gamma P_{\pi'})^{-1}=\sum_{k\ge0}\gamma^kP_{\pi'}^k=I+\gamma P_{\pi'}+\gamma^2P_{\pi'}^2+\cdots,
+$$
+và mọi $P_{\pi'}^k$ có phần tử không âm. Do đó $v_{\pi'}-v_\pi=d+\sum_{k\ge1}\gamma^kP_{\pi'}^kd\ge d\ge0$. Nếu $d(s)>0$, thành phần $s$ của hiệu ít nhất bằng $d(s)>0$. $\square$
+:::
+
+Thế số với $\pi=\pi_{\mathrm{nh}}$, $\pi'=\pi_{\mathrm{ch}}$: Ví dụ 04.8 cho $d=(\tfrac23-(-\tfrac23);\ -\tfrac53-(-10))=(\tfrac43;\tfrac{25}3)$, và định lý cho $v_{\pi_{\mathrm{ch}}}-v_{\pi_{\mathrm{nh}}}\ge(\tfrac43;\tfrac{25}3)$. Hiệu thật là $(2+\tfrac23;\ 2+10)=(\tfrac83;12)$.
+
+Bỏ (4.2) thì kết luận có thể sai. Từ $\pi_1$, với $Q_{v_{\pi_1}}(\mathrm M,\mathrm{ch})=1+\tfrac12\cdot\tfrac72=\tfrac{11}4<\tfrac72=v_{\pi_1}(\mathrm M)$, đổi sang chậm ở Mát cho luôn chậm, với $v_{\pi_{\mathrm{ch}}}=(2;2)$: giá trị giảm ở Mát, và giảm cả ở Nóng, nơi chính sách không đổi, vì xe từ Nóng có thể sang Mát.
+
+Định lý 04.14 cho phép cải thiện ở mọi trạng thái cùng lúc: chọn ở mỗi $s$ một hành động đạt $\max_aQ_{v_\pi}(s,a)$, vì $\max_aQ_{v_\pi}(s,a)\ge\sum_a\pi(a\mid s)Q_{v_\pi}(s,a)=v_\pi(s)$. Chính sách nhận được là chính sách tham lam theo $v_\pi$, và (4.2) thỏa.
+
+### 4.3 Thuật toán, chạy tay và cài đặt
+
+**Lặp chính sách** (policy iteration) xen kẽ hai việc: đánh giá chính sách hiện có, rồi **cải thiện chính sách** (policy improvement) bằng cách chọn hành động tham lam theo giá trị vừa đánh giá. Khi nhiều hành động cùng đạt cực đại, thuật toán dùng quy tắc phá hòa (Bài 03, sau Định nghĩa 03.16) giữ hành động cũ nếu nó thuộc tập đạt cực đại, nên chính sách chỉ đổi ở trạng thái có một hành động với $Q_V$ lớn hơn chặt $Q_V(s,\pi(s))$. Khác phép liệt kê của Nhận xét 03.19, thuật toán chỉ đánh giá các chính sách trên một dãy có giá trị tăng.
+
+::: algorithm Thuật toán 04.15 (Lặp chính sách, LẶP-CHÍNH-SÁCH)
+**Đầu vào.** MDP hữu hạn với hàm động lực $p$; $0\le\gamma<1$; chính sách tất định ban đầu $\pi^{(0)}$; ngân sách $I_{\max}$ vòng.
+
+**Đầu ra.** Chính sách tất định $\pi$, bảng $V=v_\pi$ của chính sách đó và một nhãn: "ổn định" hoặc "chưa chứng nhận".
+
+`LẶP-CHÍNH-SÁCH`$(p,\gamma,\pi^{(0)},I_{\max})$
+1. $\pi\leftarrow\pi^{(0)}$.
+2. Với $i=1,\dots,I_{\max}$:
+   - **Đánh giá:** $V\leftarrow$ `ĐÁNH-GIÁ`$(\pi)$, bằng Thuật toán 03.11 (giải hệ) cho $V=v_\pi$.
+   - **Cải thiện:** $\pi'\leftarrow$ `CẢI-THIỆN-THAM-LAM`$(V,\pi)$.
+   - **Kiểm dừng:** nếu $\pi'=\pi$, trả $(\pi,V)$ với nhãn "ổn định".
+   - $\pi\leftarrow\pi'$, trừ khi $i=I_{\max}$.
+3. Trả $(\pi,V)$ với nhãn "chưa chứng nhận", với $\pi$ là chính sách vừa được đánh giá.
+
+`CẢI-THIỆN-THAM-LAM`$(V,\pi)$
+1. Với mỗi $s\in\mathcal S$: tính $Q_V(s,a)$ theo (4.1) cho mọi $a\in\mathcal A(s)$.
+2. Nếu $Q_V(s,\pi(s))=\max_aQ_V(s,a)$, đặt $\pi'(s)\leftarrow\pi(s)$; nếu không, $\pi'(s)\leftarrow$ một hành động đạt $\max_aQ_V(s,a)$.
+3. Trả $\pi'$.
+
+**Chi phí mỗi vòng.** Một lần đánh giá, khoảng $\tfrac23n^3$ phép tính khi giải hệ, cộng một lần cải thiện $O(n^2m)$.
+:::
+
+Với nhãn "chưa chứng nhận", thuật toán trả chính sách vừa được đánh giá cùng giá trị của nó, vì $\pi'$ chưa được đánh giá.
+
+::: example Ví dụ 04.9 (LẶP-CHÍNH-SÁCH từ luôn nhanh)
+**Dữ kiện.** Xe đua, $\gamma=\tfrac12$, $\pi^{(0)}=\pi_{\mathrm{nh}}$, $I_{\max}=10$. Thứ tự các cặp trong cột $Q_V$: $(\mathrm M,\mathrm{ch})$, $(\mathrm M,\mathrm{nh})$, $(\mathrm N,\mathrm{ch})$, $(\mathrm N,\mathrm{nh})$.
+
+**Vết chạy.**
+
+| Vòng | $\pi$ | $V=v_\pi$ | $Q_V$ | $\pi'$ |
+|---:|---|---|---|---|
+| $1$ | luôn nhanh | $(-\tfrac23;-10)$ | $(\tfrac23;-\tfrac23;-\tfrac53;-10)$ | luôn chậm |
+| $2$ | luôn chậm | $(2;2)$ | $(2;3;2;-10)$ | $\pi_1$ |
+| $3$ | $\pi_1$ | $(\tfrac72;\tfrac52)$ | $(\tfrac{11}4;\tfrac72;\tfrac52;-10)$ | $\pi_1$ |
+
+**Vòng 2.** $Q_V(\mathrm M,\mathrm{nh})=2+\tfrac12\cdot2=3>2=Q_V(\mathrm M,\mathrm{ch})$, nên Mát đổi sang nhanh; ở Nóng, chậm giữ nguyên vì $2>-10$.
+
+**Vòng 3.** $\pi_1$ đã chọn hành động đạt cực đại ở cả hai trạng thái, $\tfrac72$ ở Mát và $\tfrac52$ ở Nóng, nên $\pi'=\pi_1$ và thuật toán trả $(\pi_1,(\tfrac72;\tfrac52))$ với nhãn "ổn định".
+
+**Diễn giải.** Ba lần đánh giá, hai lần đổi chính sách. Giá trị tăng ở mọi trạng thái qua mỗi vòng: $(-\tfrac23;-10)\to(2;2)\to(\tfrac72;\tfrac52)$.
+:::
+
+Không có hòa nào trên xe đua với $\gamma=\tfrac12$: ở mỗi bảng $Q_V$ của ví dụ, hai hành động có giá trị khác nhau ở cả hai trạng thái.
+
+Hàm `lookahead` tính cả bảng $Q_V$ cỡ $(n,\lvert\mathcal A\rvert)$ bằng một phép nhân mảng. Phép so sánh `==` giữa hai số thực bằng nhau về lý thuyết có thể sai do làm tròn, và khi đó vòng lặp có thể đổi qua lại giữa hai hành động đồng hạng; `greedy_keep_ties` coi hành động cũ thuộc tập đạt cực đại khi nó kém cực đại không quá dung sai $\tau=10^{-9}$.
+
+```python fold
+TIE_TOL = 1e-9
+
+
+def lookahead(V, P, R, gamma):
+    """Bảng Q_V[s, a] theo (4.1), cỡ (n, |A|)."""
+    V_plus = np.r_[V, 0.0]
+    return (R + gamma * P @ V_plus).T           # (|A|, n, n+1) @ (n+1,) -> (|A|, n) -> (n, |A|)
+
+
+def greedy_keep_ties(Q, pi_old, tol=TIE_TOL):
+    """CẢI-THIỆN-THAM-LAM: giữ hành động cũ khi nó thuộc argmax (trong dung sai tol)."""
+    states = np.arange(Q.shape[0])
+    keep = Q[states, pi_old] >= Q.max(axis=1) - tol
+    return np.where(keep, pi_old, Q.argmax(axis=1))
+```
+
+```python fold
+def evaluate_policy_exact(pi, P, R, gamma):
+    """Giải (I - gamma P_pi) v = r_pi (Thuật toán 03.11), chính sách tất định pi[s]."""
+    n = P.shape[1]
+    states = np.arange(n)
+    P_pi, r_pi = P[pi, states, :n], R[pi, states]   # bỏ cột trạng thái kết thúc
+    return np.linalg.solve(np.eye(n) - gamma * P_pi, r_pi)
+
+
+def policy_iteration(pi_init, P, R, gamma, I_max=50):
+    """LẶP-CHÍNH-SÁCH (Thuật toán 04.15): trả (pi, V, nhãn, lịch sử số ô đổi)."""
+    pi, history = pi_init.copy(), []
+    for i in range(1, I_max + 1):
+        V = evaluate_policy_exact(pi, P, R, gamma)                  # đánh giá
+        pi_new = greedy_keep_ties(lookahead(V, P, R, gamma), pi)    # cải thiện
+        changed = int((pi_new != pi).sum())
+        history.append(changed)
+        if changed == 0:                                            # kiểm dừng
+            return pi, V, "ổn định", history
+        if i == I_max:
+            return pi, V, "chưa chứng nhận", history
+        pi = pi_new
+```
+
+Với mảng `P`, `R` của xe đua ở mục 2.3, `policy_iteration(np.array([1, 1]), P, R, 0.5)` trả `pi = [1, 0]` (nhanh ở Mát, chậm ở Nóng), `V = [3.5, 2.5]`, nhãn `"ổn định"` và lịch sử số trạng thái đổi hành động `[2, 1, 0]`, như Ví dụ 04.9.
+
+### 4.4 Dừng hữu hạn và tính tối ưu
+
+Ví dụ 04.9 dừng sau ba vòng ở $\pi_1$, và $\pi_1$ là chính sách tối ưu đã được chứng nhận ở Ví dụ 03.10. Với mọi MDP hữu hạn và mọi chính sách ban đầu, chúng ta cần biết:
+
+- thuật toán có dừng không;
+- chính sách trả về có luôn tối ưu không.
+
+::: definition Định nghĩa 04.16 (Chính sách ổn định)
+**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $\pi$ là chính sách tất định.
+
+**Định nghĩa.** $\pi$ là **chính sách ổn định** (stable policy) nếu $Q_{v_\pi}(s,\pi(s))=\max_{a\in\mathcal A(s)}Q_{v_\pi}(s,a)$ với mọi $s\in\mathcal S$.
+:::
+
+Với quy tắc phá hòa của `CẢI-THIỆN-THAM-LAM`, $\pi$ ổn định khi và chỉ khi `CẢI-THIỆN-THAM-LAM`$(v_\pi,\pi)=\pi$, tức khi Thuật toán 04.15 trả nhãn "ổn định". Trên xe đua, $\pi_1$ ổn định; luôn chậm không ổn định, vì $Q_{v_{\pi_{\mathrm{ch}}}}(\mathrm M,\mathrm{nh})=3>2$.
+
+::: proposition Mệnh đề 04.17 (Lặp chính sách dừng sau hữu hạn vòng)
+**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; Thuật toán 04.15 với đánh giá chính xác, quy tắc phá hòa giữ hành động cũ và $I_{\max}\ge\prod_{s\in\mathcal S}\lvert\mathcal A(s)\rvert$.
+
+**Kết luận.** Từ mọi chính sách tất định $\pi^{(0)}$, thuật toán trả nhãn "ổn định" sau không quá $\prod_{s}\lvert\mathcal A(s)\rvert$ vòng. Các chính sách $\pi^{(0)},\pi^{(1)},\dots$ của các vòng đôi một khác nhau, và $v_{\pi^{(0)}}\le v_{\pi^{(1)}}\le\cdots$.
+:::
+
+::: proof Chứng minh Mệnh đề 04.17
+**Lộ trình.** Mỗi vòng chưa dừng làm giá trị tăng chặt ở ít nhất một trạng thái, nên không chính sách nào xuất hiện hai lần, và chỉ có hữu hạn chính sách tất định.
+
+Xét một vòng chưa dừng, với chính sách $\pi$ và $\pi'=$ `CẢI-THIỆN-THAM-LAM`$(v_\pi,\pi)\ne\pi$. Với chính sách tất định, $Q_{v_\pi}(s,\pi(s))=(T_\pi v_\pi)(s)=v_\pi(s)$. Ở mọi trạng thái, $\pi'(s)$ đạt cực đại, nên $Q_{v_\pi}(s,\pi'(s))\ge v_\pi(s)$, tức là (4.2). Ở trạng thái $s$ mà $\pi'(s)\ne\pi(s)$, quy tắc phá hòa chỉ đổi khi $\pi(s)$ không đạt cực đại, nên $Q_{v_\pi}(s,\pi'(s))>v_\pi(s)$. Định lý 04.14 cho $v_{\pi'}\ge v_\pi$ và $v_{\pi'}(s)>v_\pi(s)$, tức $v_{\pi'}\ne v_\pi$.
+
+Giả sử $\pi^{(j)}=\pi^{(i)}$ với $i<j$. Dãy giá trị không giảm, nên $v_{\pi^{(i)}}\le v_{\pi^{(i+1)}}\le v_{\pi^{(j)}}=v_{\pi^{(i)}}$, suy ra $v_{\pi^{(i+1)}}=v_{\pi^{(i)}}$, mâu thuẫn với đoạn trên. Vậy các chính sách đôi một khác nhau. Có đúng $\prod_s\lvert\mathcal A(s)\rvert$ chính sách tất định, nên thuật toán dừng ở nhãn "ổn định" sau không quá chừng ấy vòng. $\square$
+:::
+
+Chứng minh dùng quy tắc phá hòa ở câu "chỉ đổi khi $\pi(s)$ không đạt cực đại". Trừ chi phí $c=\tfrac{25}2$ vào mọi phần thưởng của xe đua. Với $\pi_1$, $v(\mathrm M)=-\tfrac{21}2+\tfrac12\nu$ và $v(\mathrm N)=-\tfrac{23}2+\tfrac12\nu$, nên $\nu=\tfrac12(-22+\nu)$, tức $\nu=-22$ và $v_{\pi_1}=(-\tfrac{43}2;-\tfrac{45}2)$; luôn nhanh có cùng giá trị. Ở Nóng, $Q(\mathrm N,\mathrm{ch})=-\tfrac{23}2+\tfrac12(-22)=-\tfrac{45}2=Q(\mathrm N,\mathrm{nh})$; ở Mát, $Q(\mathrm M,\mathrm{ch})=-\tfrac{89}4<-\tfrac{43}2=Q(\mathrm M,\mathrm{nh})$. Cả hai chính sách ổn định. Một quy tắc đổi sang hành động khác khi hòa cho dãy $\pi_1\to$ luôn nhanh $\to\pi_1\to\cdots$, không bao giờ dừng.
+
+![Mặt phẳng với trục ngang v của Mát, trục dọc v của Nóng, bốn chấm cho bốn chính sách tất định. Mũi tên vòng 1 đi từ luôn nhanh tới luôn chậm, vòng 2 từ luôn chậm tới pi 1, cả hai đi lên và sang phải; pi 1 có thẻ ổn định.](img/lec-04/policy-lattice-path-deck.svg)
+
+Mỗi chấm của hình là giá trị $(v_\pi(\mathrm M);v_\pi(\mathrm N))$ của một chính sách tất định; hai mũi tên là vết chạy của Ví dụ 04.9. Mỗi mũi tên đi lên và sang phải, tức giá trị tăng ở cả hai trạng thái; Mệnh đề 04.17 chỉ bảo đảm giá trị không giảm và tăng chặt ở ít nhất một trạng thái.
+
+::: theorem Định lý 04.18 (Chính sách ổn định là tối ưu)
 **Giả thiết.** MDP hữu hạn; $0\le\gamma<1$.
 
-**Kết luận.** $\lVert T_*U-T_*V\rVert_\infty\le\gamma\lVert U-V\rVert_\infty$ với mọi $U,V\in\mathbb R^n$.
+**Kết luận.** (a) Nếu $\pi$ tất định và ổn định, thì $v_\pi$ thỏa phương trình Bellman tối ưu
+$$
+v_\pi(s)=\max_{a\in\mathcal A(s)}Q_{v_\pi}(s,a),\qquad s\in\mathcal S .
+\tag{4.3}
+$$
 
-**Điều kiện áp dụng.** Mỗi $\mathcal A(s)$ hữu hạn khác rỗng; trọng số của mô hình không âm với tổng bằng $1$.
+(b) Mọi chính sách ổn định là tối ưu, và $v_\pi=v_*$.
 
-**Phạm vi.** Hệ số co bằng hệ số của $T_\pi$ trong Mệnh đề 04.4.
+(c) Phương trình Bellman tối ưu có nghiệm, nghiệm đó là $v_*$, và có một chính sách tất định tối ưu.
 :::
 
-::: proof Chứng minh Mệnh đề 04.24
-**Bước 1 (từng hành động).** Với $s,a$ cố định, phần thưởng triệt tiêu trong hiệu như ở Bước 1–2 của chứng minh Mệnh đề 04.4, áp dụng cho chính sách chọn $a$ với xác suất $1$:
+::: proof Chứng minh Định lý 04.18
+(a) Ổn định cho $\max_aQ_{v_\pi}(s,a)=Q_{v_\pi}(s,\pi(s))$, và $Q_{v_\pi}(s,\pi(s))=(T_\pi v_\pi)(s)=v_\pi(s)$ theo (2.2). Ghép hai đẳng thức được (4.3).
 
+(b) Theo (4.1), vế phải của (4.3) là vế phải của phương trình Bellman tối ưu ở Định lý 03.17 với $v=v_\pi$. Ổn định cũng nói rằng $\pi$ chọn hành động đạt cực đại, nên $\pi$ tham lam theo $v_\pi$. Định lý 03.17(c) cho $v_\pi=v_*$ và $\pi$ tối ưu.
+
+(c) Mọi $\mathcal A(s)$ khác rỗng, nên có ít nhất một chính sách tất định $\pi^{(0)}$. Mệnh đề 04.17 cho một chính sách tất định ổn định $\pi$ từ $\pi^{(0)}$; (a) và (b) cho $v_\pi=v_*$ là nghiệm của (4.3), và $\pi$ tất định tối ưu. Theo Định lý 03.17(c), phương trình có nhiều nhất một nghiệm. $\square$
+:::
+
+Định nghĩa 03.14 lấy $v_*$ là cận trên đúng, có thể không đạt được; Mệnh đề 04.17 dựng một chính sách cụ thể, và Định lý 03.17 chứng minh chính sách đó đạt cận trên ở mọi trạng thái. Tập $\Pi$ chứa cả chính sách ngẫu nhiên, nhưng phần (c) cho thấy một chính sách tất định là đủ. Đọc thêm của Bài 03 dẫn sự tồn tại nghiệm của (6.1) từ tính co của toán tử tối ưu; phần (c) chứng minh điều đó bằng Định lý 03.10, 03.17, 04.14 và số hữu hạn các chính sách tất định.
+
+::: remark Nhận xét 04.19 (Chi phí mỗi vòng và đánh giá gần đúng)
+- **Chi phí.** Đánh giá bằng Thuật toán 04.8 thay phép giải hệ bằng $k$ lượt quét $O(n^2m)$. Chặn
+ $\prod_s\lvert\mathcal A(s)\rvert$ của Mệnh đề 04.17 tăng theo hàm mũ của $n$, nhưng trên các ví dụ của chương số vòng nhỏ hơn rất nhiều: ba vòng trên xe đua; sáu vòng trên CartPole rời rạc hóa (Tình huống 04.1), một mô hình có $2^{324}$ chính sách tất định.
+- **Đánh giá gần đúng.** Mệnh đề 04.17 và Định lý 04.18 phát biểu cho đánh giá chính xác. Nếu `ĐÁNH-GIÁ` là Thuật toán 04.8 với ngưỡng $\eta>0$, bảng $V$ chỉ gần $v_\pi$; khi đó nhãn "ổn định" mất tính chứng nhận tối ưu, và Mệnh đề 04.17 không còn bảo đảm thuật toán dừng.
+:::
+
+**Câu hỏi tự kiểm tra.**
+
+1. Tính $Q_{v_{\pi_2}}$ trên xe đua, $\gamma=\tfrac12$, với $\pi_2$ chậm ở Mát, nhanh ở Nóng và $v_{\pi_2}=(2;-10)$. Chính sách tham lam là chính sách nào, và Định lý 04.14 cho chặn dưới nào cho giá trị của nó?
+2. Với $\gamma=0{,}9$, $v_{\pi_1}=(15{,}5;14{,}5)$. $\pi_1$ có ổn định không?
+3. Chứng minh Định lý 04.18(c) dùng Mệnh đề 04.17. Nếu bỏ quy tắc phá hòa, phần nào của chứng minh hỏng?
+
+::: solution Lời giải câu hỏi tự kiểm tra
+1. $\nu=\tfrac12\cdot2+\tfrac12\cdot(-10)=-4$. $Q(\mathrm M,\mathrm{ch})=1+\tfrac12\cdot2=2$, $Q(\mathrm M,\mathrm{nh})=2+\tfrac12(-4)=0$, $Q(\mathrm N,\mathrm{ch})=1+\tfrac12(-4)=-1$, $Q(\mathrm N,\mathrm{nh})=-10$. Tham lam là luôn chậm; $d=(2-2;\ -1-(-10))=(0;9)$, nên $v_{\pi_{\mathrm{ch}}}\ge(2;-1)$. Thật vậy, $v_{\pi_{\mathrm{ch}}}=(2;2)$.
+2. $\nu=\tfrac12\cdot15{,}5+\tfrac12\cdot14{,}5=15$.
+ $Q(\mathrm M,\mathrm{ch})=1+0{,}9\cdot15{,}5=14{,}95$, $Q(\mathrm M,\mathrm{nh})=2+0{,}9\cdot15=15{,}5$, $Q(\mathrm N,\mathrm{ch})=1+0{,}9\cdot15=14{,}5$, $Q(\mathrm N,\mathrm{nh})=-10$. $\pi_1$ đạt cực đại ở cả hai trạng thái, nên ổn định và tối ưu với $\gamma=0{,}9$.
+3. Bước "mỗi vòng chưa dừng tăng chặt giá trị ở một trạng thái". Không có quy tắc phá hòa, thuật toán có thể đổi giữa hai hành động đồng hạng; khi đó $v_{\pi'}=v_\pi$, một chính sách có thể lặp lại, và vòng lặp có thể không dừng, như ví dụ chi phí $c=\tfrac{25}2$.
+:::
+
+Mỗi vòng của lặp chính sách đánh giá chính sách hiện có đến hội tụ rồi mới cải thiện, kể cả khi bảng đang lặp đã đủ để chọn chính sách tiếp theo.
+
+<!-- note-topic-id: lec-04-topic-07 -->
+## 5. Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ
+
+Chúng ta tìm cách cải thiện sau mỗi lượt quét và chứng minh cách đó vẫn hội tụ về $v_*$.
+
+### 5.1 Gộp cải thiện vào lượt quét: toán tử Bellman tối ưu
+
+Ở vòng 2 của Ví dụ 04.9, lặp $V\leftarrow T_{\pi_{\mathrm{ch}}}V$ từ $V_0=v_{\pi_{\mathrm{nh}}}=(-\tfrac23;-10)$ cần $9$ lượt để sai số tới $v_{\pi_{\mathrm{ch}}}=(2;2)$ dưới $0{,}01$. Chính sách tham lam theo bảng $V_k$ đã là $\pi_1$ từ $k=1$, và không đổi ở tám lượt còn lại.
+
+![Sai số theo thang log khi đánh giá luôn chậm từ giá trị của luôn nhanh, lượt 0 đến 9, cắt vạch 0,01 ở lượt 9. Hàng dưới ghi chính sách tham lam theo bảng: luôn chậm ở lượt 0, pi 1 từ lượt 1, trong một ô tô màu.](img/lec-04/pi-vs-vi-sweeps-deck.svg)
+
+Hình đặt đường sai số và hàng chính sách tham lam trên cùng trục lượt. Ý tưởng là cải thiện ngay trong lượt quét, thay kỳ vọng theo $\pi$ ở (2.1) bằng cực đại theo hành động.
+ Lượt thứ nhất từ $v_{\pi_{\mathrm{nh}}}$ ở Mát khi đó là
+$$
+V(\mathrm M)\leftarrow\max\bigl\{Q_V(\mathrm M,\mathrm{ch}),\,Q_V(\mathrm M,\mathrm{nh})\bigr\}=\max\bigl\{\tfrac23,\,-\tfrac23\bigr\}=\tfrac23,
+$$
+với hai giá trị nhìn trước của Ví dụ 04.8.
+
+::: definition Định nghĩa 04.20 (Toán tử Bellman tối ưu, phần dư tối ưu)
+**Giả thiết.** Như Định nghĩa 04.13.
+
+**Định nghĩa.** **Toán tử Bellman tối ưu** (Bellman optimality operator) là ánh xạ $T_*:\mathbb R^n\to\mathbb R^n$,
+$$
+(T_*V)(s)=\underbrace{\max_{a\in\mathcal A(s)}}_{\text{(1)}}\ \underbrace{Q_V(s,a)}_{\text{(2)}},\qquad s\in\mathcal S ,
+\tag{5.1}
+$$
+và **phần dư Bellman tối ưu** của $V$ là $\Delta_*(V)=\lVert T_*V-V\rVert_\infty$.
+:::
+
+Thành phần (1) chọn hành động tốt nhất ở bước đầu; thành phần (2) là giá trị nhìn trước (4.1) của hành động đó theo bảng $V$. Phương trình (4.3) viết gọn thành $V=T_*V$, và theo Định lý 04.18(c), $v_*$ là một điểm bất động của $T_*$.
+
+Phép cực đại không tuyến tính, nên chứng minh tính co của $T_\pi$ qua ma trận $P_\pi$ không dùng lại được; bước đó được thay bằng một bất đẳng thức về hai cực đại.
+
+![Hai hàm f và g trên bốn hành động, mỗi hành động một đoạn nối hai giá trị; đoạn dài nhất được tô màu. Hai vạch ngang ở mức max f và max g; ngoặc bên phải ghi khoảng cách giữa hai vạch không vượt đoạn dài nhất.](img/lec-04/max-gap-deck.svg)
+
+Hình cho hai hàm đạt cực đại ở hai hành động khác nhau. Khoảng cách giữa hai vạch cực đại vẫn không vượt đoạn dài nhất, vì từ vạch $\max f$ đi xuống theo đoạn ở $a_2$ ta gặp $g(a_2)\le\max g$.
+
+::: proposition Mệnh đề 04.21 (Tính co của $T_*$)
+**Giả thiết.** (a) $f,g$ là hai hàm trên một tập hữu hạn $\mathcal A$. (b), (c): MDP hữu hạn; $U,V\in\mathbb R^n$.
+
+**Kết luận.** (a) $\lvert\max_af(a)-\max_ag(a)\rvert\le\max_a\lvert f(a)-g(a)\rvert$.
+
+(b) Với $\gamma\ge0$, nếu $U\le V$ thì $T_*U\le T_*V$.
+
+(c) Với $0\le\gamma<1$, $\lVert T_*U-T_*V\rVert_\infty\le\gamma\lVert U-V\rVert_\infty$.
+:::
+
+::: proof Chứng minh Mệnh đề 04.21
+(a) Gọi $a^\star$ là một hành động đạt $\max f$. Khi đó
+$$
+\max_af(a)-\max_ag(a)\le f(a^\star)-g(a^\star)\le\max_a\lvert f(a)-g(a)\rvert .
+$$
+Đổi vai $f$ và $g$ cho bất đẳng thức theo chiều ngược lại.
+
+(b) Nếu $U\le V$, mọi số hạng $p(s',r\mid s,a)\gamma U(s')$ của (4.1) không vượt số hạng tương ứng với $V$, nên $Q_U(s,a)\le Q_V(s,a)$ với mọi $(s,a)$; lấy cực đại hai vế.
+
+(c) Áp dụng (a) với $f=Q_U(s,\cdot)$, $g=Q_V(s,\cdot)$. Phần thưởng triệt tiêu trong hiệu:
 $$
 \begin{aligned}
-&\bigl\lvert Q_U(s,a)-Q_V(s,a)\bigr\rvert\\
-&\quad=\gamma\Bigl\lvert\sum_{s',r}p(s',r\mid s,a)\bigl[U(s')-V(s')\bigr]\Bigr\rvert\\
-&\quad\le\gamma\lVert U-V\rVert_\infty .
+\lvert(T_*U)(s)-(T_*V)(s)\rvert&\le\max_a\bigl\lvert Q_U(s,a)-Q_V(s,a)\bigr\rvert\\
+&=\gamma\max_a\Bigl\lvert\sum_{s',r}p(s',r\mid s,a)\bigl(U(s')-V(s')\bigr)\Bigr\rvert\\
+&\le\gamma\lVert U-V\rVert_\infty ,
+\end{aligned}
+$$
+vì tổng xác suất trên các trạng thái không kết thúc không vượt quá $1$ và hiệu bằng $0$ ở trạng thái kết thúc. Lấy cực đại theo $s$. $\square$
+:::
+
+### 5.2 Thuật toán lặp giá trị
+
+**Lặp giá trị** (value iteration) lặp $V\leftarrow T_*V$ và trích chính sách tham lam theo bảng cuối. So với Thuật toán 04.8, chỉ dòng quét đổi: phép cực đại thay kỳ vọng theo $\pi$.
+
+::: algorithm Thuật toán 04.22 (Lặp giá trị, LẶP-GIÁ-TRỊ)
+**Đầu vào.** MDP hữu hạn với hàm động lực $p$; $0\le\gamma<1$; bảng khởi tạo $V_0$, mặc định $0$; ngưỡng $\eta=(1-\gamma)\varepsilon$; ngân sách $K$.
+
+**Đầu ra.** Bảng $V$, chính sách tham lam $\pi_V$ theo $V$, phần dư $\Delta=\Delta_*(V)$, số lượt $k$ và một nhãn dừng.
+
+`LẶP-GIÁ-TRỊ`$(p,\gamma,V_0,\eta,K)$
+1. $V\leftarrow V_0$; $k\leftarrow0$.
+2. **Nhìn trước:** $Q(s,a)\leftarrow Q_V(s,a)$ theo (4.1) cho mọi cặp, từ cùng bảng $V$.
+3. **Cực đại:** $W(s)\leftarrow\max_aQ(s,a)$; $\pi_V(s)\leftarrow$ một hành động đạt cực đại, hành động có chỉ số nhỏ nhất khi hòa.
+4. **Kiểm dừng:** $\Delta\leftarrow\lVert W-V\rVert_\infty$; nếu $\Delta\le\eta$, trả $(V,\pi_V,\Delta,k)$ với nhãn "đạt ngưỡng"; nếu $k=K$, trả $(V,\pi_V,\Delta,k)$ với nhãn "hết ngân sách, chưa đạt ngưỡng".
+5. $V\leftarrow W$; $k\leftarrow k+1$; quay lại dòng 2.
+
+**Chi phí mỗi lượt.** $O(n^2m)$, như một lượt của Thuật toán 04.8 cộng phép cực đại.
+:::
+
+Bảng trả về, chính sách trích và phần dư cùng tính từ một bảng $V$.
+
+::: example Ví dụ 04.10 (LẶP-GIÁ-TRỊ từ giá trị của luôn nhanh)
+**Dữ kiện.** Xe đua, $\gamma=\tfrac12$, $V_0=v_{\pi_{\mathrm{nh}}}=(-\tfrac23;-10)$; $v_*=v_{\pi_1}=(\tfrac72;\tfrac52)$. Với $\nu=\tfrac12V(\mathrm M)+\tfrac12V(\mathrm N)$ của bảng hiện tại, $Q_V=(1+\tfrac12V(\mathrm M);\ 2+\tfrac12\nu;\ 1+\tfrac12\nu;\ -10)$ theo thứ tự $(\mathrm M,\mathrm{ch})$, $(\mathrm M,\mathrm{nh})$, $(\mathrm N,\mathrm{ch})$, $(\mathrm N,\mathrm{nh})$.
+
+**Lượt 1.** $\nu=-\tfrac{16}3$:
+$$
+\begin{aligned}
+V_1(\mathrm M)&=\max\bigl\{1+\tfrac12\cdot(-\tfrac23),\ 2+\tfrac12\cdot(-\tfrac{16}3)\bigr\}=\max\{\tfrac23,-\tfrac23\}=\tfrac23,\\
+V_1(\mathrm N)&=\max\bigl\{1+\tfrac12\cdot(-\tfrac{16}3),\ -10\bigr\}=\max\{-\tfrac53,-10\}=-\tfrac53.
 \end{aligned}
 $$
 
-**Bước 2 (qua cực đại).** Theo Bổ đề 04.23 với $x_a=Q_U(s,a)$, $y_a=Q_V(s,a)$:
-
+**Lượt 2.** $\nu=\tfrac12\cdot\tfrac23+\tfrac12\cdot(-\tfrac53)=-\tfrac12$:
 $$
 \begin{aligned}
-&\bigl\lvert(T_*U)(s)-(T_*V)(s)\bigr\rvert\\
-&\quad\le\max_a\bigl\lvert Q_U(s,a)-Q_V(s,a)\bigr\rvert\\
-&\quad\le\gamma\lVert U-V\rVert_\infty .
+V_2(\mathrm M)&=\max\bigl\{1+\tfrac12\cdot\tfrac23,\ 2+\tfrac12\cdot(-\tfrac12)\bigr\}=\max\{\tfrac43,\tfrac74\}=\tfrac74,\\
+V_2(\mathrm N)&=\max\bigl\{1+\tfrac12\cdot(-\tfrac12),\ -10\bigr\}=\tfrac34.
 \end{aligned}
 $$
 
-**Bước 3 (lấy cực đại).** Bất đẳng thức của Bước 2 đúng với mọi $s$; lấy cực đại theo $s$ cho kết luận. $\square$
+**Vết chạy.** Cột "tham lam" là $\pi_{V_k}$, gồm các hành động đạt cực đại khi tính $V_{k+1}$.
+
+| $k$ | $V_k$ | tham lam | $\Delta_*(V_k)$ | chặn $2\Delta_*(V_k)$ | sai số $\lVert V_k-v_*\rVert_\infty$ |
+|---:|---|---|---:|---:|---:|
+| $0$ | $(-\tfrac23;-10)$ | luôn chậm | $\tfrac{25}3$ | $\tfrac{50}3$ | $\tfrac{25}2$ |
+| $1$ | $(\tfrac23;-\tfrac53)$ | $\pi_1$ | $\tfrac{29}{12}$ | $\tfrac{29}6$ | $\tfrac{25}6$ |
+| $2$ | $(\tfrac74;\tfrac34)$ | $\pi_1$ | $\tfrac78$ | $\tfrac74$ | $\tfrac74$ |
+| $3$ | $(\tfrac{21}8;\tfrac{13}8)$ | $\pi_1$ | $\tfrac7{16}$ | $\tfrac78$ | $\tfrac78$ |
+
+**Diễn giải.** Ở lượt 1, phép cực đại chọn chậm ở cả hai trạng thái, nên $V_1$ trùng bảng sau một lượt đánh giá luôn chậm. Từ lượt 2, phép cực đại chọn hành động của $\pi_1$, và từ $k=2$, sai số giảm một nửa mỗi lượt.
+ Sai số dưới $10^{-3}$ sau $13$ lượt.
 :::
 
-Trên mô hình hai trạng thái với $U=(10,11)$ và $V=(0,0)$ như Ví dụ 04.4, $T_*U=(\max\{10;\,9{,}9\},\ \max\{11;\,12{,}9\})=(10;\,12{,}9)$ và $T_*V=(1,3)$, nên $\lVert T_*U-T_*V\rVert_\infty=9{,}9=0{,}9\cdot11$: chặn của Mệnh đề 04.24 đạt dấu bằng.
+```python fold
+def value_iteration(P, R, gamma, eta, K, V0=None):
+    """LẶP-GIÁ-TRỊ (Thuật toán 04.22): trả (V, pi_V, Delta, k, nhãn, các phần dư)."""
+    V, k, deltas = (np.zeros(P.shape[1]) if V0 is None else V0.copy()), 0, []
+    while True:
+        Q = lookahead(V, P, R, gamma)           # nhìn trước: Q_V, cỡ (n, |A|)
+        W, pi_V = Q.max(axis=1), Q.argmax(axis=1)   # cực đại; argmax chọn chỉ số nhỏ nhất khi hòa
+        delta = np.abs(W - V).max()             # Delta_*(V)
+        deltas.append(delta)
+        if delta <= eta:
+            return V, pi_V, delta, k, "đạt ngưỡng", np.array(deltas)
+        if k == K:
+            return V, pi_V, delta, k, "hết ngân sách, chưa đạt ngưỡng", np.array(deltas)
+        V, k = W, k + 1
+```
 
-<!-- note-topic-id: lec-04-part-11 -->
-### 4.3 Tồn tại chính sách tối ưu
+Trên xe đua, `value_iteration(P, R, 0.5, eta=0.005, K=100, V0=np.array([-2/3, -10.0]))` trả nhãn `"đạt ngưỡng"` và `pi_V = [1, 0]`, tức $\pi_1$.
 
-Theo Định lý 04.5 và Mệnh đề 04.24, $T_*$ có đúng một điểm bất động. Định lý 04.20 mới so với các chính sách Markov dừng, còn Định nghĩa 04.19 lấy cận trên trên toàn bộ $\Pi$. Định lý sau nối hai điều: điểm bất động của $T_*$ là $v_*$, và có một chính sách Markov dừng, xác định đạt được nó.
+::: corollary Hệ quả 04.23 (Hội tụ của lặp giá trị)
+**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $V_0\in\mathbb R^n$ bất kỳ và $V_{k+1}=T_*V_k$.
 
-::: theorem Định lý 04.25 (Tồn tại chính sách tối ưu Markov dừng, xác định)
-**Giả thiết.** MDP hữu hạn với tính Markov, phần thưởng bị chặn, $0\le\gamma<1$.
+**Kết luận.** (a) $v_*$ là điểm bất động duy nhất của $T_*$.
 
-**Kết luận.**
+(b) $\lVert V_k-v_*\rVert_\infty\le\gamma^k\lVert V_0-v_*\rVert_\infty$ với mọi $k\ge0$.
 
-- (a) Điểm bất động duy nhất $\bar V$ của $T_*$ bằng $v_*$; tức $v_*$ là nghiệm duy nhất của $V=T_*V$.
-- (b) Mọi chính sách Markov dừng xác định tham lam theo $v_*$ là chính sách tối ưu trên toàn bộ $\Pi$.
-- (c) $v_*(s)=\max_{a\in\mathcal A(s)}q_*(s,a)$ với mọi $s$, và $q_*$ thỏa phương trình Bellman tối ưu cho giá trị hành động: $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma\max_{a'\in\mathcal A(s')}q_*(s',a')\bigr]$ với mọi $s\in\mathcal S$, $a\in\mathcal A(s)$, quy ước $\max_{a'}q_*(s_{\mathrm{term}},a')=0$.
-- (d) Chính sách ổn định trả về bởi Thuật toán 04.17 là tối ưu trên toàn bộ $\Pi$.
-
-**Điều kiện áp dụng.** Tập hành động hữu hạn để cực đại đạt; tính Markov của môi trường dùng ở bước chặn chính sách phụ thuộc lịch sử.
-
-**Phạm vi.** Kết quả thuộc về MDP chiết khấu với tập trạng thái và hành động hữu hạn. Với tập hành động vô hạn, cận trên có thể không đạt.
+(c) Với mọi $V\in\mathbb R^n$, $\lVert V-v_*\rVert_\infty\le\Delta_*(V)/(1-\gamma)$; do đó nhãn "đạt ngưỡng" của Thuật toán 04.22 với $\eta=(1-\gamma)\varepsilon$ bảo đảm $\lVert V-v_*\rVert_\infty\le\varepsilon$.
 :::
 
-::: proof Chứng minh Định lý 04.25
-**Bước 1 (điểm bất động).** Theo Mệnh đề 04.24 và Định lý 04.5(a), $T_*$ có đúng một điểm bất động $\bar V$.
+::: proof Chứng minh Hệ quả 04.23
+(a) Theo Định lý 04.18(c), $v_*=T_*v_*$. Hai điểm bất động $X$, $Y$ thỏa $\lVert X-Y\rVert_\infty\le\gamma\lVert X-Y\rVert_\infty$ theo Mệnh đề 04.21(c), nên trùng nhau. Cách thứ hai: Định lý 04.4 cho $T_*$ đúng một điểm bất động, và Định lý 03.17(c) cho điểm bất động đó bằng $v_*$.
 
-**Bước 2 ($\bar V$ đạt được).** Chọn tại mỗi $s$ một hành động $\bar\pi(s)\in\arg\max_aQ_{\bar V}(s,a)$; tập $\arg\max$ khác rỗng vì $\mathcal A(s)$ hữu hạn. Khi đó $T_{\bar\pi}\bar V=T_*\bar V=\bar V$, tức $\bar V$ là điểm bất động của $T_{\bar\pi}$. Theo Hệ quả 04.6(a), $\bar V=v_{\bar\pi}$.
-
-**Bước 3 (một bước của chính sách bất kỳ).** Lấy $\pi\in\Pi$ bất kỳ, xuất phát từ $S_0=s$; từ đây đến hết chứng minh, $\mathbb E_\pi$ và $\Pr$ đều có điều kiện $S_0=s$, nên $\mathbb E_\pi[\bar V(S_0)]=\bar V(s)$. Gọi $H_t=(S_0,A_0,R_1,\dots,S_t)$ là lịch sử tới thời điểm $t$. Nếu $S_t\in\mathcal S$, chính sách chọn $A_t$ theo phân phối $\pi_t(\cdot\mid H_t)$, và theo tính Markov, cặp $(S_{t+1},R_{t+1})$ có phân phối $p(\cdot,\cdot\mid S_t,A_t)$ bất kể phần còn lại của $H_t$. Do đó
-
-$$
-\begin{aligned}
-\mathbb E_\pi\bigl[R_{t+1}+\gamma\bar V(S_{t+1})\mid H_t\bigr]
-&=\sum_a\pi_t(a\mid H_t)\,Q_{\bar V}(S_t,a)\\
-&\le\max_aQ_{\bar V}(S_t,a)\\
-&=\bar V(S_t).
-\end{aligned}
-$$
-
-Đẳng thức đầu dùng tính Markov và (2.1), bất đẳng thức dùng tính chất trung bình không vượt cực đại, đẳng thức cuối dùng $\bar V=T_*\bar V$.
-
-Nếu $S_t=s_{\mathrm{term}}$, cả $R_{t+1}$ lẫn $\bar V(S_{t+1})$ bằng $0$ và bất đẳng thức đúng với dấu bằng.
-
-**Bước 4 (cộng dồn).** Nhân Bước 3 với $\gamma^t$ và lấy kỳ vọng hai vế theo luật kỳ vọng lặp:
-
-$$
-\begin{aligned}
-\gamma^t\,\mathbb E_\pi[R_{t+1}]&\le\gamma^t\,\mathbb E_\pi[\bar V(S_t)]\\
-&\quad-\gamma^{t+1}\,\mathbb E_\pi[\bar V(S_{t+1})].
-\end{aligned}
-$$
-
-Cộng từ $t=0$ tới $N-1$, các số hạng ở giữa vế phải triệt tiêu từng cặp:
-
-$$
-\begin{aligned}
-\mathbb E_\pi\Bigl[\sum_{t=0}^{N-1}\gamma^tR_{t+1}\Bigr]&\le\bar V(s)\\
-&\quad-\gamma^N\,\mathbb E_\pi[\bar V(S_N)].
-\end{aligned}
-$$
-
-**Bước 5 (qua giới hạn).** Số hạng $\gamma^N\mathbb E_\pi[\bar V(S_N)]$ có trị tuyệt đối không quá $\gamma^N\lVert\bar V\rVert_\infty\to0$. Phần đuôi bị bỏ của lợi tức thỏa $\bigl\lvert G_0-\sum_{t=0}^{N-1}\gamma^tR_{t+1}\bigr\rvert\le\sum_{t\ge N}\gamma^tR_{\max}=\gamma^NR_{\max}/(1-\gamma)$, nên $\bigl\lvert v_\pi(s)-\mathbb E_\pi\bigl[\sum_{t<N}\gamma^tR_{t+1}\bigr]\bigr\rvert\le\gamma^NR_{\max}/(1-\gamma)\to0$. Cho $N\to\infty$ ở Bước 4, ta được $v_\pi(s)\le\bar V(s)$ với mọi $\pi\in\Pi$.
-
-**Bước 6 (kết luận).** Từ Bước 5, $v_*(s)=\sup_\pi v_\pi(s)\le\bar V(s)$; từ Bước 2, $\bar V(s)=v_{\bar\pi}(s)\le v_*(s)$. Vậy $\bar V=v_*$, đây là (a), và chính sách $\bar\pi$, một chính sách tham lam tùy ý theo $v_*$, đạt $v_*$; đây là (b). Theo Định nghĩa 04.19, $q_*(s,a)=Q_{v_*}(s,a)$, nên đẳng thức đầu của (c) là $v_*=T_*v_*$ viết lại bằng $q_*$; thế $v_*(s')=\max_{a'}q_*(s',a')$ với $s'\in\mathcal S$ và $v_*(s_{\mathrm{term}})=0$ vào định nghĩa của $q_*$, ta được đẳng thức thứ hai. Với (d), Định lý 04.20(a) cho $v_\pi=T_*v_\pi$ tại chính sách ổn định, nên $v_\pi=\bar V=v_*$ theo tính duy nhất ở Bước 1. $\square$
+(b), (c) Lặp lại chứng minh của Hệ quả 04.5 và Hệ quả 04.7(a), (c), với $T_*$, $v_*$ và Mệnh đề 04.21(c) thay cho $T_\pi$, $v_\pi$ và Mệnh đề 04.3(b). $\square$
 :::
 
-Định lý 04.25 trả lời bài toán lập kế hoạch ở đầu chương:
+Thế số ở $V_1$ của Ví dụ 04.10: $\Delta_*(V_1)=\tfrac{29}{12}$, nên (c) cho $\lVert V_1-v_*\rVert_\infty\le\tfrac{29}6\approx4{,}83$, và sai số thật là $\tfrac{25}6\approx4{,}17$.
 
-- tồn tại chính sách tốt nhất đồng thời tại mọi trạng thái;
-- có thể chọn chính sách đó là chính sách Markov dừng, xác định;
-- biết $v_*$ thì trích được chính sách đó bằng một phép nhìn trước.
-
-Mỗi giả thiết có vai trò riêng.
-
-- Bỏ tập hành động hữu hạn: xét một trạng thái với các hành động $\mathrm a_1,\mathrm a_2,\dots$, hành động $\mathrm a_j$ cho phần thưởng $1-1/j$ rồi kết thúc. Khi đó $v_*=1$ nhưng không chính sách nào đạt $1$; Bước 2 hỏng vì $\arg\max$ rỗng.
-- Bỏ tính Markov: nếu phân phối của $(S_{t+1},R_{t+1})$ phụ thuộc cả lịch sử, đẳng thức đầu của Bước 3 sai, nên chứng minh không còn cho $v_\pi\le\bar V$ với mọi $\pi\in\Pi$ và không loại được khả năng một chính sách nhớ lịch sử vượt mọi chính sách Markov dừng.
-- Bỏ $\gamma<1$: Bước 1 và Bước 5 đều dùng $\gamma<1$.
-
-Theo phần (d), trên mô hình hai trạng thái, $(\mathrm b,\mathrm b)$ tốt nhất trong toàn bộ $\Pi$, kể cả các chính sách ngẫu nhiên và các chính sách nhớ lịch sử, và $v_*=(27,30)$. Bốn giá trị hành động tối ưu $q_*(\mathrm s_0,\cdot)=(25{,}3;\,27)$ và $q_*(\mathrm s_1,\cdot)=(26{,}3;\,30)$, tức các giá trị nhìn trước của Ví dụ 04.11, thỏa dạng đệ quy ở (c); chẳng hạn $q_*(\mathrm s_0,\mathrm b)=0+0{,}9\max\{26{,}3;\,30\}=27$ và $q_*(\mathrm s_0,\mathrm a)=1+0{,}9\max\{25{,}3;\,27\}=25{,}3$.
-
-**Trong thực hành.** Trên CartPole rời rạc hóa, Định lý 04.25 áp dụng cho MDP ước lượng $(\hat p,\hat r)$ trên $324$ ô, nơi tính Markov thỏa theo cách xây dựng. Quá trình thật nhìn qua các ô không bảo đảm tính Markov, nên chính sách tối ưu của MDP ước lượng chỉ được chứng nhận tối ưu cho MDP đó; Tình huống 04.2 đo khoảng cách này.
-
-### 4.4 Hội tụ, điều kiện dừng và thuật toán
-
-Định lý 04.25 cho biết lặp giá trị nhắm tới đâu; hai hệ quả sau cho biết nó tới nhanh đến đâu và khi nào được dừng.
-
-::: corollary Hệ quả 04.26 (Hội tụ hình học của lặp giá trị)
-**Giả thiết.** Như Định lý 04.25; $V_0\in\mathbb R^n$ bất kỳ và $V_{k+1}=T_*V_k$.
-
-**Kết luận.** $\lVert V_k-v_*\rVert_\infty\le\gamma^k\lVert V_0-v_*\rVert_\infty$ với mọi $k\ge0$.
-
-**Điều kiện áp dụng.** Lượt quét đồng bộ dùng đúng $T_*$ trên mô hình đã cho.
-
-**Phạm vi.** Chặn chứa $v_*$ chưa biết, nên cho tốc độ nhưng không dùng trực tiếp làm điều kiện dừng.
-:::
-
-::: proof Chứng minh Hệ quả 04.26
-Áp dụng Định lý 04.5(b) cho $F=T_*$ với $\beta=\gamma$ (Mệnh đề 04.24), và dùng $\bar V=v_*$ (Định lý 04.25(a)). $\square$
-:::
-
-Trên mô hình hai trạng thái từ $V_0=(0,0)$, $\lVert V_0-v_*\rVert_\infty=\max\{27;\,30\}=30$, nên chặn là $30\cdot0{,}9^k$. Từ $k\ge2$, lặp giá trị chọn $\mathrm b$ ở cả hai trạng thái và cho $V_k=(27-30\cdot0{,}9^k,\ 30-30\cdot0{,}9^k)$; tại $k=1$, $V_1=(1,3)$ có sai số $\max\{26;\,27\}=27=30\cdot0{,}9$. Sai số thật trùng chặn ở mọi $k$.
-
-![Đồ thị trên thang logarit: trục hoành là số lượt quét k từ 0 đến 60, trục tung là sai số từ 0,01 đến 100. Đường liền là chặn 30 nhân 0,9 mũ k, đi từ 30 tại k = 0 xuống khoảng 0,054 tại k = 60. Các chấm tròn tại k = 0, 5, 10, …, 60 là sai số đo được của lặp giá trị và nằm đúng trên đường. Đường ngang nét đứt ở mức 0,1; đường đứng nét đứt tại k = 55.](img/lec-04/dp04-convergence-bound.svg)
-
-Trên thang logarit, chặn $30\cdot0{,}9^k$ là đường thẳng giảm khoảng mười lần sau mỗi $22$ lượt quét, vì $0{,}9^{22}\approx0{,}098$. Các chấm tròn là sai số đo được và nằm trên đường. Đường ngang $0{,}1$ cắt đường chặn giữa $k=54$ và $k=55$, vì $30\cdot0{,}9^{54}\approx0{,}101$ và $30\cdot0{,}9^{55}\approx0{,}091$; lượt quét đầu tiên có sai số không quá $0{,}1$ là $k=55$.
-
-::: corollary Hệ quả 04.27 (Chặn sai số theo phần dư tối ưu)
-**Giả thiết.** Như Định lý 04.25; $V\in\mathbb R^n$ bất kỳ.
-
-**Kết luận.** $\lVert V-v_*\rVert_\infty\le\dfrac{\Delta_*(V)}{1-\gamma}$. Nói riêng, nếu $\Delta_*(V)\le\theta$ với $\theta=(1-\gamma)\kappa$ thì $\lVert V-v_*\rVert_\infty\le\kappa$.
-
-**Điều kiện áp dụng.** Phần dư đo trên chính bảng được dùng.
-
-**Phạm vi.** Chặn sai số của bảng, không phải chặn tổn thất của chính sách trích từ bảng.
-:::
-
-::: proof Chứng minh Hệ quả 04.27
-Lặp lại Bước 1–2 và Bước 4 của chứng minh Hệ quả 04.8, thay $T_\pi$ bằng $T_*$, $v_\pi$ bằng $v_*$, Định nghĩa 04.7 bằng Định nghĩa 04.22 và Mệnh đề 04.4 bằng Mệnh đề 04.24; đẳng thức $v_*=T_*v_*$ lấy từ Định lý 04.25(a). $\square$
-:::
-
-Trên mô hình hai trạng thái, $V_1=(1,3)$ có $T_*V_1=(2{,}7;\,5{,}7)$, nên $\Delta_*(V_1)=\max\{1{,}7;\,2{,}7\}=2{,}7$ và chặn bằng $27$, đúng bằng sai số thật. Với $\kappa=0{,}1$, ngưỡng là $\theta=0{,}01$; bảng $V_{55}\approx(26{,}9087;\,29{,}9087)$ có phần dư khoảng $0{,}00913\le0{,}01$, chặn và sai số thật cùng bằng khoảng $0{,}0913$.
-
-Thuật toán dưới đây ghép quy tắc (4.1) với điều kiện dừng của Hệ quả 04.27; trên mô hình hai trạng thái, hai lần lặp đầu của nó là Ví dụ 04.13.
-
-::: algorithm Thuật toán 04.28 (Lặp giá trị đồng bộ có kiểm tra dừng)
-**Đầu vào.** Mô hình $p$ của MDP hữu hạn; $\gamma\in[0,1)$.
-
-**Đầu ra.** Bảng $V$, chính sách tham lam $\pi_V$, phần dư $\Delta_*(V)$, cả ba thuộc cùng bảng $V$, và nhãn "đạt ngưỡng" hoặc "hết ngân sách".
-
-**Giả thiết.** Mô hình được biết đầy đủ.
-
-**Tham số.** Ngưỡng $\theta=(1-\gamma)\kappa$; ngân sách $K\ge0$ lượt quét; thứ tự phá hòa cố định trên mỗi $\mathcal A(s)$.
-
-**Khởi tạo.** $V(s)=0$ với mọi $s\in\mathcal S$; $V(s_{\mathrm{term}})=0$; $k=0$.
-
-1. Giữ $V$ cố định, tính $Q_V(s,a)$ theo (2.1) cho mọi $s\in\mathcal S$, $a\in\mathcal A(s)$.
-2. Đặt $W(s)=\max_aQ_V(s,a)$ và $\pi_V(s)\in\arg\max_aQ_V(s,a)$ theo thứ tự phá hòa.
-3. Đặt $\Delta=\lVert W-V\rVert_\infty$, tức $\Delta_*(V)$.
-4. Nếu $\Delta\le\theta$, trả $(V,\pi_V,\Delta)$ với nhãn "đạt ngưỡng"; nếu $k=K$, trả cùng bộ ba với nhãn "hết ngân sách".
-5. Gán $V\leftarrow W$, $k\leftarrow k+1$, quay lại bước 1.
-
-**Điều kiện dừng.** Bước 4; theo Mệnh đề 04.24, $\Delta_*(V_k)\le\gamma^k\Delta_*(V_0)$, nên nhãn "đạt ngưỡng" xuất hiện sau hữu hạn lượt quét khi $K$ đủ lớn.
-
-**Chi phí mỗi bước.** Bước 1 tốn $O(n^2m)$ với mô hình đặc, $O(nmd)$ khi mỗi cặp $(s,a)$ có tối đa $d$ trạng thái kế tiếp; bước 2–3 tốn $O(nm)$; bộ nhớ $O(nm)$ nếu lưu cả mảng $Q_V$ như bước 1, hoặc $O(n)$ cho $V$, $W$, $\pi_V$ nếu chỉ giữ cực đại hiện tại khi duyệt hành động.
-:::
-
-Trên mô hình hai trạng thái với $K=1$ và $\theta=0{,}01$, thuật toán trả $V_1=(1,3)$, $\Delta_*(V_1)=2{,}7$ với nhãn "hết ngân sách" và chính sách $(\mathrm b,\mathrm b)$. So với lặp chính sách, mỗi lượt quét rẻ hơn một vòng, nhưng cần nhiều lượt quét: $55$ lượt cho sai số $0{,}1$ trên mô hình này, so với $3$ vòng của Ví dụ 04.11.
-
-::: remark Nhận xét 04.29 (Bảng giá trị và chính sách trích từ bảng)
-- Chính sách tham lam có thể đã tối ưu khi bảng còn xa nghiệm: với $V_1=(1,3)$, sai số $27$, chính sách trích ra đã là $(\mathrm b,\mathrm b)$. Ngược lại, phần dư nhỏ không bảo đảm chính sách trích ra tối ưu khi có hai hành động gần đồng hạng.
-- $V_1=(1,3)$ khác cả bốn giá trị của bốn chính sách Markov dừng xác định (Ví dụ 04.12), nên bảng giữa chừng nói chung không là giá trị của chính sách xác định nào. Do đó lặp giá trị dừng theo phần dư thay cho tiêu chuẩn "chính sách ổn định".
-- Ngưỡng $\theta$ kiểm soát sai số của bảng; tổn thất của chính sách trích ra có chặn riêng (Singh và Yee, 1994).
-:::
-
-**Trong thực hành.** Thuật toán 04.28 chỉ cần mảng $Q$ cỡ $(n,m)$ và hai phép rút gọn theo trục hành động, một cho cực đại và một cho vị trí cực đại. Trong bài thực hành CartPole với $\gamma=0{,}99$, $\kappa=0{,}01$, $\theta=10^{-4}$, thuật toán dừng với nhãn "đạt ngưỡng" sau $736$ lượt quét, phần dư $9{,}88\cdot10^{-5}$, chặn $9{,}88\cdot10^{-3}$; sai số thật đo bằng giá trị của lặp chính sách là $7{,}84\cdot10^{-3}$.
-
-Số lượt quét này có thể so với chặn $\Delta_*(V_k)\le\gamma^k\Delta_*(V_0)$ của lượt quét đồng bộ (Mệnh đề 04.24). Trong bài thực hành, $\Delta_*(V_0)=1$ vì mọi phần thưởng bằng $1$, nên số lượt quét đủ dùng là $k\ge\ln\theta/\ln\gamma$ với $\theta=(1-\gamma)\cdot0{,}01$ ứng với từng $\gamma$. Bài thực hành cho $65$ lượt so với chặn $66$ khi $\gamma=0{,}9$, và $736$ so với $917$ khi $\gamma=0{,}99$. Chính sách trích ra trùng chính sách của lặp chính sách tại cả $324$ ô, dù có $3$ ô mà hai hành động gần đồng hạng tới mức phép trích có thể chọn khác.
-
-### 4.5 Dãy năm ô
-
-Mô hình hai trạng thái không có trạng thái kết thúc. Ví dụ sau có một ô đích kết thúc và cho thấy giá trị lan dần từ đích qua các lượt quét.
-
-![Năm ô vuông xếp thành hàng c1, c2, c3, c4, c5. Ô c5 có viền kép, ghi "Đích", là trạng thái kết thúc. Mũi tên cong tại c1 ghi "Trái ở c1: ở lại".](img/lec-04/dp04-five-cell-plain.svg)
-
-Mỗi ô chưa kết thúc có hai hành động $\mathrm{trai}$ và $\mathrm{phai}$; mũi tên cong ở $\mathrm c_1$ là chuyển giữ tác tử tại chỗ, viền kép đánh dấu trạng thái kết thúc $\mathrm c_5$.
-
-::: example Ví dụ 04.14 (Lặp giá trị trên dãy năm ô)
-**Dữ kiện.** Các ô $\mathrm c_1,\dots,\mathrm c_5$; $\mathrm c_5$ là trạng thái kết thúc. Hành động $\mathrm{trai}$, $\mathrm{phai}$ chuyển xác định sang ô bên cạnh; $\mathrm{trai}$ tại $\mathrm c_1$ giữ nguyên $\mathrm c_1$. Phần thưởng $10$ cho chuyển $\mathrm c_4\to\mathrm c_5$, $-1$ cho mọi chuyển khác; $\gamma=0{,}9$; $V_0=0$.
-
-**Bảng lượt quét.**
-
-| $k$ | $\mathrm c_1$ | $\mathrm c_2$ | $\mathrm c_3$ | $\mathrm c_4$ | $\mathrm c_5$ |
-|---|---:|---:|---:|---:|---:|
-| $0$ | $0$ | $0$ | $0$ | $0$ | $0$ |
-| $1$ | $-1$ | $-1$ | $-1$ | $10$ | $0$ |
-| $2$ | $-1{,}9$ | $-1{,}9$ | $8$ | $10$ | $0$ |
-| $3$ | $-2{,}71$ | $6{,}2$ | $8$ | $10$ | $0$ |
-| $4$ | $4{,}58$ | $6{,}2$ | $8$ | $10$ | $0$ |
-
-**Một ô mẫu.** Tại lượt quét thứ hai, ô $\mathrm c_3$ đọc $V_1$: nhánh $\mathrm{trai}$ cho $-1+0{,}9\cdot V_1(\mathrm c_2)=-1+0{,}9\cdot(-1)=-1{,}9$; nhánh $\mathrm{phai}$ cho $-1+0{,}9\cdot V_1(\mathrm c_4)=-1+0{,}9\cdot10=8$; cực đại là $8$.
-
-**Diễn giải.** Mỗi lượt quét đồng bộ đẩy ảnh hưởng của phần thưởng $10$ lùi thêm một ô. Trước khi ảnh hưởng này tới, ô chỉ thấy chi phí $-1$ mỗi bước: $\mathrm c_1$ đi qua $-1$, $-1{,}9$, $-2{,}71$ rồi nhảy lên $4{,}58$.
-
-**Kiểm tra lại.** Đi phải liên tục từ $\mathrm c_1$ qua bốn bước cho lợi tức $-1-0{,}9-0{,}81+0{,}729\cdot10=4{,}58=V_4(\mathrm c_1)$.
-:::
-
-![Cùng năm ô c1 tới c5 như hình trước, thêm bốn mũi tên chỉ sang phải tại c1, c2, c3, c4, ghi "Mũi tên: chính sách tối ưu".](img/lec-04/dp04-five-cell.svg)
-
-Hình trên vẽ chính sách tham lam theo $V_4$: đi phải tại cả bốn ô chưa kết thúc. Nếu $V_4$ là điểm bất động của $T_*$ (Bài tập 04.4), lặp giá trị trên ví dụ này tới đúng $v_*$ sau bốn lượt quét; trong trường hợp tổng quát, Hệ quả 04.26 chỉ bảo đảm hội tụ dần.
-
-::: exercise Bài tập 04.4 (Điểm bất động trên dãy năm ô)
-Cho dãy năm ô $\mathrm c_1,\dots,\mathrm c_5$ với $\mathrm c_5$ kết thúc; hành động $\mathrm{trai}$, $\mathrm{phai}$ chuyển xác định sang ô bên cạnh, $\mathrm{trai}$ tại $\mathrm c_1$ giữ nguyên $\mathrm c_1$; phần thưởng $10$ cho chuyển $\mathrm c_4\to\mathrm c_5$ và $-1$ cho mọi chuyển khác; $\gamma=0{,}9$. Bảng $V_4=(4{,}58;\,6{,}2;\,8;\,10;\,0)$.
-
-(a) Tính hai giá trị nhìn trước tại mỗi ô chưa kết thúc và bảng $T_*V_4$.
-
-(b) Xác định $\Delta_*(V_4)$ và chính sách tham lam theo $V_4$.
-
-(c) Giải thích vì sao $V_4(\mathrm c_5)=0$ dù chuyển vào $\mathrm c_5$ nhận phần thưởng $10$.
-:::
-
-::: hint
-Nhánh $\mathrm{trai}$ tại $\mathrm c_1$ đọc giá trị tiếp nối của chính $\mathrm c_1$. Nhánh $\mathrm{phai}$ tại $\mathrm c_4$ đọc $V_4(\mathrm c_5)=0$.
-:::
-
-::: solution
-**(a)** Tại $\mathrm c_1$: $\mathrm{trai}$ cho $-1+0{,}9\cdot4{,}58=3{,}122$, $\mathrm{phai}$ cho $-1+0{,}9\cdot6{,}2=4{,}58$. Tại $\mathrm c_2$: $\mathrm{trai}$ cho $3{,}122$, $\mathrm{phai}$ cho $-1+0{,}9\cdot8=6{,}2$. Tại $\mathrm c_3$: $\mathrm{trai}$ cho $-1+0{,}9\cdot6{,}2=4{,}58$, $\mathrm{phai}$ cho $-1+0{,}9\cdot10=8$. Tại $\mathrm c_4$: $\mathrm{trai}$ cho $-1+0{,}9\cdot8=6{,}2$, $\mathrm{phai}$ cho $10+0{,}9\cdot0=10$. Vậy $T_*V_4=(4{,}58;\,6{,}2;\,8;\,10;\,0)$.
-
-**(b)** $T_*V_4=V_4$ nên $\Delta_*(V_4)=0$; chính sách tham lam đi phải tại $\mathrm c_1,\dots,\mathrm c_4$. Theo Hệ quả 04.27, $V_4=v_*$, và theo Định lý 04.25(b), chính sách này tối ưu.
-
-**(c)** Phần thưởng $10$ thuộc về chuyển $\mathrm c_4\to\mathrm c_5$ và được tính trong $Q_V(\mathrm c_4,\mathrm{phai})$. Sau khi vào $\mathrm c_5$, lượt kết thúc và không còn phần thưởng nào, nên giá trị của trạng thái kết thúc bằng $0$.
-
-**Kiểm tra lại.** Tại mỗi ô, nhánh $\mathrm{phai}$ lớn hơn nhánh $\mathrm{trai}$, và giá trị nhánh $\mathrm{phai}$ trùng $V_4$.
-:::
-
-Vì $T_*$ co (Mệnh đề 04.24), lặp giá trị tiến tới điểm bất động duy nhất $v_*$ với tốc độ $\gamma^k$ mà không cần đánh giá đầy đủ, và dừng theo phần dư tối ưu với sai số không quá $\Delta_*(V)/(1-\gamma)$ (Hệ quả 04.26, 04.27, Thuật toán 04.28). Chính sách tham lam theo $v_*$ tối ưu trên toàn bộ $\Pi$ (Định lý 04.25). Mỗi lượt quét vẫn cập nhật mọi trạng thái từ một bảng cũ và cần $p$ đầy đủ trên một tập trạng thái hữu hạn.
-
-## 5. Lịch cập nhật và giới hạn của mô hình bảng
-
-Trên dãy năm ô, phần thưởng $10$ cần bốn lượt quét để ảnh hưởng tới $\mathrm c_1$ (Ví dụ 04.14), vì mỗi lượt quét đồng bộ chỉ đưa ảnh hưởng đó lùi thêm một ô. Trên CartPole, trạng thái là vectơ thực bốn chiều, nên cả tập trạng thái hữu hạn lẫn mô hình $p$ đều chưa có. Chúng ta xét hai câu hỏi: tổ chức cập nhật rẻ hơn mà vẫn hội tụ được không, và các bảo đảm còn lại gì khi mô hình bảng chỉ xấp xỉ môi trường thật.
-
-<!-- note-topic-id: lec-04-part-10 -->
-### 5.1 Chi phí một lượt quét
-
-Chi phí của một lượt quét được tính bằng số số hạng trong các tổng của (2.1). Khi phần thưởng được gộp thành kỳ vọng $r(s,a)=\sum_{s',r}p(s',r\mid s,a)\,r$ và xác suất chuyển biên $p(s'\mid s,a)=\sum_rp(s',r\mid s,a)$ được lưu sẵn, giá trị nhìn trước là $Q_V(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)V(s')$.
-
-::: example Ví dụ 04.15 (Đếm số hạng của một lượt quét)
-**Dữ kiện.** CartPole rời rạc hóa trong bài thực hành: $n=324$ ô, $m=2$ hành động, cộng một trạng thái kết thúc; số trạng thái kế tiếp có xác suất dương của mỗi cặp $(s,a)$ từ $2$ tới $12$, trung vị $6$.
-
-**CartPole, lưu đặc.** Mỗi giá trị nhìn trước tổng trên $325$ trạng thái kế tiếp, nên một lượt quét có $324\cdot2\cdot325=210\,600$ số hạng.
-
-**CartPole, lưu thưa.** Chỉ duyệt các chuyển có xác suất dương: không quá $324\cdot2\cdot12=7\,776$ số hạng.
-
-**Kiểm tra lại.** $210\,600/7\,776\approx27\approx325/12$.
-:::
-
-::: remark Nhận xét 04.30 (Chi phí một lượt quét)
-Với $n$ trạng thái chưa kết thúc, tối đa $m$ hành động mỗi trạng thái, $r(s,a)$ và $p(s'\mid s,a)$ lưu sẵn, và tối đa $d$ trạng thái kế tiếp có xác suất dương cho mỗi cặp $(s,a)$:
-
-- một giá trị nhìn trước tốn $O(n)$ phép tính khi lưu $p$ dạng đặc và $O(d)$ khi lưu dạng thưa, vì tổng theo $s'$ có chừng đó số hạng;
-- một lượt quét của $T_*$, hoặc của $T_\pi$ với $\pi$ ngẫu nhiên, cần tối đa $nm$ giá trị nhìn trước, nên tốn $O(n^2m)$ hoặc $O(nmd)$; với $\pi$ xác định, bỏ thừa số $m$;
-- bộ nhớ cho mô hình là $O(n^2m)$ hoặc $O(nmd)$, cho bảng giá trị và chính sách là $O(n)$.
-
-Tổng chi phí còn nhân với số lượt quét, vốn phụ thuộc $\gamma$, khởi tạo và ngưỡng (Hệ quả 04.26); giải hệ tuyến tính đặc của Hệ quả 04.6(c) bằng khử Gauss tốn $O(n^3)$.
-:::
-
-Nhận xét 04.30 chỉ ra hai hướng giảm chi phí. Hướng thứ nhất giảm số lượt quét cần thiết, bằng cách để thông tin mới lan ngay trong cùng một lượt quét. Hướng thứ hai bỏ yêu cầu quét toàn bộ, chỉ cập nhật những trạng thái được chọn.
-
-### 5.2 Cập nhật tại chỗ và quy hoạch động bất đồng bộ
-
-Về mặt ý tưởng, cập nhật tại chỗ chỉ dùng một bảng: mỗi giá trị mới ghi đè ngay giá trị cũ và được dùng cho các ô tính sau trong cùng lượt quét. Thứ tự tính các ô vì vậy bắt đầu có ảnh hưởng.
-
-![Ba khung xếp dọc. Khung đầu "Khởi tạo: (0, 0)". Khung thứ hai "① Cập nhật s0: (1, 0)". Khung thứ ba "② Cập nhật s1: (1; 2,9)", với mũi tên chỉ rằng giá trị mới 1 của s0 được dùng ngay.](img/lec-04/dp04-update-order.svg)
-
-Hình trên đi từ trên xuống: ô $\mathrm s_0$ được cập nhật trước thành $1$, rồi ô $\mathrm s_1$ đọc ngay giá trị $1$ đó thay vì giá trị cũ $0$, nên nhận $2+0{,}9\cdot1=2{,}9$.
-
-::: example Ví dụ 04.16 (Cập nhật tại chỗ trên hai mô hình)
-**Dữ kiện.** (i) Mô hình hai trạng thái, $\gamma=0{,}9$, đánh giá $\pi_0=(\mathrm a,\mathrm a)$: $(T_{\pi_0}V)(\mathrm s_0)=1+0{,}9V(\mathrm s_0)$, $(T_{\pi_0}V)(\mathrm s_1)=2+0{,}9V(\mathrm s_0)$; bảng đầu $(0,0)$; thứ tự $\mathrm s_0$ rồi $\mathrm s_1$. (ii) Dãy năm ô $\mathrm c_1,\dots,\mathrm c_5$, $\mathrm c_5$ kết thúc, hành động $\mathrm{trai}$, $\mathrm{phai}$ chuyển xác định sang ô bên cạnh, $\mathrm{trai}$ tại $\mathrm c_1$ giữ nguyên ô; phần thưởng $10$ cho $\mathrm c_4\to\mathrm c_5$, $-1$ cho chuyển khác; toán tử $T_*$; bảng đầu $0$; thứ tự $\mathrm c_4,\mathrm c_3,\mathrm c_2,\mathrm c_1$.
-
-**(i) Đánh giá tại chỗ.** $V(\mathrm s_0)\leftarrow1+0{,}9\cdot0=1$; rồi $V(\mathrm s_1)\leftarrow2+0{,}9\cdot1=2{,}9$. Bảng sau một lượt quét là $(1;\,2{,}9)$, so với $(1,2)$ của lượt quét đồng bộ.
-
-**(ii) Lặp giá trị tại chỗ, thứ tự ngược.**
-
-$$
-\begin{aligned}
-V(\mathrm c_4)&\leftarrow\max\{-1+0{,}9\cdot0;\ 10+0{,}9\cdot0\}=10,\\
-V(\mathrm c_3)&\leftarrow\max\{-1+0{,}9\cdot0;\ -1+0{,}9\cdot10\}=8,\\
-V(\mathrm c_2)&\leftarrow\max\{-1+0{,}9\cdot0;\ -1+0{,}9\cdot8\}=6{,}2,\\
-V(\mathrm c_1)&\leftarrow\max\{-1+0{,}9\cdot0;\ -1+0{,}9\cdot6{,}2\}=4{,}58 .
-\end{aligned}
-$$
-
-Ở mỗi dòng, nhánh đầu là $\mathrm{trai}$ và đọc ô bên trái, chưa được cập nhật nên còn $0$; tại $\mathrm c_1$ nhánh $\mathrm{trai}$ đọc chính $\mathrm c_1$, cũng còn $0$. Sau một lượt quét, bảng là $(4{,}58;\,6{,}2;\,8;\,10;\,0)=V_4$ của Ví dụ 04.14.
-
-**Diễn giải.** Lượt quét tại chỗ theo thứ tự ngược từ đích cần một lượt thay vì bốn; theo thứ tự $\mathrm c_1,\dots,\mathrm c_4$, nó chỉ cho $(-1;\,-1;\,-1;\,10;\,0)$, như lượt quét đồng bộ.
-
-**Kiểm tra lại.** Ở (ii), áp dụng $T_*$ tại $\mathrm c_1$ cho bảng thu được: $\max\{-1+0{,}9\cdot4{,}58;\ -1+0{,}9\cdot6{,}2\}=\max\{3{,}122;\ 4{,}58\}=4{,}58$, giá trị không đổi (ba ô còn lại: Bài tập 04.4). Thứ tự ngược có lợi ở ví dụ này vì giá trị lan từ đích sang trái, đúng thứ tự cập nhật $\mathrm c_4,\mathrm c_3,\mathrm c_2,\mathrm c_1$.
-:::
-
-Cập nhật tại chỗ theo một thứ tự cố định vẫn đi qua mọi trạng thái trong mỗi lượt. Quy hoạch động bất đồng bộ (asynchronous dynamic programming) bỏ luôn yêu cầu đó: ở mỗi bước chỉ cập nhật một trạng thái, chọn theo một lịch (schedule) bất kỳ, và luôn đọc các giá trị mới nhất. Với lịch $\mathrm c_4,\mathrm c_3,\mathrm c_2,\mathrm c_1$, bốn bước đầu của thuật toán dưới đây trùng phép tính ở Ví dụ 04.16(ii).
-
-::: algorithm Thuật toán 04.31 (Lặp giá trị bất đồng bộ)
-**Đầu vào.** Mô hình $p$ của MDP hữu hạn; $\gamma\in[0,1)$; một lịch $\sigma_0,\sigma_1,\sigma_2,\dots$ gồm các trạng thái chưa kết thúc.
-
-**Đầu ra.** Bảng $V$, chính sách tham lam $\pi_V$, phần dư $\Delta_*(V)$ và nhãn "đạt ngưỡng" hoặc "hết ngân sách".
-
-**Giả thiết.** Mô hình được biết đầy đủ; mỗi cập nhật đọc giá trị mới nhất của mọi trạng thái.
-
-**Tham số.** Ngưỡng $\theta=(1-\gamma)\kappa$; ngân sách $K\ge1$ bước cập nhật; tập các mốc kiểm tra, luôn gồm bước $K$.
-
-**Khởi tạo.** $V(s)=0$ với mọi $s\in\mathcal S$; $V(s_{\mathrm{term}})=0$; $j=0$.
-
-1. Lấy trạng thái $s=\sigma_j$ theo lịch; gán $V(s)\leftarrow(T_*V)(s)=\max_aQ_V(s,a)$; giữ nguyên mọi ô khác.
-2. Gán $j\leftarrow j+1$. Nếu $j$ không phải mốc kiểm tra, quay lại bước 1.
-3. Tại mốc kiểm tra: giữ $V$ cố định, tính $\Delta_*(V)$ trên toàn bảng và $\pi_V$. Nếu $\Delta_*(V)\le\theta$, trả kết quả với nhãn "đạt ngưỡng"; nếu $j=K$, trả với nhãn "hết ngân sách"; nếu không, quay lại bước 1.
-
-**Điều kiện dừng.** Bước 3. Với mọi bảng $V$, $\Delta_*(V)\le\lVert T_*V-v_*\rVert_\infty+\lVert v_*-V\rVert_\infty\le(1+\gamma)\lVert V-v_*\rVert_\infty$ (bất đẳng thức tam giác, $v_*=T_*v_*$, Mệnh đề 04.24). Gọi $V_j$ là bảng sau $j$ bước cập nhật. Khi bỏ ngân sách ($K=\infty$), tập mốc kiểm tra không bị chặn và mỗi trạng thái xuất hiện vô hạn lần trong lịch, Định lý 04.32 cho $\lVert V_j-v_*\rVert_\infty\to0$, nên nhãn "đạt ngưỡng" xuất hiện sau hữu hạn bước. Với $K$ hữu hạn, nhãn này xuất hiện nếu có mốc $j\le K$ thỏa $\Delta_*(V_j)\le\theta$; nếu không, thuật toán trả "hết ngân sách".
-
-**Chi phí mỗi bước.** Bước 1 tốn $O(nm)$ với mô hình đặc, $O(md)$ với mô hình thưa; bước 3 tốn như một lượt quét đồng bộ.
-:::
-
-Định lý sau cho bảo đảm hội tụ của thuật toán. Chứng minh chỉ cần hai kết quả đã có: $T_*$ co từng thành phần với hệ số $\gamma$ (Mệnh đề 04.24) và $v_*$ là điểm bất động của $T_*$ (Định lý 04.25(a)).
-
-::: theorem Định lý 04.32 (Hội tụ của lặp giá trị bất đồng bộ)
-**Giả thiết.** MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$. Dãy bảng $V_0,V_1,\dots$ sinh bởi bước 1 của Thuật toán 04.31: $V_{j+1}(\sigma_j)=(T_*V_j)(\sigma_j)$ và $V_{j+1}(s)=V_j(s)$ với $s\ne\sigma_j$. Mỗi trạng thái chưa kết thúc xuất hiện vô hạn lần trong lịch.
-
-**Kết luận.** $\lVert V_j-v_*\rVert_\infty$ không tăng theo $j$ và tiến về $0$. Cụ thể, nếu trong đoạn bước $[j_0,j_1)$ mỗi trạng thái được cập nhật ít nhất một lần thì $\lVert V_{j_1}-v_*\rVert_\infty\le\gamma\lVert V_{j_0}-v_*\rVert_\infty$.
-
-**Điều kiện áp dụng.** Mỗi cập nhật dùng giá trị mới nhất của bảng; lịch có thể tùy ý, kể cả ngẫu nhiên, miễn mọi trạng thái được cập nhật vô hạn lần.
-
-**Phạm vi.** Định lý không xét trường hợp cập nhật đọc giá trị trễ, như trong tính toán phân tán. Nó không cho tốc độ khi các đoạn phủ toàn bộ tập trạng thái dài ra không giới hạn.
-:::
-
-::: proof Chứng minh Định lý 04.32
-Đặt $e_j=\lVert V_j-v_*\rVert_\infty$.
-
-**Bước 1 (sai số không tăng).** Chỉ ô $\sigma_j$ thay đổi ở bước $j$. Với ô đó,
-
-$$
-\begin{aligned}
-\bigl\lvert V_{j+1}(\sigma_j)-v_*(\sigma_j)\bigr\rvert
-&=\bigl\lvert(T_*V_j)(\sigma_j)-(T_*v_*)(\sigma_j)\bigr\rvert\\
-&\le\gamma\,e_j.
-\end{aligned}
-$$
-
-Đẳng thức dùng $v_*=T_*v_*$ (Định lý 04.25), bất đẳng thức dùng Mệnh đề 04.24.
-
-Các ô khác giữ sai số cũ, không vượt $e_j$. Vậy $e_{j+1}\le e_j$.
-
-**Bước 2 (một đoạn phủ).** Giả sử mỗi trạng thái được cập nhật ít nhất một lần trong $[j_0,j_1)$. Với trạng thái $s$, gọi $j$ là lần cập nhật cuối của $s$ trong đoạn. Sau bước $j$, ô $s$ không đổi tới $j_1$, nên
-
-$$
-\begin{aligned}
-\lvert V_{j_1}(s)-v_*(s)\rvert
-&=\lvert V_{j+1}(s)-v_*(s)\rvert\\
-&\le\gamma e_j\\
-&\le\gamma e_{j_0}.
-\end{aligned}
-$$
-
-Đẳng thức dùng việc ô $s$ không đổi sau bước $j$; bất đẳng thức thứ nhất là Bước 1 cho ô vừa được cập nhật, bất đẳng thức thứ hai là Bước 1 ($e$ không tăng) với $j\ge j_0$.
-
-Lấy cực đại theo $s$ cho $e_{j_1}\le\gamma e_{j_0}$.
-
-**Bước 3 (vô hạn đoạn phủ).** Vì mỗi trạng thái xuất hiện vô hạn lần, ta chia được các bước thành vô hạn đoạn liên tiếp $[j_0,j_1),[j_1,j_2),\dots$ với $j_0=0$, mỗi đoạn phủ mọi trạng thái: chọn $j_{l+1}$ là bước đầu tiên sau $j_l$ mà mọi trạng thái đã được cập nhật trong $[j_l,j_{l+1})$. Theo Bước 2, $e_{j_L}\le\gamma^Le_0\to0$ khi $L\to\infty$; theo Bước 1, cả dãy $e_j$ không tăng nên cũng tiến về $0$. $\square$
-:::
-
-::: remark Nhận xét 04.33 (Lịch cập nhật, phần dư và điều kiện "vô hạn lần")
-- Lượt quét tại chỗ của lặp giá trị là trường hợp riêng của Thuật toán 04.31, với lịch lặp lại một thứ tự cố định của toàn bộ $\mathcal S$; Định lý 04.32 áp dụng cho nó.
-- Lượng thay đổi lớn nhất trong một lượt quét tại chỗ không phải phần dư của bảng cuối; phần dư phải đo bằng cách giữ bảng cố định và áp dụng $T_*$ cho mọi trạng thái, như bước 3 của Thuật toán 04.31.
-- Giả thiết "vô hạn lần" được dùng ở Bước 3 của chứng minh, vì cần vô hạn đoạn phủ. Nếu từ một thời điểm nào đó một trạng thái không còn được cập nhật, giá trị của nó đứng yên; khi mọi trạng thái còn lại được cập nhật vô hạn lần, chúng hội tụ về điểm bất động của bài toán đã cố định ô đó, nói chung khác $v_*$ (Bài tập 04.5).
-:::
-
-**Trong thực hành.** Lịch bất đồng bộ cho phép tập trung tính toán vào các trạng thái mà tác tử gặp, chẳng hạn cập nhật trạng thái hiện tại sau mỗi bước tương tác; bài thực hành CartPole cài lặp giá trị tại chỗ ở nhiệm vụ 6. Khi lịch do quỹ đạo quyết định, điều kiện "vô hạn lần" không tự thỏa: trong bài thực hành, chính sách ngẫu nhiên chỉ đi qua $64$ trong $324$ ô.
-
-<!-- note-topic-id: lec-04-part-07 -->
+<!-- note-topic-id: lec-04-topic-08 -->
 ### 5.3 Lặp chính sách tổng quát
 
-Ba thuật toán của chương khác nhau ở mức độ hoàn tất của bước đánh giá trước mỗi lần cải thiện. Trên mô hình hai trạng thái, lặp chính sách dừng tại $(\mathrm b,\mathrm b)$ sau ba lần đánh giá đầy đủ (Ví dụ 04.11), còn lặp giá trị đã cho chính sách tham lam $(\mathrm b,\mathrm b)$ theo bảng $V_1=(1,3)$, sau một lượt quét (Ví dụ 04.13, Nhận xét 04.29). Chúng ta cần một khung chung để so ba thuật toán theo mức hoàn tất của bước đánh giá, điều kiện dừng và bảo đảm hội tụ. Về mặt ý tưởng, cả ba thuật toán xen kẽ hai quá trình: đánh giá và cải thiện.
+Lặp chính sách và lặp giá trị tìm cùng một chính sách tối ưu, với hai cách chia công việc khác nhau.
 
-![Hai khối nối bằng hai mũi tên ngược chiều. Khối "Bảng giá trị V" ghi "Điều chỉnh theo π"; khối "Chính sách π" ghi "Chọn theo V". Mũi tên "Đánh giá" đi từ chính sách sang bảng; mũi tên "Cải thiện" đi từ bảng sang chính sách.](img/lec-04/dp04-gpi.svg)
+::: remark Nhận xét 04.24 (So sánh lặp chính sách và lặp giá trị)
+| Tiêu chí | Lặp chính sách (Thuật toán 04.15) | Lặp giá trị (Thuật toán 04.22) |
+|---|---|---|
+| Một vòng | một lần đánh giá chính xác, khoảng $\tfrac23n^3$, cộng một lần cải thiện $O(n^2m)$ | một lượt quét $O(n^2m)$ |
+| Dừng | sau hữu hạn vòng, nhãn "ổn định" (Mệnh đề 04.17) | khi $\Delta_*(V)\le\eta$, nhãn "đạt ngưỡng" |
+| Bảo đảm khi dừng | chính sách trả về tối ưu (Định lý 04.18) | $\lVert V-v_*\rVert_\infty\le\varepsilon$ (Hệ quả 04.23(c)) |
+| Xe đua, $\gamma=\tfrac12$ | ba lần đánh giá từ luôn nhanh | $13$ lượt tới sai số dưới $10^{-3}$ từ $v_{\pi_{\mathrm{nh}}}$ |
+| CartPole rời rạc hóa, $\gamma=0{,}99$ | $6$ vòng | $736$ lượt; công thức số lượt của Nhận xét 04.9, với $\Delta_*$ và $\Delta_*(V_0)=1$, cho $917$ |
 
-Hình trên đọc theo hai mũi tên. Mũi tên "Đánh giá" làm $V$ khớp với $\pi$, và sau bước đó $\pi$ nói chung không còn tham lam theo bảng mới; mũi tên "Cải thiện" làm $\pi$ tham lam theo $V$, và sau bước đó $V$ nói chung không còn là $v_\pi$ của chính sách mới. $V$ và $\pi$ cùng đứng yên chỉ khi $V=v_\pi$ và $\pi$ tham lam theo $V$; theo Định lý 04.25, khi đó $V=v_*$.
-
-::: definition Định nghĩa 04.34 (Lặp chính sách tổng quát)
-Lặp chính sách tổng quát (generalized policy iteration, GPI) là tên chung của các quy trình duy trì đồng thời một bảng giá trị $V$ và một chính sách $\pi$, xen kẽ hai loại bước theo một thứ tự và mức độ hoàn tất tùy ý: bước đánh giá đưa $V$ lại gần $v_\pi$, và bước cải thiện thay $\pi$ bằng một chính sách tham lam hơn theo $V$.
+Số liệu CartPole lấy từ một lần chạy đã nhúng trong notebook thực hành (mục 6.6, 7.2 và 7.4). Phương pháp nào ít phép tính hơn phụ thuộc $n$, $\gamma$ và cách đánh giá; một vòng của lặp chính sách đắt hơn một lượt của lặp giá trị.
 :::
 
-| Phương pháp | Mức hoàn tất đánh giá trước mỗi cải thiện | Điều kiện dừng | Bảo đảm trong chương |
-|---|---|---|---|
-| Lặp chính sách (Thuật toán 04.17) | đầy đủ, $V=v_\pi$ | $\pi'=\pi$ | dừng hữu hạn tại chính sách tối ưu (Mệnh đề 04.18, Định lý 04.25) |
-| Lặp giá trị (Thuật toán 04.28) | một lượt quét | $\Delta_*(V)\le\theta$ | hội tụ $\gamma^k$, chặn sai số (Hệ quả 04.26, 04.27) |
-| Bất đồng bộ (Thuật toán 04.31) | một trạng thái | $\Delta_*(V)\le\theta$ tại mốc kiểm tra | hội tụ khi mọi trạng thái được cập nhật vô hạn lần (Định lý 04.32) |
+Trong khung chung của hai thuật toán, chỗ khác là lượng đánh giá trước mỗi lần cải thiện: đánh giá đến hội tụ, hoặc đúng một lượt quét. Mọi mức ở giữa đều cho một thuật toán.
 
-Điểm đứng yên thỏa $V=T_\pi V=T_*V$.
-
-<!-- note-topic-id: lec-04-part-12 -->
-### 5.4 CartPole rời rạc hóa
-
-Mọi kết quả của chương giả thiết tập trạng thái hữu hạn và mô hình $p$ đã biết. Trạng thái của CartPole là vectơ $(x,\dot x,\phi,\dot\phi)\in\mathbb R^4$ gồm vị trí xe, vận tốc xe, góc cột so với phương thẳng đứng và vận tốc góc; hai hành động là đẩy xe sang trái (hành động $0$) và sang phải (hành động $1$); phần thưởng là $+1$ mỗi bước, và lượt kết thúc khi $\lvert x\rvert>2{,}4$ hoặc $\lvert\phi\rvert>12^\circ$. Để dùng các thuật toán của chương, chúng ta cần biến CartPole thành một MDP hữu hạn có mô hình đã biết, rồi xác định chứng nhận thu được trên MDP đó nói gì về môi trường thật.
-
-![Sơ đồ xe trên ray và cột gắn trên xe. Các nhãn x, x chấm chỉ vị trí và vận tốc xe; các nhãn φ, φ chấm chỉ góc và vận tốc góc của cột. Ô bên cạnh ghi "Khoảng chia 3 · 3 · 6 · 6".](img/lec-04/dp04-cartpole-bins.svg)
-
-Hình trên ghi bốn biến trạng thái và số khoảng chia của từng biến; mỗi tổ hợp chỉ số khoảng là một ô.
-
-::: example Ví dụ 04.17 (Từ trạng thái liên tục tới mô hình bảng)
-**Dữ kiện.** Theo bài thực hành CartPole: $x$ chia $3$ khoảng với điểm cắt $\pm0{,}8$; $\dot x$ chia $3$ khoảng với điểm cắt $\pm0{,}5$; $\phi$ chia $6$ khoảng đều $4^\circ$ trên $[-12^\circ,12^\circ]$; $\dot\phi$ chia $6$ khoảng với điểm cắt $-\tfrac23,-\tfrac13,0,\tfrac13,\tfrac23$ rad/s. Chỉ số ô $s=((b_x\cdot3+b_{\dot x})\cdot6+b_\phi)\cdot6+b_{\dot\phi}$, với $b$ là chỉ số khoảng tính từ $0$.
-
-**Số ô và một trạng thái.** Có $3\cdot3\cdot6\cdot6=324$ ô chưa kết thúc, cộng một trạng thái kết thúc. Với $(x,\dot x,\phi,\dot\phi)=(0{,}1;\,-0{,}7;\,0{,}05;\,0{,}4)$: $b_x=1$, $b_{\dot x}=0$ vì $-0{,}7<-0{,}5$, $b_\phi=3$ vì $0{,}05$ rad $\approx2{,}9^\circ\in[0^\circ,4^\circ)$, $b_{\dot\phi}=4$ vì $0{,}4\in[\tfrac13,\tfrac23)$. Chỉ số ô là $((1\cdot3+0)\cdot6+3)\cdot6+4=130$.
-
-**Ước lượng mô hình.** Rời rạc hóa không cho $p$. Bài thực hành lấy $M$ trạng thái đều trong ô, cho bộ mô phỏng đi một bước, và đặt $\hat p(s'\mid s,a)=N(s,a,s')/M$, với $N(s,a,s')$ là số mẫu sang ô $s'$. Với $M=5$ tại ô $130$, hành động $1$, bài thực hành cho ba mẫu sang ô $129$ và hai mẫu sang ô $165$, nên $\hat p(129\mid130,1)=0{,}6$ và $\hat p(165\mid130,1)=0{,}4$.
-
-**Diễn giải.** Động lực học CartPole tất định; xác suất trong $\hat p$ đến từ thông tin bị gộp mất trong ô.
-
-**Kiểm tra lại.** $0{,}6+0{,}4=1$; mô hình đầy đủ của bài thực hành dùng $M=200$ và kiểm tra mỗi hàng $\hat p(\cdot\mid s,a)$ có tổng bằng $1$.
+::: definition Định nghĩa 04.25 (Lặp chính sách tổng quát)
+**Định nghĩa.** **Lặp chính sách tổng quát** (generalized policy iteration, GPI) là mọi quy trình duy trì một cặp $(\pi,V)$ và xen kẽ hai loại bước:
+- **đánh giá:** đưa $V$ lại gần $v_\pi$, bằng một hay nhiều lượt cập nhật $T_\pi$ ở một số trạng thái;
+- **cải thiện:** đặt $\pi$ thành chính sách tham lam theo $V$ ở một số trạng thái.
 :::
 
-Ví dụ sau tính tay hai lượt quét lặp giá trị tại một ô của MDP ước lượng.
+![Vòng hai mũi tên giữa pi và V: đánh giá đưa V về v pi, cải thiện đặt pi tham lam theo V. Bên phải, trục lượng đánh giá mỗi vòng với ba điểm: một lượt, lặp giá trị; l lượt, lặp chính sách cải biên; đến hội tụ, lặp chính sách.](img/lec-04/gpi-loop-deck.svg)
 
-::: example Ví dụ 04.18 (Hai lượt quét lặp giá trị tại một ô của CartPole)
-**Dữ kiện.** MDP ước lượng của bài thực hành: $\hat r(s,a)=1$ với mọi cặp, $\gamma=0{,}99$, $V_0=0$. Tại ô $s_h=71$, bài thực hành cho $\hat p(s_{\mathrm{term}}\mid s_h,a)=0{,}435$ với cả hai hành động.
+Trục bên phải của hình đặt ba thuật toán theo lượng đánh giá mỗi vòng. Lặp chính sách ở đầu phải. Lặp giá trị ở đầu trái, vì một lượt $T_*$ bằng một lần cải thiện tham lam theo $V$ rồi một lượt $T_\pi$ với chính sách vừa chọn. Ở giữa là **lặp chính sách cải biên** (modified policy iteration): mỗi vòng chọn $\pi$ tham lam theo $V$ rồi chạy $\ell$ lượt $V\leftarrow T_\pi V$.
 
-**Lượt quét thứ nhất.** $V_1(s)=\max_a\bigl[1+0{,}99\cdot0\bigr]=1$ tại mọi ô.
+<!-- note-topic-id: lec-04-topic-09 -->
+### 5.4 Quy hoạch động bất đồng bộ
 
-**Lượt quét thứ hai tại $s_h$.** Các ô chưa kết thúc có $V_1=1$, trạng thái kết thúc có giá trị $0$, nên
+Mỗi lượt quét của các thuật toán trên cập nhật mọi trạng thái đúng một lần; trên CartPole rời rạc hóa, lặp giá trị cần $736$ lượt như vậy, mỗi lượt cập nhật cả $324$ ô. **Quy hoạch động bất đồng bộ** (asynchronous dynamic programming) bỏ yêu cầu đó: mỗi bước chỉ cập nhật một trạng thái do một **lịch cập nhật** (update schedule) chọn.
 
+::: algorithm Thuật toán 04.26 (Quy hoạch động bất đồng bộ)
+**Đầu vào.** MDP hữu hạn; $0\le\gamma<1$; toán tử $T$ là $T_*$ hoặc $T_\pi$; bảng $V_0$; lịch $\sigma_0,\sigma_1,\dots$ với mỗi $\sigma_t\in\mathcal S$; số bước $L$.
+
+**Đầu ra.** Bảng $V_L$.
+
+1. Với $t=0,1,\dots,L-1$: $V_{t+1}(\sigma_t)\leftarrow(TV_t)(\sigma_t)$, và $V_{t+1}(s)\leftarrow V_t(s)$ với mọi $s\ne\sigma_t$.
+2. Trả $V_L$.
+
+**Chi phí mỗi bước.** $O(nm)$ với mô hình đặc: một giá trị nhìn trước cho mỗi hành động của $\sigma_t$.
+:::
+
+Lịch $s_{(1)},\dots,s_{(n)}$ lặp lại vô hạn lần cho đúng cập nhật tại chỗ (Thuật toán 04.10); lịch có thể bỏ qua hay lặp lại trạng thái theo bất kỳ quy luật nào.
+
+::: theorem Định lý 04.27 (Hội tụ của quy hoạch động bất đồng bộ)
+**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $T=T_*$ với $\bar v=v_*$, hoặc $T=T_\pi$ với $\bar v=v_\pi$; mỗi trạng thái $s\in\mathcal S$ xuất hiện vô hạn lần trong lịch $(\sigma_t)$.
+
+**Kết luận.** Từ mọi $V_0$, $V_t\to\bar v$ khi $t\to\infty$.
+:::
+
+::: proof Chứng minh Định lý 04.27
+**Lộ trình.** Chia lịch thành các khối, mỗi khối cập nhật mọi trạng thái ít nhất một lần; sai số lớn nhất không tăng ở từng bước và giảm ít nhất $\gamma$ lần sau mỗi khối.
+
+(a) Một bước không làm tăng sai số. Đặt $e_t=\lVert V_t-\bar v\rVert_\infty$. Vì $\bar v=T\bar v$ và $T$ co với hệ số $\gamma$ (Mệnh đề 04.3(b), 04.21(c)),
 $$
-\begin{aligned}
-&V_2(s_h)\\
-&\quad=1+0{,}99\bigl(1-\hat p(s_{\mathrm{term}}\mid s_h,a)\bigr)\\
-&\quad=1+0{,}99\cdot0{,}565=1{,}55935 .
-\end{aligned}
+\lvert V_{t+1}(\sigma_t)-\bar v(\sigma_t)\rvert=\lvert(TV_t)(\sigma_t)-(T\bar v)(\sigma_t)\rvert\le\gamma e_t .
+$$
+Các thành phần khác không đổi, nên $e_{t+1}\le e_t$.
+
+(b) Một khối giảm sai số $\gamma$ lần. Đặt $t_0=0$ và $t_{j+1}$ là thời điểm nhỏ nhất sau $t_j$ mà mọi trạng thái đã xuất hiện ít nhất một lần trong $\sigma_{t_j},\dots,\sigma_{t_{j+1}-1}$; $t_{j+1}$ hữu hạn vì mỗi trạng thái xuất hiện vô hạn lần. Lần cập nhật cuối của trạng thái $s$ trong khối, tại bước $t$, cho $\lvert V_{t+1}(s)-\bar v(s)\rvert\le\gamma e_t\le\gamma e_{t_j}$ theo (a), và thành phần đó không đổi đến hết khối. Do đó $e_{t_{j+1}}\le\gamma e_{t_j}$.
+
+(c) Kết hợp. Theo (b), $e_{t_j}\le\gamma^je_0\to0$; theo (a), $e_t\le e_{t_j}$ với mọi $t\ge t_j$. Vậy $e_t\to0$. $\square$
+:::
+
+Chứng minh chỉ dùng hai tính chất của $T$: co với hệ số $\gamma$ và có điểm bất động $\bar v$. Bỏ giả thiết "vô hạn lần" thì giới hạn có thể sai.
+
+::: example Ví dụ 04.11 (Lịch bỏ sót Nóng)
+**Dữ kiện.** Xe đua, $\gamma=\tfrac12$, $T=T_*$, $V_0=(0;0)$; lịch chỉ chọn Mát ở mọi bước, nên $V(\mathrm N)=0$ suốt quá trình; $v_*(\mathrm M)=\tfrac72$.
+
+**Cập nhật ở Mát.** Với $V(\mathrm N)=0$,
+$$
+V(\mathrm M)\leftarrow\max\bigl\{1+\tfrac12V(\mathrm M),\ 2+\tfrac12\bigl(\tfrac12V(\mathrm M)+\tfrac12\cdot0\bigr)\bigr\}=\max\bigl\{1+\tfrac12V(\mathrm M),\ 2+\tfrac14V(\mathrm M)\bigr\}.
 $$
 
-Hai hành động cho cùng kết quả vì hai lý do: trong bộ mô phỏng, vị trí và góc ở bước kế tiếp tính từ vận tốc trước khi lực tác động, nên việc kết thúc ở bước kế tiếp không phụ thuộc hành động; và bài thực hành dùng chung $M$ mẫu của ô cho cả hai hành động, nên hai ước lượng $\hat p(s_{\mathrm{term}}\mid s_h,a)$ bằng nhau đúng.
+**Dãy giá trị.** $0,\ 2,\ \tfrac52,\ \tfrac{21}8,\ \tfrac{85}{32},\ \tfrac{341}{128},\dots$; nhánh nhanh đạt cực đại ở mọi bước.
 
-**Kiểm tra lại.** $1-0{,}435=0{,}565$ và $0{,}99\cdot0{,}565=0{,}55935$; notebook in cùng giá trị $1{,}55935$ từ hàm đánh giá của nó.
+**Giới hạn.** Dãy tiến tới nghiệm của $V=2+\tfrac14V$, tức $\tfrac83$. Tại $\tfrac83$, nhánh chậm cho $1+\tfrac12\cdot\tfrac83=\tfrac73<\tfrac83$.
+
+**Diễn giải.** $V(\mathrm M)\to\tfrac83\ne\tfrac72$: giá trị ở Mát hội tụ, nhưng về một số sai, vì nó dùng mãi giá trị sai $V(\mathrm N)=0$.
 :::
 
-::: remark Nhận xét 04.35 (Những gì một chứng nhận Bellman trên mô hình gộp không nói)
-- Gộp trạng thái vào ô không bảo đảm tính Markov, giả thiết của Định lý 04.25: lịch sử các ô có thể mang thông tin về vị trí bên trong ô hiện tại.
-- $\hat p$ là ước lượng từ mẫu, phụ thuộc cách lấy mẫu trong ô và hạt giống ngẫu nhiên (random seed); chứng nhận chỉ thuộc về bộ $\hat p$ đã dùng.
-- Sai số trong môi trường thật gồm sai số lặp, chặn được bởi Hệ quả 04.27, và sai số do rời rạc hóa và ước lượng mô hình, không có chặn nào trong chương.
-- Chia mịn hơn làm số ô tăng theo tích số khoảng. Khi mỗi biến chia cùng một số khoảng, số ô là lũy thừa bậc bốn của số đó: $10^4$ ô với $10$ khoảng, $20^4=1{,}6\cdot10^5$ ô với $20$ khoảng. Với cùng số mẫu, mỗi ô nhận ít dữ liệu hơn. Khi số biến trạng thái tăng, số ô tăng theo hàm mũ của số biến. Hiện tượng này gọi là lời nguyền số chiều (curse of dimensionality); theo Sutton và Barto (2018, §4.7), đây là khó khăn vốn có của chính bài toán, nên mọi phương pháp giải, kể cả quy hoạch động, đều gặp nó.
+![V của Mát theo bước khi lịch chỉ cập nhật Mát và V của Nóng giữ bằng 0: đường tăng tới vạch 8/3; vạch đứt ở trên là v sao của Mát bằng 7/2, khoảng thiếu 5/6 được tô màu.](img/lec-04/async-skip-deck.svg)
+
+Khoảng tô màu của hình, $\tfrac72-\tfrac83=\tfrac56$, là phần giá trị ở Mát còn thiếu vì Nóng không bao giờ được cập nhật.
+
+::: remark Nhận xét 04.28 (Chọn lịch cập nhật)
+- Định lý 04.27 cho phép chọn lịch theo bài toán: cập nhật trước các trạng thái có phần dư lớn, hoặc chỉ các trạng thái mà tác tử gặp khi tương tác, miễn mọi trạng thái vẫn được cập nhật vô hạn lần.
+- Lịch không làm giảm số trạng thái phải lưu. Số trạng thái của một lưới rời rạc hóa tăng theo hàm mũ của số biến trạng thái: CartPole có bốn biến, chia thành $3\cdot3\cdot6\cdot6=324$ ô; chia mỗi biến thành $10$ khoảng cho $10^4$ ô. Hiện tượng này gọi là **lời nguyền số chiều** (curse of dimensionality).
 :::
 
-::: exercise Bài tập 04.5 (Lịch bỏ sót một trạng thái)
-Cho mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$; $v_*=(27,30)$. Lặp giá trị bất đồng bộ bắt đầu từ $V=(0,0)$ với lịch chỉ gồm $\mathrm s_0$, lặp lại mãi mãi.
+**Câu hỏi tự kiểm tra.**
 
-(a) Viết quy tắc cập nhật tại $\mathrm s_0$ và tìm giới hạn của $V(\mathrm s_0)$.
+1. Từ $V_2=(\tfrac74;\tfrac34)$ của Ví dụ 04.10, tính $V_3=T_*V_2$ và hành động đạt cực đại ở mỗi trạng thái.
+2. Trên xe đua với $T=T_*$ và $V_0=(0;0)$, một lịch chọn Mát ở $100$ bước đầu, sau đó chỉ chọn Nóng. Giả thiết nào của Định lý 04.27 hỏng? $V(\mathrm M)$ và $V(\mathrm N)$ tiến tới đâu?
+3. Vì sao lặp giá trị từ $V_0=(0;0)$ trên xe đua cho đúng dãy bảng của đánh giá $\pi_1$?
 
-(b) Cho biết giá trị của $V(\mathrm s_1)$ và so bảng giới hạn với $v_*$.
-
-(c) Chỉ ra giả thiết của Định lý 04.32 bị vi phạm và bước của chứng minh không còn đúng.
+::: solution Lời giải câu hỏi tự kiểm tra
+1. $\nu=\tfrac12\cdot\tfrac74+\tfrac12\cdot\tfrac34=\tfrac54$. $V_3(\mathrm M)=\max\{1+\tfrac12\cdot\tfrac74,\ 2+\tfrac12\cdot\tfrac54\}=\max\{\tfrac{15}8,\tfrac{21}8\}=\tfrac{21}8$, đạt ở nhanh; $V_3(\mathrm N)=\max\{1+\tfrac58,\ -10\}=\tfrac{13}8$, đạt ở chậm. Đó là hàng $k=3$ của Ví dụ 04.10.
+2. Mát chỉ xuất hiện hữu hạn lần, nên giả thiết "mỗi trạng thái xuất hiện vô hạn lần" hỏng. Trong $100$ bước đầu, $V(\mathrm N)=0$, và dãy của Ví dụ 04.11 cho $V(\mathrm M)=\tfrac83\bigl(1-4^{-100}\bigr)\approx\tfrac83$; sau đó $V(\mathrm M)$ giữ nguyên. Ở Nóng, $V(\mathrm N)\leftarrow\max\{1+\tfrac14V(\mathrm M)+\tfrac14V(\mathrm N),\ -10\}\approx\tfrac53+\tfrac14V(\mathrm N)$, nên $V(\mathrm N)$ tiến tới khoảng $\tfrac{20}9$. Cả hai giới hạn khác $v_*=(\tfrac72;\tfrac52)$.
+3. Lượt đầu cho $\max\{1,2\}=2$ ở Mát và $\max\{1,-10\}=1$ ở Nóng, đạt ở hành động của $\pi_1$. Từ $k=1$, $V_k=v_*-\kappa_k(1;1)$ với $\kappa_k=\tfrac3{2^k}$, nên ba giá trị nhìn trước của các cặp không dẫn tới Quá nhiệt bằng giá trị tương ứng của $Q_{v_*}=(\tfrac{11}4;\tfrac72;\tfrac52;-10)$ trừ cùng một số $\tfrac12\kappa_k$, còn $Q(\mathrm N,\mathrm{nh})=-10$. Thứ tự hai hành động ở Mát giữ nguyên, và ở Nóng $\tfrac52-\tfrac12\kappa_k>-10$. Cực đại luôn đạt ở $\pi_1(s)$, nên $(T_*V_k)(s)=(T_{\pi_1}V_k)(s)$ ở mọi lượt.
 :::
 
-::: hint
-Vì $V(\mathrm s_1)$ không bao giờ được cập nhật, nhánh $\mathrm b$ tại $\mathrm s_0$ luôn đọc giá trị tiếp nối $0$.
-:::
+Với CartPole, $p$ là một mô hình $324$ ô ước lượng từ mẫu, không phải hệ vật lý liên tục, nên các bảo đảm của chương thuộc về mô hình đó.
 
-::: solution
-**(a)** Mỗi bước gán $V(\mathrm s_0)\leftarrow\max\{1+0{,}9V(\mathrm s_0);\ 0+0{,}9\cdot0\}$. Từ $V(\mathrm s_0)=0$, nhánh $\mathrm a$ luôn lớn hơn, và dãy $1;\,1{,}9;\,2{,}71;\dots$ hội tụ về nghiệm của $x=1+0{,}9x$, tức $x=10$.
-
-**(b)** $V(\mathrm s_1)=0$ mãi mãi. Bảng giới hạn $(10,0)$ khác $v_*=(27,30)$ ở cả hai trạng thái; chính sách tham lam theo bảng này tại $\mathrm s_0$ là $\mathrm a$, trong khi chính sách tối ưu chọn $\mathrm b$.
-
-**(c)** Giả thiết "mỗi trạng thái chưa kết thúc xuất hiện vô hạn lần trong lịch" bị vi phạm vì $\mathrm s_1$ không xuất hiện lần nào. Bước 3 của chứng minh cần vô hạn đoạn phủ mọi trạng thái, để áp dụng Bước 2 cho từng đoạn; ở đây không có đoạn nào như vậy, nên sai số tại $\mathrm s_1$ giữ nguyên $30$.
-
-**Kiểm tra lại.** $x=10$ thỏa $10=\max\{1+0{,}9\cdot10;\ 0\}$; tăng số lần cập nhật tại $\mathrm s_0$ không đổi giới hạn này.
-:::
-
-::: exercise Bài tập 04.6 (Chứng nhận nghiệm tối ưu)
-Cho mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$; và hai bảng $U=(10,30)$, giá trị chính xác của $\pi_1=(\mathrm a,\mathrm b)$, và $V=(27,30)$.
-
-(a) Tính $T_*U$, $T_*V$, $\Delta_*(U)$, $\Delta_*(V)$ và hai chính sách tham lam.
-
-(b) Xác định bảng nào là $v_*$ và nêu kết quả của chương được dùng làm căn cứ.
-
-(c) So chặn sai số của $U$ theo Hệ quả 04.27 với sai số thật của $U$.
-
-(d) Giả sử chỉ có một bộ mô phỏng nhận $(s,a)$ và trả một chuyển $(s',r)$. Xác định phép tính ở (a) không thực hiện được trực tiếp.
-:::
-
-::: hint
-Mỗi thành phần của $T_*U$ là cực đại của hai giá trị nhìn trước; dùng bảng $U$ cho mọi giá trị tiếp nối.
-:::
-
-::: solution
-**(a)** Với $U$: tại $\mathrm s_0$, $\max\{1+0{,}9\cdot10;\ 0+0{,}9\cdot30\}=\max\{10;\,27\}=27$; tại $\mathrm s_1$, $\max\{2+9;\ 3+27\}=\max\{11;\,30\}=30$. Vậy $T_*U=(27,30)$, $\Delta_*(U)=17$, chính sách tham lam $(\mathrm b,\mathrm b)$. Với $V$: các giá trị nhìn trước là $25{,}3$; $27$ tại $\mathrm s_0$ và $26{,}3$; $30$ tại $\mathrm s_1$, nên $T_*V=V$, $\Delta_*(V)=0$, chính sách tham lam $(\mathrm b,\mathrm b)$.
-
-**(b)** $V=v_*$, vì $V$ là điểm bất động của $T_*$ và theo Định lý 04.25(a) điểm bất động đó duy nhất và bằng $v_*$; các giả thiết MDP hữu hạn, phần thưởng bị chặn và $\gamma=0{,}9<1$ đều thỏa. Bảng $U$ là giá trị chính xác của một chính sách nhưng không thỏa phương trình Bellman tối ưu.
-
-**(c)** Chặn là $17/(1-0{,}9)=170$, còn sai số thật là $\lVert U-v_*\rVert_\infty=\max\{17;\,0\}=17$. Chặn đúng nhưng lớn gấp mười lần sai số thật.
-
-**(d)** Phép tính kỳ vọng đầy đủ $\sum_{s',r}p(s',r\mid s,a)[r+\gamma U(s')]$ cần biết $p$. Bộ mô phỏng chỉ cho từng mẫu; muốn dùng nó phải ước lượng mô hình như Ví dụ 04.17 hoặc dùng các phương pháp lấy mẫu của Bài 05.
-
-**Kiểm tra lại.** Theo Định lý 04.13, chính sách tham lam theo $v_{\pi_1}=U$ không kém $\pi_1$; ở đây nó là $(\mathrm b,\mathrm b)$ với giá trị $(27,30)\ge(10,30)$.
-:::
-
-::: exercise Bài tập 04.7 (Thứ tự cập nhật trong lặp giá trị tại chỗ)
-Cho mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$; $v_*=(27,30)$. Lặp giá trị tại chỗ đi qua các ô theo một thứ tự cố định, gán $V(s)\leftarrow(T_*V)(s)$ cho từng ô, và ô sau đọc ngay giá trị mới của ô trước. Bảng đầu là $V=(0,0)$. Hai lượt quét đồng bộ đầu tiên cho $V_1=(1,3)$ và $V_2=(2{,}7;\,5{,}7)$ (Ví dụ 04.13).
-
-(a) Chạy hai lượt quét tại chỗ với thứ tự $\mathrm s_0,\mathrm s_1$.
-
-(b) Chạy hai lượt quét tại chỗ với thứ tự $\mathrm s_1,\mathrm s_0$.
-
-(c) So sai số so với $v_*$ của bảng sau hai lượt ở (a), (b) và của $V_2$. Giải thích vì sao thứ tự làm đổi bảng, và vì sao cả hai thứ tự đều hội tụ về $v_*$.
-:::
-
-::: hint
-Nhánh $\mathrm b$ tại $\mathrm s_0$ đọc giá trị của $\mathrm s_1$. Khi $\mathrm s_1$ được cập nhật trước, nhánh này đọc ngay giá trị mới của $\mathrm s_1$ trong cùng lượt quét.
-:::
-
-::: solution
-**(a)** Lượt thứ nhất: $V(\mathrm s_0)\leftarrow\max\{1+0{,}9\cdot0;\ 0+0{,}9\cdot0\}=1$, rồi $V(\mathrm s_1)\leftarrow\max\{2+0{,}9\cdot1;\ 3+0{,}9\cdot0\}=3$; bảng là $(1,3)$. Lượt thứ hai: $V(\mathrm s_0)\leftarrow\max\{1+0{,}9\cdot1;\ 0+0{,}9\cdot3\}=2{,}7$, rồi $V(\mathrm s_1)\leftarrow\max\{2+0{,}9\cdot2{,}7;\ 3+0{,}9\cdot3\}=\max\{4{,}43;\ 5{,}7\}=5{,}7$; bảng là $(2{,}7;\,5{,}7)$.
-
-**(b)** Lượt thứ nhất: $V(\mathrm s_1)\leftarrow\max\{2+0{,}9\cdot0;\ 3+0{,}9\cdot0\}=3$, rồi $V(\mathrm s_0)\leftarrow\max\{1+0{,}9\cdot0;\ 0+0{,}9\cdot3\}=2{,}7$; bảng là $(2{,}7;\,3)$. Lượt thứ hai: $V(\mathrm s_1)\leftarrow\max\{2+0{,}9\cdot2{,}7;\ 3+0{,}9\cdot3\}=5{,}7$, rồi $V(\mathrm s_0)\leftarrow\max\{1+0{,}9\cdot2{,}7;\ 0+0{,}9\cdot5{,}7\}=\max\{3{,}43;\ 5{,}13\}=5{,}13$; bảng là $(5{,}13;\,5{,}7)$.
-
-**(c)** Sai số theo từng trạng thái sau hai lượt:
-
-| Cách cập nhật | Bảng | Sai số $(27-V(\mathrm s_0);\ 30-V(\mathrm s_1))$ | $\lVert V-v_*\rVert_\infty$ |
-|---|---|---|---:|
-| Đồng bộ ($V_2$) | $(2{,}7;\,5{,}7)$ | $(24{,}3;\,24{,}3)$ | $24{,}3$ |
-| Tại chỗ, $\mathrm s_0,\mathrm s_1$ | $(2{,}7;\,5{,}7)$ | $(24{,}3;\,24{,}3)$ | $24{,}3$ |
-| Tại chỗ, $\mathrm s_1,\mathrm s_0$ | $(5{,}13;\,5{,}7)$ | $(21{,}87;\,24{,}3)$ | $24{,}3$ |
-
-Với thứ tự $\mathrm s_0,\mathrm s_1$, ô $\mathrm s_1$ đọc giá trị mới của $\mathrm s_0$, nhưng nhánh tốt tại $\mathrm s_1$ là $\mathrm b$, nhánh đọc chính $\mathrm s_1$; vì vậy bảng trùng lượt quét đồng bộ. Với thứ tự $\mathrm s_1,\mathrm s_0$, nhánh tốt $\mathrm b$ tại $\mathrm s_0$ đọc ngay giá trị mới của $\mathrm s_1$, nên $V(\mathrm s_0)$ tăng nhanh hơn: sai số tại $\mathrm s_0$ giảm từ $24{,}3$ xuống $21{,}87$, còn sai số lớn nhất giữ nguyên $24{,}3$. Mỗi thứ tự lặp lại mãi là một lịch của Thuật toán 04.31 trong đó mỗi trạng thái xuất hiện vô hạn lần, nên theo Định lý 04.32, cả hai dãy bảng hội tụ về $v_*$; thứ tự chỉ đổi tốc độ.
-
-**Kiểm tra lại.** Theo Nhận xét 04.33, lượt quét tại chỗ là trường hợp riêng của Thuật toán 04.31; ở (b), $\lVert V-v_*\rVert_\infty$ sau mỗi lượt là $27$ rồi $24{,}3$, không tăng, đúng Bước 1 của chứng minh Định lý 04.32.
-:::
-
-Mỗi lượt quét đồng bộ tốn $O(n^2m)$ với mô hình đặc (Nhận xét 04.30). Trên dãy năm ô, một lượt quét tại chỗ theo thứ tự ngược thay cho bốn lượt quét đồng bộ (Ví dụ 04.16). Lịch bất đồng bộ vẫn hội tụ khi mọi trạng thái được cập nhật vô hạn lần (Định lý 04.32). Ba thuật toán của chương là ba cách xen kẽ đánh giá với cải thiện trong khuôn lặp chính sách tổng quát (Định nghĩa 04.34). Mọi bảo đảm của chương thuộc về MDP hữu hạn với mô hình đã biết; mô hình bảng của một môi trường liên tục có thể mất tính Markov (Nhận xét 04.35), và sai số do rời rạc hóa không có chặn trong chương.
-
+<!-- note-topic-id: lec-04-topic-10 -->
 ## Tình huống áp dụng và ứng dụng
 
-Hai tình huống sau dùng công cụ của chương trên bài thực hành CartPole; ở tình huống thứ hai, giả thiết Markov và giả thiết mô hình đã biết không thỏa trong môi trường thật.
+::: application Tình huống 04.1 (Lặp chính sách và lặp giá trị trên CartPole rời rạc hóa)
+**Bài toán và mô hình.** Môi trường `CartPole-v1` của notebook thực hành: trạng thái vật lý $(x,\dot x,\theta,\dot\theta)$ gồm vị trí, vận tốc của xe, góc và vận tốc góc của cột; hai hành động đẩy trái, đẩy phải; phần thưởng $+1$ mỗi bước; lượt kết thúc khi $\lvert\theta\rvert>12^\circ$ hoặc $\lvert x\rvert>2{,}4$, và bị cắt ở $500$ bước. Notebook chia $x$, $\dot x$ thành $3$ khoảng và $\theta$, $\dot\theta$ thành $6$ khoảng, được $324$ ô; $\hat p(s'\mid s,a)$ được ước lượng từ $200$ mẫu đều trong ô cho mỗi cặp ô–hành động, mỗi mẫu mô phỏng một bước, $\hat r=1$, $\gamma=0{,}99$. Mọi thuật toán của chương chạy trên MDP hữu hạn $(\hat p,\hat r)$ này.
 
-::: application Tình huống 04.1 (Lập kế hoạch trên CartPole rời rạc hóa)
-**Bài toán và môi trường.** `CartPole-v1` của Gymnasium: trạng thái $(x,\dot x,\phi,\dot\phi)\in\mathbb R^4$, hai hành động đẩy trái và đẩy phải, phần thưởng $+1$ mỗi bước, lượt kết thúc khi $\lvert x\rvert>2{,}4$ hoặc $\lvert\phi\rvert>12^\circ$ và bị cắt ở $500$ bước. Cần một chính sách giữ cột lâu hơn chính sách ngẫu nhiên đều và chính sách theo dấu góc, tức đẩy phải (hành động $1$) khi $\phi\ge0$ và đẩy trái khi $\phi<0$.
+**Áp dụng.** Lặp chính sách xuất phát từ chính sách $\pi_{\mathrm{goc}}$ theo dấu góc, đẩy phải khi $\theta\ge0$ và đẩy trái khi $\theta<0$. Thuật toán 04.15 dừng với nhãn "ổn định" sau $6$ vòng; Thuật toán 04.22 với $\eta=10^{-4}$ dừng với nhãn "đạt ngưỡng" sau $736$ lượt, và chính sách trích trùng chính sách của lặp chính sách ở cả $324$ ô. Theo Định lý 04.18, chính sách đó tối ưu cho MDP $(\hat p,\hat r)$.
 
-**Mô hình hóa.** Rời rạc hóa thành $3\cdot3\cdot6\cdot6=324$ ô theo Ví dụ 04.17 ($x$, $\dot x$ mỗi biến $3$ khoảng; $\phi$, $\dot\phi$ mỗi biến $6$ khoảng), ước lượng $\hat p(s'\mid s,a)$ bằng $M=200$ mẫu mỗi cặp ô–hành động, $\hat r(s,a)=1$, và chọn $\gamma=0{,}99$. Đối tượng của chương là MDP hữu hạn $(\mathcal S^+,\{0,1\},\hat p,\hat r)$ với $\lvert\mathcal S^+\rvert=325$, không chứa giới hạn $500$ bước.
+**Kết quả trong môi trường liên tục.** Trên cùng $100$ lượt đánh giá, chính sách tìm được giữ cột trung bình $343{,}4$ bước, sai số chuẩn (standard error, SE) $9{,}2$, so với $43{,}6$ bước của $\pi_{\mathrm{goc}}$ và $22{,}5$ của chính sách ngẫu nhiên đều. Ghép hai chính sách theo cùng hạt giống của từng lượt, hiệu trung bình so với $\pi_{\mathrm{goc}}$ là $299{,}8\pm18{,}0$, với $18{,}0=1{,}96$ SE (một lần chạy đã nhúng trong notebook, mục 8).
 
-**Kiểm tra giả thiết.** Trên MDP ước lượng, tập trạng thái và hành động hữu hạn, phần thưởng bị chặn bởi $1$, $\gamma<1$, mô hình được biết vì chính nó được lập ra, và tính Markov thỏa theo cách xây dựng. Các giả thiết của Hệ quả 04.6, Định lý 04.13, Mệnh đề 04.18 và Định lý 04.25 thỏa cho MDP này.
-
-**Áp dụng.** Trên MDP ước lượng, Thuật toán 04.17 dừng với nhãn "ổn định" sau $6$ vòng, Thuật toán 04.28 với $\theta=10^{-4}$ dừng với nhãn "đạt ngưỡng" sau $736$ lượt quét, và hai thuật toán cho cùng một chính sách tại cả $324$ ô; theo Định lý 04.25(d), chính sách này tối ưu cho MDP ước lượng. Bài thực hành đánh giá nó trong môi trường liên tục bằng số bước giữ cột của mỗi lượt; vì mỗi bước có phần thưởng $+1$, số bước này là lợi tức không chiết khấu của lượt. Trên cùng $100$ lượt với cùng tập hạt giống, số bước trung bình là $343{,}4$, với sai số chuẩn (standard error, SE) $9{,}2$, so với $22{,}5$ của chính sách ngẫu nhiên và $43{,}6$ của chính sách theo dấu góc; hiệu theo cặp so với chính sách theo dấu góc là $299{,}8\pm18{,}0$ với độ rộng $1{,}96$ sai số chuẩn.
-
-**Diễn giải.** Chính sách này giữ cột lâu hơn khoảng tám lần chính sách theo dấu góc. Trên lát cắt $36$ ô ứng với $x$ và $\dot x$ ở khoảng giữa, chính sách này khác chính sách theo dấu góc tại $14$ ô; theo hình chính sách của notebook, hành động ở đó đổi theo vận tốc góc $\dot\phi$, biến mà chính sách theo dấu góc bỏ qua.
-
-**Giới hạn.** Chứng nhận tối ưu thuộc về MDP ước lượng; Tình huống 04.2 đo khoảng cách từ MDP đó tới CartPole liên tục.
-
-**Dẫn ngược lý thuyết.** Mô hình hóa dùng Ví dụ 04.17; bước đánh giá dùng Hệ quả 04.6(c); bước cải thiện dùng Định lý 04.13 và Thuật toán 04.14; dừng và tối ưu dùng Mệnh đề 04.18, Định lý 04.20, 04.25; lặp giá trị dùng Hệ quả 04.27 và Thuật toán 04.28. Giả thiết hữu hạn được bảo đảm ở bước rời rạc hóa, giả thiết mô hình đã biết ở bước ước lượng $\hat p$.
+**Diễn giải.** Trên lát cắt $36$ ô với $x$, $\dot x$ ở khoảng giữa, chính sách tìm được khác $\pi_{\mathrm{goc}}$ ở $14$ ô; hành động ở đó đổi theo $\dot\theta$, biến mà $\pi_{\mathrm{goc}}$ không đọc (notebook, mục 7.6).
 :::
 
-::: application Tình huống 04.2 (Chứng nhận trên mô hình gộp không chuyển sang môi trường liên tục)
-**Dữ kiện.** MDP ước lượng $324$ ô của Tình huống 04.1 ($M=200$ mẫu mỗi cặp ô–hành động, $\hat r=1$, $\gamma=0{,}99$) và chính sách tối ưu của nó; $100$ lượt trong `CartPole-v1` với cùng tập hạt giống.
+![Cột số ô đổi hành động ở sáu vòng lặp chính sách trên CartPole rời rạc hóa: 173, 87, 23, 10, 1, 0; vòng cuối có thẻ ổn định.](img/lec-04/pi-changes-cartpole-deck.svg)
 
-**Bài toán.** Với chính sách của Tình huống 04.1, so giá trị mô hình dự đoán với lợi tức chiết khấu đo được trong CartPole, và kiểm kết luận khi thay mẫu ước lượng mô hình.
+Hình cho số ô đổi hành động qua sáu vòng của Tình huống 04.1. Vòng đầu đổi hơn một nửa số ô; vòng 6 không đổi ô nào, và đó là phép kiểm "ổn định" của Thuật toán 04.15.
 
-**Giả thiết bị vi phạm.** Ba giả thiết của MDP ước lượng bị vi phạm đối với quá trình thật trên các ô:
+::: application Tình huống 04.2 (Mô hình gộp $324$ ô và CartPole liên tục)
+**Dữ kiện.** MDP $324$ ô và chính sách tối ưu của nó ở Tình huống 04.1; $100$ lượt trong `CartPole-v1`.
 
-- Tính Markov: phân phối của ô kế tiếp phụ thuộc vị trí bên trong ô hiện tại (Ví dụ 04.17), và lịch sử các ô đã đi qua mang thông tin về vị trí đó, nên $\Pr(\text{ô kế tiếp}\mid\text{ô hiện tại},a)$ có thể khác $\Pr(\text{ô kế tiếp}\mid\text{lịch sử},a)$; Định lý 04.25 cần tính Markov ở Bước 3.
-- Mô hình đã biết: $\hat p$ ước lượng từ mẫu đều trong ô, còn trạng thái thật trong ô không phân bố đều.
-- Mục tiêu: môi trường cắt lượt ở $500$ bước; mô hình không có giới hạn này.
+**Giả thiết bị vi phạm.** Các thuật toán của chương cần mô hình đúng của một MDP. Với quá trình thật trên các ô, ba giả thiết sau bị vi phạm:
+- tính Markov của biểu diễn ô (Định nghĩa 02.4): ô kế phụ thuộc vị trí bên trong ô hiện tại, và dãy ô đã đi qua mang thông tin về vị trí đó, nên xác suất sang ô kế còn phụ thuộc lịch sử (Tình huống 03.2);
+- mô hình đúng: $\hat p$ ước lượng từ mẫu đều trong ô, còn trạng thái thật trong ô không phân bố đều;
+- mục tiêu: môi trường cắt lượt ở $500$ bước, mô hình thì không.
 
-**Hậu quả quan sát được.** Bài thực hành cho các số sau.
+**Hậu quả quan sát được.** Các số sau lấy từ notebook, mục 8.1–8.3.
 
-- Giá trị dự đoán $v_*$ tại ô của trạng thái đầu, trung bình trên $100$ lượt, là $84{,}47$; lợi tức chiết khấu đo được, $G_0=(1-0{,}99^T)/(1-0{,}99)$ với $T$ là độ dài lượt, trung bình là $95{,}38$ (sai số chuẩn $0{,}37$). Chênh lệch $10{,}90$ lớn hơn nhiều chặn sai số lặp $0{,}01$ và mức giảm tối đa do cắt ở $500$ bước, $0{,}99^{500}/(1-0{,}99)\approx0{,}657$.
-- Lặp lại toàn bộ chuỗi với năm hạt giống khác nhau khi ước lượng mô hình cho số bước trung bình $343{,}4$; $221{,}3$; $219{,}2$; $500{,}0$; $220{,}2$, độ lệch chuẩn giữa các hạt giống là $123{,}5$, lớn hơn nhiều sai số chuẩn của từng lần chạy (không vượt $9{,}2$).
-- Với chính sách của Tình huống 04.1, $98$ trong $100$ lượt kết thúc vì $\lvert x\rvert>2{,}4$, không vì góc cột.
+- Giá trị dự đoán $v_*$ tại ô của trạng thái đầu, trung bình trên $100$ lượt, là $84{,}47$. Lợi tức chiết khấu đo được, $G_0=(1-0{,}99^T)/(1-0{,}99)$ với $T$ là độ dài lượt, trung bình $95{,}38$ (SE $0{,}37$). Chênh lệch khoảng $10{,}9$ lớn hơn nhiều
+ chặn sai số lặp $0{,}01$ và mức giảm tối đa do cắt ở $500$ bước, $0{,}99^{500}/(1-0{,}99)\approx0{,}657$.
+- Ước lượng lại $\hat p$ với năm hạt giống cho số bước trung bình $343{,}4$; $221{,}3$; $219{,}2$; $500{,}0$; $220{,}2$. Độ lệch chuẩn giữa các hạt giống là $123{,}5$, trong khi SE của mỗi lần đánh giá không vượt quá $9{,}2$.
+- $98$ trong $100$ lượt kết thúc vì $\lvert x\rvert>2{,}4$, không vì góc cột.
 
-**Diễn giải.** Phần dư nhỏ chỉ chứng nhận sai số lặp trên MDP ước lượng (Hệ quả 04.27); sai số do gộp trạng thái và ước lượng mô hình nằm ngoài mọi chặn của chương, và ở đây lớn hơn sai số lặp ba bậc độ lớn. Muốn cải thiện trong môi trường thật, cần đổi cách rời rạc hóa hoặc cách ước lượng mô hình; giảm $\theta$ không có tác dụng.
-
-**Dẫn ngược lý thuyết.** Giả thiết Markov của Định lý 04.25 (Bước 3) và giả thiết mô hình đã biết của mọi thuật toán; Nhận xét 04.35. Tình huống 03.2 báo cùng hai số $84{,}47$ và $95{,}38$ khi đo giới hạn của Định lý 03.10 trên các ô.
+**Diễn giải.** Hệ quả 04.23(c) và Định lý 04.18 chứng nhận sai số lặp và tính tối ưu trên MDP $(\hat p,\hat r)$. Sai số do gộp trạng thái và do ước lượng mô hình nằm ngoài các chặn đó, và ở đây lớn hơn sai số lặp ba bậc độ lớn. Giảm $\eta$ không thu hẹp khoảng cách này; muốn thu hẹp, phải đổi cách rời rạc hóa hoặc cách ước lượng mô hình.
 :::
-
-**Liên hệ với các bài sau.**
-
-- **Bài 05.** Trong dự đoán phi mô hình, cập nhật kỳ vọng của $T_\pi$ (Định nghĩa 04.1) được thay bằng một chuyển lấy mẫu, nên mục tiêu bootstrap $r+\gamma V(s')$ dùng một $s'$ quan sát được.
-- **Bài 06.** Trong điều khiển phi mô hình, khuôn lặp chính sách tổng quát (Định nghĩa 04.34) dùng bước đánh giá ước lượng từ mẫu và cải thiện theo giá trị hành động, vì không có $p$ để tính (2.1).
-- **Bài 07.** Trong xấp xỉ hàm, bảng $V$ được thay bằng một hàm có tham số khi $n$ quá lớn (Nhận xét 04.35); tính co của Mệnh đề 04.4 và 04.24 không còn tự động đúng sau phép xấp xỉ.
-- **Bài 08.** Trong Deep Q-learning, mục tiêu $r+\gamma\max_{a'}Q(s',a')$ là phiên bản lấy mẫu của (4.1) cho giá trị hành động, tính bằng mạng nơ-ron.
 
 ## Tóm tắt chương
 
-Chúng ta xuất phát từ bài toán lập kế hoạch: với mô hình $p$ đã biết, tìm chính sách tốt nhất đồng thời tại mọi trạng thái. Toán tử $T_\pi$ là ánh xạ co (Mệnh đề 04.4), nên $v_\pi$ là điểm bất động duy nhất của nó; lượt quét hội tụ về $v_\pi$ và dừng theo phần dư với chặn sai số (Định lý 04.5, Hệ quả 04.6, 04.8). Chính sách tham lam theo $v_\pi$ không kém $\pi$ (Định lý 04.13), và xen kẽ hai bước với quy tắc phá hòa cho lặp chính sách, dừng hữu hạn tại một chính sách thỏa phương trình Bellman tối ưu (Mệnh đề 04.18, Định lý 04.20); trên mô hình hai trạng thái đó là $(\mathrm b,\mathrm b)$ với $v_*=(27,30)$. Toán tử $T_*$ cũng co; điểm bất động của nó là $v_*$, và chính sách tham lam theo $v_*$ tối ưu trên mọi chính sách, kể cả chính sách nhớ lịch sử (Mệnh đề 04.24, Định lý 04.25). Lặp giá trị hội tụ với tốc độ $\gamma^k$, còn lịch bất đồng bộ hội tụ khi mọi trạng thái được cập nhật vô hạn lần (Hệ quả 04.26, 04.27, Định lý 04.32). Các bảo đảm này thuộc về MDP hữu hạn với $\gamma<1$ và mô hình đã biết; trên CartPole rời rạc hóa, chúng chỉ chứng nhận nghiệm của mô hình ước lượng (Tình huống 04.2), và Bài 05 thay kỳ vọng theo $p$ bằng mẫu.
+- Giá trị $v_\pi$ là điểm bất động của toán tử Bellman đánh giá $T_\pi V=r_\pi+\gamma P_\pi V$; $T_\pi$ đơn điệu và co với hệ số $\gamma$ theo chuẩn cực đại, nên $\lVert V_k-v_\pi\rVert_\infty\le\gamma^k\lVert V_0-v_\pi\rVert_\infty$ từ mọi $V_0$; trên xe đua với $\pi_1$, sai số là $\tfrac72,\tfrac32,\tfrac34,\tfrac38$ (Mệnh đề 04.3, Hệ quả 04.5).
+- Phần dư chặn sai số: $\lVert V-v_\pi\rVert_\infty\le\Delta_\pi(V)/(1-\gamma)$, nên ngưỡng $\eta=(1-\gamma)\varepsilon$ bảo đảm sai số không vượt quá $\varepsilon$; `ĐÁNH-GIÁ-LẶP` cho $\pi_1$ với $\varepsilon=0{,}01$ dừng sau $9$ lượt khi $\gamma=\tfrac12$ và $70$ lượt khi $\gamma=0{,}9$ (Hệ quả 04.7, Thuật toán 04.8).
+- Cập nhật tại chỗ giữ một bảng, có cùng điểm bất động và cùng hệ số co $\gamma$; trên xe đua, sai số sau hai lượt là $\tfrac58$ thay cho $\tfrac34$; trên dãy năm ô, quét ngược đạt giá trị đúng sau $1$ lượt, quét xuôi sau $4$ (Thuật toán 04.10, Mệnh đề 04.11).
+- Nếu $\sum_a\pi'(a\mid s)Q_{v_\pi}(s,a)\ge v_\pi(s)$ ở mọi $s$, thì $v_{\pi'}-v_\pi=(I-\gamma P_{\pi'})^{-1}(T_{\pi'}v_\pi-v_\pi)\ge0$; từ luôn nhanh, tham lam cho luôn chậm với $(2;2)\ge(-\tfrac23;-10)$ (Định nghĩa 04.13, Định lý 04.14).
+- Lặp chính sách với quy tắc phá hòa giữ hành động cũ dừng sau không quá $\prod_s\lvert\mathcal A(s)\rvert$ vòng ở một chính sách ổn định; chính sách đó thỏa $v_\pi=\max_aQ_{v_\pi}(\cdot,a)$, nên tối ưu, và phương trình Bellman tối ưu có nghiệm duy nhất $v_*$; xe đua: luôn nhanh $\to$ luôn chậm $\to\pi_1$; CartPole rời rạc hóa: $6$ vòng (Thuật toán 04.15, Định lý 04.18).
+- $\lvert\max f-\max g\rvert\le\max\lvert f-g\rvert$ cho $T_*$ co với hệ số $\gamma$; lặp giá trị $V\leftarrow T_*V$ thỏa $\lVert V-v_*\rVert_\infty\le\Delta_*(V)/(1-\gamma)$; từ $v_{\pi_{\mathrm{nh}}}$, sai số là $\tfrac{25}2,\tfrac{25}6,\tfrac74,\tfrac78$ (Mệnh đề 04.21, Hệ quả 04.23).
+- Lặp chính sách tổng quát xen kẽ đánh giá một phần với cải thiện; quy hoạch động bất đồng bộ hội tụ về $v_*$ hoặc $v_\pi$ khi mọi trạng thái được cập nhật vô hạn lần, còn lịch chỉ cập nhật Mát cho $V(\mathrm M)\to\tfrac83\ne\tfrac72$ (Định nghĩa 04.25, Định lý 04.27).
 
-**Định nghĩa và kết quả theo mục.**
+Mọi thuật toán của chương đọc hàm động lực $p$ ở mỗi phép cập nhật. Bài 05 ước lượng $v_\pi$ từ các lượt quan sát được khi không có $p$.
 
-- Mục 1: $T_\pi V$ lấy trung bình theo $\pi$ và $p$ của $r+\gamma V(s')$, và lượt quét đồng bộ là $V_{k+1}=T_\pi V_k$ (Định nghĩa 04.1); $U\le V$ kéo theo $T_\pi U\le T_\pi V$ (Bổ đề 04.2); khi $\gamma<1$, $T_\pi$ co hệ số $\gamma$ theo chuẩn vô cùng (Định nghĩa 04.3, Mệnh đề 04.4); ánh xạ co hệ số $\beta<1$ trên $\mathbb R^n$ có đúng một điểm bất động, và mọi dãy lặp hội tụ về nó với tốc độ $\beta^k$ (Định lý 04.5); $v_\pi$ là nghiệm duy nhất của $V=T_\pi V$, các lượt quét hội tụ về $v_\pi$ với sai số không quá $\gamma^k\lVert V_0-v_\pi\rVert_\infty$, và $v_\pi=(I-\gamma P_\pi)^{-1}r_\pi$ (Hệ quả 04.6); $\lVert V-v_\pi\rVert_\infty\le\Delta_\pi(V)/(1-\gamma)$, nên ngưỡng $\theta=(1-\gamma)\kappa$ bảo đảm sai số không quá $\kappa$ (Định nghĩa 04.7, Hệ quả 04.8); Thuật toán 04.9 trả bảng đã đo phần dư, và nhãn "hết ngân sách" không chứng nhận sai số nhỏ (Nhận xét 04.10).
-- Mục 2: $Q_V(s,a)$ ấn định hành động đầu và đọc phần tiếp nối từ $V$, và $Q_{v_\pi}=q_\pi$ (Định nghĩa 04.11); chính sách tham lam chọn trong $\arg\max_aQ_V(s,a)$ và giữ hành động cũ khi hòa (Định nghĩa 04.12); nếu $q_\pi(s,\pi'(s))\ge v_\pi(s)$ tại mọi $s$ thì $v_{\pi'}\ge v_\pi$, nghiêm ngặt tại nơi bất đẳng thức nghiêm ngặt, và chính sách tham lam theo $v_\pi$ thỏa điều kiện này (Định lý 04.13, Thuật toán 04.14); bảng cũ không là giá trị của chính sách mới (Nhận xét 04.15).
-- Mục 3: chính sách ổn định khi $\pi(s)\in\arg\max_aq_\pi(s,a)$ tại mọi $s$ (Định nghĩa 04.16); lặp chính sách (Thuật toán 04.17) dừng sau không quá $\prod_s\lvert\mathcal A(s)\rvert$ vòng tại một chính sách ổn định (Mệnh đề 04.18); $v_*(s)=\sup_{\pi\in\Pi}v_\pi(s)$ trên mọi chính sách, kể cả chính sách nhớ lịch sử (Định nghĩa 04.19); giá trị của chính sách ổn định thỏa (3.1) và không nhỏ hơn giá trị của mọi chính sách Markov dừng (Định lý 04.20); chính sách không đổi theo một bảng gần đúng chưa được chứng nhận tối ưu (Nhận xét 04.21).
-- Mục 4: $(T_*V)(s)=\max_aQ_V(s,a)$ và phần dư tối ưu $\Delta_*(V)=\lVert T_*V-V\rVert_\infty$ (Định nghĩa 04.22); $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$ (Bổ đề 04.23), nên $T_*$ co hệ số $\gamma$ (Mệnh đề 04.24); $v_*$ là điểm bất động duy nhất của $T_*$, mọi chính sách Markov dừng xác định tham lam theo $v_*$ tối ưu trên toàn bộ $\Pi$, và chính sách ổn định của lặp chính sách tối ưu (Định lý 04.25); $\lVert V_k-v_*\rVert_\infty\le\gamma^k\lVert V_0-v_*\rVert_\infty$ (Hệ quả 04.26) và $\lVert V-v_*\rVert_\infty\le\Delta_*(V)/(1-\gamma)$ (Hệ quả 04.27); Thuật toán 04.28 trả bảng, chính sách tham lam và phần dư của cùng một bảng, và chính sách trích ra có thể đã tối ưu khi bảng còn xa $v_*$ (Nhận xét 04.29).
-- Mục 5: một lượt quét tốn $O(n^2m)$ với mô hình đặc và $O(nmd)$ với mô hình thưa (Nhận xét 04.30); lặp giá trị bất đồng bộ cập nhật một trạng thái mỗi bước và đọc giá trị mới nhất (Thuật toán 04.31), hội tụ về $v_*$ khi mọi trạng thái được cập nhật vô hạn lần (Định lý 04.32, Nhận xét 04.33); lặp chính sách tổng quát xen kẽ đánh giá và cải thiện với mức hoàn tất tùy ý (Định nghĩa 04.34); gộp trạng thái vào ô có thể làm mất tính Markov, và sai số do rời rạc hóa và ước lượng mô hình không có chặn trong chương (Nhận xét 04.35).
+**Câu hỏi ôn cuối chương.**
 
-**Công thức cần nhớ.** Hai toán tử Bellman và giá trị nhìn trước:
+1. Lặp chính sách trả nhãn "ổn định", lặp giá trị trả nhãn "đạt ngưỡng". Mỗi nhãn bảo đảm điều gì, và cần giả thiết nào?
+2. Với $\gamma=0{,}99$ và sai số cho phép $\varepsilon=0{,}01$, ngưỡng $\eta$ của Thuật toán 04.8 là bao nhiêu? Nếu dùng $\eta=0{,}01$, Hệ quả 04.7 cho chặn sai số nào?
+3. Một lịch bất đồng bộ trên xe đua chọn luân phiên Mát và Nóng trong $1\,000$ bước, rồi chỉ chọn Mát. Định lý 04.27 có bảo đảm $V_t\to v_*$ không?
 
-$$
-\begin{aligned}
-Q_V(s,a)&=\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma V(s')\bigr],\\
-(T_\pi V)(s)&=\sum_a\pi(a\mid s)\,Q_V(s,a),\\
-(T_*V)(s)&=\max_aQ_V(s,a).
-\end{aligned}
-$$
-
-Điểm bất động và hội tụ:
-
-$$
-\begin{gathered}
-v_\pi=T_\pi v_\pi,\qquad v_*=T_*v_*,\\
-\lVert V_k-v_*\rVert_\infty\le\gamma^k\lVert V_0-v_*\rVert_\infty .
-\end{gathered}
-$$
-
-Chặn sai số theo phần dư và ngưỡng dừng:
-
-$$
-\begin{gathered}
-\lVert V-v_*\rVert_\infty\le\frac{\Delta_*(V)}{1-\gamma},\\
-\theta=(1-\gamma)\kappa .
-\end{gathered}
-$$
-
-Chính sách tham lam: $\pi_V(s)\in\arg\max_aQ_V(s,a)$.
-
-**Giả thiết hay bị bỏ quên.**
-
-- Định lý cải thiện và tiêu chuẩn chính sách ổn định cần giá trị chính xác $v_\pi$, không phải một bảng gần đúng (Bài tập 04.3).
-- Lặp chính sách cần quy tắc phá hòa để dừng; không có nó, thuật toán có thể đổi qua lại giữa các chính sách cùng giá trị (Mệnh đề 04.18).
-- Lịch bất đồng bộ cần mọi trạng thái được cập nhật vô hạn lần (Bài tập 04.5).
-- Mọi chặn sai số cần $\gamma<1$ và thuộc về mô hình đã cho; chúng không chặn sai số do mô hình sai hay do gộp trạng thái (Tình huống 04.2).
-- Phần dư nhỏ chặn sai số của bảng; tổn thất của chính sách trích ra cần chặn riêng của Singh và Yee (1994), bằng chặn sai số của bảng nhân thêm thừa số $2\gamma/(1-\gamma)$; hết ngân sách không chứng nhận hội tụ (Nhận xét 04.10, 04.29).
+::: solution Lời giải câu hỏi ôn cuối chương
+1. "Ổn định": chính sách trả về tối ưu và $V=v_*$ (Định lý 04.18), khi mỗi vòng đánh giá chính xác và mô hình $p$ đúng. "Đạt ngưỡng" với $\eta=(1-\gamma)\varepsilon$: $\lVert V-v_*\rVert_\infty\le\varepsilon$ (Hệ quả 04.23(c)), khi $\gamma<1$; nhãn này không chứng nhận chính sách trích $\pi_V$ tối ưu. Cả hai bảo đảm thuộc về MDP mà $p$ mô tả.
+2. $\eta=(1-0{,}99)\cdot0{,}01=10^{-4}$. Với $\eta=0{,}01$, chặn là $0{,}01/(1-0{,}99)=1$, gấp trăm lần $\varepsilon$.
+3. Không. Nóng chỉ được cập nhật hữu hạn lần, nên giả thiết của Định lý 04.27 không thỏa. Sau bước $1\,000$, $V(\mathrm N)$ giữ một giá trị cố định, và $V(\mathrm M)$ hội tụ về giá trị ứng với giá trị cố định đó, như Ví dụ 04.11; kết quả khác $v_*(\mathrm M)$ trừ khi $V(\mathrm N)$ đúng bằng $v_*(\mathrm N)$.
+:::
 
 ## Bài tập củng cố
 
+Các bài dùng xe đua của Ví dụ 04.1: $\mathcal S=\{\mathrm M,\mathrm N\}$, $\mathrm Q$ kết thúc; $p(\mathrm M,1\mid\mathrm M,\mathrm{ch})=1$; $p(\mathrm M,2\mid\mathrm M,\mathrm{nh})=p(\mathrm N,2\mid\mathrm M,\mathrm{nh})=\tfrac12$; $p(\mathrm M,1\mid\mathrm N,\mathrm{ch})=p(\mathrm N,1\mid\mathrm N,\mathrm{ch})=\tfrac12$; $p(\mathrm Q,-10\mid\mathrm N,\mathrm{nh})=1$. Năm chính sách $\pi_1$, $\pi_{\mathrm{ch}}$, $\pi_{\mathrm{nh}}$, $\pi_2$, $\pi_{\mathrm{deu}}$ và giá trị của chúng với $\gamma=\tfrac12$ như ở Ví dụ 04.1; $v_{\pi_{\mathrm{deu}}}=(\tfrac{24}{17};-\tfrac{84}{17})$. Vector viết theo thứ tự $(\mathrm M;\mathrm N)$; $Q$ theo thứ tự $(\mathrm M,\mathrm{ch})$, $(\mathrm M,\mathrm{nh})$, $(\mathrm N,\mathrm{ch})$, $(\mathrm N,\mathrm{nh})$.
+
 ### Mức nhận biết
 
-::: exercise Bài tập 04.8 (Giá trị trạng thái, giá trị hành động và hai phương trình Bellman)
-Cho mô hình hai trạng thái: $\mathrm s_0\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $1$; $\mathrm s_0\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $0$; $\mathrm s_1\xrightarrow{\mathrm a}\mathrm s_0$ thưởng $2$; $\mathrm s_1\xrightarrow{\mathrm b}\mathrm s_1$ thưởng $3$; mọi chuyển xác định; $\gamma=0{,}9$. Chính sách $\pi_1=(\mathrm a,\mathrm b)$.
+::: exercise Bài tập 04.1 (Ba lượt đánh giá lặp cho chính sách chọn đều)
+Với $\gamma=\tfrac12$ và $V_0=(0;0)$:
 
-(a) Viết và giải hệ phương trình Bellman kỳ vọng của $\pi_1$ để tìm $v_{\pi_1}$.
-
-(b) Tính $q_{\pi_1}(\mathrm s_0,\mathrm b)$, và mô tả bằng lời quỹ đạo mà mỗi số $v_{\pi_1}(\mathrm s_0)$, $q_{\pi_1}(\mathrm s_0,\mathrm b)$ đo.
-
-(c) Viết phương trình Bellman tối ưu tại $\mathrm s_0$. Chỉ ra hệ nào trong hai hệ ở (a) và (c) tuyến tính theo các ẩn, và cho nghiệm của hệ tối ưu tại $\mathrm s_0$.
+- (a) Viết mỗi thành phần của $T_{\pi_{\mathrm{deu}}}V$ thành một hàm bậc nhất của $V(\mathrm M)$ và $V(\mathrm N)$.
+- (b) Tính $V_1$, $V_2$, $V_3$ của lượt quét đồng bộ, các phần dư $\Delta(V_0)$, $\Delta(V_1)$, $\Delta(V_2)$ và các chặn $\Delta(V_k)/(1-\gamma)$.
+- (c) So các chặn ở (b) với sai số thật $\lVert V_k-v_{\pi_{\mathrm{deu}}}\rVert_\infty$. Chặn có bằng sai số như ở Ví dụ 04.4 không?
 :::
 
 ::: hint
-Theo $\pi_1$, $\mathrm s_0$ quay về chính nó và $\mathrm s_1$ quay về chính nó, nên hai phương trình ở (a) tách rời. $q_{\pi_1}(\mathrm s_0,\mathrm b)$ ấn định hành động đầu là $\mathrm b$ dù $\pi_1$ chọn $\mathrm a$ tại $\mathrm s_0$.
+Ở (a), lấy trung bình hai hành động với trọng số $\tfrac12$ ở mỗi trạng thái; hành động nhanh ở Nóng cho $-10$ và trạng thái kết thúc. Ở (c), so các thành phần của sai số ở Mát và ở Nóng.
 :::
 
 ::: solution
-**(a)** $v(\mathrm s_0)=1+0{,}9\,v(\mathrm s_0)$ và $v(\mathrm s_1)=3+0{,}9\,v(\mathrm s_1)$. Từ $0{,}1\,v(\mathrm s_0)=1$ và $0{,}1\,v(\mathrm s_1)=3$, ta được $v_{\pi_1}=(10,30)$.
+**Câu (a).** Tại Mát, chậm cho $1+\tfrac12V(\mathrm M)$, nhanh cho $2+\tfrac14V(\mathrm M)+\tfrac14V(\mathrm N)$; tại Nóng, chậm cho $1+\tfrac14V(\mathrm M)+\tfrac14V(\mathrm N)$, nhanh cho $-10$. Lấy trung bình:
+$$
+T_{\pi_{\mathrm{deu}}}V=\bigl(\tfrac32+\tfrac38V(\mathrm M)+\tfrac18V(\mathrm N);\ -\tfrac92+\tfrac18V(\mathrm M)+\tfrac18V(\mathrm N)\bigr).
+$$
 
-**(b)** $q_{\pi_1}(\mathrm s_0,\mathrm b)=0+0{,}9\cdot30=27$. Số $v_{\pi_1}(\mathrm s_0)=10$ đo lợi tức khi xuất phát từ $\mathrm s_0$ và theo $\pi_1$: tác tử chọn $\mathrm a$ mãi mãi tại $\mathrm s_0$, nhận $1$ mỗi bước. Số $27$ đo lợi tức khi chọn $\mathrm b$ một lần tại $\mathrm s_0$, sang $\mathrm s_1$, rồi theo $\pi_1$, tức chọn $\mathrm b$ mãi tại $\mathrm s_1$.
+**Câu (b).**
+$$
+\begin{aligned}
+V_1&=(\tfrac32;-\tfrac92),\\
+V_2&=\bigl(\tfrac32+\tfrac9{16}-\tfrac9{16};\ -\tfrac92+\tfrac3{16}-\tfrac9{16}\bigr)=(\tfrac32;-\tfrac{39}8),\\
+V_3&=\bigl(\tfrac32+\tfrac9{16}-\tfrac{39}{64};\ -\tfrac92+\tfrac3{16}-\tfrac{39}{64}\bigr)=(\tfrac{93}{64};-\tfrac{315}{64}).
+\end{aligned}
+$$
+Phần dư $\Delta(V_0)=\tfrac92$, $\Delta(V_1)=\max\{0;\tfrac38\}=\tfrac38$, $\Delta(V_2)=\max\{\tfrac3{64};\tfrac3{64}\}=\tfrac3{64}$; chặn $9$, $\tfrac34$, $\tfrac3{32}$.
 
-**(c)** $v(\mathrm s_0)=\max\{1+0{,}9\,v(\mathrm s_0);\ 0+0{,}9\,v(\mathrm s_1)\}$, cùng phương trình tương tự tại $\mathrm s_1$. Hệ ở (a) tuyến tính; hệ tối ưu không tuyến tính vì có phép cực đại. Theo Định lý 04.25, nghiệm duy nhất của hệ tối ưu là $v_*=(27,30)$, nên tại $\mathrm s_0$ nghiệm là $27$.
+**Câu (c).** Sai số thật là $\tfrac{84}{17}\approx4{,}94$, $\tfrac{15}{34}\approx0{,}441$, $\tfrac3{34}\approx0{,}088$, $\tfrac{45}{1088}\approx0{,}041$ cho $V_0,\dots,V_3$. Ba sai số đầu nhỏ hơn chặn tương ứng $9$, $0{,}75$, $0{,}094$, nhưng không bằng: sai số ở Mát và ở Nóng khác nhau, còn ở Ví dụ 04.4 hai thành phần bằng nhau từ $k=1$.
 
-**Kiểm tra lại.** Thế $(27,30)$ vào hệ tối ưu: $\max\{1+24{,}3;\ 27\}=27$ và $\max\{2+24{,}3;\ 3+27\}=30$.
+**Kiểm tra lại.** Lỗi thường gặp là quên trọng số $\tfrac12$ của chính sách trước số hạng $-10$, hoặc lấy chặn của $V_{k+1}$ cho $V_k$.
 :::
 
 ### Mức tính toán hoặc chứng minh
 
-::: exercise Bài tập 04.9 (Giá trị trạng thái qua giá trị hành động, và đặc trưng của chính sách tối ưu)
-Xét MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$.
-
-(a) Chứng minh $v_\pi(s)=\sum_a\pi(a\mid s)\,q_\pi(s,a)$ cho mọi chính sách Markov dừng $\pi$, từ định nghĩa $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$ và $q_\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a]$.
-
-(b) Dùng (a) và Định lý 04.25, chứng minh: một chính sách Markov dừng $\pi$ là tối ưu khi và chỉ khi tại mọi $s$, $\pi(a\mid s)>0$ chỉ với các $a\in\arg\max_{a'}q_*(s,a')$.
+::: exercise Bài tập 04.2 (Dấu bằng của tính co và số lượt quét)
+- (a) Cho $U-V=\kappa(1;\dots;1)$ với $\kappa\ne0$. Chứng minh $\lVert T_\pi U-T_\pi V\rVert_\infty=\gamma\lvert\kappa\rvert$ khi và chỉ khi có một trạng thái $s$ mà tổng hàng $s$ của $P_\pi$ bằng $1$.
+- (b) Kiểm (a) trên xe đua, $\gamma=\tfrac12$, với $U=(2;2)$, $V=(0;0)$, cho $\pi_1$ và luôn nhanh.
+- (c) Với $\pi_1$, $V_0=0$, $\Delta(V_0)=2$ và $\varepsilon=0{,}01$, tính chặn số lượt của Nhận xét 04.9 cho $\gamma=\tfrac12$ và $\gamma=0{,}9$. Thuật toán 04.8 dừng ở $k=9$ và $k=70$. Chặn có chặt không?
 :::
 
 ::: hint
-Ở (a), dùng luật kỳ vọng toàn phần theo $A_t$ với phân phối có điều kiện $\pi(\cdot\mid s)$. Ở (b), chiều "nếu" chứng minh $v_*$ là điểm bất động của $T_\pi$; chiều "chỉ nếu" dùng $q_\pi=q_*$ khi $v_\pi=v_*$.
-
-Kết quả (a) là Mệnh đề 03.4; theo Bổ đề 03.2(c)–(d), hai định nghĩa viết qua $G_t$ trùng với Định nghĩa 02.14, 02.15.
+Ở (a), $T_\pi U-T_\pi V=\gamma P_\pi(U-V)$, và $P_\pi(1;\dots;1)$ là vector các tổng hàng. Tổng hàng $s$ bằng $1$ khi $\pi$ không dẫn tới trạng thái kết thúc trong một bước từ $s$.
 :::
 
 ::: solution
-**(a)** Với $S_t=s$, hành động $A_t$ có phân phối $\pi(\cdot\mid s)$. Theo luật kỳ vọng toàn phần,
+**Câu (a).** $T_\pi U-T_\pi V=\gamma\kappa P_\pi(1;\dots;1)$, có thành phần $s$ bằng $\gamma\kappa\sum_{s'}(P_\pi)_{ss'}$. Mọi tổng hàng thuộc $[0,1]$, nên chuẩn cực đại bằng $\gamma\lvert\kappa\rvert\max_s\sum_{s'}(P_\pi)_{ss'}$, và bằng $\gamma\lvert\kappa\rvert$ khi và chỉ khi một tổng hàng bằng $1$.
 
-$$
-\begin{aligned}
-v_\pi(s)&=\mathbb E_\pi[G_t\mid S_t=s]\\
-&=\sum_a\Pr(A_t=a\mid S_t=s)\,\mathbb E_\pi[G_t\mid S_t=s,A_t=a]\\
-&=\sum_a\pi(a\mid s)\,q_\pi(s,a).
-\end{aligned}
-$$
+**Câu (b).** Với $\pi_1$, cả hai tổng hàng bằng $1$: $T_{\pi_1}U=(3;2)$, $T_{\pi_1}V=(2;1)$, khoảng cách $1=\tfrac12\cdot2$. Với luôn nhanh, hàng Mát có tổng $1$, hàng Nóng có tổng $0$: $T_{\pi_{\mathrm{nh}}}U-T_{\pi_{\mathrm{nh}}}V=\tfrac12\cdot2\cdot(1;0)=(1;0)$, khoảng cách vẫn là $1$.
 
-Đẳng thức thứ hai là kỳ vọng toàn phần, đẳng thức thứ ba dùng định nghĩa của $\pi$ và $q_\pi$.
+**Câu (c).** $\gamma=\tfrac12$: $\log(2/0{,}005)/\log2\approx8{,}64$, tức $9$ lượt, đúng bằng số đo. $\gamma=0{,}9$: $\log(2/0{,}001)/\log(1/0{,}9)\approx72{,}1$, tức $73$ lượt, lớn hơn số đo $70$. Chặn dùng $\Delta(V_k)\le\gamma^k\Delta(V_0)$, và trên xe đua phần dư giảm nhanh hơn $\gamma^k$ ở lượt đầu: $\Delta(V_1)=1{,}35<0{,}9\cdot2$.
 
-Số hạng có $\pi(a\mid s)=0$ đóng góp $0$, nên đẳng thức đúng cả khi $q_\pi(s,a)$ được định nghĩa bằng cách ấn định hành động đầu.
+**Kiểm tra lại.** Dấu bằng chỉ cần một trạng thái mà từ đó, dưới $\pi$, xác suất kết thúc sau một bước bằng $0$: luôn nhanh kết thúc sau một bước từ Nóng, nhưng hàng Mát đã đủ.
+:::
 
-**(b), chiều "nếu".** Giả sử $\pi$ chỉ đặt xác suất dương lên tập $\arg\max_{a'}q_*(s,a')$. Khi đó
+::: exercise Bài tập 04.3 (Đánh giá tại chỗ theo thứ tự Nóng trước Mát)
+Với $\pi_1$, $\gamma=\tfrac12$, $V_0=(0;0)$ và thứ tự Nóng trước Mát:
 
-$$
-\begin{aligned}
-(T_\pi v_*)(s)
-&=\sum_a\pi(a\mid s)\,q_*(s,a)\\
-&=\max_aq_*(s,a)\\
-&=v_*(s).
-\end{aligned}
-$$
+- (a) Viết đủ các phép gán của lượt 2 và lượt 3, xuất phát từ bảng $(\tfrac94;1)$ sau lượt 1.
+- (b) Tính sai số sau mỗi lượt và so với lượt đồng bộ và thứ tự Mát trước Nóng của Ví dụ 04.6.
+- (c) Mệnh đề 04.11 cho cùng hệ số $\gamma$ cho mọi thứ tự. Kết quả (b) có mâu thuẫn với mệnh đề không?
+:::
 
-Ba đẳng thức lần lượt dùng Định nghĩa 04.1 cùng Định nghĩa 04.19, việc trọng số dương chỉ đặt ở cực đại, và Định lý 04.25(c).
+::: hint
+Mỗi phép gán dùng $\nu=\tfrac12V(\mathrm M)+\tfrac12V(\mathrm N)$ của bảng hiện thời, gồm giá trị vừa ghi trong cùng lượt.
+:::
 
-Vậy $v_*$ là điểm bất động của $T_\pi$, và theo Hệ quả 04.6(a), $v_\pi=v_*$: $\pi$ tối ưu.
+::: solution
+**Câu (a).** Lượt 2: $V(\mathrm N)\leftarrow1+\tfrac12\bigl(\tfrac12\cdot\tfrac94+\tfrac12\cdot1\bigr)=1+\tfrac{13}{16}=\tfrac{29}{16}$; rồi $V(\mathrm M)\leftarrow2+\tfrac12\bigl(\tfrac12\cdot\tfrac94+\tfrac12\cdot\tfrac{29}{16}\bigr)=2+\tfrac{65}{64}=\tfrac{193}{64}$. Lượt 3: $V(\mathrm N)\leftarrow1+\tfrac12\bigl(\tfrac12\cdot\tfrac{193}{64}+\tfrac12\cdot\tfrac{29}{16}\bigr)=\tfrac{565}{256}$; rồi $V(\mathrm M)\leftarrow2+\tfrac12\bigl(\tfrac12\cdot\tfrac{193}{64}+\tfrac12\cdot\tfrac{565}{256}\bigr)=\tfrac{3385}{1024}$.
 
-**(b), chiều "chỉ nếu".** Giả sử $v_\pi=v_*$. Theo phương trình Bellman cho giá trị hành động (Mệnh đề 03.3) và Định nghĩa 04.19, $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]=q_*(s,a)$. Theo (a), $v_*(s)=\sum_a\pi(a\mid s)q_*(s,a)$. Nếu $\pi(a^\circ\mid s)>0$ với $q_*(s,a^\circ)<\max_aq_*(s,a)$, trung bình có trọng số này nhỏ hơn nghiêm ngặt $\max_aq_*(s,a)=v_*(s)$, mâu thuẫn.
+**Câu (b).** Sai số $\tfrac32$, $\max\{\tfrac{31}{64};\tfrac{11}{16}\}=\tfrac{11}{16}$, $\tfrac{75}{256}$. Đồng bộ: $\tfrac32,\tfrac34,\tfrac38$; Mát trước Nóng: $\tfrac32,\tfrac58,\tfrac{33}{128}$. Thứ tự Nóng trước Mát chậm hơn Mát trước Nóng, nhanh hơn đồng bộ.
 
-**Kiểm tra lại.** Trên mô hình hai trạng thái, $q_*(\mathrm s_0,\cdot)=(25{,}3;\,27)$ và $q_*(\mathrm s_1,\cdot)=(26{,}3;\,30)$, nên chính sách tối ưu Markov dừng duy nhất là $(\mathrm b,\mathrm b)$; chính sách ngẫu nhiên đều đặt trọng số $\tfrac12$ lên $\mathrm a$, nên theo (b) nó không tối ưu.
+**Câu (c).** Không. Mệnh đề 04.11 cho một chặn trên $\gamma$ của tỉ số sai số, đúng cho mọi thứ tự; tỉ số thật của hai thứ tự đều nhỏ hơn $\gamma$; chúng khác nhau ở các lượt đầu và cùng tiến về khoảng $0{,}41$.
+
+**Kiểm tra lại.** Nếu tính Mát bằng $V(\mathrm N)$ cũ của cùng lượt, phép tính quay về lượt đồng bộ.
+:::
+
+::: exercise Bài tập 04.4 (Lặp chính sách từ chính sách chọn đều)
+Với $\gamma=\tfrac12$:
+
+- (a) Từ $v_{\pi_{\mathrm{deu}}}=(\tfrac{24}{17};-\tfrac{84}{17})$, tính $Q_{v_{\pi_{\mathrm{deu}}}}$ và chính sách tham lam $\pi'$.
+- (b) Kiểm giả thiết (4.2) cho cặp $(\pi_{\mathrm{deu}},\pi')$ và so chặn dưới $v_{\pi'}-v_{\pi_{\mathrm{deu}}}\ge T_{\pi'}v_{\pi_{\mathrm{deu}}}-v_{\pi_{\mathrm{deu}}}$ với hiệu thật.
+- (c) Tiếp tục Thuật toán 04.15 từ $\pi'$ đến khi dừng. Tính cả lần đánh giá $\pi_{\mathrm{deu}}$, có bao nhiêu lần đánh giá?
+:::
+
+::: hint
+Ở các cặp sang Mát hay Nóng mỗi khả năng $\tfrac12$, $\nu=\tfrac12\cdot\tfrac{24}{17}+\tfrac12\cdot(-\tfrac{84}{17})=-\tfrac{30}{17}$. Phần (c) dùng lại bảng của Ví dụ 04.9.
+:::
+
+::: solution
+**Câu (a).** $Q(\mathrm M,\mathrm{ch})=1+\tfrac12\cdot\tfrac{24}{17}=\tfrac{29}{17}$, $Q(\mathrm M,\mathrm{nh})=2+\tfrac12\cdot(-\tfrac{30}{17})=\tfrac{19}{17}$, $Q(\mathrm N,\mathrm{ch})=1-\tfrac{15}{17}=\tfrac2{17}$, $Q(\mathrm N,\mathrm{nh})=-10$. Tham lam chọn chậm ở cả hai trạng thái: $\pi'=\pi_{\mathrm{ch}}$.
+
+**Câu (b).** $T_{\pi_{\mathrm{ch}}}v_{\pi_{\mathrm{deu}}}-v_{\pi_{\mathrm{deu}}}=(\tfrac{29}{17}-\tfrac{24}{17};\ \tfrac2{17}+\tfrac{84}{17})=(\tfrac5{17};\tfrac{86}{17})\ge0$, nên (4.2) thỏa, chặt ở cả hai trạng thái. Hiệu thật $(2;2)-(\tfrac{24}{17};-\tfrac{84}{17})=(\tfrac{10}{17};\tfrac{118}{17})$ lớn hơn chặn dưới ở cả hai thành phần.
+
+**Câu (c).** Từ luôn chậm, vòng 2 và vòng 3 của Ví dụ 04.9 cho $\pi_1$ rồi dừng với nhãn "ổn định". Tổng cộng ba lần đánh giá: $\pi_{\mathrm{deu}}$, luôn chậm, $\pi_1$.
+
+**Kiểm tra lại.** Tham lam theo phần thưởng tức thời chọn nhanh ở Mát ($r=2>1$); theo $Q$, chậm ở Mát tốt hơn vì $v_{\pi_{\mathrm{deu}}}(\mathrm N)$ âm.
 :::
 
 ### Mức vận dụng
 
-::: exercise Bài tập 04.10 (Lịch theo quỹ đạo và trạng thái liên tục)
-Một nhóm giải CartPole rời rạc hóa $324$ ô (Ví dụ 04.17) bằng lặp giá trị bất đồng bộ, cập nhật ở mỗi bước ô hiện tại của tác tử khi nó chạy chính sách ngẫu nhiên đều; chính sách này chỉ đi qua $64$ trong $324$ ô.
+::: exercise Bài tập 04.5 (Lặp giá trị với $\gamma=0{,}9$ và ngưỡng dừng)
+Trên xe đua với $\gamma=0{,}9$, $v_*=v_{\pi_1}=(15{,}5;14{,}5)$. Cần một bảng có sai số không vượt quá $0{,}1$.
 
-(a) Xác định lịch này có làm thay đổi điểm bất động mà thuật toán nhắm tới hay không, và có làm mất bảo đảm hội tụ hay không.
-
-(b) Đề xuất một thay đổi của lịch để lấy lại bảo đảm của Định lý 04.32.
-
-(c) Nếu giữ trạng thái liên tục, chỉ ra các chỗ trong chương dùng tính hữu hạn và nêu điều phải thay đổi.
+- (a) Chọn ngưỡng $\eta$ cho Thuật toán 04.22 từ $V_0=(0;0)$.
+- (b) Dùng hàm `value_iteration` ở mục 5.2 với mảng `P`, `R` của mục 2.3 để tìm số lượt $k$ khi thuật toán dừng, và sai số thật của bảng trả về. So với chặn số lượt của Nhận xét 04.9.
+- (c) Giải thích vì sao các bảng $V_k$ trùng với các bảng của đánh giá $\pi_1$, và vì sao chặn $\Delta_*(V_k)/(1-\gamma)$ bằng đúng sai số thật.
 :::
 
 ::: hint
-Điểm bất động do toán tử quyết định, còn hội tụ phụ thuộc lịch. Ở (c), tìm chỗ chứng minh đếm số chính sách, chỗ lấy tổng theo $s'$, và chỗ cần biểu diễn bảng giá trị bằng một vectơ hữu hạn chiều.
+Ở (c), chứng minh quy nạp rằng $V_k=v_*-\kappa_k(1;1)$ với một số $\kappa_k>0$ khi $k\ge1$, rồi xét giá trị nhìn trước của từng hành động.
 :::
 
 ::: solution
-**(a)** Mỗi cập nhật vẫn là $V(s)\leftarrow(T_*V)(s)$ với cùng mô hình, nên điểm bất động vẫn là $v_*$ của MDP ước lượng (Định lý 04.25). Nhưng $260$ ô không bao giờ được cập nhật, nên giả thiết "vô hạn lần" của Định lý 04.32 bị vi phạm, và các ô đọc chúng có thể hội tụ về giá trị sai như Bài tập 04.5.
+**Câu (a).** $\eta=(1-0{,}9)\cdot0{,}1=0{,}01$.
 
-**(b)** Xen kẽ cập nhật theo quỹ đạo với các lượt quét toàn bộ định kỳ; mọi lịch mà mỗi ô xuất hiện vô hạn lần đều được.
+**Câu (b).** Thuật toán dừng ở $k=48$ với nhãn "đạt ngưỡng"; sai số thật của $V_{48}$ là khoảng $0{,}0954\le0{,}1$. Chặn của Nhận xét 04.9 với $\Delta_*(V_0)=2$ là $\log(2/0{,}01)/\log(1/0{,}9)\approx50{,}3$, tức $51$ lượt.
 
-**(c)** Ba chỗ dùng tính hữu hạn.
+**Câu (c).** Lượt đầu cho $V_1=(\max\{1,2\};\max\{1,-10\})=(2;1)=T_{\pi_1}V_0$, và $V_1=v_*-13{,}5(1;1)$. Nếu $V=v_*-\kappa(1;1)$, giá trị nhìn trước của ba cặp không dẫn tới Quá nhiệt bằng giá trị tương ứng theo $v_*$ trừ $0{,}9\kappa$, còn $Q_V(\mathrm N,\mathrm{nh})=-10$. Theo $v_*$, $Q(\mathrm M,\mathrm{nh})=15{,}5>14{,}95=Q(\mathrm M,\mathrm{ch})$ và $Q(\mathrm N,\mathrm{ch})=14{,}5$, nên với $\kappa\le13{,}5$ cực đại vẫn ở hành động của $\pi_1$ và $T_*V=v_*-0{,}9\kappa(1;1)$. Do đó $V_k=v_*-\kappa_k(1;1)$ với $\kappa_k=0{,}9^{k-1}\cdot13{,}5$, đúng dãy của $T_{\pi_1}$. Khi đó $\Delta_*(V_k)=\kappa_k-\kappa_{k+1}=0{,}1\kappa_k$ và $\Delta_*(V_k)/(1-\gamma)=\kappa_k=\lVert V_k-v_*\rVert_\infty$.
 
-- Mệnh đề 04.18, Bước 3, đếm $\prod_s\lvert\mathcal A(s)\rvert$ chính sách; với trạng thái liên tục, số chính sách xác định là vô hạn, nên lập luận "không lặp lại thì dừng" không còn cho dừng hữu hạn và phải thay bằng một lập luận hội tụ.
-- Mọi tổng theo $s'$ trong (1.1), (2.1) và (4.1) thành tích phân theo phân phối của trạng thái kế tiếp, nên các đẳng thức của chương phải viết lại với tích phân.
-- Định lý 04.5 được chứng minh trên $\mathbb R^n$; với trạng thái liên tục, $V$ là một hàm trên tập vô hạn, không lưu được thành bảng, nên trong tính toán phải dùng xấp xỉ hàm như ở Bài 07, và khi đó tính co của toán tử trên lớp hàm xấp xỉ không còn tự động đúng.
-
-Ở Bước 2 của Định lý 04.25, tập $\arg\max$ vẫn khác rỗng vì tập hành động hữu hạn; phần còn lại của bước đó dùng Hệ quả 04.6(a), nên cần cùng thay đổi như ý thứ ba.
-
-**Kiểm tra lại.** $324-64=260$ ô không được thăm.
+**Kiểm tra lại.** Ngưỡng $\eta=0{,}1$ cho chặn $1$, gấp mười lần yêu cầu.
 :::
+
+::: exercise Bài tập 04.6 (Chi phí mỗi bước đổi chính sách tối ưu)
+Mỗi phần thưởng của xe đua bị trừ một chi phí $c=13$, kể cả chuyển vào Quá nhiệt; $\gamma=\tfrac12$.
+
+- (a) Tính $v_{\pi_1}$ và $Q_{v_{\pi_1}}$, rồi một bước cải thiện từ $\pi_1$.
+- (b) Chạy Thuật toán 04.15 đến khi dừng. Chính sách tối ưu là chính sách nào, và giá trị tối ưu là bao nhiêu?
+- (c) Giải thích kết quả bằng độ dài của lượt.
+:::
+
+::: hint
+Phần thưởng mới: $(\mathrm M,\mathrm{ch})$: $-12$; $(\mathrm M,\mathrm{nh})$: $-11$; $(\mathrm N,\mathrm{ch})$: $-12$; $(\mathrm N,\mathrm{nh})$: $-23$. Với $\pi_1$, hai phương trình là $v(\mathrm M)=-11+\tfrac12\nu$, $v(\mathrm N)=-12+\tfrac12\nu$ với $\nu=\tfrac12v(\mathrm M)+\tfrac12v(\mathrm N)$.
+:::
+
+::: solution
+**Câu (a).** Cộng hai phương trình: $\nu=\tfrac12(-23+\nu)$, nên $\nu=-23$ và
+ $v_{\pi_1}=(-11-\tfrac{23}2;\ -12-\tfrac{23}2)=(-\tfrac{45}2;-\tfrac{47}2)$. Khi đó $Q(\mathrm M,\mathrm{ch})=-12+\tfrac12\cdot(-\tfrac{45}2)=-\tfrac{93}4$, $Q(\mathrm M,\mathrm{nh})=-11+\tfrac12\cdot(-23)=-\tfrac{45}2$, $Q(\mathrm N,\mathrm{ch})=-12-\tfrac{23}2=-\tfrac{47}2$, $Q(\mathrm N,\mathrm{nh})=-23$. Ở Mát giữ nhanh; ở Nóng, $-23>-\tfrac{47}2$, đổi sang nhanh. Chính sách mới là luôn nhanh.
+
+**Câu (b).** Với luôn nhanh, $v(\mathrm N)=-23$ và $v(\mathrm M)=-11+\tfrac12\bigl(\tfrac12v(\mathrm M)-\tfrac{23}2\bigr)$, nên $v=(-\tfrac{67}3;-23)$. $Q=(-12-\tfrac{67}6;\ -11-\tfrac{34}3;\ -12-\tfrac{34}3;\ -23)=(-\tfrac{139}6;-\tfrac{67}3;-\tfrac{70}3;-23)$. Ở Mát, $-\tfrac{67}3>-\tfrac{139}6$; ở Nóng, $-23>-\tfrac{70}3$: luôn nhanh ổn định. Theo Định lý 04.18, luôn nhanh tối ưu với $v_*=(-\tfrac{67}3;-23)$, khớp Ví dụ 03.10.
+
+**Câu (c).** Mỗi bước tốn ít nhất $11$, nên kéo dài lượt làm lợi tức giảm. Lái nhanh ở Nóng kết thúc lượt ngay với $-23$, ít tốn hơn $-\tfrac{47}2$ của việc tiếp tục theo $\pi_1$.
+
+**Kiểm tra lại.** Bỏ sót chi phí ở chuyển vào Quá nhiệt cho $Q(\mathrm N,\mathrm{nh})=-10$ và kết luận sai.
+:::
+
+<!-- note-topic-id: lec-04-topic-11 -->
+<!-- note-collapsed -->
+## Đọc thêm: Điểm bất động, chính sách phụ thuộc lịch sử và các biến thể
+
+### Chứng minh Định lý 04.4
+
+Nhắc lại giả thiết: $F:\mathbb R^n\to\mathbb R^n$ thỏa $\lVert FU-FV\rVert_\infty\le\beta\lVert U-V\rVert_\infty$ với $\beta\in[0,1)$. Chứng minh dựng điểm bất động làm giới hạn của dãy lặp, nhờ tính đầy đủ của $\mathbb R$.
+
+::: proof Chứng minh Định lý 04.4
+**Các bước nhảy giảm hình học.** Với $V_{k+1}=FV_k$ và $j\ge1$, $\lVert V_{j+1}-V_j\rVert_\infty=\lVert FV_j-FV_{j-1}\rVert_\infty\le\beta\lVert V_j-V_{j-1}\rVert_\infty$, nên quy nạp cho $\lVert V_{j+1}-V_j\rVert_\infty\le\beta^j\lVert V_1-V_0\rVert_\infty$.
+
+**Dãy Cauchy.** Với $k<l$, theo bất đẳng thức tam giác,
+$$
+\lVert V_l-V_k\rVert_\infty\le\sum_{j=k}^{l-1}\beta^j\lVert V_1-V_0\rVert_\infty\le\frac{\beta^k}{1-\beta}\lVert V_1-V_0\rVert_\infty .
+$$
+Vế phải tiến tới $0$ khi $k\to\infty$, nên với mỗi $s$, dãy số thực $V_k(s)$ là dãy Cauchy và có giới hạn $\bar V(s)$. Do đó $\lVert V_k-\bar V\rVert_\infty\to0$; cho $l\to\infty$ trong bất đẳng thức trên được $\lVert\bar V-V_k\rVert_\infty\le\beta^k\lVert V_1-V_0\rVert_\infty/(1-\beta)$.
+
+**Giới hạn là điểm bất động.** $\lVert F\bar V-V_{k+1}\rVert_\infty=\lVert F\bar V-FV_k\rVert_\infty\le\beta\lVert\bar V-V_k\rVert_\infty\to0$, nên $V_{k+1}$ tiến tới cả $F\bar V$ lẫn $\bar V$, và $F\bar V=\bar V$.
+
+**Duy nhất và tốc độ.** Nếu $FX=X$ và $FY=Y$ thì $\lVert X-Y\rVert_\infty\le\beta\lVert X-Y\rVert_\infty$, nên $X=Y$; dãy từ mọi $V_0$ hội tụ về cùng $\bar V$. Cuối cùng $\lVert V_k-\bar V\rVert_\infty=\lVert FV_{k-1}-F\bar V\rVert_\infty\le\beta\lVert V_{k-1}-\bar V\rVert_\infty$, và quy nạp cho (b). $\square$
+:::
+
+Với $F=T_\pi$ hoặc $F=T_*$, $\beta=\gamma$, chặn $\lVert\bar V-V_k\rVert_\infty\le\gamma^k\Delta(V_0)/(1-\gamma)$ của bước Cauchy là một chặn tính được trước khi chạy, cùng loại với chặn số lượt của Nhận xét 04.9.
+
+### Tối ưu trên chính sách phụ thuộc lịch sử
+
+Định nghĩa 03.14 lấy $v_*$ trên tập $\Pi$ các chính sách trên trạng thái. Một **quy tắc hành động phụ thuộc lịch sử** (history-dependent policy) $\mu$ chọn $A_t$ theo phân phối $\mu(\cdot\mid h_t)$, với $h_t$ là toàn bộ lịch sử đến bước $t$; quy tắc đó có thể nhớ, đếm bước hay đổi cách chọn theo thời gian. Nhận xét 03.20 nêu, không chứng minh, rằng các quy tắc như vậy không làm tốt hơn $v_*$.
+
+
+::: theorem Định lý 04.29 (Tối ưu trên chính sách phụ thuộc lịch sử)
+**Giả thiết.** MDP hữu hạn; $\lvert R_{t+1}\rvert\le R_{\max}$; $0\le\gamma<1$; $\mu$ là một quy tắc hành động phụ thuộc lịch sử; $s\in\mathcal S$.
+
+**Kết luận.** $\mathbb E_\mu[G_0\mid S_0=s]\le v_*(s)$, và chính sách tất định tối ưu của Định lý 04.18 đạt dấu bằng ở mọi $s$.
+:::
+
+::: proof Chứng minh Định lý 04.29
+**Lộ trình.** $v_*$ thỏa $v_*=T_*v_*$, nên ở mỗi bước, dù hành động chọn theo cách nào, lợi tức một bước cộng giá trị chiết khấu của trạng thái kế không vượt quá $v_*$ của trạng thái hiện tại.
+
+**Một bước.** Với mọi lịch sử $h_t$ có xác suất dương, kết thúc ở $s_t$, phân phối của $(S_{t+1},R_{t+1})$ khi biết $h_t$ và $A_t=a$ là $p(\cdot,\cdot\mid s_t,a)$, theo Định nghĩa 02.8 của MDP hữu hạn, bất kể $\mu$. Do đó
+$$
+\mathbb E_\mu\bigl[R_{t+1}+\gamma v_*(S_{t+1})\mid H_t=h_t\bigr]=\sum_a\mu(a\mid h_t)\,Q_{v_*}(s_t,a)\le\max_aQ_{v_*}(s_t,a)=v_*(s_t).
+$$
+
+**$K$ bước.** Đặt $G_0^{[K]}=\sum_{j=0}^{K-1}\gamma^jR_{j+1}$. Quy nạp theo $K$, dùng bước trên tại bước $K$ và kỳ vọng toàn phần theo $H_K$, cho
+$$
+\mathbb E_\mu\bigl[G_0^{[K]}+\gamma^Kv_*(S_K)\mid S_0=s\bigr]\le v_*(s).
+$$
+
+**Qua giới hạn.** $\lvert G_0-G_0^{[K]}\rvert\le\gamma^KR_{\max}/(1-\gamma)$ trên mọi quỹ đạo, và $\lvert v_*\rvert\le R_{\max}/(1-\gamma)$ (Nhận xét 02.16), nên
+$$
+\mathbb E_\mu[G_0\mid S_0=s]\le v_*(s)+\frac{2\gamma^KR_{\max}}{1-\gamma}
+$$
+với mọi $K$. Cho $K\to\infty$. Dấu bằng: chính sách của Định lý 04.18 là một quy tắc phụ thuộc lịch sử chỉ đọc $s_t$, và có giá trị $v_*$. $\square$
+:::
+
+Chứng minh chỉ dùng một nghiệm của $V=T_*V$, đã có từ Định lý 04.18, và tính Markov của môi trường; quy tắc hành động không cần Markov.
+
+### Lặp chính sách cải biên
+
+Lặp chính sách cải biên với tham số $\ell\ge1$ duy trì một bảng $V_k$ và lặp hai bước: chọn $\pi^{(k+1)}$ tham lam theo $V_k$, giữ hành động cũ khi hòa; rồi đặt $V_{k+1}=T_{\pi^{(k+1)}}^\ell V_k$, tức chạy $\ell$ lượt đánh giá đồng bộ. Với $\ell=1$, thuật toán là lặp giá trị ($V_{k+1}=T_*V_k$); khi $\ell\to\infty$, $V_{k+1}\to v_{\pi^{(k+1)}}$ và thuật toán thành lặp chính sách.
+
+::: proposition Mệnh đề 04.30 (Hội tụ đơn điệu của lặp chính sách cải biên)
+**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $\ell\ge1$; $V_0$ thỏa $T_*V_0\ge V_0$, chẳng hạn $V_0=v_{\pi^{(0)}}$ của một chính sách $\pi^{(0)}$.
+
+**Kết luận.** $T_*^kV_0\le V_k\le V_{k+1}\le v_*$ với mọi $k$, nên $V_k\to v_*$.
+:::
+
+::: proof Chứng minh Mệnh đề 04.30
+(a) Bất biến $T_*V_k\ge V_k$. Với $k=0$, đây là giả thiết. Giả sử nó đúng ở $k$, và đặt $\pi=\pi^{(k+1)}$. Vì $\pi$ tham lam theo $V_k$, $T_\pi V_k=T_*V_k\ge V_k$; tính đơn điệu của $T_\pi$ (Mệnh đề 04.3(a)) cho dãy $T_\pi^jV_k$ không giảm theo $j$. Do đó $V_{k+1}=T_\pi^\ell V_k\ge T_\pi V_k=T_*V_k\ge V_k$, và $T_*V_{k+1}\ge T_\pi V_{k+1}=T_\pi^{\ell+1}V_k\ge V_{k+1}$.
+
+(b) Chặn dưới. Từ (a), $V_{k+1}\ge T_*V_k$. Quy nạp, dùng tính đơn điệu của $T_*$ (Mệnh đề 04.21(b)): $V_{k+1}\ge T_*V_k\ge T_*T_*^kV_0$.
+
+(c) Chặn trên. Nếu $V\le T_*V$, tính đơn điệu cho $V\le T_*V\le T_*^2V\le\cdots$, và Hệ quả 04.23(b) cho $T_*^jV\to v_*$, nên $V\le v_*$. Áp dụng cho $V=V_k$.
+
+Theo (b), (c) và Hệ quả 04.23(b), $V_k$ bị kẹp giữa $T_*^kV_0\to v_*$ và $v_*$. $\square$
+:::
+
+Trên xe đua, từ $v_{\pi_{\mathrm{nh}}}$, các tham số $\ell=1,2,3$ cần $13$, $7$, $5$ vòng để sai số dưới $10^{-3}$, tức $13$, $14$, $15$ lượt quét đánh giá; số vòng giảm khi $\ell$ tăng, còn tổng số lượt gần như không đổi.
+
+### Chất lượng của chính sách tham lam theo một bảng gần đúng
+
+Lặp giá trị dừng với $\lVert V-v_*\rVert_\infty\le\varepsilon$ và trả chính sách $\pi_V$ tham lam theo $V$.
+
+::: proposition Mệnh đề 04.31 (Chặn của Singh và Yee)
+**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $\lVert V-v_*\rVert_\infty\le\varepsilon$; $\pi_V$ tham lam theo $V$.
+
+**Kết luận.** $v_*-\dfrac{2\gamma\varepsilon}{1-\gamma}\le v_{\pi_V}\le v_*$ ở mọi trạng thái.
+:::
+
+::: proof Chứng minh Mệnh đề 04.31
+Vế phải là định nghĩa của $v_*$. Với vế trái, đặt $\pi=\pi_V$; tham lam cho $T_\pi V=T_*V$. Dùng $v_*=T_*v_*$, $v_\pi=T_\pi v_\pi$ và chèn $T_*V=T_\pi V$:
+$$
+\begin{aligned}
+\lVert v_*-v_\pi\rVert_\infty&\le\lVert T_*v_*-T_*V\rVert_\infty+\lVert T_\pi V-T_\pi v_\pi\rVert_\infty\\
+&\le\gamma\varepsilon+\gamma\lVert V-v_\pi\rVert_\infty\le\gamma\varepsilon+\gamma\bigl(\varepsilon+\lVert v_*-v_\pi\rVert_\infty\bigr).
+\end{aligned}
+$$
+Chuyển vế: $(1-\gamma)\lVert v_*-v_\pi\rVert_\infty\le2\gamma\varepsilon$. $\square$
+:::
+
+Dạng theo giá trị hành động là $v_{\pi}\ge v_*-\tfrac{2}{1-\gamma}\lVert Q-q_*\rVert_\infty$ cho $\pi$ tham lam theo $Q$ (Szepesvári, 2010, §2.4). Chặn có thể rất rộng. Trên CartPole rời rạc hóa, lặp giá trị dừng với $\lVert V-v_*\rVert_\infty\approx7{,}84\cdot10^{-3}$ và chặn cho $1{,}55$, nhưng $v_{\pi_V}=v_*$ ở mọi ô (một lần chạy đã nhúng trong notebook, mục 7.5).
+
+### Đánh giá lặp không chiết khấu khi lượt kết thúc chắc chắn
+
+Với $\gamma=1$, $T_\pi$ không co theo chuẩn cực đại, và Ví dụ 03.5 cho một chính sách không có điểm bất động. Đọc thêm của Bài 03 chứng minh rằng khi dưới $\pi$ lượt kết thúc với xác suất $1$ từ mọi trạng thái, có $J\ge1$ và $\rho<1$ với $\lVert P_\pi^Jx\rVert_\infty\le\rho\lVert x\rVert_\infty$ (Bài 03 viết $m$ cho $J$), và $v_\pi$ là nghiệm duy nhất của $V=T_\pi V$.
+
+Khi đó phép lặp $V_{k+1}=T_\pi V_k$ vẫn hội tụ về $v_\pi$. Với $\gamma=1$, $T_\pi^JU-T_\pi^JV=P_\pi^J(U-V)$, nên $\lVert V_{k+J}-v_\pi\rVert_\infty\le\rho\lVert V_k-v_\pi\rVert_\infty$; và $\lVert P_\pi x\rVert_\infty\le\lVert x\rVert_\infty$ cho sai số không tăng ở các lượt giữa. Sai số giảm ít nhất $\rho$ lần sau mỗi $J$ lượt. Chọn đều trên xe đua có $J=2$, $\rho=\tfrac78$ và $v_{\pi_{\mathrm{deu}}}=(0;-6)$.
+
+Hệ quả 04.7 không dùng được vì thừa số $\tfrac1{1-\gamma}$ không xác định; phần dư nhỏ không còn chặn sai số theo một công thức của chương.
 
 ## Hướng dẫn đọc thêm và tài liệu tham khảo
 
-<!-- note-topic-id: lec-04-part-13 -->
-### Đọc thêm
+- Sutton, R. S., và Barto, A. G. (2018), *Reinforcement Learning: An Introduction*, ấn bản 2, MIT Press, chương 4: §4.1 (tr. 74–76) cho đánh giá chính sách lặp, ngưỡng dừng và cập nhật tại chỗ; §4.2 (tr. 76–80) cho định lý cải thiện chính sách; §4.3 (tr. 80–82) cho lặp chính sách và quy tắc phá hòa; §4.4 (tr. 82–84) cho lặp giá trị; §4.5 (tr. 85) cho quy hoạch động bất đồng bộ và Nhận xét 04.28; §4.6 (tr. 86) cho lặp chính sách tổng quát; §4.7 (tr. 87–88) cho lời nguyền số chiều và cách giải bằng quy hoạch tuyến tính; §4.8 và ghi chú thư mục cuối chương (tr. 88–90), trong đó tr. 89 cho lịch sử lặp chính sách cải biên; Ví dụ 4.1 cho lưới $4\times4$ với $\gamma=1$.
+- Szepesvári, C. (2010), *Algorithms for Reinforcement Learning*, Morgan & Claypool: §2.3 (tr. 12–16) cho $T^\pi$, $T^*$ và dạng $r^\pi+\gamma P^\pi V$; §2.4 (tr. 16–17) cho lặp giá trị, lặp chính sách và chặn của chính sách tham lam; Phụ lục A.1 (tr. 74–77) cho định lý điểm bất động Banach; Phụ lục A.2 (tr. 78–81) cho tính co của $T^\pi$, $T^*$, định lý cải thiện và dừng hữu hạn.
+- Bertsekas, D. P. (2020), *Rollout, Policy Iteration, and Distributed Reinforcement Learning*, Athena Scientific: §5.1.4, Mệnh đề 5.1.10 (tr. 348) cho tính co; §5.2.1, Mệnh đề 5.2.1 (tr. 351–352) cho lặp chính sách; §5.7 (tr. 417–421) cho lặp giá trị bất đồng bộ.
+- Singh, S. P., và Yee, R. C. (1994), An upper bound on the loss from approximate optimal-value functions, *Machine Learning* 16, 227–233: Mệnh đề 04.31.
+- Golabi, K., Kulkarni, R. B., và Way, G. B. (1982), A statewide pavement management system, *Interfaces* 12(6), 5–21: ứng dụng bảo trì mặt đường ở mục 1.2.
+- Rust, J. (1987), Optimal replacement of GMC bus engines: An empirical model of Harold Zurcher, *Econometrica* 55(5), 999–1033: ứng dụng thay động cơ xe buýt ở mục 1.2.
+- Simão, H. P., Day, J., George, A. P., Gifford, T., Nienow, J., và Powell, W. B. (2009), An approximate dynamic programming algorithm for large-scale fleet management: A case application, *Transportation Science* 43(2), 178–197: ứng dụng điều phối tài xế ở mục 1.2.
+- Klein, D. và Abbeel, P. (bài giảng trực tuyến), *CS188: Introduction to Artificial Intelligence*, University of California, Berkeley, bài giảng về quá trình quyết định Markov: xe đua ở Ví dụ 04.1.
+- Bài giảng gốc của học phần (2025–2026), *Solving MDPs*, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội: tr. 10, 12–15 cho toán tử Bellman và đánh giá chính sách lặp; tr. 20–21 cho lặp chính sách và định lý cải thiện; tr. 23–24 cho lặp giá trị; tr. 25–28 cho dãy năm ô; tr. 29–34 cho so sánh và hội tụ; tr. 35–37 cho CartPole rời rạc hóa.
+- Notebook thực hành Bài 04, `thuc-hanh-cartpole-quy-hoach-dong.ipynb`, một lần chạy đã nhúng: mục 6.3 cho đoạn "Trong thực hành" ở mục 2.4; mục 6.6, 7.2, 7.5, 7.6 và phần 8 cho Tình huống 04.1 và hình số ô đổi hành động; mục 8.1–8.3 cho Tình huống 04.2; mục 7.2–7.5 cho Nhận xét 04.24 và Mệnh đề 04.31.
 
-- **Lặp chính sách cải biên.** Thay đánh giá chính xác trong Thuật toán 04.17 bằng $\ell$ lượt quét của Thuật toán 04.9 xuất phát từ bảng của vòng trước. Với $\ell=1$, thuật toán trùng với lặp giá trị từ vòng thứ hai; khi $\ell\to\infty$, nó thành lặp chính sách. Mệnh đề 04.18 không còn áp dụng vì giả thiết đánh giá chính xác bị bỏ; Puterman (1994, §6.5) trình bày điều kiện hội tụ. Bài thực hành CartPole, nhiệm vụ 7, đề nghị thử $\ell\in\{1,5,20\}$.
-- **Tổn thất của chính sách tham lam.** Singh và Yee (1994) chứng minh rằng nếu $\lVert V-v_*\rVert_\infty\le\epsilon_0$ thì chính sách tham lam theo $V$ thỏa $\lVert v_{\pi_V}-v_*\rVert_\infty\le2\gamma\epsilon_0/(1-\gamma)$. Bài thực hành CartPole đặt chặn này cạnh tổn thất đo được.
-- **Trường hợp không chiết khấu.** Sutton và Barto (2018, Ví dụ 4.1) xét lưới $4\times4$ với $\gamma=1$ và thay giả thiết $\gamma<1$ bằng điều kiện: chính sách được đánh giá (ngẫu nhiên đều) tới đích với xác suất $1$ từ mọi trạng thái. Trên mô hình hai trạng thái, $\gamma=1$ cho lợi tức vô hạn, nên cần một điều kiện như vậy.
 
-### Tài liệu tham khảo
-
-- Tạ Việt Cường, Bài giảng gốc Bài 04: Giải MDP (2025–2026): trang 4–6, 12, 17–18 cho Mục 1.1–1.2 và mô hình hai trạng thái; trang 10, 14–15, 31–32 cho Mục 1.2–1.4; trang 19–21 cho Mục 2; trang 7–9, 13, 20, 33–34 cho Mục 3; trang 23–28, 31–34 cho Mục 4; trang 15, 29, 35–37 cho Mục 5, thêm trang 13, 23 cho Mục 5.3; trang 38 cho Tóm tắt chương.
-- Tạ Việt Cường, Bài tập tuần 3 (2025–2026), "Giải bài toán MDP": bài 1–5 và 8 cho Bài tập 04.8–04.10, bài 3 cũng cho Định lý 04.25; bài 6–7 cho Hệ quả 04.6(c) và Bổ đề 04.2. Bài tập tuần 4 (2025–2026), "Đánh giá chính sách": bài 1 cho mô hình hai trạng thái.
-- Sutton, R. S., và Barto, A. G. (2018), *Reinforcement Learning: An Introduction*, ấn bản 2, MIT Press, chương 4: §4.1, tr. 74–76 (Mục 1); §4.2, tr. 76–80, công thức (4.6)–(4.9) (Mục 2); §4.3, tr. 80–82, Bài tập 4.4 (Mục 3); §4.4, tr. 82–84, công thức (4.10) (Mục 4); §4.5–4.7, tr. 85–88 (Mục 5); §4.8, tr. 88–89 (Tóm tắt chương).
-- Puterman, M. L. (1994), *Markov Decision Processes: Discrete Stochastic Dynamic Programming*, Wiley: §6.1 (đánh giá chính sách, dạng ma trận), §6.2 (phương trình tối ưu, tồn tại chính sách tối ưu Markov dừng, xác định; Định lý 04.25), §6.3 (lặp giá trị), §6.4 (lặp chính sách), §6.5 (lặp chính sách cải biên).
-- Bertsekas, D. P., và Tsitsiklis, J. N. (1989), *Parallel and Distributed Computation: Numerical Methods*, Prentice Hall: các thuật toán bất đồng bộ, được dẫn trong phần ghi chú lịch sử chương 4 của Sutton và Barto (2018, tr. 90); dùng cho Định lý 04.32.
-- Singh, S. P., và Yee, R. C. (1994), An upper bound on the loss from approximate optimal-value functions, *Machine Learning* 16, 227–233.
-- Giáo trình *Học máy thống kê* của tác giả, chương Học tăng cường, mục "Thuật toán tối ưu quy hoạch động" (tiểu mục lặp giá trị, lặp chính sách): cách đọc $V_k$, thuật ngữ "nhìn trước một bước".
-- Bài thực hành CartPole của Bài 04 (`thuc-hanh-cartpole-quy-hoach-dong.ipynb`): số liệu "Trong thực hành", Ví dụ 04.15, 04.17, 04.18 và hai tình huống: phần 4–5 cho Ví dụ 04.15, 04.17; mục 6.1 và 7.1 cho Ví dụ 04.18; mục 6.2, 6.3, 6.5, 6.6 cho các đoạn "Trong thực hành" của Mục 1–3; mục 7.2, 7.4, 7.5 cho Mục 4; phần 4 và phần 10 (nhiệm vụ 6) cho Mục 5.2; mục 6.6, 7.2, 7.5, 7.6 và phần 8 (phần mở đầu, mục 8.1–8.3) cho hai tình huống; từ một lần chạy đã nhúng (gymnasium 1.3.0).
+- Giáo trình *Học máy thống kê*, chương Học tăng cường, mục thuật toán quy hoạch động: thuật ngữ tiếng Việt và ký hiệu $V^\pi$, $V^*$.
