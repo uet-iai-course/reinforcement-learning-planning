@@ -15,13 +15,13 @@ Sau chương này, người học có thể:
 <!-- note-topic-id: lec-10-topic-01 -->
 ## Kiến thức tiên quyết
 
-Số hiệu `03.k`, …, `09.k` chỉ khối trong ghi chú Bài 03–09. Bài tập 10.13–10.17 và 10.22 thuộc tệp bài tập `exercises.md` của Bài 10.
+Số hiệu `02.k`, …, `09.k` chỉ khối trong ghi chú Bài 02–09. Bài tập 10.13–10.17 và 10.22 thuộc tệp bài tập `exercises.md` của Bài 10.
 
 - **Tính Markov, giá trị hành động theo giá trị trạng thái** (Bổ đề 03.2, Mệnh đề 03.3, 03.4). Với chính sách Markov dừng $\pi$, khi biết lịch sử tới $S_t=s$ và $A_t=a$, phần tương lai của lượt chỉ phụ thuộc $(s,a)$, và lợi tức $G_t$ có kỳ vọng $q_\pi(s,a)$. Giá trị hành động và giá trị trạng thái liên hệ bởi
   $$\begin{aligned}&q_\pi(s,a)=r(s,a)\\&\quad+\gamma\sum_{s'}P(s'\mid s,a)\,v_\pi(s'),\\&v_\pi(s)=\sum_a\pi(a\mid s)\,q_\pi(s,a),\end{aligned}$$
   trong đó $r(s,a)$ là phần thưởng kỳ vọng của một bước và $v_\pi=0$ tại trạng thái kết thúc.
 - **Dạng ma trận** (Định nghĩa 03.8, Định lý 03.10). Trên tập $\mathcal S=\{s_1,\dots,s_n\}$ các trạng thái chưa kết thúc, ma trận chuyển dưới $\pi$ là $(P_\pi)_{ss'}=\sum_a\pi(a\mid s)P(s'\mid s,a)$; mỗi hàng không âm và có tổng không quá $1$, phần còn thiếu là xác suất đi tới trạng thái kết thúc. Với $0\le\gamma<1$, ma trận $I-\gamma P_\pi$ khả nghịch và có khai triển $(I-\gamma P_\pi)^{-1}=\sum_{k\ge0}\gamma^kP_\pi^k$.
-- **Cải thiện chính sách** (Định lý 04.13). Cho $\pi$ Markov dừng với giá trị chính xác $v_\pi$, và $\pi'$ Markov dừng xác định thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$. Khi đó (a) $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s$; (b) bất đẳng thức là nghiêm ngặt tại $s$ nếu điều kiện nghiêm ngặt tại $s$.
+- **Cải thiện chính sách** (Định lý 04.14). Cho $\pi$ là chính sách trên trạng thái với giá trị chính xác $v_\pi$, và $\pi'$ là chính sách tất định trên trạng thái thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$. Khi đó (a) $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s$; (b) bất đẳng thức là nghiêm ngặt tại $s$ nếu điều kiện nghiêm ngặt tại $s$.
 - **Sai số TD và cập nhật bán gradient** (Định nghĩa 05.20, Mệnh đề 05.27, Bài tập 05.14; Định nghĩa 07.19, 07.21, Thuật toán 07.22). Sai số TD (temporal-difference error) của hàm giá trị $V$ là $\delta_t=R_{t+1}+\gamma V(S_{t+1})-V(S_t)$, với $V=0$ tại trạng thái kết thúc; khi $V=v_\pi$, $\mathbb E_\pi[\delta_t\mid S_t=s]=0$. Nếu $V$ giữ cố định trong cả lượt thì $G_t-V(S_t)=\sum_{k=t}^{T-1}\gamma^{k-t}\delta_k$. Với hàm giá trị tham số hóa $\hat v(s,w)$, cập nhật bán gradient (semi-gradient) $w\leftarrow w+\alpha\,\delta_t\nabla_w\hat v(S_t,w)$ coi mục tiêu $R_{t+1}+\gamma\hat v(S_{t+1},w)$ là hằng.
 - **Tỉ số lấy mẫu quan trọng** (importance sampling ratio; Định nghĩa 06.24). Với chính sách đích $\pi$ và chính sách hành vi thỏa điều kiện hỗ trợ (mọi hành động có xác suất dương dưới $\pi$ cũng có xác suất dương dưới chính sách hành vi), tỉ số một bước là thương của xác suất chọn $A_t$ dưới $\pi$ và dưới chính sách hành vi. Trong chương này, chính sách hành vi luôn là chính sách $\pi_{\mathrm{old}}$ đã sinh dữ liệu, và chữ $b$ dành cho đường cơ sở.
 - **Cờ kết thúc, cờ cắt ngắn, mất mát mini-batch, dừng gradient và bộ tối ưu** (Định nghĩa 08.4, 08.6, 08.10, 08.12, 08.16, 08.18). Cờ kết thúc (termination flag) $Z_{t+1}\in\{0,1\}$ bằng $1$ khi và chỉ khi quá trình quyết định Markov (Markov decision process, MDP) kết thúc tại bước $t+1$. Cờ cắt ngắn (truncation flag) $U_{t+1}\in\{0,1\}$ bằng $1$ khi việc thu thập dừng vì một giới hạn không thuộc MDP; mục tiêu bootstrap chỉ nhân với mặt nạ $(1-Z_{t+1})$. Phép dừng gradient (stop-gradient) $\operatorname{sg}$ giữ giá trị và cho đạo hàm $0$; hạ gradient ngẫu nhiên (stochastic gradient descent, SGD) và Adam cực tiểu hóa trung bình mất mát trên mini-batch.
@@ -378,7 +378,7 @@ $$\begin{aligned}&A_\pi(s,a)=q_\pi(s,a)-v_\pi(s),\\&s\in\mathcal S,\ a\in\mathca
 với quy ước $A_\pi=0$ tại trạng thái hấp thụ sau khi lượt kết thúc.
 :::
 
-$A_\pi(s,a)>0$ nghĩa là thực hiện $a$ tại $s$ rồi theo $\pi$ cho lợi tức kỳ vọng lớn hơn theo $\pi$ ngay từ $s$. Vì $v_\pi(s)$ không phụ thuộc $a$, $A_\pi(s,\cdot)$ và $q_\pi(s,\cdot)$ xếp các hành động theo cùng thứ tự, và điều kiện $q_\pi(s,\pi'(s))\ge v_\pi(s)$ của Định lý 04.13 chính là $A_\pi(s,\pi'(s))\ge0$. $A_\pi$ là đại lượng đúng của $\pi$; các đại lượng như $G_t-\hat v(S_t,w)$ là ước lượng của nó.
+$A_\pi(s,a)>0$ nghĩa là thực hiện $a$ tại $s$ rồi theo $\pi$ cho lợi tức kỳ vọng lớn hơn theo $\pi$ ngay từ $s$. Vì $v_\pi(s)$ không phụ thuộc $a$, $A_\pi(s,\cdot)$ và $q_\pi(s,\cdot)$ xếp các hành động theo cùng thứ tự, và điều kiện $q_\pi(s,\pi'(s))\ge v_\pi(s)$ của Định lý 04.14 chính là $A_\pi(s,\pi'(s))\ge0$. $A_\pi$ là đại lượng đúng của $\pi$; các đại lượng như $G_t-\hat v(S_t,w)$ là ước lượng của nó.
 
 Mệnh đề sau viết lại Hệ quả 09.24 với $A_\pi$ ở vị trí của $q_\pi$. Dạng quỹ đạo của kết luận (b) là hệ quả của Mệnh đề 10.2 với đường cơ sở $b=v_\pi$: phép trừ $v_\pi(S_t)$ không đổi kỳ vọng của ước lượng, và hệ số còn lại, $G_t-v_\pi(S_t)$, có kỳ vọng có điều kiện bằng lợi thế. Kết luận (a) dùng Mệnh đề 03.4.
 
@@ -1039,7 +1039,7 @@ $$
 $$
 Đẳng thức thứ hai là tổng lồng nhau; số hạng giữa bằng $0$ khi $T\le K$ vì $v_\pi(S_T)=0$, và bằng $\gamma^Kv_\pi(S_K)$ khi $T>K$.
 
-**Bước 4 (qua giới hạn).** Theo Định lý 03.10, $\lvert v_\pi\rvert\le R_{\max}/(1-\gamma)$, nên $\lvert A_\pi\rvert\le2R_{\max}/(1-\gamma)$ và số hạng $\gamma^Kv_\pi(S_K)$ tiến về $0$. Hai vế của Bước 3 bằng nhau trên từng quỹ đạo và bị chặn đều theo $K$ bởi $2R_{\max}/(1-\gamma)^2$. Lấy kỳ vọng hai vế, dùng Bước 2 cho từng số hạng của vế trái, rồi cho $K\to\infty$ nhờ định lý hội tụ trội, ta được
+**Bước 4 (qua giới hạn).** Theo Nhận xét 02.16, $\lvert v_\pi\rvert\le R_{\max}/(1-\gamma)$, nên $\lvert A_\pi\rvert\le2R_{\max}/(1-\gamma)$ và số hạng $\gamma^Kv_\pi(S_K)$ tiến về $0$. Hai vế của Bước 3 bằng nhau trên từng quỹ đạo và bị chặn đều theo $K$ bởi $2R_{\max}/(1-\gamma)^2$. Lấy kỳ vọng hai vế, dùng Bước 2 cho từng số hạng của vế trái, rồi cho $K\to\infty$ nhờ định lý hội tụ trội, ta được
 $$\begin{aligned}&\mathbb E_{\pi^\prime}\Bigl[\sum_{t<T}\gamma^tA_\pi(S_t,A_t)\Bigr]\\&\quad=\mathbb E_{\pi^\prime}[G_0]-\mathbb E_{S_0\sim\mu_0}[v_\pi(S_0)]\\&\quad=J_{\mu_0}(\pi^\prime)-J_{\mu_0}(\pi).\end{aligned}$$
 Đẳng thức cuối dùng giả thiết hai chính sách có cùng $\mu_0$, nên $\mathbb E_{\mu_0}[v_\pi(S_0)]=J_{\mu_0}(\pi)$.
 
@@ -1080,7 +1080,7 @@ Lấy $\mu_0$ tập trung tại một trạng thái, ta được tiêu chuẩn c
 Áp dụng Bổ đề 10.19 với $\mu_0$ tập trung tại $s$ và dạng tách theo $t$ của Bước 5: $v_{\pi'}(s)-v_\pi(s)=\sum_{t\ge0}\gamma^t\sum_{s'}\Pr_{\pi'}(S_t=s',\,t<T\mid S_0=s)\,A_\pi(s',\pi')$. Mọi số hạng không âm theo giả thiết, nên (a) đúng. Số hạng $t=0$ bằng $A_\pi(s,\pi')$ vì $S_0=s$; với $s=s_0$ số hạng này dương, nên (b) đúng. $\square$
 :::
 
-Định lý 04.13(a)–(b) là trường hợp $\pi'$ xác định: khi đó $A_\pi(s,\pi')=q_\pi(s,\pi'(s))-v_\pi(s)$, và điều kiện $q_\pi(s,\pi'(s))\ge v_\pi(s)$ của Định lý 04.13 chính là $A_\pi(s,\pi')\ge0$. Trên Ví dụ 10.11, $A_\pi(s_A,\pi')=0{,}08$ và $A_\pi(s_B,\pi')=0{,}4$ đều dương, và đúng là $v_{\pi'}=(1{,}696;\,2{,}4)>v_\pi=(1{,}4;\,2)$.
+Với $\pi'$ tất định, kết luận này là Định lý 04.14: khi đó $A_\pi(s,\pi')=q_\pi(s,\pi'(s))-v_\pi(s)$, và điều kiện $q_\pi(s,\pi'(s))\ge v_\pi(s)$ của định lý đó chính là $A_\pi(s,\pi')\ge0$. Trên Ví dụ 10.11, $A_\pi(s_A,\pi')=0{,}08$ và $A_\pi(s_B,\pi')=0{,}4$ đều dương, và đúng là $v_{\pi'}=(1{,}696;\,2{,}4)>v_\pi=(1{,}4;\,2)$.
 
 Trong vế phải của Bổ đề 10.19, lợi thế $A_\pi$ ước lượng được từ dữ liệu của $\pi$ (Mục 2–3) và $\pi'(\cdot\mid s)$ là của ứng viên. Đại lượng chưa biết là $\eta_{\pi'}$: khi không có mô hình, nó chỉ ước lượng được từ các lượt của $\pi'$.
 
