@@ -2737,3 +2737,120 @@ Mỗi phần đã chấm đủ 3 vòng, là số vòng tối đa của storyboar
 Kết luận: **chấp nhận**. **G4 xong.** Các tiêu chí chưa đạt 9 được ghi vào de-xuat-tac-gia ở G6. Commit G4: storyboard v4, các báo cáo vòng 2–3, các hình mới của bản 3.
 
 Người vẽ hình sửa 9 nhãn hình song song với người viết deck. Hai tác tử ghi hai nhóm tệp khác nhau.
+
+## G5: deck (đầy đủ quy trình chấm)
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 11:36 | người viết deck | general-purpose | opus | high | `lecture-03-qua-trinh-quyet-dinh-markov.html` |
+| 11:36 | người vẽ hình: sửa 9 nhãn theo vòng 3 (tiếp tục) | general-purpose | opus | high | `img/lec-03/` |
+
+**Nhãn hình theo vòng 3** (bàn giao 11:44; sửa ba chỗ chồng lúc 11:49): đã sửa 11 hình, giữ nguyên tên tệp. Điều phối viên xem ảnh tổng hợp 4 hình và yêu cầu sửa ba chỗ chồng chữ; người vẽ hình đã sửa. Kết luận: **chấp nhận**.
+
+**Bản nháp deck v1** (bàn giao 12:02):
+- 69 trang; số trang của 7 mạch: 9/11/9/11/7/14/8.
+- Kiểm máy (người viết đã chạy): order_check đạt 9/9; deck_lint trung vị 30; trình duyệt cả 69 trang ở hai cỡ: 0 lỗi; footer_check và formula_overflow rỗng.
+
+Điều phối viên xét lỗi NOTECOPY ở `L03-1-04`. Dòng bị báo là tên mạch 5 trên trang Nội dung. Trang Nội dung bắt buộc ghi đúng tên mạch; đây không phải câu chép từ ghi diễn giả. Kết luận: **bác bỏ**, coi là báo sai.
+
+Hai lệch so với storyboard: bỏ cột "tổng hàng" ở `L03-4-04` vì hình đã thể hiện (theo NT30), và xếp lại hai cột ở 3 trang. Kết luận: **chấp nhận**.
+
+Việc giao tiếp:
+- Hình `chapter-structure-summary`: nhãn mũi tên đè lên huy hiệu. Giao người vẽ hình sửa.
+- Mạch của bài 03.14 trong `exercises.md`: xử lý ở G6.
+
+Việc chạy song song trên bản đông cứng `frozen/deck-v1.html`:
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 12:04 | chấm deck vòng 1, mạch 1–7 (run_review.sh, claude -p, MAXJ=2) | Claude CLI | opus | high | `nhan-xet-*-mach{1..7}-*-vong1.md` |
+| 12:04 | rà độ chính xác toán và thuật toán của deck | general-purpose | opus | high | `scratchpad/lec03/ra/deck-chinh-xac-v1.md` |
+
+**Hình `chapter-structure-summary`** (12:06): đã dời các nhãn đè lên huy hiệu. Người vẽ hình đã chụp ảnh kiểm lại. Kết luận: **chấp nhận**.
+
+**Rà độ chính xác deck v1** (bàn giao 12:12). Báo cáo: `scratchpad/lec03/ra/deck-chinh-xac-v1.md`. Kết quả: 0 chặn bàn giao, 0 nghiêm trọng, 1 trung bình, 9 nhẹ. Không có lỗi số; mọi số đã kiểm lại bằng phân số đúng.
+
+- Mục trung bình ở `L03-6-02`: trang thiếu giả định. Ghi chú bài giảng, dòng 858, ghi rõ giả định có một chính sách đạt $v_*$ ở mọi trạng thái kế. Kết luận: **chấp nhận**.
+- 9 mục nhẹ: **chấp nhận**. Riêng 03.14 nằm ở mạch 6 hay mạch 7: giữ mạch 6 theo storyboard và sửa `exercises.md` ở G6.
+
+Các mục này gộp với kết quả chấm vòng 1 rồi giao cho người biên tập.
+
+**Chấm deck vòng 1** (xong lúc 12:35):
+
+| Mạch | Điểm |
+|---|---|
+| 1 | 7,5–8,0 |
+| 2 | 8,0–8,5 |
+| 3 | 7,5–8,5 |
+| 4 | 7,5–8,0 |
+| 5 | 7,0–8,0 |
+| 6 | 7,5–8,5 |
+| 7 | 7,5–8,5 |
+
+Quyết định ghi trong `scratchpad/lec03/quyet-dinh-deck-v1.md`. Tên thủ tục viết hoa nối gạch là quy ước của ghi chú bài giảng (LẬP-HỆ 11 lần, GIẢI-TUYẾN-TÍNH 10 lần, ĐÁNH-GIÁ-GIẢI-HỆ 6 lần) nên giữ nguyên.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 12:39 | người biên tập deck: người viết deck, tiếp tục bằng SendMessage | general-purpose | opus | high | deck, storyboard |
+
+**Hình theo vòng chấm deck 1** (bàn giao 12:58): 9 hình mới (A1–A9) và 12 hình sửa (B1–B12). Điều phối viên xem ảnh tổng hợp 6 hình và tính lại các số:
+- Neumann: 2 + 0,75 + 0,375 + … = 3,5.
+- Co rút: $Px = 0{,}2$, $\gamma Px = 0{,}1$.
+- $\gamma = 1$, luôn nhanh: $v = (-6;\,-10)$.
+- Cây $q$: 2,75 và 3,5.
+
+Các số này đều đúng. Riêng tổng ≈ 2,09 của `loss-per-step` giao cho vòng rà độ chính xác lại. Kết luận: **chấp nhận**.
+
+**Deck v2, sửa theo vòng chấm 1** (bàn giao 13:11).
+- Đề xuất: sửa 61 mục cùng 10 mục của báo cáo rà độ chính xác; bác 12 mục, có lý do (luật P1, VP10, tràn khung, NT15).
+- Trang đã đổi: 52.
+- Kiểm máy, điều phối viên chạy lại: deck_lint trung vị 30, chỉ còn mục NOTECOPY đã bác ở vòng trước; deck có 69 trang; mọi hình được dẫn đều có tệp.
+- Kết luận: **chấp nhận** để chấm vòng 2.
+
+Chạy song song trên `frozen/deck-v2.html`:
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 13:11 | chấm deck vòng 2, mạch 1–7 | Claude CLI | opus | high | `nhan-xet-claude-mach*-vong2.md` |
+| 13:11 | rà lại độ chính xác 52 trang đã đổi (tiếp tục) | general-purpose | opus | high | `ra/deck-chinh-xac-v2.md` |
+
+**Rà lại độ chính xác deck v2** (bàn giao 13:16): 0 chặn bàn giao, 0 nghiêm trọng, 0 trung bình, 5 nhẹ. Hình `loss-per-step` đúng: tổng 71/34 ≈ 2,09.
+
+Kết luận: **chấp nhận**. Bốn mục nhẹ được gộp vào lượt sửa sau vòng 2:
+- ghi chú diễn giả ở 2-03;
+- văn bản thay thế (alt) ở 3-05 thiếu dấu "…";
+- ngưỡng ở 4-05;
+- $h_1$ trên hình two-histories.
+
+Mục 03.14 ở mạch 6 hay mạch 7 đã quyết từ trước: sửa `exercises.md` ở G6.
+
+**Chấm deck vòng 2** (xong 13:35):
+
+| Mạch | Điểm |
+|---|---|
+| 1 | 8,5–9,0 |
+| 2 | 8,5–9,0 |
+| 3 | 8,5 |
+| 4 | 8,0–8,5 |
+| 5 | 8,0–8,5 |
+| 6 | 8,5 |
+| 7 | 8,0–9,0 |
+
+Mạch 7 đứng điểm lần 1 nên đổi chiến lược (xem bổ sung trong tệp quyết định). Quyết định ghi trong `scratchpad/lec03/quyet-dinh-deck-v2.md`. Người biên tập sửa cả theo vòng 2 lẫn 4 mục nhẹ của lượt rà độ chính xác v2 (tiếp tục bằng SendMessage, 13:38).
+
+**Hình theo vòng chấm deck 2** (13:51): 4 hình mới (A10–A13) và 16 hình sửa (B13–B28). Điều phối viên tính lại các số:
+- gauss-uniform: $I-\tfrac12P$ = (5/8, −1/8; −1/8, 7/8); vế phải (1,5; −4,5); sau khử 17/20 và −4,2; nghiệm 24/17 và −84/17.
+- q-vs-v: $q(\mathrm M,\cdot)$ = (2/3; −2/3), $q(\mathrm N,\cdot)$ = (−5/3; −10).
+
+Các số đều đúng. Kết luận: **chấp nhận**. Riêng `q-vs-v-bars` còn 3 chỗ chồng nhãn; giao người vẽ hình sửa.
+
+**`q-vs-v-bars`** (13:51): đã sửa 3 chỗ chồng nhãn. Kết luận: **chấp nhận**.
+
+**Rà lại độ chính xác deck v3** (bàn giao 14:03): không có lỗi số; còn 4 mục nhẹ. Cả 4 mục của vòng 2 đã sửa đúng; mạch 7 khớp ghi chú bài giảng. Kết luận: **chấp nhận** cả 4 mục mới, giao người biên tập sửa trước khi commit chu kỳ 1.
+
+Điều phối viên kiểm thêm trên trình duyệt:
+- Cả 69 trang ở 1600×900 và 390×844: 0 lỗi console, 0 request hỏng, 0 `.katex-error`, không tràn khung.
+- Chữ trong hình: hai trang dưới 15 px trong khung 1280×720 (3-06 khoảng 13,9 px; 4-06 khoảng 14,9 px). Đã sửa bằng cách nới hình: 3-06 rộng 451 px, chữ khoảng 16,5 px; 4-06 rộng 564 px. Đo lại không còn hình nào dưới 15 px.
+- Trang 7-05: đổi câu dẫn theo mẫu của khoá, "Câu hỏi: trả lời và nêu kết quả đã dùng."
+
+**Chu kỳ 1 của deck xong** (14:05): commit deck v4, gồm v3 cộng 3 chỗ sửa theo kiểm trình duyệt và 4 mục nhẹ của lượt rà độ chính xác v3. Commit gồm cả các hình và các báo cáo chấm vòng 1–2. Chu kỳ 2 bắt đầu bằng vòng chấm 3 trên bản v4.

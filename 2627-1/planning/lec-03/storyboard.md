@@ -181,7 +181,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 
 **Câu chuyện.** Bài 02 có giá trị của bốn chính sách tất định trên xe đua, mỗi giá trị bằng một cách riêng: chuỗi hình học cho $\pi_1$, liệt kê số bước ở lại Mát cho luôn nhanh. Chính sách chọn đều không có cấu trúc nào như vậy, nên ô của nó còn trống. Bài toán đánh giá chính sách hỏi: khi biết hàm động lực, phương trình nào xác định giá trị của một chính sách bất kỳ. Cùng bài toán có ở quản lý tồn kho và ở chương trình chơi cờ chọn nước bằng nhìn trước một bước với hàm giá trị. Câu hỏi cuối mạch tính phần thưởng kỳ vọng ở bước thứ hai dưới chọn đều: $0$, khác $1{,}5$ của bước đầu, vì phân phối trạng thái đổi theo bước; cách tính của $\pi_1$ cần phần thưởng kỳ vọng như nhau ở mọi bước từ bước 1.
 
-**Thứ tự trên deck:** `L03-1-01` → `L03-1-02` → `L03-1-03` → `L03-1-04` → `L03-1-05` → `L03-1-06` → `L03-1-07` → `L03-1-08` → `L03-1-09`.
+**Thứ tự trên deck:** `L03-1-01` → `L03-1-02` → `L03-1-03` → `L03-1-04` → `L03-1-05` → `L03-1-06` → `L03-1-08` → `L03-1-09` → `L03-1-07` (vòng chấm deck 1: vấn đề trung tâm chuyển về cuối mạch, mã trang giữ nguyên).
 
 #### `L03-1-01` Bìa
 - **Dữ liệu:** `data-buoc="bia"`.
@@ -209,6 +209,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** truy hồi là Mệnh đề 02.10(a), đúng trên từng quỹ đạo; $v_\pi$ là Định nghĩa 02.14, $q_\pi(s,a)$ ấn định thêm hành động đầu (Định nghĩa 02.15). Kỳ vọng toàn phần dùng với $Y$ nhận hữu hạn giá trị; ở mạch 2, $Y$ là hành động đầu rồi phản hồi đầu. "Giả thiết chung" gồm cả phần thưởng bị chặn và luật của môi trường không đổi theo thời gian; mọi khối kết quả sau ghi lại tên này. Chính sách tất định viết $\pi(s)$. (≈ 100 âm tiết)
 - **Lý do:** TB19 (nhắc đúng công thức sắp dùng), TB28 Đ7 (giả thiết chung phát biểu một lần); gộp trang "Ngữ cảnh" của P5. **Mục tiêu:** khung. **Liên kết:** bìa → mục tiêu; kỳ vọng toàn phần dùng ở `L03-2-08`.
 - **Quyết định:** sửa `L03R-01-01b`, `L03R-01-01d` (gộp hai trang; nhắc lại các mục của Bài 02 thay cho định nghĩa lại). Công thức nghịch đảo $2\times2$ đặt ở `L03-4-01`, nơi dùng nó (TB19).
+- **Vòng chấm deck 1 (2026-12-24):** nhãn "Giả thiết:" mở bằng tên **giả thiết chung**; "chính sách dừng" giải nghĩa ở ghi chú diễn giả. Số đếm sau sửa: 35, trần 40.
 #### `L03-1-03` Mục tiêu học tập
 - **Dữ liệu:** `data-buoc="muc-tieu"`.
 - **Mặt trang:**
@@ -248,7 +249,9 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** Ví dụ 02.9 dùng chuỗi hình học vì dưới $\pi_1$ xe sang Mát hay Nóng với xác suất $\tfrac12$ dù đang ở đâu; Ví dụ 02.10 liệt kê số bước ở lại Mát (ô "liệt kê") vì mọi quỹ đạo của luôn nhanh chỉ khác nhau ở một số nguyên ngẫu nhiên. Dưới chọn đều, từ Mát xe sang Nóng với xác suất $\tfrac14$, từ Nóng quá nhiệt với xác suất $\tfrac12$; phân phối của trạng thái đổi sau mỗi bước, số bước trước khi kết thúc cũng ngẫu nhiên. Luôn chậm có $v=2$ vì mỗi bước thưởng 1. Đây là bài toán dự đoán của Nhận xét 02.17 khi biết đúng $p$. (≈ 130 âm tiết)
 - **Lý do:** bước 1 của NT-RL-14; TB3 (bảng nhỏ cho thấy giới hạn của công cụ cũ). **Mục tiêu:** 1, 3. **Liên kết:** ← mục tiêu; → ví dụ đặt tên năm chính sách.
 - **Quyết định:** thêm (deck cũ đặt bài toán đánh giá chính sách ở `L03R-06-01`, giữa bài; nay lên mạch mở đầu theo NT-RL-14). Nguồn: ghi chú §1.
-#### `L03-1-06` Ví dụ: xe đua và năm chính sách
+- **Vòng chấm deck 1 (2026-12-24):** cột "Ở Bài 02": "liệt kê: Nóng kết thúc", "đường đi quay lại Mát". Số đếm sau sửa: 33, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** ô cột "Ở Bài 02": "liệt kê: hết lượt sau Nóng", "Nóng quay về Mát". Số đếm sau sửa: 33, trần 40.
+#### `L03-1-06` Ví dụ: xe đua và bốn chính sách
 - **Dữ liệu:** `data-buoc="vi-du"`, `data-bai-toan="1"`.
 - **Mặt trang:**
   - hình: `racing-mdp-deck.svg` (cột trái, khoảng 60% bề rộng; bảng ở cột phải; `figure.trace-stack`: `-base`, `-l1`); nhãn "v = 0" ở nút Quá nhiệt; lớp `-l1` (hiện dần) tô cạnh chậm Nóng → Mát, nhãn "quay lại Mát"
@@ -267,16 +270,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** nhắc sáu dòng hàm động lực theo cạnh của hình: Mát–chậm về Mát, thưởng 1; Mát–nhanh về Mát hay sang Nóng, mỗi nhánh $\tfrac12$, thưởng 2; Nóng–chậm về Mát hay ở lại Nóng, mỗi nhánh $\tfrac12$, thưởng 1; Nóng–nhanh vào Quá nhiệt, thưởng $-10$, kết thúc. $\gamma=\tfrac12$ trong cả bài, trừ mạch 5 ($\gamma=0$) và các dòng kết quả. $\pi_2$ là $\pi'$ của Bài tập 02.7; "đều" nghĩa là chọn mỗi hành động với xác suất $\tfrac12$. Xe đua theo bài giảng MDP của CS188 (Klein và Abbeel, UC Berkeley); học phần thêm hai điểm: Nóng–nhanh nhận $-10$, Quá nhiệt kết thúc. (≈ 140 âm tiết)
 - **Lý do:** bước 2 của NT-RL-14, TB24 (dựng ví dụ trước khi tính), TB25 (một ví dụ chung). **Mục tiêu:** 1–5 (dựng ví dụ). **Liên kết:** ← bảng "?"; → câu hỏi trung tâm.
 - **Quyết định:** thêm (thay robot thu gom lon `L03R-01-03` bằng xe đua của Bài 02). Nguồn: deck nguồn tr. 51, 54–55.
-#### `L03-1-07` Vấn đề trung tâm
-- **Dữ liệu:** `data-buoc="van-de"`.
-- **Mặt trang:**
-  - hộp: "**Câu hỏi:** Khi biết hàm động lực, phương trình nào xác định giá trị của một chính sách?"
-- **Số đếm:** 18 (đo); trần 40. `NOTECOPY` theo luật (NT11 đòi chép đúng câu hỏi trung tâm của ghi chú; NT28).
-- **Ghi chú diễn giả (câu trả lời có điều kiện theo mạch, NT11):** mạch 2: giá trị thỏa phương trình Bellman kỳ vọng, nhờ tính Markov và tính dừng của chính sách. Mạch 3: với $\gamma<1$, các phương trình đó là một hệ tuyến tính có đúng một nghiệm. Mạch 4: giải hệ tốn khoảng $\tfrac23n^3$ phép tính và cần $p$. Mạch 5: so sánh chính sách ở từng trạng thái cho giá trị tối ưu. Mạch 6: phương trình Bellman tối ưu chứng nhận chính sách tối ưu nhưng không còn tuyến tính. (≈ 110 âm tiết)
-- **Lý do:** NT11, TB20 (đứng ngay sau ví dụ mở bài). **Mục tiêu:** khung. **Liên kết:** ← ví dụ; → ứng dụng.
-- **Quyết định:** sửa `L03R-01-02b` (câu hỏi mới của ghi chú). Lệch dàn ý: dàn ý đặt trang này trước bài toán; storyboard đặt sau ví dụ theo TB19, TB20 (mục 7, lệch 3).
-
-#### `L03-1-08` Ứng dụng: tồn kho và chọn nước đi bằng nhìn trước
+- **Vòng chấm deck 1 (2026-12-24):** tiêu đề "bốn chính sách"; bỏ dòng $\pi_2$ khỏi bảng (chuyển ghi chú diễn giả, cùng câu $\gamma$ của báo cáo chính xác và lý do cạnh vàng); alt của lớp `-l1` theo nhãn mới. Số đếm sau sửa: 23, trần 30.
+#### `L03-1-08` Ứng dụng: đánh giá quy tắc đặt hàng và nước đi backgammon
 - **Dữ liệu:** `data-buoc="ung-dung"`, `data-bai-toan="1"`.
 - **Mặt trang:**
   - bảng (ô ≤ 6 chữ):
@@ -292,6 +287,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** hai hệ thống thật có cùng bài toán. Tồn kho theo Szepesvári (2010), §2.2: trạng thái là lượng hàng tồn mỗi tối, thưởng là lãi trong ngày; nhu cầu các ngày độc lập, cùng phân phối, nên lượng hàng ngày mai chỉ phụ thuộc lượng hàng hôm nay, lượng đặt và nhu cầu; với một quy tắc đặt hàng cố định, đó là bài toán đánh giá chính sách. Backgammon theo Bertsekas (2020), §1.1: chương trình của Tesauro dùng mạng nơ-ron cho giá trị thế cờ và nhìn trước một hoặc hai nước; AlphaZero cũng chọn nước bằng tìm kiếm nhìn trước với mạng giá trị đã huấn luyện. Hai hàm giá trị ở đây là xấp xỉ học được, không phải nghiệm đúng. (≈ 140 âm tiết)
 - **Lý do:** bước 3 của NT-RL-14 (ứng dụng có nguồn; mỗi ứng dụng một cột: trạng thái, chính sách cố định, thưởng, quan hệ nhìn trước một bước). **Mục tiêu:** 1. **Liên kết:** ← câu hỏi trung tâm; → câu hỏi cuối mạch.
 - **Quyết định:** thêm. Lệch dàn ý: dàn ý có hai trang ứng dụng; storyboard gộp thành một bảng hai cột, dành trang cho listing hai trang ở mạch 4 (mục 7, lệch 4). Hàng "Nhìn trước" không dùng tên "phương trình Bellman" vì thuật ngữ được dạy ở `L03-2-07` (TB11).
+- **Vòng chấm deck 1 (2026-12-24):** bảng hai cột thay bằng hình `applications-lookahead-deck.svg` và dòng nguồn "Theo Szepesvári (2010), §2.2 và Bertsekas (2020), §1.1."; tiêu đề mới. Số đếm sau sửa: 8, trần 30.
 #### `L03-1-09` Câu hỏi: vì sao cách tính của Bài 02 không đủ
 - **Dữ liệu:** `data-buoc="cau-hoi"`.
 - **Mặt trang:**
@@ -305,6 +301,17 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Lý do:** "Câu hỏi:" sau ý chính cuối của mạch; câu nối ra. **Mục tiêu:** 1. **Liên kết:** ← ứng dụng; → mạch 2.
 - **Quyết định:** thêm (dàn ý mạch 1 trang 10; nhầm lẫn thật: câu tự kiểm tra 3 của Bài 02 §5).
 **Thời lượng mạch 1:** bìa 0,5; tiên quyết 1,5; mục tiêu 1; nội dung 1; bài toán 2; ví dụ 2; vấn đề 1; ứng dụng 2; câu hỏi 2 → 13 phút.
+- **Vòng chấm deck 1 (2026-12-24):** "Lời giải: $Y=S_1$:"; dòng kết luận ở hiện dần thứ hai; chuỗi tính chuyển ghi chú diễn giả (công thức hiển thị tràn khung, bác). Số đếm sau sửa: 30, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** câu hỏi rút gọn; "Kết luận: cộng chuỗi cần thưởng kỳ vọng không đổi; liệt kê cần Nóng không về Mát." Số đếm sau sửa: 30, trần 30.
+
+#### `L03-1-07` Vấn đề trung tâm
+- **Dữ liệu:** `data-buoc="van-de"`.
+- **Mặt trang:**
+  - hộp: "**Câu hỏi:** Khi biết hàm động lực, phương trình nào xác định giá trị của một chính sách?"
+- **Số đếm:** 18 (đo); trần 40. `NOTECOPY` theo luật (NT11 đòi chép đúng câu hỏi trung tâm của ghi chú; NT28).
+- **Ghi chú diễn giả (câu trả lời có điều kiện theo mạch, NT11):** mạch 2: giá trị thỏa phương trình Bellman kỳ vọng, nhờ tính Markov và tính dừng của chính sách. Mạch 3: với $\gamma<1$, các phương trình đó là một hệ tuyến tính có đúng một nghiệm. Mạch 4: giải hệ tốn khoảng $\tfrac23n^3$ phép tính và cần $p$. Mạch 5: so sánh chính sách ở từng trạng thái cho giá trị tối ưu. Mạch 6: phương trình Bellman tối ưu chứng nhận chính sách tối ưu nhưng không còn tuyến tính. (≈ 110 âm tiết)
+- **Lý do:** NT11, TB20 (đứng ngay sau ví dụ mở bài). **Mục tiêu:** khung. **Liên kết:** ← ví dụ; → ứng dụng.
+- **Quyết định:** sửa `L03R-01-02b` (câu hỏi mới của ghi chú). Lệch dàn ý: dàn ý đặt trang này trước bài toán; storyboard đặt sau ví dụ theo TB19, TB20 (mục 7, lệch 3).
 
 ### Mạch 2. Phương trình Bellman kỳ vọng
 
@@ -347,6 +354,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** đọc cây từ gốc. Ở Mát, $\pi_1$ chọn nhanh với xác suất 1, nhánh chậm mờ. Nhánh nhanh có hai phản hồi, mỗi phản hồi xác suất $\tfrac12$, thưởng 2, tới Mát hoặc Nóng. Ba nhãn là ba việc: tách lợi tức, đúng trên từng quỹ đạo; lấy kỳ vọng theo tầng hành động với trọng số $\pi(a\mid s)$ rồi tầng phản hồi với trọng số $p(s',r\mid s,a)$ (Bổ đề 03.1); thay kỳ vọng của phần sau bằng $v_{\pi_1}(s')$. Việc thứ ba không hiển nhiên: kỳ vọng ở dòng đầu lấy điều kiện theo cả lịch sử, còn $v_\pi(s')$ chỉ biết trạng thái; mạch này chứng minh điều đó. Kiểu cây này gọi là sơ đồ cập nhật: gốc là trung bình có trọng số của các lá. Tại Nóng, cùng cách cho $1+\tfrac12\cdot3=2{,}5$ (Ví dụ 03.2). (≈ 190 âm tiết)
 - **Lý do:** ví dụ có số của TB27 trên ví dụ chung; ví dụ duy nhất của mạch (NT23), phần một. Trang là **lộ trình chứng minh** của `L03-2-03`, `L03-2-04` (TB28, M10): ba nhãn ứng với các dòng ①, ②a–②b, ③ của `L03-2-08`. **Mục tiêu:** 1. **Liên kết:** ← vấn đề `L03-2-01`; → bổ đề cho việc thứ ba.
 - **Quyết định:** thêm (thay cây một bước của robot pin thấp trong nhóm `L03R-05-…` bằng xe đua; gộp trang "hai tầng kỳ vọng" của deck cũ thành ba nhãn trên cây). Nguồn: deck nguồn tr. 44–45 (cây nhìn trước), 56–57.
+- **Vòng chấm deck 1 (2026-12-24):** dấu ngoặc dưới $\pi\cdot p$ và ③; "Kết luận: vế phải khớp $v_{\pi_1}(\mathrm M)$; chỗ thay ③ còn cần lý do." Số đếm sau sửa: 18, trần 30.
 #### `L03-2-03` Bổ đề: tính Markov của phần tương lai
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -360,6 +368,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** việc thứ ba cần bỏ lịch sử. Một cách trực quan, từ $s$ quá trình bắt đầu lại với cùng $p$ và cùng chính sách. Đây là phần (b) và (d) của Bổ đề 03.2; ghi chú phát biểu đủ bốn phần. Đẳng thức thứ hai ấn định hành động đầu $a$, cặp $(h_t,a)$ có xác suất dương, và tác tử theo $\pi$ từ bước $t+1$. Vì sao đúng: xác suất của $K$ bước kế, khi biết lịch sử, là tích xen kẽ các thừa số $\pi(a\mid s)$ và $p(s',r\mid s,a)$; tích chỉ chứa trạng thái hiện tại của từng bước nhờ tính Markov, và chứa cùng hàm $\pi$, cùng hàm $p$ ở mọi bước nhờ tính dừng. Phần đuôi sau $K$ bước nhỏ hơn $\gamma^KR_{\max}/(1-\gamma)$. Ý nghĩa: trên xe đua, lịch sử (Mát, nhanh, 2, Mát) cho kỳ vọng $3{,}5$, đúng giả định của ví dụ. (≈ 180 âm tiết)
 - **Lý do:** kết quả của TB27, bước then chốt của mục tiêu 2 (chỗ dùng tính Markov và tính dừng; báo cáo nguồn mục 6.1: deck nguồn tr. 44 bỏ qua bước này). **Mục tiêu:** 1 (dòng 1). **Liên kết:** ← ví dụ có ba nhãn `L03-2-02`; → hệ thức thứ nhất.
 - **Quyết định:** sửa trang bổ đề tính Markov của nhóm `L03R-05-…` (chỉ phát biểu (b), (d); bỏ nhãn "Điều kiện áp dụng." theo GC-RL-7).
+- **Vòng chấm deck 2 (2026-12-24):** ghi chú diễn giả: "nhỏ hơn" thành "có trị tuyệt đối không vượt quá" (báo cáo chính xác v2). Số đếm sau sửa: 29, trần 30.
 #### `L03-2-04` Mệnh đề: $q_\pi$ theo $v_\pi$
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -373,7 +382,9 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** hệ thức ấn định hành động đầu; phần sau theo $\pi$. Dòng "Trực quan.": khi $\gamma=0$ chỉ còn phần thưởng một bước. Mệnh đề đúng cả khi $\pi(a\mid s)=0$: hành động đầu do ta ấn định, chính sách chỉ có mặt qua $v_\pi(s')$ từ bước sau. Chứng minh ba dòng theo đúng ba việc: tách lợi tức; kỳ vọng theo tầng phản hồi, phần thưởng đi ra ngoài; bổ đề vừa rồi thay kỳ vọng của phần sau bằng $v_\pi(s')$. Dạng có $r(s,a)$ gom tổng theo phần thưởng; trạng thái kết thúc có giá trị 0 nên bỏ khỏi tổng (Mệnh đề 03.3). (≈ 110 âm tiết)
 - **Lý do:** hệ thức thứ nhất (công thức trung tâm phụ của mạch, NT31: ba nhãn, chú giải, dòng "Trực quan."; dòng thay số ở trang kế). Chứng minh: lộ trình ở `L03-2-02`, ba dòng ở ghi chú diễn giả (TB28). **Mục tiêu:** 1. **Liên kết:** ← bổ đề; → ví dụ đổi hành động đầu.
 - **Quyết định:** sửa trang "$q_\pi$ theo $v_\pi$" của nhóm `L03R-05-…` (thêm `\underbrace`, chú giải).
-#### `L03-2-05` Ví dụ: một bước từ Mát dưới $\pi_1$, hành động chậm
+- **Vòng chấm deck 1 (2026-12-24):** bỏ "Dạng khác" và "với mọi cặp $(s,a)$" (lên ghi chú diễn giả); Trực quan "Ấn định $a$, rồi theo $\pi$: tương lai là $v_\pi(s')$." Số đếm sau sửa: 28, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** hình mới `q-backup-general-deck.svg` (`short-m`) trên dòng Trực quan; Trực quan thêm "(bổ đề)". Số đếm sau sửa: 30, trần 30.
+#### `L03-2-05` Ví dụ: giá trị hai hành động ở Mát dưới $\pi_1$
 - **Dữ liệu:** `data-buoc="vi-du"`.
 - **Mặt trang:**
   - câu nối: "Bước đầu chậm ở Mát, sau đó theo $\tC{\pi_1}$."
@@ -385,6 +396,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** tầng hành động chỉ còn nhánh chậm, được ấn định, nên không có trọng số $\pi_1$. Lá duy nhất: thưởng 1, về Mát, giá trị $3{,}5$. Ví dụ 02.11 cộng chuỗi phần thưởng kỳ vọng $1, 2, 1{,}5, 1{,}5, \dots$ để ra $2{,}75$; mệnh đề gói phần chuỗi từ bước 1 vào $v_{\pi_1}(\mathrm M)$. Cùng cách, nhanh ở Nóng cho $-10+\tfrac12\cdot0=-10$ (Ví dụ 03.3). (≈ 100 âm tiết)
 - **Lý do:** ví dụ duy nhất của mạch, phần hai (đổi hành động đầu; NT23); dòng thay số của công thức ở `L03-2-04` (NT31). **Mục tiêu:** 1. **Liên kết:** ← $q_\pi$ theo $v_\pi$; → chiều ngược lại.
 - **Quyết định:** thêm (deck cũ tính $q$ trên robot).
+- **Vòng chấm deck 1 (2026-12-24):** `compact`, hình `short-m`; "Dạng khác: $r(s,a)$ …" với công thức một dòng; hai dòng thay số $q(\mathrm M,\mathrm{ch})$, $q(\mathrm M,\mathrm{nh})$; dòng $q(\mathrm N,\mathrm{nh})$ chuyển ghi chú diễn giả (chạm chân trang). Số đếm sau sửa: 11, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** tiêu đề "Ví dụ: giá trị hai hành động ở Mát dưới $\pi_1$"; "Dạng khác" giải nghĩa cả $r(s,a)$ và $p(s'\mid s,a)$. Số đếm sau sửa: 13, trần 30.
 #### `L03-2-06` Mệnh đề: $v_\pi$ theo $q_\pi$
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -397,6 +410,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** chiều ngược lại gom theo tầng hành động. Chứng minh một dòng: tầng hành động của Bổ đề 03.1 với $X=G_0$, rồi bổ đề tính Markov cho mỗi kỳ vọng có hành động đầu ấn định. Chính sách tất định chọn đúng một giá trị hành động: ở Mát, $\pi_1$ chọn nhanh, $q_{\pi_1}(\mathrm M,\mathrm{nh})=3{,}5$ là phép tính của trang ví dụ đầu. Với chọn đều, hai trọng số đều là $\tfrac12$. Cực đại theo hành động sẽ xuất hiện ở mạch 6, với một nghĩa khác (Mệnh đề 03.4). (≈ 110 âm tiết)
 - **Lý do:** hệ thức thứ hai (NT31: một nhãn, chú giải, dòng thay số, dòng "Trực quan."). Chứng minh: ý tưởng ở `L03-2-08` (dòng (2) của chứng minh là đúng hệ thức này cùng bổ đề, TB28). **Mục tiêu:** 1. **Liên kết:** ← ví dụ hành động chậm; → ghép hai hệ thức.
 - **Quyết định:** sửa trang "$v_\pi$ theo $q_\pi$" của nhóm `L03R-05-…`.
+- **Vòng chấm deck 1 (2026-12-24):** `compact`; hai cột: dòng thay số và Trực quan bên hình mới `q-average-tree-deck.svg`. Số đếm sau sửa: 25, trần 30.
 #### `L03-2-07` Định lý: phương trình Bellman kỳ vọng (Bellman expectation equation)
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -409,6 +423,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** thế hệ thức thứ nhất vào hệ thức thứ hai. Tên chính thức: phương trình Bellman kỳ vọng, phương trình (3.14) của Sutton và Barto. Bốn thành phần đọc theo cây: tầng hành động, tầng phản hồi, phần thưởng của bước đầu, giá trị của trạng thái kế chiết khấu một lần; $v_\pi(s')=0$ khi $s'$ kết thúc. Vế phải chỉ chứa $n$ giá trị chưa biết, nên với $n$ trạng thái không kết thúc ta có $n$ phương trình, $n$ ẩn. Dòng tại Nóng: $\pi_1$ chọn chậm, hai phản hồi về Mát và ở Nóng, $\tfrac12(3{,}5+2{,}5)=3$, nên vế phải là $1+\tfrac12\cdot3=2{,}5$. Giả thiết chung có mặt đầy đủ: thiếu tính Markov hay tính dừng thì phương trình sai (Định lý 03.5). (≈ 150 âm tiết)
 - **Lý do:** kết quả chính của mạch (NT31, NT32: bốn nhãn, chú giải, dòng thay số, dòng "Trực quan."; TB28: giả thiết trên mặt trang). **Mục tiêu:** 1. **Liên kết:** ← hai hệ thức; → ý tưởng chứng minh.
 - **Quyết định:** sửa trang định lý Bellman của nhóm `L03R-05-…` (bốn `\underbrace`, thay số trên xe đua). Nguồn: deck nguồn tr. 45–46, 56.
+- **Vòng chấm deck 1 (2026-12-24):** bỏ câu dẫn; dấu ngoặc ngoài "$=q_\pi(s,a)$"; $v(\mathrm Q)$ viết thẳng. Số đếm sau sửa: 21, trần 40.
 #### `L03-2-08` Ý tưởng chứng minh: phương trình Bellman kỳ vọng
 - **Dữ liệu:** `data-buoc="y-tuong-chung-minh"`.
 - **Mặt trang:**
@@ -421,7 +436,9 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** mỗi dòng dùng một kết quả đã có. Dòng ① là Mệnh đề 02.10(a), đẳng thức trên từng quỹ đạo. Dòng ②a là tầng hành động, trọng số $\pi(a\mid s)$. Dòng ②b là tầng phản hồi; trong nhóm đã biết phản hồi, phần thưởng $r$ đi ra ngoài kỳ vọng. Dòng ③ là bổ đề tính Markov của phần tương lai với lịch sử $H_1=(s,a,r,s')$; mọi lợi tức bị chặn bởi $R_{\max}/(1-\gamma)$ nên các kỳ vọng tồn tại. Lời giải câu hỏi: nếu người lái chậm ở bước chẵn và nhanh ở bước lẻ, lợi tức kỳ vọng từ Mát phụ thuộc bước hiện tại chẵn hay lẻ, nên không có một số $v(\mathrm M)$ chung để thay vào dòng ③; ba dòng trên nó chỉ dùng bước 0 (Nhận xét 03.7). (≈ 170 âm tiết, trang chứng minh)
 - **Lý do:** NT6 (ý tưởng chứng minh trên trang riêng, 3–5 bước); trang này là ý tưởng chứng minh của `L03-2-06`, `L03-2-07` và `L03-2-09` (TB28, M10); câu tự giải thích TB28 Đ9 cho vế "tính dừng" của mục tiêu 1. **Mục tiêu:** 1 (chỗ dùng tính Markov). **Liên kết:** ← định lý; → phương trình cho $q_\pi$.
 - **Quyết định:** sửa trang chứng minh của nhóm `L03R-05-…` (bốn dòng có nhãn, câu hỏi bước then chốt).
-#### `L03-2-09` Hệ quả: phương trình Bellman cho $q_\pi$ và sơ đồ cập nhật
+- **Vòng chấm deck 1 (2026-12-24):** dấu ngoặc $q$ dưới ②a; chú giải "② a: $v$ theo $q$ · ②b–③: $q$ theo $v$, $H_1$"; câu hỏi "Chính sách đổi theo bước chẵn, lẻ…"; "Lời giải: dòng ③; bổ đề cần tính dừng." Số đếm sau sửa: 35, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** chú giải thêm "② kỳ vọng toàn phần". Số đếm sau sửa: 40, trần 40.
+#### `L03-2-09` Hệ quả: phương trình Bellman cho $q_\pi$
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
   - câu nối: "Thế $\tD{v_\pi}(s')$ vào hệ thức thứ nhất."
@@ -434,6 +451,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** cùng cách như định lý, ta viết phương trình chỉ chứa $q_\pi$: thế hệ thức thứ hai vào hệ thức thứ nhất (chứng minh, TB28). Trong phương trình cho $q_\pi$, $a$ là hành động ấn định ở bước đầu, $a'$ là hành động chính sách chọn ở bước sau, nên trọng số là $\pi(a'\mid s')$; tổng ngoài mang xác suất của môi trường, tổng trong mang xác suất của chính sách, ngược thứ tự với phương trình cho $v_\pi$. Đọc hình: vòng rỗng là trạng thái, chấm đặc là cặp trạng thái–hành động; sơ đồ trái là phương trình cho $v_\pi$, sơ đồ phải cho $q_\pi$. Sơ đồ không phải đồ thị chuyển: hai nút Mát là cùng một trạng thái. Xe đua có hai phương trình cho $v$, bốn phương trình cho $q$ (Hệ quả 03.6; Sutton và Barto tr. 59, 61). (≈ 160 âm tiết)
 - **Lý do:** kết quả cuối của mạch; sơ đồ cập nhật dùng lại ở mạch 6 (`L03-6-02`). **Mục tiêu:** 1. **Liên kết:** ← ý tưởng chứng minh; → câu hỏi.
 - **Quyết định:** sửa trang hệ quả và trang sơ đồ cập nhật của nhóm `L03R-05-…` (gộp hai trang thành một). Nguồn: deck nguồn tr. 56–57.
+- **Vòng chấm deck 1 (2026-12-24):** hình `short`; dòng thay số $q_{\pi_1}(\mathrm M,\mathrm{ch})=2{,}75$ trên mặt trang. Số đếm sau sửa: 9, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** "Nhận xét. $q_\pi(\mathrm M,\mathrm{ch})$ ở cả hai vế: bảng $q$ tự thỏa một hệ, không cần $v$." Số đếm sau sửa: 25, trần 30.
 #### `L03-2-10` Câu hỏi: trung bình theo chính sách
 - **Dữ liệu:** `data-buoc="cau-hoi"`.
 - **Mặt trang:**
@@ -447,6 +466,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Lý do:** "Câu hỏi:" của mạch sau ý chính cuối (NT33, nhầm lẫn thật: Nhận xét 03.25 cũ, lời giải 03.15 cũ); câu nối ra. **Mục tiêu:** 1. **Liên kết:** ← hệ quả; → mạch 3.
 - **Quyết định:** thêm.
 **Thời lượng mạch 2:** tiêu đề 0,5; ví dụ 3; trực quan 2; bổ đề 2,5; $q$ theo $v$ 2; ví dụ chậm 1,5; $v$ theo $q$ 2; định lý 3; ý tưởng chứng minh 2,5; hệ quả 1,5; câu hỏi 1,5 → 22 phút.
+- **Vòng chấm deck 1 (2026-12-24):** "Bellman tại Mát và tại Nóng: hai phương trình, hai ẩn." Số đếm sau sửa: 38, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** dòng Lời giải là phương trình Bellman đủ tại Mát dưới chọn đều, dấu ngoặc dưới $x$, $y$; ghi chú diễn giả bỏ chỉ dẫn mạch sau. Số đếm sau sửa: 38, trần 40.
 
 ### Mạch 3. Dạng ma trận và nghiệm duy nhất
 
@@ -467,6 +488,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** ý chính của mạch: giá trị của một chính sách là nghiệm duy nhất của một hệ tuyến tính khi $\gamma<1$. Thừa hưởng: một phương trình Bellman cho mỗi trạng thái. Việc của mạch: viết các phương trình thành dạng ma trận và chứng minh hệ có đúng một nghiệm. Đầu ra: công thức $v_\pi=(I-\gamma P_\pi)^{-1}r_\pi$ và định lý nghiệm duy nhất. (≈ 75 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← câu hỏi `L03-2-10`; → bài toán hai ẩn.
 - **Quyết định:** sửa trang tiêu đề mạch 6 của deck cũ (`L03R-06-00`); bỏ dòng dẫn.
+- **Vòng chấm deck 1 (2026-12-24):** từ khóa "hệ có thể suy biến khi $\gamma=1$".
 
 #### `L03-3-01` Bài toán: hai phương trình, hai ẩn
 - **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`.
@@ -479,6 +501,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** mỗi hệ số $\tfrac14$ là $\gamma=\tfrac12$ nhân xác suất chuyển $\tfrac12$. Hai ẩn là $v(\mathrm M)$, $v(\mathrm N)$; hệ tuyến tính vì phương trình Bellman tuyến tính theo giá trị. Với chọn đều, hệ cũng có hai ẩn nhưng hệ số khác ở mỗi hàng. Hai câu cần trả lời trước khi giải: hệ có dạng chung nào cho MDP bất kỳ, và khi nào nó có đúng một nghiệm, nghiệm đó là $v_\pi$. (≈ 100 âm tiết)
 - **Lý do:** bài toán của TB27 cho mạch, dựng trên ví dụ chung. **Mục tiêu:** 2, 3. **Liên kết:** ← tiêu đề mạch, câu nối ra `L03-2-10`; → ví dụ ma trận `L03-3-02`.
 - **Quyết định:** sửa `L03R-06-01` (hệ của robot thay bằng hệ của $\pi_1$; bài toán đánh giá chính sách đã lên `L03-1-05`).
+- **Vòng chấm deck 1 (2026-12-24):** dòng hiện dần "Hệ có thể vô nghiệm hay nhiều nghiệm: cần dạng chung và điều kiện có đúng một nghiệm." Số đếm sau sửa: 38, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** "cộng chuỗi hình học không dùng được"; "Hệ vô nghiệm hay vô số nghiệm thì giải hệ không cho $v_\pi$: cần điều kiện một nghiệm." Số đếm sau sửa: 40, trần 40.
 #### `L03-3-02` Ví dụ: ma trận của $\pi_1$
 - **Dữ liệu:** `data-buoc="vi-du"`.
 - **Mặt trang:**
@@ -491,6 +515,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** đọc hình: mỗi cạnh của đồ thị bên trái là một ô của lưới bên phải; cạnh từ $s_i$ tới $s_j$ ghi $(P_{\pi_1})_{ij}$, cột bên cạnh ghi $(r_{\pi_1})_i$. Mỗi trạng thái có một hành động với xác suất 1, nên hàng $i$ là phân phối của trạng thái kế dưới hành động đó: nhanh ở Mát, chậm ở Nóng. Với luôn nhanh, $P=\begin{pmatrix}\tfrac12&\tfrac12\\0&0\end{pmatrix}$ và $r=(2;-10)$; hàng Nóng bằng 0 đúng bằng xác suất 1 quá nhiệt (Ví dụ 03.4). (≈ 130 âm tiết)
 - **Lý do:** ví dụ duy nhất của mạch, phần một (NT23); hình thay chữ (NT30). **Mục tiêu:** 3. **Liên kết:** ← bài toán `L03-3-01`; → định nghĩa `L03-3-03`.
 - **Quyết định:** thêm (thay ma trận của robot).
+- **Vòng chấm deck 1 (2026-12-24):** bỏ công thức hiển thị; hình đủ khung; alt cập nhật. Số đếm sau sửa: 28, trần 30.
 #### `L03-3-03` Định nghĩa: ma trận chuyển (transition matrix) và vector phần thưởng (reward vector)
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -504,6 +529,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** chính sách cố định, nên ta lấy trung bình theo hành động trước. Dòng "Trực quan.": với chính sách tất định, mỗi hàng $i$ chính là phân phối của trạng thái kế dưới hành động $\pi(s_i)$. $(P_\pi)_{ij}$ là xác suất chuyển từ $s_i$ sang $s_j$ trong một bước khi theo $\pi$; $(r_\pi)_i$ là phần thưởng kỳ vọng một bước từ $s_i$. Dãy trạng thái khi theo $\pi$ là chuỗi Markov cảm sinh (induced Markov chain) của $\pi$; chuỗi này kèm phần thưởng là quá trình phần thưởng Markov (Markov reward process, MRP), tên dùng trong deck nguồn tr. 30, 34. Tổng hàng $i$ bằng 1 trừ xác suất kết thúc trong một bước từ $s_i$ (Định nghĩa 03.8). Ví dụ chọn đều ở Mát lấy trung bình hàng của chậm, $(1;0)$, và hàng của nhanh, $(\tfrac12;\tfrac12)$, với trọng số $\tfrac12$; thưởng kỳ vọng là trung bình của 1 và 2. (≈ 160 âm tiết)
 - **Lý do:** định nghĩa của TB27 (một phần tử mới: cặp $P_\pi$, $r_\pi$); định nghĩa đại lượng cốt lõi, có trong bảng công thức trung tâm (NT31: nhãn, chú giải, dòng thay số ở `L03-3-02`, dòng "Trực quan."). Hai tên "chuỗi Markov cảm sinh", "MRP" để ở ghi chú diễn giả (TB11; lệch dàn ý, mục 7, lệch 5). **Mục tiêu:** 3. **Liên kết:** ← ví dụ ma trận `L03-3-02`; → dạng ma trận `L03-3-04`.
 - **Quyết định:** sửa trang định nghĩa của nhóm `L03R-06-…` (ký hiệu Sutton và Barto thay ký hiệu $\mathcal P^\pi$, $\mathcal R^\pi$ của deck nguồn). Nguồn: deck nguồn tr. 30, 34.
+- **Vòng chấm deck 1 (2026-12-24):** "các trạng thái không kết thúc"; Trực quan ở hiện dần 1; bỏ chú giải "mỗi ô". Số đếm sau sửa: 37, trần 40.
 #### `L03-3-04` Mệnh đề: dạng ma trận của phương trình Bellman kỳ vọng
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -517,6 +543,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** gom $n$ phương trình thành một phương trình vector. Chứng minh: viết phương trình Bellman tại $s_i$ với $r(s_i,a)$, đổi thứ tự hai tổng hữu hạn, các hệ số thành đúng $(r_\pi)_i$ và $(P_\pi)_{ij}$ (Mệnh đề 03.9). Trạng thái kết thúc vắng mặt vì giá trị bằng 0. Dòng thay số kiểm hàng Mát: $2+\tfrac12\cdot\tfrac12(3{,}5+2{,}5)=3{,}5$, hàng Nóng: $1+1{,}5=2{,}5$. Hệ có $n$ phương trình, $n$ ẩn; nó có đúng một nghiệm khi và chỉ khi $I-\gamma P_\pi$ khả nghịch. (≈ 130 âm tiết)
 - **Lý do:** công thức trung tâm của mạch (NT31: hai nhãn, chú giải, dòng thay số, dòng "Trực quan."). **Mục tiêu:** 2, 3. **Liên kết:** ← ví dụ ma trận; → nghiệm duy nhất.
 - **Quyết định:** sửa `L03R-06-07` (dạng ma trận; hàng cuối sửa theo báo cáo nguồn mục 6.1). Nguồn: deck nguồn tr. 47.
+- **Vòng chấm deck 1 (2026-12-24):** dấu ngoặc "$=(3;3)$"; chứng minh một câu theo hệ số $(P_\pi)_{ij}$. Số đếm sau sửa: 40, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** Trực quan "Mỗi hàng: Bellman tại một trạng thái."; chứng minh "Quá nhiệt: không cột." Số đếm sau sửa: 38, trần 40.
 
 #### `L03-3-05` Định lý: nghiệm duy nhất và chuỗi Neumann (Neumann series)
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
@@ -531,6 +559,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** còn lại điều kiện để hệ có đúng một nghiệm. khả nghịch nghĩa là hệ vuông có đúng một nghiệm, và nghiệm đó là giá trị của chính sách; chuỗi Neumann đọc nghiệm theo bước: hàng $i$ của $P_\pi^k$ là phân phối của trạng thái ở bước $k$ khi xuất phát ở $s_i$, phần thiếu là xác suất đã kết thúc, nên $\gamma^kP_\pi^kr_\pi$ là phần thưởng kỳ vọng của bước $k$, chiết khấu $k$ lần. Dòng "Trực quan.": với $\gamma=0$ chỉ còn số hạng $k=0$. Với $\pi_1$, $P_{\pi_1}^k=P_{\pi_1}$ và $P_{\pi_1}r_{\pi_1}=(1{,}5;1{,}5)$: chuỗi Neumann là chuỗi hình học của Bài 02 viết bằng ma trận. Với tập trạng thái vô hạn, nghiệm chỉ duy nhất trong lớp hàm bị chặn (Định lý 03.10). (≈ 150 âm tiết)
 - **Lý do:** kết quả chính của mạch (TB28: giả thiết trên mặt trang qua "giả thiết chung"; NT31: nhãn, chú giải, dòng thay số). Dòng "Phạm vi" của dàn ý chuyển sang `L03-3-07`, nơi có phản ví dụ $\gamma=1$. **Mục tiêu:** 2. **Liên kết:** ← dạng ma trận; → ý tưởng chứng minh.
 - **Quyết định:** sửa `L03R-06-07b` (thêm chuỗi Neumann và nghĩa theo bước).
+- **Vòng chấm deck 1 (2026-12-24):** hình mới `neumann-steps-deck.svg` lên đầu; Trực quan (hiện dần 1); định lý không hộp, tổng `\textstyle`, chú giải "$P^k r$: thưởng kỳ vọng sau $k$ bước"; câu "Thế phương trình vào chính nó" chuyển ghi chú diễn giả. Số đếm sau sửa: 30, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** alt thêm "…" sau các khối (báo cáo chính xác v2). Số đếm sau sửa: 30, trần 30.
 #### `L03-3-06` Ý tưởng chứng minh: nghiệm duy nhất
 - **Dữ liệu:** `data-buoc="y-tuong-chung-minh"`.
 - **Mặt trang:**
@@ -545,7 +575,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** chứng minh bằng chuẩn cực đại. Dòng (1): phần tử của $P_\pi$ không âm và tổng hàng không quá 1, nên $\lvert(P_\pi x)_i\rvert\le\sum_j(P_\pi)_{ij}\lvert x_j\rvert\le\lVert x\rVert_\infty$. Dòng (2): nếu $x=\gamma P_\pi x$ thì $\lVert x\rVert_\infty\le\gamma\lVert x\rVert_\infty$, và $\gamma<1$ buộc $x=0$; ma trận vuông chỉ có nghiệm tầm thường thì khả nghịch. Dòng (3): theo mệnh đề dạng ma trận, $v_\pi$ là một nghiệm. Chuỗi Neumann: tổng lồng cho $(I-\gamma P_\pi)S_K=I-\gamma^KP_\pi^K$, và $\gamma^KP_\pi^K\to0$. Lời giải: dòng (2); với $\gamma=1$, bất đẳng thức $\lVert x\rVert\le\lVert x\rVert$ không ép $x=0$; luôn chậm có $x=\mathbf 1$ thỏa $x=Px$. (≈ 170 âm tiết, trang chứng minh)
 - **Lý do:** NT6; câu tự giải thích TB28 Đ9 (câu tự kiểm tra 1 của ghi chú §3). **Mục tiêu:** 2. **Liên kết:** ← định lý; → phản ví dụ $\gamma=1$.
 - **Quyết định:** thêm (deck cũ chỉ phát biểu, không có ý tưởng chứng minh).
-#### `L03-3-07` Ví dụ: hệ suy biến khi $\gamma=1$
+- **Vòng chấm deck 1 (2026-12-24):** bỏ dòng (3) của công thức; ba mục ngắn bên hình mới `contraction-bars-deck.svg`; "Lời giải: dòng (2)." Số đếm sau sửa: 29, trần 30.
+#### `L03-3-07` Ví dụ: $\gamma=1$, luôn chậm suy biến
 - **Dữ liệu:** `data-buoc="vi-du"`.
 - **Mặt trang:**
   - câu nối: "Luôn chậm, $\tB\gamma=1$: dòng (2) hỏng."
@@ -557,6 +588,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** ma trận của luôn chậm với $\gamma=1$: Mát–chậm về Mát với xác suất 1, Nóng–chậm về Mát hay ở Nóng, mỗi nhánh $\tfrac12$; phần thưởng 1 ở cả hai. Vector toàn 1 bị đưa về 0, nên ma trận không khả nghịch; lượt không bao giờ kết thúc và lợi tức $1+1+\cdots$ không hữu hạn, Định nghĩa 02.14 không cho giá trị. Với luôn nhanh, $I-P$ có định thức $\tfrac12$, hệ cho $(-6;-10)$, khớp $-6$ của Ví dụ 02.10, vì xe chắc chắn quá nhiệt. Phạm vi theo Sutton và Barto §4.1 (Ví dụ 03.5). $\pi_1$ và $\pi_2$ cũng suy biến khi $\gamma=1$ vì không bao giờ kết thúc (số liệu G2). (≈ 150 âm tiết)
 - **Lý do:** phản ví dụ của TB27 trên chính ví dụ chung (luật cố định); dòng "Phạm vi" của định lý (mục tiêu 2, rủi ro 13). **Mục tiêu:** 2. **Liên kết:** ← ý tưởng chứng minh (dòng (2) hỏng); → câu hỏi `L03-3-08`.
 - **Quyết định:** sửa trang phản ví dụ $\gamma=1$ của nhóm `L03R-06-…` (robot thay bằng luôn chậm).
+- **Vòng chấm deck 1 (2026-12-24):** dựng lại: tiêu đề "Ví dụ: $\gamma=1$, luôn chậm suy biến", hình mới `gamma1-two-policies-deck.svg`; trái: $I-P$ và vô nghiệm; phải: Lưu ý và hệ của luôn nhanh (kết quả $(-6;-10)$ trên nhãn hình); ma trận $P$ ở ghi chú diễn giả. Số đếm sau sửa: 30, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** "Luôn chậm: tổng hàng 1, $\mathbf 1=P\mathbf 1$: dòng (2) hỏng."; Lưu ý "luôn nhanh: ma trận tam giác, đường chéo khác 0: đúng một nghiệm." Số đếm sau sửa: 27, trần 30.
 #### `L03-3-08` Câu hỏi: dấu của giá trị
 - **Dữ liệu:** `data-buoc="cau-hoi"`.
 - **Mặt trang:**
@@ -569,6 +602,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Lý do:** "Câu hỏi:" sau ý chính cuối của mạch (NT33; câu tự kiểm tra 3 của ghi chú §3); câu nối ra. Lệch dàn ý: câu "$\gamma=1$, chính sách nào suy biến" đã được `L03-3-07` trả lời trên mặt trang (mục 7, lệch 6). **Mục tiêu:** 2. **Liên kết:** ← $\gamma=1$ `L03-3-07`; → mạch 4.
 - **Quyết định:** thêm.
 **Thời lượng mạch 3:** tiêu đề 0,5; bài toán 2; định nghĩa 2,5; ví dụ ma trận 2; dạng ma trận 2; định lý 3; ý tưởng chứng minh 2,5; $\gamma=1$ 2; câu hỏi 1,5 → 18 phút. Thứ tự: bài toán `L03-3-01` → ví dụ ma trận `L03-3-02` → định nghĩa `L03-3-03` → dạng ma trận → định lý → ý tưởng chứng minh → $\gamma=1$ → câu hỏi (vấn đề → trực giác → ví dụ có số → phát biểu, vòng 1).
+- **Vòng chấm deck 1 (2026-12-24):** "Lời giải: B."; phương án C "tùy $\gamma$"; "Chọn đều: ô \"?\" có đúng một giá trị." (lý do ở ghi chú diễn giả). Số đếm sau sửa: 36, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** câu hỏi rút gọn, phương án C "tùy hệ số chiết khấu"; "Kết luận: $\gamma<1$ nên ô \"?\" có đúng một giá trị." Số đếm sau sửa: 38, trần 40.
 
 ### Mạch 4. Đánh giá chính sách bằng giải hệ
 
@@ -605,6 +640,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** mạch 3 cho biết hệ có đúng một nghiệm; ta tìm nó sau hữu hạn phép tính thay vì cộng chuỗi Neumann. Khử Gauss bỏ dần từng ẩn. Cộng $\tfrac13$ lần hàng Mát vào hàng Nóng để hệ số của $v(\mathrm M)$ thành 0: vế trái còn $(\tfrac34-\tfrac1{12})v(\mathrm N)=\tfrac23v(\mathrm N)$, vế phải $1+\tfrac23=\tfrac53$, nên $v(\mathrm N)=2{,}5$. Thế ngược vào hàng Mát: $\tfrac34v(\mathrm M)=2+0{,}625=2{,}625$, nên $v(\mathrm M)=3{,}5$. Hàng cuối thay nghiệm vào hệ: độ lệch bằng 0; độ lệch này có tên ở trang sau. Ví dụ 03.6 của ghi chú lập nghịch đảo $2\times2$ (định thức $\tfrac12$) và được cùng nghiệm; với $n$ lớn, lập nghịch đảo tốn khoảng $2n^3$ phép tính, gấp ba lần khử Gauss (Nhận xét 03.12). Với $n$ trạng thái, khử Gauss làm đúng các bước này: khử lần lượt từng ẩn, rồi thế ngược. (≈ 190 âm tiết)
 - **Lý do:** bước 5 của NT-RL-14 cho thuật toán giải hệ (ý tưởng và một cập nhật tính tay, vòng rút gọn), trên $\pi_1$ của mạch 3; vết chạy tay của bước 6 dùng luôn nhanh (`L03-4-04` … `L03-4-06`). Cả hai trên ví dụ chung (TB25). **Mục tiêu:** 3. **Liên kết:** ← tiêu đề mạch, định lý nghiệm duy nhất `L03-3-05`; → listing.
 - **Quyết định:** sửa trang nghịch đảo của nhóm `L03R-06-…` (robot thay bằng $\pi_1$; vòng 2: nghịch đảo thay bằng bảng vết khử Gauss, cùng số với Ví dụ 03.6). Nguồn: deck nguồn tr. 48.
+- **Vòng chấm deck 1 (2026-12-24):** câu nối "Chọn đều cần thủ tục cho hệ $n$ ẩn; thử trên $\pi_1$, đáp số đã biết."; hai cột: hình mới `gauss-augmented-deck` (`-base`, `-l1`, `-l2`) và bảng việc | kết quả bốn hàng. Số đếm sau sửa: 29, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** câu dẫn nêu **khử Gauss**; bảng còn hai hàng "lập hệ", "kiểm"; alt lớp 1 thêm dòng dưới. Số đếm sau sửa: 26, trần 30.
 #### `L03-4-02` Thuật toán: ĐÁNH-GIÁ-GIẢI-HỆ và LẬP-HỆ
 - **Dữ liệu:** `data-buoc="thuat-toan"`, `data-thuat-toan="giai-he"`, `data-vai="chinh"`, `class="listing"`.
 - **Mặt trang:**
@@ -636,6 +673,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** ba việc của mạch trước thành ba hàm con. Thủ tục chính gọi bốn hàm con theo đúng ba việc của mạch 3 cộng một việc mới. `LẬP-HỆ` là định nghĩa ma trận chuyển viết thành vòng lặp: mỗi bộ (hành động, trạng thái kế, phần thưởng) có xác suất dương góp trọng số $w$ vào phần thưởng kỳ vọng của hàng $i$ và, nếu trạng thái kế không kết thúc, vào ô $P_{ij}$. Trạng thái kết thúc không có cột, đúng như ở luôn nhanh. Tổng hàng vượt 1 là lỗi dữ liệu. Thuật toán 03.11 trong ghi chú có cùng tên và cùng dòng. (≈ 130 âm tiết)
 - **Lý do:** bước 6 của NT-RL-14 (listing đủ bước; listing dài chia hai trang liên tiếp, NT-RL-14 cho phép). Lệch bản giao việc ("listing ≤ 8 dòng"): mỗi cột ≤ 9 dòng, toàn thuật toán 28 dòng chia hai trang (mục 7, lệch 7). **Mục tiêu:** 3. **Liên kết:** ← ý tưởng `L03-4-01`; → ba hàm con còn lại.
 - **Quyết định:** sửa `L03R-06-07c` (tách hàm con, đổi tên thành `ĐÁNH-GIÁ-GIẢI-HỆ`, thêm dung sai và kiểm tổng hàng).
+- **Vòng chấm deck 1 (2026-12-24):** Đầu ra "$v$; $q$: được hay mất khi đổi hành động đầu."; chú thích "▷ duy nhất: $\gamma<1$, tổng hàng ≤ 1". Số đếm sau sửa: 29, trần 40.
 #### `L03-4-03` Thuật toán: GIẢI-TUYẾN-TÍNH, KIỂM-PHẦN-DƯ, TÍNH-Q
 - **Dữ liệu:** `data-buoc="thuat-toan"`, `data-thuat-toan="giai-he"`, `data-vai="chinh"`, `class="listing"`.
 - **Mặt trang:**
@@ -665,6 +703,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** theo định lý nghiệm duy nhất, $A$ khả nghịch khi $\gamma<1$, nên dòng giải luôn cho đúng một nghiệm và nghiệm đó là $v_\pi$. Khử Gauss làm đúng các bước của bảng vết ở trang ý tưởng; lập nghịch đảo rồi nhân tốn gấp khoảng ba lần. Phần dư đo xem nghiệm số có thỏa hệ tới sai số làm tròn; dung sai tương đối theo $\lVert r\rVert_\infty$. `TÍNH-Q` là hệ thức $q_\pi$ theo $v_\pi$: nó không nhận $\pi$, vì hành động đầu được ấn định và chính sách có mặt qua $v$. Thuật toán không có vòng lặp theo sai số nên không có điều kiện dừng nào khác. (≈ 140 âm tiết)
 - **Lý do:** bước 6 của NT-RL-14 (phần hai của listing). **Mục tiêu:** 3. **Liên kết:** ← listing phần một; → chạy tay.
 - **Quyết định:** sửa `L03R-06-07d` (tách `KIỂM-PHẦN-DƯ`, `TÍNH-Q`).
+- **Vòng chấm deck 2 (2026-12-24):** bỏ câu dẫn; chú thích "▷ khử cột k = 1..n−1, rồi thế ngược", "▷ ngưỡng tương đối", "▷ ấn định a, rồi theo π (qua v)". Số đếm sau sửa: 10, trần 40.
 #### `L03-4-04` Chạy tay: luôn nhanh, LẬP-HỆ
 - **Dữ liệu:** `data-buoc="chay-tay"`, `data-thuat-toan="giai-he"`.
 - **Mặt trang:**
@@ -681,7 +720,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** dòng lặp của `LẬP-HỆ` duyệt từng trạng thái. Ở Mát, luôn nhanh chọn nhanh với xác suất 1; hai phản hồi, mỗi phản hồi trọng số $\tfrac12$, góp $\tfrac12\cdot2$ vào $r_{\mathrm M}$ và $\tfrac12$ vào mỗi ô của hàng Mát. Ở Nóng, phản hồi duy nhất là Quá nhiệt với thưởng $-10$; trạng thái kết thúc không có cột nên hàng Nóng của $P$ bằng 0, tổng hàng 0 bằng xác suất 1 kết thúc. Kiểm tổng hàng không báo lỗi (Ví dụ 03.7). (≈ 110 âm tiết)
 - **Lý do:** bước 6 của NT-RL-14 (chạy tay ngay sau listing, hiện dần, một hàng mỗi trạng thái); vết chạy tay của mạch (luôn nhanh), phần một (NT23). **Mục tiêu:** 3. **Liên kết:** ← listing; → giải hệ.
 - **Quyết định:** thêm (deck cũ chạy thuật toán trên robot không có bảng vết).
-#### `L03-4-05` Chạy tay: luôn nhanh, GIẢI-TUYẾN-TÍNH và KIỂM-PHẦN-DƯ
+- **Vòng chấm deck 1 (2026-12-24):** dòng "Luôn nhanh có cạnh sang trạng thái kết thúc; $\gamma=\tfrac12$, thứ tự (M; N)." Số đếm sau sửa: 17, trần 30.
+#### `L03-4-05` Chạy tay: GIẢI-TUYẾN-TÍNH, KIỂM-PHẦN-DƯ
 - **Dữ liệu:** `data-buoc="chay-tay"`, `data-thuat-toan="giai-he"`.
 - **Mặt trang:**
   - bảng `table.trace.calc`, mỗi hàng `tr.trace-step.fragment`; ô tên hàm con chỉ ghi ở hàng đầu của mỗi nhóm (`rowspan`):
@@ -701,6 +741,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** định thức của $A$ là $\tfrac34$, khác 0, như định lý nghiệm duy nhất báo trước. Hàng Nóng của $A$ là $(0,1)$ nên cho ngay $v(\mathrm N)=-10$. Thế vào hàng Mát: $\tfrac34v(\mathrm M)-\tfrac14\cdot(-10)=2$, nên $\tfrac34v(\mathrm M)=-\tfrac12$ và $v(\mathrm M)=-\tfrac23$. Phần dư hàng Mát: tổng trong ngoặc là $\tfrac12(-\tfrac23)+\tfrac12(-10)=-\tfrac{16}3$, nên $-\tfrac23-2+\tfrac83=0$. Bài 02 có cùng giá trị bằng cách liệt kê số bước ở lại Mát (Ví dụ 02.10). (≈ 140 âm tiết)
 - **Lý do:** bước 6 của NT-RL-14 (một phép tính mỗi dòng, TB31); vết chạy tay của mạch (luôn nhanh), phần hai. **Mục tiêu:** 3. **Liên kết:** ← `LẬP-HỆ`; → `TÍNH-Q`.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** tiêu đề "Chạy tay: GIẢI-TUYẾN-TÍNH, KIỂM-PHẦN-DƯ"; hàng "hàng Nóng một ẩn: không khử"; KIỂM-PHẦN-DƯ với $-0{,}667$ làm tròn, ngưỡng $\eta=10^{-3}\max(1,10)$, "0,00025 ≤ 0,01: qua". Số đếm sau sửa: 34, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** hàng KIỂM-PHẦN-DƯ thêm bước chuẩn $e=\max(\lvert-0{,}00025\rvert,0)$ (báo cáo chính xác v2); ghi chú diễn giả giải thích $\eta=10^{-3}$. Số đếm sau sửa: 34, trần 40.
 #### `L03-4-06` Chạy tay: luôn nhanh, TÍNH-Q
 - **Dữ liệu:** `data-buoc="chay-tay"`, `data-thuat-toan="giai-he"`.
 - **Mặt trang:**
@@ -719,6 +761,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** mỗi dòng là hệ thức $q_\pi$ theo $v_\pi$: phần thưởng một bước cộng $\tfrac12$ lần giá trị kỳ vọng của trạng thái kế. Chậm ở Mát về Mát; chậm ở Nóng về Mát hay ở Nóng, tổng trong ngoặc $-\tfrac13-5=-\tfrac{16}3$; nhanh ở Nóng vào Quá nhiệt, giá trị 0. Hai cặp do luôn nhanh chọn có $q=v$, đúng hệ thức $v_\pi$ theo $q_\pi$ cho chính sách tất định. Hai cặp chậm vượt $v$ một khoảng $\tfrac43$ ở Mát và $\tfrac{25}3$ ở Nóng: đổi hành động đầu thì được nhiều hơn, ở cả hai trạng thái. (≈ 150 âm tiết)
 - **Lý do:** bước 6 của NT-RL-14 (hàm con thứ tư); vết chạy tay của mạch (luôn nhanh), phần ba; dữ kiện mở mạch 5. **Mục tiêu:** 3, 4. **Liên kết:** ← giải hệ; → cài đặt.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** Diễn giải theo báo cáo chính xác ("lợi tức kỳ vọng lớn hơn ở cả hai trạng thái"); "Cần so sánh các chính sách." thành dòng riêng. Số đếm sau sửa: 34, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** bảng ba cột cặp | phép tính | $q$ bên hình mới `q-vs-v-bars-deck.svg`; "Cần so sánh các chính sách." chuyển ghi chú diễn giả. Số đếm sau sửa: 25, trần 30.
 #### `L03-4-07` Cài đặt: ĐÁNH-GIÁ-GIẢI-HỆ với numpy
 - **Dữ liệu:** `data-buoc="cai-dat"`, `data-thuat-toan="giai-he"`.
 - **Mặt trang:**
@@ -730,6 +774,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** bốn hàm trong ghi chú bài giảng: `lap_he`, `giai_tuyen_tinh`, `kiem_phan_du`, `tinh_q`. Hàm động lực là một từ điển, khóa là cặp (trạng thái, hành động), giá trị là danh sách bộ (xác suất, trạng thái kế, phần thưởng); trạng thái kết thúc không nằm trong danh sách trạng thái nên không có cột và có giá trị 0. `np.linalg.solve` dùng khử Gauss; `np.linalg.inv(A) @ r` cho cùng $v$ nhưng tốn khoảng $2n^3$ phép tính, gấp ba lần. Với luôn nhanh, bốn hàm cho đúng các số vừa tính tay; với chọn đều, cho $v\approx(1{,}41;-4{,}94)$, như phép giải tay ở câu hỏi cuối mạch. (≈ 150 âm tiết)
 - **Lý do:** bước 7 của NT-RL-14 (điểm lưu ý, không đoạn mã; luật cố định "Cài đặt" cho bài khái niệm). Ô "?" của `L03-1-05` đóng ở `L03-4-09` (TB3). **Mục tiêu:** 3. **Liên kết:** ← chạy tay; → đánh giá.
 - **Quyết định:** thêm (deck cũ không có trang cài đặt).
+- **Vòng chấm deck 1 (2026-12-24):** "nghịch đảo tốn gấp ba" ($2n^3$ ở ghi chú diễn giả); "phần dư với $\eta=10^{-9}$". Số đếm sau sửa: 28, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** "Gọi np.linalg.solve, không lập nghịch đảo."; ngưỡng $10^{-9}$ (số thực 64 bit) và $10^{-3}$ (tính tay). Số đếm sau sửa: 38, trần 40.
 #### `L03-4-08` Hội tụ: phép giải trực tiếp
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="giai-he"`.
 - **Mặt trang:**
@@ -748,7 +794,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** bảo đảm đến từ định lý nghiệm duy nhất: $I-\gamma P_\pi$ khả nghịch nên dòng giải cho đúng $v_\pi$; sai số chỉ do số thực máy tính. Chi phí: `LẬP-HỆ` tỉ lệ với số bộ chuyển có xác suất dương, phần dư tốn $n^2$ phép nhân, khử Gauss trên ma trận đầy tốn khoảng $\tfrac23n^3$: $n=324$ ô của CartPole rời rạc hóa cho khoảng $2{,}3\cdot10^7$. Cần biết $p$; khi chỉ có mẫu chuyển phải ước lượng $\hat p$ trước, và nghiệm là giá trị trên MDP ước lượng. So sánh $k$ chính sách cần giải $k$ hệ (Nhận xét 03.12). Với $n=1000$: $\tfrac23\cdot10^9\approx6{,}7\cdot10^8$ phép tính, $10^6$ ô nhớ; với $n=10^6$: cỡ $10^{18}$ phép tính, $10^{12}$ ô nhớ. Hàng "Sai số": nếu $p$ đúng, nghiệm không chệch và không có phương sai vì không lấy mẫu; chỉ còn sai số làm tròn. (≈ 200 âm tiết)
 - **Lý do:** bước 8 của NT-RL-14 ("Hội tụ: phép giải trực tiếp", chốt rủi ro 18; "Bảo đảm:" NT19). Hàng "Mỗi lần" là giới hạn mở mạch 5. **Mục tiêu:** 3. **Liên kết:** ← cài đặt; → câu hỏi chi phí.
 - **Quyết định:** sửa trang chi phí $O(N^3)$ của nhóm `L03R-06-…`. Nguồn: deck nguồn tr. 48.
-#### `L03-4-09` Câu hỏi: `LẬP-HỆ` và ô "?" của chọn đều
+- **Vòng chấm deck 1 (2026-12-24):** hai cột: bảng bốn hàng và hình mới `gauss-cost-staircase-deck.svg`; $\sum_{k=1}^{n-1}$; hàng "Mỗi lần" chuyển ghi chú diễn giả. Số đếm sau sửa: 27, trần 30.
+#### `L03-4-09` Câu hỏi: LẬP-HỆ và ô "?" của chọn đều
 - **Dữ liệu:** `data-buoc="cau-hoi"`, `data-thuat-toan="giai-he"`.
 - **Mặt trang:**
   - hộp: "**Câu hỏi:** Chọn đều: `LẬP-HỆ` cho hàng Nóng nào, hệ cho giá trị nào?"
@@ -760,6 +807,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** chọn đều ở Nóng: chậm với xác suất $\tfrac12$, về Mát hay ở lại Nóng, mỗi nhánh $\tfrac12$, nên trọng số $w=\tfrac12\cdot\tfrac12=\tfrac14$ cho mỗi nhánh, thưởng 1; nhanh với xác suất $\tfrac12$, vào Quá nhiệt chắc chắn, trọng số $\tfrac12\cdot1$, thưởng $-10$, không có cột. Hàng Nóng của ma trận là $(\tfrac14;\tfrac14)$, tổng $\tfrac12$, đúng bằng 1 trừ xác suất kết thúc; lỗi thường gặp là chia lại để tổng hàng bằng 1. Hàng Mát, như ở trang định nghĩa: $(\tfrac34;\tfrac14)$, thưởng $1{,}5$. Ma trận của hệ là $I-\tfrac12P$; nhân hai hàng với 8: $5v(\mathrm M)-v(\mathrm N)=12$, $-v(\mathrm M)+7v(\mathrm N)=-36$. Khử $v(\mathrm M)$: hàng hai cộng $\tfrac15$ hàng một, $\tfrac{34}5v(\mathrm N)=-\tfrac{168}5$, nên $v(\mathrm N)=-\tfrac{84}{17}$; thế ngược, $v(\mathrm M)=\tfrac{24}{17}$. Đây là Bài tập 03.3 của ghi chú. (≈ 200 âm tiết)
 - **Lý do:** "Câu hỏi:" sau ý chính cuối của mạch (sau "Hội tụ: …", dàn ý); kết quả cụ thể (NT33); đóng bài toán mở đầu (TB3). **Mục tiêu:** 3. **Liên kết:** ← đánh giá; → bài tập.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** công thức canh hàng thêm dòng thế ngược. Số đếm sau sửa: 26, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** dựng lại: câu hỏi LẬP-HỆ hàng Nóng của chọn đều; Lời giải trọng số $\pi\cdot p$; hình mới `gauss-uniform-deck` (`-base`, `-l1`, `-l2`); kết quả $v_{\pi_{\mathrm{deu}}}\approx(1{,}41;-4{,}94)$. Số đếm sau sửa: 28, trần 30.
 #### `L03-4-10` Bài tập: phương trình Bellman trên lưới 5×5
 - **Dữ liệu:** `data-buoc="bai-tap"`, `data-thuat-toan="giai-he"`.
 - **Mặt trang:**
@@ -814,7 +863,9 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** đã đánh giá được từng chính sách; nay cần so sánh chúng. Xe đua có $2^2=4$ chính sách tất định. Ba dòng lấy từ các phép giải đã làm: $\pi_1$ bằng nghịch đảo, luôn chậm vì mỗi bước thưởng 1, luôn nhanh bằng thuật toán. Dòng của $\pi_2$: ở Nóng lái nhanh vào Quá nhiệt ngay, $v(\mathrm N)=-10$; ở Mát lái chậm, thưởng 1 và ở lại Mát. Ở Mát, hai chính sách lái nhanh đứng đầu và cuối bảng: hành động tốt ở một trạng thái phụ thuộc hành động ở trạng thái kia (Ví dụ 03.8). Bài toán điều khiển của Nhận xét 02.17: chọn chính sách tốt nhất khi giá trị là một vector. (≈ 140 âm tiết)
 - **Lý do:** bài toán của TB27; bảng là kết quả thuật toán, chỉ $\pi_2$ có dòng tính (dàn ý). **Mục tiêu:** 4. **Liên kết:** ← tiêu đề mạch; → ví dụ $\gamma=0$.
 - **Quyết định:** thêm.
-#### `L03-5-02` Ví dụ: hai chính sách không so sánh được, $\gamma=0$
+- **Vòng chấm deck 1 (2026-12-24):** hàng $\pi_{\mathrm{deu}}$ $(1{,}41;-4{,}94)$, tô ô đổi; bỏ dòng dẫn xuất; "Còn vô số chính sách ngẫu nhiên ngoài bảng." Số đếm sau sửa: 38, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** tiêu đề cột "Mát", "Nóng"; "π1 không kém cả năm; còn vô số chính sách ngẫu nhiên." Số đếm sau sửa: 39, trần 40.
+#### `L03-5-02` Ví dụ: $\gamma=0$, ghép hành động tốt hơn ở từng trạng thái
 - **Dữ liệu:** `data-buoc="vi-du"`.
 - **Mặt trang:**
   - câu nối: "Mọi cặp trên so sánh được; thử $\tB\gamma=0$."
@@ -826,6 +877,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** với $\gamma=0$, lợi tức chỉ còn phần thưởng đầu, nên giá trị của chính sách tất định là phần thưởng kỳ vọng của hành động nó chọn. Đọc hình: hai nhóm cột theo trạng thái; ở Mát cột luôn nhanh cao hơn cột luôn chậm, ở Nóng thứ tự đảo lại. Cột $\pi_1$ cao bằng cột cao nhất ở cả hai nhóm. Trong sáu cặp chính sách tất định, chỉ cặp luôn chậm và luôn nhanh có mỗi bên hơn ở một trạng thái; $\pi_2$ cho $(1;-10)$ (Ví dụ 03.9). (≈ 120 âm tiết)
 - **Lý do:** ví dụ duy nhất của mạch (NT23; chốt rủi ro 7: phản ví dụ dựng trên ví dụ chung); trực quan của TB27 bằng hình (NT30). **Mục tiêu:** 4. **Liên kết:** ← bảng bốn chính sách; → định nghĩa thứ tự.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** ba dòng hiển thị; "$\gamma=0$: giá trị là thưởng một bước."; hai dòng hiện dần so $\pi_{\mathrm{nh}}$, $\pi_{\mathrm{ch}}$, $\pi_1$. Số đếm sau sửa: 25, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** tiêu đề "Ví dụ: $\gamma=0$, ghép hành động tốt hơn ở từng trạng thái"; bỏ hai dòng hiện dần so sánh; alt "ghi ghép". Số đếm sau sửa: 15, trần 30.
 #### `L03-5-03` Định nghĩa: thứ tự giữa các chính sách
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -836,6 +889,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** so sánh ở mọi trạng thái cùng lúc. Trên các vector giá trị, so theo từng thành phần là quan hệ phản xạ, phản đối xứng, bắc cầu, và có cặp không so sánh được, như luôn chậm và luôn nhanh ở trang trước. Trên các chính sách, quan hệ chỉ phản xạ và bắc cầu: hai chính sách khác nhau có thể cùng giá trị, nên không gọi nó là thứ tự bộ phận. So bằng giá trị ở một trạng thái xuất phát, hay bằng tổng hai giá trị, cho một thứ tự toàn phần nhưng phụ thuộc trạng thái hay trọng số được chọn: ở $\gamma=0$, luôn nhanh lớn hơn nếu chỉ xét Mát, luôn chậm lớn hơn nếu xét tổng. Ở $\gamma=\tfrac12$, bốn chính sách xếp thành một chuỗi $\pi_1\ge\pi_{\mathrm{ch}}\ge\pi_2\ge\pi_{\mathrm{nh}}$ (Định nghĩa 03.13; Sutton và Barto §3.6). (≈ 150 âm tiết)
 - **Lý do:** định nghĩa của TB27 (một phần tử mới); phản ví dụ ngay cạnh định nghĩa. **Mục tiêu:** 4. **Liên kết:** ← ví dụ $\gamma=0$; → giá trị tối ưu.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** hai cột với hình mới `order-quadrants-gamma0` (`-base`, `-l1`); "thứ tự bộ phận (partial order)"; "Ý nghĩa" chuyển ghi chú diễn giả. Số đếm sau sửa: 26, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** định nghĩa kết thúc "ở mọi trạng thái xuất phát." Số đếm sau sửa: 28, trần 30.
 
 #### `L03-5-04` Định nghĩa: hàm giá trị tối ưu (optimal value function)
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
@@ -850,6 +905,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** cận trên lấy trên mọi chính sách, riêng ở từng trạng thái. Cận trên đúng hữu hạn vì mọi giá trị bị chặn bởi $R_{\max}/(1-\gamma)$ (Nhận xét 02.16); $v_*=0$ ở trạng thái kết thúc. Lớp chính sách là chính sách trên trạng thái của Bài 02, kể cả ngẫu nhiên; chính sách phụ thuộc lịch sử không cho giá trị lớn hơn, ghi chú nêu ở phần đọc thêm. Dòng $\gamma=0$: không chính sách nào nhận hơn $\max_ar(s,a)$ ở bước đầu, $\pi_1$ chọn đúng hành động đạt cực đại đó ở mỗi trạng thái (Định nghĩa 03.14; Bài tập 03.4). (≈ 130 âm tiết)
 - **Lý do:** công thức trung tâm của mạch (NT31: nhãn, chú giải, dòng "Trực quan." kiêm dòng thay số). **Mục tiêu:** 4. **Liên kết:** ← thứ tự; → chính sách tối ưu.
 - **Quyết định:** thêm. Nguồn: `lecture04-solving-MDP.pdf` tr. 4 (định nghĩa $v_*$, $q_*$).
+- **Vòng chấm deck 1 (2026-12-24):** Trực quan $\gamma=0$ đi trước (công thức canh hàng); định nghĩa không dấu ngoặc dưới, chú giải "sup … · $q_*$ …", $\sup$ dạng `\textstyle`; bảng $q_*$ và "$\pi_1$ đạt cận: $v_*=(2;1)$". Số đếm sau sửa: 40, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** Trực quan "$\gamma=0$: trung bình không vượt lớn nhất; $q_\pi=r$."; định nghĩa nêu $\Pi$ gồm cả chính sách ngẫu nhiên; bảng $q_*=r$, $v_*$; "π1 đạt cận." Số đếm sau sửa: 40, trần 40.
 #### `L03-5-05` Định nghĩa: chính sách tối ưu (optimal policy)
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -860,6 +917,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** có $v_*$, cần một chính sách đạt nó. Chính sách tối ưu là chính sách tốt hơn hoặc bằng mọi chính sách trong $\Pi$. Định nghĩa không nói chính sách đó tồn tại: $v_*$ lấy $\sup$ riêng ở từng trạng thái, cận trên có thể không đạt, và nếu đạt ở mỗi trạng thái thì có thể bởi những chính sách khác nhau. Liệt kê và giải hệ cho từng chính sách như bảng đầu mạch không dùng được, vì $\Pi$ chứa vô số chính sách ngẫu nhiên; với $\lvert\mathcal A\rvert$ hành động và $n$ trạng thái, riêng chính sách tất định đã có $\lvert\mathcal A\rvert^n$ (Nhận xét 03.15). (≈ 140 âm tiết)
 - **Lý do:** định nghĩa thứ ba của mạch; dòng "Lưu ý:" là Nhận xét 03.15, giới hạn mở mạch 6. Lệch dàn ý: dàn ý đặt Nhận xét trên trang riêng (trang 6) và định nghĩa chính sách tối ưu trong trang định nghĩa $v_*$; storyboard tách định nghĩa chính sách tối ưu ra trang này và gộp Nhận xét vào dòng "Lưu ý:" để trang $v_*$ dưới trần (mục 7, lệch 8). **Mục tiêu:** 4. **Liên kết:** ← giá trị tối ưu; → câu hỏi.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** hình lên trước (lớp 1, 2); định nghĩa và Lưu ý ở hiện dần 3; alt cập nhật. Số đếm sau sửa: 30, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** Lưu ý "$\gamma>0$: hành động tốt còn tùy trạng thái kế; π* vẫn tồn tại (Szepesvári, 2010)." Số đếm sau sửa: 28, trần 30.
 #### `L03-5-06` Câu hỏi: so sánh hai chính sách
 - **Dữ liệu:** `data-buoc="cau-hoi"`.
 - **Mặt trang:**
@@ -873,6 +932,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Lý do:** "Câu hỏi:" sau ý chính cuối của mạch (NT33; hiểu nhầm có nguồn: câu tự kiểm tra 1 và đoạn sau Định nghĩa 03.13 của ghi chú). Lệch dàn ý: câu của dàn ý dùng đúng hai chính sách mà `L03-5-02` (hai mũi tên "hơn" ngược chiều) và dòng thứ ba của `L03-5-03` đã trả lời; câu mới dùng số mới và kiểm thêm $\sup$ riêng ở từng trạng thái (mục 7, lệch 6). **Mục tiêu:** 4. **Liên kết:** ← chính sách tối ưu; → mạch 6.
 - **Quyết định:** thêm.
 **Thời lượng mạch 5:** tiêu đề 0,5; bài toán 2; ví dụ 2; thứ tự 1,5; giá trị tối ưu 2; chính sách tối ưu 1,5; câu hỏi 1,5 → 11 phút.
+- **Vòng chấm deck 1 (2026-12-24):** ba phương án mới; "Lời giải: C: mỗi bên hơn một trạng thái."; "$\gamma>0$: chưa chặn được vô số chính sách." Số đếm sau sửa: 39, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** dữ kiện $v_\pi=(3;0)$, $v_{\pi'}=(2;2)$ thành một dòng hiển thị; ba phương án ngắn; cận $v_*\ge(3;2)$; `compact`. Số đếm sau sửa: 37, trần 40.
 
 ### Mạch 6. Phương trình Bellman tối ưu
 
@@ -904,7 +965,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** cần chứng nhận $\pi_1$ trên cả miền mà không giải vô số hệ. Một chính sách ngẫu nhiên của xe đua được xác định bởi hai số: xác suất lái nhanh ở Mát và xác suất lái nhanh ở Nóng, nên tập chính sách là hình vuông đơn vị, một miền liên tục. Bốn góc là bốn chính sách tất định đã so ở mạch 5, tâm là chọn đều với $v\approx(1{,}41;-4{,}94)$. Mạch 5 chỉ cho biết $\pi_1$ trội bốn góc; chưa loại được một điểm trong hình vuông vượt $\pi_1$ ở một trạng thái. (≈ 110 âm tiết)
 - **Lý do:** bài toán của cải tiến (bước 9 của NT-RL-14: giới hạn của công cụ trước, một dòng); hình thay chữ (NT30). **Mục tiêu:** 5. **Liên kết:** ← tiêu đề mạch; → cực đại thay trung bình.
 - **Quyết định:** thêm. Dàn ý: trang 2 của mạch 6, thứ ba trong thứ tự cắt khi thiếu chỗ.
-#### `L03-6-02` Phương trình Bellman tối ưu (Bellman optimality equation): cực đại thay trung bình
+- **Vòng chấm deck 1 (2026-12-24):** "Chính sách tối ưu không kém vô số chính sách."; "… cần kiểm một ứng viên $v$, không giải từng hệ." Số đếm sau sửa: 26, trần 30.
+#### `L03-6-02` Phương trình Bellman tối ưu (Bellman optimality equation)
 - **Dữ liệu:** `data-buoc="cai-tien"`.
 - **Mặt trang:**
   - hình: `backup-mean-max-deck.svg` (rộng ≥ 900 px): hai cây từ Mát tại $v=(3{,}5;2{,}5)$, chấm hành động 2,75 và 3,5, lá 2,75; 3,75; 3,25; nhãn "lá: r + γv(s′)"; cây trái không ghi giá trị ở gốc, cây phải ghi "= 3,5"
@@ -917,6 +979,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** giả sử từ bước sau tác tử hành động tối ưu. Nếu từ bước 1 tác tử đã hành động tốt nhất có thể, kỳ vọng của lợi tức từ trạng thái kế là $v_*(s')$; ở bước đầu, hành động $a$ cho $r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_*(s')$, và tác tử chọn hành động cho số lớn nhất. Hai sơ đồ chỉ khác ở tầng hành động: bên trái trung bình theo $\pi$, bên phải cung "max". Tầng phản hồi vẫn là trung bình theo $p$, vì tác tử không chọn được phản hồi của môi trường. Lập luận này giả định có một chính sách đạt $v_*$ ở mọi trạng thái kế; định lý chứng nhận bỏ giả định đó. Dòng thay số: tại Nóng, chậm cho $1+\tfrac12\cdot3=2{,}5$, nhanh cho $-10$, cực đại $2{,}5$ đúng bằng $v(\mathrm N)$; ở Mát, trang ví dụ sẽ kiểm. Dòng "Trực quan.": với $\gamma=0$, phương trình còn $v_*(s)=\max_ar(s,a)$. Sutton và Barto (3.19), Hình 3.4. (≈ 200 âm tiết)
 - **Lý do:** trực quan của TB27 bằng hình (NT30); công thức trung tâm của mạch (NT31: hai nhãn, chú giải, dòng thay số ngay dưới, dòng "Trực quan."). **Mục tiêu:** 5. **Liên kết:** ← bài toán; → chính sách tham lam.
 - **Quyết định:** thêm. Nguồn: `lecture04-solving-MDP.pdf` tr. 8.
+- **Vòng chấm deck 1 (2026-12-24):** dựng lại: hình `short`, Trực quan (hiện dần 1), hai cột "Giả thiết chung; với mọi $s$:" và công thức; nguồn Szepesvári ở ghi chú diễn giả. Số đếm sau sửa: 30, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** chú giải "(2) môi trường: trung bình". Số đếm sau sửa: 29, trần 30.
 #### `L03-6-03` Ví dụ: phương trình tối ưu tại giá trị của $\pi_1$
 - **Dữ liệu:** `data-buoc="vi-du"`.
 - **Mặt trang:**
@@ -937,6 +1001,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** $v=(3{,}5;2{,}5)$ là giá trị của $\pi_1$ đã giải ở đầu mạch 4; bốn hàng là `TÍNH-Q` trên vector đó. Mỗi hàng là biểu thức bên trong $\max_a$ của phương trình tối ưu, tính tại $v$: phần thưởng một bước cộng $\tfrac12$ lần giá trị kỳ vọng của trạng thái kế. Ở mỗi trạng thái, cực đại của hai hàng bằng đúng $v$ ở trạng thái đó, nên $v$ thỏa phương trình tối ưu. Hai hành động đạt cực đại là nhanh ở Mát, chậm ở Nóng: đúng $\pi_1$ (Ví dụ 03.10). (≈ 120 âm tiết)
 - **Lý do:** ví dụ duy nhất của mạch, phần một (NT23); dòng thay số của công thức trung tâm (NT31). **Mục tiêu:** 5. **Liên kết:** ← phương trình tối ưu `L03-6-02`; → chính sách tham lam `L03-6-04`.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** tô ô cực đại; "Kết luận: phần dư $\max_a q-v$ bằng 0 ở cả hai trạng thái." Số đếm sau sửa: 36, trần 40.
 #### `L03-6-04` Định nghĩa: chính sách tham lam (greedy policy)
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -947,6 +1012,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** tham lam theo $v$ cần $p$ để nhìn trước một bước; tham lam theo $q$ chỉ so các số $q(s,\cdot)$. Khi tập arg max có nhiều phần tử, chính sách tham lam tất định chọn một phần tử theo một quy tắc phá hòa (tie-breaking) cố định, chẳng hạn hành động đứng đầu trong một thứ tự cho trước. Dòng cuối: với $v=v_{\pi_{\mathrm{nh}}}$, các số trong arg max là $q_{\pi_{\mathrm{nh}}}$ của mạch 4; chậm lớn hơn ở cả hai trạng thái, nên chính sách tham lam là luôn chậm (Định nghĩa 03.16). (≈ 130 âm tiết)
 - **Lý do:** định nghĩa của TB27 (một phần tử mới). Ghi chú diễn giả nối với bảng `TÍNH-Q` ở `L03-4-06`. "Phá hòa" để ở ghi chú diễn giả (TB11). **Mục tiêu:** 5. **Liên kết:** ← ví dụ `L03-6-03`; → định lý chứng nhận.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** "Theo $q$: … không cần $p$."; "Ví dụ. Tham lam theo $v_{\pi_1}$ là $\pi_1$." Số đếm sau sửa: 32, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** định nghĩa không tên biến thừa; "không cần hàm động lực"; ví dụ "nhanh ở Mát, chậm ở Nóng". Số đếm sau sửa: 35, trần 40.
 #### `L03-6-05` Định lý: chứng nhận tối ưu
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -958,6 +1025,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** định lý kiểm một nghiệm thay cho liệt kê. Giả thiết: MDP hữu hạn, $\gamma<1$, và $v$ thỏa phương trình Bellman tối ưu ở mọi trạng thái, $v=0$ ở trạng thái kết thúc. (a) chính sách tham lam có đúng giá trị $v$; (b) không chính sách nào trong $\Pi$, kể cả ngẫu nhiên, vượt $v$ ở trạng thái nào; (c) suy ra $v=v_*$ và phương trình có nhiều nhất một nghiệm. Định lý giả thiết có nghiệm; sự tồn tại nghiệm và của một chính sách tối ưu tất định với MDP hữu hạn, $\gamma<1$, theo Szepesvári (2010), §2.3 và Phụ lục A.2, bài này không chứng minh (Định lý 03.17). (≈ 150 âm tiết)
 - **Lý do:** kết quả chính của mạch; giữ đúng mức chắc chắn của ghi chú (tồn tại chỉ dẫn nguồn, chốt rủi ro 2; bài học Bài 01–02). **Mục tiêu:** 5. **Liên kết:** ← chính sách tham lam; → ý tưởng chứng minh.
 - **Quyết định:** thêm. Nguồn: `lecture04-solving-MDP.pdf` tr. 9.
+- **Vòng chấm deck 1 (2026-12-24):** dòng Trực quan trước định lý; Lưu ý "nghiệm tồn tại (Szepesvári, 2010)". Số đếm sau sửa: 38, trần 40.
 #### `L03-6-06` Ý tưởng chứng minh: chứng nhận tối ưu
 - **Dữ liệu:** `data-buoc="y-tuong-chung-minh"`.
 - **Mặt trang:**
@@ -970,6 +1038,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** dòng 1: chính sách tham lam chỉ chọn hành động đạt cực đại, nên $r_\pi+\gamma P_\pi v=v$; theo định lý nghiệm duy nhất, $v=v_\pi$. Dòng 2: với $\pi'$ bất kỳ, trung bình theo $\pi'$ không vượt cực đại. Dòng 3: trừ phương trình Bellman của $\pi'$, $v_{\pi'}=r_{\pi'}+\gamma P_{\pi'}v_{\pi'}$. Dòng 4: nghịch đảo của $I-\gamma P_{\pi'}$ là chuỗi Neumann, mọi số hạng không âm, nhân với $u\ge0$ cho số không âm. Lời giải câu hỏi: với ma trận $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ và $d=(-1;1)$, $Ad=(1;1)\ge0$ nhưng $d$ có phần tử âm; dòng 4 cần nghịch đảo không âm. (≈ 170 âm tiết, trang chứng minh)
 - **Lý do:** NT6 (bốn bước); câu tự giải thích TB28 Đ9 (câu tự kiểm tra 1 của ghi chú §6). **Mục tiêu:** 5. **Liên kết:** ← định lý; → phương trình cho $q_*$.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** chú giải bốn dòng; ví dụ chọn đều $u=(0{,}375;6{,}25)\ge0$, $v-v_{\pi'}\approx(2{,}09;7{,}44)$ bên hình mới `loss-per-step-deck.svg`; Lưu ý trong cột trái. Số đếm sau sửa: 26, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** "$\pi'$ chọn đều; $u(\mathrm M)=3{,}5-3{,}125$:". Số đếm sau sửa: 28, trần 30.
 #### `L03-6-07` Hệ quả: phương trình Bellman tối ưu cho $q_*$
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
 - **Mặt trang:**
@@ -982,6 +1052,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** cực đại trong ngoặc bằng 0 khi $s'$ kết thúc. Chứng minh: gọi $\pi$ tham lam theo $v_*$; với mọi $\pi'$, hệ thức $q$ theo $v$ cho $q_{\pi'}\le q_\pi$ vì $v_{\pi'}\le v_*$, nên $q_*=q_\pi$; thế vào phương trình tối ưu được $v_*=\max_aq_*$. Mỗi số $q_*(s,a)$ đã gói phép nhìn trước một bước mà chính sách tham lam theo $v_*$ phải làm với $p$; có $q_*$ thì chỉ cần so các số ở trạng thái hiện tại (Hệ quả 03.18; Sutton và Barto (3.20), tr. 65). (≈ 140 âm tiết)
 - **Lý do:** kết quả cuối của phần lý thuyết; dòng "không cần $p$" là cơ sở cho mục tiêu 5 ("đọc nó từ $q_*$"). **Mục tiêu:** 5. **Liên kết:** ← ý tưởng chứng minh; → ví dụ chứng nhận.
 - **Quyết định:** thêm. Hình `backup-optimal.svg` không dùng trên deck (đủ ở ghi chú; trang đã có một công thức hiển thị dài).
+- **Vòng chấm deck 2 (2026-12-24):** "Giả thiết chung; nghiệm tồn tại, theo (c) là $v_*$:"; "Thế vế phải vào dòng đầu." Số đếm sau sửa: 36, trần 40.
 #### `L03-6-08` Ví dụ: chứng nhận $\pi_1$ trên xe đua, đọc chính sách từ $q_*$
 - **Dữ liệu:** `data-buoc="vi-du"`.
 - **Mặt trang:**
@@ -999,6 +1070,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** theo định lý chứng nhận, $\pi_1$ tối ưu trên mọi chính sách trên trạng thái, kể cả mọi điểm của hình vuông; theo hệ quả, $q_*$ là cột giá trị của bảng trang trước, trùng $q_{\pi_1}$ của mạch 2. Đọc chính sách: ở mỗi hàng chọn ô lớn nhất, không cần $p$. Hiệu ở Mát $3{,}5-2{,}75=0{,}75$, ở Nóng $2{,}5-(-10)=12{,}5$. Với $\gamma=0{,}9$, bốn ô là $14{,}95$; $15{,}5$; $14{,}5$; $-10$, cực đại vẫn ở nhanh tại Mát, chậm tại Nóng (Bài tập 03.6: đúng với mọi $\gamma<1$). Mỗi so sánh tầm thường như vậy chỉ được nhờ số trạng thái nhỏ. (≈ 150 âm tiết)
 - **Lý do:** ví dụ duy nhất của mạch, phần hai (NT23); "đọc chính sách từ $q_*$" (mục tiêu 5); dòng $\gamma=0{,}9$ là dòng kết quả (TB25 Đ2). **Mục tiêu:** 5. **Liên kết:** ← chứng nhận; → giới hạn.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** dòng $\gamma=0{,}9$ chuyển ghi chú diễn giả; alt cập nhật. Số đếm sau sửa: 22, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** kết luận ngắn; dòng "Bảng: $q_{\pi_1}$; ô lớn nhất mỗi hàng cho $\pi_1$." Số đếm sau sửa: 26, trần 30.
 #### `L03-6-09` Giới hạn: phép giải trực tiếp
 - **Dữ liệu:** `data-buoc="danh-gia"`.
 - **Mặt trang:**
@@ -1016,6 +1089,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** chứng nhận được một nghiệm cho trước, nhưng chưa có cách tìm nghiệm. `GIẢI-TUYẾN-TÍNH` không giải được phương trình có cực đại. Một cách khác là giải hệ cho mọi chính sách tất định rồi so: có $\prod_s\lvert\mathcal A(s)\rvert$ chính sách, mỗi lần tốn khoảng $\tfrac23n^3$ phép tính và cần $p$. Backgammon có khoảng $10^{20}$ trạng thái (Sutton và Barto, §3.6), quá nhiều để lưu một vector giá trị. Chương trình của Tesauro và AlphaZero chọn nước tham lam theo một hàm giá trị xấp xỉ học được; hàm xấp xỉ nói chung không thỏa đúng phương trình tối ưu, nên định lý chứng nhận không áp dụng (Nhận xét 03.19; Bertsekas 2020, §1.1). (≈ 150 âm tiết)
 - **Lý do:** giới hạn của công cụ vừa học (luật cố định: nêu giới hạn cụ thể, không nêu tên bài sau). `data-buoc="danh-gia"` không gắn `data-thuat-toan` (mạch cải tiến không có listing). **Mục tiêu:** 5. **Liên kết:** ← ví dụ; → câu hỏi.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** "Cực đại làm vế phải gãy khúc; GIẢI-TUYẾN-TÍNH không áp được."; bảng ba hàng; alt có phương trình hai đường. Số đếm sau sửa: 23, trần 30.
+- **Vòng chấm deck 2 (2026-12-24):** "Cực đại làm vế phải gãy: kiểm ứng viên rẻ, tìm phải thử từng nhánh."; hàng "Số hệ (mỗi chính sách tất định)". Số đếm sau sửa: 30, trần 30.
 #### `L03-6-10` Câu hỏi: chi phí mỗi bước đổi chính sách tối ưu
 - **Dữ liệu:** `data-buoc="cau-hoi"`.
 - **Mặt trang:**
@@ -1027,6 +1102,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** với chi phí 13 trừ vào mọi phần thưởng, bốn phần thưởng thành $-12$, $-11$, $-12$, $-23$. Ở Nóng, lái chậm nhận $-12$ rồi ở lại xe đua, nơi mỗi bước tốn thêm; lái nhanh nhận $-23$ một lần rồi kết thúc. $-\tfrac{70}3\approx-23{,}3$ nhỏ hơn $-23$, nên nhanh tốt hơn. Ở Mát, nhanh cũng đạt cực đại, nên chính sách tối ưu là luôn nhanh, $v_*=(-\tfrac{67}3;-23)$ thỏa phương trình tối ưu. Hiểu nhầm thường gặp: coi quá nhiệt luôn là kết cục tệ nhất, nên chọn chậm; Ví dụ 02.12 đã cho thấy ngược lại khi chi phí vượt $12{,}5$ (Bài tập 03.5). (≈ 150 âm tiết)
 - **Lý do:** "Câu hỏi:" sau ý chính cuối của mạch (sau giới hạn; NT33, kết quả cụ thể); dòng kết quả của tham số thứ hai (TB25 Đ2). **Mục tiêu:** 5. **Liên kết:** ← giới hạn; → bài tập.
 - **Quyết định:** thêm.
+- **Vòng chấm deck 1 (2026-12-24):** dữ kiện $v$ của luôn nhanh $(-\tfrac{67}3;-23)$; bảng $q$ và Lời giải hai cột; Diễn giải chuyển ghi chú diễn giả. Số đếm sau sửa: 36, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** Lời giải ngắn; "Diễn giải: luôn chậm chỉ được $-24$." Số đếm sau sửa: 38, trần 40.
 #### `L03-6-11` Bài tập: giá trị tối ưu và chính sách tối ưu viết qua nhau
 - **Dữ liệu:** `data-buoc="bai-tap"`.
 - **Mặt trang:**
@@ -1053,6 +1130,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** dữ kiện: từ gốc, trái nhận $+1$ rồi về gốc với phần thưởng 0; phải nhận 0 rồi về gốc với phần thưởng $+2$; bài toán tiếp diễn, không có trạng thái kết thúc. Chỉ có hai chính sách tất định, rẽ trái và rẽ phải. Gợi ý: viết hệ Bellman ba ẩn cho mỗi chính sách, thế phương trình của trạng thái bên vào phương trình tại gốc; rồi kiểm phương trình tối ưu tại gốc, vì hai trạng thái bên chỉ có một hành động. (≈ 120 âm tiết)
 - **Lý do:** bài tập tổng hợp có lời giải trên mặt trang, ở cuối mạch nội dung cuối (luật cố định dòng 14, NT-RL-14 bước 10, TB32; quyết định của điều phối viên sau cổng NT v1); một MDP khác ví dụ chung; đề và lời giải tách hai trang (NT23 tách trang tiếp nối). Liên kết "Trùng trang chiếu" của `exercises.md`: `#/6/13` (đề), `#/6/14` (lời giải), điền ở G6. **Mục tiêu:** 3, 4, 5. **Liên kết:** ← Bài tập 03.8; → lời giải.
 - **Quyết định:** thêm (thay bài tổng hợp robot của deck cũ `L03R-07-04`).
+- **Vòng chấm deck 2 (2026-12-24):** "$\gamma=0;\ 0{,}9;\ 0{,}5$". Số đếm sau sửa: 38, trần 60.
 #### `L03-6-13` Bài tập: chính sách tối ưu đổi theo hệ số chiết khấu, lời giải
 - **Dữ liệu:** `data-buoc="bai-tap"`.
 - **Mặt trang:**
@@ -1075,6 +1153,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Lý do:** "Lời giải:" trên mặt trang, mỗi dòng một bước, kết thúc bằng kết luận ngắn (CLAUDE.md của học phần); khớp lời giải của `exercises.md` 03.14 (cùng số, cùng thứ tự $\gamma$ ở bảng câu (b) là $0$; $0{,}9$; $0{,}5$); câu nối ra của mạch 6 ở mặt trang. **Mục tiêu:** 3, 4, 5. **Liên kết:** ← đề; → mạch 7.
 - **Quyết định:** thêm.
 **Thời lượng mạch 6:** tiêu đề 0,5; bài toán 2; phương trình tối ưu 2,5; tham lam 2; định lý 3; ý tưởng chứng minh 2,5; hệ quả 2; chứng nhận 2,5; đọc $q_*$ 2; giới hạn 2; câu hỏi 1,5; bài tập 1,5; đề tổng hợp 2; lời giải 2 → 28 phút.
+- **Vòng chấm deck 1 (2026-12-24):** ký hiệu G, Tr, Ph theo tệp bài tập; "Lời giải: Bellman tại gốc G, qua hai bước:"; Diễn giải về dấu $1-2\gamma$. Số đếm sau sửa: 32, trần 40.
+- **Vòng chấm deck 2 (2026-12-24):** dòng hiệu $q(\mathrm G,\mathrm{Tr})-q(\mathrm G,\mathrm{Ph})=1-2\gamma$ trước bảng; hàng xếp $\gamma=0;0{,}5;0{,}9$; Diễn giải "mọi ứng viên cho cùng tham lam". Số đếm sau sửa: 35, trần 40.
 
 ### Mạch 7. Tổng kết
 
@@ -1093,6 +1173,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** ý chính của mạch: câu hỏi trung tâm có câu trả lời kèm điều kiện, và mỗi kết quả của bài có một giả thiết không được bỏ. Thừa hưởng: hai phương trình Bellman, thuật toán giải hệ, định lý chứng nhận. Việc của mạch: gom kết quả, chỉ ra giới hạn. (≈ 60 âm tiết)
 - **Lý do:** NT15, NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← lời giải bài tổng hợp `L03-6-13`; → sơ đồ neo.
 - **Quyết định:** sửa trang tiêu đề mạch 7 của deck cũ (`L03R-07-00`).
+- **Vòng chấm deck 1 (2026-12-24):** từ khóa "chứng nhận tối ưu".
 
 #### `L03-7-01` Tổng kết: sơ đồ của bài
 - **Dữ liệu:** `data-buoc="tong-ket"`.
@@ -1115,6 +1196,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** câu trả lời của cả bài, mỗi dòng một điều kiện. Dòng 1 cần tính dừng của cả chính sách và hàm động lực. Dòng 2 còn đúng với $\gamma=1$ khi lượt chắc chắn kết thúc; luôn chậm cho thấy điều kiện đó không bỏ được. Dòng 3 là chi phí của khử Gauss trên ma trận đầy và cần biết đúng $p$. Dòng 4: phương trình tối ưu chứng nhận một nghiệm đề xuất; sự tồn tại nghiệm dẫn từ Szepesvári (2010); tìm nghiệm khi không liệt kê được chính sách là việc còn lại. Nguồn: Sutton và Barto §3.5–3.6, §4.1. (≈ 150 âm tiết)
 - **Lý do:** NT11, TB32 (kết luận định tính kèm điều kiện, không số của ví dụ). **Mục tiêu:** khung. **Liên kết:** ← sơ đồ; → bảng kết quả.
 - **Quyết định:** sửa `L03R-07-02` (câu hỏi mới, bốn điều kiện).
+- **Vòng chấm deck 1 (2026-12-24):** bốn dòng đánh số ①–④ theo khối sơ đồ; dòng ④ "ứng viên thỏa đúng thì tham lam tối ưu". Số đếm sau sửa: 58, trần 60.
+- **Vòng chấm deck 2 (2026-12-24):** dựng lại quanh hình mới `chapter-strip-deck.svg` (bốn khối đánh số 1–4); bốn dòng ①–④ khớp số khối: bài toán, Bellman kỳ vọng, giải hệ, tối ưu. Số đếm sau sửa: 60, trần 60.
 #### `L03-7-03` Tổng kết: bảng kết quả
 - **Dữ liệu:** `data-buoc="tong-ket"`.
 - **Mặt trang:**
@@ -1134,6 +1217,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** mỗi hàng là một kết quả có tên trong ghi chú: Định lý 03.5, Định lý 03.10, Định nghĩa 03.14, Định lý 03.17. Cột giữa là giả thiết mà phản ví dụ của bài cho thấy không bỏ được: quy tắc đổi theo bước chẵn, lẻ làm hỏng dòng cuối của chứng minh; $\gamma=1$ với luôn chậm làm hệ vô nghiệm; $v_*$ lấy cận trên trên mọi chính sách, kể cả ngẫu nhiên, nên bốn chính sách tất định chưa đủ để so; một vector không thỏa phương trình tối ưu không chứng nhận gì, và chứng minh chứng nhận cần chuỗi Neumann, tức $\gamma<1$. (≈ 120 âm tiết)
 - **Lý do:** bảng tổng kết của CLAUDE.md (`Kết quả | Giả thiết không được bỏ | Công thức hoặc thuật toán`), TB32. **Mục tiêu:** 1, 2, 4, 5. **Liên kết:** ← vấn đề trung tâm; → bảng phương pháp.
 - **Quyết định:** sửa `L03R-07-03` (bốn hàng mới, thêm phần tối ưu).
+- **Vòng chấm deck 1 (2026-12-24):** hàng 1 thêm "hữu hạn"; ký hiệu $P_\pi^k$; hàng 3 "Thứ tự, giá trị tối ưu" với định nghĩa thứ tự; hàng 4 nêu giả thiết, nguồn tồn tại và "tham lam theo $v$ hay $q_*$: tối ưu". Số đếm sau sửa: 59, trần 60.
+- **Vòng chấm deck 2 (2026-12-24):** cột đầu đánh số ①–④ khớp khối: hàng ① bài toán đánh giá (mới), ② Bellman kỳ vọng, ③ nghiệm duy nhất, ④ thứ tự bộ phận, $v_*$ và chứng nhận gộp. Số đếm sau sửa: 58, trần 60.
 #### `L03-7-04` Tổng kết: phương pháp và giới hạn
 - **Dữ liệu:** `data-buoc="tong-ket"`.
 - **Mặt trang:**
@@ -1149,6 +1234,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** ba cách tính giá trị, theo thứ tự xuất hiện trong bài, và giới hạn của mỗi cách. Cách tính của Bài 02 dựa vào cấu trúc riêng của từng chính sách, nên chọn đều không tính được. Giải hệ dùng cho mọi chính sách của MDP hữu hạn, dừng sau hữu hạn phép tính, nhưng mỗi lần chỉ đánh giá một chính sách và tốn cỡ $n^3$. Chứng nhận kiểm một nghiệm đề xuất của phương trình tối ưu; nó không cho cách tìm nghiệm khi số chính sách tất định $\lvert\mathcal A\rvert^n$ quá lớn để liệt kê. Cột "Giới hạn" là chỗ mở cho cải tiến tiếp theo (NT-RL-14). (≈ 140 âm tiết)
 - **Lý do:** bảng phương pháp của TB32 và NT-RL-14 (cột "Giới hạn"). **Mục tiêu:** 3, 5. **Liên kết:** ← bảng kết quả; → câu hỏi tự kiểm tra.
 - **Quyết định:** sửa (trang phương pháp của deck cũ, thêm cột Giới hạn).
+- **Vòng chấm deck 1 (2026-12-24):** hàng 1 "cộng chuỗi theo bước" / "thưởng kỳ vọng không đổi"; hàng 2 "khi $\gamma<1$"; hàng 3 "$v$; hay $q$, không cần $p$". Số đếm sau sửa: 60, trần 60.
+- **Vòng chấm deck 2 (2026-12-24):** cột đầu ghi số khối ①, ③, ④; hàng giải hệ "khử Gauss …, kiểm phần dư"; hàng chứng nhận "chưa tìm được ứng viên". Số đếm sau sửa: 60, trần 60.
 #### `L03-7-05` Tổng kết: câu hỏi tự kiểm tra
 - **Dữ liệu:** `data-buoc="cau-hoi"`.
 - **Mặt trang:**
@@ -1161,6 +1248,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả (lời giải, NT15):** câu 1 (câu ôn 3 của ghi chú): hai, chọn hành động thứ nhất hoặc thứ hai theo quy tắc phá hòa; theo hệ quả về $q_*$, cả hai đều tối ưu nên cùng giá trị $v_*$. Câu 2 (câu ôn 1 của ghi chú): không; phép so chỉ chạm bốn góc của hình vuông chính sách. Định lý chứng nhận phủ cả chính sách ngẫu nhiên; nếu dùng kết quả tồn tại chính sách tất định tối ưu (chỉ dẫn nguồn), phép so là đủ nhưng tốn $\lvert\mathcal A\rvert^n$ lần giải. Câu 3: không; định lý cần $v$ thỏa đúng phương trình tối ưu ở mọi trạng thái, nên với hàm xấp xỉ của chương trình chơi cờ, chính sách tham lam không có bảo đảm tối ưu từ định lý này. (≈ 150 âm tiết)
 - **Lý do:** câu hỏi tự kiểm tra của TB32 (hai câu khái niệm, một câu vận dụng); `data-buoc="cau-hoi"` cho mạch tổng kết. **Mục tiêu:** 1, 2, 5. **Liên kết:** ← bảng phương pháp; → bài tập về nhà.
 - **Quyết định:** sửa `L03R-07-05` (câu hỏi mới).
+- **Vòng chấm deck 1 (2026-12-24):** bốn câu hỏi mới (hai chính sách tham lam và trộn; so với mọi chính sách ngẫu nhiên; phần dư khác 0; $\gamma=1$ không trạng thái kết thúc); lời giải ở ghi chú diễn giả. Số đếm sau sửa: 58, trần 60.
+- **Vòng chấm deck 2 (2026-12-24):** bốn câu hỏi gắn ví dụ đã có: bài tổng hợp $\gamma=\tfrac12$ (trộn), bảng $q_*$ xe đua không có hàm động lực, ứng viên làm tròn (phần dư $0{,}00025$ ở mạch 4), luôn chậm $\gamma=1$; hộp không còn "nêu kết quả đã dùng". Số đếm sau sửa: 58, trần 60.
 #### `L03-7-06` Bài tập về nhà
 - **Dữ liệu:** `data-buoc="tong-ket"`.
 - **Mặt trang:**
@@ -1179,6 +1268,8 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Ghi chú diễn giả:** mỗi bài xếp vào mạch cung cấp kiến thức cuối cùng mà bài cần. Các bài 03.7–03.14 lấy từ chương 3 của Sutton và Barto; bài của ghi chú là bài tập củng cố, có lời giải thu gọn. Nên làm 03.11 sau khi chạy được bốn hàm của trang cài đặt, vì lời giải dùng cùng phương trình trên 25 ô. (≈ 85 âm tiết)
 - **Lý do:** CLAUDE.md của học phần ("Bài tập về nhà" với bảng `Mục | Bài tập` và liên kết xem tài liệu). **Mục tiêu:** khung. **Liên kết:** ← câu hỏi tự kiểm tra; → tài liệu.
 - **Quyết định:** sửa `L03R-07-06` (số bài mới theo bảng đổi số của điều phối viên).
+- **Vòng chấm deck 1 (2026-12-24):** hai cột "Tệp bài tập", "Ghi chú bài giảng"; 03.8, 03.11, 03.14 ghi "(trên lớp)". Số đếm sau sửa: 55, trần 60.
+- **Vòng chấm deck 2 (2026-12-24):** 03.14 ghi "(tổng hợp, trên lớp)"; vẫn ở mạch 6. Số đếm sau sửa: 57, trần 60.
 
 #### `L03-7-07` Tài liệu tham khảo
 - **Dữ liệu:** `data-buoc="tai-lieu"`.
@@ -1194,6 +1285,7 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Lý do:** CLAUDE.md của học phần (trang cuối, một dòng tới bài sau; NT-RL-9); bài học Bài 01–02 (nguồn CS188 ở trang dựng ví dụ và ở trang tài liệu). Người viết deck đối chiếu tên sách, năm, mục với danh mục tài liệu của ghi chú. **Mục tiêu:** khung. **Liên kết:** ← bài tập về nhà; → Bài 04.
 - **Quyết định:** sửa `L03R-07-07` (danh mục mới).
 **Thời lượng mạch 7:** tiêu đề 0,5; sơ đồ 1; vấn đề trung tâm 1,5; bảng kết quả 1,5; bảng phương pháp 1,5; câu hỏi tự kiểm tra 1; bài tập về nhà 0,5; tài liệu 0,5 → 8 phút.
+- **Vòng chấm deck 2 (2026-12-24):** dòng nối "Tiếp theo: cách tìm ứng viên cho phương trình tối ưu." thay dòng nêu tên bài sau (luật cố định dòng 38). Số đếm sau sửa: 54, trần 60.
 
 ## 4. Mật độ đo từng trang
 
@@ -1202,76 +1294,76 @@ Số đo bằng `scratchpad/lec03/sb/dem_mat_do.py` (hàm `syll`, `n_inl`, `word
 | Trang | Tiêu đề | Số đo | Trần | Nội dòng |
 |---|---|---:|---:|---:|
 | `L03-1-01` | Bìa | không tính | — | — |
-| `L03-1-02` | Tiên quyết và quy ước | 35 | 40 | 1 |
+| `L03-1-02` | Tiên quyết và quy ước | 35 | 40 | 2 |
 | `L03-1-03` | Mục tiêu học tập | 58 | 60 | 0 |
 | `L03-1-04` | Nội dung | 39 | 60 | 0 |
-| `L03-1-05` | Bài toán: giá trị của một chính sách bất kỳ | 28 | 40 | 2 |
-| `L03-1-06` | Ví dụ: xe đua và năm chính sách | 29 | 30 | 0 |
+| `L03-1-05` | Bài toán: giá trị của một chính sách bất kỳ | 33 | 40 | 2 |
+| `L03-1-06` | Ví dụ: xe đua và bốn chính sách | 23 | 30 | 0 |
 | `L03-1-07` | Vấn đề trung tâm | 18 | 40 | 0 |
-| `L03-1-08` | Ứng dụng: tồn kho và chọn nước đi bằng nhìn trước | 40 | 40 | 0 |
-| `L03-1-09` | Câu hỏi: vì sao cách tính của Bài 02 không đủ | 28 | 30 | 1 |
+| `L03-1-08` | Ứng dụng: đánh giá quy tắc đặt hàng và nước đi backgammon | 8 | 30 | 0 |
+| `L03-1-09` | Câu hỏi: vì sao cách tính của Bài 02 không đủ | 30 | 30 | 2 |
 | `L03-2-00` | Phương trình Bellman kỳ vọng | không tính | — | — |
 | `L03-2-01` | Vấn đề: giá trị qua một bước | 26 | 30 | 0 |
-| `L03-2-02` | Ví dụ: một bước từ Mát dưới $\pi_1$ | 16 | 30 | 3 |
+| `L03-2-02` | Ví dụ: một bước từ Mát dưới $\pi_1$ | 18 | 30 | 3 |
 | `L03-2-03` | Bổ đề: tính Markov của phần tương lai | 29 | 30 | 4 |
-| `L03-2-04` | Mệnh đề: $q_\pi$ theo $v_\pi$ | 30 | 40 | 2 |
-| `L03-2-05` | Ví dụ: một bước từ Mát dưới $\pi_1$, hành động chậm | 23 | 30 | 2 |
-| `L03-2-06` | Mệnh đề: $v_\pi$ theo $q_\pi$ | 25 | 40 | 3 |
-| `L03-2-07` | Định lý: phương trình Bellman kỳ vọng (Bellman expectation equation) | 29 | 40 | 3 |
-| `L03-2-08` | Ý tưởng chứng minh: phương trình Bellman kỳ vọng | 38 | 40 | 0 |
-| `L03-2-09` | Hệ quả: phương trình Bellman cho $q_\pi$ và sơ đồ cập nhật | 30 | 30 | 2 |
-| `L03-2-10` | Câu hỏi: trung bình theo chính sách | 36 | 40 | 3 |
+| `L03-2-04` | Mệnh đề: $q_\pi$ theo $v_\pi$ | 30 | 30 | 3 |
+| `L03-2-05` | Ví dụ: giá trị hai hành động ở Mát dưới $\pi_1$ | 13 | 30 | 3 |
+| `L03-2-06` | Mệnh đề: $v_\pi$ theo $q_\pi$ | 25 | 30 | 3 |
+| `L03-2-07` | Định lý: phương trình Bellman kỳ vọng (Bellman expectation equation) | 21 | 40 | 1 |
+| `L03-2-08` | Ý tưởng chứng minh: phương trình Bellman kỳ vọng | 40 | 40 | 5 |
+| `L03-2-09` | Hệ quả: phương trình Bellman cho $q_\pi$ | 25 | 30 | 4 |
+| `L03-2-10` | Câu hỏi: trung bình theo chính sách | 38 | 40 | 2 |
 | `L03-3-00` | Dạng ma trận và nghiệm duy nhất | không tính | — | — |
-| `L03-3-01` | Bài toán: hai phương trình, hai ẩn | 30 | 40 | 1 |
+| `L03-3-01` | Bài toán: hai phương trình, hai ẩn | 40 | 40 | 2 |
 | `L03-3-02` | Ví dụ: ma trận của $\pi_1$ | 28 | 30 | 2 |
 | `L03-3-03` | Định nghĩa: ma trận chuyển (transition matrix) và vector phần thưởng (reward vector) | 37 | 40 | 4 |
-| `L03-3-04` | Mệnh đề: dạng ma trận của phương trình Bellman kỳ vọng | 33 | 40 | 2 |
-| `L03-3-05` | Định lý: nghiệm duy nhất và chuỗi Neumann (Neumann series) | 38 | 40 | 4 |
-| `L03-3-06` | Ý tưởng chứng minh: nghiệm duy nhất | 40 | 40 | 2 |
-| `L03-3-07` | Ví dụ: hệ suy biến khi $\gamma=1$ | 26 | 40 | 2 |
-| `L03-3-08` | Câu hỏi: dấu của giá trị | 40 | 40 | 4 |
+| `L03-3-04` | Mệnh đề: dạng ma trận của phương trình Bellman kỳ vọng | 38 | 40 | 2 |
+| `L03-3-05` | Định lý: nghiệm duy nhất và chuỗi Neumann (Neumann series) | 30 | 30 | 4 |
+| `L03-3-06` | Ý tưởng chứng minh: nghiệm duy nhất | 29 | 30 | 2 |
+| `L03-3-07` | Ví dụ: $\gamma=1$, luôn chậm suy biến | 27 | 30 | 2 |
+| `L03-3-08` | Câu hỏi: dấu của giá trị | 38 | 40 | 4 |
 | `L03-4-00` | Đánh giá chính sách bằng giải hệ | không tính | — | — |
-| `L03-4-01` | Ý tưởng: khử từng ẩn, một lần | 30 | 40 | 0 |
-| `L03-4-02` | Thuật toán: ĐÁNH-GIÁ-GIẢI-HỆ và LẬP-HỆ | 28 | 40 | 3 |
-| `L03-4-03` | Thuật toán: GIẢI-TUYẾN-TÍNH, KIỂM-PHẦN-DƯ, TÍNH-Q | 16 | 40 | 1 |
-| `L03-4-04` | Chạy tay: luôn nhanh, LẬP-HỆ | 14 | 30 | 2 |
-| `L03-4-05` | Chạy tay: luôn nhanh, GIẢI-TUYẾN-TÍNH và KIỂM-PHẦN-DƯ | 32 | 40 | 0 |
-| `L03-4-06` | Chạy tay: luôn nhanh, TÍNH-Q | 27 | 40 | 2 |
-| `L03-4-07` | Cài đặt: ĐÁNH-GIÁ-GIẢI-HỆ với numpy | 28 | 40 | 1 |
-| `L03-4-08` | Hội tụ: phép giải trực tiếp | 35 | 40 | 3 |
-| `L03-4-09` | Câu hỏi: `LẬP-HỆ` và ô "?" của chọn đều | 33 | 40 | 0 |
-| `L03-4-10` | Bài tập: phương trình Bellman trên lưới 5×5 | 58 | 60 | 3 |
+| `L03-4-01` | Ý tưởng: khử từng ẩn, một lần | 26 | 30 | 2 |
+| `L03-4-02` | Thuật toán: ĐÁNH-GIÁ-GIẢI-HỆ và LẬP-HỆ | 29 | 40 | 3 |
+| `L03-4-03` | Thuật toán: GIẢI-TUYẾN-TÍNH, KIỂM-PHẦN-DƯ, TÍNH-Q | 10 | 40 | 0 |
+| `L03-4-04` | Chạy tay: luôn nhanh, LẬP-HỆ | 17 | 30 | 2 |
+| `L03-4-05` | Chạy tay: GIẢI-TUYẾN-TÍNH, KIỂM-PHẦN-DƯ | 34 | 40 | 0 |
+| `L03-4-06` | Chạy tay: luôn nhanh, TÍNH-Q | 25 | 30 | 1 |
+| `L03-4-07` | Cài đặt: ĐÁNH-GIÁ-GIẢI-HỆ với numpy | 38 | 40 | 3 |
+| `L03-4-08` | Hội tụ: phép giải trực tiếp | 27 | 30 | 3 |
+| `L03-4-09` | Câu hỏi: LẬP-HỆ và ô "?" của chọn đều | 28 | 30 | 4 |
+| `L03-4-10` | Bài tập: phương trình Bellman trên lưới 5×5 | 60 | 60 | 3 |
 | `L03-5-00` | Thứ tự giữa các chính sách và giá trị tối ưu | không tính | — | — |
-| `L03-5-01` | Bài toán: chính sách nào tốt nhất | 29 | 40 | 1 |
-| `L03-5-02` | Ví dụ: hai chính sách không so sánh được, $\gamma=0$ | 27 | 30 | 4 |
-| `L03-5-03` | Định nghĩa: thứ tự giữa các chính sách | 36 | 40 | 4 |
-| `L03-5-04` | Định nghĩa: hàm giá trị tối ưu (optimal value function) | 39 | 40 | 4 |
-| `L03-5-05` | Định nghĩa: chính sách tối ưu (optimal policy) | 30 | 30 | 3 |
-| `L03-5-06` | Câu hỏi: so sánh hai chính sách | 40 | 40 | 4 |
+| `L03-5-01` | Bài toán: chính sách nào tốt nhất | 39 | 40 | 3 |
+| `L03-5-02` | Ví dụ: $\gamma=0$, ghép hành động tốt hơn ở từng trạng thái | 15 | 30 | 1 |
+| `L03-5-03` | Định nghĩa: thứ tự giữa các chính sách | 28 | 30 | 4 |
+| `L03-5-04` | Định nghĩa: hàm giá trị tối ưu (optimal value function) | 40 | 40 | 5 |
+| `L03-5-05` | Định nghĩa: chính sách tối ưu (optimal policy) | 28 | 30 | 4 |
+| `L03-5-06` | Câu hỏi: so sánh hai chính sách | 37 | 40 | 3 |
 | `L03-6-00` | Phương trình Bellman tối ưu | không tính | — | — |
-| `L03-6-01` | Bài toán: so $\pi_1$ với mọi chính sách ngẫu nhiên | 21 | 30 | 0 |
-| `L03-6-02` | Phương trình Bellman tối ưu (Bellman optimality equation): cực đại thay trung bình | 30 | 30 | 3 |
-| `L03-6-03` | Ví dụ: phương trình tối ưu tại giá trị của $\pi_1$ | 30 | 40 | 3 |
-| `L03-6-04` | Định nghĩa: chính sách tham lam (greedy policy) | 26 | 40 | 4 |
-| `L03-6-05` | Định lý: chứng nhận tối ưu | 40 | 40 | 4 |
-| `L03-6-06` | Ý tưởng chứng minh: chứng nhận tối ưu | 30 | 40 | 4 |
-| `L03-6-07` | Hệ quả: phương trình Bellman tối ưu cho $q_*$ | 38 | 40 | 3 |
-| `L03-6-08` | Ví dụ: chứng nhận $\pi_1$ trên xe đua, đọc chính sách từ $q_*$ | 29 | 30 | 3 |
-| `L03-6-09` | Giới hạn: phép giải trực tiếp | 27 | 30 | 0 |
-| `L03-6-10` | Câu hỏi: chi phí mỗi bước đổi chính sách tối ưu | 32 | 40 | 2 |
+| `L03-6-01` | Bài toán: so $\pi_1$ với mọi chính sách ngẫu nhiên | 26 | 30 | 1 |
+| `L03-6-02` | Phương trình Bellman tối ưu (Bellman optimality equation) | 29 | 30 | 3 |
+| `L03-6-03` | Ví dụ: phương trình tối ưu tại giá trị của $\pi_1$ | 36 | 40 | 4 |
+| `L03-6-04` | Định nghĩa: chính sách tham lam (greedy policy) | 35 | 40 | 4 |
+| `L03-6-05` | Định lý: chứng nhận tối ưu | 38 | 40 | 4 |
+| `L03-6-06` | Ý tưởng chứng minh: chứng nhận tối ưu | 28 | 30 | 4 |
+| `L03-6-07` | Hệ quả: phương trình Bellman tối ưu cho $q_*$ | 36 | 40 | 3 |
+| `L03-6-08` | Ví dụ: chứng nhận $\pi_1$ trên xe đua, đọc chính sách từ $q_*$ | 26 | 30 | 3 |
+| `L03-6-09` | Giới hạn: phép giải trực tiếp | 30 | 30 | 0 |
+| `L03-6-10` | Câu hỏi: chi phí mỗi bước đổi chính sách tối ưu | 38 | 40 | 4 |
 | `L03-6-11` | Bài tập: giá trị tối ưu và chính sách tối ưu viết qua nhau | 42 | 60 | 4 |
-| `L03-6-12` | Bài tập: chính sách tối ưu đổi theo hệ số chiết khấu | 41 | 60 | 3 |
-| `L03-6-13` | Bài tập: chính sách tối ưu đổi theo hệ số chiết khấu, lời giải | 39 | 40 | 1 |
+| `L03-6-12` | Bài tập: chính sách tối ưu đổi theo hệ số chiết khấu | 38 | 60 | 1 |
+| `L03-6-13` | Bài tập: chính sách tối ưu đổi theo hệ số chiết khấu, lời giải | 35 | 40 | 3 |
 | `L03-7-00` | Tổng kết | không tính | — | — |
 | `L03-7-01` | Tổng kết: sơ đồ của bài | 0 | 60 | 0 |
-| `L03-7-02` | Tổng kết: vấn đề trung tâm | 60 | 60 | 3 |
-| `L03-7-03` | Tổng kết: bảng kết quả | 58 | 60 | 3 |
-| `L03-7-04` | Tổng kết: phương pháp và giới hạn | 58 | 60 | 0 |
-| `L03-7-05` | Tổng kết: câu hỏi tự kiểm tra | 57 | 60 | 2 |
-| `L03-7-06` | Bài tập về nhà | 54 | 60 | 0 |
-| `L03-7-07` | Tài liệu tham khảo | 49 | 60 | 0 |
+| `L03-7-02` | Tổng kết: vấn đề trung tâm | 60 | 60 | 4 |
+| `L03-7-03` | Tổng kết: bảng kết quả | 58 | 60 | 5 |
+| `L03-7-04` | Tổng kết: phương pháp và giới hạn | 60 | 60 | 0 |
+| `L03-7-05` | Tổng kết: câu hỏi tự kiểm tra | 58 | 60 | 3 |
+| `L03-7-06` | Bài tập về nhà | 57 | 60 | 0 |
+| `L03-7-07` | Tài liệu tham khảo | 54 | 60 | 0 |
 
-Trung vị của 62 trang được đếm: **30** (NT17: ≤ 30); 32 trang ≤ 30; không trang nào vượt trần lint (lớn nhất 60). Không trang nào quá 4 ký hiệu nội dòng. Người viết deck đo lại bằng `deck_lint.py --course rl-plan --counts`.
+Trung vị của 62 trang được đếm (sau vòng chấm deck 2, `deck_lint.py --counts` trên HTML): **30** (NT17: ≤ 30); 32 trang ≤ 30; 0 trang vượt trần lint (lớn nhất 60). Cột cuối là số công thức nội dòng do lint đếm.
 
 ## 5. Hình dùng trên từng trang
 
@@ -1281,25 +1373,40 @@ Tên tệp và lớp hiện dần theo danh sách hình deck v3 (vẽ xong 2026-
 |---|---|---|---|
 | `L03-1-04` | `chapter-structure-deck.svg` | không | sơ đồ neo bốn khối (TB2); số mạch dưới khối; mũi tên 2 → 3 hai nhãn "mỗi trạng thái", "một phương trình" |
 | `L03-1-06` | `racing-mdp-deck.svg` | `-base`, `-l1` | đồ thị chuyển của xe đua, nhãn cạnh $a\cdot p\cdot r$; "v = 0" ở Quá nhiệt; lớp `-l1` tô cạnh chậm N → M, nhãn "quay lại Mát" |
+| `L03-1-08` | `applications-lookahead-deck.svg` | không | hai ứng dụng nhìn trước một bước: tồn kho, backgammon; thay bảng hai cột (vòng chấm deck 1) |
 | `L03-1-09` | `state-dist-steps.svg` | không | phân phối trạng thái theo bước dưới $\pi_1$ (giữ) và chọn đều (trôi, rò sang Quá nhiệt); mũi tên "chậm ½ → M", "nhanh ½ → chia đôi"; chú thích góc "chọn đều, một bước:", "Mát: 1,5", "Nóng: −4,5" |
 | `L03-2-01` | `return-split-deck.svg` | không | tách lợi tức $G_t=R_{t+1}+\gamma G_{t+1}$; "lịch sử $H_t$", ô "kỳ vọng $=v(S_{t+1})$?" |
 | `L03-2-02` | `one-step-tree-deck.svg` | `-base`, `-l1` ①, `-l2` ②, `-l3` ③ | cây một bước từ Mát dưới $\pi_1$; nhãn đề "sơ đồ cập nhật (backup diagram)"; ba nhãn đồng bộ ba dòng tính và ba nhãn dòng của `L03-2-08` |
 | `L03-2-03` | `two-histories.svg` | không | hai lịch sử dồn về Mát, một tương lai chung; "cả hai: kỳ vọng 3,5" dưới hình nón |
+| `L03-2-04` | `q-backup-general-deck.svg` | không | nửa dưới sơ đồ cập nhật, dạng tổng quát: $(s,a)$ ấn định, nhãn (2) $p$, (3) $r$, (4) $\gamma v_\pi(s')$ (vòng chấm deck 2, chờ vẽ) |
 | `L03-2-05` | `one-step-tree-slow-deck.svg` | không | cây khi hành động đầu ấn định là chậm |
+| `L03-2-06` | `q-average-tree-deck.svg` | không | $v_\pi(s)$ là trung bình theo $\pi$ của các $q_\pi(s,a)$ |
 | `L03-2-09` | `backup-diagrams-deck.svg` | không | hai sơ đồ cập nhật cho $v_\pi$, $q_\pi$; chú giải "○ trạng thái", "● cặp $(s,a)$"; mũi tên nhạt "cập nhật" từ lá lên gốc |
 | `L03-3-02` | `matrix-graph-pi1-deck.svg` | không | cạnh của đồ thị thành ô của $P_{\pi_1}$ (góc ô ghi cạnh "M→M" …, không mũi tên nối), cột $r_{\pi_1}$, cột tổng hàng, "thứ tự (M; N)"; Q xám, không cạnh vào |
+| `L03-3-05` | `neumann-steps-deck.svg` | không | chuỗi Neumann: thưởng kỳ vọng từng bước nhân $\gamma^k$ |
+| `L03-3-06` | `contraction-bars-deck.svg` | không | trung bình theo hàng không tăng chuẩn cực đại |
+| `L03-3-07` | `gamma1-two-policies-deck.svg` | không | $\gamma=1$: luôn chậm không tới Q (vô nghiệm), luôn nhanh mọi lượt tới Q, $v=(-6;-10)$ |
+| `L03-4-01` | `gauss-augmented-deck.svg` | `-base`, `-l1`, `-l2` | ma trận mở rộng của hệ $\pi_1$: khử ẩn, thế ngược |
 | `L03-4-04` | `matrix-graph-pinh.svg` | `-base`, `-l1` hàng M, `-l2` hàng N | ba cạnh của luôn nhanh thành hàng của $P$ và ô của $r$; cạnh N → Q chỉ tới $r$, nhãn "không cột Q"; lớp đồng bộ hai hàng bảng vết `LẬP-HỆ` |
+| `L03-4-06` | `q-vs-v-bars-deck.svg` | không | cột $q$ bốn cặp so với vạch $v$; được hay mất khi đổi hành động đầu (vòng chấm deck 2, chờ vẽ) |
+| `L03-4-08` | `gauss-cost-staircase-deck.svg` | không | bậc thang chi phí khử Gauss, $\approx\tfrac23n^3$ |
+| `L03-4-09` | `gauss-uniform-deck.svg` | `-base`, `-l1`, `-l2` | ma trận mở rộng của hệ chọn đều: khử ẩn, thế ngược, ô "?" (vòng chấm deck 2, chờ vẽ) |
 | `L03-4-10` | `gridworld-5x5-slide.svg` | không | lưới $5\times5$: +10 ở A, +5 ở B, −1 khi ra biên, mũi tên A → A′, B → B′ |
 | `L03-5-02` | `gamma0-values-deck.svg` | `-base`, `-l1` hai mũi tên "hơn", `-l2` vạch "cao nhất" | ba cột mỗi nhóm Mát, Nóng ($\pi_{\mathrm{ch}}$, $\pi_{\mathrm{nh}}$, $\pi_1$), cột $-10$ gãy trục; $\pi_2$ chỉ ở dòng tính |
+| `L03-5-03` | `order-quadrants-gamma0.svg` | `-base`, `-l1` | thứ tự bộ phận trên mặt phẳng giá trị ở $\gamma=0$ |
 | `L03-5-05` | `value-plane-gamma0.svg` | `-base`, `-l1` hai vạch và sao rỗng $v_*$, `-l2` góc dưới–trái tô nhạt, "π₁ tối ưu" | mặt phẳng giá trị ở $\gamma=0$: bốn chính sách tất định, miền chính sách ngẫu nhiên, $v_*$ là giao hai vạch cao nhất |
 | `L03-6-01` | `policy-square-deck.svg` | không | hình vuông chính sách, bốn góc tất định có giá trị, tâm chọn đều; nhãn "mỗi điểm", "một chính sách" |
 | `L03-6-02` | `backup-mean-max-deck.svg` | không | trung bình theo $\pi$ và cực đại theo $a$ từ Mát tại $v=(3{,}5;2{,}5)$; chấm hành động 2,75 / 3,5; lá 2,75; 3,75; 3,25; nhãn "lá: r + γv(s′)"; cây phải ghi "= 3,5" |
+| `L03-6-06` | `loss-per-step-deck.svg` | không | các số hạng $\gamma^k(P^ku)(\mathrm M)\ge0$ của $v-v_{\pi'}$ cho chọn đều |
 | `L03-6-08` | `policy-square-certified.svg` | không | cùng trục `policy-square-deck.svg`: chứng nhận phủ cả hình vuông, $\pi_1$ đánh dấu sao, tâm "chọn đều", mũi tên "≤ $\pi_1$" |
 | `L03-6-09` | `bellman-max-kink.svg` | không | vế phải của phương trình tối ưu tại Mát là cực đại của hai đường thẳng (gãy tại 6,5), cắt $y=x$ tại $3{,}5$ |
 | `L03-6-12` | `left-right-mdp-deck.svg` | không | MDP trái–phải của bài tổng hợp: gốc ở giữa, hai nút hai bên, không trạng thái kết thúc |
 | `L03-7-01` | `chapter-structure-summary.svg` | `-base`, `-l1` thẻ vai trò, `-l2`, `-l3`, `-l4` nhãn ba mũi tên, `-l5` ô nét đứt | cùng bốn khối với `L03-1-04`; mỗi mũi tên hai nhãn ≤ 5 âm tiết; ô nét đứt "chưa tìm được ứng viên" |
+| `L03-7-02` | `chapter-strip-deck.svg` | không | dải bốn khối đánh số 1–4 khớp các dòng ①–④ của `L03-7-02`, `L03-7-03`, `L03-7-04` (vòng chấm deck 2, chờ vẽ) |
 
-Không dùng trên deck (chỉ ở ghi chú bài giảng): `racing-values.svg`, `backup-optimal.svg`, `gridworld-5x5.svg`, `gridworld-5x5-deck.svg` và các bản ghi chú `chapter-structure.svg`, `racing-mdp.svg`, `return-split.svg`, `one-step-tree.svg`, `one-step-tree-slow.svg`, `backup-diagrams.svg`, `matrix-graph-pi1.svg`, `gamma0-values.svg`, `policy-square.svg`, `backup-mean-max.svg`, `left-right-mdp.svg`. Bảng $q_*$ ở `L03-6-08` và bảng vết khử ẩn ở `L03-4-01` là bảng HTML, không có tệp SVG. Các tệp `robot-p0*.svg` trong `img/lec-03/` thuộc deck cũ; bỏ ở G6 sau khi deck mới thay thế (không xóa ở bước này). Đề xuất sửa nhãn hình của vòng chấm 3 chưa vẽ (nhãn mũi tên 1 → 2, 3 → 4 ở `L03-1-04`; "chậm: quay lại Mát" ở `L03-1-06`; nhãn trục ở `L03-6-09`; chú thích màu tô ở `L03-6-08`; thừa số $\gamma$ ở `L03-2-01`) ghi ở `sb-xu-ly-vong3.md`, chờ G5.
+Không dùng trên deck (chỉ ở ghi chú bài giảng): `racing-values.svg`, `backup-optimal.svg`, `gridworld-5x5.svg`, `gridworld-5x5-deck.svg` và các bản ghi chú `chapter-structure.svg`, `racing-mdp.svg`, `return-split.svg`, `one-step-tree.svg`, `one-step-tree-slow.svg`, `backup-diagrams.svg`, `matrix-graph-pi1.svg`, `gamma0-values.svg`, `policy-square.svg`, `backup-mean-max.svg`, `left-right-mdp.svg`. Bảng $q_*$ ở `L03-6-08` và bảng vết khử ẩn ở `L03-4-01` là bảng HTML, không có tệp SVG. Các tệp `robot-p0*.svg` trong `img/lec-03/` thuộc deck cũ; bỏ ở G6 sau khi deck mới thay thế (không xóa ở bước này). Nhãn hình theo yêu cầu sửa của vòng chấm deck 1 (`scratchpad/lec03/hinh/yeu-cau-v1.md`, B1–B12) đã vẽ lại tại chỗ; chín hình mới A1–A9 ở các hàng trên.
+
+Vòng chấm deck 2: bốn hình mới A10–A13 ở các hàng trên và sửa nhãn tại chỗ B13–B28 (trong đó `two-histories` đổi $h_t$ thành $h_1$) theo `scratchpad/lec03/hinh/yeu-cau-v2.md`; chưa vẽ khi đồng bộ tệp này.
 
 ## 6. Số trang và thời lượng
 
@@ -1338,6 +1445,10 @@ Không dùng trên deck (chỉ ở ghi chú bài giảng): `racing-values.svg`, 
 18. **Thứ tự trang đổi ở vòng 1** (trình tự vấn đề → trực giác → ví dụ có số → phát biểu; NT-RL-14 bước 5): ví dụ ma trận của $\pi_1$ `L03-3-02` đứng trước định nghĩa `L03-3-03`; trang ý tưởng "giải hệ một lần" chuyển từ cuối mạch 3 về đầu mạch 4 (`L03-4-01`), ngay trước listing; ví dụ có số của phương trình tối ưu `L03-6-03` đứng trước định nghĩa chính sách tham lam và định lý (`L03-6-04` … `L03-6-07`). Số trang không đổi (69); mạch 3 còn 9 trang, mạch 4 có 11. Mã trang trong tệp này đã đánh lại theo thứ tự mới.
 19. **`NOTECOPY` theo luật (NT28; cổng L11):** câu hỏi trung tâm ở `L03-1-07`, `L03-7-02` (NT11 đòi chép đúng câu của ghi chú) và tên mạch "Thứ tự giữa các chính sách và giá trị tối ưu" ở `L03-1-04` (trùng tiêu đề `##`, NT-RL-18).
 20. **Vòng 2 (2026-12-24), sửa theo tám báo cáo chấm storyboard** (bảng xử lý `scratchpad/lec03/sb-xu-ly-vong2.md`): mạch 4 dựng lại quanh bảng vết khử ẩn ở `L03-4-01` (khử Gauss trên hệ của $\pi_1$ thay phép nghịch đảo $2\times2$ của Ví dụ 03.6; cùng số, lệch cách giải của ghi chú, câu hỏi cho tác giả T12) và hình đồ thị → ma trận ở `L03-4-04`; $\gamma<1$ lên mặt trang `L03-4-02`, `L03-4-07`, `L03-4-08`, `L03-3-05`; hệ của chọn đều giải có đường tính ở `L03-4-09` (đóng ô "?"); mỗi mạch dùng đích danh đầu ra của mạch trước ở câu nối vào (mục 2); bảy hình mới (mục 5). Số trang giữ 69: hai đề xuất thêm trang của mạch 2 (tách `L03-2-09`, trang vận dụng chọn đều ở Nóng) không làm, vì trang vận dụng trả lời trước câu hỏi `L03-4-09` và trùng Bài tập 03.1(a) (câu hỏi T2 của vòng 1); tên "sơ đồ cập nhật" chuyển về `L03-2-02` để `L03-2-09` còn một phần tử mới.
+
+21. **Vòng chấm deck 1 (2026-12-24)**, sửa theo bảy báo cáo chấm deck và báo cáo chính xác (bảng xử lý `scratchpad/lec03/deck-xu-ly-v1.md`): 52 trang đổi mặt trang (dòng "Vòng chấm deck 1" ở từng mục); vấn đề trung tâm `L03-1-07` chuyển về sau câu hỏi `L03-1-09` (mã giữ); bảng ứng dụng `L03-1-08` thành hình; chín hình mới (mục 5); mạch 4 giữ chạy tay trên luôn nhanh như Ví dụ 03.7 của ghi chú (đề xuất đổi sang chọn đều bị bác, P1). Số trang giữ 69.
+
+22. **Vòng chấm deck 2 (2026-12-24)**, sửa theo bảy báo cáo chấm deck vòng 2 và bốn mục được nhận của báo cáo chính xác v2 (bảng xử lý `scratchpad/lec03/deck-xu-ly-v2.md`): 39 trang đổi mặt trang, 1 trang chỉ đổi ghi chú diễn giả (dòng "Vòng chấm deck 2" ở từng mục). Mạch 7 dựng lại quanh dải bốn khối đánh số `chapter-strip-deck.svg`: số ①–④ ở `L03-7-02`, `L03-7-03`, `L03-7-04` khớp khối; câu tự kiểm tra `L03-7-05` gắn ví dụ đã có. `L03-7-07` bỏ tên bài sau (luật cố định dòng 38), giữ dòng nối của NT15. Bài tập 03.14 vẫn ở mạch 6 (đề xuất chuyển sang Tổng kết của báo cáo chính xác v2 không nhận, giữ quyết định vòng 1). Bốn hình mới (mục 5). Số trang giữ 69.
 
 ## 8. Điểm chưa chắc cho điều phối viên
 
