@@ -14,7 +14,7 @@ Bảng dưới xếp mỗi bài vào mạch trang chiếu cung cấp kiến th�
 | 2. Đánh giá chính sách lặp | [Mở phần](lecture-04-giai-mdp-bang-quy-hoach-dong.html#/2/1) | 04.7, 04.8, 04.10; ghi chú: 04.1, 04.2 |
 | 3. Cập nhật tại chỗ và thứ tự quét | [Mở phần](lecture-04-giai-mdp-bang-quy-hoach-dong.html#/3/1) | ghi chú: 04.3 |
 | 4. Lặp chính sách | [Mở phần](lecture-04-giai-mdp-bang-quy-hoach-dong.html#/4/1) | 04.11, 04.12, 04.13; ghi chú: 04.4 |
-| 5. Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ | [Mở phần](lecture-04-giai-mdp-bang-quy-hoach-dong.html#/5/1) | 04.9, 04.14, 04.15; ghi chú: 04.5, 04.6 |
+| 5. Lặp giá trị và các biến thể | [Mở phần](lecture-04-giai-mdp-bang-quy-hoach-dong.html#/5/1) | 04.9, 04.14, 04.15; ghi chú: 04.5, 04.6 |
 | 6. Tổng kết | [Mở phần](lecture-04-giai-mdp-bang-quy-hoach-dong.html#/6/1) | — |
 
 ## Hướng dẫn và ký hiệu
