@@ -2467,10 +2467,79 @@ Xe đua: $\pi_1$ tối ưu với mọi $\gamma<1$, và $q_*=q_{\pi_1}$ khi $\gam
 
 Kết luận: **chấp nhận**; đã chuyển cho người lập kế hoạch.
 
-**Outline** (bàn giao 07:05): 681 dòng, đủ 8 mục.
+**Outline** (bàn giao 06:59): 681 dòng, đủ 8 mục.
 - Kế hoạch: 7 mạch, 69 trang.
 - Ghi chú: hiện có 18 549 từ `prose`; mục tiêu ≈ 12 600 từ cho phần chính và ≈ 1 950 từ cho Đọc thêm. Bỏ khoảng 7 700 từ trùng với Bài 02.
 - Thêm phần tối ưu, lấy từ Sutton–Barto §3.6.
 - Bổ đề 03.2 giữ nguyên các mục (a)–(d), vì có 90 chỗ ở Bài 04–11 dẫn tới nó.
 
 Điều phối viên chấp nhận mọi KN của rủi ro 1–19; phần chốt ghi ở cuối outline. Kết luận: **chấp nhận**. Commit G1.
+
+**Số liệu** (bàn giao 07:10): mọi con số của dàn ý đều khớp khi tính lại bằng `Fraction`. Có bốn điểm về cách viết: 0,673 thay 0,675; $6{,}7\cdot10^8$ thay $10^9$; ba chính sách suy biến khi $\gamma=1$; viết "miền" thay "đoạn". Bốn điểm này đã ghi vào bản giao việc cho người viết ghi chú. Kết luận: **chấp nhận**.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 07:02 | số liệu | general-purpose | opus | high | `scratchpad/lec03/so-lieu/` |
+| 07:11 | người viết ghi chú | general-purpose | opus | high | `materials/lec-03/lecture-note.md` |
+| 07:11 | người vẽ hình | general-purpose | opus | high | `img/lec-03/*.svg` |
+
+**Hình** (bàn giao 07:14): 15 tệp trong `img/lec-03/`, cỡ chữ ≥ 16 px. Điều phối viên đã xem ảnh tổng hợp của 8 hình mới và tính lại các số trên hình:
+- `policy-square`: bốn góc, điểm chọn đều (1,41; −4,94);
+- `matrix-graph-pi1`: $P_{\pi_1}$, $r_{\pi_1}$;
+- `gamma0-values`: giá trị khi $\gamma=0$;
+- `one-step-tree`: 3,5 và 2,5.
+
+Mọi số đều khớp. Hai hình ngoài dàn ý (`one-step-tree-slow`, `backup-mean-max`) được giữ. Các tệp `robot-*` cũ để G6 quyết. Kết luận: **chấp nhận**.
+
+**Ghi chú v1** (bàn giao 07:28): 1 351 dòng. Phần chính 12 376 từ, Đọc thêm 1 095 từ, mã 294 từ. GC-RL-4 đạt.
+- note_checks còn báo hai mục, đều chấp nhận:
+  - GC28: các cụm danh từ thuật ngữ lặp lại;
+  - GC25: 11 trích dẫn, thuộc các loại được phép.
+- Người viết lệch dàn ý ở bốn chỗ, đều chấp nhận:
+  - đường dẫn hình viết `img/lec-03/`;
+  - Đọc thêm đặt trước tài liệu tham khảo, theo mẫu Bài 02;
+  - không dùng `\tA` trong ghi chú;
+  - viết $6{,}7\cdot10^8$.
+- Số thứ tự bài tập củng cố không liền: chuyển cho vai mạch–liên kết xét.
+
+Đóng băng ghi chú tại `frozen/lecture-note-v1.md`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 07:30 | sinh-vien, chuyen-gia, do-chinh-xac, phe-binh, mach-lien-ket (5 tác tử) | general-purpose | opus | high | `scratchpad/lec03/ra/<vai>.md` |
+
+**Năm báo cáo rà** (bàn giao 07:36–07:42). Tổng số phát hiện, theo mức độ:
+
+| Vai | Nghiêm trọng | Trung bình | Nhẹ |
+|---|---|---|---|
+| phe-binh | 3 | 11 | 17 |
+| mach-lien-ket | 2 | 7 | 13 |
+| chuyen-gia | 1 | 4 | 10 |
+| do-chinh-xac | 1 | 2 | 13 |
+| sinh-vien | 2 | 4 + 3 viewer | 15 + 2 viewer |
+
+Không có phát hiện nào ở mức chặn bàn giao. Điều phối viên kiểm lại trên bản đóng băng các dòng 134, 500, 555, 712, 759, 810, 843, 908 và 1153; cả chín phát hiện đều đúng.
+
+Quyết định: **chấp nhận** mọi phát hiện nội dung ở mức nghiêm trọng và trung bình (25 mục, ghi trong `scratchpad/lec03/quyet-dinh-ra-v1.md`). Có hai phát hiện về viewer được **chuyển sang đề xuất cho tác giả**, không sửa trong ghi chú:
+- hình rộng tối thiểu 900 px và cuộn ngang: đây là lựa chọn có chủ ý của học phần, đặt từ commit adb055e;
+- số phương trình đè lên công thức ở bề rộng 390 px: đây là lỗi của viewer.
+
+Người viết ghi chú (cùng tác tử, tiếp tục bằng SendMessage) nhận vai biên tập lúc 07:45.
+
+**Điều phối viên đo lỗi số hiệu phương trình đè lên công thức** (`.tag` chồng `.base`). Kết quả ở hai bề rộng:
+
+| Bài | 390 px | 1280 px |
+|---|---|---|
+| 01 | 5/5 | 0 |
+| 02 | 7/9 | 1 |
+| 03 | 9/11 | 1 |
+
+Lỗi xuất hiện ở cả ba bài, nên nguyên nhân nằm ở viewer chung chứ không ở ghi chú Bài 03. Việc sửa CSS cho toàn học phần ghi thành đề xuất trong de-xuat-tac-gia ở G6. Trường hợp đè ở 1280 px của Bài 03 được kiểm lại ở lần kiểm cuối.
+
+**Ghi chú v2** (07:58).
+- Lượt kiểm lại `do-chinh-xac`: cả 25 mục sửa đúng; 3 lỗi nhẹ mới, người biên tập đã sửa.
+- Điều phối viên đọc ba dòng đã sửa (542, 983, 1286).
+- Viewer ở 1280 px và 390 px: 0 `.katex-error`, 0 lỗi trang, 0 request lỗi, tải đủ 13/13 hình, không tràn ngang.
+- Độ dài: phần chính 11 663, Đọc thêm 1 049, mã 353.
+- Ý robot $q_*$ chuyển sang G3 (`chuyen-g3.md`).
+- Kết luận: **chấp nhận**. Commit G2.
