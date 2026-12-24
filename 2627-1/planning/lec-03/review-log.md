@@ -2442,3 +2442,35 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 **Đề nghị sửa ghi chú (chờ người dùng quyết định; không sửa `materials/` trong đợt này).** Không có.
 
 **Quyết định của điều phối viên:** **chấp nhận** deck và các tệp kế hoạch; mọi phát hiện `nghiêm trọng` và `trung bình` của bảng 2026-11-13 và của lượt kiểm lại đã xử lý; phát hiện không sửa có lý do ghi ở bảng xử lý.
+
+---
+
+# Dựng lại Bài 03 (2026-12-24, quy trình `planning/quy-trinh-dung-bai.md`, NT-RL-17)
+
+Bài 03 chạy tự động hoàn toàn. Điều phối viên chốt mọi câu hỏi. Ranh giới với Bài 02 đã chốt: các khái niệm MDP hữu hạn, lợi tức, $v_\pi$, $q_\pi$ đã có ở Bài 02, nên Bài 03 chỉ nhắc lại rồi đi vào phương trình Bellman. Ví dụ chung là xe đua ba trạng thái (Ví dụ 02.1, CS188).
+
+## G1: kế hoạch và phân tích nguồn
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 06:45 | người lập kế hoạch | general-purpose | opus | high | `planning/lec-03/outline.md` |
+| 06:45 | người phân tích nguồn | general-purpose | opus | high | `scratchpad/lec03/phan-tich-nguon.md` |
+
+**Phân tích nguồn** (bàn giao 06:50): Bài 03 dùng các trang pptx 28, 30–35, 41–48, 50, 54–58. Ba lỗi của nguồn:
+- trang 47: ma trận sai hàng cuối;
+- trang 44: chứng minh nhảy bước;
+- trang 55: thiếu số, giá trị đúng là (0; −6).
+
+Phương trình Bellman tối ưu không có trong pptx, chỉ có ở PDF Bài 04 cũ.
+
+Xe đua: $\pi_1$ tối ưu với mọi $\gamma<1$, và $q_*=q_{\pi_1}$ khi $\gamma=\tfrac12$.
+
+Kết luận: **chấp nhận**; đã chuyển cho người lập kế hoạch.
+
+**Outline** (bàn giao 07:05): 681 dòng, đủ 8 mục.
+- Kế hoạch: 7 mạch, 69 trang.
+- Ghi chú: hiện có 18 549 từ `prose`; mục tiêu ≈ 12 600 từ cho phần chính và ≈ 1 950 từ cho Đọc thêm. Bỏ khoảng 7 700 từ trùng với Bài 02.
+- Thêm phần tối ưu, lấy từ Sutton–Barto §3.6.
+- Bổ đề 03.2 giữ nguyên các mục (a)–(d), vì có 90 chỗ ở Bài 04–11 dẫn tới nó.
+
+Điều phối viên chấp nhận mọi KN của rủi ro 1–19; phần chốt ghi ở cuối outline. Kết luận: **chấp nhận**. Commit G1.
