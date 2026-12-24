@@ -6,7 +6,7 @@ Tệp gồm tám bài, Bài tập 03.7–03.14, đánh số tiếp theo sáu bà
 - tính toán hoặc chứng minh: 03.9–03.13;
 - vận dụng vào bài toán Học tăng cường: 03.14.
 
-Bảng dưới xếp mỗi bài vào mạch trang chiếu cung cấp kiến thức cuối cùng mà bài cần; Bài tập 03.14 là bài tập tổng hợp nên xếp vào mạch Tổng kết. Bài của ghi chú đứng sau chữ "ghi chú".
+Bảng dưới xếp mỗi bài vào mạch trang chiếu cung cấp kiến thức cuối cùng mà bài cần. Đề của Bài tập 03.8, 03.11 và 03.14 có trên trang chiếu; Bài tập 03.14 là bài tập tổng hợp, có lời giải trên trang chiếu ở cuối mạch 6. Bài của ghi chú đứng sau chữ "ghi chú".
 
 | Mạch | Mở phần | Bài tập |
 | --- | --- | --- |
@@ -15,8 +15,8 @@ Bảng dưới xếp mỗi bài vào mạch trang chiếu cung cấp kiến th�
 | 3. Dạng ma trận và nghiệm duy nhất | [Mở phần](lecture-03-qua-trinh-quyet-dinh-markov.html#/3/1) | ghi chú: 03.2 |
 | 4. Đánh giá chính sách bằng giải hệ | [Mở phần](lecture-03-qua-trinh-quyet-dinh-markov.html#/4/1) | 03.11; ghi chú: 03.3 |
 | 5. Thứ tự giữa các chính sách và giá trị tối ưu | [Mở phần](lecture-03-qua-trinh-quyet-dinh-markov.html#/5/1) | ghi chú: 03.4 |
-| 6. Phương trình Bellman tối ưu | [Mở phần](lecture-03-qua-trinh-quyet-dinh-markov.html#/6/1) | 03.8, 03.12, 03.13; ghi chú: 03.5, 03.6 |
-| 7. Tổng kết | [Mở phần](lecture-03-qua-trinh-quyet-dinh-markov.html#/7/1) | 03.14 |
+| 6. Phương trình Bellman tối ưu | [Mở phần](lecture-03-qua-trinh-quyet-dinh-markov.html#/6/1) | 03.8, 03.12, 03.13, 03.14; ghi chú: 03.5, 03.6 |
+| 7. Tổng kết | [Mở phần](lecture-03-qua-trinh-quyet-dinh-markov.html#/7/1) | — |
 
 ## Hướng dẫn và ký hiệu
 
@@ -147,7 +147,7 @@ và câu (a) cho $\tfrac12\cdot\tfrac{29}{17}+\tfrac12\cdot\tfrac{19}{17}=\tfrac
 
 ### Bài tập 03.8. Giá trị tối ưu và chính sách tối ưu viết qua nhau
 
-**Mức độ:** nhận biết; mục tiêu học tập 5 và 6; mạch 6.
+**Mức độ:** nhận biết; mục tiêu học tập 5 và 6; mạch 6. Trùng trang chiếu [Bài tập 03.8: giá trị tối ưu và chính sách tối ưu viết qua nhau](lecture-03-qua-trinh-quyet-dinh-markov.html#/6/12).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 3.25, 3.26, 3.27 và 3.28, §3.6, trang 67.
 
@@ -319,7 +319,7 @@ Cả bốn số bằng giá trị đã cho, nên $q_{\pi_{\mathrm{deu}}}$ thỏa
 
 ### Bài tập 03.11. Kiểm phương trình Bellman trên lưới 5×5
 
-**Mức độ:** tính toán; mục tiêu học tập 1 và 3; mạch 4.
+**Mức độ:** tính toán; mục tiêu học tập 1 và 3; mạch 4. Trùng trang chiếu [Bài tập 03.11: phương trình Bellman trên lưới 5×5](lecture-03-qua-trinh-quyet-dinh-markov.html#/4/11).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 3.14, §3.5, trang 60; dữ kiện của Ví dụ 3.5 và Hình 3.2, trang 60; câu (b), (c) do học phần thêm.
 
@@ -530,7 +530,7 @@ Vế trái là phần thưởng kỳ vọng của một lần tìm khi pin thấ
 
 ### Bài tập 03.14. Chính sách tối ưu đổi theo hệ số chiết khấu
 
-**Mức độ:** vận dụng; mục tiêu học tập 3, 5 và 6; mạch 7.
+**Mức độ:** vận dụng; mục tiêu học tập 3, 5 và 6; mạch 6. Trùng trang chiếu [Bài tập 03.14: chính sách tối ưu đổi theo hệ số chiết khấu](lecture-03-qua-trinh-quyet-dinh-markov.html#/6/13), [lời giải](lecture-03-qua-trinh-quyet-dinh-markov.html#/6/14).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 3.22, §3.6, trang 66.
 
