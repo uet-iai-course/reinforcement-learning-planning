@@ -18,7 +18,7 @@ Sau chương này, người học có thể:
 Số hiệu `01.k`, …, `10.k` chỉ khối trong ghi chú Bài 01–10; `11.k` chỉ ghi chú này. Công thức đánh số theo mục, như (2.1) là công thức thứ nhất của Mục 2.
 
 - **Mô hình, lập kế hoạch, thăm dò** (Định nghĩa 01.18, 01.26). Mô hình cho dự báo $(\widehat S_{t+1},\widehat R_{t+1})$ hoặc phân phối của chúng khi biết trạng thái và hành động; lập kế hoạch là dùng mô hình để chọn hành động bằng cách xét trước diễn biến tương lai. Khi chọn lặp lại trong tập hữu hạn hành động, $N(a)$ là số lần đã chọn $a$, $\bar r(a)$ là trung bình mẫu phần thưởng của $a$; thăm dò là chọn hành động không tham lam theo $\bar r$.
-- **MDP hữu hạn, động lực, giá trị** (Định nghĩa 03.4, 03.7, 03.9, 03.13; Mệnh đề 03.6, 03.22, 03.23; Bổ đề 03.20; Định lý 03.21, 03.28). $p(s',r\mid s,a)$ cho $p(s'\mid s,a)$, $r(s,a)$; $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ và $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$. Với chính sách Markov dừng, phần tương lai khi biết lịch sử tới $S_t=s$ có cùng phân phối với quá trình xuất phát tại $s$; với $0\le\gamma<1$, $v_\pi$ là nghiệm duy nhất của phương trình Bellman kỳ vọng.
+- **MDP hữu hạn, động lực, giá trị** (Định nghĩa 02.7, 02.8, 02.9, 02.12; Mệnh đề 03.3, 03.4; Bổ đề 03.2; Định lý 03.5, 03.10). $p(s',r\mid s,a)$ cho $p(s'\mid s,a)$, $r(s,a)$; $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ và $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$. Với chính sách Markov dừng, phần tương lai khi biết lịch sử tới $S_t=s$ có cùng phân phối với quá trình xuất phát tại $s$; với $0\le\gamma<1$, $v_\pi$ là nghiệm duy nhất của phương trình Bellman kỳ vọng.
 - **Toán tử Bellman và ánh xạ co** (Định nghĩa 04.1, 04.22; Bổ đề 04.23; Mệnh đề 04.4, 04.24; Định lý 04.5, 04.25). $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$ trên tập chỉ số hữu hạn. Ánh xạ co hệ số $\beta<1$ theo chuẩn vô cùng có điểm bất động duy nhất $\bar V$ và $\lVert V_k-\bar V\rVert_\infty\le\beta^k\lVert V_0-\bar V\rVert_\infty$. Toán tử Bellman tối ưu là $(T_*V)(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[r+\gamma V(s')]$, một ánh xạ co hệ số $\gamma$; $v_*$ là điểm bất động duy nhất của nó, $v_*(s)=\max_aq_*(s,a)$ và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma\max_{a'}q_*(s',a')]$; chính sách tham lam theo $v_*$ tối ưu trên mọi chính sách, kể cả phụ thuộc lịch sử.
 - **Cải thiện chính sách** (Định lý 04.13). Nếu $\pi$ Markov dừng có giá trị chính xác và $\pi'$ Markov dừng xác định thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$, thì $v_{\pi'}\ge v_\pi$, nghiêm ngặt tại $s$ khi điều kiện nghiêm ngặt tại $s$.
 - **Lặp giá trị** (Thuật toán 04.28, 04.31; Định lý 04.32). Lặp giá trị cần mô hình phân phối đã biết; bản bất đồng bộ hội tụ về $v_*$ với lịch tùy ý khi mỗi trạng thái được cập nhật vô hạn lần.
@@ -625,7 +625,7 @@ Một cách trực quan, tác tử thử từng hành động tại $\mathrm F$ 
 ::: example Ví dụ 11.12 (Rollout tại $\mathrm F$ với chính sách ngẫu nhiên đều)
 **Dữ kiện.** Mê cung hai phòng (trượt $0{,}2$, phần thưởng $+1$ khi vào $\mathrm Z$, $\gamma=0{,}9$); $\pi_0(a\mid s)=1/4$. Phần ước lượng dùng $m=2$ mô phỏng cho mỗi hành động, không cắt ($D=\infty$): với $\pi_0$ ngẫu nhiên đều, lượt kết thúc với xác suất $1$.
 
-**Giá trị của $\pi_0$.** Giải hệ đánh giá chính sách bảy phương trình (Định lý 03.28). Mỗi phương trình có dạng $v_{\pi_0}(s)=\tfrac14\sum_aq_{\pi_0}(s,a)$, với $q_{\pi_0}(s,a)$ tính như ở bước sau; chẳng hạn tại $\mathrm F$, với $v$ viết tắt $v_{\pi_0}$,
+**Giá trị của $\pi_0$.** Giải hệ đánh giá chính sách bảy phương trình (Định lý 03.10). Mỗi phương trình có dạng $v_{\pi_0}(s)=\tfrac14\sum_aq_{\pi_0}(s,a)$, với $q_{\pi_0}(s,a)$ tính như ở bước sau; chẳng hạn tại $\mathrm F$, với $v$ viết tắt $v_{\pi_0}$,
 $$\begin{aligned}v(\mathrm F)&=\tfrac14\bigl[0{,}72\,v(\mathrm K)+0{,}9\,v(\mathrm F)\\&\quad+0{,}72\,v(\mathrm B)+0{,}72\,v(\mathrm E)\\&\quad+3\cdot0{,}18\,v(\mathrm F)\bigr].\end{aligned}$$
 Nghiệm là
 
@@ -633,7 +633,7 @@ Nghiệm là
 |---|---:|---:|---:|---:|---:|---:|---:|
 | $v_{\pi_0}(s)$ | $0{,}0890$ | $0{,}1137$ | $0{,}4270$ | $0{,}6019$ | $0{,}1137$ | $0{,}2016$ | $0{,}4893$ |
 
-**Giá trị hành động tại $\mathrm F$.** Theo Mệnh đề 03.22, $q_{\pi_0}(\mathrm F,a)=0{,}72\,v_{\pi_0}(s_a)+0{,}18\,v_{\pi_0}(\mathrm F)$, $s_a$ là ô $a$ dẫn tới:
+**Giá trị hành động tại $\mathrm F$.** Theo Mệnh đề 03.3, $q_{\pi_0}(\mathrm F,a)=0{,}72\,v_{\pi_0}(s_a)+0{,}18\,v_{\pi_0}(\mathrm F)$, $s_a$ là ô $a$ dẫn tới:
 
 - $\rightarrow$: $0{,}72\cdot0{,}489270+0{,}18\cdot0{,}201554=0{,}3886$;
 - $\downarrow$, đụng biên: $0{,}9\cdot0{,}201554=0{,}1814$;
@@ -697,7 +697,7 @@ Thuật toán rollout là lập kế hoạch tại thời điểm quyết địn
 ::: proof
 **Bước 1 (điều kiện của Định lý 04.13).** Với mọi $s$, vì $\pi_{\mathrm{ro}}(s)$ đạt cực đại và cực đại không nhỏ hơn trung bình có trọng số,
 $$\begin{aligned}&q_{\pi_0}(s,\pi_{\mathrm{ro}}(s))\\&\quad=\max_aq_{\pi_0}(s,a)\\&\quad\ge\textstyle\sum_a\pi_0(a\mid s)q_{\pi_0}(s,a)\\&\quad=v_{\pi_0}(s).\end{aligned}$$
-Đẳng thức cuối là liên hệ giữa $v_{\pi_0}$ và $q_{\pi_0}$ của chính sách Markov dừng (Mệnh đề 03.23).
+Đẳng thức cuối là liên hệ giữa $v_{\pi_0}$ và $q_{\pi_0}$ của chính sách Markov dừng (Mệnh đề 03.4).
 
 **Bước 2 (Định lý 04.13).** Với $\pi_0$ Markov dừng có giá trị chính xác và $\pi_{\mathrm{ro}}$ Markov dừng xác định thỏa Bước 1, Định lý 04.13(a) cho $v_{\pi_{\mathrm{ro}}}\ge v_{\pi_0}$, và 04.13(b) cho bất đẳng thức nghiêm ngặt tại $s$ khi Bước 1 nghiêm ngặt tại $s$. $\square$
 :::
@@ -714,7 +714,7 @@ Thực hiện rollout ở mọi trạng thái gặp trên đường là thực h
 |---|---:|---:|---:|---:|---:|---:|---:|
 | $v_{\pi_0}(s)$ | $0{,}0890$ | $0{,}1137$ | $0{,}4270$ | $0{,}6019$ | $0{,}1137$ | $0{,}2016$ | $0{,}4893$ |
 
-**Quy tắc.** Theo Mệnh đề 03.22, $q_{\pi_0}(s,a)=0{,}72\,v_{\pi_0}(s_a)+0{,}18\,v_{\pi_0}(s)$ khi $a$ dẫn tới ô $s_a\ne\mathrm Z$; $q_{\pi_0}(s,a)=0{,}8+0{,}18\,v_{\pi_0}(s)$ khi $a$ dẫn vào $\mathrm Z$; $q_{\pi_0}(s,a)=0{,}9\,v_{\pi_0}(s)$ khi $a$ đụng tường hoặc biên. Chẳng hạn $q_{\pi_0}(\mathrm A,\downarrow)=0{,}72\cdot0{,}1137+0{,}18\cdot0{,}0890=0{,}0979$.
+**Quy tắc.** Theo Mệnh đề 03.3, $q_{\pi_0}(s,a)=0{,}72\,v_{\pi_0}(s_a)+0{,}18\,v_{\pi_0}(s)$ khi $a$ dẫn tới ô $s_a\ne\mathrm Z$; $q_{\pi_0}(s,a)=0{,}8+0{,}18\,v_{\pi_0}(s)$ khi $a$ dẫn vào $\mathrm Z$; $q_{\pi_0}(s,a)=0{,}9\,v_{\pi_0}(s)$ khi $a$ đụng tường hoặc biên. Chẳng hạn $q_{\pi_0}(\mathrm A,\downarrow)=0{,}72\cdot0{,}1137+0{,}18\cdot0{,}0890=0{,}0979$.
 
 **Tham lam theo $q_{\pi_0}$.** Tại từng ô:
 
@@ -943,7 +943,7 @@ $$\begin{aligned}0\le v_\pi(s)-v^D_\pi(s)&\le\gamma^D,\\0\le v_*(s)-v^D_*(s)&\le
 
 **Phần (b), bước 1 (hiệu của hai giá trị).** Với $\pi$ Markov dừng, hiệu hai lợi tức là phần thưởng từ bước $D$, chỉ có khi $D<T$:
 $$\begin{aligned}&v_\pi(s)-v^D_\pi(s)\\&\quad=\mathbb E_\pi\Bigl[\mathbb 1\{D<T\}\\&\qquad\times\textstyle\sum_{t\ge D}\gamma^tR_{t+1}\Bigm|S_0=s\Bigr]\\&\quad=\gamma^D\,\mathbb E_\pi\bigl[\mathbb 1\{D<T\}\,v_\pi(S_D)\\&\qquad\bigm|S_0=s\bigr].\end{aligned}$$
-Đẳng thức thứ hai dùng Bổ đề 03.20.
+Đẳng thức thứ hai dùng Bổ đề 03.2.
 
 **Bước 2 (chặn hai phía cho $\pi$).** Vì lợi tức nằm trong $[0,1]$, $0\le v_\pi(S_D)\le1$, nên vế phải của Bước 1 nằm trong $[0,\gamma^D]$.
 
@@ -1000,7 +1000,7 @@ $$\begin{aligned}&\min_{u_0,\dots,u_{h-1}\in\mathbb R}J(u_{0:h-1}),\\&J=\sum_{t=
 trong đó các trạng thái được thế bằng $x_{t+1}=\hat f(x_t,u_t)$ từ $x_0$. Cách viết $J$ chỉ theo chuỗi hành động, với trạng thái tính bằng mô hình, gọi là **phép bắn** (shooting), hay phép bắn đơn (single shooting).
 :::
 
-Lời giải của (4.1) là một chuỗi hành động cho một trạng thái đầu, gọi là kế hoạch vòng hở (open-loop), khác một chính sách Markov dừng (Định nghĩa 03.13). Ví dụ 11.17 là (4.1) với $h=2$. Giải (4.1) bằng đạo hàm của $J$ theo chuỗi hành động là tối ưu kế hoạch dựa trên đạo hàm (gradient-based planning).
+Lời giải của (4.1) là một chuỗi hành động cho một trạng thái đầu, gọi là kế hoạch vòng hở (open-loop), khác một chính sách Markov dừng (Định nghĩa 02.12). Ví dụ 11.17 là (4.1) với $h=2$. Giải (4.1) bằng đạo hàm của $J$ theo chuỗi hành động là tối ưu kế hoạch dựa trên đạo hàm (gradient-based planning).
 
 <!-- note-topic-id: lec-11-topic-16 -->
 ### 4.2 Đạo hàm qua mô hình
@@ -1322,7 +1322,7 @@ Cho một tập tùy chọn và $\Omega(s)=\{\omega:s\in\mathcal I_\omega\}\ne\e
 - **Giá trị** của $\mu$ là $v_\mu(s)=\mathbb E_\mu[G_0\mid S_0=s]$, lợi tức tính trên các bước gốc; $q_\mu(s,\omega)$ là kỳ vọng đó khi tùy chọn đầu tiên là $\omega$.
 :::
 
-Chính sách mà $\mu$ sinh ra trên MDP gốc nói chung không Markov theo trạng thái: hành động tiếp theo phụ thuộc tùy chọn nào đang chạy (Sutton, Precup và Singh, 1999, tr. 187). Khi $\Omega(s)$ chỉ gồm hành động một bước, $v_\mu$ là $v_\pi$ của Định nghĩa 03.15.
+Chính sách mà $\mu$ sinh ra trên MDP gốc nói chung không Markov theo trạng thái: hành động tiếp theo phụ thuộc tùy chọn nào đang chạy (Sutton, Precup và Singh, 1999, tr. 187). Khi $\Omega(s)$ chỉ gồm hành động một bước, $v_\mu$ là $v_\pi$ của Định nghĩa 02.14.
 
 <!-- note-topic-id: lec-11-topic-21 -->
 ### 5.2 Mô hình tùy chọn và bán-MDP
@@ -1399,14 +1399,14 @@ $$G_0=\sum_{t=0}^{\tau-1}\gamma^tR_{t+1}+\gamma^\tau G_\tau.$$
 
 **Bước 2 (phần đầu).** Theo (5.1), kỳ vọng của tổng đầu khi biết $S_0=s$ và $\omega$ là $r(s,\omega)$.
 
-**Bước 3 (phần sau).** Phân hoạch theo các biến cố $\{\tau=k,S_k=s'\}$ với $k\ge1$, $s'\in\mathcal S^+$; trên biến cố đó, $G_\tau=G_k$. Vì $\pi_\omega$ Markov và $\beta_\omega$ chỉ phụ thuộc trạng thái, biến cố $\{\tau=k\}$ được xác định bởi lịch sử $H_k$ tới bước $k$ cùng các lần rút kết thúc tới bước $k$. Cố định một lịch sử như vậy với $\tau=k$ và $S_k=s'$. Từ bước $k$, tác tử rút tùy chọn mới theo $\mu(\cdot\mid s')$ và chạy tiếp, nên quy tắc chọn hành động từ bước $k$ chỉ phụ thuộc phần lịch sử bắt đầu từ $k$. Lập luận của Bổ đề 03.20 chỉ dùng tính Markov của động lực, nên lập luận đó, áp tại thời điểm cố định $k$, cho phần tương lai từ bước $k$ cùng phân phối với quá trình theo $\mu$ xuất phát tại $s'$. Do đó $\mathbb E[G_k\mid\tau=k,H_k,S_k=s']=v_\mu(s')$; lấy kỳ vọng theo các lịch sử được $\mathbb E[G_\tau\mid\tau=k,S_k=s']=v_\mu(s')$, và
+**Bước 3 (phần sau).** Phân hoạch theo các biến cố $\{\tau=k,S_k=s'\}$ với $k\ge1$, $s'\in\mathcal S^+$; trên biến cố đó, $G_\tau=G_k$. Vì $\pi_\omega$ Markov và $\beta_\omega$ chỉ phụ thuộc trạng thái, biến cố $\{\tau=k\}$ được xác định bởi lịch sử $H_k$ tới bước $k$ cùng các lần rút kết thúc tới bước $k$. Cố định một lịch sử như vậy với $\tau=k$ và $S_k=s'$. Từ bước $k$, tác tử rút tùy chọn mới theo $\mu(\cdot\mid s')$ và chạy tiếp, nên quy tắc chọn hành động từ bước $k$ chỉ phụ thuộc phần lịch sử bắt đầu từ $k$. Lập luận của Bổ đề 03.2 chỉ dùng tính Markov của động lực, nên lập luận đó, áp tại thời điểm cố định $k$, cho phần tương lai từ bước $k$ cùng phân phối với quá trình theo $\mu$ xuất phát tại $s'$. Do đó $\mathbb E[G_k\mid\tau=k,H_k,S_k=s']=v_\mu(s')$; lấy kỳ vọng theo các lịch sử được $\mathbb E[G_\tau\mid\tau=k,S_k=s']=v_\mu(s')$, và
 $$\begin{aligned}&\mathbb E[\gamma^\tau G_\tau\mid S_0=s,\omega]\\&\ =\sum_{k\ge1}\sum_{s'}\gamma^k\\&\quad\times\Pr\{\tau=k,S_k=s'\}\,v_\mu(s')\\&\ =\sum_{s'}p(s'\mid s,\omega)\,v_\mu(s').\end{aligned}$$
 Đẳng thức sau là (5.1); đổi thứ tự tổng được phép vì $v_\mu$ bị chặn.
 
 **Bước 4 (gom theo $\mu$).** Tùy chọn đầu tiên được rút theo $\mu(\cdot\mid s)$, nên lấy trung bình của Bước 2 và Bước 3 theo $\mu(\omega\mid s)$ cho (5.2). $\square$
 :::
 
-Định lý mở rộng Định lý 03.21 từ hành động sang tùy chọn: số hạng trong ngoặc là $q_\mu(s,\omega)$, và chiết khấu nằm trong $p$, nên tùy chọn dài ngắn khác nhau được so trên cùng thang thời gian gốc. Khi $\Omega(s)$ chỉ gồm hành động một bước, (5.2) là phương trình Bellman kỳ vọng của Định lý 03.21, với $\gamma$ nằm trong $p$.
+Định lý mở rộng Định lý 03.5 từ hành động sang tùy chọn: số hạng trong ngoặc là $q_\mu(s,\omega)$, và chiết khấu nằm trong $p$, nên tùy chọn dài ngắn khác nhau được so trên cùng thang thời gian gốc. Khi $\Omega(s)$ chỉ gồm hành động một bước, (5.2) là phương trình Bellman kỳ vọng của Định lý 03.5, với $\gamma$ nằm trong $p$.
 
 Hai giả thiết của định lý có vai trò riêng, và mỗi giả thiết bị bỏ đều có phản ví dụ:
 
