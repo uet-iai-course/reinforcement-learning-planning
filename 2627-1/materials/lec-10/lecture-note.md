@@ -17,10 +17,10 @@ Sau chương này, người học có thể:
 
 Số hiệu `03.k`, …, `09.k` chỉ khối trong ghi chú Bài 03–09. Bài tập 10.13–10.17 và 10.22 thuộc tệp bài tập `exercises.md` của Bài 10.
 
-- **Tính Markov, giá trị hành động theo giá trị trạng thái** (Bổ đề 03.20, Mệnh đề 03.22, 03.23). Với chính sách Markov dừng $\pi$, khi biết lịch sử tới $S_t=s$ và $A_t=a$, phần tương lai của lượt chỉ phụ thuộc $(s,a)$, và lợi tức $G_t$ có kỳ vọng $q_\pi(s,a)$. Giá trị hành động và giá trị trạng thái liên hệ bởi
+- **Tính Markov, giá trị hành động theo giá trị trạng thái** (Bổ đề 03.2, Mệnh đề 03.3, 03.4). Với chính sách Markov dừng $\pi$, khi biết lịch sử tới $S_t=s$ và $A_t=a$, phần tương lai của lượt chỉ phụ thuộc $(s,a)$, và lợi tức $G_t$ có kỳ vọng $q_\pi(s,a)$. Giá trị hành động và giá trị trạng thái liên hệ bởi
   $$\begin{aligned}&q_\pi(s,a)=r(s,a)\\&\quad+\gamma\sum_{s'}P(s'\mid s,a)\,v_\pi(s'),\\&v_\pi(s)=\sum_a\pi(a\mid s)\,q_\pi(s,a),\end{aligned}$$
   trong đó $r(s,a)$ là phần thưởng kỳ vọng của một bước và $v_\pi=0$ tại trạng thái kết thúc.
-- **Dạng ma trận** (Định nghĩa 03.26, Định lý 03.28). Trên tập $\mathcal S=\{s_1,\dots,s_n\}$ các trạng thái chưa kết thúc, ma trận chuyển dưới $\pi$ là $(P_\pi)_{ss'}=\sum_a\pi(a\mid s)P(s'\mid s,a)$; mỗi hàng không âm và có tổng không quá $1$, phần còn thiếu là xác suất đi tới trạng thái kết thúc. Với $0\le\gamma<1$, ma trận $I-\gamma P_\pi$ khả nghịch và có khai triển $(I-\gamma P_\pi)^{-1}=\sum_{k\ge0}\gamma^kP_\pi^k$.
+- **Dạng ma trận** (Định nghĩa 03.8, Định lý 03.10). Trên tập $\mathcal S=\{s_1,\dots,s_n\}$ các trạng thái chưa kết thúc, ma trận chuyển dưới $\pi$ là $(P_\pi)_{ss'}=\sum_a\pi(a\mid s)P(s'\mid s,a)$; mỗi hàng không âm và có tổng không quá $1$, phần còn thiếu là xác suất đi tới trạng thái kết thúc. Với $0\le\gamma<1$, ma trận $I-\gamma P_\pi$ khả nghịch và có khai triển $(I-\gamma P_\pi)^{-1}=\sum_{k\ge0}\gamma^kP_\pi^k$.
 - **Cải thiện chính sách** (Định lý 04.13). Cho $\pi$ Markov dừng với giá trị chính xác $v_\pi$, và $\pi'$ Markov dừng xác định thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$. Khi đó (a) $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s$; (b) bất đẳng thức là nghiêm ngặt tại $s$ nếu điều kiện nghiêm ngặt tại $s$.
 - **Sai số TD và cập nhật bán gradient** (Định nghĩa 05.20, Mệnh đề 05.27, Bài tập 05.14; Định nghĩa 07.19, 07.21, Thuật toán 07.22). Sai số TD (temporal-difference error) của hàm giá trị $V$ là $\delta_t=R_{t+1}+\gamma V(S_{t+1})-V(S_t)$, với $V=0$ tại trạng thái kết thúc; khi $V=v_\pi$, $\mathbb E_\pi[\delta_t\mid S_t=s]=0$. Nếu $V$ giữ cố định trong cả lượt thì $G_t-V(S_t)=\sum_{k=t}^{T-1}\gamma^{k-t}\delta_k$. Với hàm giá trị tham số hóa $\hat v(s,w)$, cập nhật bán gradient (semi-gradient) $w\leftarrow w+\alpha\,\delta_t\nabla_w\hat v(S_t,w)$ coi mục tiêu $R_{t+1}+\gamma\hat v(S_{t+1},w)$ là hằng.
 - **Tỉ số lấy mẫu quan trọng** (importance sampling ratio; Định nghĩa 06.24). Với chính sách đích $\pi$ và chính sách hành vi thỏa điều kiện hỗ trợ (mọi hành động có xác suất dương dưới $\pi$ cũng có xác suất dương dưới chính sách hành vi), tỉ số một bước là thương của xác suất chọn $A_t$ dưới $\pi$ và dưới chính sách hành vi. Trong chương này, chính sách hành vi luôn là chính sách $\pi_{\mathrm{old}}$ đã sinh dữ liệu, và chữ $b$ dành cho đường cơ sở.
@@ -122,7 +122,7 @@ Ví dụ sau cho thấy hậu quả của phương sai lớn trên từng lượ
 ::: example Ví dụ 10.2 (Ba lượt REINFORCE trên hành lang ngắn)
 **Dữ kiện.** Hành lang ngắn đảo hành động (Sutton và Barto, 2018, Ví dụ 13.1): bốn ô $s_1$ (xuất phát), $s_2$, $s_3$, $s_4$ (đích, kết thúc lượt); phần thưởng $-1$ mỗi bước; $\gamma=1$. Hành động 1 là "sang phải", hành động 2 là "sang trái"; ở $s_2$ hai hành động bị đảo; sang trái tại $s_1$ thì đứng yên. Mọi ô có cùng đặc trưng $\phi(s,1)=(1;\,0)$, $\phi(s,2)=(0;\,1)$, nên chính sách softmax chọn hành động 1 với cùng xác suất $p=\pi_\theta(1\mid s)=\sigma(\theta_1-\theta_2)$ ở mọi ô, với hàm logistic $\sigma(x)=1/(1+e^{-x})$. Tại $\theta=(0;\,0)$: $p=\tfrac12$, $\psi_\theta(s,1)=(\tfrac12;\,-\tfrac12)$, $\psi_\theta(s,2)=(-\tfrac12;\,\tfrac12)$. Bước học $\alpha=0{,}1$.
 
-**Hàm mục tiêu.** Viết $v_i=v_\pi(s_i)$ với $i=1,2,3$; đích có giá trị $0$. Theo động lực của hành lang, tại $s_1$ hành động 1 tới $s_2$ và hành động 2 đứng yên; tại $s_2$ hành động 1 về $s_1$ và hành động 2 tới $s_3$; tại $s_3$ hành động 1 tới đích và hành động 2 về $s_2$. Với phần thưởng $-1$ và $\gamma=1$, Mệnh đề 03.22 và 03.23 cho hệ
+**Hàm mục tiêu.** Viết $v_i=v_\pi(s_i)$ với $i=1,2,3$; đích có giá trị $0$. Theo động lực của hành lang, tại $s_1$ hành động 1 tới $s_2$ và hành động 2 đứng yên; tại $s_2$ hành động 1 về $s_1$ và hành động 2 tới $s_3$; tại $s_3$ hành động 1 tới đích và hành động 2 về $s_2$. Với phần thưởng $-1$ và $\gamma=1$, Mệnh đề 03.3 và 03.4 cho hệ
 $$\begin{aligned}v_1&=-1+p\,v_2+(1-p)\,v_1,\\v_2&=-1+p\,v_1+(1-p)\,v_3,\\v_3&=-1+(1-p)\,v_2.\end{aligned}$$
 Ta khử từng ẩn.
 
@@ -298,7 +298,7 @@ Hai giả thiết đầu được dùng ở Bước 2, nơi phân phối có đi
 ::: example Ví dụ 10.4 (Đường cơ sở trên lượt năm bước của Ví dụ 10.2)
 **Dữ kiện.** Hành lang ngắn của Ví dụ 10.2: bốn ô $s_1,\dots,s_4$, phần thưởng $-1$ mỗi bước, $\gamma=1$, hai hành động bị đảo ở $s_2$; $p=\tfrac12$, $\psi_\theta(s,1)=(\tfrac12;\,-\tfrac12)$, $\psi_\theta(s,2)=(-\tfrac12;\,\tfrac12)$, $\nabla_\theta J=(2;\,-2)$. Lượt (c): hành động $1,1,1,2,1$, trạng thái $s_1,s_2,s_1,s_2,s_3$, lợi tức $G_t=-5,-4,-3,-2,-1$. Đường cơ sở là $b=v_\pi$ tại $p=\tfrac12$.
 
-**Giá trị trạng thái.** Với $p=\tfrac12$, Mệnh đề 03.22 và 03.23 cho hệ
+**Giá trị trạng thái.** Với $p=\tfrac12$, Mệnh đề 03.3 và 03.4 cho hệ
 $$\begin{aligned}v(s_1)&=-1+\tfrac12v(s_2)+\tfrac12v(s_1),\\v(s_2)&=-1+\tfrac12v(s_1)+\tfrac12v(s_3),\\v(s_3)&=-1+\tfrac12v(s_2),\end{aligned}$$
 trong đó số hạng thiếu ở phương trình thứ ba là đích, có giá trị $0$. Phương trình thứ nhất cho $v(s_1)=v(s_2)-2$, phương trình thứ ba cho $v(s_3)=\tfrac12v(s_2)-1$; thế vào phương trình thứ hai được $v(s_2)=-2{,}5+\tfrac34v(s_2)$, tức $v_\pi=(-12;\,-10;\,-6)$.
 
@@ -370,7 +370,7 @@ Greensmith, Bartlett và Baxter (2004, §5, Định lý 13, tr. 1489–1490, và
 <!-- note-topic-id: lec-10-topic-05 -->
 ### 2.3 Hàm lợi thế
 
-Với đường cơ sở $b=v_\pi$, hệ số của $\psi_t$ trong ước lượng là $G_t-v_\pi(S_t)$; trên lượt của Ví dụ 10.4, các hệ số này là $7,6,9,8,5$. Theo Bổ đề 03.20(d), khi biết lịch sử và $A_t=a$, lợi tức $G_t$ có kỳ vọng $q_\pi(S_t,a)$, nên hệ số có kỳ vọng có điều kiện $q_\pi(S_t,a)-v_\pi(S_t)$. Một cách trực quan, hiệu này đo hành động $a$ tốt hơn hay kém hơn bao nhiêu so với việc chọn hành động theo chính $\pi$ tại trạng thái đó.
+Với đường cơ sở $b=v_\pi$, hệ số của $\psi_t$ trong ước lượng là $G_t-v_\pi(S_t)$; trên lượt của Ví dụ 10.4, các hệ số này là $7,6,9,8,5$. Theo Bổ đề 03.2(d), khi biết lịch sử và $A_t=a$, lợi tức $G_t$ có kỳ vọng $q_\pi(S_t,a)$, nên hệ số có kỳ vọng có điều kiện $q_\pi(S_t,a)-v_\pi(S_t)$. Một cách trực quan, hiệu này đo hành động $a$ tốt hơn hay kém hơn bao nhiêu so với việc chọn hành động theo chính $\pi$ tại trạng thái đó.
 
 ::: definition Định nghĩa 10.4 (Hàm lợi thế)
 Cho chính sách Markov dừng $\pi$ với giá trị trạng thái $v_\pi$ và giá trị hành động $q_\pi$. *Hàm lợi thế* (advantage function) của $\pi$ là
@@ -380,12 +380,12 @@ với quy ước $A_\pi=0$ tại trạng thái hấp thụ sau khi lượt kết
 
 $A_\pi(s,a)>0$ nghĩa là thực hiện $a$ tại $s$ rồi theo $\pi$ cho lợi tức kỳ vọng lớn hơn theo $\pi$ ngay từ $s$. Vì $v_\pi(s)$ không phụ thuộc $a$, $A_\pi(s,\cdot)$ và $q_\pi(s,\cdot)$ xếp các hành động theo cùng thứ tự, và điều kiện $q_\pi(s,\pi'(s))\ge v_\pi(s)$ của Định lý 04.13 chính là $A_\pi(s,\pi'(s))\ge0$. $A_\pi$ là đại lượng đúng của $\pi$; các đại lượng như $G_t-\hat v(S_t,w)$ là ước lượng của nó.
 
-Mệnh đề sau viết lại Hệ quả 09.24 với $A_\pi$ ở vị trí của $q_\pi$. Dạng quỹ đạo của kết luận (b) là hệ quả của Mệnh đề 10.2 với đường cơ sở $b=v_\pi$: phép trừ $v_\pi(S_t)$ không đổi kỳ vọng của ước lượng, và hệ số còn lại, $G_t-v_\pi(S_t)$, có kỳ vọng có điều kiện bằng lợi thế. Kết luận (a) dùng Mệnh đề 03.23.
+Mệnh đề sau viết lại Hệ quả 09.24 với $A_\pi$ ở vị trí của $q_\pi$. Dạng quỹ đạo của kết luận (b) là hệ quả của Mệnh đề 10.2 với đường cơ sở $b=v_\pi$: phép trừ $v_\pi(S_t)$ không đổi kỳ vọng của ước lượng, và hệ số còn lại, $G_t-v_\pi(S_t)$, có kỳ vọng có điều kiện bằng lợi thế. Kết luận (a) dùng Mệnh đề 03.4.
 
 ::: proposition Mệnh đề 10.5 (Tính chất của lợi thế, gradient dạng lợi thế)
 **Giả thiết.**
 
-- Cho (a): MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$, chính sách Markov dừng $\pi$, như Mệnh đề 03.23.
+- Cho (a): MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$, chính sách Markov dừng $\pi$, như Mệnh đề 03.4.
 - Cho (b): (G1)–(G4), MDP hữu hạn, chính sách Markov dừng $\pi=\pi_\theta$ và trạng thái hấp thụ sau khi lượt kết thúc, như Hệ quả 09.24.
 
 **Kết luận.**
@@ -400,7 +400,7 @@ $$\begin{aligned}&\nabla_\theta J(\theta)\\&=\mathbb E_{\pi_\theta}\Bigl[\sum_{t
 :::
 
 ::: proof
-**Bước 1 (kết luận a).** Theo Mệnh đề 03.23, $\sum_a\pi(a\mid s)q_\pi(s,a)=v_\pi(s)$, nên $\sum_a\pi(a\mid s)A_\pi(s,a)=v_\pi(s)-v_\pi(s)\sum_a\pi(a\mid s)=0$.
+**Bước 1 (kết luận a).** Theo Mệnh đề 03.4, $\sum_a\pi(a\mid s)q_\pi(s,a)=v_\pi(s)$, nên $\sum_a\pi(a\mid s)A_\pi(s,a)=v_\pi(s)-v_\pi(s)\sum_a\pi(a\mid s)=0$.
 
 **Bước 2 (Mệnh đề 10.2 với $b=v_\pi$).** Giá trị $v_\pi$ bị chặn bởi $T_{\max}R_{\max}$ theo (G3), nên $v_\pi$ là một đường cơ sở theo Định nghĩa 10.1, và Mệnh đề 10.2 áp dụng với $b=v_\pi$. Với quy ước $\psi_t=0$ khi $t\ge T$, ta được
 $$\begin{aligned}&\nabla_\theta J(\theta)\\&=\sum_{t=0}^{T_{\max}-1}\gamma^t\,\mathbb E\bigl[(G_t-v_\pi(S_t))\psi_t\bigr].\end{aligned}$$
@@ -408,7 +408,7 @@ $$\begin{aligned}&\nabla_\theta J(\theta)\\&=\sum_{t=0}^{T_{\max}-1}\gamma^t\,\m
 **Bước 3 (tính chất tháp theo $(H_t,A_t)$).** Cố định $t$. Cả $v_\pi(S_t)$ và $\psi_t$ là hàm của $(H_t,A_t)$, nên ra ngoài kỳ vọng có điều kiện theo $(H_t,A_t)$:
 $$\begin{aligned}&\mathbb E\bigl[(G_t-v_\pi(S_t))\psi_t\bigr]\\&=\mathbb E\bigl[(\mathbb E[G_t\mid H_t,A_t]\\&\qquad-v_\pi(S_t))\psi_t\bigr].\end{aligned}$$
 
-**Bước 4 (tính Markov).** Với chính sách Markov dừng, Bổ đề 03.20(d) cho $\mathbb E[G_t\mid H_t,A_t]=q_\pi(S_t,A_t)$ trên $\{t<T\}$; trên $\{t\ge T\}$, $\psi_t=0$. Thế vào Bước 3, dùng $q_\pi-v_\pi=A_\pi$ (Định nghĩa 10.4) rồi cộng theo $t$ như ở Bước 2:
+**Bước 4 (tính Markov).** Với chính sách Markov dừng, Bổ đề 03.2(d) cho $\mathbb E[G_t\mid H_t,A_t]=q_\pi(S_t,A_t)$ trên $\{t<T\}$; trên $\{t\ge T\}$, $\psi_t=0$. Thế vào Bước 3, dùng $q_\pi-v_\pi=A_\pi$ (Định nghĩa 10.4) rồi cộng theo $t$ như ở Bước 2:
 $$\begin{aligned}&\nabla_\theta J(\theta)\\&=\sum_{t=0}^{T_{\max}-1}\gamma^t\,\mathbb E\bigl[A_\pi(S_t,A_t)\psi_t\bigr]\\&=\mathbb E\Bigl[\sum_{t=0}^{T-1}\gamma^tA_\pi(S_t,A_t)\psi_t\Bigr].\end{aligned}$$
 
 **Bước 5 (dạng chiếm dụng).** Theo Hệ quả 09.24, $\nabla_\theta J=\frac1{1-\gamma}\mathbb E_{S\sim\nu^\pi,A\sim\pi_\theta}[q_\pi(S,A)\psi_\theta(S,A)]$. Với mỗi $s$, Mệnh đề 09.17 với $c=v_\pi(s)$ cho $\sum_a\pi_\theta(a\mid s)v_\pi(s)\psi_\theta(s,a)=0$; trừ đại lượng này trong kỳ vọng theo $A$ được dạng thứ hai của (b). $\square$
@@ -421,7 +421,7 @@ Hai điều kiện của mệnh đề có vai trò riêng.
 - Bỏ "$A_\pi$ là của chính $\pi_\theta$": trên bài toán một bước, lợi thế của chính sách đều $\pi'=(\tfrac12;\,\tfrac12)$ là $A_{\pi'}=(3-1{,}5;\,0-1{,}5)=(1{,}5;\,-1{,}5)$, và $\sum_a\pi_\theta(a\mid s)A_{\pi'}(s,a)=\tfrac23\cdot1{,}5-\tfrac13\cdot1{,}5=0{,}5\ne0$: kết luận (a) không còn đúng.
 - Bỏ "$\gamma<1$": thừa số $1/(1-\gamma)$ không xác định. Dạng quỹ đạo vẫn dùng được khi $T$ có đuôi hình học, như trên hành lang ngắn, nhờ hội tụ trội như ở đoạn sau Ví dụ 10.4; khi gom theo trạng thái, trọng số là số lần thăm kỳ vọng không chuẩn hóa $\eta(s)=\sum_t\Pr(S_t=s)$.
 
-Bước 1 dùng Mệnh đề 03.23 cho chính $\pi$; Bước 2 dùng Mệnh đề 10.2, cần (G1)–(G4); Bước 4 dùng Bổ đề 03.20(d), cần chính sách Markov dừng.
+Bước 1 dùng Mệnh đề 03.4 cho chính $\pi$; Bước 2 dùng Mệnh đề 10.2, cần (G1)–(G4); Bước 4 dùng Bổ đề 03.2(d), cần chính sách Markov dừng.
 
 ::: example Ví dụ 10.5 (Lợi thế trên bài toán một bước)
 **Dữ kiện.** Như Ví dụ 10.1: một trạng thái, $\pi_\theta(\cdot\mid s)=(\tfrac23;\,\tfrac13)$, $r=(3;\,0)$, $\psi_\theta(s,1)=(\tfrac13;\,-\tfrac13)$, $\psi_\theta(s,2)=(-\tfrac23;\,\tfrac23)$, lượt dừng sau một hành động.
@@ -460,7 +460,7 @@ Thay $v_\pi$ chưa biết bằng một hàm giá trị học được, ta có th
 
 Bước 3 hồi quy $\hat v$ về lợi tức Monte Carlo, không có trọng số $\gamma^t$; bước 4 có $\gamma^t$ như Thuật toán 09.25. Thuật toán giữ $w_{\mathrm{old}}$ cố định trong cả lượt, nên đường cơ sở là một hàm cố định của trạng thái như Mệnh đề 10.2 yêu cầu.
 
-**Trong thực hành.** Bước 3 là một bước hạ gradient của mất mát bình phương $\tfrac12\sum_t\bigl(G_t-\hat v(S_t,w)\bigr)^2$ tại $w_{\mathrm{old}}$, với $\hat v$ là một mạng hoặc một bộ xấp xỉ tuyến tính. Với $\hat v$ tùy ý, Mệnh đề 10.2 bảo đảm Thuật toán 10.6 không chệch cho gradient, nhưng hệ số $G_t-\hat v(S_t,w)$ bị chệch như một ước lượng của lợi thế: theo Bổ đề 03.20(d),
+**Trong thực hành.** Bước 3 là một bước hạ gradient của mất mát bình phương $\tfrac12\sum_t\bigl(G_t-\hat v(S_t,w)\bigr)^2$ tại $w_{\mathrm{old}}$, với $\hat v$ là một mạng hoặc một bộ xấp xỉ tuyến tính. Với $\hat v$ tùy ý, Mệnh đề 10.2 bảo đảm Thuật toán 10.6 không chệch cho gradient, nhưng hệ số $G_t-\hat v(S_t,w)$ bị chệch như một ước lượng của lợi thế: theo Bổ đề 03.2(d),
 $$\begin{aligned}&\mathbb E\bigl[G_t-\hat v(S_t,w)\mid H_t,A_t\bigr]\\&\quad=A_\pi(S_t,A_t)+v_\pi(S_t)-\hat v(S_t,w).\end{aligned}$$
 Trên bài toán một bước với $\hat v(s)=1$, kỳ vọng của hệ số khi chọn hành động 1 là $3-1=2$, trong khi $A_\pi(s,1)=1$. Phần chệch $v_\pi(S_t)-\hat v(S_t,w)$ giống nhau cho mọi hành động tại cùng trạng thái, nên bị khử khi nhân với hàm điểm và lấy kỳ vọng theo hành động.
 
@@ -486,7 +486,7 @@ Do đó
 $$\begin{aligned}J&=(1-p_A)\cdot1+p_Ap_B\cdot2{,}7\\&\quad+p_A(1-p_B)\cdot0\\&=2{,}7\,p_Ap_B+1-p_A,\end{aligned}$$
 và tại chính sách đang xét, $J=2{,}7\cdot\tfrac12\cdot\tfrac23+\tfrac12=0{,}9+0{,}5=1{,}4$.
 
-**Giá trị.** Theo Mệnh đề 03.22 và 03.23: $v_\pi(s_B)=\tfrac23\cdot3=2$; $q_\pi(s_A,1)=0+0{,}9\cdot2=1{,}8$; $q_\pi(s_A,2)=1$; $v_\pi(s_A)=\tfrac12\cdot1{,}8+\tfrac12\cdot1=1{,}4=J$.
+**Giá trị.** Theo Mệnh đề 03.3 và 03.4: $v_\pi(s_B)=\tfrac23\cdot3=2$; $q_\pi(s_A,1)=0+0{,}9\cdot2=1{,}8$; $q_\pi(s_A,2)=1$; $v_\pi(s_A)=\tfrac12\cdot1{,}8+\tfrac12\cdot1=1{,}4=J$.
 
 **Lợi thế.** $A_\pi(s_A,\cdot)=(0{,}4;\,-0{,}4)$ và $A_\pi(s_B,\cdot)=(3-2;\,0-2)=(1;\,-2)$.
 
@@ -559,7 +559,7 @@ Mục tiêu một bước $R_{t+1}+\gamma(1-Z_{t+1})\hat v(S_{t+1},w)$ là mục
 :::
 
 ::: proof
-**Bước 1 (kỳ vọng của mục tiêu một bước).** Khi biết $S_t=s$, $A_t=a$, cặp $(R_{t+1},S_{t+1})$ có phân phối của động lực tại $(s,a)$, không phụ thuộc phần lịch sử trước đó (Bổ đề 03.20(a) với một bước). Mặt nạ bằng $0$ đúng khi $S_{t+1}$ là trạng thái kết thúc, nên
+**Bước 1 (kỳ vọng của mục tiêu một bước).** Khi biết $S_t=s$, $A_t=a$, cặp $(R_{t+1},S_{t+1})$ có phân phối của động lực tại $(s,a)$, không phụ thuộc phần lịch sử trước đó (Bổ đề 03.2(a) với một bước). Mặt nạ bằng $0$ đúng khi $S_{t+1}$ là trạng thái kết thúc, nên
 $$\begin{aligned}&\mathbb E\bigl[R_{t+1}\\&\quad+\gamma(1-Z_{t+1})\hat v(S_{t+1},w)\\&\quad\bigm| S_t=s,A_t=a\bigr]\\&=r(s,a)\\&\quad+\gamma\sum_{s'\in\mathcal S}P(s'\mid s,a)\,\hat v(s',w).\end{aligned}$$
 
 **Bước 2 (tách critic thành giá trị đúng và sai số).** Thay $\hat v=v_\pi+e$ trên $\mathcal S$:
@@ -574,7 +574,7 @@ $$
 &\qquad+\gamma\sum_{s'\in\mathcal S}P(s'\mid s,a)\,e(s').
 \end{aligned}
 $$
-Đẳng thức thứ hai dùng Mệnh đề 03.22; tổng trong mệnh đề đó chạy cả trên trạng thái kết thúc, nơi $v_\pi=0$, nên bằng tổng trên $\mathcal S$.
+Đẳng thức thứ hai dùng Mệnh đề 03.3; tổng trong mệnh đề đó chạy cả trên trạng thái kết thúc, nơi $v_\pi=0$, nên bằng tổng trên $\mathcal S$.
 
 **Bước 3 (trừ giá trị của trạng thái hiện tại).** Khi biết $S_t=s$, số hạng $\hat v(s,w)=v_\pi(s)+e(s)$ là hằng. Trừ nó khỏi kết quả của Bước 2 và dùng Định nghĩa 10.4 được (b); (a) là trường hợp $e\equiv0$. $\square$
 :::
@@ -586,7 +586,7 @@ Hai giả thiết của mệnh đề có vai trò riêng.
 - Bỏ "critic đúng": trên bài toán một bước với $\hat v(s)=1$ trong khi $v_\pi(s)=2$, ta có $\delta_0=R_1-1$, nên $\mathbb E[\delta_0\mid A_0=1]=2\ne A_\pi(s,1)=1$ và $\mathbb E[\delta_0\mid A_0=2]=-1\ne-2$. Theo (b), độ chệch là $-e(s)=1$ cho cả hai hành động; trong lượt nhiều bước, số hạng $\gamma\sum_{s'}P(s'\mid s,a)e(s')$ làm độ chệch khác nhau giữa các hành động.
 - Bỏ "mặt nạ chỉ tắt ở trạng thái kết thúc": nếu bỏ mặt nạ và trạng thái kết thúc của Ví dụ 10.6 được gán giá trị $\hat v=1$, thì với critic đúng trên $\mathcal S$, hành động 2 tại $s_A$ cho $\delta_0=1+0{,}9-1{,}4=0{,}5$, trong khi $A_\pi(s_A,2)=-0{,}4$.
 
-Bước 1 dùng tính Markov và mặt nạ, Bước 2 dùng Mệnh đề 03.22, còn điều kiện critic đúng chỉ dùng ở (a). Sutton và Barto (2018, §13.5, tr. 331) nêu rằng độ chệch này không do bootstrap gây ra: critic học bằng Monte Carlo nhưng chưa hội tụ cũng cho actor bị chệch, đúng như số hạng $e$ trong (b). Ví dụ sau thực hiện hai bước actor–critic với một critic chưa đúng.
+Bước 1 dùng tính Markov và mặt nạ, Bước 2 dùng Mệnh đề 03.3, còn điều kiện critic đúng chỉ dùng ở (a). Sutton và Barto (2018, §13.5, tr. 331) nêu rằng độ chệch này không do bootstrap gây ra: critic học bằng Monte Carlo nhưng chưa hội tụ cũng cho actor bị chệch, đúng như số hạng $e$ trong (b). Ví dụ sau thực hiện hai bước actor–critic với một critic chưa đúng.
 
 ::: example Ví dụ 10.7 (Hai bước actor–critic bằng tay)
 **Dữ kiện.** Chuỗi hai trạng thái của Ví dụ 10.6: tại $s_A$, hành động 1 sang $s_B$ với phần thưởng $0$, hành động 2 kết thúc với phần thưởng $1$; tại $s_B$, hành động 1 kết thúc với phần thưởng $3$, hành động 2 kết thúc với phần thưởng $0$; $\gamma=0{,}9$; $p_s=\sigma(\theta_s)$, $\psi_\theta(s,1)=(1-p_s)e_s$; ban đầu $\theta=(0;\,\log2)$, $p_A=\tfrac12$, $p_B=\tfrac23$. Critic dạng bảng $\hat v(s,w)=w_s$ với $w=(w_A;\,w_B)=(1{,}4;\,1)$, đúng ở $s_A$ và đánh giá thấp $s_B$, vì $v_\pi=(1{,}4;\,2)$; ta có $\nabla_w\hat v(s,w)=e_s$. Bước học $\alpha_w=0{,}5$, $\alpha_\theta=1$. Ở mỗi bước $t$, critic tính $\delta_t$ và cập nhật $w$; actor dùng cùng $\delta_t$, nhân với thừa số $I=\gamma^t$, đóng vai trọng số $\gamma^t$ của Định lý 09.23. Lượt: $S_0=s_A$, $A_0=1$, $R_1=0$, $S_1=s_B$, $Z_1=0$; $A_1=1$, $R_2=3$, kết thúc, $Z_2=1$.
@@ -810,7 +810,7 @@ $$\begin{aligned}&\mathbb E\bigl[\widehat A_t\,\psi_t\bigr]\\&\quad=\mathbb E\bi
 :::
 
 ::: proof
-**Bước 1 (trường hợp a).** Với $\lambda=1$, $\widehat A_t=G_t-\hat v(S_t)$ theo Mệnh đề 10.14(b). Tính chất tháp theo $(H_t,A_t)$ và Bổ đề 03.20(d) cho $\mathbb E[G_t\psi_t]=\mathbb E[q_\pi(S_t,A_t)\psi_t]$. Bước 2–3 của chứng minh Mệnh đề 10.2, áp dụng với đường cơ sở $\hat v$ rồi với $v_\pi$, cho $\mathbb E[\hat v(S_t)\psi_t]=0=\mathbb E[v_\pi(S_t)\psi_t]$. Trừ hai đẳng thức được $\mathbb E[\widehat A_t\psi_t]=\mathbb E[(q_\pi-v_\pi)(S_t,A_t)\psi_t]=\mathbb E[A_\pi(S_t,A_t)\psi_t]$.
+**Bước 1 (trường hợp a).** Với $\lambda=1$, $\widehat A_t=G_t-\hat v(S_t)$ theo Mệnh đề 10.14(b). Tính chất tháp theo $(H_t,A_t)$ và Bổ đề 03.2(d) cho $\mathbb E[G_t\psi_t]=\mathbb E[q_\pi(S_t,A_t)\psi_t]$. Bước 2–3 của chứng minh Mệnh đề 10.2, áp dụng với đường cơ sở $\hat v$ rồi với $v_\pi$, cho $\mathbb E[\hat v(S_t)\psi_t]=0=\mathbb E[v_\pi(S_t)\psi_t]$. Trừ hai đẳng thức được $\mathbb E[\widehat A_t\psi_t]=\mathbb E[(q_\pi-v_\pi)(S_t,A_t)\psi_t]=\mathbb E[A_\pi(S_t,A_t)\psi_t]$.
 
 **Bước 2 (trường hợp b, tách theo $k$).** Với $\hat v=v_\pi$, Mệnh đề 10.14(a) cho $\widehat A_t=\sum_{k\ge0}(\gamma\lambda)^k\delta_{t+k}$, một tổng có không quá $T_{\max}$ số hạng khác $0$ theo (G3). Ta tính $\mathbb E[\delta_{t+k}\psi_t]$ cho từng $k$.
 
@@ -998,7 +998,7 @@ $$\begin{aligned}&\nu^\pi(s)\\&=(1-\gamma)\sum_{t\ge0}\gamma^t\\&\quad\times\Pr_
 Ở dạng véc-tơ hàng, $\nu^{\pi\top}=(1-\gamma)\,\mu_0^\top\Gamma_\pi$ với $\Gamma_\pi=(I-\gamma P_\pi)^{-1}$. Tổng khối lượng xác suất của nó, gọi tắt là khối, là $\nu^\pi(\mathcal S)=\sum_{s\in\mathcal S}\nu^\pi(s)=1-\mathbb E_\pi[\gamma^T]\le1$, với quy ước $\gamma^T=0$ khi lượt không kết thúc. Với hàm $f$ trên $\mathcal S$, viết $\mathbb E_{S\sim\nu^\pi}[f(S)]=\sum_{s\in\mathcal S}\nu^\pi(s)f(s)$.
 :::
 
-Theo tính Markov, $\Pr_\pi(S_{t+1}=s',\,t+1<T)=\sum_{s\in\mathcal S}\Pr_\pi(S_t=s,\,t<T)\,(P_\pi)_{ss'}$, nên véc-tơ hàng của các xác suất này là $\mu_0^\top P_\pi^t$; Định lý 03.28 cho $\sum_t\gamma^tP_\pi^t=\Gamma_\pi$. Khối bằng $(1-\gamma)\mathbb E_\pi\bigl[\sum_{t<T}\gamma^t\bigr]=\mathbb E_\pi[1-\gamma^T]$.
+Theo tính Markov, $\Pr_\pi(S_{t+1}=s',\,t+1<T)=\sum_{s\in\mathcal S}\Pr_\pi(S_t=s,\,t<T)\,(P_\pi)_{ss'}$, nên véc-tơ hàng của các xác suất này là $\mu_0^\top P_\pi^t$; Định lý 03.10 cho $\sum_t\gamma^tP_\pi^t=\Gamma_\pi$. Khối bằng $(1-\gamma)\mathbb E_\pi\bigl[\sum_{t<T}\gamma^t\bigr]=\mathbb E_\pi[1-\gamma^T]$.
 
 Trên $\mathcal S$, $\nu^\pi$ trùng phân bố $\nu^\pi_\gamma$ của Hệ quả 09.24, phân bố này dồn phần khối $1-\nu^\pi(\mathcal S)$ vào trạng thái hấp thụ. Tại đó $q_\pi=A_\pi=0$ và mọi khoảng cách giữa hai chính sách bằng $0$, nên các kỳ vọng của chương, như Mệnh đề 10.5(b), không đổi. Trên chuỗi, $\nu^\pi=(0{,}1;\,0{,}1\cdot0{,}9\cdot p_A)=(0{,}1;\,0{,}045)$, khối $0{,}145=1-(0{,}5\cdot0{,}9+0{,}5\cdot0{,}81)$; $\nu^{\pi'}=(0{,}1;\,0{,}054)$ và $\nu^{\tilde\pi}=(0{,}1;\,0{,}081)$.
 
@@ -1017,11 +1017,11 @@ Khi $\mu_0$ tập trung tại $s$, tức $\mu_0(s)=1$, vế trái là $v_{\pi'}(
 :::
 
 ::: proof
-**Bước 1 (một bước).** Với $s\in\mathcal S$ và mọi $a$, Mệnh đề 03.22 và quy ước $v_\pi=0$ tại trạng thái kết thúc cho
+**Bước 1 (một bước).** Với $s\in\mathcal S$ và mọi $a$, Mệnh đề 03.3 và quy ước $v_\pi=0$ tại trạng thái kết thúc cho
 $$\begin{aligned}&A_\pi(s,a)=r(s,a)\\&\quad+\gamma\sum_{s'\in\mathcal S}P(s'\mid s,a)\,v_\pi(s')\\&\quad-v_\pi(s).\end{aligned}$$
 Đẳng thức không chứa $\pi'$.
 
-**Bước 2 (tính chất tháp trên quỹ đạo của $\pi'$).** Quy ước $v_\pi(S_T)=0$. Trên sự kiện $\{t<T\}$, khi biết $(H_t,A_t)$, cặp $(R_{t+1},S_{t+1})$ có phân phối $P(\cdot\mid S_t,A_t)$, không phụ thuộc chính sách đang chạy (cùng $P$, tính Markov, Bổ đề 03.20(a)). Do đó $\mathbb E_{\pi'}[R_{t+1}+\gamma v_\pi(S_{t+1})\mid H_t,A_t]$ là vế phải của Bước 1 cộng $v_\pi(S_t)$, và
+**Bước 2 (tính chất tháp trên quỹ đạo của $\pi'$).** Quy ước $v_\pi(S_T)=0$. Trên sự kiện $\{t<T\}$, khi biết $(H_t,A_t)$, cặp $(R_{t+1},S_{t+1})$ có phân phối $P(\cdot\mid S_t,A_t)$, không phụ thuộc chính sách đang chạy (cùng $P$, tính Markov, Bổ đề 03.2(a)). Do đó $\mathbb E_{\pi'}[R_{t+1}+\gamma v_\pi(S_{t+1})\mid H_t,A_t]$ là vế phải của Bước 1 cộng $v_\pi(S_t)$, và
 $$\begin{aligned}&\mathbb E_{\pi'}\bigl[\mathbb 1\{t<T\}A_\pi(S_t,A_t)\bigr]\\&\quad=\mathbb E_{\pi'}\bigl[\mathbb 1\{t<T\}\bigl(R_{t+1}\\&\qquad+\gamma v_\pi(S_{t+1})-v_\pi(S_t)\bigr)\bigr].\end{aligned}$$
 
 **Bước 3 (tổng lồng nhau tới $K$).** Với $K$ hữu hạn, trên từng quỹ đạo,
@@ -1039,7 +1039,7 @@ $$
 $$
 Đẳng thức thứ hai là tổng lồng nhau; số hạng giữa bằng $0$ khi $T\le K$ vì $v_\pi(S_T)=0$, và bằng $\gamma^Kv_\pi(S_K)$ khi $T>K$.
 
-**Bước 4 (qua giới hạn).** Theo Định lý 03.28, $\lvert v_\pi\rvert\le R_{\max}/(1-\gamma)$, nên $\lvert A_\pi\rvert\le2R_{\max}/(1-\gamma)$ và số hạng $\gamma^Kv_\pi(S_K)$ tiến về $0$. Hai vế của Bước 3 bằng nhau trên từng quỹ đạo và bị chặn đều theo $K$ bởi $2R_{\max}/(1-\gamma)^2$. Lấy kỳ vọng hai vế, dùng Bước 2 cho từng số hạng của vế trái, rồi cho $K\to\infty$ nhờ định lý hội tụ trội, ta được
+**Bước 4 (qua giới hạn).** Theo Định lý 03.10, $\lvert v_\pi\rvert\le R_{\max}/(1-\gamma)$, nên $\lvert A_\pi\rvert\le2R_{\max}/(1-\gamma)$ và số hạng $\gamma^Kv_\pi(S_K)$ tiến về $0$. Hai vế của Bước 3 bằng nhau trên từng quỹ đạo và bị chặn đều theo $K$ bởi $2R_{\max}/(1-\gamma)^2$. Lấy kỳ vọng hai vế, dùng Bước 2 cho từng số hạng của vế trái, rồi cho $K\to\infty$ nhờ định lý hội tụ trội, ta được
 $$\begin{aligned}&\mathbb E_{\pi^\prime}\Bigl[\sum_{t<T}\gamma^tA_\pi(S_t,A_t)\Bigr]\\&\quad=\mathbb E_{\pi^\prime}[G_0]-\mathbb E_{S_0\sim\mu_0}[v_\pi(S_0)]\\&\quad=J_{\mu_0}(\pi^\prime)-J_{\mu_0}(\pi).\end{aligned}$$
 Đẳng thức cuối dùng giả thiết hai chính sách có cùng $\mu_0$, nên $\mathbb E_{\mu_0}[v_\pi(S_0)]=J_{\mu_0}(\pi)$.
 
@@ -1346,7 +1346,7 @@ $$\begin{aligned}&\lVert\nu'-\nu\rVert_1\\&\quad\le\frac{2\gamma}{1-\gamma}\,\ma
 ::: proof
 Ký hiệu $\Gamma=\Gamma_\pi$, $\bar\Gamma=\Gamma_{\pi'}$, $\Delta_P=P_{\pi'}-P_\pi$, $\Delta_\pi(a\mid s)=\pi'(a\mid s)-\pi(a\mid s)$; mọi véc-tơ phân bố là véc-tơ hàng. Với ma trận $X$, đặt $\lVert X\rVert_\infty=\max_i\sum_j\lvert X_{ij}\rvert$, chuẩn tổng hàng.
 
-**Bước 1 (chặn $\bar\Gamma$).** Mọi phần tử của $P_{\pi'}$ không âm và mỗi hàng có tổng không quá $1$, vì phần còn thiếu là xác suất đi tới trạng thái kết thúc; do đó $\lVert P_{\pi'}\rVert_\infty\le1$. Theo Định lý 03.28, $\bar\Gamma=\sum_{t\ge0}\gamma^tP_{\pi'}^t$, nên $\lVert\bar\Gamma\rVert_\infty\le\sum_t\gamma^t\lVert P_{\pi'}\rVert^t_\infty\le\frac1{1-\gamma}$.
+**Bước 1 (chặn $\bar\Gamma$).** Mọi phần tử của $P_{\pi'}$ không âm và mỗi hàng có tổng không quá $1$, vì phần còn thiếu là xác suất đi tới trạng thái kết thúc; do đó $\lVert P_{\pi'}\rVert_\infty\le1$. Theo Định lý 03.10, $\bar\Gamma=\sum_{t\ge0}\gamma^tP_{\pi'}^t$, nên $\lVert\bar\Gamma\rVert_\infty\le\sum_t\gamma^t\lVert P_{\pi'}\rVert^t_\infty\le\frac1{1-\gamma}$.
 
 **Bước 2 (hiệu hai nghịch đảo).** $\Gamma^{-1}-\bar\Gamma^{-1}=(I-\gamma P_\pi)-(I-\gamma P_{\pi'})=\gamma\Delta_P$. Nhân trái với $\Gamma$ và nhân phải với $\bar\Gamma$: $\bar\Gamma-\Gamma=\gamma\,\Gamma\Delta_P\bar\Gamma$.
 
