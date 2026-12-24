@@ -20,9 +20,9 @@ Số hiệu `02.k`, `03.k`, `04.k`, `05.k` chỉ ghi chú Bài 02, Bài 03, Bài
 
 - **Quá trình quyết định Markov và lợi tức** (Định nghĩa 02.4, 02.7, 02.8, 02.9, 03.8; Mệnh đề 02.10(b)). Quá trình quyết định Markov (Markov decision process, MDP) hữu hạn được mô tả bởi động lực $p(s',r\mid s,a)$, không phụ thuộc phần lịch sử trước $(s,a)$; dưới một chính sách dừng cố định, dãy trạng thái và phần thưởng tạo một quá trình phần thưởng Markov (Định nghĩa 03.8). Lợi tức (return) từ thời điểm $t$ là $G_t=\sum_{j=t}^{T-1}\gamma^{j-t}R_{j+1}$ với $G_T=0$; khi phần thưởng bị chặn bởi $R_{\max}$ và $0\le\gamma<1$ thì $|G_t|\le R_{\max}/(1-\gamma)$.
 - **Giá trị trạng thái và giá trị hành động** (Định nghĩa 02.7, 02.14, 02.15; Bổ đề 03.2(c), (d); Mệnh đề 03.3, 03.4). Với chính sách dừng (stationary policy) $\pi$, giá trị trạng thái (state value) là $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$ và giá trị hành động là $q_\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a]$. Hai hàm liên hệ bởi $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$ và $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$, trong đó $r(s,a)$ là phần thưởng kỳ vọng và $p(s'\mid s,a)$ là xác suất chuyển suy ra từ $p(s',r\mid s,a)$.
-- **Toán tử Bellman của một chính sách** (Định nghĩa 04.1, 04.3; Bổ đề 04.2; Mệnh đề 04.4; Hệ quả 04.6). Toán tử Bellman đánh giá (Bellman operator) $T_\pi$ biến bảng $u$ thành $(T_\pi u)(s)=\sum_a\pi(a\mid s)\big[r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)u(s')\big]$; nó đơn điệu, và khi $0\le\gamma<1$ là ánh xạ co (contraction) hệ số $\gamma$ theo chuẩn vô cùng $\lVert\cdot\rVert_\infty$ (còn gọi là chuẩn cực đại; max norm) với điểm bất động duy nhất $v_\pi$.
-- **Định lý cải thiện chính sách** (Định nghĩa 04.12, Định lý 04.13). Trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, với $\pi$ là chính sách dừng: nếu $\pi'$ là chính sách dừng xác định với $q_\pi(s,\pi'(s))\ge v_\pi(s)$ tại mọi $s$, chẳng hạn chính sách tham lam (greedy policy) theo $q_\pi$, thì $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s$; đó là bước cải thiện chính sách (policy improvement).
-- **Giá trị tối ưu** (Định nghĩa 04.19, 04.22; Bổ đề 04.23; Mệnh đề 04.24; Định lý 04.25). Trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, giá trị tối ưu (optimal value) $v_*(s)$ là cận trên đúng (supremum) của $v_\pi(s)$ trên mọi chính sách, kể cả chính sách phụ thuộc lịch sử, và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]$. Toán tử Bellman tối ưu (Bellman optimality operator) $T_*$ là ánh xạ co, nhờ bất đẳng thức $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$; tồn tại một chính sách dừng xác định tối ưu, và $v_*(s)=\max_aq_*(s,a)$.
+- **Toán tử Bellman của một chính sách** (Định nghĩa 04.1, 04.2; Mệnh đề 04.3; Hệ quả 04.5). Toán tử Bellman đánh giá (Bellman operator) $T_\pi$ biến bảng $u$ thành $(T_\pi u)(s)=\sum_a\pi(a\mid s)\big[r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)u(s')\big]$; nó đơn điệu, và khi $0\le\gamma<1$ là ánh xạ co (contraction) hệ số $\gamma$ theo chuẩn vô cùng $\lVert\cdot\rVert_\infty$ (còn gọi là chuẩn cực đại; max norm) với điểm bất động duy nhất $v_\pi$.
+- **Định lý cải thiện chính sách** (Định nghĩa 03.16, Định lý 04.14). Trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, với $\pi$ là chính sách dừng: nếu $\pi'$ là chính sách dừng xác định với $q_\pi(s,\pi'(s))\ge v_\pi(s)$ tại mọi $s$, chẳng hạn chính sách tham lam (greedy policy) theo $q_\pi$, thì $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s$; đó là bước cải thiện chính sách (policy improvement).
+- **Giá trị tối ưu** (Định nghĩa 03.14, 04.20; Hệ quả 03.18; Mệnh đề 04.21; Định lý 04.18, 04.29). Trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, giá trị tối ưu (optimal value) $v_*(s)$ là cận trên đúng (supremum) của $v_\pi(s)$ trên mọi chính sách dừng, và chính sách phụ thuộc lịch sử không vượt được cận này; $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]$. Toán tử Bellman tối ưu (Bellman optimality operator) $T_*$ là ánh xạ co, nhờ bất đẳng thức $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$; tồn tại một chính sách dừng xác định tối ưu, và $v_*(s)=\max_aq_*(s,a)$.
 - **Monte Carlo dự đoán và trung bình gia tăng** (Định nghĩa 05.6, 05.8; Mệnh đề 05.9; Thuật toán 05.13). Monte Carlo (MC) dự đoán ước lượng $v_\pi(s)$ bằng trung bình các lợi tức sau các lần ghé $s$; lần ghé đầu tiên (first-visit) chỉ dùng lần ghé có chỉ số thời gian nhỏ nhất trong lượt, mọi lần ghé (every-visit) dùng tất cả. Trung bình của $n$ lợi tức $g_1,\dots,g_n$ tính được bằng truy hồi trung bình gia tăng (incremental mean) $V_n=V_{n-1}+(g_n-V_{n-1})/n$, với bộ đếm tăng trước khi dùng.
 - **Sai phân thời gian TD(0) và khung cập nhật** (Định nghĩa 05.10, 05.20; Thuật toán 05.21). Sai phân thời gian (temporal difference, TD) một bước, TD(0), cập nhật $V(S_t)\leftarrow V(S_t)+\alpha\big[R_{t+1}+\gamma V(S_{t+1})-V(S_t)\big]$, với $V=0$ tại trạng thái kết thúc. Cả hai có dạng $V\leftarrow V+\alpha[\text{mục tiêu}-V]$; mục tiêu bootstrap (bootstrap target) là mục tiêu chứa một giá trị ước lượng.
 - **Hội tụ của TD(0) và điều kiện Robbins–Monro theo trạng thái** (Định lý 05.30; Bài tập 05.11). Với tập trạng thái hữu hạn, chính sách $\pi$ cố định, dữ liệu sinh theo $\pi$, phần thưởng bị chặn, $\gamma<1$ (hoặc $\gamma=1$ khi mọi lượt dưới $\pi$ kết thúc với xác suất $1$), mỗi trạng thái được cập nhật vô hạn lần và bước học (step size, learning rate) $\alpha_n(s)\in[0,1]$ ở lần cập nhật thứ $n$ của $s$ thỏa $\sum_n\alpha_n(s)=\infty$, $\sum_n\alpha_n(s)^2<\infty$, TD(0) hội tụ hầu chắc chắn (almost surely) tới $v_\pi$. Lịch $\alpha_n=1/n$ thỏa hai tổng, bước hằng không thỏa tổng thứ hai, và theo Bài tập 05.11, $\alpha_n=n^{-p}$ thỏa khi và chỉ khi $1/2<p\le1$.
@@ -83,7 +83,7 @@ Tương ứng với giáo trình *Học máy thống kê*: $v_\pi$, $q_\pi$ là 
 <!-- note-topic-id: lec-06-topic-01 -->
 ## 1. Giá trị hành động và thăm dò
 
-Trong Bài 05, chúng ta đã ước lượng $v_\pi$ của một chính sách cố định chỉ từ các lượt tương tác, bằng Monte Carlo hoặc TD(0) (Thuật toán 05.13, 05.21). Trong Bài 04, chúng ta đã cải thiện một chính sách bằng cách chọn hành động có $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ lớn nhất (Định lý 04.13). Hai công cụ này chưa ghép được: bước cải thiện cần $p(s'\mid s,a)$ và $r(s,a)$, đúng những đại lượng bài toán phi mô hình không cho.
+Trong Bài 05, chúng ta đã ước lượng $v_\pi$ của một chính sách cố định chỉ từ các lượt tương tác, bằng Monte Carlo hoặc TD(0) (Thuật toán 05.13, 05.21). Trong Bài 04, chúng ta đã cải thiện một chính sách bằng cách chọn hành động có $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ lớn nhất (Định lý 04.14). Hai công cụ này chưa ghép được: bước cải thiện cần $p(s'\mid s,a)$ và $r(s,a)$, đúng những đại lượng bài toán phi mô hình không cho.
 
 Bài toán sau làm rõ chỗ thiếu. Trên một dãy năm ô A–B–C–D–E, mỗi lượt bắt đầu tại ô D và tác tử (agent) chọn đi trái hoặc đi phải. Đi phải từ D kết thúc lượt ngay tại E với phần thưởng $10$; đi trái ba lần qua C, B tới A cho các phần thưởng $-1$, $-1$, $1000$, tổng cộng $998$. Tác tử không biết các con số này; nó chỉ thấy những mẫu chuyển (transition sample) đã xảy ra. Một ước lượng $V(\mathrm D)$ theo kiểu Bài 05 gộp kết quả của cả hai hành động thành một số, còn tách hai hướng bằng $r+\gamma V(s')$ lại cần biết mỗi hành động dẫn tới đâu.
 
@@ -172,7 +172,7 @@ trong đó điều kiện $A_t=a$ cố định hành động đầu, còn các h
 Bảng giá trị hành động là một hàm $Q$ gán cho mỗi cặp hợp lệ $(s,a)$, với $s\in\mathcal S$ và $a\in\mathcal A(s)$, một số thực $Q(s,a)$; bảng có $M$ ô. Bảng được khởi tạo bằng một bảng $Q_0$ cho trước và chỉ thay đổi qua các cập nhật từ mẫu. Với trạng thái kết thúc $s$, quy ước $Q(s,\cdot)=0$.
 :::
 
-Đích mà bảng xấp xỉ có thể là giá trị hành động tối ưu (optimal action value). Nhắc lại Định nghĩa 04.19: trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, $v_*(s)$ là cận trên đúng của $v_\pi(s)$ trên mọi chính sách, và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]$. Với mọi chính sách dừng $\pi$, $v_\pi\le v_*$, nên theo Mệnh đề 03.3 ta có $q_\pi\le q_*$. Theo Định lý 04.25(b), tồn tại chính sách dừng xác định $\pi_*$ với $v_{\pi_*}=v_*$, và với chính sách này $q_{\pi_*}=q_*$. Do đó $q_*(s,a)=\max_\pi q_\pi(s,a)$, với cực đại lấy trên các chính sách dừng và đạt tại $\pi_*$.
+Đích mà bảng xấp xỉ có thể là giá trị hành động tối ưu (optimal action value). Nhắc lại Định nghĩa 03.14 và Hệ quả 03.18: trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, $v_*(s)$ là cận trên đúng của $v_\pi(s)$ trên mọi chính sách dừng, và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]$. Với mọi chính sách dừng $\pi$, $v_\pi\le v_*$, nên theo Mệnh đề 03.3 ta có $q_\pi\le q_*$. Theo Định lý 04.18(c), tồn tại chính sách dừng xác định $\pi_*$ với $v_{\pi_*}=v_*$, và với chính sách này $q_{\pi_*}=q_*$. Do đó $q_*(s,a)=\max_\pi q_\pi(s,a)$, với cực đại lấy trên các chính sách dừng và đạt tại $\pi_*$.
 
 Chúng ta giữ riêng ba đối tượng:
 
@@ -277,7 +277,7 @@ Công thức gồm hai số hạng. Số hạng thứ nhất $\varepsilon/m(s)$ 
 
 Hai trường hợp riêng:
 
-- Với $\varepsilon=0$, $\pi_0$ chia đều xác suất cho các hành động cực đại; khi mỗi hàng có một cực đại, $\pi_0$ là chính sách tham lam (Định nghĩa 04.12), còn khi có đồng hạng, $\pi_0$ thay quy tắc phá hòa (tie-breaking) của định nghĩa ấy bằng phép chia đều.
+- Với $\varepsilon=0$, $\pi_0$ chia đều xác suất cho các hành động cực đại; $\pi_0$ là một chính sách tham lam (Định nghĩa 03.16); khi có đồng hạng, $\pi_0$ thay quy tắc phá hòa (tie-breaking) của chính sách tham lam tất định bằng phép chia đều.
 - Với $\varepsilon=1$, $\pi_1$ là chính sách đều (uniform policy).
 
 Ví dụ: trong bài thực hành (notebook, phần 5), hàng $Q(s,\cdot)=(1;\,3;\,3;\,0)$ với $\varepsilon=0{,}2$ có $\mathcal G_Q(s)=\{1,2\}$. Mỗi hành động nhận $0{,}2/4=0{,}05$ từ phần chọn đều, hai hành động đồng hạng nhận thêm $0{,}8/2=0{,}4$, nên phân phối là $(0{,}05;\,0{,}45;\,0{,}45;\,0{,}05)$.
@@ -298,7 +298,7 @@ Tính chất $\varepsilon$-mềm với $\varepsilon>0$ bảo đảm mỗi hành 
 
 ### 1.3 Cải thiện chính sách trong lớp $\varepsilon$-mềm
 
-Định lý cải thiện chính sách (Định lý 04.13) dùng chính sách tham lam theo $q_\pi$, vốn không thăm dò. Thay bước tham lam bằng bước $\varepsilon$-tham lam vẫn không làm giảm giá trị, với điều kiện chính sách hiện tại đã $\varepsilon$-mềm và $q_\pi$ được biết chính xác.
+Định lý cải thiện chính sách (Định lý 04.14) dùng chính sách tham lam theo $q_\pi$, vốn không thăm dò. Thay bước tham lam bằng bước $\varepsilon$-tham lam vẫn không làm giảm giá trị, với điều kiện chính sách hiện tại đã $\varepsilon$-mềm và $q_\pi$ được biết chính xác.
 
 Về mặt ý tưởng, chính sách $\varepsilon$-mềm $\pi$ và chính sách $\varepsilon$-tham lam $\pi'$ có chung phần sàn $\varepsilon/m(s)$ cho mỗi hành động. Chúng chỉ khác nhau ở cách phân bổ phần còn lại $1-\varepsilon$: $\pi'$ dồn phần này vào các hành động có $q_\pi$ lớn nhất, còn $\pi$ rải nó theo một trọng số nào đó. Trung bình có trọng số không vượt giá trị lớn nhất, nên một bước theo $\pi'$ không tệ hơn một bước theo $\pi$. Ví dụ sau xét một bài toán chỉ có một bước.
 
@@ -331,7 +331,7 @@ $$
 (T_\pi u)(s)=\sum_{a\in\mathcal A(s)}\pi(a\mid s)\Big[r(s,a)+\gamma\sum_{s'\in\mathcal S^+}p(s'\mid s,a)\,u(s')\Big],\qquad s\in\mathcal S .
 $$
 
-Bổ đề 04.2, Mệnh đề 04.4 và Hệ quả 04.6 cho ba tính chất:
+Mệnh đề 04.3 và Hệ quả 04.5 cho ba tính chất:
 
 - (a) $T_\pi$ đơn điệu, tức $u\le z$ kéo theo $T_\pi u\le T_\pi z$;
 - (b) $T_\pi$ là ánh xạ co hệ số $\gamma$ theo chuẩn $\|u\|_\infty=\max_{s\in\mathcal S}|u(s)|$;
@@ -354,7 +354,7 @@ $$
 
 **Điều kiện áp dụng.** Bảng dùng để tạo $\pi'$ phải là $q_\pi$ của chính chính sách $\pi$ hiện tại, không phải một ước lượng từ mẫu; hai chính sách dùng cùng một $\varepsilon$.
 
-**Phạm vi.** Mệnh đề chỉ so sánh $\pi'$ với $\pi$ trong lớp $\varepsilon$-mềm, và bất đẳng thức có thể không chặt; với $\varepsilon=0$, khi mỗi hàng $q_\pi(s,\cdot)$ có cực đại duy nhất, mệnh đề trùng với trường hợp tham lam của Định lý 04.13.
+**Phạm vi.** Mệnh đề chỉ so sánh $\pi'$ với $\pi$ trong lớp $\varepsilon$-mềm, và bất đẳng thức có thể không chặt; với $\varepsilon=0$, khi mỗi hàng $q_\pi(s,\cdot)$ có cực đại duy nhất, mệnh đề trùng với trường hợp tham lam của Định lý 04.14.
 :::
 
 ::: proof Chứng minh Mệnh đề 06.6
@@ -394,7 +394,7 @@ v_{\pi'}&=\lim_{j\to\infty}u_j\ge v_\pi &&\text{(4)}.
 \end{aligned}
 $$
 
-Căn cứ của từng dòng: (1) $T_{\pi'}v_\pi\ge v_\pi$ vừa chứng minh; (2) Nhận xét 06.5(a) áp dụng cho $\pi'$, với giả thiết quy nạp $u_j\ge u_{j-1}$; (3) quy nạp theo $j$; (4) Nhận xét 06.5(c) và bất đẳng thức được giữ qua giới hạn. Đây là lập luận chứng minh Định lý 04.13, áp dụng cho $\pi'$ ngẫu nhiên. $\square$
+Căn cứ của từng dòng: (1) $T_{\pi'}v_\pi\ge v_\pi$ vừa chứng minh; (2) Nhận xét 06.5(a) áp dụng cho $\pi'$, với giả thiết quy nạp $u_j\ge u_{j-1}$; (3) quy nạp theo $j$; (4) Nhận xét 06.5(c) và bất đẳng thức được giữ qua giới hạn. Đây là lập luận chứng minh Định lý 04.14, áp dụng cho $\pi'$ ngẫu nhiên. $\square$
 :::
 
 Mệnh đề nói rằng nếu chính sách hiện tại đã giữ cho mỗi hành động xác suất ít nhất $\varepsilon/m(s)$, thì chuyển sang chính sách $\varepsilon$-tham lam theo đúng giá trị hành động của nó không làm giảm giá trị tại trạng thái nào. Với Ví dụ 06.5, kết luận thứ nhất là $2{,}6\ge-0{,}2$.
@@ -405,7 +405,7 @@ Ba giả thiết của mệnh đề có vai trò riêng, và mỗi giả thiết
 - Bỏ "$\pi$ là $\varepsilon$-mềm": cũng trong Ví dụ 06.5, chính sách tất định chọn hành động $0$ có giá trị $3$, còn chính sách $0{,}3$-tham lam theo $q_\pi$ có giá trị $2{,}6<3$. Ở Bước 2, trọng số $w(1\mid s)=(0-0{,}1)/0{,}7$ âm, nên lập luận "trung bình không vượt cực đại" không còn dùng được.
 - Bỏ "$\gamma<1$": Bước 4 dùng tính co để đồng nhất giới hạn của $u_j$ với $v_{\pi'}$. Trên dãy năm ô với $\gamma=1$, một chính sách tất định có thể đi vòng mãi giữa B và C và có lợi tức không hữu hạn (Nhận xét 06.2), nên $v_{\pi'}$ có thể không xác định. Kết quả khi $\gamma=1$ cần thêm giả thiết mọi chính sách được xét kết thúc hầu chắc chắn.
 
-Mệnh đề 06.6 mở rộng trường hợp tham lam của Định lý 04.13 sang chính sách $\varepsilon$-tham lam với $\varepsilon>0$ và sang trường hợp $\varepsilon=0$ có đồng hạng, khi $\pi_0$ chia đều xác suất nên là chính sách ngẫu nhiên, ngoài phạm vi Định lý 04.13. Cái giá của việc giữ $\varepsilon>0$ là kết luận chỉ so sánh trong lớp $\varepsilon$-mềm; lặp lại bước này dẫn tới chính sách tốt nhất trong lớp đó, có thể kém hơn chính sách tối ưu (Sutton và Barto, 2018, §5.4). Trong Ví dụ 06.5, chính sách tốt nhất trong lớp $0{,}3$-mềm có giá trị $2{,}6$, còn chính sách tất định chọn hành động $0$ đạt $3$.
+Mệnh đề 06.6 mở rộng trường hợp tham lam của Định lý 04.14 sang chính sách $\varepsilon$-tham lam với $\varepsilon>0$ và sang trường hợp $\varepsilon=0$ có đồng hạng, khi $\pi_0$ chia đều xác suất nên là chính sách ngẫu nhiên. Cái giá của việc giữ $\varepsilon>0$ là kết luận chỉ so sánh trong lớp $\varepsilon$-mềm; lặp lại bước này dẫn tới chính sách tốt nhất trong lớp đó, có thể kém hơn chính sách tối ưu (Sutton và Barto, 2018, §5.4). Trong Ví dụ 06.5, chính sách tốt nhất trong lớp $0{,}3$-mềm có giá trị $2{,}6$, còn chính sách tất định chọn hành động $0$ đạt $3$.
 
 ::: remark Nhận xét 06.7 (Giới hạn của Mệnh đề 06.6 khi học từ mẫu)
 Trong ba thuật toán của chương, tác tử không có $q_\pi$ mà chỉ có bảng $Q$ cập nhật từ một số hữu hạn mẫu, nên giả thiết "$q_\pi$ được biết chính xác" không thỏa, và bước $\varepsilon$-tham lam có thể làm giá trị giảm, như phản ví dụ $2{,}6\to-0{,}2$ sau Mệnh đề 06.6.
@@ -1040,11 +1040,11 @@ $$
 r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)\max_{a'}Q_t(s',a'),
 $$
 
-đúng là vế phải của phương trình Bellman tối ưu (Bellman optimality equation) cho $q_*$ (Định lý 04.25(c)).
+đúng là vế phải của phương trình Bellman tối ưu (Bellman optimality equation) cho $q_*$ (Hệ quả 03.18).
 
-Dạng $Q$ của toán tử Bellman tối ưu biến bảng $Q$ thành bảng có ô $(s,a)$ bằng biểu thức trên, với $Q$ thay cho $Q_t$; toán tử $T_*$ trong bảng ký hiệu tác động trên bảng $\mathcal S\to\mathbb R$. Nhắc lại Mệnh đề 04.24: khi $\gamma<1$, $T_*$ là ánh xạ co hệ số $\gamma$ theo chuẩn vô cùng, vì $|\max_ax_a-\max_ay_a|\le\max_a|x_a-y_a|$ (Bổ đề 04.23).
+Dạng $Q$ của toán tử Bellman tối ưu biến bảng $Q$ thành bảng có ô $(s,a)$ bằng biểu thức trên, với $Q$ thay cho $Q_t$; toán tử $T_*$ trong bảng ký hiệu tác động trên bảng $\mathcal S\to\mathbb R$. Nhắc lại Mệnh đề 04.21(c): khi $\gamma<1$, $T_*$ là ánh xạ co hệ số $\gamma$ theo chuẩn vô cùng, vì $|\max_ax_a-\max_ay_a|\le\max_a|x_a-y_a|$ (Mệnh đề 04.21(a)).
 
-Cùng lập luận áp dụng cho dạng $Q$. Với hai bảng $Q$, $Q'$ bằng $0$ tại trạng thái kết thúc, số hạng $r(s,a)$ triệt tiêu trong hiệu của hai ảnh tại $(s,a)$. Theo Bổ đề 04.23 và $\sum_{s'}p(s'\mid s,a)=1$, hiệu ấy có trị tuyệt đối không vượt
+Cùng lập luận áp dụng cho dạng $Q$. Với hai bảng $Q$, $Q'$ bằng $0$ tại trạng thái kết thúc, số hạng $r(s,a)$ triệt tiêu trong hiệu của hai ảnh tại $(s,a)$. Theo Mệnh đề 04.21(a) và $\sum_{s'}p(s'\mid s,a)=1$, hiệu ấy có trị tuyệt đối không vượt
 
 $$
 \gamma\sum_{s'}p(s'\mid s,a)\max_{a'}\lvert Q(s',a')-Q'(s',a')\rvert\le\gamma\lVert Q-Q'\rVert_\infty ,
@@ -1516,7 +1516,7 @@ Dùng Ví dụ 06.2, 06.3, 06.5 và mẫu 1 của Ví dụ 06.9.
 
 **Câu 3. Sai.** Trong Ví dụ 06.5, $\pi=(0{,}1;\,0{,}1;\,0{,}8)$ có $v_\pi(s)=-0{,}2$ còn $\max_aq_\pi(s,a)=3$. Đẳng thức chỉ đúng khi $\pi$ dồn toàn bộ xác suất vào các hành động cực đại của $q_\pi$.
 
-**Câu 4. Đúng** trong điều kiện đã nêu: $v_\pi\le v_*$ nên $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_\pi(s')]\le q_*(s,a)$ (Định nghĩa 04.19, Mệnh đề 03.3). Với dãy năm ô và $\gamma=1$, $q_*$ chưa được định nghĩa.
+**Câu 4. Đúng** trong điều kiện đã nêu: $v_\pi\le v_*$ nên $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_\pi(s')]\le q_*(s,a)$ (Định nghĩa 03.14, Mệnh đề 03.3). Với dãy năm ô và $\gamma=1$, $q_*$ chưa được định nghĩa.
 
 **Câu 5. Sai.** Ở mẫu 1 của Ví dụ 06.9, $\delta=0$ và $Q(\mathrm D,0)$ giữ giá trị $0$. Nếu dữ liệu sinh bởi chính sách $1/4$-tham lam $\pi$ theo bảng khởi tạo nghiêng phải (Ví dụ 06.4), giải $v_\pi=T_\pi v_\pi$ trên B, C, D được $v_\pi(\mathrm C)=3478/7$, nên $q_\pi(\mathrm D,0)=-1+v_\pi(\mathrm C)=3471/7\approx495{,}9\ne0$. Sai lệch bằng $0$ chỉ nói mục tiêu, vốn chứa ước lượng $Q(\mathrm C,0)=1$, trùng giá trị cũ.
 
