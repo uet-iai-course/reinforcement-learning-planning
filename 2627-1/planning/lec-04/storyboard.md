@@ -253,7 +253,7 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 - **Số đếm:** xem mục 4; trần 30 (có hình).
 - **Ghi chú diễn giả:** Đây là xe đua của Bài 02 và Bài 03. Từ Mát, chậm giữ xe ở Mát, thưởng 1; nhanh cho thưởng 2, sang Mát hay Nóng mỗi khả năng một nửa. Từ Nóng, chậm cho thưởng 1; nhanh làm xe quá nhiệt, thưởng $-10$. Mỗi chính sách tất định giữ một loại cạnh ở mỗi nút, nên có $2\cdot2=4$ chính sách. Bốn cặp giá trị là nghiệm của bốn hệ $2\times2$ ở Bài 03. So bốn chính sách tất định chưa đủ để kết luận tối ưu, vì còn các chính sách ngẫu nhiên; kết luận đến từ chứng nhận: $v_{\pi_1}$ thỏa phương trình tối ưu (Ví dụ 03.10, Định lý 03.17). Ô viền là hành động $\pi_1$ chọn; số 3 là $\tfrac12\cdot\tfrac72+\tfrac12\cdot\tfrac52$. Chọn đều có $v=(\tfrac{24}{17};-\tfrac{84}{17})$, dùng ở bài tập. **Nguồn:** Klein và Abbeel, CS188; ghi chú bài giảng Bài 04, Ví dụ 04.1. (≈ 146 âm tiết)
 - **Lý do:** bước 2 của NT-RL-14 (ví dụ chung, cách làm thô là mốc so sánh), TB24, TB25. **Mục tiêu:** 2, 4 (dựng ví dụ). **Liên kết:** ← bài toán; → ứng dụng.
-- **Quyết định:** sửa `L04-A04` cũ (mô hình hai trạng thái của deck nguồn tr. 17–21 thay bằng xe đua, lệch P1 của dàn ý). Nguồn: ghi chú Ví dụ 04.1. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `racing-mdp-slide.svg` (γ = 1/2, cạnh π1); bảng "liệt kê $2^2$ hệ"; thêm dòng $3=\tfrac12\cdot\tfrac72+\tfrac12\cdot\tfrac52$; chỉ số hộp "nh: π1", "ch: π1"; Kết luận nêu kết quả Bài 03 ("là nghiệm phương trình tối ưu").
+- **Quyết định:** sửa `L04-A04` cũ (mô hình hai trạng thái của deck nguồn tr. 17–21 thay bằng xe đua, lệch P1 của dàn ý). Nguồn: ghi chú Ví dụ 04.1. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `racing-mdp-slide.svg` (γ = 1/2, cạnh π1); bảng "liệt kê $2^2$ hệ"; thêm dòng $3=\tfrac12\cdot\tfrac72+\tfrac12\cdot\tfrac52$; chỉ số hộp "nh: π1", "ch: π1"; Kết luận nêu kết quả Bài 03 ("là nghiệm phương trình tối ưu"). Vòng 3 deck (2026-12-25): tô ô $\tfrac72$, $\tfrac52$ của hàng $\pi_1$ (bước so bảng).
 
 #### `L04-1-07` Ứng dụng: MDP hữu hạn lập từ dữ liệu
 - **Dữ liệu:** `data-buoc="ung-dung"`, `data-bai-toan="1"`.
@@ -418,7 +418,6 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 #### `L04-2-07` Chạy tay: ĐÁNH-GIÁ-LẶP trên $\pi_1$
 - **Dữ liệu:** `data-buoc="chay-tay"`, `data-thuat-toan="danh-gia-lap"`.
 - **Mặt trang:**
-  - "**Nhắc lại:**"
   - hiển thị: $$\tB\gamma=\tfrac12,\qquad \tD{v_{\pi_1}}=(\tfrac72;\tfrac52);\qquad \varepsilon=0{,}01\ \Rightarrow\ \eta=(1-\tB\gamma)\varepsilon=0{,}005$$
   - bảng:
     - | $k$ | $\tD V$ | quét: $\tD W$ | đo phần dư: $\Delta$ | chặn: $2\Delta$ | kiểm dừng |
@@ -429,11 +428,11 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
     - | $4$–$7$ | ⋮ | ⋮ | giảm nửa | giảm nửa | tiếp | (hiện dần)
     - | $8$ | $(3{,}488;\,2{,}488)$ | $(3{,}494;\,2{,}494)$ | $\tfrac3{512}\approx0{,}0059$ | $\tfrac3{256}$ | tiếp | (hiện dần)
     - | $9$ | $(3{,}494;\,2{,}494)$ | $(3{,}497;\,2{,}497)$ | $\tfrac3{1024}\approx0{,}0029$ | $\tfrac3{512}$ | đạt ngưỡng | (hiện dần)
-  - "Cột $\tD V$ tăng, dưới $\tD{v_{\pi_1}}$: đơn điệu (a); $\lVert\tD{V_9}-\tD{v_{\pi_1}}\rVert_\infty=\tfrac3{512}$." (hiện dần)
+  - "Cột $\tD V$ tăng từ $\tD{V_1}\ge\tD{V_0}$ (đơn điệu (a)), dưới $\tD{v_{\pi_1}}$; $\lVert\tD{V_9}-\tD{v_{\pi_1}}\rVert_\infty=\tfrac3{512}$." (hiện dần)
 - **Số đếm:** xem mục 4; trần 40.
 - **Ghi chú diễn giả:** Mỗi hàng là một lần qua thân vòng lặp. Hàng đầu: quét cho $W=(2;1)$, phần dư 2, lớn hơn $\eta$, nên nhận bảng. Cột chặn là $\Delta/(1-\gamma)=2\Delta$, chặn sai số của bảng $V$ cùng hàng. Từ $k=1$, $W-V$ có hai thành phần bằng nhau, phần dư giảm một nửa mỗi hàng, $\Delta=\tfrac3{2^{k+1}}$, và chặn bằng đúng sai số thật. Lần đầu $\Delta\le0{,}005$ là $k=9$; thuật toán trả $V_9$ với nhãn "đạt ngưỡng". Sai số thật của $V_8$ là $\tfrac3{256}\approx0{,}0117$, trên $0{,}01$, nên ngưỡng không làm chạy thừa lượt nào. **Nguồn:** ghi chú bài giảng Bài 04, Ví dụ 04.4. (≈ 99 âm tiết)
 - **Lý do:** bước 6 (chạy tay ngay sau listing, mỗi lượt bấm một hàm con, fragment chỉ thêm; NT23 ví dụ duy nhất của mạch); hàng "⋮" và cột chặn theo vòng 1 (toàn bài, mạch 2 P7). **Mục tiêu:** 2. **Liên kết:** ← listing; → cài đặt.
-- **Quyết định:** thêm (deck cũ chạy trên mô hình hai trạng thái, `L04-B02`). Nguồn: ghi chú Ví dụ 04.4. Vòng 2 deck (2026-12-24): dòng cuối nối tính đơn điệu (a): cột $V$ tăng, dưới $v_{\pi_1}$.
+- **Quyết định:** thêm (deck cũ chạy trên mô hình hai trạng thái, `L04-B02`). Nguồn: ghi chú Ví dụ 04.4. Vòng 2 deck (2026-12-24): dòng cuối nối tính đơn điệu (a): cột $V$ tăng, dưới $v_{\pi_1}$. Vòng 3 deck (2026-12-25): bỏ nhãn "Nhắc lại:"; dòng cuối nói rõ cột tăng từ $V_1\ge V_0$ (đơn điệu (a)).
 
 #### `L04-2-08` Cài đặt: ĐÁNH-GIÁ-LẶP
 - **Dữ liệu:** `data-buoc="cai-dat"`, `data-thuat-toan="danh-gia-lap"`.
@@ -467,18 +466,18 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 - **Mặt trang:**
   - hai cột:
     - bảng:
-      - | Mỗi lượt | $O(n^2m)$, $m$ hành động; giải hệ $\tfrac23n^3$ |
+      - | Mỗi lượt | $O(n^2m)$, $m$ hành động; hệ: $\tfrac23n^3$ |
       - | Phần dư | (b): $\Delta(\tD{V_k})\le\tB\gamma^k\Delta(\tD{V_0})$ |
       - | Số lượt | $k\ge\log\dfrac{\Delta(\tD{V_0})}{\eta}\Big/\log\dfrac1{\tB\gamma}$ |
-      - | Xe đua | $\log400/\log2\approx8{,}6$: 9 lượt |
+      - | Xe đua | $\log400/\log2\approx8{,}6$: $k=9$ |
       - | Phương sai | 0; chệch $\le\varepsilon$ |
-    - "Rẻ hơn giải hệ khi dưới $\tfrac{2n}{3m}$ lượt: CartPole 108, xe đua $\tfrac23$." (hiện dần)
+    - "Rẻ hơn giải hệ khi dưới $\tfrac{2n}{3m}$ lượt: xe đua $\tfrac23\lt 9$, giải hệ rẻ hơn." (hiện dần)
     - chồng lớp:
       - hình: `sweeps-vs-gamma-deck.svg` (rộng 655 px)
 - **Số đếm:** xem mục 4; trần 30 (có hình; tiêu đề "Chi phí: …" không thuộc nhóm trần riêng).
-- **Ghi chú diễn giả:** Một lượt duyệt mọi bộ $(s,a,s')$, tức $O(n^2m)$ với mô hình đặc. Phần dư là khoảng cách giữa hai bảng liên tiếp và $T_\pi$ co, nên phần dư giảm ít nhất $\gamma$ lần mỗi lượt; lấy log hai vế của $\gamma^k\Delta(V_0)\le\eta$ được chặn số lượt. Với $\gamma=\tfrac12$, $\Delta(V_0)=2$, $\eta=0{,}005$: chặn $8{,}64$, đủ 9 lượt, đúng số lượt thật. Với $\gamma=0{,}9$ và $\eta=10^{-3}$: chặn 73 lượt, thuật toán dừng ở 70. Một lượt tốn khoảng $n^2m$ phép tính, giải hệ $\tfrac23n^3$, nên phép lặp rẻ hơn khi số lượt dưới $\tfrac{2n}{3m}$. CartPole rời rạc hóa có $n=324$, $m=2$: ngưỡng 108 lượt; với $\gamma=0{,}99$, đánh giá chính sách theo dấu góc cần 218 lượt, nên ở cỡ này giải hệ còn rẻ hơn; ngưỡng tăng theo $n$, số lượt thì không. Mô hình đã biết, không lấy mẫu: không có phương sai. **Nguồn:** ghi chú bài giảng Bài 04, §2.6, Ví dụ 04.5. (≈ 151 âm tiết)
+- **Ghi chú diễn giả:** Một lượt duyệt mọi bộ $(s,a,s')$, tức $O(n^2m)$ với mô hình đặc. Phần dư là khoảng cách giữa hai bảng liên tiếp và $T_\pi$ co, nên phần dư giảm ít nhất $\gamma$ lần mỗi lượt; lấy log hai vế của $\gamma^k\Delta(V_0)\le\eta$ được chặn số lượt. Với $\gamma=\tfrac12$, $\Delta(V_0)=2$, $\eta=0{,}005$: chặn $8{,}64$, đủ 9 lượt, đúng số lượt thật. Với $\gamma=0{,}9$ và $\eta=10^{-3}$: chặn 73 lượt, thuật toán dừng ở 70. Một lượt tốn khoảng $n^2m$ phép tính, giải hệ $\tfrac23n^3$, nên phép lặp rẻ hơn khi số lượt dưới $\tfrac{2n}{3m}$. CartPole rời rạc hóa có $n=324$, $m=2$: ngưỡng 108 lượt; với $\gamma=0{,}99$, đánh giá chính sách theo dấu góc cần 218 lượt, nên ở cỡ này giải hệ còn rẻ hơn; ngưỡng tăng theo $n$, số lượt thì không. Xe đua có $n=m=2$: ngưỡng $\tfrac23$ lượt, cần 9 lượt, nên giải hệ rẻ hơn. Mô hình đã biết, không lấy mẫu: không có phương sai. **Nguồn:** ghi chú bài giảng Bài 04, §2.6, Ví dụ 04.5. (≈ 166 âm tiết)
 - **Lý do:** bước 8 (chi phí mỗi lượt, số lượt có dòng sinh ra chặn và dòng thay số, trường hợp xấu nhất; toàn bài E20, mạch 2 P3). **Mục tiêu:** 5. **Liên kết:** ← hội tụ; → câu hỏi.
-- **Quyết định:** sửa `L04-F01` cũ (chi phí một lượt chuyển từ mạch cuối về đây). Số theo ghi chú Ví dụ 04.5: 9 và 70 là số đo, 9 và 73 là chặn (số liệu B11). Vòng 1: đổi tiêu đề; dòng "Bảo đảm" bỏ vì đã nằm ở dòng kiểm dừng của listing và ở trang phần dư. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): định nghĩa $m$; thay số $\tfrac{2n}{3m}$ (CartPole 108, xe đua $\tfrac23$); hàng "Xe đua" mang dòng thay số; hàng Phương sai thêm "chệch $\le\varepsilon$".
+- **Quyết định:** sửa `L04-F01` cũ (chi phí một lượt chuyển từ mạch cuối về đây). Số theo ghi chú Ví dụ 04.5: 9 và 70 là số đo, 9 và 73 là chặn (số liệu B11). Vòng 1: đổi tiêu đề; dòng "Bảo đảm" bỏ vì đã nằm ở dòng kiểm dừng của listing và ở trang phần dư. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): định nghĩa $m$; thay số $\tfrac{2n}{3m}$ (CartPole 108, xe đua $\tfrac23$); hàng "Xe đua" mang dòng thay số; hàng Phương sai thêm "chệch $\le\varepsilon$". Vòng 3 deck (2026-12-25): hàng Xe đua "$k=9$"; fragment "xe đua $\tfrac23<9$, giải hệ rẻ hơn"; ghi chú thêm phép so.
 
 #### `L04-2-11` Câu hỏi: phần dư và sai số
 - **Dữ liệu:** `data-buoc="cau-hoi"`, `data-thuat-toan="danh-gia-lap"`.
@@ -603,17 +602,17 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
     - | $\displaystyle U=(4;0),\ V=0:\quad T_{\pi_1}U=(3;2)\ \ne\ G_{\pi_1}U=(3;\tfrac74),\qquad G_{\pi_1}V=(2;\tfrac32)$ | (hiện dần)
     - | $\displaystyle U-V=(4;0)\xrightarrow{\ \mathrm M\ }(1;0)\xrightarrow{\ \mathrm N\ }(1;\tfrac14)=G_{\pi_1}U-G_{\pi_1}V,\qquad 1\le\tB{\tfrac12}\cdot4$ | (hiện dần)
     - | $\displaystyle G_{\pi_1}\tD{v_{\pi_1}}=(\tfrac72;\tfrac52);\qquad V=0:\ \lVert V-\tD{v_{\pi_1}}\rVert_\infty=\tfrac72\ \le\ \Delta/(1-\tB\gamma)=2/\tB{\tfrac12}=4$ | (hiện dần)
-  - "**Ý tưởng chứng minh.** Ô vừa gán đọc các ô lệch $\le\lVert U-V\rVert_\infty$, rồi nhân $\tB\gamma$; phép gán tại $\tD{v_\pi}$ là phương trình Bellman."
-  - "**Kết luận:** bảng trả về sai số $\le\tB\gamma\Delta/(1-\tB\gamma)$." (hiện dần)
+  - "**Ý tưởng chứng minh.** Ô vừa gán đọc ô lệch $\le\lVert U-V\rVert_\infty$, nhân $\tB\gamma$; tại $\tD{v_\pi}$: phương trình Bellman."
+  - "**Kết luận:** bảng trả về sai số $\le\tB\gamma\Delta/(1-\tB\gamma)$: (a) với $U=\tD{v_\pi}$, rồi (b); $\tD V=0$: $\tfrac32\le2$." (hiện dần)
 - **Số đếm:** xem mục 4; trần 50 (trang "Hội tụ: …" không hình; chốt G1). Dòng thay số dùng cặp bảng của tính co ở mạch 2 (ghi chú Ví dụ 04.3); "Ý nghĩa: 7 lượt thay cho 9" chuyển sang câu nối của `L04-3-05`.
 - **Ghi chú diễn giả:** Gọi $d=\lVert U-V\rVert_\infty$. Quy nạp theo phép gán: hai bảng hiện thời không bao giờ lệch quá $d$, và thành phần vừa ghi lệch không quá $\gamma d$; cuối lượt mọi thành phần đã ghi đúng một lần. Với bảng đầu $v_\pi$, mỗi phép gán ghi lại đúng giá trị cũ, nên $v_\pi$ là điểm bất động. Chặn phần dư lặp chứng minh của đánh giá đồng bộ. Dòng thay số dùng cặp bảng của trang tính co: từ $U=(4;0)$, Mát ghi 3, Nóng đọc 3 vừa ghi và được $\tfrac74$. Ngưỡng $\eta=(1-\gamma)\varepsilon$ của giả mã vẫn dùng được (Mệnh đề 04.11). **Nguồn:** ghi chú bài giảng Bài 04, Mệnh đề 04.11, Ví dụ 04.3. (≈ 113 âm tiết)
 - **Lý do:** bước 8 ở vòng rút gọn (điểm bất động và điều kiện hội tụ). **Mục tiêu:** 5. **Liên kết:** ← chạy tay; → thứ tự quét.
-- **Quyết định:** thêm. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`.
+- **Quyết định:** thêm. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 3 deck (2026-12-25): Kết luận nối (a) với $U=v_\pi$ rồi (b); thêm $V=0$: $\tfrac32\le2$; ý chứng minh rút gọn.
 
 #### `L04-3-05` Thứ tự quét đổi tốc độ: dãy năm ô
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="danh-gia-tai-cho"`.
 - **Mặt trang:**
-  - "$\tB\gamma$ chỉ là chặn trên; thứ tự quét đổi tốc độ thật."
+  - "$\tB\gamma$ chỉ là chặn trên; xe đua chuyển hai chiều, tại chỗ lợi 2 lượt."
   - chồng lớp:
     - hình: `sweep-errors-slide.svg` (rộng 560 px) (hiện dần)
     - hình: `chain-five-order-deck.svg` (rộng 880 px) (hiện dần)
@@ -621,7 +620,7 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 - **Số đếm:** xem mục 4; trần 30 (có hình).
 - **Ghi chú diễn giả:** Dãy năm ô $\mathrm c_1$ đến $\mathrm c_5$, $\mathrm c_5$ là đích; chính sách luôn sang phải; thưởng $-1$ mỗi bước, $+10$ khi vào đích; $\gamma=0{,}9$. Quét ngược $\mathrm c_4,\mathrm c_3,\mathrm c_2,\mathrm c_1$: $\mathrm c_4$ nhận 10 trước, $\mathrm c_3$ đọc ngay 10, và cứ thế. Quét xuôi, mỗi ô đọc ô bên phải trước khi ô đó được ghi, nên mọi bảng trùng bảng đồng bộ. Khi chuyển trạng thái chủ yếu đi một hướng, quét ngược hướng đó cho giá trị mới lan xa nhất (Nhận xét 04.12). Giới hạn không đổi theo thứ tự. Hình đầu: xe đua, Mát trước Nóng, tại chỗ 7 lượt, đồng bộ 9 lượt; cùng chặn $\gamma$, nên $\gamma$ chỉ là chặn trên. **Nguồn:** ghi chú bài giảng Bài 04, Ví dụ 04.7, Nhận xét 04.12. (≈ 125 âm tiết)
 - **Lý do:** kết quả của cải tiến trên một ví dụ phụ chỉ để lại một dòng kết quả và một hình (NT23, TB25; rủi ro 7, 18). **Mục tiêu:** 5. **Liên kết:** ← hội tụ; → câu hỏi.
-- **Quyết định:** sửa `L04-E06`, `L04-E06b` cũ (gộp, bỏ chạy tay bốn lượt). Số theo ghi chú Ví dụ 04.7 (vai số liệu đã tính lại, rủi ro 18). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `sweep-errors-slide.svg` (lớp đầu, mờ đi ở bước 1), hình dãy năm ô hiện ở bước 1; câu dẫn "$\gamma$ chỉ là chặn trên".
+- **Quyết định:** sửa `L04-E06`, `L04-E06b` cũ (gộp, bỏ chạy tay bốn lượt). Số theo ghi chú Ví dụ 04.7 (vai số liệu đã tính lại, rủi ro 18). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `sweep-errors-slide.svg` (lớp đầu, mờ đi ở bước 1), hình dãy năm ô hiện ở bước 1; câu dẫn "$\gamma$ chỉ là chặn trên". Vòng 3 deck (2026-12-25): câu dẫn "xe đua chuyển hai chiều, tại chỗ lợi 2 lượt".
 
 #### `L04-3-06` Câu hỏi: lượt tại chỗ, Nóng trước Mát
 - **Dữ liệu:** `data-buoc="cau-hoi"`, `data-thuat-toan="danh-gia-tai-cho"`.
@@ -810,21 +809,21 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 - **Số đếm:** xem mục 4; trần 40.
 - **Ghi chú diễn giả:** Cột $V$ là giá trị đã có ở bảng bốn chính sách của mạch mở đầu; số in đậm là cực đại mỗi cặp. Vòng 1 là phép tính của trang ý tưởng. Vòng 2: $Q_V(\mathrm M,\mathrm{nh})=2+\tfrac12\cdot2=3$ lớn hơn $Q_V(\mathrm M,\mathrm{ch})=2$, nên Mát đổi sang nhanh; ở Nóng, chậm giữ vì $2>-10$. Vòng 3: $\pi_1$ đã chọn hành động đạt cực đại ở cả hai trạng thái, nên thuật toán trả $\pi_1$ với nhãn "ổn định". Không có hòa nào ở ví dụ này. Hàm `policy_iteration` trong ghi chú trả cùng kết quả, lịch sử số trạng thái đổi hành động là $[2,1,0]$. Vòng 2 có $d(\mathrm N)=0$ mà giá trị ở Nóng vẫn tăng $\tfrac12$: định lý chỉ cho chặn dưới. Ba lần đánh giá, so với bốn hệ của phép liệt kê. **Nguồn:** ghi chú bài giảng Bài 04, Ví dụ 04.9. (≈ 141 âm tiết)
 - **Lý do:** bước 6 (chạy tay ngay sau listing, mỗi lượt bấm một hàm con; ví dụ chung, NT23). **Mục tiêu:** 4. **Liên kết:** ← listing; → cài đặt.
-- **Quyết định:** sửa `L04-D02` cũ (ba vòng trên xe đua). Nguồn: ghi chú Ví dụ 04.9. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): Nhắc lại thêm quy ước "đậm: cực đại"; bỏ $\gamma=\tfrac12$ để giữ trần 40.
+- **Quyết định:** sửa `L04-D02` cũ (ba vòng trên xe đua). Nguồn: ghi chú Ví dụ 04.9. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): Nhắc lại thêm quy ước "đậm: cực đại"; bỏ $\gamma=\tfrac12$ để giữ trần 40. Vòng 3 deck (2026-12-25): bỏ tô cột $\pi'$ (chỉ tô ô cực đại).
 
 #### `L04-4-09` Cài đặt: LẶP-CHÍNH-SÁCH
 - **Dữ liệu:** `data-buoc="cai-dat"`, `data-thuat-toan="lap-chinh-sach"`.
 - **Mặt trang:**
   - hai cột:
     - danh sách:
-      - "Sai số đánh giá (làm tròn, ngưỡng) tạo $d(s)$ dương giả: đổi qua lại, mất chứng nhận, bảo đảm dừng."
+      - "Sai số đánh giá tạo $d(s)$ dương giả: đổi qua lại; mất chứng nhận, mất bảo đảm dừng."
       - "Cách chữa: giải hệ; lệch dưới $\tau=10^{-9}$ coi là hòa."
     - chồng lớp:
       - hình: `pi-loop-slide.svg` (rộng 480 px)
 - **Số đếm:** xem mục 4; trần 40.
 - **Ghi chú diễn giả:** Phép so `==` giữa hai số thực bằng nhau về lý thuyết có thể sai do làm tròn, và vòng lặp có thể đổi qua lại giữa hai hành động đồng hạng; `greedy_keep_ties` giữ hành động cũ khi nó kém cực đại không quá $\tau$. Với đánh giá lặp có ngưỡng, bảng chỉ gần $v_\pi$: nhãn "ổn định" mất tính chứng nhận và mệnh đề dừng hữu hạn không còn áp dụng (Nhận xét 04.19): sai số của bảng có thể làm lợi một bước tính được dương ở chỗ lợi thật bằng 0, nên giá trị không còn chắc tăng chặt qua mỗi lần đổi. Hình nhắc vòng của LẶP-CHÍNH-SÁCH: chỉ khi bước đánh giá cho đúng $v_\pi$, nhánh "π′ = π" mới là chứng nhận. Nhãn "chưa chứng nhận" trả $\pi$ đã đánh giá; $\pi'$ chưa đánh giá. **Nguồn:** ghi chú bài giảng Bài 04, Nhận xét 04.19; notebook thực hành Bài 04. (≈ 155 âm tiết)
 - **Lý do:** bước 7. **Mục tiêu:** 4. **Liên kết:** ← chạy tay; → dừng hữu hạn.
-- **Quyết định:** thêm. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `pi-loop-slide.svg`; mục 1 nêu vì sao đánh giá phải chính xác ($d(s)$ dương giả).
+- **Quyết định:** thêm. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `pi-loop-slide.svg`; mục 1 nêu vì sao đánh giá phải chính xác ($d(s)$ dương giả). Vòng 3 deck (2026-12-25): mục 1: "mất chứng nhận, mất bảo đảm dừng".
 
 #### `L04-4-10` Hội tụ: lặp chính sách dừng sau hữu hạn vòng
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="lap-chinh-sach"`.
@@ -879,11 +878,11 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
       - hình: `pi-changes-cartpole-deck.svg` (rộng 600 px)
     - chồng lớp:
       - hình: `cartpole-return-slide.svg` (rộng 540 px) (hiện dần)
-  - "**Lưu ý:** tối ưu cho MDP 324 ô, không cho CartPole liên tục." (hiện dần)
+  - "**Lưu ý:** chệch do gộp ô: tối ưu cho MDP 324 ô, không cho CartPole liên tục." (hiện dần)
 - **Số đếm:** xem mục 4; trần 40 (trang "Hội tụ …" có hình; chốt G1).
 - **Ghi chú diễn giả:** Chặn của mệnh đề dừng hữu hạn tăng theo hàm mũ của $n$, nhưng số vòng thật nhỏ hơn rất nhiều: ba vòng trên xe đua, sáu vòng trên CartPole rời rạc hóa. Vòng đầu đổi hơn một nửa số ô; vòng 6 không đổi ô nào, và đó là phép kiểm "ổn định". Trên 100 lượt trong môi trường liên tục, chính sách tìm được giữ cột trung bình 343,4 bước, sai số chuẩn 9,2. Gộp trạng thái làm mất tính Markov, nên chính sách chỉ tối ưu cho MDP 324 ô (Tình huống 04.2). **Nguồn:** ghi chú bài giảng Bài 04, Tình huống 04.1, 04.2; notebook thực hành Bài 04, mục 6–8. (≈ 114 âm tiết)
 - **Lý do:** bước 8 (chi phí mỗi vòng, số vòng đo được, kết quả của ứng dụng `L04-4-03`). **Mục tiêu:** 5. **Liên kết:** ← ý tưởng chứng minh; → câu hỏi.
-- **Quyết định:** sửa `L04-F05b` cũ (số đo của notebook). Tiêu đề có "Hội tụ" để dùng trần của trang hội tụ (dàn ý D12 "Chi phí mỗi vòng"). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `cartpole-return-slide.svg` thay dòng 343,4/43,6; hiển thị chi phí sáu vòng $\approx1{,}4\cdot10^8$ với $n=324$, $m=2$.
+- **Quyết định:** sửa `L04-F05b` cũ (số đo của notebook). Tiêu đề có "Hội tụ" để dùng trần của trang hội tụ (dàn ý D12 "Chi phí mỗi vòng"). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `cartpole-return-slide.svg` thay dòng 343,4/43,6; hiển thị chi phí sáu vòng $\approx1{,}4\cdot10^8$ với $n=324$, $m=2$. Vòng 3 deck (2026-12-25): Lưu ý nêu "chệch do gộp ô".
 
 #### `L04-4-14` Câu hỏi: cải thiện từ $\pi_2$
 - **Dữ liệu:** `data-buoc="cau-hoi"`, `data-thuat-toan="lap-chinh-sach"`.
@@ -949,11 +948,11 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
       - hình: `pi-vs-vi-sweeps-deck.svg` (rộng 730 px)
   - hiển thị: $$\tD{V_0}=(-\tfrac23;-10):\ \max\bigl\{\tD{Q_V}(\mathrm M,\mathrm{ch}),\tD{Q_V}(\mathrm M,\mathrm{nh})\bigr\}=\max\bigl\{\tfrac23,-\tfrac23\bigr\}=\tfrac23$$
   - "**Lặp giá trị** (value iteration): cực đại ngay trong lượt." (hiện dần)
-  - hiển thị (hiện dần): $$\tD{V_1}=(\tfrac23;-\tfrac53):\ \max\bigl\{\tA1+\tB{\tfrac12}\cdot\tfrac23,\ \tA2+\tB{\tfrac12}\bigl(\tfrac12\cdot\tfrac23-\tfrac12\cdot\tfrac53\bigr)\bigr\}=\max\bigl\{\tfrac43,\tfrac74\bigr\}=\tfrac74$$
+  - hiển thị (hiện dần): $$\tD{V_1}=(\tfrac23;-\tfrac53):\ \max\bigl\{\tA1+\tB{\tfrac12}\cdot\tfrac23,\ \tA2+\tB{\tfrac12}\bigl(\tfrac12\cdot\tfrac23-\tfrac12\cdot\tfrac53\bigr)\bigr\}=\max\bigl\{\tfrac43{}_{\,\mathrm{ch}},\tfrac74{}_{\,\mathrm{nh}}\bigr\}$$
 - **Số đếm:** xem mục 4; trần 30 (có hình).
 - **Ghi chú diễn giả:** Giới hạn của lặp chính sách, bằng số: nếu thay giải hệ bằng đánh giá lặp khởi động từ $v_{\pi_{\mathrm{nh}}}=(-\tfrac23;-10)$, thì lặp $T_{\pi_{\mathrm{ch}}}$ cần 9 lượt để sai số tới $(2;2)$ dưới $0{,}01$. Hàng dưới của hình: chính sách tham lam theo bảng đã là $\pi_1$ từ lượt 1 và không đổi ở tám lượt còn lại; tám lượt đó chỉ làm chính xác giá trị của một chính sách sẽ bị bỏ. Ý tưởng: thay kỳ vọng theo $\pi$ bằng cực đại theo hành động ngay trong lượt quét. Khác đánh giá lặp ở chỗ chọn hành động trong lúc quét. Ở dòng lượt 2, $-\tfrac12=\tfrac12\cdot\tfrac23+\tfrac12\cdot(-\tfrac53)$ là giá trị kế trung bình khi chọn nhanh ở Mát. **Nguồn:** ghi chú bài giảng Bài 04, §5.1. (≈ 126 âm tiết)
 - **Lý do:** bước 9 rồi bước 5 (giới hạn có số mở vòng mới; một cập nhật tính tay). **Mục tiêu:** 4. **Liên kết:** ← tiêu đề mạch; → toán tử $T_*$.
-- **Quyết định:** gộp `L04-E01`, `L04-E01b` cũ (giới hạn có số và hình; mục 7, lệch 7). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): câu dẫn "Lặp chính sách, vòng 2 …" đặt cạnh hình; viết trung bình $-\tfrac12$ ra trong hiển thị.
+- **Quyết định:** gộp `L04-E01`, `L04-E01b` cũ (giới hạn có số và hình; mục 7, lệch 7). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): câu dẫn "Lặp chính sách, vòng 2 …" đặt cạnh hình; viết trung bình $-\tfrac12$ ra trong hiển thị. Vòng 3 deck (2026-12-25): nhãn ch/nh cho hai giá trị trong cực đại của $V_1$.
 
 #### `L04-5-02` Toán tử Bellman tối ưu (Bellman optimality operator)
 - **Dữ liệu:** `data-buoc="tinh-chat"`, `data-thuat-toan="lap-gia-tri"`.
@@ -997,14 +996,14 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
     →→Q(s, a) ← Σ p(s′, r | s, a)·[r + γ·V(s′)],  mọi (s, a)  ▷ nhìn trước
     →→W(s) ← maxa Q(s, a);  πV(s) ← a đầu tiên đạt max  ▷ cực đại thay Σa π(a | s)·Q(s, a)
     →→Δ ← ‖W − V‖∞  ▷ phần dư Δ*(V) = ‖T*V − V‖∞
-    →→nếu Δ ≤ η: trả (V, πV, Δ, k), "đạt ngưỡng"  ▷ V sai số ≤ ε; πV chưa chứng nhận, kém v* ≤ 2γε/(1−γ)
+    →→nếu Δ ≤ η: trả (V, πV, Δ, k), "đạt ngưỡng"  ▷ V sai số ≤ ε; πV chưa chứng nhận
     →→nếu k = K: trả (V, πV, Δ, k), "hết ngân sách, chưa đạt ngưỡng"
     →→V ← W;  k ← k + 1
     ```
 - **Số đếm:** xem mục 4; trần 40 (chữ trong `pre` không tính).
 - **Ghi chú diễn giả:** Lặp giá trị (value iteration). So với đánh giá lặp, hai dòng tô màu thay `QUÉT-ĐỒNG-BỘ`: tính giá trị nhìn trước của mọi cặp từ cùng bảng $V$, rồi lấy cực đại và ghi lại hành động đạt cực đại; khi hòa, chọn hành động có chỉ số nhỏ nhất. Phần dư Bellman tối ưu $\Delta_*(V)$ đo mức thay đổi sau một lượt. Bảng trả về, chính sách trích và phần dư cùng tính từ một bảng $V$; $\pi_V$ chỉ dùng để trích chính sách. Chi phí mỗi lượt vẫn $O(n^2m)$, cộng phép cực đại. **Nguồn:** ghi chú bài giảng Bài 04, Thuật toán 04.22. (≈ 105 âm tiết)
 - **Lý do:** bước 6 ở vòng rút gọn (chỉ tô dòng đổi). **Mục tiêu:** 4. **Liên kết:** ← tính co; → chạy tay.
-- **Quyết định:** sửa `L04-E04` cũ (ngưỡng, ngân sách, nhãn dừng, chính sách trích). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): chú thích dòng trả: $\pi_V$ kém $v_*$ không quá $2\gamma\varepsilon/(1-\gamma)$ (phần đọc thêm).
+- **Quyết định:** sửa `L04-E04` cũ (ngưỡng, ngân sách, nhãn dừng, chính sách trích). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): chú thích dòng trả: $\pi_V$ kém $v_*$ không quá $2\gamma\varepsilon/(1-\gamma)$ (phần đọc thêm). Vòng 3 deck (2026-12-25): rút chú thích dòng trả cho vừa khung.
 
 #### `L04-5-05` Chạy tay: LẶP-GIÁ-TRỊ từ giá trị của luôn nhanh
 - **Dữ liệu:** `data-buoc="chay-tay"`, `data-thuat-toan="lap-gia-tri"`.
@@ -1015,11 +1014,12 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
     - | $0$ | $(-\tfrac23;-10)$ | $\tfrac{25}2$ | $(\mathbf{\tfrac23};-\tfrac23)$ | $(\mathbf{-\tfrac53};-10)$ | $(\tfrac23;-\tfrac53)$ | luôn chậm | $\tfrac{25}3$ |
     - | $1$ | $(\tfrac23;-\tfrac53)$ | $\tfrac{25}6$ | $(\tfrac43;\mathbf{\tfrac74})$ | $(\mathbf{\tfrac34};-10)$ | $(\tfrac74;\tfrac34)$ | $\tC{\pi_1}$ | $\tfrac{29}{12}$ |
     - | $2$ | $(\tfrac74;\tfrac34)$ | $\tfrac74$ | $(\tfrac{15}8;\mathbf{\tfrac{21}8})$ | $(\mathbf{\tfrac{13}8};-10)$ | $(\tfrac{21}8;\tfrac{13}8)$ | $\tC{\pi_1}$ | $\tfrac78$ |
-  - "$T_*$ co: phần dư giảm ít nhất nửa; $\eta=1$: trả $\tD{V_2}$, sai số $\tfrac74\le2$, $\pi_V=\tC{\pi_1}$." (hiện dần)
+  - "$T_*$ co: phần dư giảm ít nhất nửa." (hiện dần)
+  - hiển thị (hiện dần): $$\begin{aligned}&\eta=1:\ \Delta_*(\tD{V_2})=\tfrac78\le1\ \Rightarrow\ \lVert\tD{V_2}-\tD{v_*}\rVert_\infty\le2\cdot\tfrac78=\tfrac74\le\varepsilon=2\\&\pi_V=\tC{\pi_1}:\ \lVert\tD{v_*}-\tD{v_{\pi_V}}\rVert_\infty=0\le\tfrac{2\tB\gamma\varepsilon}{1-\tB\gamma}=4\end{aligned}$$
 - **Số đếm:** xem mục 4; trần 40.
-- **Ghi chú diễn giả:** Trung bình trạng thái kế của bảng hiện tại là $-\tfrac{16}3$, $-\tfrac12$, $\tfrac54$ ở ba hàng. Hàng đầu trùng một lượt đánh giá luôn chậm. Ở $k=1$, Mát: luôn chậm cho $\tfrac43$, cực đại chọn nhanh, $\tfrac74$; đó là chỗ lặp giá trị tách khỏi đánh giá luôn chậm. Cột sai số so với $v_*$ giảm một nửa mỗi lượt từ $k=2$. Dòng cuối kiểm tính co: $\tfrac{29}{12}\le\tfrac12\cdot\tfrac{25}3$, $\tfrac78\le\tfrac12\cdot\tfrac{29}{12}$. Với $\eta=0{,}005$, hàm `value_iteration` của ghi chú, chạy từ $v_{\pi_{\mathrm{nh}}}$, dừng ở $k=10$ với nhãn "đạt ngưỡng" và trả $\pi_1$; để sai số dưới $10^{-3}$, lặp giá trị cần 13 lượt. Dòng cuối chạm đủ bốn dòng của listing: nhìn trước, cực đại, phần dư, kiểm dừng và trả; với $\varepsilon=2$, bảng trả về là bảng của lượt 2, chưa nhận $\tD{V_3}$. **Nguồn:** ghi chú bài giảng Bài 04, Ví dụ 04.10. (≈ 141 âm tiết)
+- **Ghi chú diễn giả:** Trung bình trạng thái kế của bảng hiện tại là $-\tfrac{16}3$, $-\tfrac12$, $\tfrac54$ ở ba hàng. Hàng đầu trùng một lượt đánh giá luôn chậm. Ở $k=1$, Mát: luôn chậm cho $\tfrac43$, cực đại chọn nhanh, $\tfrac74$; đó là chỗ lặp giá trị tách khỏi đánh giá luôn chậm. Cột sai số so với $v_*$ giảm một nửa mỗi lượt từ $k=2$. Dòng cuối kiểm tính co: $\tfrac{29}{12}\le\tfrac12\cdot\tfrac{25}3$, $\tfrac78\le\tfrac12\cdot\tfrac{29}{12}$. Với $\eta=0{,}005$, hàm `value_iteration` của ghi chú, chạy từ $v_{\pi_{\mathrm{nh}}}$, dừng ở $k=10$ với nhãn "đạt ngưỡng" và trả $\pi_1$; để sai số dưới $10^{-3}$, lặp giá trị cần 13 lượt. Dòng cuối chạm đủ bốn dòng của listing: nhìn trước, cực đại, phần dư, kiểm dừng và trả; với $\varepsilon=2$, bảng trả về là bảng của lượt 2, chưa nhận $\tD{V_3}$. Chính sách tham lam theo $\tD{V_2}$ là $\pi_1$, trùng chính sách tối ưu, nên mất mát bằng 0, dưới chặn $2\gamma\varepsilon/(1-\gamma)=4$. **Nguồn:** ghi chú bài giảng Bài 04, Ví dụ 04.10. (≈ 162 âm tiết)
 - **Lý do:** bước 6 (chạy tay ngay sau listing; ví dụ chung). **Mục tiêu:** 4. **Liên kết:** ← listing; → bảo đảm khi dừng.
-- **Quyết định:** sửa `L04-E02` cũ (ba lượt trên xe đua thay mô hình hai trạng thái; đặt ngay sau listing). Nguồn: ghi chú Ví dụ 04.10. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): dòng cuối là ví dụ "chưa chứng nhận": $\eta=1$, trả $V_2$, sai số $\tfrac74\le2$, $\pi_V=\pi_1$.
+- **Quyết định:** sửa `L04-E02` cũ (ba lượt trên xe đua thay mô hình hai trạng thái; đặt ngay sau listing). Nguồn: ghi chú Ví dụ 04.10. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): dòng cuối là ví dụ "chưa chứng nhận": $\eta=1$, trả $V_2$, sai số $\tfrac74\le2$, $\pi_V=\pi_1$. Vòng 3 deck (2026-12-25): dòng kết thành khối công thức: $\Delta_*(V_2)=\tfrac78\le1$, sai số $\tfrac74\le2$, $\pi_V=\pi_1$, mất mát $0\le4$. Sửa độ chính xác v5 (2026-12-25): dòng 1 viết chặn "$\le2\cdot\tfrac78=\tfrac74$" thay dấu bằng.
 
 #### `L04-5-06` Hội tụ: lặp giá trị và điều kiện dừng
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="lap-gia-tri"`.
@@ -1045,14 +1045,14 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
     - | Lặp chính sách | giải hệ $\tfrac23n^3$ + cải thiện | “ổn định”, hữu hạn vòng | chính sách tối ưu | đã chứng nhận |
     - | Lặp giá trị | một lượt $O(n^2m)$ | $\Delta_*\le\eta$ | sai số $\le\varepsilon$ | chưa chứng nhận |
   - hai cột:
-    - "CartPole, $n=324$, $m=2$, $\tB\gamma=0{,}99$: 6 vòng $\approx1{,}4\cdot10^8$ phép tính, 736 lượt $\approx1{,}5\cdot10^8$."
-    - "Bên nào rẻ hơn phụ thuộc $n$, $\tB\gamma$ và cách đánh giá." (hiện dần)
+    - "CartPole, sáu vòng so với 736 lượt:"
+    - hiển thị: $$\begin{aligned}&n=324,\ m=2,\ \tB\gamma=0{,}99\\&6\bigl(\tfrac23n^3+n^2m\bigr)\approx1{,}4\cdot10^8\\&736\,n^2m\approx1{,}5\cdot10^8\end{aligned}$$
     - chồng lớp:
       - hình: `value-plane-paths-deck.svg` (rộng 650 px)
 - **Số đếm:** xem mục 4; trần 60 (trang so sánh).
 - **Ghi chú diễn giả:** Trên hình, lặp chính sách nhảy giữa giá trị của các chính sách; lặp giá trị đi qua các bảng không phải giá trị của chính sách nào, rồi tới $v_*$. Trên xe đua: ba lần đánh giá so với 13 lượt để sai số dưới $10^{-3}$. Mỗi vòng của lặp chính sách đắt hơn một lượt của lặp giá trị, nhưng số vòng nhỏ hơn nhiều. Trên CartPole rời rạc hóa với $\gamma=0{,}99$, một vòng gồm một lần giải hệ $324\times324$, còn lặp giá trị cần 736 lượt; chặn số lượt với phần dư đầu bằng 1 cho 917. Hai thuật toán trả cùng chính sách trên cả hai mô hình. **Nguồn:** ghi chú bài giảng Bài 04, Nhận xét 04.24; notebook thực hành Bài 04, mục 6.6, 7.2, 7.4. (≈ 131 âm tiết)
 - **Lý do:** NT15, TB25 (bảng so sánh hai phương pháp trên cùng tiêu chí và cùng số liệu). **Mục tiêu:** 5. **Liên kết:** ← bảo đảm; → khung chung.
-- **Quyết định:** thêm (Nhận xét 04.24; cột so sánh của `L04-G02` cũ chuyển về đây và về `L04-6-04`). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`.
+- **Quyết định:** thêm (Nhận xét 04.24; cột so sánh của `L04-G02` cũ chuyển về đây và về `L04-6-04`). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 3 deck (2026-12-25): chi phí CartPole thành khối công thức ba dòng; bỏ fragment kết.
 
 #### `L04-5-08` Lặp chính sách tổng quát
 - **Dữ liệu:** `data-buoc="cai-tien"`.
@@ -1064,19 +1064,20 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
     - listing:
       ```
       TỔNG-QUÁT-ℓ(p, γ, V₀, π⁽⁰⁾, ℓ, K)
-      →V ← V₀;  π ← π⁽⁰⁾
+      →V ← V₀;  π ← π⁽⁰⁾  ▷ xe đua: V₀ = vnh
       →với k = 1, …, K:
-      →→π ← CẢI-THIỆN-THAM-LAM(V, π)
-      →→lặp ℓ lần: V ← TπV
-      →→→▷ thay ĐÁNH-GIÁ(π): giải hệ
-      →→→▷ Tπ: O(n²), rẻ hơn T* m lần
-      →trả (π, V)
+      →→π ← CẢI-THIỆN-THAM-LAM(V, π)  ▷ Q: n²m
+      →→V ← maxa Q  ▷ = T*V, dùng lại Q
+      →→lặp ℓ − 1 lần: V ← TπV  ▷ n², thay giải hệ
+      →trả (π, V)  ▷ sau K vòng
+      →▷ ℓ = 2: luôn chậm, (2/3; −5/3) → (4/3; 3/4); π₁
+      →▷ m = 2: 13·2 = 26; 7·3 = 21; 5·4 = 20 (×n²)
       →▷ ℓ = 1: lặp giá trị; ℓ → ∞: lặp chính sách
       ```
 - **Số đếm:** xem mục 4; trần 30 (có hình).
-- **Ghi chú diễn giả:** Lặp chính sách tổng quát giữ cặp chính sách, bảng; đánh giá đưa bảng lại gần $v_\pi$ bằng một hay nhiều lượt $T_\pi$ ở một số trạng thái, cải thiện đặt chính sách tham lam theo bảng ở một số trạng thái (Định nghĩa 04.25). Mã giả là trường hợp riêng: lặp chính sách cải biên của phần đọc thêm. Lặp giá trị ở đầu trái trục, vì một lượt $T_*$ bằng một lần cải thiện rồi một lượt $T_\pi$; lặp chính sách ở đầu phải. Ở giữa, mỗi vòng $\ell$ lượt đánh giá. Trên xe đua, $\ell=1,2,3$ cần 13, 7, 5 vòng, 13, 14, 15 lượt. Điểm giữa hội tụ ở phần đọc thêm của ghi chú. Một lượt cực đại tính $Q_V$ cho mọi hành động, $O(n^2m)$; một lượt $T_\pi$ tất định chỉ một hành động mỗi ô, $O(n^2)$; $\ell=2$: 7 lượt cực đại, 7 lượt $T_\pi$. **Nguồn:** ghi chú bài giảng Bài 04, Định nghĩa 04.25 và phần đọc thêm. (≈ 163 âm tiết)
+- **Ghi chú diễn giả:** Lặp chính sách tổng quát giữ cặp chính sách, bảng; đánh giá đưa bảng lại gần $v_\pi$ bằng một hay nhiều lượt $T_\pi$ ở một số trạng thái, cải thiện đặt chính sách tham lam theo bảng ở một số trạng thái (Định nghĩa 04.25). Mã giả là lặp chính sách cải biên của phần đọc thêm. Lặp giá trị ở đầu trái trục, vì một lượt $T_*$ bằng một lần cải thiện rồi một lượt $T_\pi$; lặp chính sách ở đầu phải. Ở giữa, mỗi vòng $\ell$ lượt đánh giá. Trên xe đua, $\ell=1,2,3$ cần 13, 7, 5 vòng, 13, 14, 15 lượt. Trong mã giả, lượt đầu của mỗi vòng dùng lại $Q$ của bước cải thiện nên trùng một lượt $T_*$; còn lại $\ell-1$ lượt $T_\pi$. Với $m=2$, một lượt cực đại tốn $2n^2$, một lượt $T_\pi$ tốn $n^2$: $13\cdot2=26$, $7\cdot3=21$, $5\cdot4=20$ đơn vị $n^2$. **Nguồn:** ghi chú bài giảng Bài 04, Định nghĩa 04.25 và phần đọc thêm. (≈ 162 âm tiết)
 - **Lý do:** bước 9 (cải tiến dạng khung; không thuật toán mới, không `data-thuat-toan`). **Mục tiêu:** 4. **Liên kết:** ← so sánh; → bỏ yêu cầu quét đủ.
-- **Quyết định:** sửa `L04-F04` cũ (hình trục ba điểm). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `gpi-axis-slide.svg`; Định nghĩa theo Định nghĩa 04.25 (độ chính xác v2); thêm listing TỔNG-QUÁT-ℓ với dòng đổi tô.
+- **Quyết định:** sửa `L04-F04` cũ (hình trục ba điểm). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): gắn `gpi-axis-slide.svg`; Định nghĩa theo Định nghĩa 04.25 (độ chính xác v2); thêm listing TỔNG-QUÁT-ℓ với dòng đổi tô. Vòng 3 deck (2026-12-25): mã giả theo ghi chú: lượt đầu dùng lại $Q$ (= $T_*V$), $\ell-1$ lượt $T_\pi$, dừng sau $K$ vòng; chú thích vết xe đua $\ell=2$ và chi phí 26/21/20. Sửa độ chính xác v5 (2026-12-25): dòng khởi tạo ghi "xe đua: $V_0=v_{\mathrm{nh}}$".
 
 #### `L04-5-09` Quy hoạch động bất đồng bộ (asynchronous dynamic programming)
 - **Dữ liệu:** `data-buoc="cai-tien"`.
@@ -1086,11 +1087,11 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
   - hai cột:
     - chồng lớp:
       - hình: `schedule-grid-deck.svg` (rộng 800 px)
-    - "Lợi: gán trước ô cần, như quét ngược dãy năm ô."
+    - "Mỗi ô gán vô hạn lần: hội tụ; gán trước ô cần."
 - **Số đếm:** xem mục 4; trần 30 (có hình). Bước tính tay ($\sigma_0=\mathrm M$ từ bảng 0: $\max\{1,2\}=2$; rồi Nóng: $\max\{\tfrac32,-10\}=\tfrac32$) nằm trên dải "tại chỗ" của hình, không chép lên chữ (NT30).
-- **Ghi chú diễn giả:** $\sigma_t$ là trạng thái được cập nhật ở bước $t$; lịch $\sigma_0,\sigma_1,\dots$ là một dãy trạng thái bất kỳ (Thuật toán 04.26). Bước tính tay nằm trên dải "tại chỗ": từ bảng 0, Mát nhận $\max\{1,2\}=2$, rồi Nóng nhận $\max\{\tfrac32,-10\}=\tfrac32$. Lịch quét lần lượt mọi trạng thái cho đúng cập nhật tại chỗ của mạch 3; lịch cũng có thể ưu tiên trạng thái có phần dư lớn hay chỉ các trạng thái tác tử gặp khi tương tác. Một bước tốn $O(nm)$ với mô hình đặc. Lịch không giảm số trạng thái phải lưu. **Nguồn:** ghi chú bài giảng Bài 04, Thuật toán 04.26. (≈ 105 âm tiết)
+- **Ghi chú diễn giả:** $\sigma_t$ là trạng thái được cập nhật ở bước $t$; lịch $\sigma_0,\sigma_1,\dots$ là một dãy trạng thái bất kỳ (Thuật toán 04.26). Bước tính tay nằm trên dải "tại chỗ": từ bảng 0, Mát nhận $\max\{1,2\}=2$, rồi Nóng nhận $\max\{\tfrac32,-10\}=\tfrac32$. Lịch quét lần lượt mọi trạng thái cho đúng cập nhật tại chỗ của mạch 3; lịch cũng có thể ưu tiên trạng thái có phần dư lớn hay chỉ các trạng thái tác tử gặp khi tương tác. Một bước tốn $O(nm)$ với mô hình đặc. Lịch không giảm số trạng thái phải lưu. Lịch bất kỳ vẫn hội tụ khi mỗi trạng thái được cập nhật vô hạn lần. **Nguồn:** ghi chú bài giảng Bài 04, Thuật toán 04.26. (≈ 121 âm tiết)
 - **Lý do:** bước 9 (vòng rút gọn trên hai trang: giới hạn có số, một dòng cập nhật, một bước tính tay; mục 7, lệch 9). **Mục tiêu:** 5. **Liên kết:** ← GPI; → điều kiện hội tụ.
-- **Quyết định:** sửa `L04-F03` cũ (thêm giới hạn có số và một bước tay; listing thành một dòng hiển thị). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): câu "Lợi: gán trước ô cần, như quét ngược dãy năm ô." đặt cạnh hình; alt theo nhãn mới.
+- **Quyết định:** sửa `L04-F03` cũ (thêm giới hạn có số và một bước tay; listing thành một dòng hiển thị). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): câu "Lợi: gán trước ô cần, như quét ngược dãy năm ô." đặt cạnh hình; alt theo nhãn mới. Vòng 3 deck (2026-12-25): "Ý nghĩa: gán trước ô cần; lịch bất kỳ vẫn hội tụ." Sửa độ chính xác v5 (2026-12-25): câu kết kèm điều kiện "mỗi ô gán vô hạn lần" (Định lý 04.27).
 
 #### `L04-5-10` Hội tụ: quy hoạch động bất đồng bộ
 - **Dữ liệu:** `data-buoc="danh-gia"`.
@@ -1224,44 +1225,44 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 - **Mặt trang:**
   - bảng:
     - | Kết quả | Giả thiết | Công thức |
-    - | $T_\pi,T_*$ co; $\tD{v_*}$ duy nhất | $\tB\gamma\lt 1$ | $\lVert TU-TV\rVert_\infty\le\tB\gamma\lVert U-V\rVert_\infty$ | (hiện dần)
+    - | $T_\pi,T_*$ co | $\tB\gamma\lt 1$ | $\lVert TU-TV\rVert_\infty\le\tB\gamma\lVert U-V\rVert_\infty$ | (hiện dần)
     - | Phần dư chặn sai số | $\tB\gamma\lt 1$ | $\lVert\tD V-\tD{v_\pi}\rVert_\infty\le\lVert T_\pi\tD V-\tD V\rVert_\infty/(1-\tB\gamma)$ | (hiện dần)
     - | Lợi một bước ≤ lợi thật | $T_{\pi'}\tD{v_\pi}\ge\tD{v_\pi}$, $\tB\gamma\lt 1$ | $\tD{v_{\pi'}}-\tD{v_\pi}\ge T_{\pi'}\tD{v_\pi}-\tD{v_\pi}\ge0$ | (hiện dần)
-    - | Số vòng $I$ ≤ số chính sách | giải hệ, giữ khi hòa | $I\le\prod_s\lvert\mathcal A(s)\rvert$ | (hiện dần)
-    - | Ổn định thì tối ưu | $\tC\pi$ tất định, ổn định, $\tB\gamma\lt 1$ | $\tD{v_\pi}=T_*\tD{v_\pi}\Rightarrow\tD{v_\pi}=\tD{v_*}$ | (hiện dần)
-    - | Bất đồng bộ hội tụ | mỗi ô vô hạn lần | $\tD{V_t}\to\tD v,\ \tD v=T\tD v$ | (hiện dần)
-  - "**Cách khác** cho hàng 5; $P_{\pi'}^k$: chuyển $k$ bước theo $\tC{\pi'}$." (hiện dần)
+    - | Số vòng $I$ ≤ số chính sách | giải hệ, giữ khi hòa | $I\le\prod_s\lvert\mathcal A(s)\rvert$: tăng chặt | (hiện dần)
+    - | Ổn định thì tối ưu | $\tC\pi$ ổn định, $\tB\gamma\lt 1$ | $\tD{v_\pi}=T_*\tD{v_\pi}\Rightarrow\tD{v_\pi}=\tD{v_*}$; co: duy nhất | (hiện dần)
+    - | Bất đồng bộ hội tụ | $\tB\gamma\lt 1$, mỗi ô vô hạn lần | $\tD{V_t}\to\tD v,\ \tD v=T\tD v$: co theo đoạn | (hiện dần)
+  - "Hàng 5; $P_{\pi'}^k$: chuyển $k$ bước theo $\tC{\pi'}$." (hiện dần)
   - hiển thị (hiện dần): $$\begin{gathered}\tD{v_{\pi'}}-\tD{v_\pi}=\textstyle\sum_{k}\tB\gamma^kP_{\pi'}^k(T_{\pi'}\tD{v_\pi}-\tD{v_\pi})\\ \tD{v_\pi}=T_*\tD{v_\pi}\Rightarrow T_{\pi'}\tD{v_\pi}\le\tD{v_\pi}\ \forall\tC{\pi'}\Rightarrow\tD{v_{\pi'}}\le\tD{v_\pi}\ \forall\tC{\pi'}\Rightarrow\tD{v_*}=\textstyle\sup_{\pi'}\tD{v_{\pi'}}=\tD{v_\pi}\end{gathered}$$
 - **Số đếm:** xem mục 4; trần 60.
 - **Ghi chú diễn giả:** Hàng 1 đến 5 là Mệnh đề 04.3 và 04.21, Hệ quả 04.7, Định lý 04.14, Mệnh đề 04.17, Định lý 04.18. Mỗi giả thiết có phản ví dụ trong bài: $\gamma=1$ với luôn chậm cho $V(\mathrm M)=1+V(\mathrm M)$ vô nghiệm; đổi $\pi_1$ sang chậm ở Mát làm giá trị giảm; bỏ quy tắc giữ khi hòa, lặp chính sách có thể đổi qua lại. Dòng "Cách khác" đi qua đẳng thức của định lý cải thiện thay cho định lý chứng nhận của Bài 03: $P_{\pi'}^k$ không âm, nên mọi lợi một bước không dương cho $v_{\pi'}\le v_\pi$; $v_*$ là cận trên đúng của mọi $v_{\pi'}$ (Định nghĩa 03.14), và cận đó đạt ở $\pi'=\pi$. Hàng 4 dựng chính sách ổn định; $T_*$ co (hàng 1), nên điểm bất động $v_*$ là duy nhất. **Nguồn:** ghi chú bài giảng Bài 04, Mệnh đề 04.3, Hệ quả 04.7, Định lý 04.14, Mệnh đề 04.17, Định lý 04.18, Mệnh đề 04.21, Định lý 04.27. (≈ 160 âm tiết)
 - **Lý do:** bảng tổng kết `Kết quả | Giả thiết không được bỏ | Công thức` (rl-plan/CLAUDE.md, TB32); vòng 1: cột "Kết quả" mang nghĩa của ký hiệu, giả thiết hàng 4 là giả thiết của định lý (mạch 6 góp ý 6-02 cũ). **Mục tiêu:** 1, 3, 5. **Liên kết:** ← câu trả lời; → bảng phương pháp.
-- **Quyết định:** sửa `L04-G01b` cũ (năm hàng, thêm cột giả thiết). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): hàng 1 thêm "$v_*$ duy nhất"; hàng 4 "Số vòng $I$ ≤ số chính sách"; thêm hàng "Bất đồng bộ hội tụ".
+- **Quyết định:** sửa `L04-G01b` cũ (năm hàng, thêm cột giả thiết). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): hàng 1 thêm "$v_*$ duy nhất"; hàng 4 "Số vòng $I$ ≤ số chính sách"; thêm hàng "Bất đồng bộ hội tụ". Vòng 3 deck (2026-12-25): hàng 4 "tăng chặt"; hàng 5 "co: duy nhất"; hàng 6 "co theo đoạn"; bỏ "tất định"; "Hàng 5;" thay "Cách khác cho hàng 5".
 
 #### `L04-6-04` Tổng kết: phương pháp, bảo đảm và giới hạn
 - **Dữ liệu:** `data-buoc="tong-ket"`.
 - **Mặt trang:**
   - bảng:
     - | Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Bảo đảm | Giới hạn |
-    - | Đánh giá lặp | $\tD V\leftarrow T_\pi\tD V$: $O(n^2m)$ | $p,\tC\pi,\tB\gamma$ | phần dư $\le\eta$: sai số $\le\tfrac{\eta}{1-\gamma}$ | đọc bảng cũ | (hiện dần)
-    - | Tại chỗ | một bảng, đọc giá trị mới | $p,\tC\pi,\tB\gamma$, thứ tự | cùng $\tD{v_\pi}$, cùng hệ số co | chỉ đánh giá | (hiện dần)
-    - | Lặp chính sách | $\tD V=\tD{v_\pi}$ ($\tfrac23n^3$), rồi tham lam theo $\tD{Q_V}$ | $p,\tB\gamma,\tC{\pi^{(0)}}$ | ổn định: tối ưu; hữu hạn vòng | giải hệ mỗi vòng | (hiện dần)
+    - | Đánh giá lặp | nhìn trước: $\tD V\leftarrow T_\pi\tD V$, $O(n^2m)$ | $p,\tC\pi,\tB\gamma$ | $\Delta\le\eta\Rightarrow$ sai số $\le\tfrac{\eta}{1-\gamma}$ | đọc bảng cũ | (hiện dần)
+    - | Tại chỗ | đọc giá trị mới | $p,\tC\pi,\tB\gamma$, thứ tự | cùng $\tD{v_\pi}$; thứ tự tốt ít lượt | chỉ đánh giá | (hiện dần)
+    - | Lặp chính sách | $\tD V=\tD{v_\pi}$ ($\tfrac23n^3$), rồi tham lam theo $\tD{Q_V}$ | $p,\tB\gamma,\tC{\pi^{(0)}}$ | ổn định: tối ưu; hữu hạn vòng | đánh giá tới hội tụ | (hiện dần)
 - **Số đếm:** xem mục 4; trần 60. Bảng sáu hàng đo vượt 60 (97), nên tách thành hai trang ba hàng theo chuỗi khối, cùng tiêu đề (mục 7, lệch 16).
 - **Ghi chú diễn giả:** Sáu phương pháp theo thứ tự xuất hiện, trên hai trang; hai hàng đầu giải bài toán đánh giá, hàng sau giải bài toán điều khiển. Cột "Dữ liệu dùng" có $p$ ở mọi hàng: mọi phép cập nhật lấy kỳ vọng theo hàm động lực. Cột "Bảo đảm" ghi cả điều kiện dừng; ngưỡng $\eta=(1-\gamma)\varepsilon$. Bỏ quy tắc giữ khi hòa, với chi phí $\tfrac{25}2$ lặp chính sách đổi qua lại giữa $\pi_1$ và luôn nhanh. Tại chỗ bớt một bảng và, tùy thứ tự quét, cần ít lượt hơn. Giới hạn "đánh giá tới hội tụ" mở hàng đầu của trang sau. **Nguồn:** ghi chú bài giảng Bài 04, Hệ quả 04.5, Mệnh đề 04.11, Mệnh đề 04.17. (≈ 120 âm tiết)
 - **Lý do:** bảng `Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Điều kiện dừng` của rl-plan/CLAUDE.md, cột "Điều kiện dừng" thành "Bảo đảm" (ghi kèm điều kiện dừng) và thêm cột "Giới hạn" (NT-RL-14, TB32); gộp bảng `Phương pháp | Giả thiết không được bỏ | Kết luận` (quyết định điều phối vòng 1; mục 7, lệch 16). **Mục tiêu:** 2, 4, 5. **Liên kết:** ← kết quả; → ba phương pháp còn lại.
-- **Quyết định:** gộp `L04-G02`, `L04-G02b` cũ (vòng 1). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): chi phí $O(n^2m)$, $\tfrac23n^3$; "tham lam theo $Q_V$"; tại chỗ "đọc giá trị mới".
+- **Quyết định:** gộp `L04-G02`, `L04-G02b` cũ (vòng 1). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): chi phí $O(n^2m)$, $\tfrac23n^3$; "tham lam theo $Q_V$"; tại chỗ "đọc giá trị mới". Vòng 3 deck (2026-12-25): Bảo đảm viết bằng phép kéo theo; tại chỗ "thứ tự tốt ít lượt"; giới hạn lặp chính sách "đánh giá tới hội tụ".
 
 #### `L04-6-05` Tổng kết: phương pháp, bảo đảm và giới hạn
 - **Dữ liệu:** `data-buoc="tong-ket"`.
 - **Mặt trang:**
   - bảng:
     - | Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Bảo đảm | Giới hạn |
-    - | Lặp giá trị | cực đại nhìn trước: $\tD V\leftarrow T_*\tD V$, $O(n^2m)$ | $p,\tB\gamma,\tD{V_0}$ | phần dư $\le\eta$: sai số $\le\tfrac{\eta}{1-\gamma}$ | lượng đánh giá cố định | (hiện dần)
-    - | Tổng quát | tham lam, rồi $T_\pi^\ell$ | $p,\tB\gamma,\ell$ | $\ell=1$: lặp giá trị; $\ell\to\infty$: lặp chính sách | quét mọi trạng thái | (hiện dần)
+    - | Lặp giá trị | cực đại nhìn trước: $\tD V\leftarrow T_*\tD V$, $O(n^2m)$ | $p,\tB\gamma,\tD{V_0}$ | $\Delta_*\le\eta\Rightarrow$ sai số $\le\tfrac{\eta}{1-\gamma}$ | mỗi lượt cực đại, $O(n^2m)$ | (hiện dần)
+    - | Tổng quát | tham lam, rồi $T_\pi^\ell$: rẻ hơn $T_*$ $m$ lần | $p,\tB\gamma,\ell$ | $\ell=1$: lặp giá trị; $\ell\to\infty$: lặp chính sách | quét mọi trạng thái | (hiện dần)
     - | Bất đồng bộ | ô $\sigma_t$ do lịch chọn: $\tD V(\sigma_t)\leftarrow(T\tD V)(\sigma_t)$ | $p,\tB\gamma$, lịch | vô hạn lần: hội tụ | mỗi bước đọc $p$ | (hiện dần)
 - **Số đếm:** xem mục 4; trần 60.
 - **Ghi chú diễn giả:** Ba phương pháp của mạch lặp giá trị và các biến thể. Lặp giá trị dùng chặn phần dư với $T_*$; số lượt tăng như $\tfrac1{1-\gamma}$. Lặp giá trị chỉ có một lượng đánh giá cố định mỗi vòng; lặp chính sách tổng quát cho chọn $\ell$, nằm giữa lặp giá trị và lặp chính sách; hai đầu đã có bảo đảm. Bỏ "vô hạn lần" thì lịch chỉ chọn Mát cho $\tfrac83$ thay cho $\tfrac72$. Mọi bảo đảm thuộc MDP đã cho; trên CartPole rời rạc hóa, đó là mô hình 324 ô ước lượng từ mẫu. Hàng cuối nêu giới hạn của cả bài: mọi phép cập nhật đọc hàm động lực. **Nguồn:** ghi chú bài giảng Bài 04, Hệ quả 04.23, Định nghĩa 04.25, Định lý 04.27. (≈ 130 âm tiết)
 - **Lý do:** phần sau của bảng phương pháp (tách vì trần 60). **Mục tiêu:** 4, 5. **Liên kết:** ← ba phương pháp đầu; → câu hỏi tự kiểm tra.
-- **Quyết định:** thêm (vòng 1, tách từ bảng sáu hàng). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): $T_*$ bằng lời ("cực đại nhìn trước"), chi phí $O(n^2m)$; "ô $\sigma_t$ do lịch chọn".
+- **Quyết định:** thêm (vòng 1, tách từ bảng sáu hàng). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): $T_*$ bằng lời ("cực đại nhìn trước"), chi phí $O(n^2m)$; "ô $\sigma_t$ do lịch chọn". Vòng 3 deck (2026-12-25): Bảo đảm bằng phép kéo theo; giới hạn lặp giá trị "mỗi lượt cực đại, $O(n^2m)$"; tổng quát "rẻ hơn $T_*$ $m$ lần".
 
 #### `L04-6-06` Tổng kết: câu hỏi tự kiểm tra
 - **Dữ liệu:** `data-buoc="cau-hoi"`.
@@ -1561,6 +1562,41 @@ L04-6-05 | 60 | 0 | 0 | 60 | 0 | - | có | Tổng kết: phương pháp, bảo �
 L04-6-06 | 58 | 51 | 7 | 0 | 0 | - | có | Tổng kết: câu hỏi tự kiểm tra
 L04-6-07 | 40 | 12 | 0 | 28 | 0 | - | có | Bài tập về nhà
 L04-6-08 | 55 | 54 | 1 | 0 | 0 | - | có | Tài liệu tham khảo
+```
+
+### 4.3 Đo lại sau vòng 3 deck (2026-12-25)
+
+Vòng sửa gọn: không thêm trang, không thêm hình, không đổi thứ tự. Cờ còn lại là các ngoại lệ đã nhận ở mục 4.2; `SVGLABEL5` ở `L04-4-13` đã hết sau khi người vẽ sửa nhãn. Số đo các trang đã sửa ở vòng 3:
+
+```
+8 lint finding(s) in 70 slides
+mật độ: trung vị 30 (trần deck 30), 30/64 trang nội dung trên 30; công thức nội dòng: trung vị 3; trang có hình: 24, trung vị 28.5
+mức độ: chặn bàn giao 0, nghiêm trọng 8, trung bình 0, nhẹ 0
+L04-1-04 | NOTECOPY | nghiêm trọng | "Cập nhật tại chỗ và thứ tự quét"
+L04-2-04 | FIG30 | nghiêm trọng | 37 > 30: n = 32 âm tiết + 5 công thức nội dòng + 0 chữ trong bảng + 0 nhãn dài
+L04-3-04 | SYLL40 | nghiêm trọng | 48 > 40: n = 40 âm tiết + 8 công thức nội dòng + 0 chữ trong bảng + 0 nhãn dài
+L04-4-05 | FIG30 | nghiêm trọng | 35 > 30: n = 31 âm tiết + 4 công thức nội dòng + 0 chữ trong bảng + 0 nhãn dài
+L04-4-11 | SYLL40 | nghiêm trọng | 47 > 40: n = 43 âm tiết + 4 công thức nội dòng + 0 chữ trong bảng + 0 nhãn dài
+L04-5-03 | FIG30 | nghiêm trọng | 38 > 30: n = 34 âm tiết + 4 công thức nội dòng + 0 chữ trong bảng + 0 nhãn dài
+L04-5-06 | FIG30 | nghiêm trọng | 40 > 30: n = 36 âm tiết + 4 công thức nội dòng + 0 chữ trong bảng + 0 nhãn dài
+L04-5-10 | FIG30 | nghiêm trọng | 39 > 30: n = 35 âm tiết + 4 công thức nội dòng + 0 chữ trong bảng + 0 nhãn dài
+L04-1-06 | 30 | 12 | 3 | 15 | 0 | có | - | Ví dụ: xe đua và phép nhìn trước một bước
+L04-2-07 | 30 | 7 | 4 | 19 | 0 | - | - | Chạy tay: ĐÁNH-GIÁ-LẶP trên $\pi_1$
+L04-2-10 | 30 | 13 | 2 | 15 | 0 | có | - | Chi phí: ĐÁNH-GIÁ-LẶP
+L04-3-04 | 48 | 40 | 8 | 0 | 0 | - | - | Hội tụ: lượt quét tại chỗ
+L04-3-05 | 28 | 27 | 1 | 0 | 0 | có | - | Thứ tự quét đổi tốc độ: dãy năm ô
+L04-4-08 | 40 | 18 | 5 | 17 | 0 | - | - | Chạy tay: LẶP-CHÍNH-SÁCH từ luôn nhanh
+L04-4-09 | 28 | 26 | 2 | 0 | 0 | có | - | Cài đặt: LẶP-CHÍNH-SÁCH
+L04-4-13 | 26 | 26 | 0 | 0 | 0 | có | - | Hội tụ và chi phí: LẶP-CHÍNH-SÁCH trên CartPole
+L04-5-01 | 29 | 28 | 1 | 0 | 0 | có | - | Ý tưởng: cải thiện ngay trong lượt quét
+L04-5-04 | 36 | 32 | 4 | 0 | 0 | - | - | Thuật toán: LẶP-GIÁ-TRỊ
+L04-5-05 | 25 | 12 | 3 | 10 | 0 | - | - | Chạy tay: LẶP-GIÁ-TRỊ từ giá trị của luôn nhanh
+L04-5-07 | 43 | 7 | 0 | 36 | 0 | có | có | So sánh lặp chính sách và lặp giá trị
+L04-5-08 | 19 | 19 | 0 | 0 | 0 | có | - | Lặp chính sách tổng quát
+L04-5-09 | 30 | 29 | 1 | 0 | 0 | có | - | Quy hoạch động bất đồng bộ (asynchronous dynamic programming)
+L04-6-03 | 60 | 5 | 3 | 52 | 0 | - | có | Tổng kết: kết quả chính
+L04-6-04 | 59 | 0 | 0 | 59 | 0 | - | có | Tổng kết: phương pháp, bảo đảm và giới hạn
+L04-6-05 | 60 | 0 | 0 | 60 | 0 | - | có | Tổng kết: phương pháp, bảo đảm và giới hạn
 ```
 
 ## 5. Hình dùng trên từng trang

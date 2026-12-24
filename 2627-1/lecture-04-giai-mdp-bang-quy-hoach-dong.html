@@ -63,7 +63,7 @@
 <h2>Bài toán: hai bài toán của quy hoạch động (dynamic programming)</h2>
 <p><strong>Đánh giá chính sách</strong> (policy evaluation): cho $\tC\pi$, tính $\tD{v_\pi}$.</p>
 <p><strong>Điều khiển</strong> (control): tìm $\tC{\pi_*}$ có giá trị lớn nhất ở mọi trạng thái.</p>
-<div class="r-stack"><img src="img/lec-04/two-problems-deck.svg" width="740" alt="Chip p phía trên, hai mũi tên xuống hai hộp. Hộp trái Đánh giá: 1 hành động mỗi ô, vào π, giải, ra v_π; dưới hộp: n trạng thái; hệ n ẩn: ⅔n³; n gấp 10: gấp 1000. Hộp phải Điều khiển: m hành động mỗi ô, mⁿ hệ, so bảng, ra π_* kèm dấu hỏi; dưới hộp: có max: phi tuyến; chưa rõ tồn tại. Mũi tên chung dưới hai hộp: thế vào vế phải, lặp."/></div>
+<div class="r-stack"><img src="img/lec-04/two-problems-deck.svg" width="740" alt="Chip p ở trên, hai mũi tên xuống hai hộp. Hộp trái, Đánh giá: đầu vào π, qua ô giải, đầu ra v π. Dưới hộp ba dòng: n trạng thái; hệ n ẩn: ⅔n³; n gấp 10: gấp 1000. Hộp phải, Điều khiển: chuỗi ba ô nối mũi tên, liệt kê → (mũi tên ghi mⁿ lần) giải hệ → so bảng → π* ? trong khung nét đứt; mũi tên từ p đi vào ô giải hệ, như ô giải bên trái. Dưới hộp ba dòng: m hành động/ô; có max: phi tuyến; chưa rõ tồn tại. Một ngoặc chung dưới hai hộp ghi: thế vào vế phải, lặp."/></div>
 <aside class="notes"><p>Đây là dự đoán và điều khiển của Nhận xét 02.17, khi hàm động lực biết đủ. Bài 03 giải bài toán thứ nhất bằng một hệ $n$ ẩn, khoảng $\tfrac23n^3$ phép tính cho mỗi chính sách. Bài toán thứ hai được giải bằng cách liệt kê các chính sách tất định, giải từng hệ, rồi chứng nhận chính sách tốt nhất. Hình đọc từ trái sang phải. Bài toán thứ nhất có cách giải, nhưng chi phí tăng gấp nghìn khi số trạng thái gấp mười. Bài toán thứ hai có $\max$, nên không thành hệ tuyến tính, và chưa biết chính sách tối ưu có tồn tại không. Mũi tên chung là cách của bài này: thế bảng vào vế phải rồi lặp, dùng được cả khi có $\max$. Xe đua có bốn chính sách tất định; CartPole rời rạc hóa có $2^{324}$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, §1 và §1.1.</p></aside>
 </section>
 
@@ -76,7 +76,7 @@
 <table class="calc">
 <thead><tr><th>liệt kê $2^2$ hệ</th><th>$\mathrm M$</th><th>$\mathrm N$</th><th>$\tD v(\mathrm M)$</th><th>$\tD v(\mathrm N)$</th></tr></thead>
 <tbody>
-<tr><td>$\tC{\pi_1}$</td><td>nhanh</td><td>chậm</td><td>$\tfrac72$</td><td>$\tfrac52$</td></tr>
+<tr><td>$\tC{\pi_1}$</td><td>nhanh</td><td>chậm</td><td class="trace-cell-changed">$\tfrac72$</td><td class="trace-cell-changed">$\tfrac52$</td></tr>
 <tr><td>luôn chậm</td><td>chậm</td><td>chậm</td><td>$2$</td><td>$2$</td></tr>
 <tr><td>luôn nhanh</td><td>nhanh</td><td>nhanh</td><td>$-\tfrac23$</td><td>$-10$</td></tr>
 <tr><td>$\tC{\pi_2}$</td><td>chậm</td><td>nhanh</td><td>$2$</td><td>$-10$</td></tr>
@@ -93,7 +93,7 @@
 <section data-slide-id="L04-1-07" data-buoc="ung-dung" data-bai-toan="1">
 <h2>Ứng dụng: MDP hữu hạn lập từ dữ liệu</h2>
 <p>Ba MDP hữu hạn lập từ dữ liệu; cả ba cần nghiệm phương trình Bellman.</p>
-<div class="r-stack"><img src="img/lec-04/applications-dp-deck.svg" width="1000" alt="Bảng ba cột ứng dụng, năm hàng. Cần tìm: chính sách bảo trì; tham số chi phí; cách gán tải. Trạng thái: độ xuống cấp; số dặm đã chạy; vị trí tài xế. Hành động: cách bảo trì; thay hay giữ; gán tải hàng. Quy mô: 7 400 dặm; từng động cơ; hơn 6 000 tài xế. Cách giải: quy hoạch tuyến tính; điểm bất động Bellman, ô có viền; xấp xỉ hàm giá trị, ô tô vàng. Chú giải: vàng: bảng quá lớn; viền: nghiệm Bellman."/></div>
+<div class="r-stack"><img src="img/lec-04/applications-dp-deck.svg" width="1000" alt="Bảng ba cột ứng dụng, năm hàng bài toán, trạng thái, hành động, quy mô, cách giải. Mặt đường Arizona (Golabi, 1982): chính sách bảo trì; độ xuống cấp; cách bảo trì; 7 400 dặm; quy hoạch tuyến tính. Động cơ xe buýt (Rust, 1987): tham số chi phí; số dặm đã chạy; thay hay giữ; từng động cơ; cần v*, ô có viền. Tài xế Schneider (Simão, 2009): cách gán tải; vị trí tài xế; gán tải hàng; hơn 6 000 tài xế; xấp xỉ hàm giá trị, tô nền vàng. Hàng bài toán tô màu: tím nhạt ở mặt đường và tài xế (tìm chính sách), xám nhạt ở động cơ (ước lượng). Chú thích: tìm chính sách; ước lượng; vàng: bảng quá lớn; viền: nghiệm Bellman."/></div>
 <p class="source-note">Golabi và cộng sự (1982); Rust (1987); Simão và cộng sự (2009).</p>
 <aside class="notes"><p>Golabi, Kulkarni và Way (1982): tình trạng xuống cấp của mặt đường ở bang Arizona là trạng thái, phương án bảo trì là hành động, mạng đường khoảng 7 400 dặm; chính sách lập bằng quy hoạch tuyến tính. Rust (1987): người quản lý chọn thay động cơ xe buýt hay chạy tiếp theo số dặm đã chạy; mô hình dùng để ước lượng chi phí từ các quyết định đã ghi, bằng thuật toán điểm bất động lồng. Simão và cộng sự (2009): hơn 6 000 tài xế của Schneider National, quá nhiều trạng thái để lưu bảng, nên dùng quy hoạch động xấp xỉ; ô tô vàng đánh dấu chỗ các thuật toán của bài không chạy nguyên dạng. Golabi và Simão tìm chính sách; ở Rust, bài toán điều khiển nằm trong phép ước lượng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, §1.2.</p></aside>
 </section>
@@ -222,7 +222,6 @@
 
 <section data-slide-id="L04-2-07" data-buoc="chay-tay" data-thuat-toan="danh-gia-lap" class="compact">
 <h2>Chạy tay: ĐÁNH-GIÁ-LẶP trên $\pi_1$</h2>
-<p><strong>Nhắc lại:</strong></p>
 <div>$$\tB\gamma=\tfrac12,\qquad \tD{v_{\pi_1}}=(\tfrac72;\tfrac52);\qquad \varepsilon=0{,}01\ \Rightarrow\ \eta=(1-\tB\gamma)\varepsilon=0{,}005$$</div>
 <table class="trace calc">
 <thead><tr><th>$k$</th><th>$\tD V$</th><th>quét: $\tD W$</th><th>đo phần dư: $\Delta$</th><th>chặn: $2\Delta$</th><th>kiểm dừng</th></tr></thead>
@@ -236,7 +235,7 @@
 <tr class="trace-step fragment" data-fragment-index="9"><td>$9$</td><td>$(3{,}494;\,2{,}494)$</td><td>$(3{,}497;\,2{,}497)$</td><td>$\tfrac3{1024}\approx0{,}0029$</td><td>$\tfrac3{512}$</td><td class="trace-cell-changed">đạt ngưỡng</td></tr>
 </tbody>
 </table>
-<p class="fragment" data-fragment-index="10">Cột $\tD V$ tăng, dưới $\tD{v_{\pi_1}}$: đơn điệu (a); $\lVert\tD{V_9}-\tD{v_{\pi_1}}\rVert_\infty=\tfrac3{512}$.</p>
+<p class="fragment" data-fragment-index="10">Cột $\tD V$ tăng từ $\tD{V_1}\ge\tD{V_0}$ (đơn điệu (a)), dưới $\tD{v_{\pi_1}}$; $\lVert\tD{V_9}-\tD{v_{\pi_1}}\rVert_\infty=\tfrac3{512}$.</p>
 <aside class="notes"><p>Mỗi hàng là một lần qua thân vòng lặp. Hàng đầu: quét cho $W=(2;1)$, phần dư 2, lớn hơn $\eta$, nên nhận bảng. Cột chặn là $\Delta/(1-\gamma)=2\Delta$, chặn sai số của bảng $V$ cùng hàng. Từ $k=1$, $W-V$ có hai thành phần bằng nhau, phần dư giảm một nửa mỗi hàng, $\Delta=\tfrac3{2^{k+1}}$, và chặn bằng đúng sai số thật. Lần đầu $\Delta\le0{,}005$ là $k=9$; thuật toán trả $V_9$ với nhãn "đạt ngưỡng". Sai số thật của $V_8$ là $\tfrac3{256}\approx0{,}0117$, trên $0{,}01$, nên ngưỡng không làm chạy thừa lượt nào.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Ví dụ 04.4.</p></aside>
 </section>
 
@@ -271,18 +270,18 @@
 <div>
 <table class="calc">
 <tbody>
-<tr><th>Mỗi lượt</th><td>$O(n^2m)$, $m$ hành động; giải hệ $\tfrac23n^3$</td></tr>
+<tr><th>Mỗi lượt</th><td>$O(n^2m)$, $m$ hành động; hệ: $\tfrac23n^3$</td></tr>
 <tr><th>Phần dư</th><td>(b): $\Delta(\tD{V_k})\le\tB\gamma^k\Delta(\tD{V_0})$</td></tr>
 <tr><th>Số lượt</th><td>$k\ge\log\dfrac{\Delta(\tD{V_0})}{\eta}\Big/\log\dfrac1{\tB\gamma}$</td></tr>
-<tr><th>Xe đua</th><td>$\log400/\log2\approx8{,}6$: 9 lượt</td></tr>
+<tr><th>Xe đua</th><td>$\log400/\log2\approx8{,}6$: $k=9$</td></tr>
 <tr><th>Phương sai</th><td>0; chệch $\le\varepsilon$</td></tr>
 </tbody>
 </table>
-<p class="fragment">Rẻ hơn giải hệ khi dưới $\tfrac{2n}{3m}$ lượt: CartPole 108, xe đua $\tfrac23$.</p>
+<p class="fragment">Rẻ hơn giải hệ khi dưới $\tfrac{2n}{3m}$ lượt: xe đua $\tfrac23\lt 9$, giải hệ rẻ hơn.</p>
 </div>
-<div class="r-stack"><img src="img/lec-04/sweeps-vs-gamma-deck.svg" width="655" alt="Cột số lượt quét đồng bộ để đánh giá π1 từ V = 0 tới sai số thật ≤ 0,01, theo γ: 0,5: 9; 0,6: 12; 0,7: 18; 0,8: 30; 0,9: 70; 0,95: 157. Hai cột γ = 0,5 và γ = 0,9 tô vàng. Vạch màu gạch ở mức 73 trên cột 0,9, ghi chặn 73 (chặn tiên nghiệm theo phần dư, ngưỡng 10⁻³). Đường đứt xám nối đỉnh các cột, ghi tăng như 1/(1 − γ). Cạnh tiêu đề trục dọc: xe đua, π1."/></div>
+<div class="r-stack"><img src="img/lec-04/sweeps-vs-gamma-deck.svg" width="655" alt="Cột số lượt quét đồng bộ để đánh giá π1 từ V = 0 tới sai số thật ≤ 0,01, theo γ: 0,5: 9; 0,6: 12; 0,7: 18; 0,8: 30; 0,9: 70; 0,95: 157. Hai cột γ = 0,5 và γ = 0,9 tô vàng. Cột 0,9 ghi thật: 70. Vạch màu gạch ở mức 73 trên cột 0,9, ghi chặn: 73 lượt (chặn tiên nghiệm theo phần dư, ngưỡng 10⁻³). Đường đứt xám nối đỉnh các cột, ghi tăng như 1/(1 − γ). Cạnh tiêu đề trục dọc: xe đua, π1."/></div>
 </div>
-<aside class="notes"><p>Một lượt duyệt mọi bộ $(s,a,s')$, tức $O(n^2m)$ với mô hình đặc. Phần dư là khoảng cách giữa hai bảng liên tiếp và $T_\pi$ co, nên phần dư giảm ít nhất $\gamma$ lần mỗi lượt; lấy log hai vế của $\gamma^k\Delta(V_0)\le\eta$ được chặn số lượt. Với $\gamma=\tfrac12$, $\Delta(V_0)=2$, $\eta=0{,}005$: chặn $8{,}64$, đủ 9 lượt, đúng số lượt thật. Với $\gamma=0{,}9$ và $\eta=10^{-3}$: chặn 73 lượt, thuật toán dừng ở 70. Một lượt tốn khoảng $n^2m$ phép tính, giải hệ $\tfrac23n^3$, nên phép lặp rẻ hơn khi số lượt dưới $\tfrac{2n}{3m}$. CartPole rời rạc hóa có $n=324$, $m=2$: ngưỡng 108 lượt; với $\gamma=0{,}99$, đánh giá chính sách theo dấu góc cần 218 lượt, nên ở cỡ này giải hệ còn rẻ hơn; ngưỡng tăng theo $n$, số lượt thì không. Mô hình đã biết, không lấy mẫu: không có phương sai.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, §2.6, Ví dụ 04.5.</p></aside>
+<aside class="notes"><p>Một lượt duyệt mọi bộ $(s,a,s')$, tức $O(n^2m)$ với mô hình đặc. Phần dư là khoảng cách giữa hai bảng liên tiếp và $T_\pi$ co, nên phần dư giảm ít nhất $\gamma$ lần mỗi lượt; lấy log hai vế của $\gamma^k\Delta(V_0)\le\eta$ được chặn số lượt. Với $\gamma=\tfrac12$, $\Delta(V_0)=2$, $\eta=0{,}005$: chặn $8{,}64$, đủ 9 lượt, đúng số lượt thật. Với $\gamma=0{,}9$ và $\eta=10^{-3}$: chặn 73 lượt, thuật toán dừng ở 70. Một lượt tốn khoảng $n^2m$ phép tính, giải hệ $\tfrac23n^3$, nên phép lặp rẻ hơn khi số lượt dưới $\tfrac{2n}{3m}$. CartPole rời rạc hóa có $n=324$, $m=2$: ngưỡng 108 lượt; với $\gamma=0{,}99$, đánh giá chính sách theo dấu góc cần 218 lượt, nên ở cỡ này giải hệ còn rẻ hơn; ngưỡng tăng theo $n$, số lượt thì không. Xe đua có $n=m=2$: ngưỡng $\tfrac23$ lượt, cần 9 lượt, nên giải hệ rẻ hơn. Mô hình đã biết, không lấy mẫu: không có phương sai.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, §2.6, Ví dụ 04.5.</p></aside>
 </section>
 
 <section data-slide-id="L04-2-11" data-buoc="cau-hoi" data-thuat-toan="danh-gia-lap">
@@ -392,17 +391,17 @@
 <tr class="fragment"><td>$\displaystyle G_{\pi_1}\tD{v_{\pi_1}}=(\tfrac72;\tfrac52);\qquad V=0:\ \lVert V-\tD{v_{\pi_1}}\rVert_\infty=\tfrac72\ \le\ \Delta/(1-\tB\gamma)=2/\tB{\tfrac12}=4$</td></tr>
 </tbody>
 </table>
-<p><strong>Ý tưởng chứng minh.</strong> Ô vừa gán đọc các ô lệch $\le\lVert U-V\rVert_\infty$, rồi nhân $\tB\gamma$; phép gán tại $\tD{v_\pi}$ là phương trình Bellman.</p>
-<p class="fragment"><strong>Kết luận:</strong> bảng trả về sai số $\le\tB\gamma\Delta/(1-\tB\gamma)$.</p>
+<p><strong>Ý tưởng chứng minh.</strong> Ô vừa gán đọc ô lệch $\le\lVert U-V\rVert_\infty$, nhân $\tB\gamma$; tại $\tD{v_\pi}$: phương trình Bellman.</p>
+<p class="fragment"><strong>Kết luận:</strong> bảng trả về sai số $\le\tB\gamma\Delta/(1-\tB\gamma)$: (a) với $U=\tD{v_\pi}$, rồi (b); $\tD V=0$: $\tfrac32\le2$.</p>
 <aside class="notes"><p>Gọi $d=\lVert U-V\rVert_\infty$. Quy nạp theo phép gán: hai bảng hiện thời không bao giờ lệch quá $d$, và thành phần vừa ghi lệch không quá $\gamma d$; cuối lượt mọi thành phần đã ghi đúng một lần. Với bảng đầu $v_\pi$, mỗi phép gán ghi lại đúng giá trị cũ, nên $v_\pi$ là điểm bất động. Chặn phần dư lặp chứng minh của đánh giá đồng bộ. Dòng thay số dùng cặp bảng của trang tính co: từ $U=(4;0)$, Mát ghi 3, Nóng đọc 3 vừa ghi và được $\tfrac74$. Ngưỡng $\eta=(1-\gamma)\varepsilon$ của giả mã vẫn dùng được (Mệnh đề 04.11).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Mệnh đề 04.11, Ví dụ 04.3.</p></aside>
 </section>
 
 <section data-slide-id="L04-3-05" data-buoc="danh-gia" data-thuat-toan="danh-gia-tai-cho" class="compact">
 <h2>Thứ tự quét đổi tốc độ: dãy năm ô</h2>
-<p>$\tB\gamma$ chỉ là chặn trên; thứ tự quét đổi tốc độ thật.</p>
+<p>$\tB\gamma$ chỉ là chặn trên; xe đua chuyển hai chiều, tại chỗ lợi 2 lượt.</p>
 <div class="r-stack">
-<img class="fragment fade-out" data-fragment-index="1" src="img/lec-04/sweep-errors-slide.svg" width="560" alt="Xe đua, đánh giá π1 từ bảng 0, γ = 1/2; trục dọc thang log, sai số lớn nhất theo lượt k. Đồng bộ (đường liền), k = 0 đến 9: 3,5; 1,5; 0,75; 0,375; 0,19; 0,094; 0,047; 0,023; 0,0117; 0,0059. Tại chỗ, Mát trước Nóng (đường đứt), k = 0 đến 7: 3,5; 1,5; 0,625; 0,258; 0,106; 0,0435; 0,0178; 0,0073. Vạch ngang 0,01. Thẻ tại chỗ: 7 lượt, đồng bộ: 9 lượt."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-04/chain-five-order-deck.svg" width="880" alt="Dãy năm ô c1 đến c5, c5 là đích; vào đích: +10, bước khác: −1, γ = 0,9; mũi tên chuyển hướng sang phải. Hàng quét ngược: một lượt cho (4,58; 6,2; 8; 10), mũi tên đọc ô vừa ghi từ c4 = 10 tới c3. Bốn hàng quét xuôi: (−1; −1; −1; 10), (−1,9; −1,9; 8; 10), (−2,71; 6,2; 8; 10), (4,58; 6,2; 8; 10); mũi tên đọc ô chưa ghi từ c3 còn 0 về c2; vùng ô đã đúng tô màu, lùi một ô mỗi hàng."/></div>
+<img class="fragment fade-out" data-fragment-index="1" src="img/lec-04/sweep-errors-slide.svg" width="560" alt="Xe đua, đánh giá π1 từ bảng 0, γ = 1/2; trục dọc thang log, sai số lớn nhất theo lượt k. Đồng bộ (đường liền xanh đậm), k = 0 đến 9: 3,5; 1,5; 0,75; 0,375; 0,19; 0,094; 0,047; 0,023; 0,0117; 0,0059. Tại chỗ, Mát trước Nóng (đường đứt lục), k = 0 đến 7: 3,5; 1,5; 0,625; 0,258; 0,106; 0,0435; 0,0178; 0,0073. Vạch ngang 0,01. Thẻ tại chỗ: 7 lượt ở k = 7, đồng bộ: 9 lượt ở k = 9."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-04/chain-five-order-deck.svg" width="880" alt="Dãy năm ô c1 đến c5, c5 là đích (ô xám, giá trị 0); vào đích: +10, bước khác: −1, γ = 0,9; mũi tên chuyển phía trên chỉ sang phải. Hàng quét ngược (mũi tên chiều quét hướng sang trái, từ c4 về c1), lượt 1: 4,58; 6,2; 8; 10, cả bốn ô đã bằng giá trị đúng; mũi tên màu lục từ c3 chỉ vào c4 = 10, ghi đọc ô vừa ghi. Bốn hàng quét xuôi (mũi tên chiều quét hướng sang phải, từ c1 tới c4); ở lượt 1 mũi tên đứt màu gạch từ c2 chỉ vào c3, ghi đọc ô chưa ghi, cạnh đầu mũi tên ghi còn 0, vì c3 còn 0 khi c2 cập nhật. Lượt 1: −1; −1; −1; 10. Lượt 2: −1,9; −1,9; 8; 10. Lượt 3: −2,71; 6,2; 8; 10. Lượt 4: 4,58; 6,2; 8; 10. Ô đã bằng giá trị đúng tô nền lục nhạt; ô mẫu chú giải ghi đã đúng."/></div>
 <p class="fragment" data-fragment-index="1">Dãy năm ô, chuyển một chiều: quét ngược 1 lượt, quét xuôi 4.</p>
 <aside class="notes"><p>Dãy năm ô $\mathrm c_1$ đến $\mathrm c_5$, $\mathrm c_5$ là đích; chính sách luôn sang phải; thưởng $-1$ mỗi bước, $+10$ khi vào đích; $\gamma=0{,}9$. Quét ngược $\mathrm c_4,\mathrm c_3,\mathrm c_2,\mathrm c_1$: $\mathrm c_4$ nhận 10 trước, $\mathrm c_3$ đọc ngay 10, và cứ thế. Quét xuôi, mỗi ô đọc ô bên phải trước khi ô đó được ghi, nên mọi bảng trùng bảng đồng bộ. Khi chuyển trạng thái chủ yếu đi một hướng, quét ngược hướng đó cho giá trị mới lan xa nhất (Nhận xét 04.12). Giới hạn không đổi theo thứ tự. Hình đầu: xe đua, Mát trước Nóng, tại chỗ 7 lượt, đồng bộ 9 lượt; cùng chặn $\gamma$, nên $\gamma$ chỉ là chặn trên.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Ví dụ 04.7, Nhận xét 04.12.</p></aside>
 </section>
@@ -572,8 +571,8 @@
 <table class="trace calc">
 <thead><tr><th>vòng</th><th>$\tC\pi$</th><th>đánh giá: $\tD V$</th><th>$\tD{Q_V}(\mathrm M,\cdot)$</th><th>$\tD{Q_V}(\mathrm N,\cdot)$</th><th>cải thiện: $\tC{\pi'}$</th><th>kiểm dừng</th></tr></thead>
 <tbody>
-<tr><td>$1$</td><td>luôn nhanh</td><td class="fragment" data-fragment-index="1">$(-\tfrac23;-10)$</td><td class="fragment" data-fragment-index="2">$(\mathbf{\tfrac23};-\tfrac23)$</td><td class="fragment" data-fragment-index="2">$(\mathbf{-\tfrac53};-10)$</td><td class="fragment trace-cell-changed" data-fragment-index="2">luôn chậm</td><td class="fragment" data-fragment-index="3">đổi</td></tr>
-<tr class="trace-step fragment" data-fragment-index="4"><td>$2$</td><td>luôn chậm</td><td>$(2;2)$</td><td>$(2;\mathbf3)$</td><td>$(\mathbf2;-10)$</td><td class="trace-cell-changed">$\tC{\pi_1}$</td><td>đổi</td></tr>
+<tr><td>$1$</td><td>luôn nhanh</td><td class="fragment" data-fragment-index="1">$(-\tfrac23;-10)$</td><td class="fragment" data-fragment-index="2">$(\mathbf{\tfrac23};-\tfrac23)$</td><td class="fragment" data-fragment-index="2">$(\mathbf{-\tfrac53};-10)$</td><td class="fragment" data-fragment-index="2">luôn chậm</td><td class="fragment" data-fragment-index="3">đổi</td></tr>
+<tr class="trace-step fragment" data-fragment-index="4"><td>$2$</td><td>luôn chậm</td><td>$(2;2)$</td><td>$(2;\mathbf3)$</td><td>$(\mathbf2;-10)$</td><td>$\tC{\pi_1}$</td><td>đổi</td></tr>
 <tr class="trace-step fragment" data-fragment-index="5"><td>$3$</td><td>$\tC{\pi_1}$</td><td>$(\tfrac72;\tfrac52)$</td><td>$(\tfrac{11}4;\mathbf{\tfrac72})$</td><td>$(\mathbf{\tfrac52};-10)$</td><td>$\tC{\pi_1}$</td><td>ổn định</td></tr>
 </tbody>
 </table>
@@ -585,10 +584,10 @@
 <h2>Cài đặt: LẶP-CHÍNH-SÁCH</h2>
 <div class="grid2 fig-right">
 <ul>
-<li>Sai số đánh giá (làm tròn, ngưỡng) tạo $d(s)$ dương giả: đổi qua lại, mất chứng nhận, bảo đảm dừng.</li>
+<li>Sai số đánh giá tạo $d(s)$ dương giả: đổi qua lại; mất chứng nhận, mất bảo đảm dừng.</li>
 <li>Cách chữa: giải hệ; lệch dưới $\tau=10^{-9}$ coi là hòa.</li>
 </ul>
-<div class="r-stack"><img src="img/lec-04/pi-loop-slide.svg" width="480" alt="Vòng lặp chính sách. Hộp π (tím) và hộp V (lục) ở hàng trên; mũi tên từ π sang V ghi đánh giá: giải hệ. Mũi tên cong từ V xuống hộp π′ ghi tham lam; mũi tên đứt từ π′ lên π cho vòng kế. Nhánh ra từ π′ tới hộp viền liền ghi π′ = π: ổn định."/></div>
+<div class="r-stack"><img src="img/lec-04/pi-loop-slide.svg" width="480" alt="Vòng lặp chính sách. Hộp π (tím) và hộp V (lục) ở hàng trên; mũi tên từ π sang V ghi đánh giá: giải hệ. Mũi tên cong từ V xuống hộp π′ ghi tham lam, dưới ghi hòa: giữ; mũi tên đứt từ π′ lên π cho vòng kế. Nhánh ra từ π′ tới hộp viền liền ghi π′ = π: ổn định."/></div>
 </div>
 <aside class="notes"><p>Phép so <code>==</code> giữa hai số thực bằng nhau về lý thuyết có thể sai do làm tròn, và vòng lặp có thể đổi qua lại giữa hai hành động đồng hạng; <code>greedy_keep_ties</code> giữ hành động cũ khi nó kém cực đại không quá $\tau$. Với đánh giá lặp có ngưỡng, bảng chỉ gần $v_\pi$: nhãn "ổn định" mất tính chứng nhận và mệnh đề dừng hữu hạn không còn áp dụng (Nhận xét 04.19): sai số của bảng có thể làm lợi một bước tính được dương ở chỗ lợi thật bằng 0, nên giá trị không còn chắc tăng chặt qua mỗi lần đổi. Hình nhắc vòng của LẶP-CHÍNH-SÁCH: chỉ khi bước đánh giá cho đúng $v_\pi$, nhánh "π′ = π" mới là chứng nhận. Nhãn "chưa chứng nhận" trả $\pi$ đã đánh giá; $\pi'$ chưa đánh giá.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Nhận xét 04.19; notebook thực hành Bài 04.</p></aside>
 </section>
@@ -640,7 +639,7 @@
 <div class="r-stack"><img src="img/lec-04/pi-changes-cartpole-deck.svg" width="600" alt="Cột số ô đổi hành động qua sáu vòng lặp chính sách trên CartPole rời rạc hóa: 173, 87, 23, 10, 1, 0; vạch 324 ô; thẻ chặn 2 mũ 324 vòng; thẻ ổn định ở vòng 6."/></div>
 <div class="r-stack"><img class="fragment" src="img/lec-04/cartpole-return-slide.svg" width="540" alt="Ba thanh ngang số bước trung bình trên 100 lượt của CartPole-v1: ngẫu nhiên đều 22,5; theo dấu góc 43,6; lặp chính sách 343,4. Vạch đứt ở 500, ghi trần 500: lượt bị cắt ở 500 bước."/></div>
 </div>
-<p class="fragment"><strong>Lưu ý:</strong> tối ưu cho MDP 324 ô, không cho CartPole liên tục.</p>
+<p class="fragment"><strong>Lưu ý:</strong> chệch do gộp ô: tối ưu cho MDP 324 ô, không cho CartPole liên tục.</p>
 <aside class="notes"><p>Chặn của mệnh đề dừng hữu hạn tăng theo hàm mũ của $n$, nhưng số vòng thật nhỏ hơn rất nhiều: ba vòng trên xe đua, sáu vòng trên CartPole rời rạc hóa. Vòng đầu đổi hơn một nửa số ô; vòng 6 không đổi ô nào, và đó là phép kiểm "ổn định". Trên 100 lượt trong môi trường liên tục, chính sách tìm được giữ cột trung bình 343,4 bước, sai số chuẩn 9,2. Gộp trạng thái làm mất tính Markov, nên chính sách chỉ tối ưu cho MDP 324 ô (Tình huống 04.2).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Tình huống 04.1, 04.2; notebook thực hành Bài 04, mục 6–8.</p></aside>
 </section>
 
@@ -698,7 +697,7 @@
 </div>
 <div>$$\tD{V_0}=(-\tfrac23;-10):\ \max\bigl\{\tD{Q_V}(\mathrm M,\mathrm{ch}),\tD{Q_V}(\mathrm M,\mathrm{nh})\bigr\}=\max\bigl\{\tfrac23,-\tfrac23\bigr\}=\tfrac23$$</div>
 <p class="fragment" data-fragment-index="1"><strong>Lặp giá trị</strong> (value iteration): cực đại ngay trong lượt.</p>
-<div class="fragment" data-fragment-index="1">$$\tD{V_1}=(\tfrac23;-\tfrac53):\ \max\bigl\{\tA1+\tB{\tfrac12}\cdot\tfrac23,\ \tA2+\tB{\tfrac12}\bigl(\tfrac12\cdot\tfrac23-\tfrac12\cdot\tfrac53\bigr)\bigr\}=\max\bigl\{\tfrac43,\tfrac74\bigr\}=\tfrac74$$</div>
+<div class="fragment" data-fragment-index="1">$$\tD{V_1}=(\tfrac23;-\tfrac53):\ \max\bigl\{\tA1+\tB{\tfrac12}\cdot\tfrac23,\ \tA2+\tB{\tfrac12}\bigl(\tfrac12\cdot\tfrac23-\tfrac12\cdot\tfrac53\bigr)\bigr\}=\max\bigl\{\tfrac43{}_{\,\mathrm{ch}},\tfrac74{}_{\,\mathrm{nh}}\bigr\}$$</div>
 <aside class="notes"><p>Giới hạn của lặp chính sách, bằng số: nếu thay giải hệ bằng đánh giá lặp khởi động từ $v_{\pi_{\mathrm{nh}}}=(-\tfrac23;-10)$, thì lặp $T_{\pi_{\mathrm{ch}}}$ cần 9 lượt để sai số tới $(2;2)$ dưới $0{,}01$. Hàng dưới của hình: chính sách tham lam theo bảng đã là $\pi_1$ từ lượt 1 và không đổi ở tám lượt còn lại; tám lượt đó chỉ làm chính xác giá trị của một chính sách sẽ bị bỏ. Ý tưởng: thay kỳ vọng theo $\pi$ bằng cực đại theo hành động ngay trong lượt quét. Khác đánh giá lặp ở chỗ chọn hành động trong lúc quét. Ở dòng lượt 2, $-\tfrac12=\tfrac12\cdot\tfrac23+\tfrac12\cdot(-\tfrac53)$ là giá trị kế trung bình khi chọn nhanh ở Mát.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, §5.1.</p></aside>
 </section>
 
@@ -741,7 +740,7 @@
 <span class="line-changed">		Q(s, a) ← Σ p(s′, r | s, a)·[r + γ·V(s′)],  mọi (s, a)  <span class="algo-comment">▷ nhìn trước</span></span>
 <span class="line-changed">		W(s) ← max<sub>a</sub> Q(s, a);  π<sub>V</sub>(s) ← a đầu tiên đạt max  <span class="algo-comment">▷ cực đại thay Σ<sub>a</sub> π(a | s)·Q(s, a)</span></span>
 		Δ ← ‖W − V‖<sub>∞</sub>  <span class="algo-comment">▷ phần dư Δ<sub>*</sub>(V) = ‖T<sub>*</sub>V − V‖<sub>∞</sub></span>
-		nếu Δ ≤ η: trả (V, π<sub>V</sub>, Δ, k), "đạt ngưỡng"  <span class="algo-comment">▷ V sai số ≤ ε; π<sub>V</sub> chưa chứng nhận, kém v<sub>*</sub> ≤ 2γε/(1−γ)</span>
+		nếu Δ ≤ η: trả (V, π<sub>V</sub>, Δ, k), "đạt ngưỡng"  <span class="algo-comment">▷ V sai số ≤ ε; π<sub>V</sub> chưa chứng nhận</span>
 		nếu k = K: trả (V, π<sub>V</sub>, Δ, k), "hết ngân sách, chưa đạt ngưỡng"
 		V ← W;  k ← k + 1
 </code></pre>
@@ -759,8 +758,9 @@
 <tr><td class="fragment" data-fragment-index="4">$2$</td><td class="fragment" data-fragment-index="4">$(\tfrac74;\tfrac34)$</td><td class="fragment" data-fragment-index="4">$\tfrac74$</td><td class="fragment" data-fragment-index="5">$(\tfrac{15}8;\mathbf{\tfrac{21}8})$</td><td class="fragment" data-fragment-index="5">$(\mathbf{\tfrac{13}8};-10)$</td><td class="fragment trace-cell-changed" data-fragment-index="6">$(\tfrac{21}8;\tfrac{13}8)$</td><td class="fragment" data-fragment-index="6">$\tC{\pi_1}$</td><td class="fragment" data-fragment-index="6">$\tfrac78$</td></tr>
 </tbody>
 </table>
-<p class="fragment" data-fragment-index="7">$T_*$ co: phần dư giảm ít nhất nửa; $\eta=1$: trả $\tD{V_2}$, sai số $\tfrac74\le2$, $\pi_V=\tC{\pi_1}$.</p>
-<aside class="notes"><p>Trung bình trạng thái kế của bảng hiện tại là $-\tfrac{16}3$, $-\tfrac12$, $\tfrac54$ ở ba hàng. Hàng đầu trùng một lượt đánh giá luôn chậm. Ở $k=1$, Mát: luôn chậm cho $\tfrac43$, cực đại chọn nhanh, $\tfrac74$; đó là chỗ lặp giá trị tách khỏi đánh giá luôn chậm. Cột sai số so với $v_*$ giảm một nửa mỗi lượt từ $k=2$. Dòng cuối kiểm tính co: $\tfrac{29}{12}\le\tfrac12\cdot\tfrac{25}3$, $\tfrac78\le\tfrac12\cdot\tfrac{29}{12}$. Với $\eta=0{,}005$, hàm <code>value_iteration</code> của ghi chú, chạy từ $v_{\pi_{\mathrm{nh}}}$, dừng ở $k=10$ với nhãn "đạt ngưỡng" và trả $\pi_1$; để sai số dưới $10^{-3}$, lặp giá trị cần 13 lượt. Dòng cuối chạm đủ bốn dòng của listing: nhìn trước, cực đại, phần dư, kiểm dừng và trả; với $\varepsilon=2$, bảng trả về là bảng của lượt 2, chưa nhận $\tD{V_3}$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Ví dụ 04.10.</p></aside>
+<p class="fragment" data-fragment-index="7">$T_*$ co: phần dư giảm ít nhất nửa.</p>
+<div class="fragment" data-fragment-index="7">$$\begin{aligned}&\eta=1:\ \Delta_*(\tD{V_2})=\tfrac78\le1\ \Rightarrow\ \lVert\tD{V_2}-\tD{v_*}\rVert_\infty\le2\cdot\tfrac78=\tfrac74\le\varepsilon=2\\&\pi_V=\tC{\pi_1}:\ \lVert\tD{v_*}-\tD{v_{\pi_V}}\rVert_\infty=0\le\tfrac{2\tB\gamma\varepsilon}{1-\tB\gamma}=4\end{aligned}$$</div>
+<aside class="notes"><p>Trung bình trạng thái kế của bảng hiện tại là $-\tfrac{16}3$, $-\tfrac12$, $\tfrac54$ ở ba hàng. Hàng đầu trùng một lượt đánh giá luôn chậm. Ở $k=1$, Mát: luôn chậm cho $\tfrac43$, cực đại chọn nhanh, $\tfrac74$; đó là chỗ lặp giá trị tách khỏi đánh giá luôn chậm. Cột sai số so với $v_*$ giảm một nửa mỗi lượt từ $k=2$. Dòng cuối kiểm tính co: $\tfrac{29}{12}\le\tfrac12\cdot\tfrac{25}3$, $\tfrac78\le\tfrac12\cdot\tfrac{29}{12}$. Với $\eta=0{,}005$, hàm <code>value_iteration</code> của ghi chú, chạy từ $v_{\pi_{\mathrm{nh}}}$, dừng ở $k=10$ với nhãn "đạt ngưỡng" và trả $\pi_1$; để sai số dưới $10^{-3}$, lặp giá trị cần 13 lượt. Dòng cuối chạm đủ bốn dòng của listing: nhìn trước, cực đại, phần dư, kiểm dừng và trả; với $\varepsilon=2$, bảng trả về là bảng của lượt 2, chưa nhận $\tD{V_3}$. Chính sách tham lam theo $\tD{V_2}$ là $\pi_1$, trùng chính sách tối ưu, nên mất mát bằng 0, dưới chặn $2\gamma\varepsilon/(1-\gamma)=4$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Ví dụ 04.10.</p></aside>
 </section>
 
 <section data-slide-id="L04-5-06" data-buoc="danh-gia" data-thuat-toan="lap-gia-tri" class="compact">
@@ -789,12 +789,12 @@
 </table>
 <div class="grid2 fig-right">
 <div>
-<p>CartPole, $n=324$, $m=2$, $\tB\gamma=0{,}99$: 6 vòng $\approx1{,}4\cdot10^8$ phép tính, 736 lượt $\approx1{,}5\cdot10^8$.</p>
-<p class="fragment">Bên nào rẻ hơn phụ thuộc $n$, $\tB\gamma$ và cách đánh giá.</p>
+<p>CartPole, sáu vòng so với 736 lượt:</p>
+<div>$$\begin{aligned}&n=324,\ m=2,\ \tB\gamma=0{,}99\\&6\bigl(\tfrac23n^3+n^2m\bigr)\approx1{,}4\cdot10^8\\&736\,n^2m\approx1{,}5\cdot10^8\end{aligned}$$</div>
 </div>
-<div class="r-stack"><img src="img/lec-04/value-plane-paths-deck.svg" width="650" alt="Mặt phẳng v(Mát), v(Nóng). Lặp chính sách: ba chấm (−2/3; −10) → (2; 2) → (7/2; 5/2) nối mũi tên, nhãn 3 lần đánh giá. Lặp giá trị: đường đứt (−2/3; −10) → (2/3; −5/3) → (7/4; 3/4) → (21/8; 13/8) → …, nhãn 13 lượt tới 10 mũ −3."/></div>
+<div class="r-stack"><img src="img/lec-04/value-plane-paths-deck.svg" width="650" alt="Mặt phẳng, trục ngang v(M) từ −1 đến 4, trục dọc v(N) từ −10 đến 3, γ = 1/2, cùng xuất phát từ giá trị của luôn nhanh (−2/3; −10). Lặp chính sách (mũi tên tím liền): ba chấm (−2/3; −10) → (2; 2) → v* = (7/2; 5/2), ghi 3 lần đánh giá. Lặp giá trị (đường lục đứt): (−2/3; −10) → (2/3; −5/3) → (7/4; 3/4) → (21/8; 13/8) → (49/16; 33/16) → …, dồn dần về v*, ghi 13 lượt tới 10⁻³; cạnh chấm (7/4; 3/4) ghi nửa khoảng cách: khoảng cách tới v* còn không quá nửa so với chấm trước. Chú giải: chấm vòng rỗng của lặp giá trị ghi chưa chứng nhận."/></div>
 </div>
-<aside class="notes"><p>Trên hình, lặp chính sách nhảy giữa giá trị của các chính sách; lặp giá trị đi qua các bảng không phải giá trị của chính sách nào, rồi tới $v_*$. Trên xe đua: ba lần đánh giá so với 13 lượt để sai số dưới $10^{-3}$. Mỗi vòng của lặp chính sách đắt hơn một lượt của lặp giá trị, nhưng số vòng nhỏ hơn nhiều. Trên CartPole rời rạc hóa với $\gamma=0{,}99$, một vòng gồm một lần giải hệ $324\times324$, còn lặp giá trị cần 736 lượt; chặn số lượt với phần dư đầu bằng 1 cho 917. Hai thuật toán trả cùng chính sách trên cả hai mô hình.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Nhận xét 04.24; notebook thực hành Bài 04, mục 6.6, 7.2, 7.4.</p></aside>
+<aside class="notes"><p>Trên hình, lặp chính sách nhảy giữa giá trị của các chính sách; lặp giá trị đi qua các bảng nói chung không phải giá trị của chính sách tất định nào và chưa được chứng nhận, rồi tới $v_*$. Trên xe đua: ba lần đánh giá so với 13 lượt để sai số dưới $10^{-3}$. Mỗi vòng của lặp chính sách đắt hơn một lượt của lặp giá trị, nhưng số vòng nhỏ hơn nhiều. Trên CartPole rời rạc hóa với $\gamma=0{,}99$, một vòng gồm một lần giải hệ $324\times324$, còn lặp giá trị cần 736 lượt; chặn số lượt với phần dư đầu bằng 1 cho 917. Hai thuật toán trả cùng chính sách trên cả hai mô hình.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Nhận xét 04.24; notebook thực hành Bài 04, mục 6.6, 7.2, 7.4.</p></aside>
 </section>
 
 <section data-slide-id="L04-5-08" data-buoc="cai-tien" class="compact">
@@ -804,17 +804,18 @@
 <div class="r-stack"><img src="img/lec-04/gpi-axis-slide.svg" width="600" alt="Trục lượng đánh giá mỗi vòng; mỗi vòng tham lam, rồi ℓ lượt. Đầu trái thẻ sai số ≤ ε, đầu phải thẻ chính sách tối ưu, đoạn giữa hội tụ: đọc thêm. Ba điểm ℓ = 1: 13 vòng; ℓ = 2: 7 vòng; ℓ = 3: 5 vòng, dưới là tổng 13, 14, 15 lượt, ngoặc chung ghi tổng gần bằng. Điểm phải giải hệ: 3 vòng, 3 lần giải hệ. Dưới cùng: xe đua, tới 10⁻³."/></div>
 <pre class="algo-listing"><code class="hljs nohighlight" data-noescape data-trim>
 <span class="algo-name">TỔNG-QUÁT-ℓ</span>(p, γ, V₀, π⁽⁰⁾, ℓ, K)
-	V ← V₀;  π ← π⁽⁰⁾
+	V ← V₀;  π ← π⁽⁰⁾  <span class="algo-comment">▷ xe đua: V₀ = v<sub>nh</sub></span>
 	với k = 1, …, K:
-		π ← <span class="algo-name">CẢI-THIỆN-THAM-LAM</span>(V, π)
-<span class="line-changed">		lặp ℓ lần: V ← T<sub>π</sub>V</span>
-			<span class="algo-comment">▷ thay ĐÁNH-GIÁ(π): giải hệ</span>
-			<span class="algo-comment">▷ T<sub>π</sub>: O(n²), rẻ hơn T<sub>*</sub> m lần</span>
-	trả (π, V)
+		π ← <span class="algo-name">CẢI-THIỆN-THAM-LAM</span>(V, π)  <span class="algo-comment">▷ Q: n²m</span>
+		V ← max<sub>a</sub> Q  <span class="algo-comment">▷ = T<sub>*</sub>V, dùng lại Q</span>
+<span class="line-changed">		lặp ℓ − 1 lần: V ← T<sub>π</sub>V  <span class="algo-comment">▷ n², thay giải hệ</span></span>
+	trả (π, V)  <span class="algo-comment">▷ sau K vòng</span>
+	<span class="algo-comment">▷ ℓ = 2: luôn chậm, (2/3; −5/3) → (4/3; 3/4); π₁</span>
+	<span class="algo-comment">▷ m = 2: 13·2 = 26; 7·3 = 21; 5·4 = 20 (×n²)</span>
 	<span class="algo-comment">▷ ℓ = 1: lặp giá trị; ℓ → ∞: lặp chính sách</span>
 </code></pre>
 </div>
-<aside class="notes"><p>Lặp chính sách tổng quát giữ cặp chính sách, bảng; đánh giá đưa bảng lại gần $v_\pi$ bằng một hay nhiều lượt $T_\pi$ ở một số trạng thái, cải thiện đặt chính sách tham lam theo bảng ở một số trạng thái (Định nghĩa 04.25). Mã giả là trường hợp riêng: lặp chính sách cải biên của phần đọc thêm. Lặp giá trị ở đầu trái trục, vì một lượt $T_*$ bằng một lần cải thiện rồi một lượt $T_\pi$; lặp chính sách ở đầu phải. Ở giữa, mỗi vòng $\ell$ lượt đánh giá. Trên xe đua, $\ell=1,2,3$ cần 13, 7, 5 vòng, 13, 14, 15 lượt. Điểm giữa hội tụ ở phần đọc thêm của ghi chú. Một lượt cực đại tính $Q_V$ cho mọi hành động, $O(n^2m)$; một lượt $T_\pi$ tất định chỉ một hành động mỗi ô, $O(n^2)$; $\ell=2$: 7 lượt cực đại, 7 lượt $T_\pi$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Định nghĩa 04.25 và phần đọc thêm.</p></aside>
+<aside class="notes"><p>Lặp chính sách tổng quát giữ cặp chính sách, bảng; đánh giá đưa bảng lại gần $v_\pi$ bằng một hay nhiều lượt $T_\pi$ ở một số trạng thái, cải thiện đặt chính sách tham lam theo bảng ở một số trạng thái (Định nghĩa 04.25). Mã giả là lặp chính sách cải biên của phần đọc thêm. Lặp giá trị ở đầu trái trục, vì một lượt $T_*$ bằng một lần cải thiện rồi một lượt $T_\pi$; lặp chính sách ở đầu phải. Ở giữa, mỗi vòng $\ell$ lượt đánh giá. Trên xe đua, $\ell=1,2,3$ cần 13, 7, 5 vòng, 13, 14, 15 lượt. Trong mã giả, lượt đầu của mỗi vòng dùng lại $Q$ của bước cải thiện nên trùng một lượt $T_*$; còn lại $\ell-1$ lượt $T_\pi$. Với $m=2$, một lượt cực đại tốn $2n^2$, một lượt $T_\pi$ tốn $n^2$: $13\cdot2=26$, $7\cdot3=21$, $5\cdot4=20$ đơn vị $n^2$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Định nghĩa 04.25 và phần đọc thêm.</p></aside>
 </section>
 
 <section data-slide-id="L04-5-09" data-buoc="cai-tien" class="compact">
@@ -822,10 +823,10 @@
 <p>Thay 736 lượt × 324 ô: mỗi bước đổi một ô $\sigma_t$ do <strong>lịch cập nhật</strong> (update schedule) chọn:</p>
 <div>$$\tD{V_{t+1}}(\sigma_t)\leftarrow(T\tD{V_t})(\sigma_t),\quad T\in\{T_*,T_\pi\};\qquad \tD{V_{t+1}}(s)=\tD{V_t}(s)\ \ (s\ne\sigma_t)$$</div>
 <div class="grid2 fig-left">
-<div class="r-stack"><img src="img/lec-04/schedule-grid-deck.svg" width="800" alt="Lưới ba dải, mỗi dải hai hàng Mát, Nóng; trục ngang lần gán ô 1 đến 6, cột cuối sai số; ô nền lục là giá trị mới, T*, từ bảng 0. Đồng bộ, mỗi lượt hai ô: (2; 1), (11/4; 7/4), (25/8; 17/8), sai số 3/8. Tại chỗ, mỗi lần một ô, M, N xen kẽ: 2, 3/2, 23/8, 67/32, 415/128, 1195/512, sai số 33/128 ≈ 0,26, tô vàng. Lịch tùy chọn, mỗi lần một ô: M 2, M 5/2, N 13/8, M 97/32, M 405/128, N 1125/512, sai số 43/128 ≈ 0,34."/></div>
-<p>Lợi: gán trước ô cần, như quét ngược dãy năm ô.</p>
+<div class="r-stack"><img src="img/lec-04/schedule-grid-deck.svg" width="800" alt="Lưới ba dải, mỗi dải hai hàng Mát, Nóng; trục ngang là lần gán ô 1 đến 6, cột cuối là sai số sau sáu lần gán, so với v* = (7/2; 5/2). Áp T* từ bảng 0, γ = 1/2; ô được gán tô lục và ghi giá trị mới. Đồng bộ, mỗi lượt: hai ô, mỗi lượt chiếm hai cột: (2; 1), (11/4; 7/4), (25/8; 17/8); sai số 3/8. Tại chỗ (Mát, Nóng xen kẽ): Mát 2, Nóng 3/2, Mát 23/8, Nóng 67/32, Mát 415/128, Nóng 1195/512; sai số 33/128 ≈ 0,26, ô tô vàng nhạt vì nhỏ nhất. Lịch bất kỳ (Mát, Mát, Nóng, Mát, Mát, Nóng): Mát 2, Mát 5/2, Nóng 13/8, Mát 97/32, Mát 405/128, Nóng 1125/512; sai số 43/128 ≈ 0,34; dưới ô sai số ghi vẫn hội tụ (khi mỗi ô được cập nhật vô hạn lần). Góc trên trái: T*, từ bảng 0."/></div>
+<p>Mỗi ô gán vô hạn lần: hội tụ; gán trước ô cần.</p>
 </div>
-<aside class="notes"><p>$\sigma_t$ là trạng thái được cập nhật ở bước $t$; lịch $\sigma_0,\sigma_1,\dots$ là một dãy trạng thái bất kỳ (Thuật toán 04.26). Bước tính tay nằm trên dải "tại chỗ": từ bảng 0, Mát nhận $\max\{1,2\}=2$, rồi Nóng nhận $\max\{\tfrac32,-10\}=\tfrac32$. Lịch quét lần lượt mọi trạng thái cho đúng cập nhật tại chỗ của mạch 3; lịch cũng có thể ưu tiên trạng thái có phần dư lớn hay chỉ các trạng thái tác tử gặp khi tương tác. Một bước tốn $O(nm)$ với mô hình đặc. Lịch không giảm số trạng thái phải lưu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Thuật toán 04.26.</p></aside>
+<aside class="notes"><p>$\sigma_t$ là trạng thái được cập nhật ở bước $t$; lịch $\sigma_0,\sigma_1,\dots$ là một dãy trạng thái bất kỳ (Thuật toán 04.26). Bước tính tay nằm trên dải "tại chỗ": từ bảng 0, Mát nhận $\max\{1,2\}=2$, rồi Nóng nhận $\max\{\tfrac32,-10\}=\tfrac32$. Lịch quét lần lượt mọi trạng thái cho đúng cập nhật tại chỗ của mạch 3; lịch cũng có thể ưu tiên trạng thái có phần dư lớn hay chỉ các trạng thái tác tử gặp khi tương tác. Một bước tốn $O(nm)$ với mô hình đặc. Lịch không giảm số trạng thái phải lưu. Lịch bất kỳ vẫn hội tụ khi mỗi trạng thái được cập nhật vô hạn lần.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Thuật toán 04.26.</p></aside>
 </section>
 
 <section data-slide-id="L04-5-10" data-buoc="danh-gia" class="compact">
@@ -941,15 +942,15 @@
 <table class="calc">
 <thead><tr><th>Kết quả</th><th>Giả thiết</th><th>Công thức</th></tr></thead>
 <tbody>
-<tr class="fragment" data-fragment-index="1"><td>$T_\pi,T_*$ co; $\tD{v_*}$ duy nhất</td><td>$\tB\gamma\lt 1$</td><td>$\lVert TU-TV\rVert_\infty\le\tB\gamma\lVert U-V\rVert_\infty$</td></tr>
+<tr class="fragment" data-fragment-index="1"><td>$T_\pi,T_*$ co</td><td>$\tB\gamma\lt 1$</td><td>$\lVert TU-TV\rVert_\infty\le\tB\gamma\lVert U-V\rVert_\infty$</td></tr>
 <tr class="fragment" data-fragment-index="2"><td>Phần dư chặn sai số</td><td>$\tB\gamma\lt 1$</td><td>$\lVert\tD V-\tD{v_\pi}\rVert_\infty\le\lVert T_\pi\tD V-\tD V\rVert_\infty/(1-\tB\gamma)$</td></tr>
 <tr class="fragment" data-fragment-index="3"><td>Lợi một bước ≤ lợi thật</td><td>$T_{\pi'}\tD{v_\pi}\ge\tD{v_\pi}$, $\tB\gamma\lt 1$</td><td>$\tD{v_{\pi'}}-\tD{v_\pi}\ge T_{\pi'}\tD{v_\pi}-\tD{v_\pi}\ge0$</td></tr>
-<tr class="fragment" data-fragment-index="4"><td>Số vòng $I$ ≤ số chính sách</td><td>giải hệ, giữ khi hòa</td><td>$I\le\prod_s\lvert\mathcal A(s)\rvert$</td></tr>
-<tr class="fragment" data-fragment-index="5"><td>Ổn định thì tối ưu</td><td>$\tC\pi$ tất định, ổn định, $\tB\gamma\lt 1$</td><td>$\tD{v_\pi}=T_*\tD{v_\pi}\Rightarrow\tD{v_\pi}=\tD{v_*}$</td></tr>
-<tr class="fragment" data-fragment-index="6"><td>Bất đồng bộ hội tụ</td><td>$\tB\gamma\lt 1$, mỗi ô vô hạn lần</td><td>$\tD{V_t}\to\tD v,\ \tD v=T\tD v$</td></tr>
+<tr class="fragment" data-fragment-index="4"><td>Số vòng $I$ ≤ số chính sách</td><td>giải hệ, giữ khi hòa</td><td>$I\le\prod_s\lvert\mathcal A(s)\rvert$: tăng chặt</td></tr>
+<tr class="fragment" data-fragment-index="5"><td>Ổn định thì tối ưu</td><td>$\tC\pi$ ổn định, $\tB\gamma\lt 1$</td><td>$\tD{v_\pi}=T_*\tD{v_\pi}\Rightarrow\tD{v_\pi}=\tD{v_*}$; co: duy nhất</td></tr>
+<tr class="fragment" data-fragment-index="6"><td>Bất đồng bộ hội tụ</td><td>$\tB\gamma\lt 1$, mỗi ô vô hạn lần</td><td>$\tD{V_t}\to\tD v,\ \tD v=T\tD v$: co theo đoạn</td></tr>
 </tbody>
 </table>
-<p class="fragment" data-fragment-index="7"><strong>Cách khác</strong> cho hàng 5; $P_{\pi'}^k$: chuyển $k$ bước theo $\tC{\pi'}$.</p>
+<p class="fragment" data-fragment-index="7">Hàng 5; $P_{\pi'}^k$: chuyển $k$ bước theo $\tC{\pi'}$.</p>
 <div class="fragment" data-fragment-index="7">$$\begin{gathered}\tD{v_{\pi'}}-\tD{v_\pi}=\textstyle\sum_{k}\tB\gamma^kP_{\pi'}^k(T_{\pi'}\tD{v_\pi}-\tD{v_\pi})\\ \tD{v_\pi}=T_*\tD{v_\pi}\Rightarrow T_{\pi'}\tD{v_\pi}\le\tD{v_\pi}\ \forall\tC{\pi'}\Rightarrow\tD{v_{\pi'}}\le\tD{v_\pi}\ \forall\tC{\pi'}\Rightarrow\tD{v_*}=\textstyle\sup_{\pi'}\tD{v_{\pi'}}=\tD{v_\pi}\end{gathered}$$</div>
 <aside class="notes"><p>Hàng 1 đến 5 là Mệnh đề 04.3 và 04.21, Hệ quả 04.7, Định lý 04.14, Mệnh đề 04.17, Định lý 04.18. Mỗi giả thiết có phản ví dụ trong bài: $\gamma=1$ với luôn chậm cho $V(\mathrm M)=1+V(\mathrm M)$ vô nghiệm; đổi $\pi_1$ sang chậm ở Mát làm giá trị giảm; bỏ quy tắc giữ khi hòa, lặp chính sách có thể đổi qua lại. Dòng "Cách khác" đi qua đẳng thức của định lý cải thiện thay cho định lý chứng nhận của Bài 03: $P_{\pi'}^k$ không âm, nên mọi lợi một bước không dương cho $v_{\pi'}\le v_\pi$; $v_*$ là cận trên đúng của mọi $v_{\pi'}$ (Định nghĩa 03.14), và cận đó đạt ở $\pi'=\pi$. Hàng 4 dựng chính sách ổn định; $T_*$ co (hàng 1), nên điểm bất động $v_*$ là duy nhất.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Mệnh đề 04.3, Hệ quả 04.7, Định lý 04.14, Mệnh đề 04.17, Định lý 04.18, Mệnh đề 04.21, Định lý 04.27.</p></aside>
 </section>
@@ -959,9 +960,9 @@
 <table>
 <thead><tr><th>Phương pháp</th><th>Quy tắc cập nhật</th><th>Dữ liệu dùng</th><th>Bảo đảm</th><th>Giới hạn</th></tr></thead>
 <tbody>
-<tr class="fragment"><td>Đánh giá lặp</td><td>$\tD V\leftarrow T_\pi\tD V$: $O(n^2m)$</td><td>$p,\tC\pi,\tB\gamma$</td><td>phần dư $\le\eta$: sai số $\le\tfrac{\eta}{1-\gamma}$</td><td>đọc bảng cũ</td></tr>
-<tr class="fragment"><td>Tại chỗ</td><td>một bảng, đọc giá trị mới</td><td>$p,\tC\pi,\tB\gamma$, thứ tự</td><td>cùng $\tD{v_\pi}$, cùng hệ số co</td><td>chỉ đánh giá</td></tr>
-<tr class="fragment"><td>Lặp chính sách</td><td>$\tD V=\tD{v_\pi}$ ($\tfrac23n^3$), rồi tham lam theo $\tD{Q_V}$</td><td>$p,\tB\gamma,\tC{\pi^{(0)}}$</td><td>ổn định: tối ưu; hữu hạn vòng</td><td>giải hệ mỗi vòng</td></tr>
+<tr class="fragment"><td>Đánh giá lặp</td><td>nhìn trước: $\tD V\leftarrow T_\pi\tD V$, $O(n^2m)$</td><td>$p,\tC\pi,\tB\gamma$</td><td>$\Delta\le\eta\Rightarrow$ sai số $\le\tfrac{\eta}{1-\gamma}$</td><td>đọc bảng cũ</td></tr>
+<tr class="fragment"><td>Tại chỗ</td><td>đọc giá trị mới</td><td>$p,\tC\pi,\tB\gamma$, thứ tự</td><td>cùng $\tD{v_\pi}$; thứ tự tốt ít lượt</td><td>chỉ đánh giá</td></tr>
+<tr class="fragment"><td>Lặp chính sách</td><td>$\tD V=\tD{v_\pi}$ ($\tfrac23n^3$), rồi tham lam theo $\tD{Q_V}$</td><td>$p,\tB\gamma,\tC{\pi^{(0)}}$</td><td>ổn định: tối ưu; hữu hạn vòng</td><td>đánh giá tới hội tụ</td></tr>
 </tbody>
 </table>
 <aside class="notes"><p>Sáu phương pháp theo thứ tự xuất hiện, trên hai trang; hai hàng đầu giải bài toán đánh giá, hàng sau giải bài toán điều khiển. Cột "Dữ liệu dùng" có $p$ ở mọi hàng: mọi phép cập nhật lấy kỳ vọng theo hàm động lực. Cột "Bảo đảm" ghi cả điều kiện dừng; ngưỡng $\eta=(1-\gamma)\varepsilon$. Bỏ quy tắc giữ khi hòa, với chi phí $\tfrac{25}2$ lặp chính sách đổi qua lại giữa $\pi_1$ và luôn nhanh. Tại chỗ bớt một bảng và, tùy thứ tự quét, cần ít lượt hơn. Giới hạn "đánh giá tới hội tụ" mở hàng đầu của trang sau.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 04, Hệ quả 04.5, Mệnh đề 04.11, Mệnh đề 04.17.</p></aside>
@@ -972,8 +973,8 @@
 <table>
 <thead><tr><th>Phương pháp</th><th>Quy tắc cập nhật</th><th>Dữ liệu dùng</th><th>Bảo đảm</th><th>Giới hạn</th></tr></thead>
 <tbody>
-<tr class="fragment"><td>Lặp giá trị</td><td>cực đại nhìn trước: $\tD V\leftarrow T_*\tD V$, $O(n^2m)$</td><td>$p,\tB\gamma,\tD{V_0}$</td><td>phần dư $\le\eta$: sai số $\le\tfrac{\eta}{1-\gamma}$</td><td>lượng đánh giá cố định</td></tr>
-<tr class="fragment"><td>Tổng quát</td><td>tham lam, rồi $T_\pi^\ell$</td><td>$p,\tB\gamma,\ell$</td><td>$\ell=1$: lặp giá trị; $\ell\to\infty$: lặp chính sách</td><td>quét mọi trạng thái</td></tr>
+<tr class="fragment"><td>Lặp giá trị</td><td>cực đại nhìn trước: $\tD V\leftarrow T_*\tD V$, $O(n^2m)$</td><td>$p,\tB\gamma,\tD{V_0}$</td><td>$\Delta_*\le\eta\Rightarrow$ sai số $\le\tfrac{\eta}{1-\gamma}$</td><td>mỗi lượt cực đại, $O(n^2m)$</td></tr>
+<tr class="fragment"><td>Tổng quát</td><td>tham lam, rồi $T_\pi^\ell$: rẻ hơn $T_*$ $m$ lần</td><td>$p,\tB\gamma,\ell$</td><td>$\ell=1$: lặp giá trị; $\ell\to\infty$: lặp chính sách</td><td>quét mọi trạng thái</td></tr>
 <tr class="fragment"><td>Bất đồng bộ</td><td>ô $\sigma_t$ do lịch chọn: $\tD V(\sigma_t)\leftarrow(T\tD V)(\sigma_t)$</td><td>$p,\tB\gamma$, lịch</td><td>vô hạn lần: hội tụ</td><td>mỗi bước đọc $p$</td></tr>
 </tbody>
 </table>

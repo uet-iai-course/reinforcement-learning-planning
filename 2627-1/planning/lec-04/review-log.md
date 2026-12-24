@@ -3003,3 +3003,59 @@ Cả hai khớp.
 - Kiểm máy: `deck_lint` 0 lỗi chặn, trung vị 30; `footer_check` 0.
 
 **Chu kỳ 1 của deck xong.** Commit và push.
+
+Commit `be1734e` đã push. Pages đang build.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 23:59 | chấm deck vòng 3 (chu kỳ 2), mạch 1–6, có `--prev` vòng 2 | `run_review.sh` | — | — | `nhan-xet-*-vong3.md` |
+
+**Vòng chấm deck 3** (xong 00:22):
+- Điểm từng mạch: mạch 1: 8,0–9,0; mạch 2: 8,5–9,0; mạch 3: 8,5–9,0; mạch 4: 8,5–9,0; mạch 5: 8,0–8,5; mạch 6: 8,0–9,0.
+- Cả sáu mạch đều đứng điểm. Mạch 1, 2, 4, 5, 6 đứng điểm lần thứ hai.
+- Xử lý: một lượt sửa gọn (`quyet-dinh-deck-v3.md`), sau đó chấm vòng 4 để khép chu kỳ 2, rồi dừng.
+
+**Deck bản 5, sau lượt sửa gọn** (00:40):
+- Sửa 17 trang, không thêm trang hay hình.
+- Bác 6 mục. 12 điểm trừ không sửa được, chuyển sang `de-xuat-tac-gia`.
+- Kiểm: `deck_lint` 0 lỗi chặn; `order_check` 16/16; trình duyệt 0 lỗi; `footer_check` 0.
+- Đang chạy song song: người vẽ hình sửa nhãn 7 hình; vai độ chính xác rà lại v5.
+
+- Đã sửa 3 mục của lượt rà độ chính xác v5: 5-09 (điều kiện mỗi ô được cập nhật vô hạn lần), 5-08 ($V_0$), 5-05 (đổi sang "≤").
+- Người vẽ hình đã sửa nhãn 7 hình; viewBox giữ nguyên.
+- Đông cứng `deck-v6`. Chấm vòng 4 (khép chu kỳ 2), bắt đầu lúc 00:44.
+
+## G6: đóng bài (chạy song song với vòng chấm deck 4)
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 00:44 | người đồng bộ dẫn chiếu 04.k ở Bài 05–13 (tiếp tục tác tử G6 của Bài 03) | general-purpose | opus | high | `materials/lec-05…13`, `lecture-05…13` |
+
+**Đồng bộ G6** (00:51):
+- Đã sửa 75 dòng ở Bài 05–11. Điều phối viên đọc diff Bài 10 và Bài 11; dẫn Nhận xét 02.16 cho chặn $\lvert v_\pi\rvert$ là đúng.
+- Commit mỗi bài một lần: 0a5a7bc (05), 3e7b455 (06), 7285be6 (07), db48d11 (09), 671e9bc (10), 90c014e (11). Đã push.
+- Còn lại cho tác giả: chữ "Markov dừng" ở lec-09:25 và deck lec-11:440 (dẫn Bài 03, không phải Bài 04).
+
+**Vòng chấm deck 4** (xong 01:07, khép chu kỳ 2):
+
+| Mạch | Điểm |
+|---|---|
+| 1 | 8,0–9,0 |
+| 2 | 8,5–9,0 |
+| 3 | 8,5–9,0 |
+| 4 | 8,5–9,0 |
+| 5 | 8,5 (vòng 3: 8,0–8,5) |
+| 6 | 8,5–9,0 (vòng 3: 8,0–9,0) |
+
+Quyết định:
+- Đây là lần đứng điểm thứ hai, và lượt sửa gọn đã làm. Theo quy trình, dừng chấm cho cả sáu mạch.
+- Các tiêu chí < 9 và những mục còn lại của vòng 4 chuyển vào `de-xuat-tac-gia`.
+- Còn phải làm: rà độ chính xác lần cuối (v6), sửa thẻ trang chủ, rồi commit chu kỳ 2.
+
+**Rà độ chính xác v6 và sửa cuối** (01:12):
+- 3 mục nhẹ, đã sửa hết:
+  - Câu ở dòng 797 sai: $(21/8;13/8)$ là giá trị của một chính sách ngẫu nhiên (Mát chọn nhanh xác suất 5/12, Nóng chọn chậm xác suất 186/209; điều phối viên tính lại). Đã sửa thành "không là giá trị của chính sách tất định nào, chưa được chứng nhận".
+  - Hình lịch cập nhật thêm "ô gán vô hạn lần → hội tụ".
+  - alt khớp nhãn mới.
+- Kiểm: `deck_lint` 0 lỗi chặn (8 ngoại lệ đã nhận); `footer_check` 0; `formula_overflow` rỗng; trình duyệt 1600 và 390: 70 trang, 0 lỗi, 0 `.katex-error`, 0 ảnh hỏng; điều phối viên đã xem ảnh chụp hai hình.
+- **Chu kỳ 2 của deck xong. Dừng chấm.** Đề xuất cho tác giả ở `de-xuat-tac-gia-2026-12-25.md`.
