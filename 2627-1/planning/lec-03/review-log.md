@@ -2654,3 +2654,86 @@ Tác giả yêu cầu: "Ý tôi là ko chấm gì nữa cả, sửa chữa nào 
   - 23 hình trong `img/lec-03/`. Ghi chú 48a762f đã dẫn tới các hình này nhưng hình chưa được commit;
   - các báo cáo vòng 1, vòng 2 và review-log.
 - **Chưa làm:** deck HTML (G5) và G6. Deck Bài 03 cũ giữ nguyên.
+
+## Tiếp tục không chấm điểm (09:58)
+
+Tác giả viết: "Hãy tiếp tục làm". Yêu cầu này đến sau yêu cầu "ko chấm gì nữa cả" (nhật ký yêu cầu, hàng 77–78).
+
+Từ đây đợt dựng lại chạy tiếp nhưng không còn vòng chấm storyboard hay deck nào. Các kiểm sau vẫn giữ:
+- rà độ chính xác;
+- kiểm máy;
+- kiểm bằng trình duyệt.
+
+## G5: deck
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 09:59 | người viết deck | general-purpose | opus | high | `lecture-03-qua-trinh-quyet-dinh-markov.html` |
+
+## Tiếp tục với đầy đủ quy trình chấm (10:03)
+
+Tác giả viết: "Không vẫn thực hiện đầy đủ quy trình chấm" (nhật ký yêu cầu, hàng 79). Từ đây chạy lại đầy đủ quy trình chấm theo runbook.
+
+- Người viết deck vừa khởi động lúc 09:59 đã được dừng; tệp deck chưa đổi.
+- Vòng chấm storyboard 2 chạy tiếp cho mạch 2–7. Phần toàn bài và mạch 1 đã có báo cáo vòng 2 trên cùng bản v2 (`cmp` khớp với `frozen/storyboard-v2.md`).
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 10:03 | chấm storyboard vòng 2, mạch 2–7 (run_review.sh, claude -p, MAXJ=2) | Claude CLI | opus | high | `nhan-xet-*-storyboard-mach{2..7}-*-vong2.md` |
+
+**Vòng chấm storyboard 2** (xong lúc 10:20).
+
+| Phần | Điểm |
+|---|---|
+| Toàn bài | 8,0–8,5 (đứng điểm lần 1) |
+| Mạch 1 | 7,5–8,5 |
+| Mạch 2 | 7,5–8,5 |
+| Mạch 3 | 7,5–8,5 |
+| Mạch 4 | 7,0–8,5 (đứng điểm lần 1) |
+| Mạch 5 | 8,0–8,5 |
+| Mạch 6 | 8,0–8,5 |
+| Mạch 7 | 7,5–9,0 |
+
+Quyết định xử lý ghi trong `scratchpad/lec03/quyet-dinh-sb-v2.md`. Mạch 4 và phần toàn bài phải đổi chiến lược. Người viết storyboard sửa thẳng trên bản repo, vì không còn vòng chấm nào đang chạy.
+
+**Storyboard v3** (bàn giao 10:44). Người viết sửa theo vòng 2:
+- Mật độ: trung vị 30, 0 trang vượt trần, mọi trang ≤ 4 ký hiệu nội dòng, tổng 69 trang.
+- Mạch 4 dựng lại quanh bảng vết khử ẩn cho $\pi_1$, mỗi bước là một fragment.
+- 95 điểm trừ: 63 sửa, 26 bác bỏ, 2 chuyển thành câu hỏi cho tác giả. Các câu hỏi cho tác giả mới là T11–T15.
+
+Điều phối viên đọc các dòng bác bỏ vì trung vị. Mỗi dòng đều có số âm tiết cụ thể và cho thấy trang sẽ vượt 30; lý do hợp lệ. Kết luận: **chấp nhận**.
+
+Việc tiếp theo:
+- Chạy vòng chấm 3 từ 10:45.
+- Người vẽ hình vẽ 7 hình mới song song (tiếp tục bằng SendMessage).
+
+**Hình cho storyboard v3** (bàn giao 10:58): 7 hình mới, 5 bản deck, 6 bộ lớp hiện dần. Điều phối viên xem ảnh tổng hợp và tính lại các số trên hình:
+- `state-dist-steps`: phân phối 5/8, 1/4, 1/8; phần thưởng −0,19.
+- `bellman-max-kink`: nghiệm 3,5; giá trị 2,75; điểm gãy 6,5.
+- `value-plane-gamma0`: bốn đỉnh.
+- `matrix-graph-pinh`: tổng các hàng là 1 và 0.
+
+Mọi số đều đúng. Kết luận: **chấp nhận**.
+
+**Vòng chấm storyboard 3** (xong 11:20):
+
+| Phần | Điểm | Ghi chú |
+|---|---|---|
+| Toàn bài | 8,5–9,0 | đứng điểm |
+| Mạch 1 | 8,0–8,5 | đứng điểm |
+| Mạch 2 | 8,0–8,5 | đứng điểm |
+| Mạch 3 | 8,0–9,0 | |
+| Mạch 4 | 8,0–9,0 | |
+| Mạch 5 | 8,5–9,0 | |
+| Mạch 6 | 8,5 | đứng điểm |
+| Mạch 7 | 8,5–9,0 | |
+
+Mỗi phần đã chấm đủ 3 vòng, là số vòng tối đa của storyboard theo runbook. Vì vậy làm một lượt sửa gọn theo vòng 3, rồi commit G4 và sang G5. Quyết định ghi trong `scratchpad/lec03/quyet-dinh-sb-v3.md`.
+
+**Storyboard v4, lượt sửa gọn sau vòng 3** (bàn giao 11:33):
+- Mật độ: trung vị 30, 0 trang vượt trần, 0 trang quá 4 ký hiệu nội dòng, tổng 69 trang.
+- Điểm trừ: 70 mục. Đã sửa 36, bác bỏ 18 (phần lớn vì mật độ), chờ sửa nhãn hình ở G5 9 mục, chuyển tác giả 6 mục (T16–T18), ngoài phạm vi 1 mục.
+
+Kết luận: **chấp nhận**. **G4 xong.** Các tiêu chí chưa đạt 9 được ghi vào de-xuat-tac-gia ở G6. Commit G4: storyboard v4, các báo cáo vòng 2–3, các hình mới của bản 3.
+
+Người vẽ hình sửa 9 nhãn hình song song với người viết deck. Hai tác tử ghi hai nhóm tệp khác nhau.
