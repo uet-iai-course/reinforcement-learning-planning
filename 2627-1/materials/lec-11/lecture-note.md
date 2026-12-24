@@ -19,9 +19,9 @@ Số hiệu `01.k`, …, `10.k` chỉ khối trong ghi chú Bài 01–10; `11.k`
 
 - **Mô hình, lập kế hoạch, thăm dò** (Định nghĩa 01.18, 01.26). Mô hình cho dự báo $(\widehat S_{t+1},\widehat R_{t+1})$ hoặc phân phối của chúng khi biết trạng thái và hành động; lập kế hoạch là dùng mô hình để chọn hành động bằng cách xét trước diễn biến tương lai. Khi chọn lặp lại trong tập hữu hạn hành động, $N(a)$ là số lần đã chọn $a$, $\bar r(a)$ là trung bình mẫu phần thưởng của $a$; thăm dò là chọn hành động không tham lam theo $\bar r$.
 - **MDP hữu hạn, động lực, giá trị** (Định nghĩa 02.7, 02.8, 02.9, 02.12; Mệnh đề 03.3, 03.4; Bổ đề 03.2; Định lý 03.5, 03.10). $p(s',r\mid s,a)$ cho $p(s'\mid s,a)$, $r(s,a)$; $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ và $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$. Với chính sách Markov dừng, phần tương lai khi biết lịch sử tới $S_t=s$ có cùng phân phối với quá trình xuất phát tại $s$; với $0\le\gamma<1$, $v_\pi$ là nghiệm duy nhất của phương trình Bellman kỳ vọng.
-- **Toán tử Bellman và ánh xạ co** (Định nghĩa 04.1, 04.22; Bổ đề 04.23; Mệnh đề 04.4, 04.24; Định lý 04.5, 04.25). $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$ trên tập chỉ số hữu hạn. Ánh xạ co hệ số $\beta<1$ theo chuẩn vô cùng có điểm bất động duy nhất $\bar V$ và $\lVert V_k-\bar V\rVert_\infty\le\beta^k\lVert V_0-\bar V\rVert_\infty$. Toán tử Bellman tối ưu là $(T_*V)(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[r+\gamma V(s')]$, một ánh xạ co hệ số $\gamma$; $v_*$ là điểm bất động duy nhất của nó, $v_*(s)=\max_aq_*(s,a)$ và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma\max_{a'}q_*(s',a')]$; chính sách tham lam theo $v_*$ tối ưu trên mọi chính sách, kể cả phụ thuộc lịch sử.
-- **Cải thiện chính sách** (Định lý 04.13). Nếu $\pi$ Markov dừng có giá trị chính xác và $\pi'$ Markov dừng xác định thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$, thì $v_{\pi'}\ge v_\pi$, nghiêm ngặt tại $s$ khi điều kiện nghiêm ngặt tại $s$.
-- **Lặp giá trị** (Thuật toán 04.28, 04.31; Định lý 04.32). Lặp giá trị cần mô hình phân phối đã biết; bản bất đồng bộ hội tụ về $v_*$ với lịch tùy ý khi mỗi trạng thái được cập nhật vô hạn lần.
+- **Toán tử Bellman và ánh xạ co** (Định nghĩa 04.1, 04.2, 04.20; Mệnh đề 04.3(b), 04.21; Định lý 04.4, 04.29; Hệ quả 03.18, 04.23). $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$ trên tập chỉ số hữu hạn. Ánh xạ co hệ số $\beta<1$ theo chuẩn vô cùng có điểm bất động duy nhất $\bar V$ và $\lVert V_k-\bar V\rVert_\infty\le\beta^k\lVert V_0-\bar V\rVert_\infty$. Toán tử Bellman tối ưu là $(T_*V)(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[r+\gamma V(s')]$, một ánh xạ co hệ số $\gamma$; $v_*$ là điểm bất động duy nhất của nó, $v_*(s)=\max_aq_*(s,a)$ và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma\max_{a'}q_*(s',a')]$; chính sách tham lam theo $v_*$ tối ưu trên mọi chính sách, kể cả phụ thuộc lịch sử.
+- **Cải thiện chính sách** (Định lý 04.14). Nếu $\pi$ là chính sách trên trạng thái có giá trị chính xác và $\pi'$ là chính sách tất định trên trạng thái thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$, thì $v_{\pi'}\ge v_\pi$, nghiêm ngặt tại $s$ khi điều kiện nghiêm ngặt tại $s$.
+- **Lặp giá trị** (Thuật toán 04.22, 04.26; Định lý 04.27). Lặp giá trị cần mô hình phân phối đã biết; bản bất đồng bộ hội tụ về $v_*$ với lịch tùy ý khi mỗi trạng thái được cập nhật vô hạn lần.
 - **Trung bình mẫu, mô hình thực nghiệm** (Định nghĩa 05.8; Mệnh đề 05.9, 05.34). $V_n=V_{n-1}+(g_n-V_{n-1})/n$; nghiệm TD theo lô là nghiệm của MDP thực nghiệm có $\hat r$, $\hat P$ là tần suất tính từ dữ liệu.
 - **Q-learning và hội tụ** (Định nghĩa 06.3, 06.15, 06.19; Thuật toán 06.16; Nhận xét 06.20; Định lý 06.21). Chính sách $\varepsilon$-tham lam theo $Q$ chọn đều ngẫu nhiên một hành động với xác suất $\varepsilon$, còn lại chọn một hành động cực đại $Q(s,\cdot)$. Mục tiêu Q-learning là $R+\gamma\max_{a'}Q(S',a')$, bằng $R$ khi $S'$ kết thúc. Dưới các giả thiết nền (MDP hữu hạn, động lực dừng, phần thưởng bị chặn, $0\le\gamma<1$, mẫu có điều kiện theo lịch sử và cặp đang cập nhật có phân phối $p(\cdot,\cdot\mid s,a)$), khi mọi cặp được cập nhật vô hạn lần với chính sách hành vi tùy ý và bước học thỏa Robbins–Monro theo cặp, $Q_t\to q_*$ hầu chắc chắn.
 - **Bất đẳng thức Hoeffding** (Mệnh đề 06.26; Hoeffding, 1963). Nếu $X_1,\dots,X_n$ độc lập và $X_i\in[a_i,b_i]$ hầu chắc chắn thì với mọi $t>0$
@@ -78,7 +78,7 @@ Quy ước đọc bảng gồm các điểm sau.
 <!-- note-topic-id: lec-11-topic-02 -->
 ### 1.1 Kết quả kế thừa và bài toán trung tâm
 
-Q-learning dạng bảng hội tụ hầu chắc chắn tới $q_*$ khi mọi cặp được cập nhật vô hạn lần và bước học thỏa Định nghĩa 06.19, dưới các giả thiết nền của Nhận xét 06.20 (Định lý 06.21). Mỗi mẫu chuyển thật đi vào đúng một cập nhật rồi bị bỏ. Lặp giá trị bất đồng bộ thì không cần bước thật nào: khi biết mô hình và mỗi trạng thái được cập nhật vô hạn lần, nó hội tụ tới $v_*$ với lịch tùy ý (Định lý 04.32). Ví dụ sau là môi trường xuyên suốt của chương.
+Q-learning dạng bảng hội tụ hầu chắc chắn tới $q_*$ khi mọi cặp được cập nhật vô hạn lần và bước học thỏa Định nghĩa 06.19, dưới các giả thiết nền của Nhận xét 06.20 (Định lý 06.21). Mỗi mẫu chuyển thật đi vào đúng một cập nhật rồi bị bỏ. Lặp giá trị bất đồng bộ thì không cần bước thật nào: khi biết mô hình và mỗi trạng thái được cập nhật vô hạn lần, nó hội tụ tới $v_*$ với lịch tùy ý (Định lý 04.27). Ví dụ sau là môi trường xuyên suốt của chương.
 
 ::: example Ví dụ 11.1 (Mê cung hai phòng)
 **Bố cục.** Tám ô xếp hai hàng: hàng trên $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$; hàng dưới $\mathrm E$, $\mathrm F$, $\mathrm K$, $\mathrm Z$. Tường ngăn $\mathrm B$ với $\mathrm C$; cạnh $\mathrm F$–$\mathrm K$ là cửa giữa phòng trái $\{\mathrm A,\mathrm B,\mathrm E,\mathrm F\}$ và phòng phải $\{\mathrm C,\mathrm D,\mathrm K\}$ cùng ô đích $\mathrm Z$, là trạng thái kết thúc. Lượt bắt đầu ở $\mathrm A$.
@@ -93,7 +93,7 @@ với $0{,}18=0{,}2\gamma$ (trượt) và $0{,}72=0{,}8\gamma$ (đi đúng), nê
 |---|---:|---:|---:|---:|
 | $v_*(s)$ | $0{,}9756$ | $0{,}8566$ | $0{,}7522$ | $0{,}6604$ |
 
-**Kiểm tra lại.** Phương trình Bellman tối ưu tại $\mathrm F$ (Định lý 04.25(c)) cho bốn giá trị hành động:
+**Kiểm tra lại.** Phương trình Bellman tối ưu tại $\mathrm F$ (Định lý 04.18(c)) cho bốn giá trị hành động:
 
 - $q_*(\mathrm F,\rightarrow)=0{,}72\cdot0{,}975610+0{,}18\cdot0{,}856633=0{,}856633$;
 - $q_*(\mathrm F,\downarrow)=0{,}9\cdot0{,}856633=0{,}770970$, vì $\downarrow$ đụng biên;
@@ -577,7 +577,7 @@ Cập nhật mẫu có lợi khi hệ số phân nhánh lớn và có quá nhi�
 **Trong thực hành.** Với mô hình mẫu là một chương trình mô phỏng, tác tử chỉ dùng được cập nhật mẫu, và $b$ có thể rất lớn. Bảng $Q$ thay đổi trong lúc lập kế hoạch, nên giả thiết "giá trị kế cố định" của Mệnh đề 11.15 không thỏa.
 
 ::: remark Nhận xét 11.17 (Quy hoạch động là lập kế hoạch nền với mô hình phân phối)
-Thuật toán 04.28 và 04.31 dùng mô hình phân phối đã biết để cập nhật mọi trạng thái trước khi tác tử gặp chúng, nên quy hoạch động là lập kế hoạch nền. Ở chương này, $\hat p$ được học từ ít mẫu thật và có sai số.
+Thuật toán 04.22 và 04.26 dùng mô hình phân phối đã biết để cập nhật mọi trạng thái trước khi tác tử gặp chúng, nên quy hoạch động là lập kế hoạch nền. Ở chương này, $\hat p$ được học từ ít mẫu thật và có sai số.
 :::
 
 <!-- note-topic-id: lec-11-topic-10 -->
@@ -586,7 +586,7 @@ Thuật toán 04.28 và 04.31 dùng mô hình phân phối đã biết để c�
 Thuật toán 11.3 và 11.8 chọn cặp cập nhật ngẫu nhiên, trong khi Ví dụ 11.6 cho thấy cập nhật $(\mathrm K,\rightarrow)$ trước $(\mathrm F,\rightarrow)$ cho $0{,}3375$ thay vì $0{,}225$.
 
 ::: remark Nhận xét 11.18 (Quét ưu tiên)
-**Quét ưu tiên** (prioritized sweeping) cập nhật trước cặp có sai lệch dự kiến lớn nhất, rồi đưa các cặp dẫn tới trạng thái vừa đổi giá trị vào hàng đợi (Sutton và Barto, 2018, §8.4, tr. 168–171). Giá trị vì vậy lan ngược từ đích, như thứ tự $(\mathrm K,\rightarrow)$ rồi $(\mathrm F,\rightarrow)$ cho $0{,}3375$ ở Ví dụ 11.6. Định lý 04.32 chỉ bảo đảm hội tụ khi mọi trạng thái được cập nhật vô hạn lần. Quét ưu tiên với ngưỡng $\theta$ bỏ qua các cặp có ưu tiên nhỏ, nên không tự thỏa điều kiện đó.
+**Quét ưu tiên** (prioritized sweeping) cập nhật trước cặp có sai lệch dự kiến lớn nhất, rồi đưa các cặp dẫn tới trạng thái vừa đổi giá trị vào hàng đợi (Sutton và Barto, 2018, §8.4, tr. 168–171). Giá trị vì vậy lan ngược từ đích, như thứ tự $(\mathrm K,\rightarrow)$ rồi $(\mathrm F,\rightarrow)$ cho $0{,}3375$ ở Ví dụ 11.6. Định lý 04.27 chỉ bảo đảm hội tụ khi mọi trạng thái được cập nhật vô hạn lần. Quét ưu tiên với ngưỡng $\theta$ bỏ qua các cặp có ưu tiên nhỏ, nên không tự thỏa điều kiện đó.
 :::
 
 ::: remark Nhận xét 11.19 (Lấy mẫu theo quỹ đạo)
@@ -695,11 +695,11 @@ Thuật toán rollout là lập kế hoạch tại thời điểm quyết địn
 :::
 
 ::: proof
-**Bước 1 (điều kiện của Định lý 04.13).** Với mọi $s$, vì $\pi_{\mathrm{ro}}(s)$ đạt cực đại và cực đại không nhỏ hơn trung bình có trọng số,
+**Bước 1 (điều kiện của Định lý 04.14).** Với mọi $s$, vì $\pi_{\mathrm{ro}}(s)$ đạt cực đại và cực đại không nhỏ hơn trung bình có trọng số,
 $$\begin{aligned}&q_{\pi_0}(s,\pi_{\mathrm{ro}}(s))\\&\quad=\max_aq_{\pi_0}(s,a)\\&\quad\ge\textstyle\sum_a\pi_0(a\mid s)q_{\pi_0}(s,a)\\&\quad=v_{\pi_0}(s).\end{aligned}$$
 Đẳng thức cuối là liên hệ giữa $v_{\pi_0}$ và $q_{\pi_0}$ của chính sách Markov dừng (Mệnh đề 03.4).
 
-**Bước 2 (Định lý 04.13).** Với $\pi_0$ Markov dừng có giá trị chính xác và $\pi_{\mathrm{ro}}$ Markov dừng xác định thỏa Bước 1, Định lý 04.13(a) cho $v_{\pi_{\mathrm{ro}}}\ge v_{\pi_0}$, và 04.13(b) cho bất đẳng thức nghiêm ngặt tại $s$ khi Bước 1 nghiêm ngặt tại $s$. $\square$
+**Bước 2 (Định lý 04.14).** Với $\pi_0$ là chính sách trên trạng thái có giá trị chính xác và $\pi_{\mathrm{ro}}$ là chính sách tất định trên trạng thái thỏa Bước 1, Định lý 04.14 cho $v_{\pi_{\mathrm{ro}}}\ge v_{\pi_0}$, và cho bất đẳng thức nghiêm ngặt tại $s$ khi Bước 1 nghiêm ngặt tại $s$. $\square$
 :::
 
 Thực hiện rollout ở mọi trạng thái gặp trên đường là thực hiện $\pi_{\mathrm{ro}}$. Sutton và Barto (2018, tr. 184) so rollout với một bước cải thiện của lặp chính sách; vì rollout chỉ đổi hành động tại trạng thái hiện tại, sách cũng so nó với một bước lặp giá trị bất đồng bộ. Bertsekas (2020, Mệnh đề 5.4.2) phát biểu tính chất này dưới dạng chi phí. Hai giả thiết có vai trò riêng, và mỗi giả thiết bị bỏ đều có phản ví dụ:
@@ -947,9 +947,9 @@ $$\begin{aligned}&v_\pi(s)-v^D_\pi(s)\\&\quad=\mathbb E_\pi\Bigl[\mathbb 1\{D<T\
 
 **Bước 2 (chặn hai phía cho $\pi$).** Vì lợi tức nằm trong $[0,1]$, $0\le v_\pi(S_D)\le1$, nên vế phải của Bước 1 nằm trong $[0,\gamma^D]$.
 
-**Bước 3 (chặn dưới cho $v_*$).** Với mọi $\pi$, phần thưởng không âm nên lợi tức cắt không vượt lợi tức đầy đủ trên từng lượt, do đó $v^D_\pi(s)\le v_\pi(s)\le v_*(s)$ (Định lý 04.25(b)); lấy cận trên theo $\pi$ được $v^D_*(s)\le v_*(s)$.
+**Bước 3 (chặn dưới cho $v_*$).** Với mọi $\pi$, phần thưởng không âm nên lợi tức cắt không vượt lợi tức đầy đủ trên từng lượt, do đó $v^D_\pi(s)\le v_\pi(s)\le v_*(s)$ (Định nghĩa 03.14); lấy cận trên theo $\pi$ được $v^D_*(s)\le v_*(s)$.
 
-**Bước 4 (chặn trên cho $v_*$).** Gọi $\pi_*$ là một chính sách tối ưu Markov dừng xác định (Định lý 04.25(b)). Theo Bước 2 với $\pi=\pi_*$,
+**Bước 4 (chặn trên cho $v_*$).** Gọi $\pi_*$ là một chính sách tối ưu tất định trên trạng thái (Định lý 04.18(c)). Theo Bước 2 với $\pi=\pi_*$,
 $$\begin{aligned}v_*(s)-v^D_*(s)&\le v_{\pi_*}(s)-v^D_{\pi_*}(s)\\&\le\gamma^D,\end{aligned}$$
 trong đó bất đẳng thức đầu dùng $v^D_*(s)\ge v^D_{\pi_*}(s)$. $\square$
 :::
@@ -1463,19 +1463,19 @@ $$\begin{aligned}&(T_\Omega V)(s)\\&\quad=\max_{\omega\in\Omega(s)}\Bigl[r(s,\om
 :::
 
 ::: proof
-**Phần (a), bước 1 (cực đại).** Với hai hàm $V$, $W$ và mỗi $s$, vì $\Omega(s)$ hữu hạn, Bổ đề 04.23 cho
+**Phần (a), bước 1 (cực đại).** Với hai hàm $V$, $W$ và mỗi $s$, vì $\Omega(s)$ hữu hạn, Mệnh đề 04.21(a) cho
 $$\begin{aligned}&\lvert(T_\Omega V)(s)-(T_\Omega W)(s)\rvert\\&\quad\le\max_{\omega\in\Omega(s)}\Bigl\lvert\sum_{s'}p(s'\mid s,\omega)\\&\qquad\times\bigl(V(s')-W(s')\bigr)\Bigr\rvert.\end{aligned}$$
 
 **Bước 2 (hệ số co).** Vì $p\ge0$ và theo Mệnh đề 11.43,
 $$\begin{aligned}&\Bigl\lvert\sum_{s'}p(s'\mid s,\omega)\\&\qquad\times\bigl(V(s')-W(s')\bigr)\Bigr\rvert\\&\quad\le\sum_{s'}p(s'\mid s,\omega)\,\lVert V-W\rVert_\infty\\&\quad\le\gamma\lVert V-W\rVert_\infty.\end{aligned}$$
 Lấy cực đại theo $s$ được $\lVert T_\Omega V-T_\Omega W\rVert_\infty\le\gamma\lVert V-W\rVert_\infty$.
 
-**Phần (b).** Theo (a) và Định lý 04.5 với hệ số co $\gamma<1$.
+**Phần (b).** Theo (a) và Định lý 04.4 với hệ số co $\gamma<1$.
 
-**Phần (c).** Dẫn nguồn: Sutton và Barto (2018, §17.2, tr. 463) nêu lặp giá trị với tùy chọn hội tụ tới chính sách phân cấp tốt nhất, và tới chính sách tối ưu khi tập tùy chọn chứa mọi hành động một bước; Sutton, Precup và Singh (1999, (10), tr. 190; (13), tr. 191) định nghĩa $v_\Omega$ là giá trị tốt nhất trên các chính sách phân cấp và cho $\lim_kV_k=v_\Omega$. Ý tưởng cho hai vế sau: như Bước 3 của chứng minh Định lý 11.44, $r(s,\omega)+\sum_{s'}p(s'\mid s,\omega)v_*(s')$ là giá trị của việc chạy $\omega$ rồi theo chính sách tối ưu, nên không vượt $v_*(s)$ (Định lý 04.25(b)); vậy $T_\Omega v_*\le v_*$, và vì $T_\Omega$ đơn điệu, $v_\Omega\le v_*$. Khi $\Omega(s)\supseteq\mathcal A(s)$, $T_\Omega v_*\ge T_*v_*=v_*$, nên $v_*$ là điểm bất động $v_\Omega$. $\square$
+**Phần (c).** Dẫn nguồn: Sutton và Barto (2018, §17.2, tr. 463) nêu lặp giá trị với tùy chọn hội tụ tới chính sách phân cấp tốt nhất, và tới chính sách tối ưu khi tập tùy chọn chứa mọi hành động một bước; Sutton, Precup và Singh (1999, (10), tr. 190; (13), tr. 191) định nghĩa $v_\Omega$ là giá trị tốt nhất trên các chính sách phân cấp và cho $\lim_kV_k=v_\Omega$. Ý tưởng cho hai vế sau: như Bước 3 của chứng minh Định lý 11.44, $r(s,\omega)+\sum_{s'}p(s'\mid s,\omega)v_*(s')$ là giá trị của việc chạy $\omega$ rồi theo chính sách tối ưu, nên không vượt $v_*(s)$ (Định lý 04.29); vậy $T_\Omega v_*\le v_*$, và vì $T_\Omega$ đơn điệu, $v_\Omega\le v_*$. Khi $\Omega(s)\supseteq\mathcal A(s)$, $T_\Omega v_*\ge T_*v_*=v_*$, nên $v_*$ là điểm bất động $v_\Omega$. $\square$
 :::
 
-Khi $\Omega(s)=\mathcal A(s)$, $T_\Omega$ là $T_*$ của Định nghĩa 04.22 và (a) là Mệnh đề 04.24. Với tùy chọn nhiều bước, tổng hệ số chuyển không bằng $\gamma$ mà chỉ bị chặn bởi $\gamma$ (Mệnh đề 11.43), nên chứng minh đi qua Bổ đề 04.23 thay vì dùng nguyên văn Mệnh đề 04.24. Hệ số co của $T_\Omega$ vẫn là $\gamma$. Ví dụ 11.26 hội tụ nhanh vì mỗi vòng đi qua cả một phòng. Trên mê cung, hai tùy chọn đi đúng đường ngắn nhất nên $v_\Omega=v_*$ dù $\Omega(s)$ không chứa hành động một bước.
+Khi $\Omega(s)=\mathcal A(s)$, $T_\Omega$ là $T_*$ của Định nghĩa 04.20 và (a) là Mệnh đề 04.21(c). Với tùy chọn nhiều bước, tổng hệ số chuyển không bằng $\gamma$ mà chỉ bị chặn bởi $\gamma$ (Mệnh đề 11.43), nên chứng minh đi qua Mệnh đề 04.21(a) thay vì dùng nguyên văn Mệnh đề 04.21(c). Hệ số co của $T_\Omega$ vẫn là $\gamma$. Ví dụ 11.26 hội tụ nhanh vì mỗi vòng đi qua cả một phòng. Trên mê cung, hai tùy chọn đi đúng đường ngắn nhất nên $v_\Omega=v_*$ dù $\Omega(s)$ không chứa hành động một bước.
 
 Các giả thiết có vai trò riêng, và mỗi giả thiết bị bỏ đều có phản ví dụ:
 
@@ -1499,7 +1499,7 @@ Các giả thiết có vai trò riêng, và mỗi giả thiết bị bỏ đều
 1. Với mọi $s\in\mathcal S$: $V_{k+1}(s)\leftarrow(T_\Omega V_k)(s)$.
 2. $\Delta_k\leftarrow\lVert V_{k+1}-V_k\rVert_\infty$.
 
-**Điều kiện dừng.** $\Delta_k\le\theta$, như Thuật toán 04.28 với $T_\Omega$ thay $T_*$.
+**Điều kiện dừng.** $\Delta_k\le\theta$, như Thuật toán 04.22 với $T_\Omega$ thay $T_*$.
 
 **Chi phí mỗi bước.** Mỗi lượt quét tốn $O\bigl(\sum_s\lvert\Omega(s)\rvert\cdot\lvert\mathcal S^+\rvert\bigr)$ phép tính.
 :::
@@ -1694,7 +1694,7 @@ Các bài phủ bảy mục tiêu học tập:
 ### Mức nhận biết
 
 ::: exercise Bài tập 11.1 (Phân loại cách dùng mô hình)
-Xét bốn thủ tục: (1) lặp giá trị đồng bộ (Thuật toán 04.28); (2) bước (f) của Dyna-Q; (3) tìm kiếm theo cây Monte Carlo; (4) điều khiển dự báo với mô hình khả vi $\hat f$.
+Xét bốn thủ tục: (1) lặp giá trị đồng bộ (Thuật toán 04.22); (2) bước (f) của Dyna-Q; (3) tìm kiếm theo cây Monte Carlo; (4) điều khiển dự báo với mô hình khả vi $\hat f$.
 
 - (a) Thủ tục nào cần mô hình phân phối, thủ tục nào chỉ cần mô hình mẫu?
 - (b) Thủ tục nào là lập kế hoạch nền, thủ tục nào là lập kế hoạch tại thời điểm quyết định?
