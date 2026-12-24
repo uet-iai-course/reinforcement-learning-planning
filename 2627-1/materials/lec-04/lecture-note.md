@@ -14,14 +14,14 @@ Bài tập 04.1–04.10 nằm trong ghi chú; [tệp bài tập](material-viewer
 
 ## Kiến thức tiên quyết
 
-Số hiệu `03.k` chỉ ghi chú Bài 03, `04.k` chỉ ghi chú này.
+Số hiệu `02.k`, `03.k` chỉ ghi chú Bài 02, Bài 03; `04.k` chỉ ghi chú này.
 
-- **Quá trình quyết định Markov hữu hạn, tính Markov** (Định nghĩa 03.2, 03.7). Một quá trình quyết định Markov (Markov decision process, MDP) hữu hạn gồm tập trạng thái, tập hành động, tập phần thưởng hữu hạn và mô hình $p(s',r\mid s,a)=\Pr(S_{t+1}=s',R_{t+1}=r\mid S_t=s,A_t=a)$. Tính Markov: với mọi chính sách, phân phối của $(S_{t+1},R_{t+1})$ khi biết lịch sử $H_t=(S_0,A_0,R_1,\dots,S_t)$ và $A_t$ chỉ phụ thuộc $(S_t,A_t)$.
-- **Lợi tức chiết khấu** (Định nghĩa 03.9, Mệnh đề 03.11, Bổ đề 03.18). Lợi tức (return) từ thời điểm $t$ là $G_t=\sum_{j\ge0}\gamma^jR_{t+j+1}$ và thỏa $G_t=R_{t+1}+\gamma G_{t+1}$. Khi $\lvert R_{t+1}\rvert\le R_{\max}$ với mọi $t$ và hệ số chiết khấu (discount factor) $0\le\gamma<1$, chuỗi hội tụ và $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$.
-- **Chính sách và hàm giá trị** (Định nghĩa 03.13, 03.15, 03.16, Bổ đề 03.20). Chính sách Markov dừng (stationary policy) $\pi(a\mid s)$ là một phân phối trên các hành động hợp lệ tại $s$, chỉ phụ thuộc trạng thái hiện tại và không đổi theo thời gian. Chữ "dừng" ở đây chỉ tính chất không đổi theo thời gian của chính sách, khác với việc dừng một thuật toán. Giá trị trạng thái (state value) là $v_\pi(s)=\mathbb E_\pi[G_0\mid S_0=s]$, và với mọi $t$ có $\Pr_\pi(S_t=s)>0$ cũng có $\mathbb E_\pi[G_t\mid S_t=s]=v_\pi(s)$ (Bổ đề 03.20(c)); giá trị hành động (action value) $q_\pi(s,a)$ ấn định hành động đầu là $a$ rồi theo $\pi$ từ bước sau.
-- **Phương trình Bellman kỳ vọng** (Bellman expectation equation; Định lý 03.21, Mệnh đề 03.22, 03.23). Với mọi $s$ và mọi hành động $a$ hợp lệ,
+- **Quá trình quyết định Markov hữu hạn, tính Markov** (Định nghĩa 02.4, 02.8). Một quá trình quyết định Markov (Markov decision process, MDP) hữu hạn gồm tập trạng thái, tập hành động, tập phần thưởng hữu hạn và mô hình $p(s',r\mid s,a)=\Pr(S_{t+1}=s',R_{t+1}=r\mid S_t=s,A_t=a)$. Tính Markov: với mọi chính sách, phân phối của $(S_{t+1},R_{t+1})$ khi biết lịch sử $H_t=(S_0,A_0,R_1,\dots,S_t)$ và $A_t$ chỉ phụ thuộc $(S_t,A_t)$.
+- **Lợi tức chiết khấu** (Định nghĩa 02.9, Mệnh đề 02.10). Lợi tức (return) từ thời điểm $t$ là $G_t=\sum_{j\ge0}\gamma^jR_{t+j+1}$ và thỏa $G_t=R_{t+1}+\gamma G_{t+1}$. Khi $\lvert R_{t+1}\rvert\le R_{\max}$ với mọi $t$ và hệ số chiết khấu (discount factor) $0\le\gamma<1$, chuỗi hội tụ và $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$.
+- **Chính sách và hàm giá trị** (Định nghĩa 02.12, 02.14, 02.15, Bổ đề 03.2). Chính sách Markov dừng (stationary policy) $\pi(a\mid s)$ là một phân phối trên các hành động hợp lệ tại $s$, chỉ phụ thuộc trạng thái hiện tại và không đổi theo thời gian. Chữ "dừng" ở đây chỉ tính chất không đổi theo thời gian của chính sách, khác với việc dừng một thuật toán. Giá trị trạng thái (state value) là $v_\pi(s)=\mathbb E_\pi[G_0\mid S_0=s]$, và với mọi $t$ có $\Pr_\pi(S_t=s)>0$ cũng có $\mathbb E_\pi[G_t\mid S_t=s]=v_\pi(s)$ (Bổ đề 03.2(c)); giá trị hành động (action value) $q_\pi(s,a)$ ấn định hành động đầu là $a$ rồi theo $\pi$ từ bước sau.
+- **Phương trình Bellman kỳ vọng** (Bellman expectation equation; Định lý 03.5, Mệnh đề 03.3, 03.4). Với mọi $s$ và mọi hành động $a$ hợp lệ,
   $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)\bigl[r+\gamma v_\pi(s')\bigr]$ và $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$; ghép hai đẳng thức cho phương trình của $v_\pi$ theo chính $v_\pi$.
-- **Đánh giá chính sách bằng hệ tuyến tính** (Mệnh đề 03.27, Định lý 03.28). Trên $n$ trạng thái chưa kết thúc, phương trình Bellman kỳ vọng là hệ tuyến tính $(I-\gamma P_\pi)v_\pi=r_\pi$, với $P_\pi$ là ma trận chuyển giữa các trạng thái chưa kết thúc và $r_\pi$ là vectơ thưởng kỳ vọng một bước dưới $\pi$; khi $0\le\gamma<1$, $I-\gamma P_\pi$ khả nghịch.
+- **Đánh giá chính sách bằng hệ tuyến tính** (Mệnh đề 03.9, Định lý 03.10). Trên $n$ trạng thái chưa kết thúc, phương trình Bellman kỳ vọng là hệ tuyến tính $(I-\gamma P_\pi)v_\pi=r_\pi$, với $P_\pi$ là ma trận chuyển giữa các trạng thái chưa kết thúc và $r_\pi$ là vectơ thưởng kỳ vọng một bước dưới $\pi$; khi $0\le\gamma<1$, $I-\gamma P_\pi$ khả nghịch.
 - **Kỳ vọng có điều kiện** (học phần Xác suất thống kê). Nếu $Y$ nhận hữu hạn giá trị và $X$ khả tích thì $\mathbb E[X\mid B]=\sum_y\Pr(Y=y\mid B)\,\mathbb E[X\mid Y=y,B]$, tổng lấy trên các $y$ có $\Pr(Y=y,B)>0$ (kỳ vọng toàn phần); nói riêng, $\mathbb E\bigl[\mathbb E[X\mid Y]\bigr]=\mathbb E[X]$ (luật kỳ vọng lặp).
 - **Giải tích trên $\mathbb R$.** Mỗi dãy Cauchy số thực hội tụ; cực đại của một hàm trên tập hữu hạn khác rỗng luôn đạt tại một phần tử của tập; tổng hữu hạn có trọng số không âm, tổng trọng số bằng $1$, nằm giữa giá trị nhỏ nhất và lớn nhất của các số hạng.
 
@@ -75,7 +75,7 @@ Tương ứng ký hiệu:
 
 ## 1. Đánh giá chính sách
 
-Trong Bài 03, chúng ta đã chứng minh rằng khi mô hình $p(s',r\mid s,a)$ và một chính sách Markov dừng $\pi$ được cho trước, giá trị $v_\pi$ thỏa phương trình Bellman kỳ vọng (Định lý 03.21), và trên $n$ trạng thái chưa kết thúc, phương trình đó là hệ tuyến tính $(I-\gamma P_\pi)v_\pi=r_\pi$ có nghiệm duy nhất khi $0\le\gamma<1$ (Định lý 03.28), giải bằng phép khử Gauss (Gaussian elimination; Thuật toán 03.29). Kết quả này trả lời câu hỏi "chính sách đã cho tốt đến mức nào", với chi phí cỡ $n^3$ phép tính cho mỗi chính sách. Nó chưa trả lời câu hỏi mà tác tử phải trả lời khi hành động: nên chọn hành động nào tại mỗi trạng thái.
+Trong Bài 03, chúng ta đã chứng minh rằng khi mô hình $p(s',r\mid s,a)$ và một chính sách Markov dừng $\pi$ được cho trước, giá trị $v_\pi$ thỏa phương trình Bellman kỳ vọng (Định lý 03.5), và trên $n$ trạng thái chưa kết thúc, phương trình đó là hệ tuyến tính $(I-\gamma P_\pi)v_\pi=r_\pi$ có nghiệm duy nhất khi $0\le\gamma<1$ (Định lý 03.10), giải bằng phép khử Gauss (Gaussian elimination; Thuật toán 03.11). Kết quả này trả lời câu hỏi "chính sách đã cho tốt đến mức nào", với chi phí cỡ $n^3$ phép tính cho mỗi chính sách. Nó chưa trả lời câu hỏi mà tác tử phải trả lời khi hành động: nên chọn hành động nào tại mỗi trạng thái.
 
 Xét một mô hình có hai trạng thái $\mathrm s_0$, $\mathrm s_1$. Tại $\mathrm s_0$, hành động $\mathrm a$ cho phần thưởng $1$ và giữ tác tử ở $\mathrm s_0$, còn $\mathrm b$ cho phần thưởng $0$ nhưng đưa tác tử sang $\mathrm s_1$, nơi hai hành động cho phần thưởng $2$ và $3$. Nhìn phần thưởng trước mắt, $\mathrm a$ thắng; nhìn xa hơn, $\mathrm b$ mở đường tới phần thưởng lớn hơn. Để quyết định, chúng ta cần so sánh giá trị dài hạn, mà với $\gamma=0{,}9$ mỗi giá trị là tổng của vô hạn số hạng.
 
@@ -413,7 +413,7 @@ Ghép Mệnh đề 04.4 với Định lý 04.5 được hệ quả sau về đá
 :::
 
 ::: proof Chứng minh Hệ quả 04.6
-**Bước 1 ($v_\pi$ là điểm bất động).** Theo Mệnh đề 03.11, $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$, nên $v_\pi$ là một bảng số hữu hạn trong $\mathbb R^n$. Theo phương trình Bellman kỳ vọng (Định lý 03.21), $v_\pi=T_\pi v_\pi$.
+**Bước 1 ($v_\pi$ là điểm bất động).** Theo Mệnh đề 02.10(b), $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$, nên $v_\pi$ là một bảng số hữu hạn trong $\mathbb R^n$. Theo phương trình Bellman kỳ vọng (Định lý 03.5), $v_\pi=T_\pi v_\pi$.
 
 **Bước 2 ((a) và (b)).** Theo Mệnh đề 04.4, $T_\pi$ là ánh xạ co với hệ số $\gamma<1$. Định lý 04.5(a) cho $T_\pi$ đúng một điểm bất động, và theo Bước 1 điểm đó là $v_\pi$. Định lý 04.5(b) với $F=T_\pi$, $\beta=\gamma$ cho (b).
 
@@ -425,10 +425,10 @@ $$
 
 tức $T_\pi V=r_\pi+\gamma P_\pi V$.
 
-**Bước 4 (kết luận (c)).** Theo Định lý 03.28(a), $I-\gamma P_\pi$ khả nghịch khi $0\le\gamma<1$. Từ $v_\pi=r_\pi+\gamma P_\pi v_\pi$ (Bước 1 và Bước 3) ta được $(I-\gamma P_\pi)v_\pi=r_\pi$; nhân hai vế với $(I-\gamma P_\pi)^{-1}$ cho (c). $\square$
+**Bước 4 (kết luận (c)).** Theo Định lý 03.10(a), $I-\gamma P_\pi$ khả nghịch khi $0\le\gamma<1$. Từ $v_\pi=r_\pi+\gamma P_\pi v_\pi$ (Bước 1 và Bước 3) ta được $(I-\gamma P_\pi)v_\pi=r_\pi$; nhân hai vế với $(I-\gamma P_\pi)^{-1}$ cho (c). $\square$
 :::
 
-Hệ quả 04.6 nói rằng $v_\pi$ tính được bằng hai con đường. Con đường thứ nhất giải một hệ tuyến tính $n$ ẩn; con đường thứ hai lặp toán tử $T_\pi$ từ một bảng bất kỳ. Từ $V_0=0$, dạng $T_\pi V=r_\pi+\gamma P_\pi V$ (Bước 3 của chứng minh) cho $V_k=\sum_{j=0}^{k-1}\gamma^j(P_\pi)^jr_\pi$, tổng riêng $k$ số hạng của chuỗi Neumann $v_\pi=\sum_{j\ge0}\gamma^j(P_\pi)^jr_\pi$ trong Định lý 03.28; trên mô hình hai trạng thái với $\pi_0$, $V_k(\mathrm s_0)=\sum_{j<k}0{,}9^j=10(1-0{,}9^k)$. Con đường thứ hai còn dùng được khi toán tử chứa phép lấy cực đại, tức khi không còn hệ tuyến tính để giải.
+Hệ quả 04.6 nói rằng $v_\pi$ tính được bằng hai con đường. Con đường thứ nhất giải một hệ tuyến tính $n$ ẩn; con đường thứ hai lặp toán tử $T_\pi$ từ một bảng bất kỳ. Từ $V_0=0$, dạng $T_\pi V=r_\pi+\gamma P_\pi V$ (Bước 3 của chứng minh) cho $V_k=\sum_{j=0}^{k-1}\gamma^j(P_\pi)^jr_\pi$, tổng riêng $k$ số hạng của chuỗi Neumann $v_\pi=\sum_{j\ge0}\gamma^j(P_\pi)^jr_\pi$ trong Định lý 03.10; trên mô hình hai trạng thái với $\pi_0$, $V_k(\mathrm s_0)=\sum_{j<k}0{,}9^j=10(1-0{,}9^k)$. Con đường thứ hai còn dùng được khi toán tử chứa phép lấy cực đại, tức khi không còn hệ tuyến tính để giải.
 
 ::: example Ví dụ 04.5 (Giá trị chính xác của $\pi_0$ và sai số của các lượt quét)
 **Dữ kiện.** Mô hình hai trạng thái, $\gamma=0{,}9$, $\pi_0=(\mathrm a,\mathrm a)$: từ cả hai trạng thái, $\mathrm a$ dẫn về $\mathrm s_0$, với phần thưởng $1$ tại $\mathrm s_0$ và $2$ tại $\mathrm s_1$. Các lượt quét từ $V_0=(0,0)$ cho $V_1=(1,2)$, $V_2=(1{,}9;\,2{,}9)$ (Ví dụ 04.2).
@@ -635,7 +635,7 @@ $$
 
 Định nghĩa 04.11 làm chính xác phép tính của Ví dụ 04.8: hành động đầu được ấn định là $a$, kỳ vọng lấy theo kết quả chuyển của mô hình, và phần tiếp nối được đọc từ bảng $V$. $Q_V$ khác toán tử $T_\pi$ của Định nghĩa 04.1 ở chỗ không lấy trung bình theo hành động; hai đại lượng liên hệ bằng $(T_\pi V)(s)=\sum_a\pi(a\mid s)Q_V(s,a)$.
 
-Khi $V=v_\pi$, phương trình Bellman cho giá trị hành động (Mệnh đề 03.22) cho $Q_{v_\pi}(s,a)=q_\pi(s,a)$, kỳ vọng lợi tức khi chọn $a$ tại $s$ rồi theo $\pi$. Khi $V$ không phải giá trị của chính sách nào, chẳng hạn $V=(0,0)$, $Q_V$ vẫn tính được nhưng không là giá trị hành động của chính sách nào. Trong Ví dụ 04.8, $q_{\pi_0}(\mathrm s_1,\mathrm a)=11$ và $q_{\pi_0}(\mathrm s_1,\mathrm b)=12{,}9$.
+Khi $V=v_\pi$, phương trình Bellman cho giá trị hành động (Mệnh đề 03.3) cho $Q_{v_\pi}(s,a)=q_\pi(s,a)$, kỳ vọng lợi tức khi chọn $a$ tại $s$ rồi theo $\pi$. Khi $V$ không phải giá trị của chính sách nào, chẳng hạn $V=(0,0)$, $Q_V$ vẫn tính được nhưng không là giá trị hành động của chính sách nào. Trong Ví dụ 04.8, $q_{\pi_0}(\mathrm s_1,\mathrm a)=11$ và $q_{\pi_0}(\mathrm s_1,\mathrm b)=12{,}9$.
 
 Nhầm lẫn thường gặp ở đây là coi $12{,}9$ là giá trị tại $\mathrm s_1$ của chính sách mới chọn $\mathrm b$ tại $\mathrm s_1$. Số $12{,}9$ đo việc chọn $\mathrm b$ một lần rồi quay về $\pi_0$. Chính sách mới chọn $\mathrm b$ ở mọi lần ghé $\mathrm s_1$, nhận $3$ mãi mãi, nên giá trị của nó tại $\mathrm s_1$ là $3/(1-0{,}9)=30$, phải được tính bằng một lần đánh giá mới.
 
@@ -721,7 +721,7 @@ $$
 
 Ba quan hệ lần lượt dùng Bổ đề 04.2, Bước 1 và (2.2) nghiêm ngặt tại $s$; đây là (b).
 
-**Bước 5 (chính sách tham lam).** Theo Mệnh đề 03.23, $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$, một trung bình có trọng số không âm, tổng trọng số bằng $1$, nên không vượt $\max_aq_\pi(s,a)=q_\pi(s,\pi'(s))$. Vậy chính sách tham lam thỏa (2.2). Khi $\pi$ xác định và $\pi'(s)\ne\pi(s)$, quy tắc phá hòa chỉ đổi hành động khi $\pi(s)$ không thuộc tập cực đại, nên $q_\pi(s,\pi'(s))>q_\pi(s,\pi(s))=v_\pi(s)$. Đây là (c). $\square$
+**Bước 5 (chính sách tham lam).** Theo Mệnh đề 03.4, $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$, một trung bình có trọng số không âm, tổng trọng số bằng $1$, nên không vượt $\max_aq_\pi(s,a)=q_\pi(s,\pi'(s))$. Vậy chính sách tham lam thỏa (2.2). Khi $\pi$ xác định và $\pi'(s)\ne\pi(s)$, quy tắc phá hòa chỉ đổi hành động khi $\pi(s)$ không thuộc tập cực đại, nên $q_\pi(s,\pi'(s))>q_\pi(s,\pi(s))=v_\pi(s)$. Đây là (c). $\square$
 :::
 
 Mỗi giả thiết của Định lý 04.13 có vai trò riêng.
@@ -915,7 +915,7 @@ Cho MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$, và $\Pi$ là
 **Chính sách tối ưu.** $\pi_*\in\Pi$ là tối ưu nếu $v_{\pi_*}(s)=v_*(s)$ với mọi $s\in\mathcal S$.
 :::
 
-Với chính sách Markov dừng, $v_\pi$ ở đây là giá trị của Định nghĩa 03.15; Định nghĩa 04.19 chỉ mở rộng phép lấy kỳ vọng sang các chính sách nhớ lịch sử. Giá trị tối ưu (optimal value) dùng $\sup$ vì cận trên chưa chắc đạt được bởi một chính sách nào. Một chính sách tối ưu (optimal policy) phải thỏa $v_{\pi_*}(s)\ge v_\pi(s)$ với mọi $\pi\in\Pi$ và mọi $s\in\mathcal S$ cùng lúc, nên sự tồn tại của nó cần chứng minh.
+Với chính sách Markov dừng, $v_\pi$ ở đây là giá trị của Định nghĩa 02.14; Định nghĩa 04.19 chỉ mở rộng phép lấy kỳ vọng sang các chính sách nhớ lịch sử. Giá trị tối ưu (optimal value) dùng $\sup$ vì cận trên chưa chắc đạt được bởi một chính sách nào. Một chính sách tối ưu (optimal policy) phải thỏa $v_{\pi_*}(s)\ge v_\pi(s)$ với mọi $\pi\in\Pi$ và mọi $s\in\mathcal S$ cùng lúc, nên sự tồn tại của nó cần chứng minh.
 
 Giá trị $v_*(s)\le R_{\max}/(1-\gamma)$ hữu hạn vì mọi lợi tức đều bị chặn bởi số đó. Định lý sau, cùng Mệnh đề 04.18, trả lời câu hỏi tồn tại trên lớp chính sách Markov dừng.
 
@@ -1670,7 +1670,7 @@ Hai tình huống sau dùng công cụ của chương trên bài thực hành Ca
 
 **Diễn giải.** Phần dư nhỏ chỉ chứng nhận sai số lặp trên MDP ước lượng (Hệ quả 04.27); sai số do gộp trạng thái và ước lượng mô hình nằm ngoài mọi chặn của chương, và ở đây lớn hơn sai số lặp ba bậc độ lớn. Muốn cải thiện trong môi trường thật, cần đổi cách rời rạc hóa hoặc cách ước lượng mô hình; giảm $\theta$ không có tác dụng.
 
-**Dẫn ngược lý thuyết.** Giả thiết Markov của Định lý 04.25 (Bước 3) và giả thiết mô hình đã biết của mọi thuật toán; Nhận xét 04.35. Tình huống 03.2 báo cùng hai số $84{,}47$ và $95{,}38$ khi đo giới hạn của Định lý 03.28 trên các ô.
+**Dẫn ngược lý thuyết.** Giả thiết Markov của Định lý 04.25 (Bước 3) và giả thiết mô hình đã biết của mọi thuật toán; Nhận xét 04.35. Tình huống 03.2 báo cùng hai số $84{,}47$ và $95{,}38$ khi đo giới hạn của Định lý 03.10 trên các ô.
 :::
 
 **Liên hệ với các bài sau.**
@@ -1771,7 +1771,7 @@ Xét MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$.
 ::: hint
 Ở (a), dùng luật kỳ vọng toàn phần theo $A_t$ với phân phối có điều kiện $\pi(\cdot\mid s)$. Ở (b), chiều "nếu" chứng minh $v_*$ là điểm bất động của $T_\pi$; chiều "chỉ nếu" dùng $q_\pi=q_*$ khi $v_\pi=v_*$.
 
-Kết quả (a) là Mệnh đề 03.23; theo Bổ đề 03.20(c)–(d), hai định nghĩa viết qua $G_t$ trùng với Định nghĩa 03.15, 03.16.
+Kết quả (a) là Mệnh đề 03.4; theo Bổ đề 03.2(c)–(d), hai định nghĩa viết qua $G_t$ trùng với Định nghĩa 02.14, 02.15.
 :::
 
 ::: solution
@@ -1804,7 +1804,7 @@ Ba đẳng thức lần lượt dùng Định nghĩa 04.1 cùng Định nghĩa 0
 
 Vậy $v_*$ là điểm bất động của $T_\pi$, và theo Hệ quả 04.6(a), $v_\pi=v_*$: $\pi$ tối ưu.
 
-**(b), chiều "chỉ nếu".** Giả sử $v_\pi=v_*$. Theo phương trình Bellman cho giá trị hành động (Mệnh đề 03.22) và Định nghĩa 04.19, $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]=q_*(s,a)$. Theo (a), $v_*(s)=\sum_a\pi(a\mid s)q_*(s,a)$. Nếu $\pi(a^\circ\mid s)>0$ với $q_*(s,a^\circ)<\max_aq_*(s,a)$, trung bình có trọng số này nhỏ hơn nghiêm ngặt $\max_aq_*(s,a)=v_*(s)$, mâu thuẫn.
+**(b), chiều "chỉ nếu".** Giả sử $v_\pi=v_*$. Theo phương trình Bellman cho giá trị hành động (Mệnh đề 03.3) và Định nghĩa 04.19, $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]=q_*(s,a)$. Theo (a), $v_*(s)=\sum_a\pi(a\mid s)q_*(s,a)$. Nếu $\pi(a^\circ\mid s)>0$ với $q_*(s,a^\circ)<\max_aq_*(s,a)$, trung bình có trọng số này nhỏ hơn nghiêm ngặt $\max_aq_*(s,a)=v_*(s)$, mâu thuẫn.
 
 **Kiểm tra lại.** Trên mô hình hai trạng thái, $q_*(\mathrm s_0,\cdot)=(25{,}3;\,27)$ và $q_*(\mathrm s_1,\cdot)=(26{,}3;\,30)$, nên chính sách tối ưu Markov dừng duy nhất là $(\mathrm b,\mathrm b)$; chính sách ngẫu nhiên đều đặt trọng số $\tfrac12$ lên $\mathrm a$, nên theo (b) nó không tối ưu.
 :::

@@ -60,7 +60,7 @@ Tính $q_\pi(11,\text{xuống})$ và $q_\pi(7,\text{xuống})$.
 :::
 
 ::: hint Gợi ý Bài tập 04.11
-Với $V=v_\pi$, giá trị nhìn trước (2.1) cho $q_\pi$ (Mệnh đề 03.22). Mỗi chuyển ở đây xác định, nên tổng trong (2.1) chỉ còn một số hạng.
+Với $V=v_\pi$, giá trị nhìn trước (2.1) cho $q_\pi$ (Mệnh đề 03.3). Mỗi chuyển ở đây xác định, nên tổng trong (2.1) chỉ còn một số hạng.
 :::
 
 ::: solution Lời giải Bài tập 04.11
@@ -69,7 +69,7 @@ Vì chuyển xác định và $\gamma=1$, công thức (2.1) với $V=v_\pi$ cho
 - Từ $11$ (hàng 3, cột 4), đi xuống tới ô kết thúc ở hàng 4, cột 4, nên $q_\pi(11,\text{xuống})=-1+0=-1$.
 - Từ $7$ (hàng 2, cột 4), đi xuống tới $11$, nên $q_\pi(7,\text{xuống})=-1+v_\pi(11)=-1+(-14)=-15$.
 
-**Kiểm tra lại.** Theo Mệnh đề 03.23, $v_\pi(s)=\sum_a\pi(a\mid s)\,q_\pi(s,a)$. Tại $11$, bốn hành động lên, xuống, phải, trái dẫn tới $7$, ô kết thúc, $11$ và $10$, nên
+**Kiểm tra lại.** Theo Mệnh đề 03.4, $v_\pi(s)=\sum_a\pi(a\mid s)\,q_\pi(s,a)$. Tại $11$, bốn hành động lên, xuống, phải, trái dẫn tới $7$, ô kết thúc, $11$ và $10$, nên
 $$
 \begin{aligned}
 &\tfrac14\bigl[(-1-20)+(-1+0)\\
@@ -144,7 +144,7 @@ $$
 &\qquad\quad\times q_\pi(s',a')\Bigr].
 \end{aligned}
 $$
-Vì $\sum_{a'}\pi(a'\mid s')\,q_\pi(s',a')=v_\pi(s')$ (Mệnh đề 03.23), đẳng thức này là $q_\pi=Q_{v_\pi}$ (Mệnh đề 03.22).
+Vì $\sum_{a'}\pi(a'\mid s')\,q_\pi(s',a')=v_\pi(s')$ (Mệnh đề 03.4), đẳng thức này là $q_\pi=Q_{v_\pi}$ (Mệnh đề 03.3).
 
 **Lượt quét, tương ứng (4.5) của sách.** Từ một bảng $Q_0$ bất kỳ trên các cặp $(s,a)$,
 $$
@@ -470,7 +470,7 @@ với mọi $s\in\mathcal S$, $a\in\mathcal A(s)$, bằng cách giải hệ tuy�
 3. Cải thiện chính sách: đặt cờ ổn định là đúng. Với mỗi $s\in\mathcal S$, nếu $Q(s,\pi(s))<\max_aQ(s,a)$ thì gán $\pi(s)$ là phần tử đầu tiên của $\arg\max_aQ(s,a)$ theo thứ tự cố định và đặt cờ ổn định là sai.
 4. Nếu cờ ổn định đúng, trả $Q$ và $\pi$; nếu không, quay lại bước 2.
 
-**Vì sao đúng.** Giả sử bước 2 cho đúng nghiệm của hệ, như Thuật toán 04.17 giả sử đánh giá chính xác. Với $\pi$ xác định, nghiệm của bước 2 là $q_\pi$ (Bài tập 04.12 với $\pi(a'\mid s')=1$ khi $a'=\pi(s')$), và hệ có nghiệm duy nhất vì phép lặp ở bước 2 co hệ số $\gamma$ theo chuẩn cực đại trên các cặp. Vì $q_\pi=Q_{v_\pi}$ (Mệnh đề 03.22), bước 3 chọn đúng các hành động mà Thuật toán 04.14 chọn từ $v_\pi$. Do đó dãy chính sách trùng dãy của Thuật toán 04.17, và theo Mệnh đề 04.18, thuật toán dừng sau không quá $\prod_s\lvert\mathcal A(s)\rvert$ vòng tại một chính sách ổn định $\pi$. Theo Định lý 04.25(d), $\pi$ tối ưu, nên $v_\pi=v_*$ và $Q=q_\pi=Q_{v_*}=q_*$ (Định nghĩa 04.19).
+**Vì sao đúng.** Giả sử bước 2 cho đúng nghiệm của hệ, như Thuật toán 04.17 giả sử đánh giá chính xác. Với $\pi$ xác định, nghiệm của bước 2 là $q_\pi$ (Bài tập 04.12 với $\pi(a'\mid s')=1$ khi $a'=\pi(s')$), và hệ có nghiệm duy nhất vì phép lặp ở bước 2 co hệ số $\gamma$ theo chuẩn cực đại trên các cặp. Vì $q_\pi=Q_{v_\pi}$ (Mệnh đề 03.3), bước 3 chọn đúng các hành động mà Thuật toán 04.14 chọn từ $v_\pi$. Do đó dãy chính sách trùng dãy của Thuật toán 04.17, và theo Mệnh đề 04.18, thuật toán dừng sau không quá $\prod_s\lvert\mathcal A(s)\rvert$ vòng tại một chính sách ổn định $\pi$. Theo Định lý 04.25(d), $\pi$ tối ưu, nên $v_\pi=v_*$ và $Q=q_\pi=Q_{v_*}=q_*$ (Định nghĩa 04.19).
 
 **So với thuật toán tính $v_*$.** Bảng có $\sum_s\lvert\mathcal A(s)\rvert\le nm$ ô thay cho $n$ ô. Bước 2 vẫn cần mô hình $p$; một lượt quét với $\pi$ xác định có $nm$ ô, mỗi ô tổng trên tối đa $n$ trạng thái kế tiếp, nên tốn $O(n^2m)$ với mô hình đặc, bằng chi phí của Thuật toán 04.14. Bước 3 chỉ đọc bảng $Q$, tốn $O(nm)$ và không cần $p$, khác bước cải thiện theo $v_\pi$, nơi mỗi giá trị nhìn trước phải tính lại bằng (2.1).
 
