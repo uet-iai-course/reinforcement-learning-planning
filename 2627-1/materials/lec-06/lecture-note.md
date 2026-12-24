@@ -16,10 +16,10 @@ Bài tập 06.1–06.13 nằm trong ghi chú; [tệp bài tập](material-viewer
 
 ## Kiến thức tiên quyết
 
-Số hiệu `03.k`, `04.k`, `05.k` chỉ ghi chú Bài 03, Bài 04, Bài 05; `06.k` chỉ ghi chú này.
+Số hiệu `02.k`, `03.k`, `04.k`, `05.k` chỉ ghi chú Bài 02, Bài 03, Bài 04, Bài 05; `06.k` chỉ ghi chú này.
 
-- **Quá trình quyết định Markov và lợi tức** (Định nghĩa 03.2, 03.4, 03.7, 03.9, 03.26; Nhận xét 03.10; Mệnh đề 03.11). Quá trình quyết định Markov (Markov decision process, MDP) hữu hạn được mô tả bởi động lực $p(s',r\mid s,a)$, không phụ thuộc phần lịch sử trước $(s,a)$; dưới một chính sách dừng cố định, dãy trạng thái và phần thưởng tạo một quá trình phần thưởng Markov (Định nghĩa 03.26). Lợi tức (return) từ thời điểm $t$ là $G_t=\sum_{j=t}^{T-1}\gamma^{j-t}R_{j+1}$ với $G_T=0$; khi phần thưởng bị chặn bởi $R_{\max}$ và $0\le\gamma<1$ thì $|G_t|\le R_{\max}/(1-\gamma)$.
-- **Giá trị trạng thái và giá trị hành động** (Định nghĩa 03.15, 03.16; Bổ đề 03.20(c), (d); Mệnh đề 03.6, 03.22, 03.23). Với chính sách dừng (stationary policy) $\pi$, giá trị trạng thái (state value) là $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$ và giá trị hành động là $q_\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a]$. Hai hàm liên hệ bởi $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$ và $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$, trong đó $r(s,a)$ là phần thưởng kỳ vọng và $p(s'\mid s,a)$ là xác suất chuyển suy ra từ $p(s',r\mid s,a)$.
+- **Quá trình quyết định Markov và lợi tức** (Định nghĩa 02.4, 02.7, 02.8, 02.9, 03.8; Mệnh đề 02.10(b)). Quá trình quyết định Markov (Markov decision process, MDP) hữu hạn được mô tả bởi động lực $p(s',r\mid s,a)$, không phụ thuộc phần lịch sử trước $(s,a)$; dưới một chính sách dừng cố định, dãy trạng thái và phần thưởng tạo một quá trình phần thưởng Markov (Định nghĩa 03.8). Lợi tức (return) từ thời điểm $t$ là $G_t=\sum_{j=t}^{T-1}\gamma^{j-t}R_{j+1}$ với $G_T=0$; khi phần thưởng bị chặn bởi $R_{\max}$ và $0\le\gamma<1$ thì $|G_t|\le R_{\max}/(1-\gamma)$.
+- **Giá trị trạng thái và giá trị hành động** (Định nghĩa 02.7, 02.14, 02.15; Bổ đề 03.2(c), (d); Mệnh đề 03.3, 03.4). Với chính sách dừng (stationary policy) $\pi$, giá trị trạng thái (state value) là $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$ và giá trị hành động là $q_\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a]$. Hai hàm liên hệ bởi $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$ và $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$, trong đó $r(s,a)$ là phần thưởng kỳ vọng và $p(s'\mid s,a)$ là xác suất chuyển suy ra từ $p(s',r\mid s,a)$.
 - **Toán tử Bellman của một chính sách** (Định nghĩa 04.1, 04.3; Bổ đề 04.2; Mệnh đề 04.4; Hệ quả 04.6). Toán tử Bellman đánh giá (Bellman operator) $T_\pi$ biến bảng $u$ thành $(T_\pi u)(s)=\sum_a\pi(a\mid s)\big[r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)u(s')\big]$; nó đơn điệu, và khi $0\le\gamma<1$ là ánh xạ co (contraction) hệ số $\gamma$ theo chuẩn vô cùng $\lVert\cdot\rVert_\infty$ (còn gọi là chuẩn cực đại; max norm) với điểm bất động duy nhất $v_\pi$.
 - **Định lý cải thiện chính sách** (Định nghĩa 04.12, Định lý 04.13). Trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, với $\pi$ là chính sách dừng: nếu $\pi'$ là chính sách dừng xác định với $q_\pi(s,\pi'(s))\ge v_\pi(s)$ tại mọi $s$, chẳng hạn chính sách tham lam (greedy policy) theo $q_\pi$, thì $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s$; đó là bước cải thiện chính sách (policy improvement).
 - **Giá trị tối ưu** (Định nghĩa 04.19, 04.22; Bổ đề 04.23; Mệnh đề 04.24; Định lý 04.25). Trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, giá trị tối ưu (optimal value) $v_*(s)$ là cận trên đúng (supremum) của $v_\pi(s)$ trên mọi chính sách, kể cả chính sách phụ thuộc lịch sử, và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]$. Toán tử Bellman tối ưu (Bellman optimality operator) $T_*$ là ánh xạ co, nhờ bất đẳng thức $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$; tồn tại một chính sách dừng xác định tối ưu, và $v_*(s)=\max_aq_*(s,a)$.
@@ -146,7 +146,7 @@ Chúng ta gọi bảng này là bảng khởi tạo nghiêng phải, vì tại �
 **Kiểm tra lại.** Bảng có $6$ ô, bằng số cặp $M=6$ của Ví dụ 06.1.
 :::
 
-Nhắc lại từ Bài 03: giá trị của hành động $a$ tại trạng thái $s$ dưới chính sách $\pi$ là lợi tức trung bình khi cố định hành động đầu là $a$ rồi để $\pi$ quyết định mọi hành động sau đó (Định nghĩa 03.16). Ví dụ sau tính đại lượng này trên dãy năm ô.
+Nhắc lại từ Bài 02: giá trị của hành động $a$ tại trạng thái $s$ dưới chính sách $\pi$ là lợi tức trung bình khi cố định hành động đầu là $a$ rồi để $\pi$ quyết định mọi hành động sau đó (Định nghĩa 02.15). Ví dụ sau tính đại lượng này trên dãy năm ô.
 
 ::: example Ví dụ 06.3 (Chính sách luôn đi trái)
 **Dữ kiện.** Dãy năm ô của Ví dụ 06.1, $\gamma=1$. Chính sách $\pi_L$ chọn hành động $0$ (trái) với xác suất $1$ tại B, C và D.
@@ -172,7 +172,7 @@ trong đó điều kiện $A_t=a$ cố định hành động đầu, còn các h
 Bảng giá trị hành động là một hàm $Q$ gán cho mỗi cặp hợp lệ $(s,a)$, với $s\in\mathcal S$ và $a\in\mathcal A(s)$, một số thực $Q(s,a)$; bảng có $M$ ô. Bảng được khởi tạo bằng một bảng $Q_0$ cho trước và chỉ thay đổi qua các cập nhật từ mẫu. Với trạng thái kết thúc $s$, quy ước $Q(s,\cdot)=0$.
 :::
 
-Đích mà bảng xấp xỉ có thể là giá trị hành động tối ưu (optimal action value). Nhắc lại Định nghĩa 04.19: trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, $v_*(s)$ là cận trên đúng của $v_\pi(s)$ trên mọi chính sách, và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]$. Với mọi chính sách dừng $\pi$, $v_\pi\le v_*$, nên theo Mệnh đề 03.22 ta có $q_\pi\le q_*$. Theo Định lý 04.25(b), tồn tại chính sách dừng xác định $\pi_*$ với $v_{\pi_*}=v_*$, và với chính sách này $q_{\pi_*}=q_*$. Do đó $q_*(s,a)=\max_\pi q_\pi(s,a)$, với cực đại lấy trên các chính sách dừng và đạt tại $\pi_*$.
+Đích mà bảng xấp xỉ có thể là giá trị hành động tối ưu (optimal action value). Nhắc lại Định nghĩa 04.19: trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, $v_*(s)$ là cận trên đúng của $v_\pi(s)$ trên mọi chính sách, và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]$. Với mọi chính sách dừng $\pi$, $v_\pi\le v_*$, nên theo Mệnh đề 03.3 ta có $q_\pi\le q_*$. Theo Định lý 04.25(b), tồn tại chính sách dừng xác định $\pi_*$ với $v_{\pi_*}=v_*$, và với chính sách này $q_{\pi_*}=q_*$. Do đó $q_*(s,a)=\max_\pi q_\pi(s,a)$, với cực đại lấy trên các chính sách dừng và đạt tại $\pi_*$.
 
 Chúng ta giữ riêng ba đối tượng:
 
@@ -381,9 +381,9 @@ $$
 \end{aligned}
 $$
 
-Căn cứ của từng dòng: (1) Định nghĩa 06.3, các hành động trong tập cực đại của $q_\pi(s,\cdot)$ có cùng giá trị cực đại và chia nhau phần $1-\varepsilon$; (2) trung bình có trọng số $w$ của Bước 2 không vượt giá trị cực đại; (3) gộp hai tổng; (4) định nghĩa của $w$; (5) quan hệ $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$ (Mệnh đề 03.23).
+Căn cứ của từng dòng: (1) Định nghĩa 06.3, các hành động trong tập cực đại của $q_\pi(s,\cdot)$ có cùng giá trị cực đại và chia nhau phần $1-\varepsilon$; (2) trung bình có trọng số $w$ của Bước 2 không vượt giá trị cực đại; (3) gộp hai tổng; (4) định nghĩa của $w$; (5) quan hệ $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$ (Mệnh đề 03.4).
 
-**Bước 4 (kết luận thứ hai).** Theo quan hệ $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ (Mệnh đề 03.22), vế trái của Bước 3 là $(T_{\pi'}v_\pi)(s)$, nên $T_{\pi'}v_\pi\ge v_\pi$. Đặt $u_0=v_\pi$ và $u_{j+1}=T_{\pi'}u_j$. Khi đó
+**Bước 4 (kết luận thứ hai).** Theo quan hệ $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ (Mệnh đề 03.3), vế trái của Bước 3 là $(T_{\pi'}v_\pi)(s)$, nên $T_{\pi'}v_\pi\ge v_\pi$. Đặt $u_0=v_\pi$ và $u_{j+1}=T_{\pi'}u_j$. Khi đó
 
 $$
 \begin{aligned}
@@ -696,7 +696,7 @@ $$
 
 Mục tiêu $Y_t$ gồm phần thưởng vừa quan sát và $\gamma$ nhân ước lượng hiện có của phần tiếp nối bắt đầu bằng hành động $A_{t+1}$ sẽ được thực hiện. Sai lệch $\delta_t$ không phải sai số so với $q_\pi$ hay $q_*$, vì chính $Y_t$ chứa một ước lượng. Nhánh kết thúc dùng quy ước $Q(\text{kết thúc},\cdot)=0$ của Định nghĩa 06.1: phần thưởng khi vào A hoặc E đã nằm trong $R_{t+1}$. Tên Sarsa lấy từ bộ năm $(S_t,A_t,R_{t+1},S_{t+1},A_{t+1})$.
 
-Mục tiêu Sarsa là mục tiêu TD(0) (Định nghĩa 05.20) trên cặp: $V(S_{t+1})$ thành $Q(S_{t+1},A_{t+1})$. Dưới một chính sách cố định, dãy cặp $(S_t,A_t)$ tạo một quá trình phần thưởng Markov (Markov reward process) trên tập cặp, có dạng của Định nghĩa 03.26. Áp dụng Định lý 05.30 cho quá trình này, Sarsa với chính sách cố định hội tụ hầu chắc chắn tới $q_\pi$ khi mọi cặp được cập nhật vô hạn lần và bước học thỏa Robbins–Monro theo cặp (Sutton và Barto, 2018, §6.4).
+Mục tiêu Sarsa là mục tiêu TD(0) (Định nghĩa 05.20) trên cặp: $V(S_{t+1})$ thành $Q(S_{t+1},A_{t+1})$. Dưới một chính sách cố định, dãy cặp $(S_t,A_t)$ tạo một quá trình phần thưởng Markov (Markov reward process) trên tập cặp, có dạng của Định nghĩa 03.8. Áp dụng Định lý 05.30 cho quá trình này, Sarsa với chính sách cố định hội tụ hầu chắc chắn tới $q_\pi$ khi mọi cặp được cập nhật vô hạn lần và bước học thỏa Robbins–Monro theo cặp (Sutton và Barto, 2018, §6.4).
 
 Hai cách hiểu sai thường gặp liên quan tới $A_{t+1}$. Cách thứ nhất là chọn lại hành động từ bảng mới sau cập nhật; hành động được thực hiện khi đó có thể khác hành động đã dùng trong mục tiêu. Cách thứ hai là thay $Q_t(S_{t+1},A_{t+1})$ bằng ô lớn nhất của hàng $S_{t+1}$, tức mục tiêu Q-learning (Định nghĩa 06.15).
 
@@ -1516,7 +1516,7 @@ Dùng Ví dụ 06.2, 06.3, 06.5 và mẫu 1 của Ví dụ 06.9.
 
 **Câu 3. Sai.** Trong Ví dụ 06.5, $\pi=(0{,}1;\,0{,}1;\,0{,}8)$ có $v_\pi(s)=-0{,}2$ còn $\max_aq_\pi(s,a)=3$. Đẳng thức chỉ đúng khi $\pi$ dồn toàn bộ xác suất vào các hành động cực đại của $q_\pi$.
 
-**Câu 4. Đúng** trong điều kiện đã nêu: $v_\pi\le v_*$ nên $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_\pi(s')]\le q_*(s,a)$ (Định nghĩa 04.19, Mệnh đề 03.22). Với dãy năm ô và $\gamma=1$, $q_*$ chưa được định nghĩa.
+**Câu 4. Đúng** trong điều kiện đã nêu: $v_\pi\le v_*$ nên $q_\pi(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_\pi(s')]\le q_*(s,a)$ (Định nghĩa 04.19, Mệnh đề 03.3). Với dãy năm ô và $\gamma=1$, $q_*$ chưa được định nghĩa.
 
 **Câu 5. Sai.** Ở mẫu 1 của Ví dụ 06.9, $\delta=0$ và $Q(\mathrm D,0)$ giữ giá trị $0$. Nếu dữ liệu sinh bởi chính sách $1/4$-tham lam $\pi$ theo bảng khởi tạo nghiêng phải (Ví dụ 06.4), giải $v_\pi=T_\pi v_\pi$ trên B, C, D được $v_\pi(\mathrm C)=3478/7$, nên $q_\pi(\mathrm D,0)=-1+v_\pi(\mathrm C)=3471/7\approx495{,}9\ne0$. Sai lệch bằng $0$ chỉ nói mục tiêu, vốn chứa ước lượng $Q(\mathrm C,0)=1$, trùng giá trị cũ.
 
