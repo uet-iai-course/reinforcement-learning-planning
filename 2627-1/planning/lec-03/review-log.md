@@ -2576,7 +2576,7 @@ Quyết định: **chấp nhận** mọi phát hiện nghiêm trọng và trung 
 
 Người viết bài tập sửa (SendMessage, 08:23).
 
-**Bài tập v2** (08:35). Kiểm lại vai `do-chinh-xac`: các đoạn đã đổi đều đúng. Cả 7 phát hiện cũ ở mức nghiêm trọng và trung bình đã sửa đúng. Còn 1 điểm nhẹ ở 03.13: phép kiểm lỗi thứ hai chỉ có tác dụng khi $\gamma>0$. Điểm này chấp nhận, không sửa.
+**Bài tập v2** (08:28). Kiểm lại vai `do-chinh-xac`: các đoạn đã đổi đều đúng. Cả 7 phát hiện cũ ở mức nghiêm trọng và trung bình đã sửa đúng. Còn 1 điểm nhẹ ở 03.13: phép kiểm lỗi thứ hai chỉ có tác dụng khi $\gamma>0$. Điểm này chấp nhận, không sửa.
 
 Điều phối viên mở viewer:
 - 1280 px: 0 `.katex-error`, 0 công thức tràn, 0 lỗi trang, 0 request lỗi.
@@ -2585,3 +2585,72 @@ Người viết bài tập sửa (SendMessage, 08:23).
 Ký hiệu robot trong Đọc thêm của ghi chú đã chuyển sang chữ đứng; đã đọc diff, nội dung không đổi.
 
 Kết luận: **chấp nhận**. Commit G3, gồm `exercises.md` và đoạn ký hiệu trong ghi chú.
+
+**Storyboard v1** (bàn giao 08:41): 1 375 dòng, 69 trang. Số trang theo mạch: 9 / 11 / 10 / 10 / 7 / 12 / 10; tổng 120 phút. Người viết ghi 9 chỗ lệch dàn ý ở mục 7 của storyboard.
+
+Điều phối viên chốt:
+- **03.14:** chuyển về cuối mạch 6 (mạch nội dung cuối), theo luật cố định, NT-RL-14 bước 10 và TB32, giống Bài 02 (02.21 đặt ở cuối mạch 6). Sửa sau vòng 1.
+- **`L03-4-07` (Hội tụ) 42/50:** chấp nhận. Cờ SYLL40 là dương tính giả, vì deck_lint thiếu nhóm trang này.
+- **Ba trang có 5 ký hiệu inline:** sửa về ≤ 4 (TB11).
+- **`L03-6-11` gộp các câu (c)–(e):** chấp nhận.
+
+Đóng băng storyboard tại `frozen/storyboard-v1.md`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 08:43 | chấm storyboard vòng 1 (toàn bài + 7 mạch; run_review.sh, claude -p, MAXJ=2) | Claude CLI | opus | high | `nhan-xet-*-storyboard-*-vong1.md` |
+| 08:44 | cổng NT storyboard (chỉ đọc) | general-purpose | opus | high | `ra/cong-nt-v1.md` |
+
+**G5b, hình cho deck** (bàn giao 08:53): 7 hình mới cho deck, 5 hình sửa màu (cạnh "nhanh" không còn dùng màu gạch). Điều phối viên đã xem ảnh tổng hợp 6 hình và tính lại các số trên hình:
+- $q(\mathrm M,\mathrm{ch})=1+\tfrac12\cdot3{,}5=2{,}75$;
+- lưới 5×5 khớp Sutton–Barto Hình 3.2.
+
+Hình lưới là số liệu chép từ sách, nên trên trang chiếu phải ghi nguồn (GC25). Điểm này đưa vào bản giao việc cho người viết deck. Kết luận: **chấp nhận**.
+
+**Cổng NT v1** (bàn giao 09:00): **không qua**. Có 5 lỗi nghiêm trọng:
+- N1: 11 trang vượt trần;
+- N2: trung vị 34;
+- N3: `1-09` viết sai rằng chính sách luôn nhanh không dùng được chuỗi hình học; điều phối viên tính lại ra $-\tfrac23$;
+- N4: `6-02` thiếu các thành phần NT31;
+- N5: tiêu đề trang bảng không khớp trần 60.
+
+Có thêm 11 lỗi trung bình. Kết luận: **yêu cầu sửa**; quyết định ghi trong `scratchpad/lec03/quyet-dinh-cong-nt-v1.md`.
+
+Người viết storyboard sửa trên bản sao `scratchpad/lec03/sb-work/storyboard.md`, để vòng 1 tiếp tục đọc bản repo không đổi. Các phát hiện của vòng 1 sẽ gộp vào lượt sửa này khi vòng 1 xong.
+
+**Vòng chấm storyboard 1** (xong 09:16; bảng dưới ghi điểm thấp nhất / cao nhất của mỗi phần):
+
+| Phần | Thấp nhất | Cao nhất |
+|---|---|---|
+| toàn bài | 7,5 | 8,0 |
+| mạch 1 | 7,0 | 8,0 |
+| mạch 2 | 7,0 | 8,0 |
+| mạch 3 | 7,0 | 8,0 |
+| mạch 4 | 7,0 | 8,0 |
+| mạch 5 | 7,0 | 7,5 |
+| mạch 6 | 7,0 | 8,0 |
+| mạch 7 | 7,5 | 8,0 |
+
+Chưa phần nào đạt điều kiện dừng. Tiêu chí thấp nhất là "Mạch dẫn dắt".
+
+Điều phối viên chốt cách xử lý trong `scratchpad/lec03/quyet-dinh-sb-v1.md` và giao người viết storyboard, gộp với lượt sửa theo cổng NT đang chạy trên bản sao. Điều phối viên kiểm bảng xử lý, nhất là các mục bị bác bỏ.
+
+**Storyboard v2** (bàn giao 09:38). Người viết sửa theo cổng NT và vòng chấm 1, trên bản sao, rồi điều phối viên chép vào repo.
+- Mật độ: trung vị 30; 0 trang vượt trần; mọi trang ≤ 4 ký hiệu nội dòng; 0 DUPNOTE.
+- Bảng xử lý (`sb-xu-ly-v1.md`, `sb-xu-ly-vong1.md`): 95 điểm trừ, gồm 55 sửa trọn, 23 sửa một phần, 16 bác bỏ, 1 không cần sửa.
+- Điều phối viên đọc 20 dòng bác bỏ. Lý do bác bỏ đều nằm trong ba nhóm: trần mật độ (thêm hình thì trần hạ xuống 30), không thêm trang khi không có trang cắt bù, ghi chú không phát biểu.
+- Câu "Lưu ý: $\gamma=1$, hệ vẫn có nghiệm duy nhất khi lượt chắc chắn kết thúc" khớp ghi chú dòng 482 (phạm vi của Định lý 03.10, có nguồn), không mở rộng giả thiết.
+- Thứ tự trong mạch 3, 4, 6 thay đổi. Mạch 3 còn 9 trang, mạch 4 lên 11 trang; tổng vẫn 69 trang.
+- Các câu hỏi cho tác giả T1–T10 chuyển sang de-xuat-tac-gia ở G6.
+
+Kết luận: **chấp nhận**. Chạy vòng chấm 2.
+
+## Dừng theo yêu cầu của tác giả (09:50)
+
+Tác giả yêu cầu: "Ý tôi là ko chấm gì nữa cả, sửa chữa nào commit được thì commit rồi dừng". Điều phối viên đã làm như sau:
+- **Dừng vòng chấm 2.** Hai báo cáo đã xong (toàn bài 8,0–8,5; mạch 1 7,5–8,5) được giữ lại. Các báo cáo mạch 2–7 đang chạy dở bị hủy.
+- **Commit những gì đã kiểm và chấp nhận:**
+  - storyboard v2 (69 trang);
+  - 23 hình trong `img/lec-03/`. Ghi chú 48a762f đã dẫn tới các hình này nhưng hình chưa được commit;
+  - các báo cáo vòng 1, vòng 2 và review-log.
+- **Chưa làm:** deck HTML (G5) và G6. Deck Bài 03 cũ giữ nguyên.
