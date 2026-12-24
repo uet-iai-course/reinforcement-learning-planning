@@ -2755,3 +2755,42 @@ Hình `chain-five-order`: nhãn đổi thành "nền lục: giá trị đúng".
 Số chữ: phần chính 13 207. Kiểm tra: `note_checks` đạt; viewer có 0 lỗi katex.
 
 **G2 xong.**
+
+## G3: bài tập
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 17:04 | người viết bài tập | general-purpose | opus | high | `exercises.md` (04.7–04.15) |
+
+Bài tập bản 1 (17:22): người viết bàn giao 779 dòng, 9 bài (04.7–04.15); số liệu kiểm bằng `kiem_bai_tap.py`. Lệch so với dàn ý: 04.8 bắt đầu từ $\pi_2$, 04.13 có thêm câu (b), số 72/99 đặt ở 04.15. Đóng băng: `frozen/exercises-v1.md`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 17:22 | rà bài tập: do-chinh-xac | general-purpose | opus | high | `ra/bt-do-chinh-xac.md` |
+| 17:22 | rà bài tập: sinh-vien | general-purpose | opus | high | `ra/bt-sinh-vien.md` |
+
+## G4: storyboard
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 17:23 | người viết storyboard (chạy song song với lượt rà G3; mỗi vai ghi tệp riêng) | general-purpose | opus | high | `storyboard.md` |
+
+**Rà bài tập bản 1** (17:32):
+- Độ chính xác: 2 phát hiện nghiêm trọng (04.9 "từ k=1" sửa thành "từ k=2"; 04.11(d) chưa có chứng cứ), 7 nhẹ.
+- Sinh viên: 7 trung bình, 8 nhẹ.
+- Quyết định ghi ở `scratchpad/lec04/quyet-dinh-bt-v1.md`: chấp nhận tất cả. Mục tiêu 6 được thêm thành một câu ở 04.15, không thêm bài mới (BT-RL-1).
+- Người viết bài tập sửa tiếp.
+
+**Bài tập bản 2** (17:45): 902 dòng. Đã áp quyết định 1–9; thêm 04.15(d) cho mục tiêu 6 và 04.10(c). Đóng băng tại `frozen/exercises-v2.md`. Vai độ chính xác rà lại (tiếp tục cùng tác tử).
+
+**Ký hiệu ngưỡng $\eta$ và sai số $\varepsilon$ lệch VP-RL-5.** VP-RL-5 quy định ngưỡng là $\theta$ và dành $\varepsilon$ cho chính sách $\varepsilon$-tham lam.
+- Quyết định: giữ $\eta$ và $\varepsilon$ trong Bài 04, coi là ngoại lệ của bài, không sửa luật.
+- Lý do (chốt G1, rủi ro 8): $\theta$ đã là góc cột trong CartPole của Bài 03 và trong notebook; notebook Bài 04 viết $\eta$ và $\varepsilon$.
+- Ở 04.13, $\varepsilon$ là mức mềm và có câu nói rõ. Bài 04 không dùng chính sách $\varepsilon$-tham lam ở chỗ nào khác.
+- Ghi vào `de-xuat-tac-gia` khi đóng bài: đề xuất thêm ngoại lệ vào VP-RL-5.
+
+**Rà lại bài tập bản 2** (17:50): không có phát hiện chặn bàn giao hay nghiêm trọng. Người viết đã sửa cả năm mục nhẹ, gồm các số 2,4026 và 2,0026 ở 04.14.
+
+Điều phối viên đọc lại diff cuối. Kiểm lại phép tính "vốn kỳ vọng giảm $0{,}2a$": $0{,}4a-0{,}6a=-0{,}2a$, đúng.
+
+**G3 xong.**
