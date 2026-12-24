@@ -2794,3 +2794,104 @@ Bài tập bản 1 (17:22): người viết bàn giao 779 dòng, 9 bài (04.7–
 Điều phối viên đọc lại diff cuối. Kiểm lại phép tính "vốn kỳ vọng giảm $0{,}2a$": $0{,}4a-0{,}6a=-0{,}2a$, đúng.
 
 **G3 xong.**
+
+**Storyboard bản 1:** 69 trang, 6 mạch (9/13/8/16/15/8), 120 phút, trung vị mật độ 30.
+
+**Cổng NT của điều phối viên.** Chốt tám điểm mở:
+- yêu cầu sửa: TB11 (tối đa 4 ký hiệu trong dòng), NT33 (mỗi mạch một "Câu hỏi:"), tên mạch 5 là "Lặp giá trị và các biến thể";
+- năm điểm còn lại giữ nguyên.
+
+Người viết đã sửa xong. Đóng băng: `frozen/storyboard-v1.md`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 18:06 | chấm storyboard vòng 1: toàn bài và mạch 1–6 | `run_review.sh` (Codex, chuyển sang Claude CLI khi hết lượt), MAXJ=2 | — | — | `nhan-xet-*-storyboard-*-vong1.md` |
+| 18:06 | người vẽ hình: đổi nhãn khối 5, vẽ các tầng anchor-chain-summary (tiếp tục) | general-purpose | opus | high | `img/lec-04/` |
+| 18:06 | người viết bài tập: đổi tên mạch 5 trong bảng (tiếp tục) | general-purpose | opus | high | `exercises.md` |
+
+**Hình mới** (18:09):
+- Nhãn khối 5 trong 12 tệp `anchor-chain*` đổi thành "Lặp giá trị, biến thể", 5 âm tiết.
+- Thêm các tầng summary `-base`, `-l1`…`-l4` và các tầng của lookahead-switch, two-arrays-vs-one, policy-lattice-path.
+- Điều phối viên xem contact sheet và tính lại hai số trên hình:
+  - $V(\mathrm N)=1+\tfrac12(\tfrac12\cdot2+\tfrac12\cdot0)=\tfrac32$;
+  - $Q(\mathrm M,\mathrm{ch})=1+\tfrac12(-\tfrac23)=\tfrac23$.
+- Kết luận: **chấp nhận.**
+
+**Vòng chấm storyboard 1** (xong 18:35; cả 7 phần do Claude CLI chấm):
+
+| Phần | Ý đồ | Hiểu TT | Dẫn dắt | Trực quan hóa | VD–toán | Cân bằng | LT→TT |
+|---|---|---|---|---|---|---|---|
+| toàn bài | 7,5 | 7,5 | 7,0 | 8,0 | 8,0 | 7,5 | 8,0 |
+| mạch 1 | 7,5 | 8,0 | 7,0 | 7,5 | 7,0 | 7,0 | 7,5 |
+| mạch 2 | 7,5 | 8,0 | 7,0 | 8,0 | 8,0 | 7,5 | 8,0 |
+| mạch 3 | 8,0 | 7,5 | 7,5 | 8,0 | 7,5 | 7,5 | 8,0 |
+| mạch 4 | 8,0 | 7,5 | 7,5 | 8,0 | 7,5 | 8,0 | 8,0 |
+| mạch 5 | 8,0 | 7,5 | 7,5 | 8,0 | 7,5 | 7,5 | 8,0 |
+| mạch 6 (tiêu chí tổng kết) | 7,5 | TL 7,5 | 7,0 | bảng 7,0 | 7,5 | 7,0 | CH 8,0 |
+
+Quyết định ghi ở `scratchpad/lec04/quyet-dinh-sb-v1.md`:
+- chấp nhận đổi thứ tự mạch 2 và mạch 4 về đúng NT-RL-14, không thêm trang;
+- mạch 6 thêm trang trả lời câu hỏi trung tâm và gộp 6-03 với 6-04;
+- D1–D4 (suy tính tối ưu trước khi có định lý) sửa hết;
+- bác mọi đề xuất thêm trang mà không bù.
+
+Người viết storyboard sửa tiếp (cùng tác tử), bắt đầu 18:38.
+
+**Storyboard bản 2** (19:08):
+- 70 trang (9/13/8/16/15/9); trung vị 30.
+- 127 hàng xử lý; 24 ý bị bác, mỗi ý có lý do; 16 câu hỏi cho tác giả.
+- Lệch quyết định: bảng tổng kết đo được 97 > 60 nên tách thành 6-04 và 6-05. Chấp nhận vì vẫn trong trần 72 trang.
+- Vòng chấm 2 đã khởi chạy, kèm `--prev` vòng 1. Người vẽ hình làm song song ba hình mới và sửa nhãn 15 hình.
+
+**Hình theo storyboard bản 2** (19:22):
+- Ba hình mới: neumann-stack, value-plane-paths, schedule-grid. Sửa nhãn trên 15 hình.
+- Điều phối viên xem contact sheet và tính lại:
+  - $T_{\pi_1}(4;0)=(3;2)$;
+  - $T_*0=(2;1)$, rồi $(\tfrac{11}4;\tfrac74)$;
+  - lặp giá trị từ $v_{\pi_{\mathrm{nh}}}$: $(\tfrac23;-\tfrac53)\to(\tfrac74;\tfrac34)$;
+  - Neumann: $d=\tfrac43$, tổng $\tfrac83$, $v_{\pi_2}(\mathrm M)=2$.
+- Kết luận: **chấp nhận.** Ba chỗ lệch nhỏ so với storyboard cũng chấp nhận; storyboard sẽ được cập nhật theo.
+
+**Vòng chấm storyboard 2** (xong 19:52): điểm 7,5–9,0.
+- Toàn bài: 8,0–9,0.
+- Mạch 1: 7,5–8,5.
+- Mạch 2–5: 8,0–8,5. Mạch 4 PLATEAU, đổi cách sửa.
+- Mạch 6: 7,5–8,5.
+
+Cách sửa vòng này: lấp đúng chỗ hổng trong lời kể lại (`quyet-dinh-sb-v2.md`). Người viết storyboard sửa tiếp.
+
+**Storyboard bản 3** (20:12):
+- 70 trang, trung vị 30.
+- Lấp khoảng 60 chỗ hổng trong phần kể lại. Bác 3 đề xuất.
+- 12 hình cần sửa nhãn, người vẽ hình làm song song.
+
+Vòng chấm 3 (vòng cuối) đã chạy, kèm `--prev` là báo cáo vòng 2.
+
+**12 hình sửa theo storyboard bản 3** (20:19):
+- Điều phối viên tính lại các số trên hình:
+  - max-gap: $V_0=v_{\pi_{\mathrm{nh}}}$, $V_1=(\tfrac23;-\tfrac53)$; $f=(\tfrac43;\tfrac74)$, $g=(\tfrac23;-\tfrac23)$; $\tfrac{13}{12}\le\tfrac{29}{12}\le\gamma\cdot\tfrac{25}3=\tfrac{25}6$.
+  - one-step-backup: $(\tfrac{11}4;\tfrac74)$; phần dư và sai số đều $\tfrac34$.
+- Chấp nhận.
+
+**Vòng chấm storyboard 3** (xong 20:52): điểm 8,0–9,0.
+
+| Phần | Điểm |
+|---|---|
+| Toàn bài | 8,5–9,0 |
+| Mạch 1 | 8,5–9,0 |
+| Mạch 2 | 8,0–9,0 |
+| Mạch 3 | 8,5–9,0 |
+| Mạch 4 | 8,0–9,0 |
+| Mạch 5 | 8,0–9,0 |
+| Mạch 6 | 8,0–9,0 |
+
+Năm phần đứng điểm (PLATEAU): toàn bài, mạch 2, 3, 4 và 6.
+
+Đã đủ ba vòng. Người viết làm một lượt sửa gọn rồi chốt storyboard. Các điểm còn thiếu chuyển sang `de-xuat-tac-gia` ở G6.
+
+**Storyboard chốt** (20:59) sau lượt sửa gọn:
+- 70 trang (9/13/8/16/15/9), trung vị 30.
+- Sửa 3 lỗi: chặn $I\le\prod$, nhãn phần dư ở 2-05, gợi ý chứng minh hàng 5 ở 6-03.
+- Còn 17 điểm không sửa được, ghi ở `sb-xu-ly-vong3.md`. G6 chuyển các điểm này sang `de-xuat-tac-gia`.
+
+**G4 xong.**
