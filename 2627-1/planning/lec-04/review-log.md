@@ -2895,3 +2895,111 @@ Năm phần đứng điểm (PLATEAU): toàn bài, mạch 2, 3, 4 và 6.
 - Còn 17 điểm không sửa được, ghi ở `sb-xu-ly-vong3.md`. G6 chuyển các điểm này sang `de-xuat-tac-gia`.
 
 **G4 xong.**
+
+## G5: deck
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 21:00 | người viết deck | general-purpose | opus | high | `lecture-04-giai-mdp-bang-quy-hoach-dong.html` |
+| 21:00 | người vẽ hình: sửa nhãn 12 hình theo storyboard 115467a (tiếp tục) | general-purpose | opus | high | `img/lec-04/` |
+
+**Nhãn 12 hình theo storyboard 115467a** (21:03): điều phối viên kiểm lại vết $\ell=2$ bằng $T_{\pi_{\mathrm{ch}}}(\tfrac23;-\tfrac53)=(\tfrac43;\tfrac34)$, khớp. **Chấp nhận.**
+
+**Deck bản 1** (21:42): 70 trang.
+- `order_check` đạt.
+- `deck_lint` không có lỗi chặn. Trung vị 30. Có 8 cờ trần 50, đều là ngoại lệ đã ghi trong storyboard.
+- Kiểm trình duyệt 140 ảnh ở 1600 px và 390 px: 0 lỗi, không tràn.
+- `formula_overflow` 0, `footer_check` 0. Cỡ chữ hình nhỏ nhất 15,0 px.
+- Đông cứng: `frozen/deck-v1.html`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 21:42 | chấm deck vòng 1, mạch 1–6 | `run_review.sh` (Claude CLI), MAXJ=2 | — | — | `nhan-xet-*-mach*-vong1.md` |
+| 21:42 | rà độ chính xác deck (tiếp tục tác tử rà ghi chú) | general-purpose | opus | high | `ra/deck-do-chinh-xac-v1.md` |
+
+Ghi lại để biên tập sau: hình `racing-mdp-deck.svg` còn lớp "Nóng, chậm: về Mát" của Bài 03 (người viết báo). Lỗi CSS `ol[type=A]` hiện a., b. ở cả Bài 03: ghi vào `de-xuat-tac-gia`, không sửa CSS chung.
+
+**Vòng chấm deck 1** (xong 22:07; Claude CLI):
+
+| Mạch | Điểm |
+|---|---|
+| 1 | 7,5–8,5 |
+| 2 | 8,0–9,0 |
+| 3 | 8,0–8,5 |
+| 4 | 8,0–9,0 |
+| 5 | 7,5–8,5 |
+| 6 | 7,5–8,5 |
+
+Quyết định ghi ở `scratchpad/lec04/quyet-dinh-deck-v1.md`:
+- chấp nhận cả 10 mục của báo cáo rà độ chính xác;
+- sửa theo chiến lược lấp chỗ hổng trong lời kể lại.
+
+| 22:22 | người vẽ hình: A1–A10, B1–B9 theo `hinh/yeu-cau-deck-v1.md` (tiếp tục) | general-purpose | opus | high | `img/lec-04/` |
+
+Điều phối viên kiểm số trong yêu cầu hình:
+- A6: lặp giá trị từ $v_{\pi_{\mathrm{nh}}}$; sai số $\tfrac{25}2,\tfrac{25}6,\tfrac74$; $2\Delta_*=\tfrac{50}3,\tfrac{29}6,\tfrac74$.
+- A7: sai số sau 6 lần gán: đồng bộ $\tfrac38$, tại chỗ $\tfrac{33}{128}$, lịch tùy chọn $\tfrac{43}{128}$.
+
+Cả hai khớp.
+
+**Hình vòng sửa 1** (22:34): 7 tệp `-slide` mới và 15 nhóm tệp sửa tại chỗ.
+
+Điều phối viên đã xem contact sheet và kiểm:
+- racing-mdp-slide: các cạnh của $\pi_1$ đúng (Mát nhanh, Nóng chậm);
+- residual-line: $\tfrac72\le2+\tfrac12\cdot\tfrac72$;
+- vi-bounds: (c) khít ở $k=2$;
+- cartpole: 22,5 / 43,6 / 343,4, khớp ghi chú dòng 1173.
+
+**Chấp nhận.**
+
+**Deck bản 2** (22:50):
+- Sửa 49 trang. Xử lý 87 đề xuất, bác 24 (có lý do), 4 câu hỏi cho tác giả. Sửa cả 10 mục của báo cáo độ chính xác.
+- Gắn 7 hình mới.
+- Kiểm: `deck_lint` 0 lỗi chặn, trung vị 30; `order_check` 16/16; `formula_overflow` 0.
+- Còn lỗi `footer_check` ở 6-01 (873 > 863). Người vẽ hình đang thu chiều cao hình xuống ≤ 640.
+
+- Thu chiều cao hình anchor-chain-summary xuống 1100×628; `footer_check` chạy lại: 0 trang lỗi.
+- Đông cứng `frozen/deck-v2.html` lúc 22:51. Chạy song song:
+  - chấm deck vòng 2, mạch 1–6, kèm `--prev` vòng 1;
+  - rà lại độ chính xác deck v2 (tiếp tục cùng tác tử).
+
+**Rà lại độ chính xác deck v2** (22:54):
+- 10 mục của vòng 1 đã sửa đúng. Số trên các hình mới và hình sửa đều đúng.
+- Phát hiện mới:
+  - 2-09, trung bình: "$\gamma=1$: không có điểm bất động" thiếu "luôn chậm", nên câu sai.
+  - 5-08, trung bình: định nghĩa lặp chính sách tổng quát bị thu hẹp thành lặp chính sách cải biên, lệch Định nghĩa 04.25.
+  - 1-06, nhẹ: con số 3 không được giải thích.
+- **Lỗi điều phối:** deck v2 chưa gắn 7 hình `-slide.svg` (bảng "Hình chờ gắn"). Lệnh grep của điều phối viên trước đó in ra danh sách `ls`, nên điều phối viên đọc nhầm là đã gắn.
+- Vòng chấm 2 đang chạy trên v2 chưa có các hình này. Không dừng được tiến trình chấm, nên để vòng 2 chạy hết trên v2. Người biên tập gắn hình cùng lượt sửa vòng 2, sau khi vòng 2 xong. Không sửa deck trong lúc đang chấm.
+
+**Vòng chấm deck 2** (xong 23:22):
+
+| Mạch | Điểm |
+|---|---|
+| 1 | 8,0–8,5 |
+| 2 | 8,5–9,0 |
+| 3 | 8,5–9,0 |
+| 4 | 8,5–9,0 |
+| 5 | 8,0–9,0 |
+| 6 | 8,0–8,5 |
+
+- Năm mạch đứng điểm (PLATEAU): 1, 2, 4, 5, 6.
+- Quyết định ghi trong `quyet-dinh-deck-v2.md`:
+  - gắn 7 hình;
+  - sửa 3 mục độ chính xác;
+  - đổi sang chiến lược lấp chỗ hổng trong lời kể lại.
+- Người biên tập tiếp tục sửa.
+
+**Deck bản 3** (23:51):
+- Đã gắn đủ 7 hình `-slide`; điều phối viên kiểm lại bằng grep.
+- Sửa 34 trang. Sửa 3 mục độ chính xác. Lấp chỗ hổng ở 38 dòng tiêu chí. Bác 13 đề xuất.
+- Kiểm: `deck_lint` 0 lỗi chặn, trung vị 30; `order_check` 16/16; `formula_overflow` 0; `footer_check` 0; trình duyệt 0 lỗi.
+- Đông cứng ở `frozen/deck-v3.html`.
+- Chạy song song: người vẽ hình sửa C1–C6; vai độ chính xác rà lại v3.
+
+**Rà lại độ chính xác deck v3** (23:58):
+- Không còn lỗi chặn bàn giao, nghiêm trọng hay trung bình.
+- Có 3 mục nhẹ: alt, $\gamma<1$ ở 6-03, câu 4-12. Người biên tập đã sửa cả ba. Người vẽ hình đã sửa `desc` của SVG.
+- Kiểm máy: `deck_lint` 0 lỗi chặn, trung vị 30; `footer_check` 0.
+
+**Chu kỳ 1 của deck xong.** Commit và push.
