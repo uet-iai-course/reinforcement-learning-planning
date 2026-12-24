@@ -47,14 +47,14 @@ Mọi con số dưới đây là số dự kiến. Vai số liệu tính lại b
 
 | # | Dòng trên trang | Âm tiết | Mạch | Bài tập (ghi chú; `exercises.md`) |
 |---|---|---:|---|---|
-| 1 | Viết phương trình Bellman cho $v_\pi$, $q_\pi$. | 8 | 2 | 03.1; 03.7, 03.8, 03.9 |
-| 2 | Chỉ ra chỗ dùng tính Markov. | 7 | 2 | 03.1; 03.8 |
-| 3 | Giải hệ Bellman của một chính sách. | 8 | 3, 4 | 03.2, 03.3; 03.10, 03.11 |
+| 1 | Viết phương trình Bellman cho $v_\pi$, $q_\pi$. | 8 | 2 | 03.1; 03.7, 03.9, 03.10, 03.11, 03.12 |
+| 2 | Chỉ ra chỗ dùng tính Markov. | 7 | 2 | 03.1; 03.7 |
+| 3 | Giải hệ Bellman của một chính sách. | 8 | 3, 4 | 03.2, 03.3; 03.11, 03.12, 03.14 |
 | 4 | Giải thích vì sao hệ có nghiệm duy nhất. | 10 | 3 | 03.2; — (mục 7) |
-| 5 | So sánh hai chính sách theo giá trị. | 8 | 5 | 03.4; 03.14 |
-| 6 | Nhận ra chính sách tối ưu từ $q_*$. | 8 | 6 | 03.5, 03.6; 03.12, 03.13, 03.14 |
+| 5 | So sánh hai chính sách theo giá trị. | 8 | 5 | 03.4; 03.8, 03.14 |
+| 6 | Nhận ra chính sách tối ưu từ $q_*$. | 8 | 6 | 03.5, 03.6; 03.8, 03.12, 03.13, 03.14 |
 
-Tổng 49 âm tiết, cộng dòng mở 8: 57 ≤ 60. Số bài tập theo mục 7 (có thể đổi sau G3).
+Tổng 49 âm tiết, cộng dòng mở 8: 57 ≤ 60. Số bài tập theo `exercises.md` sau G3 (mục 7).
 
 **Ghi chú** (danh sách đầy đủ, mỗi dòng động từ + đối tượng):
 
@@ -78,7 +78,7 @@ Bài 03 theo mười bước với thuật toán chính là phép giải hệ Be
 | 7 cài đặt | 4 | trang "Cài đặt"; hàm `python fold` trong ghi chú |
 | 8 đánh giá | 4 | trang "Hội tụ: …": nghiệm đúng sau hữu hạn phép tính, chi phí $n^3$, cần $p$ |
 | 9 cải tiến (vòng mới từ bước 5) | 5, 6 | từ đánh giá một chính sách sang so sánh mọi chính sách: thứ tự, $v_*$, phương trình tối ưu, chứng nhận |
-| 10 bài tập | 4, 6, 7 | "Bài tập: …" cuối mạch 4 và mạch 6; bài tổng hợp ở mạch 7 |
+| 10 bài tập | 4, 6 | "Bài tập: …" cuối mạch 4 và mạch 6; bài tổng hợp ở cuối mạch 6 |
 
 Bảy mạch, ≤ 8 (NT-RL-15(a)). Mỗi mạch kết bằng một "Câu hỏi:" đặt sau ý chính cuối (bài học Bài 01). Mạch 7 "Tổng kết" (TB32, NT-RL-9, GC-RL-15).
 
@@ -245,7 +245,8 @@ Bảy mạch, ≤ 8 (NT-RL-15(a)). Mỗi mạch kết bằng một "Câu hỏi:"
   - Trên xe đua: $v=(3{,}5;2{,}5)$ cho $q=(2{,}75;\ 3{,}5;\ 2{,}5;\ -10)$; ở Mát $\max\{2{,}75;3{,}5\}=3{,}5$, ở Nóng $\max\{2{,}5;-10\}=2{,}5$. $v$ thỏa phương trình tối ưu, $\pi_1$ tham lam theo $v$, nên $\pi_1$ tối ưu và $q_*=q_{\pi_1}$ (Ví dụ 02.11).
   - Với $\gamma=0{,}9$: $v_*=(15{,}5;14{,}5)$, chính sách tối ưu vẫn là $\pi_1$, vì $q_{\pi_1}(\mathrm M,\mathrm{nh})-q_{\pi_1}(\mathrm M,\mathrm{ch})=1-\tfrac\gamma2>0$ với mọi $\gamma<1$ (báo cáo nguồn mục 1.3). Với chi phí mỗi bước $c=13$ của Ví dụ 02.12, chính sách tối ưu đổi thành luôn nhanh: $v_*=(-\tfrac{67}3;-23)$.
   - Giới hạn: phương trình có cực đại không phải hệ tuyến tính; số chính sách tất định là $\lvert\mathcal A\rvert^{\lvert\mathcal S\rvert}$; mỗi lần đánh giá tốn cỡ $n^3$ và cần $p$; backgammon có khoảng $10^{20}$ trạng thái (Sutton và Barto §3.6, tr. 66). Có $q_*$ thì chọn hành động không cần $p$ (tr. 65).
-- **Trang (12):**
+  - Bài tập tổng hợp: Sutton và Barto Bài tập 3.22 (chính sách tối ưu đổi theo $\gamma$), dùng phương trình kỳ vọng để tính giá trị hai chính sách và thứ tự để chọn. Bài này bù chỗ xe đua không cho thấy chính sách tối ưu đổi theo $\gamma$ (mục 3).
+- **Trang (14):**
   1. tiêu đề mạch;
   2. Bài toán: so $\pi_1$ với mọi chính sách ngẫu nhiên (bốn chính sách tất định đã so; chính sách ngẫu nhiên là một đoạn liên tục, hình hai trục $\pi(\mathrm{nh}\mid\mathrm M)$, $\pi(\mathrm{nh}\mid\mathrm N)$ với bốn góc là bốn chính sách tất định);
   3. Trực quan: thay trung bình bằng cực đại (hai sơ đồ cập nhật cạnh nhau, sơ đồ tối ưu có cung cực đại; Sutton và Barto Hình 3.4, tr. 64, vẽ lại; dòng phương trình Bellman tối ưu cho $v_*$);
@@ -257,8 +258,10 @@ Bảy mạch, ≤ 8 (NT-RL-15(a)). Mỗi mạch kết bằng một "Câu hỏi:"
   9. Ví dụ: chứng nhận $\pi_1$ trên xe đua, đọc chính sách từ $q_*$ (bảng $q_*$ tô hành động cực đại; kết luận $\pi_*=\pi_1$, $v_*=(3{,}5;2{,}5)$; một dòng kết quả $\gamma=0{,}9$);
   10. Giới hạn của phép giải trực tiếp (bảng ba dòng: cực đại làm hệ phi tuyến; $\lvert\mathcal A\rvert^{\lvert\mathcal S\rvert}$ chính sách, xe đua có $4$; cần $p$ và $n^3$ mỗi lần giải; backgammon $10^{20}$ trạng thái; không nêu tên bài sau);
   11. Câu hỏi: với chi phí mỗi bước $c=13$, $v_*=(-\tfrac{67}3;-23)$; ở Nóng hành động tham lam là gì? Kết quả: nhanh, vì $q_*(\mathrm N,\mathrm{nh})=-23>q_*(\mathrm N,\mathrm{ch})=1-13+\tfrac12\bigl(\tfrac12\cdot(-\tfrac{67}3)+\tfrac12\cdot(-23)\bigr)=-\tfrac{70}3$. Nhầm lẫn thật: cho rằng quá nhiệt luôn tệ hơn; Ví dụ 02.12 của Bài 02 cho thấy ngược lại khi $c>12{,}5$;
-  12. Bài tập: $v_*$, $q_*$ và chính sách tối ưu (Sutton và Barto Bài tập 3.25–3.28 gộp; đề trên mặt trang, không có lời giải).
-- **Câu nối vào** (trang 2): "Bốn chính sách tất định đã so; còn vô số chính sách ngẫu nhiên." **Câu nối ra** (trang 12): "Phương trình tối ưu có cực đại; giải hệ tuyến tính không đủ."
+  12. Bài tập: $v_*$, $q_*$ và chính sách tối ưu (Sutton và Barto Bài tập 3.25–3.28 gộp; đề trên mặt trang, không có lời giải);
+  13. Bài tập tổng hợp: chính sách tối ưu đổi theo hệ số chiết khấu (đề, hình MDP một quyết định vẽ lại);
+  14. Bài tập tổng hợp: chính sách tối ưu đổi theo hệ số chiết khấu, lời giải ("Lời giải:" trên mặt trang, một bước một dòng: $v_{\mathrm{trái}}=\tfrac1{1-\gamma^2}$, $v_{\mathrm{phải}}=\tfrac{2\gamma}{1-\gamma^2}$; $\gamma=0$: trái; $\gamma=0{,}9$: phải; $\gamma=0{,}5$: bằng nhau, cả hai tối ưu);
+- **Câu nối vào** (trang 2): "Bốn chính sách tất định đã so; còn vô số chính sách ngẫu nhiên." **Câu nối ra** (trang 14): "Phương trình tối ưu có cực đại; giải hệ tuyến tính không đủ."
 - **"Câu hỏi:" sau ý chính cuối:** trang 11, sau trang giới hạn.
 - **Ví dụ của mạch (NT23):** chứng nhận $\pi_1$, trang 8–9. $\gamma=0{,}9$ và $c=13$ là dòng kết quả (trang 9, trang 11); tính đủ ở Bài tập 03.5, 03.6.
 - **Ghi chú `## 6.`** (≈ 1 900 từ):
@@ -275,23 +278,20 @@ Bảy mạch, ≤ 8 (NT-RL-15(a)). Mỗi mạch kết bằng một "Câu hỏi:"
   - Sơ đồ neo cuối chỉ ghi tên khối.
   - Câu trả lời định tính: khi biết hàm động lực và $\gamma<1$, giá trị của một chính sách là nghiệm duy nhất của hệ tuyến tính Bellman; giá trị tối ưu là nghiệm duy nhất của phương trình Bellman tối ưu, và chính sách tham lam theo nghiệm đó là tối ưu.
   - Điều kiện: tính Markov của trạng thái, chính sách không đổi theo thời gian, tập hữu hạn. Giới hạn: cần $p$, chi phí lớn, phương trình tối ưu phi tuyến.
-  - Bài tập tổng hợp: Sutton và Barto Bài tập 3.22 (chính sách tối ưu đổi theo $\gamma$), dùng phương trình kỳ vọng để tính giá trị hai chính sách và thứ tự để chọn. Bài này bù chỗ xe đua không cho thấy chính sách tối ưu đổi theo $\gamma$ (mục 3).
-- **Trang (10):**
+- **Trang (8):**
   1. tiêu đề mạch;
   2. Sơ đồ neo cuối;
   3. Vấn đề trung tâm: kết luận;
   4. Bảng tổng kết (`Kết quả | Giả thiết không được bỏ | Công thức hoặc thuật toán`: phương trình Bellman kỳ vọng; nghiệm duy nhất; đánh giá bằng giải hệ; phương trình Bellman tối ưu và chứng nhận; chính sách tham lam theo $q_*$);
   5. Bảng phương pháp (`Phương pháp | Quy tắc | Dữ liệu dùng | Bảo đảm | Giới hạn`: giải hệ cho $v_\pi$; chứng nhận bằng phương trình tối ưu);
-  6. Bài tập tổng hợp: chính sách tối ưu đổi theo hệ số chiết khấu (đề, hình MDP một quyết định vẽ lại);
-  7. Bài tập tổng hợp: chính sách tối ưu đổi theo hệ số chiết khấu, lời giải ("Lời giải:" trên mặt trang, một bước một dòng: $v_{\mathrm{trái}}=\tfrac1{1-\gamma^2}$, $v_{\mathrm{phải}}=\tfrac{2\gamma}{1-\gamma^2}$; $\gamma=0$: trái; $\gamma=0{,}9$: phải; $\gamma=0{,}5$: bằng nhau, cả hai tối ưu);
-  8. Câu hỏi tự kiểm tra ("Câu hỏi: trả lời và nêu kết quả đã dùng.", 2–4 câu định tính, một câu vận dụng sang tình huống mới);
-  9. Bài tập về nhà (bảng `Mục | Bài tập`, liên kết trình xem);
-  10. Tài liệu tham khảo (một dòng sang Bài 04).
-- Hiện dần được dùng. Không số của ví dụ xe đua (TB32), trừ lời giải bài tập tổng hợp.
-- **Câu nối vào** (trang 2): "Hai phương trình đã có; ghép thành câu trả lời." **Câu nối ra** (trang 10): một dòng sang Bài 04 ở trang tài liệu tham khảo (NT-RL-9).
-- **"Câu hỏi:" sau ý chính cuối:** trang 8.
+  6. Câu hỏi tự kiểm tra ("Câu hỏi: trả lời và nêu kết quả đã dùng.", 2–4 câu định tính, một câu vận dụng sang tình huống mới);
+  7. Bài tập về nhà (bảng `Mục | Bài tập`, liên kết trình xem);
+  8. Tài liệu tham khảo (một dòng sang Bài 04).
+- Hiện dần được dùng. Không số của ví dụ xe đua (TB32).
+- **Câu nối vào** (trang 2): "Hai phương trình đã có; ghép thành câu trả lời." **Câu nối ra** (trang 8): một dòng sang Bài 04 ở trang tài liệu tham khảo (NT-RL-9).
+- **"Câu hỏi:" sau ý chính cuối:** trang 6.
 
-**Tổng số trang dự kiến:** 10 + 11 + 10 + 9 + 7 + 12 + 10 = **69** (≤ 72). Không có mạch "Phụ lục". Nếu thiếu chỗ, bỏ trước: trang 3 mạch 2 (trực quan truy hồi, gộp vào trang 2), trang 6 mạch 5 (gộp vào Định nghĩa), trang 2 mạch 6 (gộp vào trang 3).
+**Tổng số trang dự kiến:** 10 + 11 + 10 + 9 + 7 + 14 + 8 = **69** (≤ 72). Không có mạch "Phụ lục". Nếu thiếu chỗ, bỏ trước: trang 3 mạch 2 (trực quan truy hồi, gộp vào trang 2), trang 6 mạch 5 (gộp vào Định nghĩa), trang 2 mạch 6 (gộp vào trang 3).
 
 ### Phân loại chủ đề và `note-topic-id` (GC-RL-12)
 
@@ -386,7 +386,7 @@ $\mathcal S=\{\mathrm M,\mathrm N\}$, $\mathrm Q$ kết thúc, $v(\mathrm Q)=0$;
 - Với $\gamma=\tfrac12$ mọi số là phân số đơn giản. Chính sách chọn đều cho mẫu số $17$ ở $\gamma=\tfrac12$, nên chỉ ở bài tập; số đẹp $(0;-6)$ của nó ở $\gamma=1$ dùng cho Bài tập 03.2.
 - Xe đua không cho hai chính sách không so sánh được ở $\gamma=\tfrac12$ (mọi cặp so được, báo cáo nguồn mục 1.3 ý 5): dùng $\gamma=0$ ở mạch 5, vẫn là ví dụ chung với một tham số khác.
 - Xe đua không cho chính sách tối ưu đổi theo $\gamma$ ($\pi_1$ tối ưu với mọi $\gamma<1$): ý này nằm ở bài tập tổng hợp Sutton và Barto 3.22 và ở dòng kết quả $c=13$ (chính sách tối ưu đổi theo phần thưởng). Không thêm ví dụ tính tay thứ hai (luật cố định).
-- Lưới $5\times5$ của Sutton và Barto Ví dụ 3.5 chỉ ở Tình huống 03.1 và Bài tập 03.10: cho thấy giải hệ $25$ ẩn bằng mã và $v_*$ có nhiều hành động tối ưu ở một ô (Hình 3.5, dẫn trong thân bài theo GC25).
+- Lưới $5\times5$ của Sutton và Barto Ví dụ 3.5 chỉ ở Tình huống 03.1 và Bài tập 03.11: cho thấy giải hệ $25$ ẩn bằng mã và $v_*$ có nhiều hành động tối ưu ở một ô (Hình 3.5, dẫn trong thân bài theo GC25).
 
 **Ký hiệu trong công thức** (VP-RL-3, VP-RL-5, NT26):
 - Trạng thái $\mathrm M,\mathrm N,\mathrm Q$; hành động $\mathrm{ch}$, $\mathrm{nh}$; chính sách $\pi_1$, $\pi_{\mathrm{ch}}$, $\pi_{\mathrm{nh}}$, $\pi_2$, $\pi_{\mathrm{deu}}$ (chữ đứng không dấu như $\mathrm{tim}$); $\pi'$ là chính sách bất kỳ trong định lý.
@@ -628,16 +628,18 @@ Ghi chú, deck và storyboard Bài 03 được viết lại toàn bộ, nên cá
 
 Nguồn: Sutton và Barto (2018), số trang in (trang PDF trừ 22); lời giải gọn ở báo cáo nguồn mục 5. Mức: NB nhận biết, TT tính toán hoặc chứng minh, VD vận dụng. Bài 02 đã dùng 3.1–3.12, 3.15, 3.16. Bài 04 hiện có dùng 3.22 (04.16), 3.24 (04.17), 3.25–3.28 (04.13): mục 8, rủi ro 5.
 
+Số hiệu theo `exercises.md` sau G3 (đánh số lại theo mức).
+
 | Số mới | Bài giáo trình | Trang in | Mức | Mạch | Trang "Bài tập: …" |
 |---|---|---:|---|---|---|
-| 03.7 | 3.13 ($q_\pi$ theo $v_\pi$ và $p$ bốn biến) | 58 | TT | 2 | không |
-| 03.8 | 3.18 và 3.19 gộp (hai sơ đồ cập nhật một tầng; kỳ vọng ở 3.19 không mang chỉ số $\pi$: chỗ dùng tính Markov) | 62 | NB | 2 | không |
-| 03.9 | 3.17 (phương trình Bellman cho $q_\pi$ theo $q_\pi(s',a')$) | 61 | TT | 2 | không |
-| 03.10 | 3.14 (kiểm phương trình Bellman ở ô giữa lưới $5\times5$; đáp số $0{,}675\approx0{,}7$; dữ kiện Ví dụ 3.5 chép đủ) | 60 | TT | 4 | mạch 4, đề trên mặt trang (kiểm phần dư của một nghiệm làm tròn) |
-| 03.11 | 3.29 (bốn phương trình Bellman viết theo $p(s'\mid s,a)$, $r(s,a)$; nối với $P_\pi$, $r_\pi$) | 67 | TT | 6 | không |
-| 03.12 | 3.25–3.28 gộp ($v_*$ theo $q_*$; $q_*$ theo $v_*$ và $p$; $\pi_*$ theo $q_*$; $\pi_*$ theo $v_*$ và $p$) | 67 | NB | 6 | mạch 6, đề trên mặt trang |
+| 03.7 | 3.18 và 3.19 gộp (hai sơ đồ cập nhật một tầng; kỳ vọng ở 3.19 không mang chỉ số $\pi$: chỗ dùng tính Markov) | 62 | NB | 2 | không |
+| 03.8 | 3.25–3.28 gộp ($v_*$ theo $q_*$; $q_*$ theo $v_*$ và $p$; $\pi_*$ theo $q_*$; $\pi_*$ theo $v_*$ và $p$) | 67 | NB | 6 | mạch 6, đề trên mặt trang (`L03-6-11`, `#/6/12`) |
+| 03.9 | 3.13 ($q_\pi$ theo $v_\pi$ và $p$ bốn biến) | 58 | TT | 2 | không |
+| 03.10 | 3.17 (phương trình Bellman cho $q_\pi$ theo $q_\pi(s',a')$) | 61 | TT | 2 | không |
+| 03.11 | 3.14 (kiểm phương trình Bellman ở ô giữa lưới $5\times5$; đáp số $0{,}675\approx0{,}7$; dữ kiện Ví dụ 3.5 chép đủ) | 60 | TT | 4 | mạch 4, đề trên mặt trang (`L03-4-10`, `#/4/11`; kiểm phần dư của một nghiệm làm tròn) |
+| 03.12 | 3.29 (bốn phương trình Bellman viết theo $p(s'\mid s,a)$, $r(s,a)$; nối với $P_\pi$, $r_\pi$) | 67 | TT | 6 | không |
 | 03.13 | 3.23 (phương trình Bellman cho $q_*$ của robot thu gom lon; đề chép đủ dữ kiện Ví dụ 3.3, tr. 52–53) | 67 | TT | 6 | không |
-| 03.14 | 3.22 (MDP tiếp diễn một quyết định trái/phải; chính sách tối ưu khi $\gamma=0$; $0{,}9$; $0{,}5$) | 66 | VD | 6 | **bài nòng cốt**, bài tập tổng hợp mạch 7: đề và "Lời giải:" trên mặt trang (2 trang); `exercises.md` có dòng "Trùng trang chiếu" trỏ tới hai trang |
+| 03.14 | 3.22 (MDP tiếp diễn một quyết định trái/phải; chính sách tối ưu khi $\gamma=0$; $0{,}9$; $0{,}5$) | 66 | VD | 6 | **bài nòng cốt**, bài tập tổng hợp ở cuối mạch 6: đề và "Lời giải:" trên mặt trang (`L03-6-12`, `L03-6-13`; `#/6/13`, `#/6/14`); `exercises.md` có dòng "Trùng trang chiếu" trỏ tới hai trang |
 
 Không dùng: 3.20, 3.21 (golf; cần Hình 3.3, định tính, khó chấm); 3.24 (để Bài 04, 04.17); 3.15, 3.16 (Bài 02).
 
@@ -654,7 +656,7 @@ Không dùng: 3.20, 3.21 (golf; cần Hình 3.3, định tính, khó chấm); 3.
 
 Mục tiêu 4 (nghiệm duy nhất) không có bài giáo trình phù hợp trong chương 3; dựa vào Bài tập 03.2 của ghi chú (BT9), ghi lý do vào `review-log.md`.
 
-Sửa chung ở G3: "Hướng dẫn và ký hiệu" viết theo xe đua và ký hiệu mục 3; bảng `Mạch | Mở phần | Bài tập` theo bảy mạch mới, liên kết `#/N/1`. Trang "Bài tập về nhà" ở mạch 7 xếp mỗi bài vào mạch cung cấp kiến thức cuối cùng nó cần: mạch 2: 03.7–03.9; mạch 4: 03.10; mạch 6: 03.11–03.14. G3 có thể sắp lại số theo mức như Bài 02; khi đó mục 1.3 và mục 7 đọc theo bảng đổi số của G3.
+Sửa chung ở G3: "Hướng dẫn và ký hiệu" viết theo xe đua và ký hiệu mục 3; bảng `Mạch | Mở phần | Bài tập` theo bảy mạch mới, liên kết `#/N/1`. Trang "Bài tập về nhà" ở mạch 7 xếp mỗi bài vào mạch cung cấp kiến thức cuối cùng nó cần: mạch 2: 03.7, 03.9, 03.10; mạch 4: 03.11; mạch 6: 03.8, 03.12, 03.13, 03.14. G3 đã sắp lại số theo mức như Bài 02; mục 1.3 và mục 7 ghi số sau G3.
 
 ## 8. Rủi ro và quyết định cần điều phối viên chốt
 
@@ -676,7 +678,7 @@ Lượt dựng lại chạy tự động; điều phối viên chốt từng m�
 14. **Toán tử Bellman.** **KN:** Bài 03 không định nghĩa $T_\pi$, $T_*$ (Bài 04 đã có Định nghĩa 04.1, 04.22); chứng minh viết vế phải tường minh $r_\pi+\gamma P_\pi v$.
 15. **Khối phải bỏ theo quy định mới.** "Liên hệ với các bài sau" (GC-RL-3), mọi nhãn "Điều kiện áp dụng." (GC-RL-7), "Trong thực hành" quá một lần mỗi `##` (GC-RL-9), "véc-tơ" (VP-RL-8). **KN:** bỏ hết; "Trong thực hành" một lần ở §4 và một lần ở §6.
 16. **Tài liệu tham khảo không có tệp.** Puterman (1994) §6.1, Bertsekas (2019), "Intro to Probability" của deck nguồn. **KN:** bỏ khỏi Bài 03; dùng Szepesvári (2010), Bertsekas (2020), MMDS (có tệp, báo cáo nguồn mục 3).
-17. **Mạch 6 có trang "Bài tập: …".** Mạch 6 là vòng cải tiến rút gọn. **KN:** coi là mạch thuật toán theo luật cố định (câu hỏi nhanh và một trang "Bài tập: …" cuối mạch), dùng Bài tập 03.12; tổng vẫn 69 trang.
+17. **Mạch 6 có trang "Bài tập: …".** Mạch 6 là vòng cải tiến rút gọn. **KN:** coi là mạch thuật toán theo luật cố định (câu hỏi nhanh và một trang "Bài tập: …" cuối mạch), dùng Bài tập 03.12 (số sau G3: 03.8); tổng vẫn 69 trang.
 18. **Trang "Hội tụ: …" của một phương pháp trực tiếp.** **KN:** tiêu đề "Hội tụ: phép giải trực tiếp" (luật cố định gộp đánh giá vào trang "Hội tụ: …"); nội dung là dừng sau hữu hạn phép tính, chi phí, dữ liệu cần; không viết "hội tụ" như một phép lặp.
 19. **Ngân sách trang và từ.** Deck 69 trang; ghi chú phần chính ≈ 12 600, Đọc thêm ≈ 1 950. Rủi ro: mạch 6 (12 trang) và §6 vượt khi viết đủ chứng minh. **KN:** cắt theo thứ tự cuối mục 2 (trang) và cuối mục 4 (từ); không vượt 70 trang nếu không có lý do sư phạm ghi trong storyboard.
 

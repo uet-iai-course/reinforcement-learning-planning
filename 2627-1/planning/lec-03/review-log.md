@@ -2854,3 +2854,63 @@ Các số đều đúng. Kết luận: **chấp nhận**. Riêng `q-vs-v-bars` c
 - Trang 7-05: đổi câu dẫn theo mẫu của khoá, "Câu hỏi: trả lời và nêu kết quả đã dùng."
 
 **Chu kỳ 1 của deck xong** (14:05): commit deck v4, gồm v3 cộng 3 chỗ sửa theo kiểm trình duyệt và 4 mục nhẹ của lượt rà độ chính xác v3. Commit gồm cả các hình và các báo cáo chấm vòng 1–2. Chu kỳ 2 bắt đầu bằng vòng chấm 3 trên bản v4.
+
+| 14:05 | chấm deck vòng 3, mạch 1–7 (chu kỳ 2) | Claude CLI | opus | high | `nhan-xet-claude-mach*-vong3.md` |
+
+**Chấm deck vòng 3** (xong 14:35). Mạch 1–6 được 8,5–9,0, trừ mạch 4 được 8,0–8,5. Mạch 1–6 đứng điểm lần 1. Mạch 7 tăng lên 8,5–9,0, không đứng điểm.
+
+Đổi chiến lược: mỗi tiêu chí dưới 9 sửa đúng chỗ hổng trong phần kể lại của người chấm. Quyết định ghi trong `scratchpad/lec03/quyet-dinh-deck-v3.md`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 14:38 | người biên tập deck theo vòng 3 (tiếp tục) | general-purpose | opus | high | deck, storyboard |
+
+**Hình theo vòng chấm deck 3** (14:48): hình mới A14 và các hình sửa B29–B39. Điều phối viên xem ảnh tổng hợp 4 hình.
+- Số đều khớp: $v(\mathrm M)=2+1{,}5(\tfrac12+\tfrac14+\dots)=3{,}5$; các cột mất mát tách theo Mát/Nóng, tổng ≈ 2,09.
+- Màu cam #D35400 dùng cho chỗ còn hở, có chú giải trên hình. Màu này khác màu gạch #B15A2B của phần thưởng.
+- Kết luận: **chấp nhận**.
+
+**Deck v5, sửa theo vòng 3 với chiến lược mới** (bàn giao 14:55).
+- Mỗi tiêu chí dưới 9 được sửa đúng một chỗ hổng.
+- Mạch 4 gắn phần dư với sai số qua đồng nhất $v-r-\gamma Pv=A(v-v_\pi)$. Điều phối viên kiểm lại: đúng, vì $A=I-\gamma P$ và $Av_\pi=r$.
+- Thêm trang L03-3-09 "Ý tưởng chứng minh: chuỗi Neumann"; deck nay 70 trang.
+
+Kiểm máy, do điều phối viên chạy:
+- deck_lint: trung vị 30, chỉ còn mục NOTECOPY đã bác.
+- Trình duyệt: 70/70 trang ở cả hai cỡ, 0 lỗi, không tràn.
+
+Kết luận: **chấp nhận**.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 14:55 | chấm deck vòng 4, mạch 1–7 | Claude CLI | opus | high | `nhan-xet-claude-mach*-vong4.md` |
+| 14:55 | rà lại độ chính xác deck v5 (tiếp tục) | general-purpose | opus | high | `ra/deck-chinh-xac-v5.md` |
+
+**Rà độ chính xác deck v5** (bàn giao 14:57):
+- Mọi số đúng.
+- Còn 1 mục nhẹ: trang 3-07 thiếu "đường chéo khác 0".
+- Kết luận: **chấp nhận**. Mục này gộp vào lượt sửa sau vòng 4.
+
+**Chấm deck vòng 4** (xong 15:20):
+- Mạch 1, 2, 5: **đạt điều kiện dừng**, mọi tiêu chí 9,0.
+- Mạch 3, 4, 6, 7: 8,5–9,0, đứng điểm lần 2.
+
+Theo runbook: làm một lượt sửa gọn rồi dừng. Quyết định ghi trong `scratchpad/lec03/quyet-dinh-deck-v4.md`.
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 15:22 | người biên tập: lượt sửa gọn mạch 3, 4, 6, 7 (tiếp tục) | general-purpose | opus | high | deck, storyboard |
+| 15:23 | đồng bộ G6: exercises.md, outline §7, câu ở ghi chú Bài 02, tham chiếu 03.k ở Bài 04–11 | general-purpose | opus | high | các tệp tài liệu (không đụng deck) |
+
+**Rà độ chính xác deck v6** (bàn giao 15:36): 0 phát hiện. Kiểm lại ví dụ $K=3$ ở 3-09 (3,125 + ⅛·3 = 3,5, chặn 0,4375) và $u=(0{,}375;\,6{,}25)$ ở 6-06. Điều phối viên kiểm trình duyệt: 70/70 trang ở hai cỡ, 0 lỗi.
+
+**G5 xong.**
+- Mạch 1, 2, 5 đạt điều kiện dừng.
+- Mạch 3, 4, 6, 7 dừng sau hai lần đứng điểm và một lượt sửa gọn.
+
+**G6 xong.**
+- Tài liệu đã đồng bộ ở 9 commit, từ 503401d đến f473fa7.
+- Thẻ trang chỉ mục đổi tên thành "Phương trình Bellman".
+- Đề xuất cho tác giả ghi ở `de-xuat-tac-gia-2026-12-24.md`.
+
+**Bài 03 XONG.**

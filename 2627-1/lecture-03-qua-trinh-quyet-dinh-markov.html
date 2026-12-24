@@ -66,7 +66,7 @@
 <thead><tr><th>$\tB\gamma=\tfrac12$</th><th>$\tD v(\mathrm M)$</th><th>$\tD v(\mathrm N)$</th><th>Ở Bài 02</th></tr></thead>
 <tbody>
 <tr><td>$\tC{\pi_1}$</td><td>$3{,}5$</td><td>$2{,}5$</td><td>chuỗi hình học</td></tr>
-<tr><td>luôn nhanh</td><td>$-\tfrac23$</td><td>$-10$</td><td>liệt kê: hết lượt sau Nóng</td></tr>
+<tr><td>luôn nhanh</td><td>$-\tfrac23$</td><td>$-10$</td><td>liệt kê: Mát…Mát, Nóng, hết</td></tr>
 <tr class="fragment"><td>chọn đều</td><td><strong>?</strong></td><td><strong>?</strong></td><td>Nóng quay về Mát</td></tr>
 </tbody>
 </table>
@@ -104,7 +104,10 @@
 <section data-slide-id="L03-1-09" data-buoc="cau-hoi" class="compact">
 <h2>Câu hỏi: vì sao cách tính của Bài 02 không đủ</h2>
 <div class="box"><p><strong>Câu hỏi:</strong> Chọn đều, từ Mát: tính $\mathbb E[\tA{R_2}]$.</p></div>
-<img class="figure short fragment" data-fragment-index="1" src="img/lec-03/state-dist-steps.svg" width="1100" alt="Phân phối trạng thái theo bước, hai hàng thanh xếp chồng ở S0, S1, S2. Hàng π1: M 1; M ½, N ½; M ½, N ½; thưởng kỳ vọng dưới thanh 2; 1,5; 1,5. Hàng chọn đều: M 1; M ¾, N ¼; M ⅝, N ¼, Q ⅛; thưởng kỳ vọng 1,5; 0; −3/16. Giữa S0 và S1 của hàng chọn đều: chậm ½ về M, nhanh ½ chia đôi. Chú thích góc: chọn đều, một bước: Mát 1,5, Nóng −4,5."/>
+<figure class="trace-stack">
+<img class="figure short" src="img/lec-03/state-dist-steps-base.svg" width="1100" alt="Phân phối trạng thái theo bước, hai hàng thanh xếp chồng ở S0, S1, S2. Hàng π1: M 1; M ½, N ½; M ½, N ½; thưởng kỳ vọng dưới thanh 2; 1,5; 1,5, nhãn không đổi giữa hai số 1,5; v(M) = 2 + 1,5·(½ + ¼ + …) = 3,5. Hàng chọn đều: M 1; M ¾, N ¼; M ⅝, N ¼, Q ⅛; thưởng kỳ vọng 1,5 ở S0. Giữa S0 và S1 của hàng chọn đều: chậm ½ về M, nhanh ½ chia đôi; mũi tên Nóng về Mát. Chú thích: chọn đều, một bước: Mát 1,5, Nóng −4,5."/>
+<img class="figure short fragment" data-fragment-index="1" src="img/lec-03/state-dist-steps-l1.svg" width="1100" alt="Lớp 1: hàng thưởng kỳ vọng của chọn đều thêm 0 ở S1 và −3/16 ở S2, nhãn trôi với mũi tên đi xuống; v(M) = ?."/>
+</figure>
 <div class="grid2 fig-right fragment" data-fragment-index="1">
 <p><strong>Lời giải:</strong> $Y=S_1$:</p>
 <div>$$\mathbb E[\tA{R_2}]=\underbrace{\tfrac34}_{\Pr(S_1=\mathrm M)}\cdot\underbrace{\tA{1{,}5}}_{\mathbb E[R_2\mid S_1=\mathrm M]}+\underbrace{\tfrac14}_{\Pr(S_1=\mathrm N)}\cdot\underbrace{(\tA{-4{,}5})}_{\mathbb E[R_2\mid S_1=\mathrm N]}=0$$</div>
@@ -277,7 +280,7 @@
 <p><strong>Định nghĩa.</strong> Với $\mathcal S=\{s_1,\dots,s_n\}$ các trạng thái không kết thúc và chính sách $\tC\pi$:</p>
 <div>$$(P_\pi)_{ij}=\sum_a\underbrace{\tC{\pi(a\mid s_i)}}_{(1)}\,p(s_j\mid s_i,a),\qquad(\tA{r_\pi})_i=\sum_a\tC{\pi(a\mid s_i)}\,\tA{r(s_i,a)}$$</div>
 <p class="formula-legend"><span class="legend-item">(1) trung bình theo chính sách</span></p>
-<p class="fragment" data-fragment-index="1"><strong>Trực quan.</strong> $\tC\pi$ tất định: hàng $i$ là phân phối kế.</p>
+<p class="fragment" data-fragment-index="1"><strong>Trực quan.</strong> Hàng $i$: xác suất sang từng trạng thái kế sau một bước.</p>
 <p class="fragment" data-fragment-index="2"><strong>Ví dụ.</strong> Chọn đều ở Mát:</p>
 <div class="fragment" data-fragment-index="2">$$\tfrac12\underbrace{(1;\,0)}_{\mathrm{ch}}+\tfrac12\underbrace{(\tfrac12;\,\tfrac12)}_{\mathrm{nh}}=(\tfrac34;\,\tfrac14),\qquad\tfrac12\cdot\tA1+\tfrac12\cdot\tA2=\tA{1{,}5}$$</div>
 <aside class="notes"><p>Chính sách cố định, nên ta lấy trung bình theo hành động trước. $(P_\pi)_{ij}$ là xác suất chuyển từ $s_i$ sang $s_j$ trong một bước khi theo $\pi$; $(r_\pi)_i$ là phần thưởng kỳ vọng một bước từ $s_i$. Dãy trạng thái khi theo $\pi$ là chuỗi Markov cảm sinh (induced Markov chain); chuỗi này kèm phần thưởng là quá trình phần thưởng Markov (Markov reward process, MRP). Tổng hàng $i$ bằng 1 trừ xác suất kết thúc trong một bước từ $s_i$ (Định nghĩa 03.8). Ví dụ chọn đều lấy trung bình hàng của chậm, $(1;0)$, và hàng của nhanh, $(\tfrac12;\tfrac12)$, với trọng số $\tfrac12$; thưởng kỳ vọng là trung bình của 1 và 2.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Định nghĩa 03.8; bài giảng gốc của học phần, tr. 30, 34.</p></aside>
@@ -287,10 +290,10 @@
 <h2>Mệnh đề: dạng ma trận của phương trình Bellman kỳ vọng</h2>
 <p><strong>Mệnh đề.</strong> Giả thiết chung:</p>
 <div>$$\tD{v_\pi}=\underbrace{\tA{r_\pi}}_{(1)}+\underbrace{\tB\gamma P_\pi\tD{v_\pi}}_{(2)}\quad\Longleftrightarrow\quad(I-\tB\gamma P_\pi)\,\tD{v_\pi}=\tA{r_\pi}$$</div>
-<p class="formula-legend"><span class="legend-item">(1) thưởng một bước</span> · <span class="legend-item">(2) bước sau</span></p>
+<p class="formula-legend"><span class="legend-item">(1) thưởng một bước</span> · <span class="legend-item">(2) giá trị kế, chiết khấu</span></p>
 <div class="fragment">$$\tD{\begin{pmatrix}3{,}5\\2{,}5\end{pmatrix}}=\tA{\begin{pmatrix}2\\1\end{pmatrix}}+\tB{\tfrac12}\underbrace{\begin{pmatrix}\tfrac12&\tfrac12\\[2pt]\tfrac12&\tfrac12\end{pmatrix}\tD{\begin{pmatrix}3{,}5\\2{,}5\end{pmatrix}}}_{=\,(3;\,3)}$$</div>
 <p class="fragment"><strong>Trực quan.</strong> Mỗi hàng: Bellman tại một trạng thái.</p>
-<p class="fragment"><strong>Chứng minh.</strong> Gom theo trạng thái kế: hệ số của $\tD v(s_j)$ là $(P_\pi)_{ij}$; Quá nhiệt: không cột.</p>
+<p class="fragment"><strong>Chứng minh.</strong> Gom theo trạng thái kế: hệ số của $\tD v(s_j)$ là $(P_\pi)_{ij}$; $\tD v(\mathrm Q)=0$: không cột.</p>
 <aside class="notes"><p>Gom $n$ phương trình thành một phương trình vector; $v_\pi$ là vector cột theo thứ tự trạng thái. Chứng minh: viết phương trình Bellman tại $s_i$ với $r(s_i,a)$, đổi thứ tự hai tổng hữu hạn, các hệ số thành đúng $(r_\pi)_i$ và $(P_\pi)_{ij}$ (Mệnh đề 03.9). Trạng thái kết thúc vắng mặt vì giá trị bằng 0, nên Quá nhiệt không có cột. Ngoặc dưới là trung bình giá trị kế, $(3;3)$. Dòng thay số kiểm hàng Mát: $2+\tfrac12\cdot\tfrac12(3{,}5+2{,}5)=3{,}5$; hàng Nóng: $1+1{,}5=2{,}5$. Hệ có $n$ phương trình, $n$ ẩn; nó có đúng một nghiệm khi và chỉ khi $I-\gamma P_\pi$ khả nghịch.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Mệnh đề 03.9; bài giảng gốc của học phần, tr. 47.</p></aside>
 </section>
 
@@ -309,34 +312,42 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 <div>$$\begin{aligned}&\lVert x\rVert_\infty=\max_i\lvert x_i\rvert,\qquad\lVert P_\pi x\rVert_\infty\le\lVert x\rVert_\infty&&(1)\\&x=\tB\gamma P_\pi x\ \Rightarrow\ \lVert x\rVert_\infty\le\tB\gamma\lVert x\rVert_\infty\ \Rightarrow\ x=0&&(2)\end{aligned}$$</div>
 <div class="grid2">
 <div>
-<ol>
+<ul>
 <li>Trung bình: không tăng <strong>chuẩn cực đại</strong> (max norm).</li>
-<li>Chỉ có nghiệm 0: khả nghịch.</li>
+<li>Chỉ nghiệm 0: khả nghịch.</li>
 <li>$\tD{v_\pi}$ là nghiệm.</li>
-</ol>
+</ul>
 <div class="box fragment"><p><strong>Câu hỏi:</strong> Với $\tB\gamma=1$, dòng nào hỏng?</p></div>
-<p class="fragment"><strong>Lời giải:</strong> dòng (2).</p>
+<p class="fragment"><strong>Lời giải:</strong> dòng (2): còn $\lVert x\rVert_\infty\le\lVert x\rVert_\infty$.</p>
 </div>
 <img class="figure short-l" src="img/lec-03/contraction-bars-deck.svg" width="480" alt="Ba nhóm thanh M, N với x = (1; −0,6) và P π1: nhóm |x| cao 1 và 0,6; nhóm |Px| cao 0,2 và 0,2, ghi trung bình, trọng số không âm; nhóm |γPx| cao 0,1 và 0,1. Vạch đứt max ở mức 1 chạy qua cả ba nhóm; vạch đứt γ·max ở mức 0,5 trên nhóm thứ ba, mũi tên co γ."/>
 </div>
-<aside class="notes"><p>Chứng minh bằng chuẩn cực đại. Hình: nhân $P_{\pi_1}$ lấy trung bình nên không vượt vạch max; nhân thêm $\gamma$ thì xuống dưới vạch $\gamma\cdot$max. Dòng (1): phần tử của $P_\pi$ không âm và tổng hàng không quá 1, nên $\lvert(P_\pi x)_i\rvert\le\sum_j(P_\pi)_{ij}\lvert x_j\rvert\le\lVert x\rVert_\infty$. Dòng (2): nếu $x=\gamma P_\pi x$ thì $\lVert x\rVert_\infty\le\gamma\lVert x\rVert_\infty$, và $\gamma\lt 1$ buộc $x=0$; ma trận vuông chỉ có nghiệm tầm thường thì khả nghịch. Mục 3: theo mệnh đề dạng ma trận, $v_\pi$ là một nghiệm của $(I-\gamma P_\pi)v=r_\pi$. Chuỗi Neumann: tổng lồng cho $(I-\gamma P_\pi)S_K=I-\gamma^KP_\pi^K$, và $\gamma^KP_\pi^K\to0$. Lời giải: dòng (2); với $\gamma=1$, bất đẳng thức $\lVert x\rVert\le\lVert x\rVert$ không ép $x=0$; luôn chậm có $x=\mathbf 1$ thỏa $x=Px$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, chứng minh Định lý 03.10, câu tự kiểm tra 1 của §3.</p></aside>
+<aside class="notes"><p>Chứng minh bằng chuẩn cực đại. Hình: nhân $P_{\pi_1}$ lấy trung bình nên không vượt vạch max; nhân thêm $\gamma$ thì xuống dưới vạch $\gamma\cdot$max. Dòng (1): phần tử của $P_\pi$ không âm và tổng hàng không quá 1, nên $\lvert(P_\pi x)_i\rvert\le\sum_j(P_\pi)_{ij}\lvert x_j\rvert\le\lVert x\rVert_\infty$. Dòng (2): nếu $x=\gamma P_\pi x$ thì $\lVert x\rVert_\infty\le\gamma\lVert x\rVert_\infty$, và $\gamma\lt 1$ buộc $x=0$; ma trận vuông chỉ có nghiệm tầm thường thì khả nghịch. Theo mệnh đề dạng ma trận, $v_\pi$ là một nghiệm của $(I-\gamma P_\pi)v=r_\pi$. Lời giải: dòng (2); với $\gamma=1$, bất đẳng thức $\lVert x\rVert\le\lVert x\rVert$ không ép $x=0$; luôn chậm có $x=\mathbf 1$ thỏa $x=Px$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, chứng minh Định lý 03.10, câu tự kiểm tra 1 của §3.</p></aside>
 </section>
-
 <section data-slide-id="L03-3-07" data-buoc="vi-du" class="compact">
 <h2>Ví dụ: $\gamma=1$, luôn chậm suy biến</h2>
 <img class="figure short-m" src="img/lec-03/gamma1-two-policies-deck.svg" width="1100" alt="Hai đồ thị khi γ = 1. Trái, luôn chậm: Mát có vòng tự 1 · +1; Nóng có cạnh về Mát ½ · +1 và vòng tự ½ · +1; Quá nhiệt xám, không cạnh nào đi vào; nhãn không tới Q, vô nghiệm. Phải, luôn nhanh: Mát có vòng tự ½ · +2 và cạnh sang Nóng ½ · +2; Nóng có cạnh sang Quá nhiệt 1 · −10; nhãn mọi lượt tới Q, v = (−6; −10)."/>
 <div class="grid2">
 <div>
 <p>Luôn chậm: tổng hàng 1, $\mathbf 1=P\mathbf 1$: dòng (2) hỏng.</p>
-<div>$$\begin{gathered}I-P_{\pi_{\mathrm{ch}}}=\begin{pmatrix}0&0\\-\tfrac12&\tfrac12\end{pmatrix}\\(I-P_{\pi_{\mathrm{ch}}})\,\mathbf 1=\mathbf 0\end{gathered}$$</div>
+<div>$$\begin{gathered}I-P_{\pi_{\mathrm{ch}}}=\begin{pmatrix}0&0\\-\tfrac12&\tfrac12\end{pmatrix}\\(I-P_{\pi_{\mathrm{ch}}})\,\mathbf 1=\mathbf 0,\quad\mathbf 1=(1;1)\end{gathered}$$</div>
 <p class="fragment" data-fragment-index="1">$\tD v(\mathrm M)=\tA1+\tD v(\mathrm M)$: vô nghiệm.</p>
 </div>
 <div>
-<p class="fragment" data-fragment-index="2"><strong>Lưu ý:</strong> luôn nhanh: ma trận tam giác, đường chéo khác 0: đúng một nghiệm.</p>
+<p class="fragment" data-fragment-index="2"><strong>Lưu ý:</strong> luôn nhanh: ma trận tam giác, đường chéo khác 0: một nghiệm.</p>
 <div class="fragment" data-fragment-index="2">$$\begin{pmatrix}\tfrac12&-\tfrac12\\0&1\end{pmatrix}\tD v=\tA{\begin{pmatrix}2\\-10\end{pmatrix}}$$</div>
 </div>
 </div>
 <aside class="notes"><p>Ma trận của luôn chậm với $\gamma=1$ là $P=\begin{pmatrix}1&0\\\tfrac12&\tfrac12\end{pmatrix}$: Mát–chậm về Mát với xác suất 1; Nóng–chậm về Mát hay ở Nóng, mỗi nhánh $\tfrac12$; phần thưởng 1 ở cả hai. Vector toàn 1 bị đưa về 0, nên ma trận không khả nghịch; lượt không bao giờ kết thúc và lợi tức $1+1+\cdots$ không hữu hạn, Định nghĩa 02.14 không cho giá trị. Với luôn nhanh, $I-P$ có định thức $\tfrac12$; hàng Nóng cho $-10$, hàng Mát $\tfrac12v(\mathrm M)+5=2$, nên $v=(-6;-10)$, khớp $-6$ của Ví dụ 02.10, vì xe chắc chắn quá nhiệt. $\pi_1$ và $\pi_2$ cũng làm hệ suy biến khi $\gamma=1$, vì có vòng không tới Quá nhiệt (Ví dụ 03.5).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Ví dụ 03.5; Sutton và Barto (2018), §4.1.</p></aside>
+</section>
+<section data-slide-id="L03-3-09" data-buoc="y-tuong-chung-minh" class="compact">
+<h2>Ý tưởng chứng minh: chuỗi Neumann</h2>
+<div>$$\begin{aligned}&amp;(I-\tB\gamma P_\pi)\textstyle\sum_{k\lt K}(\tB\gamma P_\pi)^k=I-(\tB\gamma P_\pi)^K&amp;&amp;\text{(a)}\\&amp;\lVert(\tB\gamma P_\pi)^Kx\rVert_\infty\le\tB{\gamma^K}\lVert x\rVert_\infty\to0&amp;&amp;\text{(b)}\end{aligned}$$</div>
+<p class="formula-legend"><span class="legend-item">(a) tổng lồng (telescoping): số hạng giữa triệt tiêu</span> · <span class="legend-item">(b) lặp dòng (1)</span></p>
+<p class="fragment" data-fragment-index="1"><strong>Kết luận:</strong> $I-\tB\gamma P_\pi$ khả nghịch; $K\to\infty$ trong (a) cho ${(I-\tB\gamma P_\pi)^{-1}=\sum_{k\ge0}\tB{\gamma^k}P_\pi^k}$.</p>
+<p class="fragment" data-fragment-index="2"><strong>Ví dụ.</strong></p>
+<div class="fragment" data-fragment-index="2">$$\tC{\pi_1},\ \mathrm M,\ K=3:\quad\underbrace{2+0{,}75+0{,}375}_{3{,}125}+\underbrace{\bigl((\tB\gamma P)^3\tD{v_\pi}\bigr)(\mathrm M)}_{\tfrac18\cdot3\,=\,0{,}375\ \le\ \tfrac18\cdot3{,}5}=3{,}5$$</div>
+<aside class="notes"><p>Dấu bằng thứ hai của định lý nghiệm duy nhất. Nhân $(I-\gamma P_\pi)$ với tổng $K$ số hạng đầu, các số hạng giữa triệt tiêu từng cặp, chỉ còn $I-(\gamma P_\pi)^K$. Dòng (1) trong ý tưởng chứng minh nghiệm duy nhất nói nhân $P_\pi$ không làm tăng chuẩn cực đại; lặp $K$ lần và nhân $\gamma^K$ cho dòng (b), nên $(\gamma P_\pi)^K$ dần về 0 khi $\gamma\lt 1$. Vậy tổng riêng dần về nghịch đảo. Trên xe đua, số hạng $k$ là thưởng kỳ vọng ở bước $k$ nhân $\gamma^k$: $2$, rồi $\tfrac12\cdot1{,}5$, $\tfrac14\cdot1{,}5$, …; tổng $2+1{,}5=3{,}5$, đúng $v_{\pi_1}(\mathrm M)$. Với $K=3$: $P_{\pi_1}$ có hai hàng bằng nhau nên $P_{\pi_1}^3=P_{\pi_1}$, $(P_{\pi_1}v_{\pi_1})(\mathrm M)=\tfrac12\cdot3{,}5+\tfrac12\cdot2{,}5=3$, phần còn $\tfrac18\cdot3=0{,}375$, dưới chặn $\tfrac18\lVert v_{\pi_1}\rVert_\infty=0{,}4375$ của dòng (b). Với $\gamma=1$, dòng (b) không còn về 0: với luôn chậm, $P^K\mathbf 1=\mathbf 1$ với mọi $K$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, chứng minh Định lý 03.10.</p></aside>
 </section>
 
 <section data-slide-id="L03-3-08" data-buoc="cau-hoi">
@@ -364,7 +375,7 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 </section>
 
 <section data-slide-id="L03-4-01" data-buoc="y-tuong" data-thuat-toan="giai-he" class="compact">
-<h2>Ý tưởng: khử từng ẩn, một lần</h2>
+<h2>Ý tưởng: khử từng ẩn, hữu hạn bước</h2>
 <p>Chọn đều cần thủ tục cho hệ $n$ ẩn: <strong>khử Gauss</strong> (Gaussian elimination); thử trên $\tC{\pi_1}$, đáp số đã biết.</p>
 <div class="grid2 fig-right">
 <figure class="trace-stack">
@@ -376,7 +387,7 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 <thead><tr><th>việc</th><th>kết quả</th></tr></thead>
 <tbody>
 <tr class="trace-step"><td>lập hệ</td><td>$(I-\tB{\tfrac12}P_{\pi_1})\tD v=\tA{r_{\pi_1}}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="3"><td>kiểm</td><td class="trace-cell-changed">${-\tfrac14\cdot3{,}5+\tfrac34\cdot2{,}5=\tA1}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td>kiểm hàng Nóng</td><td class="trace-cell-changed">${-\tfrac14\cdot3{,}5+\tfrac34\cdot2{,}5=\tA1}$</td></tr>
 </tbody>
 </table>
 </div>
@@ -386,7 +397,7 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 <section data-slide-id="L03-4-02" data-buoc="thuat-toan" data-thuat-toan="giai-he" data-vai="chinh" class="listing compact">
 <h2>Thuật toán: ĐÁNH-GIÁ-GIẢI-HỆ và LẬP-HỆ</h2>
 <p><strong>Đầu vào:</strong> hàm động lực MDP hữu hạn, chính sách, chiết khấu dưới 1, dung sai $\eta$.</p>
-<p><strong>Đầu ra:</strong> $\tD v$; $\tD q$: được hay mất khi đổi hành động đầu.</p>
+<p><strong>Đầu ra:</strong> $\tD v$; $\tD q$: giá trị khi ấn định hành động đầu.</p>
 <div class="algo-listing-cols">
 <pre class="algo-listing"><code class="hljs nohighlight" data-noescape data-trim>
 <span class="algo-name">ĐÁNH-GIÁ-GIẢI-HỆ</span>(p, π, γ, η)
@@ -427,8 +438,8 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 	trả v  <span class="algo-comment">▷ không tính A⁻¹</span>
 
 <span class="algo-name">KIỂM-PHẦN-DƯ</span>(P, r, γ, v, η)
-	e ← ‖v − r − γPv‖∞  <span class="algo-comment">▷ chuẩn cực đại</span>
-	nếu e &gt; η·max(1, ‖r‖∞):  <span class="algo-comment">▷ ngưỡng tương đối</span>
+	e ← ‖v − r − γPv‖∞  <span class="algo-comment">▷</span> = ‖A(v − v<sub>π</sub>)‖∞<span class="algo-comment">, vì Av<sub>π</sub> = r</span>
+	nếu e &gt; η·max(1, ‖r‖∞):  <span class="algo-comment">▷ làm tròn theo cỡ số</span>
 		báo sai số làm tròn lớn
 </code></pre>
 <pre class="algo-listing"><code class="hljs nohighlight" data-noescape data-trim>
@@ -469,16 +480,16 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 <thead><tr><th>hàm</th><th>phép tính</th><th>kết quả</th></tr></thead>
 <tbody>
 <tr class="trace-step fragment"><td rowspan="4">GIẢI-TUYẾN-TÍNH</td><td>$A=I-\tB{\tfrac12}P$</td><td>$\begin{pmatrix}\tfrac34&amp;-\tfrac14\\0&amp;1\end{pmatrix}$</td></tr>
-<tr class="trace-step fragment"><td>hàng Nóng một ẩn: không khử</td><td>$\tD v(\mathrm N)=\tA{-10}$</td></tr>
+<tr class="trace-step fragment"><td>hàng Nóng: cột Mát đã 0</td><td>$\tD v(\mathrm N)=\tA{-10}$</td></tr>
 <tr class="trace-step fragment"><td>hàng Mát, thế $\tD v(\mathrm N)$</td><td>$\tfrac34\tD v(\mathrm M)-\tfrac14(-10)=\tA2$</td></tr>
-<tr class="trace-step fragment"><td>chuyển vế, chia cho $\tfrac34$</td><td class="trace-cell-changed">$\tD v(\mathrm M)=-\tfrac23$</td></tr>
+<tr class="trace-step fragment"><td>chia cho $\tfrac34$</td><td class="trace-cell-changed">$\tD v(\mathrm M)=-\tfrac23$</td></tr>
 <tr class="trace-step fragment"><td rowspan="3">KIỂM-PHẦN-DƯ</td><td>số làm tròn $\tD v(\mathrm M)\approx-0{,}667$, hàng Mát:<br>${-0{,}667-\tA2-\tB{\tfrac12}\bigl(\tfrac12(-0{,}667)+\tfrac12(-10)\bigr)}$</td><td>$-0{,}00025$</td></tr>
 <tr class="trace-step fragment"><td>hàng Nóng: $-10-(\tA{-10})-0$</td><td>$0$</td></tr>
-<tr class="trace-step fragment"><td>${e=\max(\lvert-0{,}00025\rvert,\,0)}$; ngưỡng<br>${\eta\max(1,\lVert\tA r\rVert_\infty)=10^{-3}\cdot10}$</td><td class="trace-cell-changed">${0{,}00025\le0{,}01}$: qua</td></tr>
+<tr class="trace-step fragment"><td>${e=\max(\lvert-0{,}00025\rvert,\,0)}$; <br>${\eta=10^{-3}}$ (ba chữ số): ngưỡng ${10^{-3}\cdot\max(1;10)}$</td><td class="trace-cell-changed">${0{,}00025\le0{,}01}$: qua</td></tr>
 </tbody>
 </table>
-<p class="fragment"><strong>Diễn giải:</strong> khớp Bài 02.</p>
-<aside class="notes"><p>Định thức của $A$ là $\tfrac34$, khác 0, như định lý nghiệm duy nhất báo trước. Hàng Nóng của $A$ là $(0,1)$: ma trận đã có dạng tam giác, nên phép khử không phải làm gì và hàng này cho ngay $v(\mathrm N)=-10$. Thế vào hàng Mát: $\tfrac34v(\mathrm M)+\tfrac52=2$, nên $\tfrac34v(\mathrm M)=-\tfrac12$ và $v(\mathrm M)=-\tfrac23$. Với số đúng $-\tfrac23$, phần dư hàng Mát bằng 0: tổng trong ngoặc là $-\tfrac{16}3$, nên $-\tfrac23-2+\tfrac83=0$. Máy tính chỉ lưu số làm tròn; với $-0{,}667$, phần dư hàng Mát là $-0{,}00025$, hàng Nóng là 0, nên chuẩn cực đại $e=0{,}00025$, dưới ngưỡng tương đối $\eta\max(1,\lVert r\rVert_\infty)$, ở đây $\lVert r\rVert_\infty=10$. Tính tay làm tròn ba chữ số nên dùng $\eta=10^{-3}$. Bài 02 có cùng giá trị bằng cách liệt kê số bước ở lại Mát (Ví dụ 02.10).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Ví dụ 03.7; Bài 02, Ví dụ 02.10.</p></aside>
+<p class="fragment"><strong>Trực quan.</strong> Phần dư $=A(\tD v-\tD{v_\pi})$: ${\tfrac34\cdot(-0{,}00033)=-0{,}00025}$.</p>
+<aside class="notes"><p>Định thức của $A$ là $\tfrac34$, khác 0, như định lý nghiệm duy nhất báo trước. Hàng Nóng của $A$ là $(0,1)$: ma trận đã có dạng tam giác, nên phép khử không phải làm gì và hàng này cho ngay $v(\mathrm N)=-10$. Thế vào hàng Mát: $\tfrac34v(\mathrm M)+\tfrac52=2$, nên $\tfrac34v(\mathrm M)=-\tfrac12$ và $v(\mathrm M)=-\tfrac23$. Với số đúng $-\tfrac23$, phần dư hàng Mát bằng 0: tổng trong ngoặc là $-\tfrac{16}3$, nên $-\tfrac23-2+\tfrac83=0$. Máy tính chỉ lưu số làm tròn; với $-0{,}667$, phần dư hàng Mát là $-0{,}00025$, hàng Nóng là 0, nên chuẩn cực đại $e=0{,}00025$, dưới ngưỡng tương đối $\eta\max(1,\lVert r\rVert_\infty)$, ở đây $\lVert r\rVert_\infty=10$. Tính tay làm tròn ba chữ số nên dùng $\eta=10^{-3}$. Vì $Av_\pi=r$, phần dư $v-r-\gamma Pv=Av-r$ bằng $A(v-v_\pi)$: sai số làm tròn $-0{,}00033$ của $v(\mathrm M)$ nhân với hàng Mát $(\tfrac34;-\tfrac14)$ của $A$ cho $-0{,}00025$. Phần dư bằng 0 chỉ khi $v=v_\pi$, vì $A$ khả nghịch. Bài 02 có cùng giá trị bằng cách liệt kê số bước ở lại Mát (Ví dụ 02.10).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Ví dụ 03.7; Bài 02, Ví dụ 02.10.</p></aside>
 </section>
 
 <section data-slide-id="L03-4-06" data-buoc="chay-tay" data-thuat-toan="giai-he" class="compact">
@@ -519,6 +530,7 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 <tr><td>Thời gian</td><td>$\sum_{k=1}^{n-1}2(n-k)^2\approx\tfrac23n^3$</td></tr>
 <tr><td>Bộ nhớ</td><td>$n^2$ số</td></tr>
 <tr><td>Sai số</td><td>chỉ làm tròn, nếu đúng $p$</td></tr>
+<tr><td>Lấy mẫu</td><td>không</td></tr>
 </tbody>
 </table>
 <img class="figure" src="img/lec-03/gauss-cost-staircase-deck.svg" width="520" alt="Lưới 5 × 5 với ba hình vuông lồng nhau ở góc dưới phải, cỡ 4², 3², 2², tô đậm dần; nhãn bước k: (n − k)² ô, mỗi ô: nhân, trừ. Bên phải hai thanh ngang: giải ⅔n³ ngắn, nghịch đảo 2n³ dài gấp ba."/>
@@ -534,12 +546,12 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 <div class="grid2">
 <div class="fragment" data-fragment-index="1">
 <p><strong>Lời giải:</strong> trọng số $\tC\pi\cdot p$:</p>
-<div>$$\begin{aligned}w&amp;=\tC{\tfrac12}\cdot\tfrac12,\ \tC{\tfrac12}\cdot\tfrac12,\ \tC{\tfrac12}\cdot1\Rightarrow(\tfrac14;\tfrac14)\\\tA{r_{\mathrm N}}&amp;=\tfrac14\cdot\tA1+\tfrac14\cdot\tA1+\tfrac12\cdot(\tA{-10})=\tA{-4{,}5}\end{aligned}$$</div>
+<div>$$\begin{aligned}w&amp;=\underbrace{\tC{\tfrac12}\cdot\tfrac12}_{\to\mathrm M},\ \underbrace{\tC{\tfrac12}\cdot\tfrac12}_{\to\mathrm N},\ \underbrace{\tC{\tfrac12}\cdot1}_{\to\mathrm Q}\Rightarrow(\tfrac14;\tfrac14)\\\tA{r_{\mathrm N}}&amp;=\tfrac14\cdot\tA1+\tfrac14\cdot\tA1+\tfrac12\cdot(\tA{-10})=\tA{-4{,}5}\end{aligned}$$</div>
 </div>
 <figure class="trace-stack fragment" data-fragment-index="2">
-<img class="figure short" src="img/lec-03/gauss-uniform-deck-base.svg" width="620" alt="Ma trận mở rộng của chọn đều với γ = 1/2, hàng M: 5/8, −1/8 | 1,5; hàng N: −1/8, 7/8 | −4,5."/>
-<img class="figure short fragment" data-fragment-index="3" src="img/lec-03/gauss-uniform-deck-l1.svg" width="620" alt="Lớp 1: mũi tên cong từ hàng M xuống hàng N ghi cộng 1/5 lần, dòng dưới: −1/8 + 1/5 · 5/8 = 0; ma trận sau khử, hàng N: 0, 17/20 | −4,2, ô 0 tô vàng."/>
-<img class="figure short fragment" data-fragment-index="4" src="img/lec-03/gauss-uniform-deck-l2.svg" width="620" alt="Lớp 2: v(N) = −84/17 ≈ −4,94; mũi tên thế ngược đi lên; v(M) = 24/17 ≈ 1,41."/>
+<img class="figure short-l" src="img/lec-03/gauss-uniform-deck-base.svg" width="620" alt="Ma trận mở rộng của chọn đều với γ = 1/2, hàng M: 5/8, −1/8 | 1,5; hàng N: −1/8, 7/8 | −4,5."/>
+<img class="figure short-l fragment" data-fragment-index="3" src="img/lec-03/gauss-uniform-deck-l1.svg" width="620" alt="Lớp 1: mũi tên cong từ hàng M xuống hàng N ghi cộng 1/5 lần, dòng dưới: −1/8 + 1/5 · 5/8 = 0; ma trận sau khử, hàng N: 0, 17/20 | −4,2, ô 0 tô vàng."/>
+<img class="figure short-l fragment" data-fragment-index="4" src="img/lec-03/gauss-uniform-deck-l2.svg" width="620" alt="Lớp 2: v(N) = −84/17 ≈ −4,94; mũi tên thế ngược đi lên; v(M) = 24/17 ≈ 1,41."/>
 </figure>
 </div>
 <p class="fragment" data-fragment-index="5">Ô "?": $\tD{v_{\pi_{\mathrm{deu}}}}\approx(1{,}41;\,-4{,}94)$.</p>
@@ -560,7 +572,6 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 <figcaption class="source-note">Theo Sutton và Barto (2018), Hình 3.2.</figcaption>
 </figure>
 </div>
-<p>Chưa biết chính sách nào tốt hơn.</p>
 <aside class="notes"><p>Dữ kiện theo Sutton và Barto, Ví dụ 3.5: hành động đưa ra ngoài lưới giữ nguyên ô, thưởng $-1$; từ A mọi hành động sang A′, thưởng $+10$; từ B sang B′, thưởng $+5$; mọi chuyển khác thưởng 0. Ô giữa không chạm biên và không phải A, B, nên mọi phần thưởng bằng 0 và phương trình chỉ còn $\gamma$ nhân trung bình của bốn giá trị kề. Lời giải ở Bài tập 03.11 trong tệp bài tập; với $n=25$, ĐÁNH-GIÁ-GIẢI-HỆ cho toàn bộ hình phải. Thuật toán đánh giá từng chính sách, chưa so sánh được hai chính sách.</p><p class="note-source"><strong>Nguồn:</strong> Sutton và Barto (2018), Ví dụ 3.5, Hình 3.2, Bài tập 3.14; ghi chú bài giảng Bài 03, Bài tập 03.11.</p></aside>
 </section>
 </section>
@@ -626,7 +637,7 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 
 <section data-slide-id="L03-5-04" data-buoc="tinh-chat" class="compact">
 <h2>Định nghĩa: hàm giá trị tối ưu (optimal value function)</h2>
-<p><strong>Trực quan.</strong> $\tB\gamma=0$: trung bình không vượt lớn nhất; $\tD{q_\pi}=\tA r$.</p>
+<p><strong>Trực quan.</strong> $\tB\gamma=0$: trung bình không vượt cực đại; $\tD{q_\pi}=\tA r$.</p>
 <div>$$\begin{aligned}\tD{v_\pi}(s)&amp;=\textstyle\sum_a\tC{\pi(a\mid s)}\,\tA{r(s,a)}\le\max_a\tA{r(s,a)}\\\tD{v_\pi}(\mathrm M)&amp;=\tC{\pi(\mathrm{ch}\mid\mathrm M)}\cdot\tA1+\tC{\pi(\mathrm{nh}\mid\mathrm M)}\cdot\tA2\le\tA2\end{aligned}$$</div>
 <div class="fragment" data-fragment-index="1">
 <p><strong>Định nghĩa.</strong> $\Pi$: mọi chính sách, kể cả ngẫu nhiên:</p>
@@ -653,8 +664,8 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 <img class="figure fragment" data-fragment-index="1" src="img/lec-03/value-plane-gamma0-l1.svg" width="900" alt="Lớp 1: vạch dọc đứt tại v(M) = 2 ghi cao nhất ở Mát; vạch ngang đứt tại v(N) = 1 ghi cao nhất ở Nóng; hai vạch gặp nhau ở ngôi sao rỗng ghi v*."/>
 <img class="figure fragment" data-fragment-index="2" src="img/lec-03/value-plane-gamma0-l2.svg" width="900" alt="Lớp 2: mũi tên ngang từ π ch tới ngôi sao, nhãn Mát sang nhanh; mũi tên dọc từ π nh tới ngôi sao, nhãn Nóng sang chậm; π1 tô đặc trùng ngôi sao."/>
 </figure>
-<p class="fragment" data-fragment-index="3"><strong>Định nghĩa.</strong> $\tC{\pi_*}$ <strong>tối ưu</strong> nếu $\tD{v_{\pi_*}}=\tD{v_*}$ ở mọi trạng thái.</p>
-<p class="fragment" data-fragment-index="3"><strong>Lưu ý:</strong> $\tB\gamma\gt 0$: hành động tốt còn tùy trạng thái kế; $\tC{\pi_*}$ vẫn tồn tại (Szepesvári, 2010).</p>
+<p class="fragment" data-fragment-index="3"><strong>Định nghĩa.</strong> $\tC{\pi_*}$ <strong>tối ưu</strong> nếu tốt hơn hoặc bằng mọi chính sách: $\tD{v_{\pi_*}}=\tD{v_*}$.</p>
+<p class="fragment" data-fragment-index="3"><strong>Lưu ý:</strong> $\tB\gamma\gt 0$: hành động tốt còn tùy trạng thái kế; $\tC{\pi_*}$ tồn tại (Szepesvári, 2010).</p>
 <aside class="notes"><p>Có $v_*$, cần một chính sách đạt nó. Hình chữ nhật chứa mọi chính sách: mỗi tọa độ là trung bình theo $\pi$ của hai thưởng, nên nằm giữa hai thưởng đó. Ngôi sao ghép hai cực đại. Hai mũi tên cho thấy $\pi_1$ ghép hành động tốt nhất của từng trạng thái: từ luôn chậm đổi Mát sang nhanh, từ luôn nhanh đổi Nóng sang chậm. Định nghĩa không nói chính sách tối ưu tồn tại: cận trên có thể không đạt, và nếu đạt ở mỗi trạng thái thì có thể bởi những chính sách khác nhau. Khi $\gamma&gt;0$, giá trị ở Mát còn phụ thuộc hành động ở Nóng, nên ghép từng trạng thái cần lý do (Nhận xét 03.15). Với MDP hữu hạn và $\gamma\lt 1$, phương trình tối ưu có nghiệm, nên chính sách tối ưu tồn tại (Szepesvári, 2010).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Nhận xét 03.15.</p></aside>
 </section>
 
@@ -669,7 +680,7 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 </ol>
 <p class="fragment"><strong>Lời giải:</strong> C: mỗi bên hơn ở một trạng thái.</p>
 <div class="fragment">$$\tD{v_*}\ge\bigl(\max\{3,2\};\ \max\{0,2\}\bigr)=(3;\,2)$$</div>
-<p class="fragment">$\tB\gamma\gt 0$: "trung bình ≤ lớn nhất" cần cả giá trị kế.</p>
+<p class="fragment">$\tB\gamma\gt 0$: "trung bình ≤ cực đại" cần cả giá trị kế.</p>
 <aside class="notes"><p>Ở trạng thái thứ nhất $3\gt 2$, ở trạng thái thứ hai $0\lt 2$, nên hai chính sách không so sánh được. (A) chỉ so ở Mát, (B) so bằng tổng: cả hai cho thứ tự toàn phần nhưng phụ thuộc lựa chọn, như ở luôn chậm và luôn nhanh. Theo định nghĩa, $v_*\ge v_\pi$ và $v_*\ge v_{\pi'}$ ở từng trạng thái, nên $v_*\ge(3;2)$: giá trị tối ưu lấy cực đại từng trạng thái; chưa biết có chính sách nào đạt $(3;2)$ hay không. Cần một phương trình nhận ra chính sách tối ưu mà không liệt kê.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Định nghĩa 03.13, câu tự kiểm tra 1 của §5.</p></aside>
 </section>
 </section>
@@ -726,7 +737,7 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 
 <section data-slide-id="L03-6-04" data-buoc="tinh-chat">
 <h2>Định nghĩa: chính sách tham lam (greedy policy)</h2>
-<p><strong>Định nghĩa.</strong> <strong>Chính sách tham lam</strong> theo $\tD v$ chỉ chọn hành động trong</p>
+<p><strong>Định nghĩa.</strong> <strong>Chính sách tham lam</strong> theo $\tD v$ đặt xác suất chỉ lên các hành động trong</p>
 <div>$$\operatorname*{arg\,max}_{a}\ \sum_{s',r}p(s',r\mid s,a)\bigl[\tA r+\tB\gamma\,\tD v(s')\bigr]$$</div>
 <p class="fragment">Theo $\tD q$: chọn trong $\arg\max_a\tD q(s,a)$, không cần hàm động lực.</p>
 <p class="fragment"><strong>Ví dụ.</strong> Tham lam theo $\tD{v_{\pi_1}}$: nhanh ở Mát, chậm ở Nóng.</p>
@@ -748,27 +759,26 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 <p class="formula-legend"><span class="legend-item">(1) tham lam, nghiệm duy nhất</span> · <span class="legend-item">(2) trung bình ≤ cực đại</span> · <span class="legend-item">(3) phần dư hệ $\tC{\pi'}$</span> · <span class="legend-item">(4) Neumann</span></p>
 <div class="grid2 fragment" data-fragment-index="1">
 <div>
-<p>$\tC{\pi'}$ chọn đều; $u(\mathrm M)=3{,}5-3{,}125$:</p>
-<div>$$\begin{aligned}u&amp;=(0{,}375;\,6{,}25)\ge0\\\tD v-\tD{v_{\pi'}}&amp;\approx(2{,}09;\,7{,}44)\ge0\end{aligned}$$</div>
-<p class="fragment"><strong>Lưu ý:</strong> dòng (4) cần $P_{\pi'}^k\ge0$.</p>
+<p>$\tC{\pi'}$ chọn đều; $u$: cực đại trừ trung bình:</p>
+<div>$$\begin{aligned}u(\mathrm M)&amp;=3{,}5-\tfrac12(2{,}75+3{,}5)=0{,}375\\u(\mathrm N)&amp;=2{,}5-\tfrac12(2{,}5-10)=6{,}25\\\tD v-\tD{v_{\pi'}}&amp;\approx(2{,}09;\,7{,}44)\ge0\end{aligned}$$</div>
 </div>
 <img class="figure short" src="img/lec-03/loss-per-step-deck.svg" width="520" alt="Thua từng bước của chọn đều ở Mát: các cột theo k = 0, 1, 2, 3, 4 cao 0,375; 0,92; 0,45; 0,20; 0,08, mỗi cột không âm; ngoặc ôm mọi cột ghi v − v π′ ≈ 2,09."/>
 </div>
-<aside class="notes"><p>Dòng (1): chính sách tham lam chỉ chọn hành động đạt cực đại, nên $r_\pi+\gamma P_\pi v=v$; theo định lý nghiệm duy nhất, $v=v_\pi$. Dòng (2): với $\pi'$ bất kỳ, trung bình theo $\pi'$ không vượt cực đại; ở Mát, chọn đều cho $3{,}125$, không vượt $3{,}5$. Với chọn đều, $u$ ở Mát là $3{,}5-3{,}125=0{,}375$, ở Nóng là $2{,}5-\tfrac12(2{,}5-10)=6{,}25$; hình cộng dồn $\gamma^k(P^ku)(\mathrm M)$ thành $2{,}09$, khớp $3{,}5-1{,}41$. Dòng (3): trừ phương trình Bellman của $\pi'$, tức $v_{\pi'}=r_{\pi'}+\gamma P_{\pi'}v_{\pi'}$; $u$ là phần dư của $v$ trong hệ của $\pi'$. Dòng (4): nghịch đảo của $I-\gamma P_{\pi'}$ là chuỗi Neumann, mọi số hạng không âm, nhân với $u\ge0$ cho vector không âm. Dòng lưu ý: với ma trận $A=\begin{pmatrix}1&amp;2\\0&amp;1\end{pmatrix}$ và $d=(-1;1)$, $Ad=(1;1)\ge0$ nhưng $d$ có phần tử âm; vì vậy dòng (4) cần nghịch đảo không âm, không chỉ $Ad\ge0$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, chứng minh Định lý 03.17, câu tự kiểm tra 1 của §6.</p></aside>
+<aside class="notes"><p>Dòng (1): chính sách tham lam chỉ chọn hành động đạt cực đại, nên $r_\pi+\gamma P_\pi v=v$; theo định lý nghiệm duy nhất, $v=v_\pi$. Dòng (2): với $\pi'$ bất kỳ, trung bình theo $\pi'$ không vượt cực đại; ở Mát, chọn đều cho $3{,}125$, không vượt $3{,}5$. Với chọn đều, $u$ ở Mát là $3{,}5-3{,}125=0{,}375$, ở Nóng là $2{,}5-\tfrac12(2{,}5-10)=6{,}25$; hình cộng dồn $\gamma^k(P^ku)(\mathrm M)$ thành $2{,}09$, khớp $3{,}5-1{,}41$. Dòng (3): trừ phương trình Bellman của $\pi'$, tức $v_{\pi'}=r_{\pi'}+\gamma P_{\pi'}v_{\pi'}$; $u$ là phần dư của $v$ trong hệ của $\pi'$. Dòng (4): nghịch đảo của $I-\gamma P_{\pi'}$ là chuỗi Neumann, mọi số hạng không âm, nhân với $u\ge0$ cho vector không âm. Dòng lưu ý: với ma trận $A=\begin{pmatrix}1&amp;2\\0&amp;1\end{pmatrix}$ và $d=(-1;1)$, $Ad=(1;1)\ge0$ nhưng $d$ có phần tử âm; vì vậy dòng (4) cần nghịch đảo không âm, không chỉ $Ad\ge0$.</p><p>Dòng (4) cần mọi phần tử của $P_{\pi'}^k$ không âm.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, chứng minh Định lý 03.17, câu tự kiểm tra 1 của §6.</p></aside>
 </section>
 
 <section data-slide-id="L03-6-07" data-buoc="tinh-chat" class="compact">
-<h2>Hệ quả: phương trình Bellman tối ưu cho $q_*$</h2>
+<h2>Hệ quả: phương trình Bellman tối ưu cho $q_*$, chọn hành động không cần $p$</h2>
 <p><strong>Hệ quả.</strong> Giả thiết chung; nghiệm tồn tại, theo (c) là $\tD{v_*}$:</p>
 <div>$$\tD{q_*}(s,a)=\sum_{s',r}p(s',r\mid s,a)\bigl[\tA r+\tB\gamma\,\tD{v_*}(s')\bigr],\qquad\tD{v_*}(s)=\max_a\tD{q_*}(s,a)$$</div>
 <div class="fragment" data-fragment-index="1">$$\tD{q_*}(s,a)=\sum_{s',r}p(s',r\mid s,a)\Bigl[\tA r+\tB\gamma\max_{a'}\tD{q_*}(s',a')\Bigr]$$</div>
 <p><strong>Ý tưởng chứng minh.</strong> Dòng đầu: bước sau không vượt $\tD{v_*}$, mà tham lam theo $\tD{v_*}$ đạt đúng.</p>
-<p class="fragment" data-fragment-index="1">Thế vế phải vào dòng đầu.</p>
+<p class="fragment" data-fragment-index="1">Thế $\tD{v_*}(s')=\max_{a'}\tD{q_*}(s',a')$ vào dòng đầu.</p>
 <aside class="notes"><p>Cực đại trong ngoặc bằng 0 khi $s'$ kết thúc. Chứng minh: gọi $\pi$ là chính sách tham lam theo $v_*$; với mọi $\pi'$, hệ thức $q$ theo $v$ cho $q_{\pi'}\le q_\pi$ vì $v_{\pi'}\le v_*=v_\pi$, nên $q_*=q_\pi$; thế vào phương trình tối ưu được $v_*=\max_aq_*$. Mỗi số $q_*(s,a)$ đã gói phép nhìn trước một bước mà chính sách tham lam theo $v_*$ phải làm với $p$; có $q_*$ thì chỉ cần so các số ở trạng thái hiện tại (Hệ quả 03.18).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Hệ quả 03.18; Sutton và Barto (2018), (3.20), tr. 65.</p></aside>
 </section>
 
-<section data-slide-id="L03-6-08" data-buoc="vi-du">
-<h2>Ví dụ: chứng nhận $\pi_1$ trên xe đua, đọc chính sách từ $q_*$</h2>
+<section data-slide-id="L03-6-08" data-buoc="vi-du" class="compact">
+<h2>Ví dụ: chứng nhận $\pi_1$, đọc chính sách từ $q_*$</h2>
 <p><strong>Kết luận:</strong> $\tC{\pi_1}$ tham lam theo ứng viên thỏa phương trình: tối ưu.</p>
 <div class="grid2">
 <div>
@@ -779,10 +789,11 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 <tr><td>Nóng</td><td class="trace-cell-changed">$\mathbf{2{,}5}$</td><td>$-10$</td></tr>
 </tbody>
 </table>
-<p>Bảng: $\tD{q_{\pi_1}}$; ô lớn nhất mỗi hàng cho $\tC{\pi_1}$.</p>
+<p><strong>Diễn giải:</strong> $\tD{v_*}=\tD{v_{\pi_1}}$ nên $\tD{q_*}=\tD{q_{\pi_1}}$; ô lớn nhất mỗi hàng cho $\tC{\pi_1}$.</p>
 </div>
 <img class="figure" src="img/lec-03/policy-square-certified.svg" width="530" alt="Cùng hình vuông chính sách của xe đua, trục ngang π(nh | M), trục dọc π(nh | N), mỗi trục từ 0 tới 1; cả hình vuông tô nhạt một màu, ghi mọi điểm ≤ π1. Góc dưới phải đánh dấu sao: π1, (3,5; 2,5). Ba góc kia giữ giá trị như trước: luôn chậm (2; 2), π2 (2; −10), luôn nhanh (−2/3; −10). Tâm là chính sách chọn đều, ghi ≈ (1,41; −4,94); mũi tên từ tâm tới ngôi sao ghi ≤ π1. γ = 1/2."/>
 </div>
+<div class="fragment">$$\tD{q_*}(\mathrm M,\mathrm{nh})=\tA2+\tB{\tfrac12}\bigl(\tfrac12\max\{2{,}75;3{,}5\}+\tfrac12\max\{2{,}5;-10\}\bigr)=3{,}5$$</div>
 <aside class="notes"><p>Theo định lý chứng nhận, $\pi_1$ tối ưu trên mọi chính sách trên trạng thái, kể cả mọi điểm của hình vuông; theo hệ quả, $q_*$ là cột giá trị của bảng ví dụ trước, trùng $q_{\pi_1}$. Đọc chính sách: ở mỗi hàng chọn ô lớn nhất, không cần $p$. Hiệu ở Mát là $0{,}75$, ở Nóng là $12{,}5$. Với $\gamma=0{,}9$, cùng chính sách cho $v_*=(15{,}5;14{,}5)$, và bốn ô là $14{,}95$; $15{,}5$; $14{,}5$; $-10$, cực đại vẫn ở nhanh tại Mát, chậm tại Nóng; Bài tập 03.6 chứng minh điều này với mọi $\gamma\lt 1$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Ví dụ 03.10, Bài tập 03.6.</p></aside>
 </section>
 
@@ -804,7 +815,7 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 
 <section data-slide-id="L03-6-10" data-buoc="cau-hoi">
 <h2>Câu hỏi: chi phí mỗi bước đổi chính sách tối ưu</h2>
-<p>Mỗi thưởng trừ $13$; $\tD v$ của luôn nhanh (ĐÁNH-GIÁ-GIẢI-HỆ): $(-\tfrac{67}3;\,-23)$.</p>
+<p>Mỗi thưởng trừ $13$; $\tD v$ của luôn nhanh: $(-\tfrac{67}3;\,-23)$.</p>
 <div class="box"><p><strong>Câu hỏi:</strong> Ở Nóng, hành động nào đạt cực đại?</p></div>
 <div class="grid2 fragment">
 <table class="calc">
@@ -815,7 +826,7 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 </tbody>
 </table>
 <p><strong>Lời giải:</strong> nhanh: luôn nhanh tối ưu.</p>
-<p class="fragment"><strong>Diễn giải:</strong> luôn chậm chỉ được $-24$.</p>
+<p class="fragment"><strong>Diễn giải:</strong> Quá nhiệt cắt phạt; luôn chậm: ${-12/(1-\tfrac12)=-24}$.</p>
 </div>
 <aside class="notes"><p>Với chi phí 13 trừ vào mọi phần thưởng, bốn phần thưởng thành $-12$, $-11$, $-12$, $-23$. Ứng viên là giá trị của luôn nhanh với các phần thưởng đó. Ở Nóng, lái chậm nhận $-12$ rồi tiếp tục chạy, mỗi bước tốn thêm; lái nhanh nhận $-23$ một lần rồi kết thúc. Ứng viên: hàng Nóng cho $-23$, hàng Mát $\tfrac34v(\mathrm M)=-11-\tfrac{23}4$, nên $v(\mathrm M)=-\tfrac{67}3$. Ở Nóng, $q(\mathrm N,\mathrm{ch})=-12+\tfrac12\cdot\tfrac12(-\tfrac{67}3-23)=-\tfrac{70}3$, nhỏ hơn $-23$, nên nhanh tốt hơn. Luôn chậm nhận $-12$ mỗi bước, mãi mãi, giá trị $-12/(1-\tfrac12)=-24$: kết thúc sớm đỡ tốn hơn. Ở Mát, nhanh cũng đạt cực đại, nên chính sách tối ưu là luôn nhanh. Hiểu nhầm thường gặp: coi quá nhiệt luôn là kết cục tệ nhất; Ví dụ 02.12 đã cho thấy ngược lại khi chi phí vượt $12{,}5$ (Bài tập 03.5).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Bài tập 03.5; Bài 02, Ví dụ 02.12.</p></aside>
 </section>
@@ -861,7 +872,7 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 </table>
 <div>
 <p class="fragment" data-fragment-index="5"><strong>Kết luận:</strong> tối ưu đổi tại $\tB\gamma=\tfrac12$.</p>
-<p class="fragment" data-fragment-index="6"><strong>Diễn giải:</strong> hiệu không chứa $\tD v(\mathrm G)$: mọi $\tD v$ thỏa phương trình ở Tr, Ph cùng tham lam.</p>
+<p class="fragment" data-fragment-index="6"><strong>Diễn giải:</strong> tham lam ở gốc theo dấu ${\tA1-\tA2\tB\gamma}$; chứng nhận phủ chính sách trộn.</p>
 </div>
 </div>
 
@@ -914,7 +925,7 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 <tr class="fragment" data-fragment-index="1"><td>① Bài toán</td><td>$\Pi$: dừng, kể cả ngẫu nhiên</td><td>${\tD{v_\pi}(s)=\mathbb E_{\tC\pi}[G_0\mid S_0=s]}$</td></tr>
 <tr class="fragment" data-fragment-index="2"><td>② Bellman kỳ vọng</td><td>hữu hạn, Markov, dừng, $\tB\gamma\lt 1$</td><td>$\tD{v_\pi}=\tA{r_\pi}+\tB\gamma P_\pi\tD{v_\pi}$</td></tr>
 <tr class="fragment" data-fragment-index="3"><td>③ Nghiệm duy nhất</td><td>hữu hạn, $\tB\gamma\lt 1$</td><td>${\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\sum_{k\ge0}\tB{\gamma^k}P_\pi^k\tA{r_\pi}}$</td></tr>
-<tr class="fragment" data-fragment-index="4"><td>④ Thứ tự bộ phận, chứng nhận</td><td>hữu hạn, $\tB\gamma\lt 1$, $\tD v$ thỏa đúng; tồn tại: Szepesvári (2010)</td><td>${\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\tD{v_\pi}(s)}$<br>${\tD v(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[\tA r+\tB\gamma\tD v(s')]}$<br>${\forall s\Rightarrow\tD v=\tD{v_*}}$; tham lam theo $\tD v$ hay $\tD{q_*}$</td></tr>
+<tr class="fragment" data-fragment-index="4"><td>④ Thứ tự bộ phận, chứng nhận</td><td>hữu hạn, $\tB\gamma\lt 1$, $\tD v$ thỏa đúng; tồn tại: Szepesvári (2010)</td><td>${\tC\pi\ge\tC{\pi'}\Leftrightarrow\tD{v_\pi}\ge\tD{v_{\pi'}}\ \forall s;\ \ \tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\tD{v_\pi}(s)}$<br>${\tD v(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[\tA r+\tB\gamma\tD v(s')]}$<br>${\forall s\Rightarrow\tD v=\tD{v_*}=\max_a\tD{q_*}}$; $\tD{q_*}$: $a$ đầu ấn định</td></tr>
 </tbody>
 </table>
 <aside class="notes"><p>Mỗi hàng ứng với khối cùng số trên sơ đồ, và là một kết quả có tên trong ghi chú: định nghĩa $v_\pi$ của Bài 02 cho khối 1; Định lý 03.5; Định lý 03.10; Định nghĩa 03.13, 03.14 và Định lý 03.17 cho khối 4. Thứ tự là bộ phận: so từng trạng thái, nên có cặp không so được. $q_*$ là giá trị hành động tối ưu, $v_*(s)=\max_aq_*(s,a)$; đọc chính sách theo $q_*$ (chọn trong $\arg\max_aq_*$) không cần $p$. Cột giữa là giả thiết mà phản ví dụ cho thấy không bỏ được: chính sách đổi theo bước chẵn, lẻ làm hỏng chứng minh; luôn chậm với $\gamma=1$ làm hệ vô nghiệm; chứng nhận cần $v$ thỏa đúng và chuỗi Neumann, tức $\gamma\lt 1$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Định lý 03.5, 03.10, 03.17, Định nghĩa 03.13, 03.14; Bài 02.</p></aside>
@@ -926,8 +937,8 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 <thead><tr><th>Phương pháp</th><th>Quy tắc</th><th>Dữ liệu</th><th>Bảo đảm</th><th>Giới hạn</th></tr></thead>
 <tbody>
 <tr class="fragment"><td>① Cách của Bài 02</td><td>cộng chuỗi</td><td>$p$, $\tC\pi$, $\tB\gamma$</td><td>khi thưởng kỳ vọng không đổi từ bước 1</td><td>chọn đều: ?</td></tr>
-<tr class="fragment"><td>③ Giải hệ</td><td>khử Gauss ${(I-\tB\gamma P_\pi)\tD v=\tA{r_\pi}}$, kiểm dư</td><td>$p$, $\tC\pi$, $\tB\gamma$</td><td>đúng $\tD{v_\pi}$ mọi $\tC\pi$, khi $\tB\gamma\lt 1$</td><td>$n^3$; vô số chính sách</td></tr>
-<tr class="fragment"><td>④ Chứng nhận</td><td>kiểm phương trình tối ưu</td><td>$p$, $\tB\gamma$, $\tD v$; hay $\tD q$</td><td>tham lam theo $\tD v$: tối ưu</td><td>chưa tìm được ứng viên</td></tr>
+<tr class="fragment"><td>③ Giải hệ</td><td>khử Gauss ${(I-\tB\gamma P_\pi)\tD v=\tA{r_\pi}}$, kiểm phần dư, tính $\tD{q_\pi}$</td><td>$p$, $\tC\pi$, $\tB\gamma$</td><td>$\tD{v_\pi}$ mọi $\tC\pi$, khi $\tB\gamma\lt 1$</td><td>$n^3$; vô số chính sách</td></tr>
+<tr class="fragment"><td>④ Chứng nhận</td><td>kiểm phương trình tối ưu</td><td>$p$, $\tB\gamma$, $\tD v$</td><td>tham lam theo $\tD v$ hay $\tD{q_*}$: tối ưu</td><td>chưa tìm được ứng viên</td></tr>
 </tbody>
 </table>
 <aside class="notes"><p>Ba cách tính giá trị, theo thứ tự xuất hiện trong bài, và giới hạn của mỗi cách; số ở cột đầu là khối của sơ đồ. Tham lam theo một ứng viên thỏa đúng phương trình tối ưu thì không kém mọi chính sách. Cách tính của Bài 02 cộng chuỗi hình học, chỉ đúng khi phần thưởng kỳ vọng không đổi theo bước, nên chọn đều không tính được. Giải hệ dùng cho mọi chính sách của MDP hữu hạn, nhưng mỗi lần chỉ đánh giá một chính sách và tốn cỡ $n^3$. Chứng nhận kiểm một nghiệm đề xuất của phương trình tối ưu; nó không cho cách tìm nghiệm khi số chính sách tất định $\lvert\mathcal A\rvert^n$ quá lớn để liệt kê.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Tóm tắt chương, Nhận xét 03.12, Nhận xét 03.19.</p></aside>
@@ -938,11 +949,11 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 <div class="box"><p><strong>Câu hỏi:</strong> trả lời và nêu kết quả đã dùng.</p></div>
 <ol>
 <li class="fragment">Bài tổng hợp, $\tB\gamma=\tfrac12$: hai hành động ở G bằng nhau; trộn có tối ưu?</li>
-<li class="fragment">Có bảng $\tD{q_*}$ xe đua, không hàm động lực: đọc được chính sách tối ưu?</li>
+<li class="fragment">Chỉ có $\tD{v_*}$, không hàm động lực: đọc được chính sách tối ưu? Còn $\tD{q_*}$?</li>
 <li class="fragment">Ứng viên làm tròn, phần dư khác 0: còn chứng nhận?</li>
-<li class="fragment">Luôn chậm, $\tB\gamma=1$: hệ còn đúng một nghiệm?</li>
+<li class="fragment">Chọn đều, $\tB\gamma=1$: hệ còn đúng một nghiệm?</li>
 </ol>
-<aside class="notes"><p>Câu 1: có. Ở $\gamma=\tfrac12$ hai hành động ở G cùng giá trị $\tfrac43$, cả hai thuộc $\arg\max_aq_*(\mathrm G,a)$; theo hệ quả về $q_*$, mọi chính sách chỉ chọn trong $\arg\max$, kể cả trộn, đều tối ưu. Câu 2: có bảng $q_*$ thì chọn ô lớn nhất mỗi hàng: nhanh ở Mát, chậm ở Nóng, không cần $p$. Chỉ có $v_*=(3{,}5;2{,}5)$ thì phải dùng $p$ để tính $q_*=\sum p\,[r+\gamma v_*]$ rồi mới lấy $\arg\max$. Câu 3: không trực tiếp; định lý cần $v$ thỏa đúng phương trình ở mọi trạng thái. Chính sách tham lam theo ứng viên làm tròn có thể vẫn là $\pi_1$, nhưng định lý không bảo đảm. Câu 4: không; tổng hàng của $P$ bằng 1 nên $(I-P)\mathbf 1=\mathbf 0$, và $v(\mathrm M)=1+v(\mathrm M)$ vô nghiệm; giả thiết $\gamma\lt 1$ hỏng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Ví dụ 03.5, Định lý 03.17, Hệ quả 03.18, Bài tập 03.14; câu hỏi ôn cuối chương.</p></aside>
+<aside class="notes"><p>Câu 1: có. Ở $\gamma=\tfrac12$ hai hành động ở G cùng giá trị $\tfrac43$, cả hai thuộc $\arg\max_aq_*(\mathrm G,a)$; theo hệ quả về $q_*$, mọi chính sách chỉ chọn trong $\arg\max$, kể cả trộn, đều tối ưu. Câu 2: chỉ có $v_*=(3{,}5;2{,}5)$ thì không: phải dùng $p$ để tính $q_*=\sum p\,[r+\gamma v_*]$ rồi lấy $\arg\max$. Có $q_*$ thì có: ô lớn nhất mỗi hàng, không cần $p$. Câu 3: không trực tiếp; định lý cần $v$ thỏa đúng phương trình ở mọi trạng thái. Chính sách tham lam theo ứng viên làm tròn có thể vẫn là $\pi_1$, nhưng định lý không bảo đảm. Câu 4: có. Hệ của chọn đều có hàng Mát $(\tfrac34;\tfrac14)$, hàng Nóng $(\tfrac14;\tfrac14)$; với $\gamma=1$, $\det(I-P)=\tfrac14\cdot\tfrac34-\tfrac14\cdot\tfrac14=\tfrac18\ne0$, nên hệ có đúng một nghiệm. Xe sớm muộn sang Quá nhiệt; $\gamma\lt 1$ đủ nhưng không cần. Luôn chậm thì không tới Quá nhiệt, hệ vô nghiệm.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, Ví dụ 03.5, Định lý 03.17, Hệ quả 03.18, Bài tập 03.14; câu hỏi ôn cuối chương.</p></aside>
 </section>
 
 <section data-slide-id="L03-7-06" data-buoc="tong-ket">
