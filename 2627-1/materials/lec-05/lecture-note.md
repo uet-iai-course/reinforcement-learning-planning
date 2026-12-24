@@ -24,7 +24,7 @@ Số hiệu `02.k`, `03.k`, `04.k` chỉ ghi chú Bài 02, Bài 03, Bài 04; `05
 - **Lợi tức chiết khấu** (Định nghĩa 02.9, Mệnh đề 02.10). Lợi tức từ thời điểm $t$ là tổng các phần thưởng về sau, phần thưởng ở chuyển thứ $m$ sau $t$ nhân với $\gamma^{m-1}$, và thỏa $G_t=R_{t+1}+\gamma G_{t+1}$; khi $\lvert R_{t+1}\rvert\le R_{\max}$ và $\gamma<1$ thì $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$.
 - **Hàm giá trị và tính Markov của lợi tức** (Định nghĩa 02.14, Bổ đề 03.2(b), (c)). Giá trị trạng thái là $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$. Khi biết toàn bộ lịch sử $H_t=(S_0,A_0,R_1,\ldots,S_t)$, kỳ vọng của lợi tức chỉ phụ thuộc trạng thái cuối của lịch sử: $\mathbb E_\pi[G_t\mid H_t]=v_\pi(S_t)$.
 - **Phương trình Bellman kỳ vọng** (Định lý 03.5). Với mọi trạng thái không kết thúc $s$, ta có $v_\pi(s)=\mathbb E_\pi[R_{t+1}+\gamma v_\pi(S_{t+1})\mid S_t=s]$, và giá trị của trạng thái kết thúc bằng $0$. Bài 03 phát biểu các kết quả này với $0\le\gamma<1$. Chúng ta dùng chúng cả với $\gamma=1$ khi từ mọi trạng thái không kết thúc lượt kết thúc hầu chắc chắn; khi đó lợi tức có mômen bậc hai hữu hạn (Bổ đề 05.5), và định nghĩa của $v_\pi$, tính Markov của lợi tức cùng phương trình Bellman kỳ vọng vẫn đúng (Bổ đề 03.2; Bertsekas và Tsitsiklis, 1996, chương 2).
-- **Đánh giá chính sách bằng quy hoạch động** (Mệnh đề 03.9; Định nghĩa 04.1, 04.3, 04.7; Mệnh đề 04.4; Định lý 04.5; Hệ quả 04.6). Toán tử Bellman đánh giá (còn gọi là toán tử Bellman kỳ vọng; Bellman operator) là $(T_\pi V)(s)=\mathbb E_\pi[R_{t+1}+\gamma V(S_{t+1})\mid S_t=s]$. Với ma trận chuyển $P_\pi$ và vectơ phần thưởng kỳ vọng $r_\pi$, phương trình Bellman có dạng $(I-\gamma P_\pi)v_\pi=r_\pi$. Khi $\gamma<1$, $T_\pi$ là ánh xạ co (contraction) hệ số $\gamma$ theo chuẩn vô cùng (còn gọi là chuẩn cực đại; sup norm) $\lVert\cdot\rVert_\infty$; một ánh xạ co trên $\mathbb R^n$ có đúng một điểm bất động (fixed point), và phép lặp từ mọi điểm đầu hội tụ về điểm đó. Phần dư Bellman (Bellman residual) của bảng $V$ là $\lVert T_\pi V-V\rVert_\infty$ (Định nghĩa 04.7); trong chương này, hiệu $(T_\pi V)(s)-V(s)$ được gọi là phần dư Bellman tại $s$.
+- **Đánh giá chính sách bằng quy hoạch động** (Mệnh đề 03.9; Định nghĩa 04.1, 04.2, 04.6; Mệnh đề 04.3; Định lý 04.4; Hệ quả 04.5). Toán tử Bellman đánh giá (còn gọi là toán tử Bellman kỳ vọng; Bellman operator) là $(T_\pi V)(s)=\mathbb E_\pi[R_{t+1}+\gamma V(S_{t+1})\mid S_t=s]$. Với ma trận chuyển $P_\pi$ và vectơ phần thưởng kỳ vọng $r_\pi$, phương trình Bellman có dạng $(I-\gamma P_\pi)v_\pi=r_\pi$. Khi $\gamma<1$, $T_\pi$ là ánh xạ co (contraction) hệ số $\gamma$ theo chuẩn vô cùng (còn gọi là chuẩn cực đại; sup norm) $\lVert\cdot\rVert_\infty$; một ánh xạ co trên $\mathbb R^n$ có đúng một điểm bất động (fixed point), và phép lặp từ mọi điểm đầu hội tụ về điểm đó. Phần dư Bellman (Bellman residual) của bảng $V$ là $\lVert T_\pi V-V\rVert_\infty$ (Định nghĩa 04.6); trong chương này, hiệu $(T_\pi V)(s)-V(s)$ được gọi là phần dư Bellman tại $s$.
 - **Công cụ xác suất** (học phần Xác suất thống kê). Luật kỳ vọng lặp (law of iterated expectations): $\mathbb E[\mathbb E[X\mid Z]]=\mathbb E[X]$. Luật phương sai toàn phần (law of total variance): $\operatorname{Var}(X)=\operatorname{Var}(\mathbb E[X\mid Z])+\mathbb E[\operatorname{Var}(X\mid Z)]$ khi $X$ có mômen bậc hai hữu hạn. Luật mạnh số lớn (strong law of large numbers): trung bình của $n$ biến độc lập cùng phân phối có kỳ vọng hữu hạn hội tụ hầu chắc chắn (almost surely) về kỳ vọng đó khi $n\to\infty$.
 
 ## Bảng ký hiệu
@@ -76,7 +76,7 @@ Giáo trình *Học máy thống kê* dùng bộ $\langle S,A,T,R,\gamma\rangle$
 
 ## 1. Bài toán dự đoán khi chưa biết mô hình
 
-Trong Bài 04, chúng ta đánh giá một chính sách cố định bằng quy hoạch động: lặp $V\leftarrow T_\pi V$ hoặc giải $(I-\gamma P_\pi)V=r_\pi$ (Hệ quả 04.6(b), (c)). Cả hai cách đều đọc mô hình $P_\pi$, $r_\pi$.
+Trong Bài 03 và Bài 04, chúng ta đánh giá một chính sách cố định khi biết mô hình: lặp $V\leftarrow T_\pi V$ hoặc giải $(I-\gamma P_\pi)V=r_\pi$ (Hệ quả 04.5, Định lý 03.10). Cả hai cách đều đọc mô hình $P_\pi$, $r_\pi$.
 
 Xét một tàu đổ bộ thu nhỏ trên dãy bốn ô $\mathrm L,\mathrm S,\mathrm X,\mathrm G$, xuất phát ở $\mathrm S$; chính sách luôn tiến về phía $\mathrm G$. Do nhiễu của động cơ, tàu tiến một ô với xác suất $0{,}8$ và bị đẩy lùi một ô với xác suất $0{,}2$. Vào $\mathrm L$ ("rơi") nhận $-1$, vào $\mathrm G$ ("nằm yên") nhận $+1$, mọi chuyển khác nhận $0$. Biết hai xác suất đó, phương trình Bellman kỳ vọng cho $v_\pi(\mathrm S)=11/21$ và $v_\pi(\mathrm X)=19/21$ (Ví dụ 05.14).
 
@@ -1348,7 +1348,7 @@ $$
 Đẳng thức thứ nhất dùng Định nghĩa 05.20. Đẳng thức thứ hai dùng Định nghĩa 04.1 của $T_\pi$ và tính Markov: phân phối của $(R_{t+1},S_{t+1})$ khi biết $S_t=s$ không phụ thuộc lịch sử, kể cả lịch sử đã tạo ra $V_t$. $\square$
 :::
 
-Như vậy, tính trung bình, TD(0) đi theo hướng của phép lặp $V\leftarrow T_\pi V$ (Hệ quả 04.6(b)), mỗi bước dùng một mẫu thay cho kỳ vọng; sai số TD có kỳ vọng $0$ ở mọi trạng thái khi và chỉ khi $V=v_\pi$.
+Như vậy, tính trung bình, TD(0) đi theo hướng của phép lặp $V\leftarrow T_\pi V$ (Hệ quả 04.5), mỗi bước dùng một mẫu thay cho kỳ vọng; sai số TD có kỳ vọng $0$ ở mọi trạng thái khi và chỉ khi $V=v_\pi$.
 
 Kết hợp với Mệnh đề 05.25, ta viết được kỳ vọng này theo sai số thật $v_\pi-V$. Với bảng $V=V_t$ cố định, $\mathbb E_\pi[\delta_t\mid S_t=s]=\mathbb E_\pi[Y_t\mid S_t=s]-V(s)$ bằng $v_\pi(s)+\operatorname{bias}(Y_t;s)-V(s)$, nên
 
@@ -1610,7 +1610,7 @@ Năm giả thiết sau của Định lý 05.30, khi bị bỏ, đều có phản
 - Bỏ "dữ liệu theo chính sách": nếu dữ liệu sinh theo một chính sách khác $\pi$, Mệnh đề 05.27 cho kỳ vọng theo chính sách sinh dữ liệu, và đích là giá trị của chính sách đó.
 - Bỏ tính Markov: trên ô gộp của Lunar Lander, TD(0) dạng bảng là một trường hợp của xấp xỉ hàm tuyến tính với đặc trưng là chỉ báo của ô; giới hạn của nó, nếu có, nói chung khác trung bình lợi tức theo ô (Tsitsiklis và Van Roy, 1997).
 
-So với Monte Carlo, kết luận giống nhau nhưng giả thiết bước học khác: Định lý 05.16, 05.17 được chứng minh cho $1/N(s)$, lịch tái tạo đúng trung bình mẫu; Định lý 05.30 cho TD(0) chấp nhận mọi lịch Robbins–Monro. Monte Carlo cần lượt kết thúc với mọi $\gamma$; TD(0) với $\gamma<1$ thì không. Giả thiết "mỗi trạng thái được cập nhật vô hạn lần" là điều kiện bao phủ của lịch bất đồng bộ trong Định lý 04.32, phát biểu cho $T_*$ nhưng dùng cùng lập luận cho $T_\pi$; Định lý 05.30 thêm điều kiện Robbins–Monro vì mỗi cập nhật dùng một mẫu thay cho kỳ vọng.
+So với Monte Carlo, kết luận giống nhau nhưng giả thiết bước học khác: Định lý 05.16, 05.17 được chứng minh cho $1/N(s)$, lịch tái tạo đúng trung bình mẫu; Định lý 05.30 cho TD(0) chấp nhận mọi lịch Robbins–Monro. Monte Carlo cần lượt kết thúc với mọi $\gamma$; TD(0) với $\gamma<1$ thì không. Giả thiết "mỗi trạng thái được cập nhật vô hạn lần" là điều kiện bao phủ của lịch bất đồng bộ trong Định lý 04.27, phát biểu cho cả $T_*$ và $T_\pi$; Định lý 05.30 thêm điều kiện Robbins–Monro vì mỗi cập nhật dùng một mẫu thay cho kỳ vọng.
 :::
 
 Các Định lý 05.16, 05.17 và 05.30 không cho biết phương pháp nào tới $v_\pi$ nhanh hơn; theo Sutton và Barto (2018, §6.2), câu hỏi này chưa có chứng minh toán học. Cũng theo Sutton và Barto, trên các bài toán ngẫu nhiên, thực nghiệm thường cho TD(0) hội tụ nhanh hơn Monte Carlo bước hằng, như ở dãy năm ô của Ví dụ 6.2 trong sách. Trên ô gộp không Markov của Tình huống 05.1, thứ tự ngược lại: TD(0) với $\alpha=0{,}5$ cho $J\approx2101$, còn Monte Carlo mọi lần ghé cho $J\approx1627$, với thước đo $J$ vốn nghiêng về Monte Carlo.
@@ -1743,7 +1743,7 @@ $$
 **Kiểm tra lại.** $V_2(\mathrm A)=\tfrac34(1-\tfrac78)=\tfrac3{32}$, khớp phép tính trực tiếp.
 :::
 
-Ở đây sai số tại $\mathrm A$ gấp $7=c/(1-c)$ lần thay đổi của lượt quét, với $c=7/8$ là hệ số thu hẹp sai số của mỗi lượt quét; chặn sai số theo phần dư Bellman (Hệ quả 04.8(b)) có cùng dạng, với $\gamma$ thay cho $c$.
+Ở đây sai số tại $\mathrm A$ gấp $7=c/(1-c)$ lần thay đổi của lượt quét, với $c=7/8$ là hệ số thu hẹp sai số của mỗi lượt quét; chặn sai số theo phần dư Bellman (Hệ quả 04.7(b)) có cùng dạng, với $\gamma$ thay cho $c$.
 
 ### 5.3 Hai nghiệm theo lô
 
@@ -1826,7 +1826,7 @@ $$
 
 Hệ số $c=\max_s[1-\beta_s(1-\gamma)]$ nhỏ hơn $1$, nên $\Phi$ là ánh xạ co theo chuẩn vô cùng.
 
-**Bước 3 (kết luận khi $\gamma<1$).** Theo Định lý 04.5, $\Phi$ có đúng một điểm bất động và $V_k=\Phi^kV_0$ hội tụ về điểm đó. Vì $\beta_s>0$, điểm bất động của $\Phi$ chính là nghiệm của $V=\hat TV$; điều này cho (a) và (b). $\square$
+**Bước 3 (kết luận khi $\gamma<1$).** Theo Định lý 04.4, $\Phi$ có đúng một điểm bất động và $V_k=\Phi^kV_0$ hội tụ về điểm đó. Vì $\beta_s>0$, điểm bất động của $\Phi$ chính là nghiệm của $V=\hat TV$; điều này cho (a) và (b). $\square$
 :::
 
 Khi $\gamma=1$, hệ số $c$ của Bước 2 bằng $1$ và lập luận co một lượt quét không dùng được. Giả thiết mọi lượt của $\mathcal D$ kết thúc thay cho $\gamma<1$: từ mỗi trạng thái của $\mathcal D$, các chuyển của một lượt chứa nó, sau khi bỏ các vòng lặp, dẫn tới trạng thái kết thúc trong không quá $\lvert\mathcal S_{\mathcal D}\rvert$ bước, nên $\Phi^{\lvert\mathcal S_{\mathcal D}\rvert}$ là ánh xạ co theo chuẩn vô cùng. Đây là cùng ý tưởng với chính sách kết thúc hầu chắc chắn trong Bertsekas và Tsitsiklis (1996, chương 2); Ví dụ 05.22 kiểm kết luận trên tám lượt $\mathrm A$, $\mathrm B$ với $\gamma=1$.
@@ -1846,7 +1846,7 @@ Mô hình trên hình là quá trình phần thưởng Markov thực nghiệm $(
 - Tám lượt không đủ để gọi một nghiệm là đúng hơn với mọi môi trường thật.
 :::
 
-Theo Mệnh đề 05.34, nghiệm TD theo lô giải cùng hệ $(I-\gamma P)V=r$ như đánh giá chính sách bằng quy hoạch động (Mệnh đề 03.9, Hệ quả 04.6(c)), với $(\hat P,\hat r)$ thay cho $(P_\pi,r_\pi)$. Dựng $\hat P$ cần bộ nhớ cỡ $\lvert\mathcal S_{\mathcal D}\rvert^2$, còn mỗi lượt quét chỉ cần bộ nhớ cỡ $\lvert\mathcal S_{\mathcal D}\rvert$ ngoài dữ liệu (Sutton và Barto, 2018, §6.3).
+Theo Mệnh đề 05.34, nghiệm TD theo lô giải cùng hệ $(I-\gamma P)V=r$ như đánh giá chính sách bằng quy hoạch động (Mệnh đề 03.9, Định lý 03.10), với $(\hat P,\hat r)$ thay cho $(P_\pi,r_\pi)$. Dựng $\hat P$ cần bộ nhớ cỡ $\lvert\mathcal S_{\mathcal D}\rvert^2$, còn mỗi lượt quét chỉ cần bộ nhớ cỡ $\lvert\mathcal S_{\mathcal D}\rvert$ ngoài dữ liệu (Sutton và Barto, 2018, §6.3).
 
 **Trong thực hành.** Notebook Lunar Lander chạy một biến thể của Thuật toán 05.32 với bước riêng $\alpha_s=1/N(s)$ cho mỗi ô, tức $\beta_s=1$ trong chứng minh Mệnh đề 05.34, và ngưỡng $\theta=10^{-4}$. Trên toàn bộ tập huấn luyện, kể cả các chuyển của $42$ lượt bị cắt ngắn (hợp lệ vì $\gamma<1$ và vì mọi ô là đích của một chuyển đều có chuyển rời nó trong dữ liệu), TD theo lô dừng sau $598$ lượt quét và khớp nghiệm của $(I-\gamma\hat P)V=\hat r$ giải trực tiếp; trên $1958$ lượt kết thúc thật, nó dừng sau $578$ lượt quét. Hai nghiệm theo lô đã khác nhau trên tám lượt $\mathrm A$, $\mathrm B$ (Ví dụ 05.22); trên ô gộp không Markov, hai giới hạn khi số lượt tăng nói chung cũng khác nhau (Nhận xét 05.31, Tình huống 05.1).
 
@@ -1951,7 +1951,7 @@ thay cho $11/21\approx0{,}524$. Độ chệch là $0{,}44-11/21=-0{,}16\cdot11/2
 <!-- note-topic-id: lec-05-topic-15 -->
 ## Tóm tắt chương
 
-Chúng ta xuất phát từ giới hạn của Bài 04: phép lặp $V\leftarrow T_\pi V$ (Hệ quả 04.6(b)) cần mô hình, còn tàu đổ bộ thu nhỏ chỉ cho hai lượt (Định nghĩa 05.1). Monte Carlo lấy trung bình lợi tức sau lần ghé (Định nghĩa 05.3, 05.6, 05.8); mỗi lợi tức có kỳ vọng $v_\pi(s)$ (Mệnh đề 05.7), và với bước $1/N(s)$ trung bình hội tụ về $v_\pi$ (Định lý 05.16, 05.17). TD(0) thay phần lợi tức chưa quan sát bằng giá trị ước lượng (Định nghĩa 05.20, Thuật toán 05.21), nên cập nhật sau mỗi chuyển. Mục tiêu TD chệch theo độ lệch của bảng (Mệnh đề 05.25), còn mục tiêu một bước lý tưởng có phương sai không lớn hơn lợi tức (Định lý 05.28). Với lịch Robbins–Monro theo trạng thái, TD(0) cũng hội tụ về $v_\pi$ (Định lý 05.30). Trên dữ liệu cố định, hai phương pháp cho hai nghiệm theo hai tiêu chuẩn (Mệnh đề 05.33, 05.34). Các bảo đảm hội tụ về $v_\pi$ cần trạng thái Markov và chính sách cố định; trên ô gộp của Lunar Lander, chúng không áp dụng nguyên văn (Tình huống 05.1).
+Chúng ta xuất phát từ giới hạn của Bài 04: phép lặp $V\leftarrow T_\pi V$ (Hệ quả 04.5) cần mô hình, còn tàu đổ bộ thu nhỏ chỉ cho hai lượt (Định nghĩa 05.1). Monte Carlo lấy trung bình lợi tức sau lần ghé (Định nghĩa 05.3, 05.6, 05.8); mỗi lợi tức có kỳ vọng $v_\pi(s)$ (Mệnh đề 05.7), và với bước $1/N(s)$ trung bình hội tụ về $v_\pi$ (Định lý 05.16, 05.17). TD(0) thay phần lợi tức chưa quan sát bằng giá trị ước lượng (Định nghĩa 05.20, Thuật toán 05.21), nên cập nhật sau mỗi chuyển. Mục tiêu TD chệch theo độ lệch của bảng (Mệnh đề 05.25), còn mục tiêu một bước lý tưởng có phương sai không lớn hơn lợi tức (Định lý 05.28). Với lịch Robbins–Monro theo trạng thái, TD(0) cũng hội tụ về $v_\pi$ (Định lý 05.30). Trên dữ liệu cố định, hai phương pháp cho hai nghiệm theo hai tiêu chuẩn (Mệnh đề 05.33, 05.34). Các bảo đảm hội tụ về $v_\pi$ cần trạng thái Markov và chính sách cố định; trên ô gộp của Lunar Lander, chúng không áp dụng nguyên văn (Tình huống 05.1).
 
 **Định nghĩa và kết quả theo mục.**
 
