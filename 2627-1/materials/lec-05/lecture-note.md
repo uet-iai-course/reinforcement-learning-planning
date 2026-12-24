@@ -18,13 +18,13 @@ Bài tập 05.1–05.16 nằm trong ghi chú; [tệp bài tập](material-viewer
 <!-- note-topic-id: lec-05-topic-20 -->
 ## Kiến thức tiên quyết
 
-Số hiệu `03.k` chỉ ghi chú Bài 03, `04.k` chỉ ghi chú Bài 04, `05.k` chỉ ghi chú này.
+Số hiệu `02.k`, `03.k`, `04.k` chỉ ghi chú Bài 02, Bài 03, Bài 04; `05.k` chỉ ghi chú này.
 
-- **Quá trình quyết định Markov và chính sách Markov dừng** (Định nghĩa 03.2, 03.4, 03.7, 03.13). Môi trường là một quá trình quyết định Markov (Markov decision process, MDP), mô tả bởi phân phối $p(s',r\mid s,a)$ của trạng thái kế tiếp và phần thưởng, không đổi theo thời gian. Chính sách Markov dừng $\pi(a\mid s)$ chọn hành động chỉ theo trạng thái hiện tại; kỳ vọng $\mathbb E_\pi$ lấy theo cả chính sách và môi trường.
-- **Lợi tức chiết khấu** (Định nghĩa 03.9, Mệnh đề 03.11, Bổ đề 03.18). Lợi tức từ thời điểm $t$ là tổng các phần thưởng về sau, phần thưởng ở chuyển thứ $m$ sau $t$ nhân với $\gamma^{m-1}$, và thỏa $G_t=R_{t+1}+\gamma G_{t+1}$; khi $\lvert R_{t+1}\rvert\le R_{\max}$ và $\gamma<1$ thì $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$.
-- **Hàm giá trị và tính Markov của lợi tức** (Định nghĩa 03.15, Bổ đề 03.20(b), (c)). Giá trị trạng thái là $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$. Khi biết toàn bộ lịch sử $H_t=(S_0,A_0,R_1,\ldots,S_t)$, kỳ vọng của lợi tức chỉ phụ thuộc trạng thái cuối của lịch sử: $\mathbb E_\pi[G_t\mid H_t]=v_\pi(S_t)$.
-- **Phương trình Bellman kỳ vọng** (Định lý 03.21). Với mọi trạng thái không kết thúc $s$, ta có $v_\pi(s)=\mathbb E_\pi[R_{t+1}+\gamma v_\pi(S_{t+1})\mid S_t=s]$, và giá trị của trạng thái kết thúc bằng $0$. Bài 03 phát biểu các kết quả này với $0\le\gamma<1$. Chúng ta dùng chúng cả với $\gamma=1$ khi từ mọi trạng thái không kết thúc lượt kết thúc hầu chắc chắn; khi đó lợi tức có mômen bậc hai hữu hạn (Bổ đề 05.5), và định nghĩa của $v_\pi$, tính Markov của lợi tức cùng phương trình Bellman kỳ vọng vẫn đúng (Bổ đề 03.20, Phạm vi; Bertsekas và Tsitsiklis, 1996, chương 2).
-- **Đánh giá chính sách bằng quy hoạch động** (Mệnh đề 03.27; Định nghĩa 04.1, 04.3, 04.7; Mệnh đề 04.4; Định lý 04.5; Hệ quả 04.6). Toán tử Bellman đánh giá (còn gọi là toán tử Bellman kỳ vọng; Bellman operator) là $(T_\pi V)(s)=\mathbb E_\pi[R_{t+1}+\gamma V(S_{t+1})\mid S_t=s]$. Với ma trận chuyển $P_\pi$ và vectơ phần thưởng kỳ vọng $r_\pi$, phương trình Bellman có dạng $(I-\gamma P_\pi)v_\pi=r_\pi$. Khi $\gamma<1$, $T_\pi$ là ánh xạ co (contraction) hệ số $\gamma$ theo chuẩn vô cùng (còn gọi là chuẩn cực đại; sup norm) $\lVert\cdot\rVert_\infty$; một ánh xạ co trên $\mathbb R^n$ có đúng một điểm bất động (fixed point), và phép lặp từ mọi điểm đầu hội tụ về điểm đó. Phần dư Bellman (Bellman residual) của bảng $V$ là $\lVert T_\pi V-V\rVert_\infty$ (Định nghĩa 04.7); trong chương này, hiệu $(T_\pi V)(s)-V(s)$ được gọi là phần dư Bellman tại $s$.
+- **Quá trình quyết định Markov và chính sách Markov dừng** (Định nghĩa 02.4, 02.7, 02.8, 02.12). Môi trường là một quá trình quyết định Markov (Markov decision process, MDP), mô tả bởi phân phối $p(s',r\mid s,a)$ của trạng thái kế tiếp và phần thưởng, không đổi theo thời gian. Chính sách Markov dừng $\pi(a\mid s)$ chọn hành động chỉ theo trạng thái hiện tại; kỳ vọng $\mathbb E_\pi$ lấy theo cả chính sách và môi trường.
+- **Lợi tức chiết khấu** (Định nghĩa 02.9, Mệnh đề 02.10). Lợi tức từ thời điểm $t$ là tổng các phần thưởng về sau, phần thưởng ở chuyển thứ $m$ sau $t$ nhân với $\gamma^{m-1}$, và thỏa $G_t=R_{t+1}+\gamma G_{t+1}$; khi $\lvert R_{t+1}\rvert\le R_{\max}$ và $\gamma<1$ thì $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$.
+- **Hàm giá trị và tính Markov của lợi tức** (Định nghĩa 02.14, Bổ đề 03.2(b), (c)). Giá trị trạng thái là $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$. Khi biết toàn bộ lịch sử $H_t=(S_0,A_0,R_1,\ldots,S_t)$, kỳ vọng của lợi tức chỉ phụ thuộc trạng thái cuối của lịch sử: $\mathbb E_\pi[G_t\mid H_t]=v_\pi(S_t)$.
+- **Phương trình Bellman kỳ vọng** (Định lý 03.5). Với mọi trạng thái không kết thúc $s$, ta có $v_\pi(s)=\mathbb E_\pi[R_{t+1}+\gamma v_\pi(S_{t+1})\mid S_t=s]$, và giá trị của trạng thái kết thúc bằng $0$. Bài 03 phát biểu các kết quả này với $0\le\gamma<1$. Chúng ta dùng chúng cả với $\gamma=1$ khi từ mọi trạng thái không kết thúc lượt kết thúc hầu chắc chắn; khi đó lợi tức có mômen bậc hai hữu hạn (Bổ đề 05.5), và định nghĩa của $v_\pi$, tính Markov của lợi tức cùng phương trình Bellman kỳ vọng vẫn đúng (Bổ đề 03.2; Bertsekas và Tsitsiklis, 1996, chương 2).
+- **Đánh giá chính sách bằng quy hoạch động** (Mệnh đề 03.9; Định nghĩa 04.1, 04.3, 04.7; Mệnh đề 04.4; Định lý 04.5; Hệ quả 04.6). Toán tử Bellman đánh giá (còn gọi là toán tử Bellman kỳ vọng; Bellman operator) là $(T_\pi V)(s)=\mathbb E_\pi[R_{t+1}+\gamma V(S_{t+1})\mid S_t=s]$. Với ma trận chuyển $P_\pi$ và vectơ phần thưởng kỳ vọng $r_\pi$, phương trình Bellman có dạng $(I-\gamma P_\pi)v_\pi=r_\pi$. Khi $\gamma<1$, $T_\pi$ là ánh xạ co (contraction) hệ số $\gamma$ theo chuẩn vô cùng (còn gọi là chuẩn cực đại; sup norm) $\lVert\cdot\rVert_\infty$; một ánh xạ co trên $\mathbb R^n$ có đúng một điểm bất động (fixed point), và phép lặp từ mọi điểm đầu hội tụ về điểm đó. Phần dư Bellman (Bellman residual) của bảng $V$ là $\lVert T_\pi V-V\rVert_\infty$ (Định nghĩa 04.7); trong chương này, hiệu $(T_\pi V)(s)-V(s)$ được gọi là phần dư Bellman tại $s$.
 - **Công cụ xác suất** (học phần Xác suất thống kê). Luật kỳ vọng lặp (law of iterated expectations): $\mathbb E[\mathbb E[X\mid Z]]=\mathbb E[X]$. Luật phương sai toàn phần (law of total variance): $\operatorname{Var}(X)=\operatorname{Var}(\mathbb E[X\mid Z])+\mathbb E[\operatorname{Var}(X\mid Z)]$ khi $X$ có mômen bậc hai hữu hạn. Luật mạnh số lớn (strong law of large numbers): trung bình của $n$ biến độc lập cùng phân phối có kỳ vọng hữu hạn hội tụ hầu chắc chắn (almost surely) về kỳ vọng đó khi $n\to\infty$.
 
 ## Bảng ký hiệu
@@ -257,11 +257,11 @@ $$
 và quy ước $G_T=0$. Trường hợp $\gamma=1$ chỉ dùng khi lượt kết thúc hầu chắc chắn.
 :::
 
-Lợi tức $G_t$ là biến ngẫu nhiên, phụ thuộc mọi hành động, phần thưởng và chuyển trạng thái từ $t$ đến $T$; phần thưởng đầu tiên $R_{t+1}$ không bị chiết khấu. Định nghĩa trùng với lợi tức của Định nghĩa 03.9 khi coi mọi phần thưởng sau $T$ bằng $0$.
+Lợi tức $G_t$ là biến ngẫu nhiên, phụ thuộc mọi hành động, phần thưởng và chuyển trạng thái từ $t$ đến $T$; phần thưởng đầu tiên $R_{t+1}$ không bị chiết khấu. Định nghĩa trùng với lợi tức của Định nghĩa 02.9 khi coi mọi phần thưởng sau $T$ bằng $0$.
 
 Hai trường hợp giới hạn cho thấy vai trò của thời điểm kết thúc. Lượt bị cắt ngắn không có thời điểm kết thúc, như lượt Lunar Lander bị dừng ở bước $1000$ khi tàu chưa rơi cũng chưa nằm yên; tổng phần thưởng đã quan sát thiếu phần đuôi nên không phải $G_0$. Với $\gamma=1$, một trạng thái tự chuyển mãi với phần thưởng $1$ cho tổng phân kỳ.
 
-Tách số hạng đầu khỏi tổng cho một đẳng thức giữa hai lợi tức liên tiếp, cơ sở của phép tính ngược ở Ví dụ 05.2. Đó là Bổ đề 03.18 phát biểu cho lượt kết thúc tại $T$.
+Tách số hạng đầu khỏi tổng cho một đẳng thức giữa hai lợi tức liên tiếp, cơ sở của phép tính ngược ở Ví dụ 05.2. Đó là Mệnh đề 02.10(a) phát biểu cho lượt kết thúc tại $T$.
 
 ::: proposition Mệnh đề 05.4 (Truy hồi của lợi tức)
 **Giả thiết.** Lượt kết thúc tại $T$; $\gamma\in[0,1]$.
@@ -293,7 +293,7 @@ Ba đẳng thức lần lượt tách số hạng $k=t$ với hệ số $\gamma^
 
 Nhờ Mệnh đề 05.4, ta tính mọi lợi tức của lượt bằng $T$ phép nhân và $T$ phép cộng, bắt đầu từ $G_T=0$.
 
-Để lấy kỳ vọng và phương sai của $G_t$, chúng ta cần $G_t$ khả tích. Khi $\gamma<1$ và phần thưởng bị chặn, $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$ (Mệnh đề 03.11); khi $\gamma=1$, bổ đề sau thay chặn này bằng một chặn cho độ dài lượt.
+Để lấy kỳ vọng và phương sai của $G_t$, chúng ta cần $G_t$ khả tích. Khi $\gamma<1$ và phần thưởng bị chặn, $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$ (Mệnh đề 02.10(b)); khi $\gamma=1$, bổ đề sau thay chặn này bằng một chặn cho độ dài lượt.
 
 ::: lemma Bổ đề 05.5 (Thời điểm kết thúc có đuôi hình học)
 **Giả thiết.** $\mathcal S$ hữu hạn; $\pi$ cố định; môi trường Markov dừng; từ mọi trạng thái không kết thúc, lượt kết thúc hầu chắc chắn.
@@ -392,7 +392,7 @@ $$
 ::: proof Chứng minh Mệnh đề 05.7
 **Bước 1 (biến cố ghé lần thứ $k$ tại thời điểm $t$).** Biến cố $\{t_k=t\}$ nghĩa là trong $S_0,\ldots,S_t$ có đúng $k$ phần tử bằng $s$ và $S_t=s$. Biến cố này được xác định bởi lịch sử $H_t$, và trên biến cố đó $S_t=s$, $t<T$.
 
-**Bước 2 (dùng tính Markov của lợi tức).** Theo Bổ đề 03.20(b), $\mathbb E_\pi[G_t\mid H_t]=v_\pi(S_t)$. Vì hàm chỉ báo $\mathbf 1\{t_k=t\}$, bằng $1$ khi biến cố xảy ra và $0$ trong trường hợp ngược lại, là hàm của $H_t$, luật kỳ vọng lặp cho
+**Bước 2 (dùng tính Markov của lợi tức).** Theo Bổ đề 03.2(b), $\mathbb E_\pi[G_t\mid H_t]=v_\pi(S_t)$. Vì hàm chỉ báo $\mathbf 1\{t_k=t\}$, bằng $1$ khi biến cố xảy ra và $0$ trong trường hợp ngược lại, là hàm của $H_t$, luật kỳ vọng lặp cho
 
 $$
 \begin{aligned}
@@ -403,7 +403,7 @@ $$
 \end{aligned}
 $$
 
-Ba đẳng thức lần lượt dùng luật kỳ vọng lặp, Bổ đề 03.20(b), và việc $S_t=s$ trên biến cố $\{t_k=t\}$.
+Ba đẳng thức lần lượt dùng luật kỳ vọng lặp, Bổ đề 03.2(b), và việc $S_t=s$ trên biến cố $\{t_k=t\}$.
 
 **Bước 3 (cộng theo $t$).** Các biến cố $\{t_k=t\}$, $t=0,1,\ldots$, rời nhau và hợp của chúng là $\{N_e(s)\ge k\}$. Cộng đẳng thức của Bước 2 theo $t$:
 
@@ -418,9 +418,9 @@ $$
 Đổi thứ tự tổng và kỳ vọng hợp lệ vì $\sum_t\lvert G_t\rvert\mathbf 1\{t_k=t\}\le\max_{t<T}\lvert G_t\rvert\le R_{\max}T$, và $\mathbb E[T]<\infty$ theo Bổ đề 05.5. Chia hai vế cho $\Pr(N_e(s)\ge k)>0$ được kết luận. $\square$
 :::
 
-Bổ đề 03.20(c) cho đẳng thức $\mathbb E_\pi[G_t\mid S_t=s]=v_\pi(s)$ tại một thời điểm $t$ cố định; Mệnh đề 05.7 mở rộng nó sang thời điểm ghé ngẫu nhiên $t_k$, miễn biến cố $\{t_k=t\}$ xác định được từ lịch sử $H_t$.
+Bổ đề 03.2(c) cho đẳng thức $\mathbb E_\pi[G_t\mid S_t=s]=v_\pi(s)$ tại một thời điểm $t$ cố định; Mệnh đề 05.7 mở rộng nó sang thời điểm ghé ngẫu nhiên $t_k$, miễn biến cố $\{t_k=t\}$ xác định được từ lịch sử $H_t$.
 
-Mệnh đề dựa vào hai giả thiết có vai trò riêng: trạng thái Markov và chính sách cố định, cả hai dùng ở Bước 2 qua Bổ đề 03.20(b). Bổ đề 05.5 chỉ dùng ở Bước 3, để đổi thứ tự tổng và kỳ vọng.
+Mệnh đề dựa vào hai giả thiết có vai trò riêng: trạng thái Markov và chính sách cố định, cả hai dùng ở Bước 2 qua Bổ đề 03.2(b). Bổ đề 05.5 chỉ dùng ở Bước 3, để đổi thứ tự tổng và kỳ vọng.
 
 - Bỏ tính Markov của trạng thái: trong notebook Lunar Lander, ô gộp nhiều vị trí của tàu; trong một lượt, ô 3426 xuất hiện $48$ lần, với lợi tức $55{,}22$ ở lần ghé đầu tiên và trung bình $67{,}09$ trên cả $48$ lần. Trên ô gộp, các lần ghé khác nhau ứng với những vị trí khác nhau của tàu trong ô, nên lợi tức sau lần ghé thứ nhất và sau các lần ghé sau có thể có kỳ vọng khác nhau.
 - Bỏ chính sách cố định: nếu chính sách đổi giữa lần ghé thứ nhất và lần ghé thứ hai, lợi tức sau lần ghé thứ hai đo giá trị của chính sách mới, nên không còn kỳ vọng $v_\pi(s)$ của chính sách cũ.
@@ -1281,7 +1281,7 @@ $$
 :::
 
 ::: proof Chứng minh Mệnh đề 05.25
-Viết gọn $\mathbb E_s[\cdot]=\mathbb E_\pi[\cdot\mid S_t=s]$. Theo Định lý 03.21, $v_\pi(s)=\mathbb E_s[R_{t+1}+\gamma v_\pi(S_{t+1})]$. Trừ đẳng thức này khỏi kỳ vọng của $Y$:
+Viết gọn $\mathbb E_s[\cdot]=\mathbb E_\pi[\cdot\mid S_t=s]$. Theo Định lý 03.5, $v_\pi(s)=\mathbb E_s[R_{t+1}+\gamma v_\pi(S_{t+1})]$. Trừ đẳng thức này khỏi kỳ vọng của $Y$:
 
 $$
 \begin{aligned}
@@ -1490,7 +1490,7 @@ $$
 \end{aligned}
 $$
 
-Đẳng thức thứ nhất dùng Mệnh đề 05.4, với $R_{t+1}$ đã biết khi biết $I_1$; đẳng thức thứ hai dùng tính Markov của lợi tức (Bổ đề 03.20(b)).
+Đẳng thức thứ nhất dùng Mệnh đề 05.4, với $R_{t+1}$ đã biết khi biết $I_1$; đẳng thức thứ hai dùng tính Markov của lợi tức (Bổ đề 03.2(b)).
 
 **Bước 2 (kỳ vọng).** Theo luật kỳ vọng lặp, $\mathbb E_\pi[Y^*\mid S_t=s]=\mathbb E_\pi\bigl[\mathbb E_\pi[G_t\mid S_t=s,I_1]\mid S_t=s\bigr]=\mathbb E_\pi[G_t\mid S_t=s]=v_\pi(s)$.
 
@@ -1846,7 +1846,7 @@ Mô hình trên hình là quá trình phần thưởng Markov thực nghiệm $(
 - Tám lượt không đủ để gọi một nghiệm là đúng hơn với mọi môi trường thật.
 :::
 
-Theo Mệnh đề 05.34, nghiệm TD theo lô giải cùng hệ $(I-\gamma P)V=r$ như đánh giá chính sách bằng quy hoạch động (Mệnh đề 03.27, Hệ quả 04.6(c)), với $(\hat P,\hat r)$ thay cho $(P_\pi,r_\pi)$. Dựng $\hat P$ cần bộ nhớ cỡ $\lvert\mathcal S_{\mathcal D}\rvert^2$, còn mỗi lượt quét chỉ cần bộ nhớ cỡ $\lvert\mathcal S_{\mathcal D}\rvert$ ngoài dữ liệu (Sutton và Barto, 2018, §6.3).
+Theo Mệnh đề 05.34, nghiệm TD theo lô giải cùng hệ $(I-\gamma P)V=r$ như đánh giá chính sách bằng quy hoạch động (Mệnh đề 03.9, Hệ quả 04.6(c)), với $(\hat P,\hat r)$ thay cho $(P_\pi,r_\pi)$. Dựng $\hat P$ cần bộ nhớ cỡ $\lvert\mathcal S_{\mathcal D}\rvert^2$, còn mỗi lượt quét chỉ cần bộ nhớ cỡ $\lvert\mathcal S_{\mathcal D}\rvert$ ngoài dữ liệu (Sutton và Barto, 2018, §6.3).
 
 **Trong thực hành.** Notebook Lunar Lander chạy một biến thể của Thuật toán 05.32 với bước riêng $\alpha_s=1/N(s)$ cho mỗi ô, tức $\beta_s=1$ trong chứng minh Mệnh đề 05.34, và ngưỡng $\theta=10^{-4}$. Trên toàn bộ tập huấn luyện, kể cả các chuyển của $42$ lượt bị cắt ngắn (hợp lệ vì $\gamma<1$ và vì mọi ô là đích của một chuyển đều có chuyển rời nó trong dữ liệu), TD theo lô dừng sau $598$ lượt quét và khớp nghiệm của $(I-\gamma\hat P)V=\hat r$ giải trực tiếp; trên $1958$ lượt kết thúc thật, nó dừng sau $578$ lượt quét. Hai nghiệm theo lô đã khác nhau trên tám lượt $\mathrm A$, $\mathrm B$ (Ví dụ 05.22); trên ô gộp không Markov, hai giới hạn khi số lượt tăng nói chung cũng khác nhau (Nhận xét 05.31, Tình huống 05.1).
 
