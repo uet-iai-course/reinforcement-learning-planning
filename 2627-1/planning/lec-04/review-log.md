@@ -2635,3 +2635,36 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 **Đề nghị sửa ghi chú (chờ người dùng quyết định; không sửa `materials/` trong đợt này).** Ghi chú dòng 1667: $95{,}38-84{,}47=10{,}91$, ghi chú ghi $10{,}90$; viết "khoảng $10{,}9$" hoặc ba chữ số thập phân. Nếu muốn giữ ví dụ "dãy năm ô trơn trượt" trên deck, cần thêm vào ghi chú §4.5 trước.
 
 **Quyết định của điều phối viên:** **chấp nhận** deck và các tệp kế hoạch; mọi phát hiện `nghiêm trọng` và `trung bình` của bảng 2026-11-13 và của lượt kiểm lại đã xử lý; phát hiện không sửa có lý do ghi ở bảng xử lý.
+
+
+## Dựng lại 2026-12-24 (quy trình `planning/quy-trinh-dung-bai.md`, đầy đủ quy trình chấm)
+
+### G1: lập kế hoạch
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 15:37 | người lập kế hoạch (vai a) | general-purpose | opus | high | `outline.md` |
+| 15:37 | người phân tích nguồn (vai b) | general-purpose | opus | high | `scratchpad/lec04/phan-tich-nguon.md` |
+
+**Phân tích nguồn** (bàn giao 15:46): `scratchpad/lec04/phan-tich-nguon.md`, đủ 8 mục.
+
+- **Số liệu:** mọi số của deck nguồn và ghi chú cũ đều đúng, đã kiểm bằng `g1b/kiem_so.py`.
+- **Lỗi và chỗ lệch** (giao người lập kế hoạch xử lý ở mục 8 của outline):
+  - deck nguồn thiếu tính co của $T_\pi$, thiếu quy tắc phá hòa, và nhầm "tại chỗ" với "bất đồng bộ";
+  - thuật ngữ "chính sách Markov dừng";
+  - Định nghĩa 04.19 lệch so với Định nghĩa 03.14;
+  - ký hiệu $\phi$ / $\theta$ chưa thống nhất;
+  - bài tập 04.13 và 04.16 trùng với Bài 03.
+- **Nguồn:** không có Puterman; ghi "chưa kiểm".
+
+Kết luận: **chấp nhận**.
+
+**Outline** (bàn giao 16:01):
+- 697 dòng, 8 mục.
+- Câu hỏi trung tâm: "Khi biết hàm động lực, phép lặp nào tính được giá trị của một chính sách và tìm được chính sách tối ưu?".
+- 6 mạch, 69 trang.
+- Ghi chú: 20 324 chữ, nhắm khoảng 13 050.
+
+Điều phối viên đọc mục 1.1, mục 2 và mục 8, rồi chốt 20 rủi ro ở phần "Chốt của điều phối viên". Kết luận: **chấp nhận**.
+
+**G1 xong.**
