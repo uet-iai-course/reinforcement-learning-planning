@@ -870,7 +870,7 @@ Với $t=99$: $G_{99}=2\bigl(1-\tfrac12\bigr)=1$, trong khi giá trị thật c�
 - Cộng hằng $b$ vào mọi phần thưởng dịch giá trị thêm $b/(1-\gamma)$ khi quỹ đạo không kết thúc; khi có kết thúc, chi phí mỗi bước $c>12{,}5$ làm cố ý quá nhiệt tốt hơn ở xe đua với $\gamma=\tfrac12$ (Mệnh đề 02.18, Ví dụ 02.12).
 - Định hình $F=\gamma\Phi(s')-\Phi(s)$ cho $v'_\pi=v_\pi-\Phi$ với mọi $\pi$, nên so sánh giữa các chính sách ở mỗi trạng thái giữ nguyên (Mệnh đề 02.20).
 
-Các giá trị của chương được tính nhờ cấu trúc riêng của từng chính sách trên xe đua. Bài 03 viết $v_\pi$ của một chính sách bất kỳ thành nghiệm của một hệ phương trình tuyến tính, phương trình Bellman, dựa trên hệ thức truy hồi (4.2) và hàm động lực; Bài 04 dùng các giá trị đó để tìm chính sách tốt nhất.
+Các giá trị của chương được tính nhờ cấu trúc riêng của từng chính sách trên xe đua. Bài 03 viết $v_\pi$ của một chính sách bất kỳ thành nghiệm của một hệ phương trình tuyến tính, phương trình Bellman, dựa trên hệ thức truy hồi (4.2) và hàm động lực, rồi đặc trưng chính sách tốt nhất bằng phương trình Bellman tối ưu; Bài 04 tính chính sách đó bằng phép lặp.
 
 **Câu hỏi ôn cuối chương.**
 
