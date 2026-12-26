@@ -54,7 +54,7 @@ và nếu $\gamma<1$ thì $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$. Với $0\le
 
 **Quy ước lợi tức khi $\gamma=1$.** Khi một đề cho $\gamma=1$ và xét một quỹ đạo không kết thúc, lợi tức của quỹ đạo đó là giới hạn của tổng riêng $R_1+\dots+R_n$ khi $n\to\infty$, có thể bằng $+\infty$ hoặc $-\infty$.
 
-**Chính sách và giá trị** (Định nghĩa 02.12, 02.14, 02.15). Chính sách trên trạng thái $\pi$ gán cho mỗi $s\in\mathcal S$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A(s)$; tác tử theo $\pi$ chọn $A_t=a$ với xác suất $\pi(a\mid s)$ khi $S_t=s$, bất kể các bước trước. Chính sách tất định viết $\pi(s)$ cho hành động được chọn ở $s$.
+**Chính sách và giá trị** (Nhận xét 02.12; Định nghĩa 02.14, 02.15). Chính sách trên trạng thái $\pi$ gán cho mỗi $s\in\mathcal S$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A(s)$; tác tử theo $\pi$ chọn $A_t=a$ với xác suất $\pi(a\mid s)$ khi $S_t=s$, bất kể các bước trước. Chính sách tất định viết $\pi(s)$ cho hành động được chọn ở $s$.
 
 Giả thiết: $\gamma<1$, hoặc $\gamma=1$ và dưới $\pi$, từ mọi trạng thái, lượt kết thúc với xác suất $1$ và $\mathbb E_\pi\lvert G_0\rvert<\infty$. Khi đó
 $$
@@ -345,7 +345,7 @@ Chuỗi hội tụ vì $\lvert R_j\rvert\le1$ và $\gamma<1$ (Mệnh đề 02.10
 **Nguồn:** Sutton và Barto (2018), Bài tập 3.11, §3.5, trang 58; câu (b) dùng dữ kiện của Ví dụ 3.3, trang 52.
 
 ::: exercise Bài tập 02.15 (Kỳ vọng của phần thưởng kế tiếp theo chính sách và hàm động lực)
-Trạng thái hiện tại là $S_t=s$, tác tử chọn hành động theo một chính sách ngẫu nhiên $\pi(a\mid s)$ (Định nghĩa 02.12), và môi trường có hàm động lực $p(s',r\mid s,a)$ (Định nghĩa 02.7).
+Trạng thái hiện tại là $S_t=s$, tác tử chọn hành động theo một chính sách ngẫu nhiên $\pi(a\mid s)$ (Nhận xét 02.12), và môi trường có hàm động lực $p(s',r\mid s,a)$ (Định nghĩa 02.7).
 
 - (a) Viết $\mathbb E_\pi[R_{t+1}\mid S_t=s]$ theo $\pi$ và $p$.
 - (b) Áp dụng cho robot thu gom lon. Trạng thái là mức pin, cao ($\mathrm H$) hoặc thấp ($\mathrm L$); hành động là tìm ($\mathrm{tim}$), chờ ($\mathrm{cho}$), sạc ($\mathrm{sac}$), với $\mathcal A(\mathrm H)=\{\mathrm{tim},\mathrm{cho}\}$, $\mathcal A(\mathrm L)=\{\mathrm{tim},\mathrm{cho},\mathrm{sac}\}$; $r_{\mathrm{tim}}>r_{\mathrm{cho}}$ là số lon kỳ vọng thu được khi tìm và khi chờ. Luật của môi trường:
@@ -594,7 +594,7 @@ Khung MDP hữu hạn dựa trên các giả thiết sau:
 1. tác tử dùng trạng thái $S_t$, có tính Markov, làm đầu vào của chính sách;
 2. các tập trạng thái, hành động và phần thưởng hữu hạn;
 3. luật của môi trường, tức hàm động lực $p(s',r\mid s,a)$, không đổi theo thời gian;
-4. mục tiêu được mô tả bằng việc làm lớn nhất kỳ vọng của tổng một tín hiệu phần thưởng là số thực (giả thuyết phần thưởng, Nhận xét 01.10).
+4. mục tiêu được mô tả bằng việc làm lớn nhất kỳ vọng của tổng một tín hiệu phần thưởng là số thực (giả thuyết phần thưởng, Nhận xét 01.17).
 
 Cho biết khung này có đủ để biểu diễn một cách hữu ích mọi bài toán học hướng tới mục tiêu hay không. Nêu ít nhất ba ngoại lệ rõ ràng; với mỗi ngoại lệ, chỉ ra giả thiết bị vi phạm và cho biết có cách nào đưa bài toán về khung hay không.
 :::

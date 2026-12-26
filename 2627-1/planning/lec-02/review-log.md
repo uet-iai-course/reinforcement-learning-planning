@@ -4319,3 +4319,14 @@ G5 kết thúc. Bảng điểm cuối của từng mạch ghi ở `de-xuat-tac-g
 | 06:34 | đồng bộ storyboard với deck (tiếp tục người biên tập deck) | general-purpose | opus | high | `planning/lec-02/storyboard.md` |
 
 Người biên tập đồng bộ xong storyboard (06:39). Cả 72 `data-slide-id` của deck đều có trong storyboard. Mục 8 ghi 13 chỗ lệch so với bản 4. Kết luận: **chấp nhận**. **G6 xong**; commit cuối.
+
+## Sửa nhỏ do dựng lại Bài 01 (2026-12-27 04:08, G6 của Bài 01)
+- Người sửa là người viết ghi chú của Bài 01 (general-purpose, opus, high). Điều phối viên đọc diff và chấp nhận.
+- Dẫn chiếu 01.k theo số mới của Bài 01 (outline Bài 01 mục 7.2):
+  - 21 giữ, 16 đổi số, 7 viết lại;
+  - phần tiên quyết dòng 27–32 không còn "phân tích một bước" và "giá trị theo lịch sử".
+- Định nghĩa 02.12 → **Nhận xét 02.12 (Chính sách trên MDP)**:
+  - giữ số, mở bằng "Nhắc lại: Định nghĩa 01.11, 01.12";
+  - Nhận xét 02.13 rút gọn thành ý chính sách cố định trong một phép đánh giá.
+- Robot dãy bốn ô: $L=5$ → $L=4$ ở dòng 218, 858 và hai câu ghi chú diễn giả deck 02.
+- Viewer ở 1280 và 390: không có lỗi KaTeX, không còn `:::` thô, không tràn ngang.

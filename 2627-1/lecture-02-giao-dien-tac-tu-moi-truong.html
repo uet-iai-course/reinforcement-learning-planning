@@ -66,7 +66,7 @@
 <tr><td>Dừng</td><td>≤ 9 nước</td><td>tổng hữu hạn</td><td>$1+1+\cdots$ vô hạn</td></tr>
 </tbody>
 </table>
-<aside class="notes"><p>Ở Bài 01, X thấy cả bàn cờ nên giá trị ghi theo thế cờ, và ván dừng sau tối đa chín nước nên tổng phần thưởng có hữu hạn số hạng. Cột cuối nói điều gì hỏng khi thiếu: một quan sát ứng với hai tương lai thì giá trị theo quan sát không xác định; tổng vô hạn thì giá trị không là một số. Xe đua phá cả hai. Người lái có thể chỉ thấy một đèn báo. Ở xe đua của trang sau, cùng đèn tắt, lái nhanh cho $+2$ ở Mát và $-10$ ở Nóng; lái chậm ở mọi bước thì xe nhận 1 mỗi bước, tổng $1+1+\cdots$ sau $n$ bước là $n$. Khi đó không còn một số để so hai cách hành động.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §1 và §1.1.</p></aside>
+<aside class="notes"><p>Ở Bài 01, X thấy cả bàn cờ nên giá trị ghi theo thế cờ, và ván dừng sau tối đa năm nước của X nên tổng phần thưởng có hữu hạn số hạng. Cột cuối nói điều gì hỏng khi thiếu: một quan sát ứng với hai tương lai thì giá trị theo quan sát không xác định; tổng vô hạn thì giá trị không là một số. Xe đua phá cả hai. Người lái có thể chỉ thấy một đèn báo. Ở xe đua của trang sau, cùng đèn tắt, lái nhanh cho $+2$ ở Mát và $-10$ ở Nóng; lái chậm ở mọi bước thì xe nhận 1 mỗi bước, tổng $1+1+\cdots$ sau $n$ bước là $n$. Khi đó không còn một số để so hai cách hành động.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, §1 và §1.1.</p></aside>
 </section>
 
 <section data-slide-id="L02-1-06" data-buoc="vi-du" data-bai-toan="1">
@@ -190,7 +190,7 @@
 <img class="figure" src="img/lec-02/termination-truncation-slide.svg" width="893" alt="Hai cách dừng của xe đua. Dòng trên, kết thúc: M, N, M, N ở bước 0 đến 3 với phần thưởng +2, +1, +2, −10, rồi Q ở t = 4; bên phải: kết thúc, hết phần thưởng, cờ terminated. Dòng dưới, cắt lượt: xe ở N tại t = 100, chương trình dừng, cờ truncated; sau vạch dừng là đoạn nét đứt mờ ghi thưởng vẫn có. Quy ước Bài 01 coi bước 100 là kết thúc, đặt thưởng thành 0, bị đánh dấu ✗."/>
 <p><strong>Định nghĩa.</strong> Cắt lượt (truncation): dừng khi chưa kết thúc.</p>
 <p><strong>Lưu ý:</strong> đua đúng 100 bước: bộ đếm thuộc môi trường, đưa vào trạng thái.</p>
-<aside class="notes"><p>Dòng trên: xe vào Quá nhiệt ở bước 4, môi trường không còn bước nào, cờ <code>terminated</code> của Gymnasium bật. Dòng dưới: chương trình dừng ở bước 100 đặt trước, xe vẫn chạy được, phần sau chỉ không được quan sát, cờ <code>truncated</code> bật. Coi bước 100 là kết thúc tức là đặt mọi phần thưởng sau đó bằng 0. Bài 01 tính việc dừng sau $L$ hành động là một cách kết thúc; từ bài này hai khái niệm được tách. Robot dọn dãy bốn ô của Bài 01 dừng sau $L=5$ hành động; nếu trạng thái ghi cả số hành động còn lại, luật của môi trường kết thúc lượt khi số đó bằng 0, và cắt lượt trở thành kết thúc. Bộ đếm thuộc môi trường, như mức nhiệt.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.3 và hình kèm.</p></aside>
+<aside class="notes"><p>Dòng trên: xe vào Quá nhiệt ở bước 4, môi trường không còn bước nào, cờ <code>terminated</code> của Gymnasium bật. Dòng dưới: chương trình dừng ở bước 100 đặt trước, xe vẫn chạy được, phần sau chỉ không được quan sát, cờ <code>truncated</code> bật. Coi bước 100 là kết thúc tức là đặt mọi phần thưởng sau đó bằng 0. Bài 01 tính việc dừng sau $L$ hành động là một cách kết thúc; từ bài này hai khái niệm được tách. Robot dọn dãy bốn ô của Bài 01 dừng sau $L=4$ hành động; trạng thái của nó ghi cả bước $t$, tức số hành động còn lại, luật của môi trường kết thúc lượt khi số đó bằng 0, và cắt lượt trở thành kết thúc. Bộ đếm thuộc môi trường, như mức nhiệt.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.3 và hình kèm.</p></aside>
 </section>
 
 <section data-slide-id="L02-2-07" data-buoc="cau-hoi">
@@ -491,7 +491,7 @@
 </table>
 <p><strong>Định nghĩa.</strong> Chính sách trên trạng thái: mỗi $s$ một phân phối trên hành động, không đổi theo $t$.</p>
 <div>$$\tC\pi(a\mid s)\ge0,\qquad\sum_{a}\tC\pi(a\mid s)=1$$</div>
-<aside class="notes"><p>Bảng viết $\pi_1$ thành xác suất chọn từng hành động ở từng trạng thái; mỗi dòng cộng lại bằng 1. Một chính sách ngẫu nhiên, chẳng hạn nhanh ở Mát với xác suất 0,3, chậm với 0,7, cũng là một bảng như vậy. Chính sách chỉ dùng trạng thái hiện tại, nên nó dùng được khi biểu diễn có tính Markov.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Định nghĩa 02.12.</p></aside>
+<aside class="notes"><p>Bảng viết $\pi_1$ thành xác suất chọn từng hành động ở từng trạng thái; mỗi dòng cộng lại bằng 1. Một chính sách ngẫu nhiên, chẳng hạn nhanh ở Mát với xác suất 0,3, chậm với 0,7, cũng là một bảng như vậy. Chính sách chỉ dùng trạng thái hiện tại, nên nó dùng được khi biểu diễn có tính Markov.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 02, Nhận xét 02.12.</p></aside>
 </section>
 
 <section data-slide-id="L02-5-03" data-buoc="khac" class="compact">

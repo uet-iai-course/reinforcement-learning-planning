@@ -27,9 +27,9 @@ Số hiệu `01.k` chỉ ghi chú Bài 01, `02.k` chỉ ghi chú này.
 - **Tác tử, môi trường, vòng tương tác** (Định nghĩa 01.2). Ở mỗi bước $t$, tác tử nhận quan sát $O_t$ và chọn hành động $A_t$; môi trường, gồm mọi thứ ngoài tác tử, trả phần thưởng $R_{t+1}$ và quan sát $O_{t+1}$.
 - **Trạng thái, quan sát, lịch sử** (Định nghĩa 01.3). Trạng thái $S_t$ mô tả cấu hình của môi trường mà luật của môi trường dùng tới: biết $S_t$ và $A_t$ thì xác định được phân phối của $R_{t+1}$ và $S_{t+1}$, không cần phần còn lại của lịch sử. Quan sát $O_t$ là một hàm, có thể ngẫu nhiên, của $S_t$; khi $O_t=S_t$ ở mọi bước, tác tử quan sát đầy đủ. Lịch sử là $H_t=(O_0,A_0,R_1,O_1,\dots,A_{t-1},R_t,O_t)$. Tập hành động hợp lệ ở $s$ là $\mathcal A(s)$.
 - **Lượt và lợi tức** (Định nghĩa 01.7, 01.8, Mệnh đề 01.9). Một lượt kết thúc ở thời điểm $T\le L$, khi môi trường vào trạng thái kết thúc hoặc khi đã thực hiện $L$ hành động, gọi là cắt lượt; lợi tức $G_t=R_{t+1}+\dots+R_T$ thỏa $G_t=R_{t+1}+G_{t+1}$, $G_T=0$.
-- **Giả thuyết phần thưởng và bài toán Tic-tac-toe** (Nhận xét 01.10, Định nghĩa 01.11). Mọi mục tiêu được giả thiết là mô tả được bằng việc làm lớn nhất kỳ vọng của tổng phần thưởng; mỗi cách chọn các con số định nghĩa một bài toán khác. Trong Tic-tac-toe, X nhận $1$ ở chuyển thắng và $0$ ở mọi chuyển khác, và đi nhiều nhất năm nước.
-- **Chính sách, giá trị, phân tích một bước** (Định nghĩa 01.12, 01.13, Mệnh đề 01.14, 01.16). Chính sách $\pi(a\mid h)$ là một phân phối trên các hành động hợp lệ cho mỗi lịch sử $h$; chính sách tất định dồn toàn bộ xác suất vào một hành động. Giá trị là $v_\pi(h)=\mathbb E_\pi[G_t\mid H_t=h]$. Khi X quan sát đầy đủ và cả O lẫn chính sách của X chỉ dựa vào thế cờ, giá trị ghi được theo thế cờ $s$ (Mệnh đề 01.14); kỳ vọng của lợi tức khi đánh $a$ ở $s$ rồi theo $\pi$ là $\mathbb E[R_{t+1}+v_\pi(S_{t+1})\mid S_t=s,A_t=a]$ (Mệnh đề 01.16).
-- **Mô hình** (Định nghĩa 01.18). Mô hình của môi trường là một mô tả, do người thiết kế cho hoặc tác tử học, dự báo trạng thái kế tiếp và phần thưởng kế tiếp khi biết trạng thái và hành động.
+- **Giả thuyết phần thưởng và bài toán Tic-tac-toe** (Nhận xét 01.17, Định nghĩa 01.10). Mọi mục tiêu được giả thiết là mô tả được bằng việc làm lớn nhất kỳ vọng của tổng phần thưởng; mỗi cách chọn các con số định nghĩa một bài toán khác. Trong Tic-tac-toe, X nhận $1$ ở chuyển thắng và $0$ ở mọi chuyển khác, và đi nhiều nhất năm nước.
+- **Chính sách và giá trị** (Định nghĩa 01.11, 01.12, 01.13). Chính sách $\pi(a\mid s)$ là một phân phối trên tập hành động hợp lệ $\mathcal A(s)$ cho mỗi trạng thái chưa kết thúc $s$; chính sách tất định gán cho mỗi $s$ một hành động $\pi(s)$. Giá trị là $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$, kỳ vọng của lợi tức khi xuất phát ở $s$ và chọn hành động theo $\pi$; giá trị của trạng thái kết thúc bằng $0$.
+- **Mô hình** (Định nghĩa 01.15). Mô hình của môi trường là một mô tả, do người thiết kế cho hoặc tác tử học, dự báo trạng thái kế tiếp và phần thưởng kế tiếp khi biết trạng thái và hành động.
 
 **Câu hỏi ôn nhanh.**
 
@@ -67,7 +67,7 @@ $\mathbb E_\pi$ là kỳ vọng khi hành động theo $\pi$ và phản hồi th
 <!-- note-topic-id: lec-02-topic-01 -->
 ## 1. Bài toán đặc tả tương tác
 
-Ở Bài 01, giá trị của một thế cờ Tic-tac-toe là kỳ vọng của lợi tức $G_t=R_{t+1}+\dots+R_T$ (Định nghĩa 01.8, 01.13), và Mệnh đề 01.14 cho phép ghi giá trị đó theo thế cờ hiện tại. Phép tính dựa vào hai điều kiện của ván cờ: X thấy cả bàn cờ, và ván dừng sau tối đa năm nước của X, nên tổng chỉ có hữu hạn số hạng. Một chiếc xe đua phá cả hai điều kiện. Người lái có thể chỉ thấy một đèn báo, và nếu xe không quá nhiệt thì nó chạy mãi: lái chậm ở mọi bước, xe nhận phần thưởng $1$ mỗi bước, nên sau $n$ bước tổng phần thưởng là $n$, không dừng ở một con số nào.
+Ở Bài 01, giá trị của một thế cờ Tic-tac-toe là kỳ vọng của lợi tức $G_t=R_{t+1}+\dots+R_T$ khi xuất phát ở thế cờ đó (Định nghĩa 01.8, 01.13). Phép tính dựa vào hai điều kiện của ván cờ: X thấy cả bàn cờ, và ván dừng sau tối đa năm nước của X, nên tổng chỉ có hữu hạn số hạng. Một chiếc xe đua phá cả hai điều kiện. Người lái có thể chỉ thấy một đèn báo, và nếu xe không quá nhiệt thì nó chạy mãi: lái chậm ở mọi bước, xe nhận phần thưởng $1$ mỗi bước, nên sau $n$ bước tổng phần thưởng là $n$, không dừng ở một con số nào.
 
 Để mỗi cách lái xe có một giá trị, chúng ta cần bốn việc:
 
@@ -82,7 +82,7 @@ Khối đầu là bài toán; ba khối sau chứa bốn việc trên. Mũi tên
 
 ### 1.1 Từ ván cờ đến xe đua
 
-| Tiêu chí | Tic-tac-toe (Định nghĩa 01.11) | Xe đua |
+| Tiêu chí | Tic-tac-toe (Định nghĩa 01.10) | Xe đua |
 |---|---|---|
 | Tác tử thấy gì | cả bàn cờ | mức nhiệt, hoặc chỉ một đèn báo |
 | Lượt dừng khi nào | sau tối đa năm nước của X | khi xe quá nhiệt; có thể không bao giờ |
@@ -215,7 +215,7 @@ Dãy của Ví dụ 02.2 là một quỹ đạo hữu hạn với $T=4$. Tic-tac
 
 Hình đặt hai cách dừng cạnh nhau. Ở dòng trên, sau bước $4$ không còn phần thưởng nào. Ở dòng dưới, nét đứt sau bước $100$ là các phần thưởng mà xe vẫn nhận nếu đua tiếp; coi bước $100$ là kết thúc tức là đặt các phần thưởng đó bằng $0$.
 
-Robot dọn dãy bốn ô của Ví dụ 01.2, với rác ở ô 4, dừng sau $L=5$ hành động; Bài 01 gọi việc dừng này là cắt lượt, vì giới hạn do người thiết kế đặt. Khi số hành động còn lại được đưa vào trạng thái, luật của môi trường kết thúc lượt ở mọi trạng thái có số hành động còn lại bằng $0$, và cắt lượt trở thành kết thúc theo Định nghĩa 02.3.
+Robot dọn dãy bốn ô của Ví dụ 01.2, với rác ở ô 4, dừng sau $L=4$ hành động; Bài 01 gọi việc dừng này là cắt lượt, vì giới hạn do người thiết kế đặt. Trạng thái của robot ở Bài 01 đã ghi bước $t$, tức ghi số hành động còn lại $L-t$, nên luật của môi trường kết thúc lượt ở mọi trạng thái có $t=L$, và cắt lượt trở thành kết thúc theo Định nghĩa 02.3.
 
 **Câu hỏi tự kiểm tra.**
 
@@ -383,7 +383,7 @@ Một **quá trình quyết định Markov hữu hạn** (finite Markov decision
 
 Xe đua là một MDP hữu hạn với $\mathcal S=\{\mathrm M,\mathrm N\}$, $\mathcal S^+=\{\mathrm M,\mathrm N,\mathrm Q\}$, $\mathcal A(\mathrm M)=\mathcal A(\mathrm N)=\{\mathrm{ch},\mathrm{nh}\}$, $\mathcal R=\{1,2,-10\}$ và hàm động lực của Ví dụ 02.5, kể cả khi người lái chỉ thấy đèn báo, vì MDP mô tả môi trường. Quan sát đầy đủ là điều kiện để tác tử dùng $S_t$ làm đầu vào của chính sách. Với đèn báo, tác tử đứng trước bài toán quan sát một phần trên MDP này, gọi là quá trình quyết định Markov quan sát một phần (partially observable Markov decision process, POMDP). Hệ số chiết khấu không nằm trong bộ $(\mathcal S,\mathcal A,p)$, vì nó thuộc cách đánh giá chuỗi phần thưởng, không thuộc môi trường.
 
-Hàm động lực là của môi trường. Mô hình theo Định nghĩa 01.18 là một xấp xỉ của $p$ mà tác tử dùng để dự báo; xấp xỉ đó có thể sai, và trùng $p$ khi người thiết kế cung cấp đúng bảng của môi trường.
+Hàm động lực là của môi trường. Mô hình theo Định nghĩa 01.15 là một xấp xỉ của $p$ mà tác tử dùng để dự báo; xấp xỉ đó có thể sai, và trùng $p$ khi người thiết kế cung cấp đúng bảng của môi trường.
 
 **Câu hỏi tự kiểm tra.**
 
@@ -523,17 +523,17 @@ Với $\gamma=\tfrac12$, xét hai cách lái xuất phát ở Mát: luôn chậm
 
 ### 5.1 Chính sách trên trạng thái
 
-Nhắc lại: Định nghĩa 01.12 cho chính sách là một phân phối $\pi(\cdot\mid h)$ trên các hành động hợp lệ với mỗi lịch sử $h$. Khi tác tử thấy trạng thái $S_t$ của một MDP hữu hạn, chính sách có thể chỉ dùng trạng thái hiện tại, như hai cách lái trên. Với MDP, chúng ta chỉ xét các chính sách như vậy.
+Khi tác tử thấy trạng thái $S_t$ của một MDP hữu hạn, chính sách của Bài 01 dùng được nguyên vẹn, với trạng thái của MDP thay cho thế cờ, như hai cách lái trên.
 
-::: definition Định nghĩa 02.12 (Chính sách trên trạng thái)
-Cho MDP hữu hạn $(\mathcal S,\mathcal A,p)$. Một **chính sách trên trạng thái** là một quy tắc $\pi$ gán cho mỗi $s\in\mathcal S$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A(s)$:
+::: remark Nhận xét 02.12 (Chính sách trên MDP)
+Nhắc lại: Định nghĩa 01.11, 01.12. Trên MDP hữu hạn $(\mathcal S,\mathcal A,p)$, một **chính sách trên trạng thái** là một quy tắc $\pi$ gán cho mỗi $s\in\mathcal S$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A(s)$:
 $$
 \pi(a\mid s)\ge0,\qquad\sum_{a\in\mathcal A(s)}\pi(a\mid s)=1 .
 $$
-Tác tử theo $\pi$ nếu ở mỗi bước $t$, khi $S_t=s$, nó chọn $A_t=a$ với xác suất $\pi(a\mid s)$, bất kể các bước trước.
+Tác tử theo $\pi$ nếu ở mỗi bước $t$, khi $S_t=s$, nó chọn $A_t=a$ với xác suất $\pi(a\mid s)$, bất kể các bước trước. Chính sách tất định gán cho mỗi $s$ một hành động $\pi(s)\in\mathcal A(s)$, ứng với $\pi(a\mid s)=1$ khi $a=\pi(s)$ và $0$ khi khác.
 :::
 
-Định nghĩa 02.12 là trường hợp riêng của Định nghĩa 01.12 với $\pi(a\mid h)=\pi(a\mid s)$ khi $h$ kết thúc ở $s$. Ba chính sách tất định trên xe đua:
+Ba chính sách tất định trên xe đua:
 
 | Chính sách | Ở $\mathrm M$ | Ở $\mathrm N$ |
 |---|---|---|
@@ -541,7 +541,7 @@ Tác tử theo $\pi$ nếu ở mỗi bước $t$, khi $S_t=s$, nó chọn $A_t=a
 | $\pi_{\mathrm{ch}}$ (luôn chậm) | chậm | chậm |
 | $\pi_{\mathrm{nh}}$ (luôn nhanh) | nhanh | nhanh |
 
-Viết theo Định nghĩa 02.12, $\pi_1(\mathrm{nh}\mid\mathrm M)=1$, $\pi_1(\mathrm{ch}\mid\mathrm M)=0$, $\pi_1(\mathrm{ch}\mid\mathrm N)=1$. Một chính sách ngẫu nhiên, chẳng hạn $\pi(\mathrm{nh}\mid\mathrm M)=0{,}3$, $\pi(\mathrm{ch}\mid\mathrm M)=0{,}7$, cũng thỏa định nghĩa. Gán $\pi(\mathrm{nh}\mid\mathrm M)=0{,}6$ và $\pi(\mathrm{ch}\mid\mathrm M)=0{,}6$ thì không, vì tổng bằng $1{,}2$.
+Viết dưới dạng phân phối, $\pi_1(\mathrm{nh}\mid\mathrm M)=1$, $\pi_1(\mathrm{ch}\mid\mathrm M)=0$, $\pi_1(\mathrm{ch}\mid\mathrm N)=1$. Một chính sách ngẫu nhiên, chẳng hạn $\pi(\mathrm{nh}\mid\mathrm M)=0{,}3$, $\pi(\mathrm{ch}\mid\mathrm M)=0{,}7$, cũng là chính sách. Gán $\pi(\mathrm{nh}\mid\mathrm M)=0{,}6$ và $\pi(\mathrm{ch}\mid\mathrm M)=0{,}6$ thì không, vì tổng bằng $1{,}2$.
 
 ::: example Ví dụ 02.8 (Xác suất của một đoạn quỹ đạo)
 **Dữ kiện.** Xe đua với hàm động lực của Ví dụ 02.5: $p(\mathrm N,2\mid\mathrm M,\mathrm{nh})=\tfrac12$, $p(\mathrm M,1\mid\mathrm N,\mathrm{ch})=\tfrac12$. Chính sách $\pi_1$: $\pi_1(\mathrm{nh}\mid\mathrm M)=1$, $\pi_1(\mathrm{ch}\mid\mathrm N)=1$. Xuất phát $S_0=\mathrm M$.
@@ -558,8 +558,8 @@ $$
 
 Mỗi thừa số $\pi$ là quyết định của tác tử, mỗi thừa số $p$ là phản hồi của môi trường. Vì vậy chính sách cùng hàm động lực xác định phân phối của cả quỹ đạo, và do đó phân phối của lợi tức.
 
-::: remark Nhận xét 02.13 (Chính sách tất định và chính sách đang học)
-Một chính sách tất định là một hàm $\pi:\mathcal S\to\mathcal A$ với $\pi(s)\in\mathcal A(s)$, ứng với $\pi(a\mid s)=1$ khi $a=\pi(s)$ và $0$ khi khác; ta viết $\pi_1(\mathrm M)=\mathrm{nh}$. Chính sách là quy tắc cố định trong suốt một phép đánh giá. Một thuật toán học thay chính sách theo dữ liệu; mỗi lần thay là một chính sách khác, với giá trị khác.
+::: remark Nhận xét 02.13 (Chính sách cố định và chính sách đang học)
+Chính sách là quy tắc cố định trong suốt một phép đánh giá; với chính sách tất định, ta viết $\pi_1(\mathrm M)=\mathrm{nh}$. Một thuật toán học thay chính sách theo dữ liệu; mỗi lần thay là một chính sách khác, với giá trị khác.
 :::
 
 ### 5.2 Giá trị trạng thái
@@ -567,7 +567,7 @@ Một chính sách tất định là một hàm $\pi:\mathcal S\to\mathcal A$ v�
 Một cách trực quan, giá trị của trạng thái $s$ dưới $\pi$ là trung bình của lợi tức trên mọi quỹ đạo xuất phát ở $s$, mỗi quỹ đạo tính theo xác suất của nó. Phải lấy kỳ vọng vì môi trường phản hồi ngẫu nhiên.
 
 ::: definition Định nghĩa 02.14 (Hàm giá trị trạng thái)
-**Giả thiết.** MDP hữu hạn $(\mathcal S,\mathcal A,p)$; chính sách $\pi$ trên trạng thái (Định nghĩa 02.12); hệ số chiết khấu $\gamma<1$, hoặc $\gamma=1$ và dưới $\pi$, từ mọi trạng thái, lượt kết thúc với xác suất $1$ và $\mathbb E_\pi\lvert G_0\rvert<\infty$.
+**Giả thiết.** MDP hữu hạn $(\mathcal S,\mathcal A,p)$; chính sách $\pi$ trên trạng thái (Nhận xét 02.12); hệ số chiết khấu $\gamma<1$, hoặc $\gamma=1$ và dưới $\pi$, từ mọi trạng thái, lượt kết thúc với xác suất $1$ và $\mathbb E_\pi\lvert G_0\rvert<\infty$.
 
 **Định nghĩa.** **Hàm giá trị trạng thái** (state-value function) của $\pi$ là hàm trên $\mathcal S^+$ cho bởi
 $$
@@ -577,7 +577,7 @@ $$
 với mọi $t$ và mọi phân phối trạng thái đầu cho $\Pr(S_t=s)>0$, và $v_\pi(s)=0$ khi $s$ là trạng thái kết thúc. $\mathbb E_\pi$ là kỳ vọng khi mọi hành động từ bước $t$ được chọn theo $\pi$ và mọi cặp $(S_{k+1},R_{k+1})$ được sinh theo $p$.
 :::
 
-Vế phải của (5.1) không phụ thuộc $t$ hay phần lịch sử trước $t$: khi biết $S_t=s$, xác suất của mọi đoạn quỹ đạo về sau là tích các thừa số $\pi$ và $p$ như ở Ví dụ 02.8, bắt đầu từ $s$, và các thừa số đó không chứa $t$. Vì vậy $v_\pi(s)$ cũng bằng $\mathbb E_\pi[G_0\mid S_0=s]$, kỳ vọng của lợi tức trên lượt xuất phát ở $s$. Mệnh đề 01.14 là trường hợp riêng của nhận xét này cho Tic-tac-toe.
+Vế phải của (5.1) không phụ thuộc $t$ hay phần lịch sử trước $t$: khi biết $S_t=s$, xác suất của mọi đoạn quỹ đạo về sau là tích các thừa số $\pi$ và $p$ như ở Ví dụ 02.8, bắt đầu từ $s$, và các thừa số đó không chứa $t$. Vì vậy $v_\pi(s)$ cũng bằng $\mathbb E_\pi[G_0\mid S_0=s]$, kỳ vọng của lợi tức trên lượt xuất phát ở $s$. Định nghĩa 01.13 dùng cùng lập luận để ghi giá trị theo trạng thái.
 
 ::: example Ví dụ 02.9 (Giá trị của chính sách $\pi_1$)
 **Dữ kiện.** Hệ số chiết khấu $\gamma=\tfrac12$; chính sách $\pi_1$ chọn nhanh ở Mát và chậm ở Nóng. Dưới $\pi_1$, mỗi bước từ Mát cho phần thưởng $2$, mỗi bước từ Nóng cho phần thưởng $1$, và ở cả hai trạng thái, bước sau xe ở Mát hay Nóng với xác suất bằng nhau.
@@ -650,7 +650,7 @@ $$
 kỳ vọng của lợi tức khi hành động ở bước $t$ là $a$, mọi hành động sau đó theo $\pi$.
 :::
 
-Ở Bài 01, vế trái của Mệnh đề 01.16(a) là đại lượng này trên Tic-tac-toe. Khi $\pi$ tất định và $a=\pi(s)$, hành động ấn định trùng hành động của chính sách, nên $q_\pi(s,\pi(s))=v_\pi(s)$.
+Khi $\pi$ tất định và $a=\pi(s)$, hành động ấn định trùng hành động của chính sách, nên $q_\pi(s,\pi(s))=v_\pi(s)$.
 
 ::: example Ví dụ 02.11 (Giá trị hành động ở trạng thái Mát)
 **Dữ kiện.** Hệ số $\gamma=\tfrac12$ và chính sách $\pi_1$ như ở Ví dụ 02.9. Dưới $\pi_1$, $p(\mathrm M\mid s,\pi_1(s))=p(\mathrm N\mid s,\pi_1(s))=\tfrac12$ với $s\in\{\mathrm M,\mathrm N\}$, và phần thưởng là $2$ ở Mát, $1$ ở Nóng.
@@ -712,7 +712,7 @@ Vòng quay trong vũng cho điểm đều đặn, còn đường về đích kh�
 
 ### 6.1 Phần thưởng là đặc tả của mục tiêu
 
-Nhắc lại: theo giả thuyết phần thưởng (Nhận xét 01.10), mục tiêu được mô tả bằng việc làm lớn nhất kỳ vọng của tổng phần thưởng, và mỗi cách chọn các con số định nghĩa một bài toán khác. Vì vậy người thiết kế đặt phần thưởng cho điều cần đạt, không cho cách đạt. Tác tử chơi cờ nên được thưởng khi thắng ván, không được thưởng khi ăn quân; nếu ăn quân được thưởng, tác tử có thể ăn quân mà thua ván.
+Nhắc lại: theo giả thuyết phần thưởng (Nhận xét 01.17), mục tiêu được mô tả bằng việc làm lớn nhất kỳ vọng của tổng phần thưởng, và mỗi cách chọn các con số định nghĩa một bài toán khác. Vì vậy người thiết kế đặt phần thưởng cho điều cần đạt, không cho cách đạt. Tác tử chơi cờ nên được thưởng khi thắng ván, không được thưởng khi ăn quân; nếu ăn quân được thưởng, tác tử có thể ăn quân mà thua ván.
 
 Phần thưởng chỉ khác $0$ khi đạt mục tiêu cuối thì đúng ý nhưng thưa: tác tử có thể đi rất lâu mà không nhận được phần thưởng khác $0$ nào, và học rất chậm. Người thiết kế khi đó muốn sửa phần thưởng. Một cách sửa giữ nguyên bài toán khi nó giữ nguyên quan hệ sau giữa mọi cặp chính sách: $\pi$ **tốt hơn** $\pi'$ nếu $v_\pi(s)\ge v_{\pi'}(s)$ với mọi $s\in\mathcal S$ và lớn hơn hẳn ở ít nhất một trạng thái.
 
@@ -855,7 +855,7 @@ G_t=\sum_{k=0}^{L-t-1}\bigl(\tfrac12\bigr)^k=2\bigl(1-2^{-(L-t)}\bigr).
 $$
 Với $t=99$: $G_{99}=2\bigl(1-\tfrac12\bigr)=1$, trong khi giá trị thật của Mát là $2$. Cùng trạng thái Mát nhận lợi tức gần $2$ ở đầu lượt và $1$ ở bước cuối; một tác tử chỉ thấy $S_t=\mathrm M$ không giải thích được sự khác biệt này.
 
-**Cách xử lý.** Nếu giới hạn $L$ là một phần của bài toán, thời gian còn lại $L-t$ được đưa vào trạng thái, như robot dọn dãy bốn ô với $L=5$. Nếu giới hạn chỉ là của chương trình, bước $L$ là cắt lượt, và phần lợi tức sau bước $L$ được thay bằng một ước lượng giá trị của $S_L$ chứ không bằng $0$.
+**Cách xử lý.** Nếu giới hạn $L$ là một phần của bài toán, thời gian còn lại $L-t$ được đưa vào trạng thái, như robot dọn dãy bốn ô với $L=4$. Nếu giới hạn chỉ là của chương trình, bước $L$ là cắt lượt, và phần lợi tức sau bước $L$ được thay bằng một ước lượng giá trị của $S_L$ chứ không bằng $0$.
 
 **Giới hạn.** Với $\gamma=\tfrac12$, sai lệch $2\cdot2^{-(L-t)}$ chỉ đáng kể ở vài bước cuối. Với $\gamma=0{,}99$, $L=500$ như CartPole-v1, phần thưởng $1$ mỗi bước và một chính sách giữ được cột mãi, giá trị thật là $100$ và sai lệch ở bước $t$ là $100\cdot0{,}99^{\,500-t}$, khoảng $37$ ở bước $400$.
 :::
