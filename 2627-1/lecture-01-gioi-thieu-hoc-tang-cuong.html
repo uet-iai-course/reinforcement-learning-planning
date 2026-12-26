@@ -19,7 +19,7 @@
 <h2>Tiên quyết và quy ước</h2>
 <p>Kỳ vọng là trung bình theo xác suất.</p>
 <div>$$\mathbb E[Z]=\sum_z z\,\Pr(Z=z)$$</div>
-<p class="fragment" data-fragment-index="1">$Z$: thắng 1, khác 0; $Y=y$: các ván qua thế đang xét.</p>
+<p class="fragment" data-fragment-index="1">$Z$: X thắng 1, khác 0; $Y=y$: các ván qua thế cờ đang xét.</p>
 <div class="fragment" data-fragment-index="1">$$\begin{aligned}\mathbb E[Z\,\underline{\mid Y=y}\,]&=0\cdot\Pr(Z=0\mid Y=y)+1\cdot\Pr(Z=1\mid Y=y)\\&=\Pr(Z=1\mid Y=y)\end{aligned}$$</div>
 <p>Nhãn (học có giám sát): đầu ra đúng.</p>
 <p><strong>Ký hiệu:</strong> X chọn tại $t=0,1,\dots$; O đáp trước $t+1$.</p>
@@ -62,15 +62,16 @@
 <div class="grid2 fig-left">
 <div class="r-stack">
 <img src="img/lec-01/ban-co-p-de-doa-deck-base.svg" width="360" alt="Thế cờ p: O đe dọa đường 7–8–9; X đánh ô 9 tạo hai đe dọa ở ô 1 và ô 6. Lớp nền: bàn ba nhân ba, X ở ô 3, 5; O ở ô 2, 7, 8; ô 1, 4, 6, 9 trống và mang số; trên bàn ghi đến phiên X, ba quân thẳng hàng thắng."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/ban-co-p-de-doa-deck-l4.svg" width="360" alt="X đánh ô 4 (khoanh). Điểm phân nhánh nối bằng nét đứt với nhãn chưa biết nước đáp. Nhánh trên, nhãn O 9: bàn nhỏ, O đáp ô 9 (khoanh nét đứt), đường 7–8–9 nét liền, O thắng. Nhánh dưới, nhãn O 1 → X 6: bàn nhỏ, O đáp ô 1 (khoanh nét đứt), hai ô 6 và 9 tô vàng với nhãn còn ô 6, 9; X đi ô 6 (khoanh nét liền), đường 4–5–6 nét liền, X thắng. Quân X ở ô 4 cùng vị trí trên hai bàn nhỏ."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/ban-co-p-de-doa-deck-l4.svg" width="360" alt="Bàn p thu nhỏ, trên bàn ghi X đi ô 4, quân X ở ô 4 khoanh, các ô trống 1, 6, 9 mang số; huy hiệu 2 cạnh dòng đến phiên X. Điểm phân nhánh mang huy hiệu 2, nhãn hai nhánh minh họa; dưới bàn ghi chưa biết nước đáp, nét đứt tới điểm phân nhánh (huy hiệu 4). Nhánh trên, nhãn O 9: bàn nhỏ, O đáp ô 9 (khoanh nét đứt), đường 7–8–9 nét liền, O thắng: 0 (huy hiệu 3). Nhánh dưới, nhãn O 1: bàn nhỏ, O đáp ô 1 (khoanh nét đứt), ô 6 và 9 tô vàng, nhãn còn ô 6, 9 (huy hiệu 4); mũi tên X 6 sang bàn thứ hai: X đi ô 6, đường 4–5–6 nét liền, X thắng: 1 (huy hiệu 3)."/>
 </div>
 <div>
+<p class="fragment" data-fragment-index="1">Ba đặc điểm:</p>
 <ul>
 <li class="fragment" data-fragment-index="1">X chọn nhiều lần.</li>
-<li class="fragment" data-fragment-index="2"><strong>Lựa chọn trước ảnh hưởng tình huống sau.</strong></li>
+<li class="fragment" data-fragment-index="2"><strong>Nước trước đổi tình huống sau.</strong></li>
 <li class="fragment" data-fragment-index="3">Hết ván mới biết thắng thua.</li>
 </ul>
-<p class="fragment" data-fragment-index="4">Phi ví dụ: phân loại ảnh; dự đoán không đổi ảnh sau.</p>
+<p class="fragment" data-fragment-index="4">Phi ví dụ: phân loại ảnh, không đổi ảnh sau.</p>
 </div>
 </div>
 <aside class="notes"><p>Ví dụ 01.1. Cùng nước X 4, O đáp ô 9 thì O thắng theo đường 7–8–9; O đáp ô 1 thì X đi ô 6 và thắng theo đường 4–5–6. Sau X 4 và O 1, X còn ô 6 và ô 9: nước trước quyết định X còn những lựa chọn nào. Bài toán có ba đặc điểm trên, cộng với phản hồi chưa biết trước, gọi là bài toán quyết định tuần tự (sequential decision problem). Phân loại ảnh có nhãn là phi ví dụ: chỉ một lần chọn, đáp án đúng có ngay, lựa chọn không đổi điều xảy ra sau. Nếu O chọn đều, xác suất thắng sau bốn nước là $\tfrac23,\tfrac13,\tfrac23,1$ (Nhận xét 01.1).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Ví dụ 01.1, Nhận xét 01.1.</p></aside>
@@ -78,7 +79,7 @@
 
 <section data-slide-id="L01-1-07" data-buoc="van-de">
 <h2>Vấn đề trung tâm</h2>
-<img src="img/lec-01/kinh-nghiem-p-deck.svg" width="640" alt="Bên trái bàn p: X ở ô 3, 5; O ở ô 2, 7, 8; ô 1, 4, 6, 9 trống và mang số; trên bàn ghi X muốn thắng, dưới bàn thế cờ p. Bên phải một khung nền xám nhạt, tiêu đề ví dụ các ván cũ, chứa ba bàn nhỏ đã kết thúc từ p: X 4, O 1, X 6, đường 4–5–6, thắng; X 1, O 9, đường 7–8–9 màu lục, thua; X 9, O 1, X 6, đường 3–6–9, thắng. Mũi tên từ khung về bàn p, nhãn kinh nghiệm. Góc trên phải một thẻ viền đứt màu xám: chưa biết cách O chọn."/>
+<img src="img/lec-01/kinh-nghiem-p-deck.svg" width="640" alt="Bên trái bàn p: X ở ô 3, 5; O ở ô 2, 7, 8; ô 1, 4, 6, 9 trống và mang số; trên bàn ghi X muốn thắng, cạnh đó huy hiệu 6; dưới bàn thế cờ p. Bên phải một khung nền xám nhạt, tiêu đề ví dụ các ván cũ, chứa ba bàn nhỏ đã kết thúc từ p: X 4, O 1, X 6, đường 4–5–6, thắng; X 1, O 9, đường 7–8–9 màu lục, thua; X 9, O 1, X 6, đường 3–6–9, thắng. Mũi tên từ khung về bàn p, nhãn kinh nghiệm. Góc trên phải một thẻ viền đứt màu xám: chưa biết cách O chọn, cuối thẻ huy hiệu 4."/>
 <p>X muốn thắng, chỉ biết O qua kinh nghiệm.</p>
 <div class="box"><p><strong>Câu hỏi:</strong> Bài toán của Học tăng cường được mô tả bằng những thành phần nào?</p></div>
 <aside class="notes"><p>Câu trả lời đi qua năm mạch. Mạch 2: tác tử chọn hành động, môi trường trả phần thưởng và trạng thái; phần thưởng đánh giá, không chỉ dẫn. Mạch 3: mục tiêu đo bằng lợi tức, tổng phần thưởng tới hết lượt. Mạch 4: chính sách chọn hành động, giá trị là kỳ vọng của lợi tức dưới chính sách, mô hình dự báo môi trường. Mạch 5: năm hệ thống thật mô tả được như vậy. Mạch 6: cách mô tả đứng vững khi mục tiêu viết được thành phần thưởng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, phần mở chương.</p></aside>
@@ -102,7 +103,7 @@
 <img src="img/lec-01/vong-tuong-tac-don-deck-base.svg" width="700" alt="Sơ đồ neo rút gọn: khối trái tác tử, khối phải môi trường có hình bàn cờ; chưa có mũi tên. Cùng vị trí khối với sơ đồ neo đủ."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-01/vong-tuong-tac-don-deck-l1.svg" width="700" alt="Khối tác tử tô vàng, ghi tác tử · X, chữ X lớn trong khối; mũi tên hành động sang môi trường; bàn cờ trong môi trường thành thế cờ p: X ở ô 3, 5; O ở ô 2, 7, 8."/>
 </div>
-<p class="fragment" data-fragment-index="2"><strong>Trực quan.</strong> Tác tử là phần ra quyết định, điều khiển được.</p>
+<p class="fragment" data-fragment-index="2"><strong>Trực quan.</strong> Tác tử chỉ đổi được nước mình chọn; nước O đến từ bên ngoài.</p>
 <aside class="notes"><p>Ở $p$, X chọn một ô trong $\{1,4,6,9\}$ và không ai quyết định thay. Nước trả lời của O thì X không chọn; X chỉ nhìn thấy nó sau khi đã đi. Sơ đồ là vòng tương tác của cả bài. Lớp tô làm nổi khối tác tử; các mạch sau đặt vào khối này ba ô chính sách, giá trị, mô hình.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §2.1.</p></aside>
 </section>
 
@@ -110,7 +111,7 @@
 <h2>Tác tử</h2>
 <p><strong>Định nghĩa.</strong> Tác tử (agent): nhận quan sát, chọn hành động (action) hợp lệ.</p>
 <ul>
-<li><strong>ra quyết định</strong>: X chọn ô trống;</li>
+<li><strong>ra quyết định</strong>: X cần quy tắc chọn ô trống;</li>
 <li><strong>chỉ phần điều khiển được</strong>: O nằm ngoài.</li>
 </ul>
 <aside class="notes"><p>Định nghĩa 01.2, phần tác tử; định nghĩa đầy đủ gồm cả môi trường và vòng tương tác, ở trang môi trường. Hai thuộc tính là điều phải kiểm khi xếp một thành phần vào tác tử. Thuộc tính thứ hai quyết định ranh giới: thứ gì tác tử không thay đổi tùy ý được thì thuộc môi trường. Bàn cờ cũng thuộc môi trường, vì X chỉ đổi bàn cờ qua nước đi và theo luật.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Định nghĩa 01.2.</p></aside>
@@ -121,11 +122,11 @@
 <table>
 <thead><tr><th>Tác tử</th><th>Môi trường</th><th>Lý do</th></tr></thead>
 <tbody>
-<tr><td>X chọn ô</td><td>O chọn nước</td><td>X không chọn</td></tr>
-<tr><td>chương trình robot</td><td>bánh xe, cảm biến</td><td>theo vật lý</td></tr>
+<tr><td>X chọn ô</td><td>O chọn nước</td><td>X không chọn thay O</td></tr>
+<tr><td>chương trình robot</td><td>bánh xe, cảm biến</td><td>lệnh khác chuyển động</td></tr>
 </tbody>
 </table>
-<p class="fragment">Chương trình chọn lệnh; chuyển động, số đo theo vật lý.</p>
+<div class="fragment text-center"><img src="img/lec-01/robot-than-deck.svg" width="500" alt="Hình cắt ngang thân robot hút bụi đặt trên sàn. Bên trong thân, chỉ hộp chương trình có viền xanh đậm ghi tác tử. Hai bánh xe, cảm biến ở đáy thân và sàn tô màu lục của môi trường, chú thích môi trường ở góc trên phải. Mũi tên lục từ cảm biến lên chương trình ghi sạch; mũi tên xanh đậm từ chương trình xuống bánh xe phải ghi lệnh sang phải."/></div>
 <aside class="notes"><p>Robot dọn sàn là robot của dãy bốn ô ở trang sau: chương trình trong robot chọn lệnh, bánh xe và cảm biến thực hiện lệnh và báo lại. Chương trình đặt được lệnh nhưng không đặt được bánh xe quay bao nhiêu hay cảm biến báo gì, nên bánh xe và cảm biến thuộc môi trường dù nằm trong thân robot. Ranh giới là giới hạn của quyền điều khiển, không phải ranh giới vật lý. Nếu O cũng học thì O là một tác tử khác; với X, O vẫn thuộc môi trường.</p><p class="note-source"><strong>Nguồn:</strong> Sutton và Barto (2018), §3.1, tr. 50; ghi chú bài giảng Bài 01, §2.1.</p></aside>
 </section>
 
@@ -157,7 +158,7 @@
 <h2>Ví dụ: dãy tương tác của ván X 4, O 1, X 6</h2>
 <div class="r-stack">
 <img src="img/lec-01/day-tuong-tac-p-q-deck-base.svg" width="800" alt="Dãy tương tác của ván X 4, O 1, X 6. Lớp nền: bàn p, X ở ô 3, 5; O ở ô 2, 7, 8; ô 1, 4, 6, 9 trống; trên bàn nhãn X thấy cả bàn."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/day-tuong-tac-p-q-deck-l1.svg" width="800" alt="Mũi tên X 4, O 1 có một ngoặc chung, mang R 1 = 0 (màu gạch), nhãn lần chọn đầu, tới bàn q (X ở ô 3, 4, 5; O ở ô 1, 2, 7, 8; ô 6, 9 trống); nét đứt mảnh từ chữ O 1 tới quân O ở ô 1 của q; trên đoạn O 1 nhãn phản hồi, cạnh đó O chọn đều (σ)."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/day-tuong-tac-p-q-deck-l1.svg" width="800" alt="Mũi tên X 4, O 1 có một ngoặc chung, mang R 1 = 0 (màu gạch), nhãn lần chọn đầu, tới bàn q (X ở ô 3, 4, 5; O ở ô 1, 2, 7, 8; ô 6, 9 trống); nét đứt mảnh từ chữ O 1 tới quân O ở ô 1 của q; trên đoạn O 1 nhãn phản hồi, cạnh đó O chọn đều (σ); cạnh chữ p dưới bàn p nhãn X chưa biết luật O."/>
 <img class="fragment" data-fragment-index="2" src="img/lec-01/day-tuong-tac-p-q-deck-l2.svg" width="800" alt="Mũi tên X 6 mang R 2 = 1, nhãn lần chọn sau, tới bàn X thắng, hàng 4–5–6 tô vàng."/>
 </div>
 <p>Thắng: $\tA{1}$, khác: $\tA{0}$.</p>
@@ -172,21 +173,23 @@
 
 <section data-slide-id="L01-2-06" data-buoc="tinh-chat">
 <h2>Trạng thái và quan sát</h2>
-<img src="img/lec-01/robot-four-cells-deck.svg" width="900" alt="Bên trái một bàn cờ nhỏ, nhãn X thấy cả bàn. Bên phải dãy bốn ô 1 đến 4, robot ở ô 1, rác ở ô 4, ba mũi tên phải. Trên ô 1, 2, 3 ghi sạch, trên ô 4 ghi bẩn; ngoặc gom ba chữ sạch, nhãn O 0 = O 1 = O 2: sạch, cạnh ngoặc ghi chưa biết vị trí. Dưới ô 1, 2, 3 ghi trạng thái (ô, số lệnh đã dùng): S 0 = (ô 1, 0), S 1 = (ô 2, 1), S 2 = (ô 3, 2); ngoặc dưới nhãn khác trạng thái. Góc phải dưới: hết 4 lệnh: dừng."/>
-<p><strong>Định nghĩa.</strong> Trạng thái (state) $S_t$: cấu hình luật dùng; quan sát (observation) $O_t$: phần tác tử nhận.</p>
-<p class="fragment"><strong>Lưu ý:</strong> riêng quan sát “sạch” chưa xác định được vị trí.</p>
+<div class="r-stack">
+<img src="img/lec-01/robot-four-cells-deck.svg" width="900" alt="Bên trái một bàn cờ nhỏ, nhãn X thấy cả bàn, dưới đó O t = S t. Bên phải dãy bốn ô 1 đến 4, robot ở ô 1, rác ở ô 4 (cạnh rác ghi hút), ba mũi tên phải. Trên ô 1, 2, 3 ghi sạch, trên ô 4 ghi bẩn; ngoặc gom ba chữ sạch, nhãn O 0 = O 1 = O 2: sạch, cạnh ngoặc ghi chưa biết vị trí. Dưới ô 1, 2, 3 ghi trạng thái bộ ba (vị trí, tình trạng ô 4, số lệnh đã dùng): S 0 = (1, còn rác, 0), S 1 = (2, còn rác, 1), S 2 = (3, còn rác, 2); ba đường chỉ nối ba thành phần của S 0 với nhãn vị trí, tình trạng ô 4, lệnh đã dùng; mũi tên từ nhãn khác trạng thái chỉ về hàng ba trạng thái. Nét đứt từ lệnh đã dùng tới hết 4 lệnh: dừng."/>
+<img class="fragment" src="img/lec-01/robot-four-cells-deck-l1.svg" width="900" alt="Dưới hàng ba trạng thái một ngoặc màu gạch, từ phần bên phải ô 1 tới giữa ô 3, dưới ngoặc ghi từ ô 1, hai lệnh phải."/>
+</div>
+<p><strong>Định nghĩa.</strong> Trạng thái (state) $S_t$: cấu hình luật dùng để sinh bước kế; quan sát (observation) $O_t$: phần tác tử nhận.</p>
 <aside class="notes"><p>Định nghĩa 01.3. Biết $S_t$ và $A_t$ thì xác định được phân phối của $R_{t+1}$ và $S_{t+1}$, không cần phần còn lại của lịch sử. Robot của Ví dụ 01.2 bắt đầu ở ô 1, cảm biến chỉ báo sạch hay bẩn cho ô đang đứng; lượt bị cắt sau $L=4$ hành động, nên luật cần số lệnh đã dùng: trạng thái gồm vị trí, ô có rác và số lệnh đã dùng. Khi $O_t=S_t$ ở mọi bước, tác tử quan sát đầy đủ (fully observable), như X. Ở ô 1, 2, 3 robot cùng thấy sạch dù còn cách rác ba, hai, một lần sang phải: cùng quan sát, khác trạng thái, nên robot quan sát một phần.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Ví dụ 01.2, Định nghĩa 01.3, Nhận xét 01.4.</p></aside>
 </section>
 
 <section data-slide-id="L01-2-07" data-buoc="vi-du">
 <h2>Môi trường: hai cách phân loại</h2>
 <p>Hai trục độc lập: luật và mức quan sát.</p>
-<img src="img/lec-01/phan-loai-moi-truong-deck.svg" width="720" alt="Lưới hai nhân hai. Cột: luật tất định, luật ngẫu nhiên. Hàng: quan sát đủ, quan sát thiếu. Ô (quan sát đủ, luật ngẫu nhiên): bàn cờ nhỏ thế cờ p, chữ Tic-tac-toe, nhãn O chọn đều (σ) màu lục. Ô (quan sát thiếu, luật tất định): dãy bốn ô, robot ở ô 1 tô vàng, chữ robot, nhãn chỉ thấy một ô. Hai ô còn lại nền xám nhạt, để trống. Mũi tên dưới cột luật ngẫu nhiên: ước lượng bằng nhiều ván. Mũi tên bên phải hàng quan sát thiếu: lịch sử có thể giúp."/>
+<img src="img/lec-01/phan-loai-moi-truong-deck.svg" width="720" alt="Lưới hai nhân hai. Cột: luật tất định, luật ngẫu nhiên. Hàng: quan sát đủ, quan sát thiếu. Ô (quan sát đủ, luật tất định): dãy bốn ô đều tô vàng, robot ở ô 1, chữ robot, dưới dãy một đồng hồ nhỏ ghi 0/4 lệnh và nhãn thấy đủ, dưới đó (giả định). Ô (quan sát đủ, luật ngẫu nhiên): bàn cờ nhỏ thế cờ p, chữ Tic-tac-toe, nhãn O chọn đều (σ) màu lục. Ô (quan sát thiếu, luật tất định): dãy bốn ô, robot ở ô 1 tô vàng, chữ robot, nhãn chỉ thấy một ô. Ô (quan sát thiếu, luật ngẫu nhiên): dãy bốn ô, robot ở ô 1 tô vàng, nét đứt cong từ ô 1 sang ô 2, chữ robot, nhãn trượt, thấy một ô, dưới đó (biến thể). Mũi tên dưới cột luật ngẫu nhiên: ước lượng trung bình. Mũi tên bên phải hàng quan sát thiếu: lịch sử có thể giúp."/>
 <aside class="notes"><p>Một thành phần thuộc môi trường khi nằm ngoài tác tử và trả phản hồi theo luật. Ký hiệu $\sigma$ là quy tắc chọn nước của O: O chọn đều các ô trống. Khi O chọn chỉ theo thế cờ hiện tại, trạng thái là thế cờ đến phiên X, và luật ngẫu nhiên vì nước của O ngẫu nhiên. Robot trái Tic-tac-toe ở cả hai điểm: cùng trạng thái và cùng lệnh luôn cho cùng ô kế, còn cảm biến chỉ báo ô đang đứng. Hai trục độc lập: tính ngẫu nhiên nói về phản hồi, mức quan sát nói về thông tin tác tử nhận. Hai hệ quả: với luật ngẫu nhiên, kết quả một ván chưa nói được nước tốt hay xấu; với quan sát một phần, tác tử phải gom thông tin từ các bước trước.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §2.2, §3.3.</p></aside>
 </section>
 
 <section data-slide-id="L01-2-08" data-buoc="tinh-chat">
-<h2>Ba dạng tín hiệu học</h2>
+<h2>Tín hiệu học và ba dạng học</h2>
 <div class="grid2 fig-right">
 <div>
 <p>X thấy bàn cờ, nhưng chưa biết nước nào tốt.</p>
@@ -194,8 +197,8 @@
 
 </div>
 <div class="r-stack">
-<img class="fragment" data-fragment-index="1" src="img/lec-01/nhan-thuong-p-deck.svg" width="817" alt="Hai bàn p ở phần trên hình. Bàn trái: ô 9 tô vàng, nhãn nhãn, chỉ ô 9, mũi tên tới ô 9. Bàn phải: X đã đi ô 4 (tô vàng), thẻ R 1 = 0 màu gạch nối vào ô 4; ô 1, 6, 9 ghi dấu hỏi; nhãn phần thưởng, chỉ chấm ô 4, dấu hỏi: chưa thử. Phần dưới để trống cho lớp ba dạng tín hiệu học."/>
-<img class="fragment" data-fragment-index="2" src="img/lec-01/learning-signals-deck.svg" width="817" alt="Ba khối cạnh nhau. Có giám sát: nhãn đúng cho mỗi mẫu; dưới khối: đầu ra đúng. Không giám sát: dữ liệu không nhãn; dưới khối: tìm cấu trúc. Tăng cường: phần thưởng đánh giá hành động đã chọn; dưới khối: chấm hành động."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/nhan-thuong-p-deck.svg" width="817" alt="Hai bàn p ở phần trên hình. Bàn trái: ô 9 tô vàng, nhãn nhãn, chỉ ô 9, mũi tên tới ô 9. Bàn phải: X đã đi ô 4 (tô vàng), mũi tên lục từ ô 4 ra ngoài, nhãn O đáp 1, tới thẻ R 1 = 0 màu gạch; ô 1, 6, 9 ghi dấu hỏi; nhãn phần thưởng, kết quả sau ô 4, dấu hỏi: X chưa thử, chưa biết. Phần dưới để trống cho lớp ba dạng tín hiệu học."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/learning-signals-deck-nhom.svg" width="817" alt="Ba khối cạnh nhau. Có giám sát: nhãn đúng cho mỗi mẫu; dưới khối: đầu ra đúng. Không giám sát: bốn ảnh ô sàn không nhãn, hai ảnh nhiều chấm bẩn, hai ảnh ít chấm; hai đường bao nét đứt gom hai ảnh giống nhau thành một nhóm; trong khối ghi nhóm theo độ giống; dưới khối: không có đầu ra. Tăng cường: phần thưởng (màu gạch) đánh giá hành động đã chọn; dưới khối: chấm hành động."/>
 </div>
 </div>
 <aside class="notes"><p>Ở $p$, X đã đánh ô 4 và nhận $R_1=0$; con số này đánh giá kết quả sau nước đã chọn, không nói ô 9 tốt hơn. Một nhãn thì nói thẳng nước đúng ở $p$ là ô 9. Định nghĩa 01.5: học có giám sát học từ các cặp đầu vào và nhãn đúng; học không giám sát học từ dữ liệu không nhãn để tìm cấu trúc, tín hiệu là chính cấu trúc ấy; Học tăng cường học từ dãy tương tác, tín hiệu là phần thưởng, mục tiêu là làm lớn kỳ vọng của tổng phần thưởng từ lúc chọn trở đi.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Định nghĩa 01.5.</p></aside>
@@ -206,10 +209,10 @@
 <table>
 <thead><tr><th>Dữ kiện</th><th>Vai trò</th><th>Vì sao</th></tr></thead>
 <tbody>
-<tr><td>$\tA{R_1}=0$</td><td>phần thưởng</td><td>chấm nước đã chọn</td></tr>
+<tr><td>$\tA{R_1}=0$</td><td>phần thưởng</td><td>chấm nước đã đi</td></tr>
 <tr><td>“ô 9 đúng”</td><td>nhãn</td><td>chỉ nước cần chọn</td></tr>
 <tr><td>nước kiện tướng</td><td>nhãn</td><td>mẫu bắt chước</td></tr>
-<tr><td><em>điểm ván của kiện tướng</em></td><td><em>không là tín hiệu của X</em></td><td><em>chấm người khác</em></td></tr>
+<tr><td><em>điểm ván kiện tướng</em></td><td><em>không phải thưởng của X</em></td><td><em>X không chơi ván ấy</em></td></tr>
 </tbody>
 </table>
 <aside class="notes"><p>Câu "nước đúng ở $p$ là ô 9" cho đầu ra đúng ứng với $p$, bất kể X vừa đánh ô nào. Hai số $R_1=0$ gắn với nước X đã đánh, một nước thuộc ván thua, một nước thuộc ván thắng. Tập ván của kiện tướng ghi các cặp thế cờ và nước đi: đó là tập nhãn khi X bắt chước, vì nước trong mỗi cặp không phải nước X đã chọn. Kết quả ván riêng của kiện tướng đánh giá cách chơi của kiện tướng, nên không là tín hiệu đánh giá hành động của X. Nhãn vẫn là tín hiệu học, chỉ không phải phần thưởng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §2.3.</p></aside>
@@ -220,13 +223,18 @@
 <table class="trace">
 <thead><tr><th></th><th>Có giám sát</th><th>Tăng cường</th><th>Bài toán con</th></tr></thead>
 <tbody>
-<tr class="trace-step fragment"><td>tín hiệu</td><td>nhãn</td><td>phần thưởng</td><td>tự tìm nước tốt</td></tr>
-<tr class="trace-step fragment"><td>phản hồi</td><td>sẵn có</td><td>có thể trễ</td><td>gán công nước 4, 6</td></tr>
-<tr class="trace-step fragment"><td>nước chưa chọn</td><td>không thử</td><td>phải thử</td><td>thử ô 9, dùng ô 4</td></tr>
-<tr class="trace-step fragment"><td>ai sinh dữ liệu</td><td>cho trước</td><td>tác tử</td><td>luôn ô 1: không gặp $q$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="1"><td>tín hiệu</td><td>nhãn</td><td>phần thưởng</td><td>tìm nước tốt</td></tr>
+<tr class="trace-step fragment" data-fragment-index="2"><td>phản hồi</td><td>sẵn có</td><td>có thể trễ</td><td>gán công: $\tA{R_2}$ cho 4, 6</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td>nước chưa chọn</td><td>không cần thử</td><td>chưa phản hồi</td><td>thử ô 9 hay ô 4</td></tr>
+<tr class="trace-step fragment" data-fragment-index="4"><td>dữ liệu</td><td>có sẵn</td><td>do cách chơi</td><td>thu dữ liệu ở $q$</td></tr>
 </tbody>
 </table>
-<p class="fragment"><strong>Kết luận:</strong> gộp phần thưởng để đánh giá cả ván.</p>
+<div class="grid2 fig-right">
+<div>
+<p class="fragment" data-fragment-index="5"><strong>Kết luận:</strong> gộp thưởng để đánh giá cả ván.</p>
+</div>
+<img class="fragment" data-fragment-index="4" src="img/lec-01/cay-khong-gap-q-deck.svg" width="400" alt="Cây nhỏ từ thế cờ p (X ở ô 3, 5; O ở ô 2, 7, 8). Trên cùng ghi X luôn đi ô 1. Nhánh trên nét đậm, nhãn X 1, tới bàn có X ở ô 1 (khoanh). Nhánh dưới nét đứt mờ, nhãn X 4, O 1, tới bàn q mờ, quân O ở ô 1 khoanh nét đứt, cạnh đó ghi không gặp."/>
+</div>
 <aside class="notes"><p>Nhận xét 01.6, bốn khác biệt trên các ván từ $p$. Phần thưởng là phản hồi đánh giá (evaluative feedback), phụ thuộc vào hành động đã chọn; nhãn là phản hồi chỉ dẫn (instructive feedback), không phụ thuộc. Khi chưa biết luật, tác tử chỉ biết hành động khác có tốt hơn không sau khi thử nó: học bằng thử và sai (trial-and-error). Dữ liệu phụ thuộc thứ tự: X phải đánh ô 4 rồi mới gặp $q$. Mỗi hàng đặt ra một việc: tìm nước tốt khi không ai chỉ, gán công giữa nước 4 và nước 6, chọn giữa thử ô 9 và dùng nước đã biết, chấp nhận dữ liệu đổi theo cách chọn. </p><p class="note-source"><strong>Nguồn:</strong> Sutton và Barto (2018), Ch. 2, tr. 25; ghi chú bài giảng Bài 01, Nhận xét 01.6.</p></aside>
 </section>
 
@@ -263,7 +271,7 @@
 <li>Ảnh ô sàn có nhãn sạch, bẩn; đoán nhãn ảnh mới.</li>
 <li>Ảnh ô sàn không nhãn; chia nhóm.</li>
 <li>X chơi với đối thủ lạ; nhận $1$ khi vừa thắng, $0$ nếu không.</li>
-<li>Mỗi kỳ tự chọn cách học, dùng điểm cuối kỳ để điều chỉnh.</li>
+<li>Sinh viên chỉ biết điểm tổng kết cuối học kỳ, sau khi đã chọn cách học.</li>
 </ol>
 <aside class="notes"><p>Bài tập 01.2 của ghi chú, kiểm năng lực phân biệt ba dạng tín hiệu học; tệp bài tập không có bài nào cho mạch 2. Gợi ý: hỏi dữ liệu có sẵn trước hay do người học sinh ra, và tín hiệu có cho biết đầu ra đúng không. Câu (d) là Học tăng cường: điểm tổng kết là một số đánh giá đến sau cả chuỗi lựa chọn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Bài tập 01.2.</p></aside>
 </section>
@@ -284,7 +292,7 @@
 <p>Kết quả ván phải ghi thành số sau mỗi chuyển (transition) $S_t\to S_{t+1}$.</p>
 <div class="r-stack">
 <img src="img/lec-01/vong-tuong-tac-don-deck-base.svg" width="640" alt="Sơ đồ neo rút gọn: khối trái tác tử, khối phải môi trường có hình bàn cờ; chưa có mũi tên. Cùng vị trí khối với sơ đồ neo đủ."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/vong-tuong-tac-don-deck-l3.svg" width="640" alt="Ba mũi tên hành động A t, quan sát O t+1, phần thưởng R t+1; mũi tên phần thưởng tô vàng; trong khối tác tử một ngoặc đứng bao ba mũi tên, nhãn một chuyển."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/vong-tuong-tac-don-deck-l3.svg" width="640" alt="Ba mũi tên hành động A t, quan sát O t+1, phần thưởng R t+1; khung vàng bao cả nhãn phần thưởng; trong khối tác tử một dải thời gian mảnh: mốc t ghi O t, A t, mốc t + 1 ghi R t+1, O t+1; ngoặc trên dải giữa hai mốc, nhãn một chuyển."/>
 </div>
 <table class="fragment" data-fragment-index="2">
 <thead><tr><th>Sau chuyển</th><th>thắng</th><th>hòa</th><th>thua</th><th>chưa hết ván</th></tr></thead>
@@ -301,35 +309,36 @@
 <li><strong>mỗi chuyển một số;</strong></li>
 <li><strong>do bài toán quy định</strong>.</li>
 </ul>
-<p><strong>Giả thiết:</strong> độ lớn $\le R_{\max}$.</p>
+<p><strong>Giả thiết:</strong> $\lvert \tA{R_{t+1}}\rvert\le R_{\max}$; cờ: $R_{\max}=1$.</p>
 <aside class="notes"><p>Định nghĩa 01.7. Phần thưởng chấm chuyển (transition) từ bước $t$ sang bước $t+1$, vì vậy mang chỉ số $t+1$. Giả thiết $\lvert R_{t+1}\rvert\le R_{\max}$ là điều kiện của cận lợi tức về sau; với mã hóa $(1,0,0)$, $R_{\max}=1$. Thuộc tính thứ ba: tác tử không đổi được phần thưởng. Luật của môi trường tính phần thưởng, nên phần thưởng thuộc môi trường, kể cả khi người thiết kế là người chọn cách tính.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Định nghĩa 01.7.</p></aside>
 </section>
 
 <section data-slide-id="L01-3-03" data-buoc="vi-du">
 <h2>Phần thưởng: ví dụ và phi ví dụ</h2>
+<p>Ví dụ: ván thắng $\tA{R_1}=0$, $\tA{R_2}=1$.</p>
 <table>
-<thead><tr><th>Ví dụ</th><th>Phi ví dụ</th><th>Thuộc tính thiếu</th></tr></thead>
+<thead><tr><th>Phi ví dụ</th><th>Thiếu</th></tr></thead>
 <tbody>
-<tr><td>ván thắng: $\tA{R_1}=0$, $\tA{R_2}=1$</td><td>“ô 9 đúng”</td><td>một số thực</td></tr>
-<tr><td>robot: $\tA{-0{,}1}$ mỗi lần đi</td><td>chỉ ghi tổng</td><td>mỗi chuyển một số</td></tr>
-<tr><td>thắng nhận $\tA{1}$</td><td>X tự cộng điểm ô giữa</td><td>do bài toán quy định</td></tr>
+<tr><td>“ô 9 đúng”</td><td>một số thực</td></tr>
+<tr><td>bỏ trống $\tA{R_1}$</td><td>mỗi chuyển một số</td></tr>
+<tr><td>X tự cộng điểm</td><td>bài toán quy định</td></tr>
 </tbody>
 </table>
-<aside class="notes"><p>Ván X 4, O 1, X 6 cho $R_1=0$ ở chuyển đầu và $R_2=1$ ở chuyển cuối: mỗi chuyển một số. Robot có thể nhận $-0{,}1$ cho mỗi lần di chuyển và $+1$ khi hút được rác: phần thưởng có thể âm, bằng $0$ hoặc dương. Câu "nước đúng là ô 9" là một nhãn: nó chỉ dẫn nước đi, không chấm nước đã chọn, kể cả khi được mã hóa bằng số. Điểm cả ván không gắn với chuyển nào; muốn dùng nó, ta gán nó vào một chuyển. X tự thưởng mình khi chiếm ô giữa không phải phần thưởng: con số do tác tử đặt, không do bài toán quy định.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §3.1.</p></aside>
+<p class="fragment"><strong>Định nghĩa.</strong> Lượt (episode): các chuyển từ đầu tới $T$.</p>
+<aside class="notes"><p>Ván X 4, O 1, X 6 cho $R_1=0$ ở chuyển đầu và $R_2=1$ ở chuyển cuối: mỗi chuyển một số. Robot có thể nhận $-0{,}1$ cho mỗi lần di chuyển và $+1$ khi hút được rác: phần thưởng có thể âm, bằng $0$ hoặc dương. Câu "nước đúng là ô 9" là một nhãn: nó chỉ dẫn nước đi, không chấm nước đã chọn, kể cả khi được mã hóa bằng số. Ghi thưởng cho ván thắng mà bỏ trống chuyển đầu thì thiếu một con số cho chuyển đó. X tự thưởng mình khi chiếm ô giữa không phải phần thưởng: con số do tác tử đặt. Định nghĩa 01.7: lượt dừng ở sự kiện kết thúc do luật quy định; ván thắng có $T=2$, ván thua có $T=1$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Định nghĩa 01.6, Định nghĩa 01.7.</p></aside>
 </section>
 
 <section data-slide-id="L01-3-04" data-buoc="tinh-chat" class="compact">
-<h2>Một phần thưởng không phân biệt nước 1 với nước 4</h2>
+<h2>Hai nước cùng nhận 0, kết quả khác nhau</h2>
 <div class="grid2 fig-right">
 <div>
-<p class="fragment" data-fragment-index="2">Lượt (episode): tới khi kết thúc ở $T$.</p>
-<p class="fragment" data-fragment-index="3"><strong>Định nghĩa.</strong> Phần thưởng trễ (delayed reward): phản ánh đóng góp của hành động trước.</p>
-<p class="fragment" data-fragment-index="3">Phi ví dụ: quảng cáo, thưởng ngay.</p>
+<p class="fragment" data-fragment-index="3"><strong>Định nghĩa.</strong> Phần thưởng trễ (delayed reward): hậu quả của nước chỉ hiện ra muộn.</p>
+<p class="fragment" data-fragment-index="3">Phi ví dụ: quảng cáo hiện một lần, biết ngay khách có bấm không.</p>
 </div>
 <div class="r-stack">
 <img src="img/lec-01/delayed-reward-deck-base.svg" width="830" alt="Hai hàng chung cột thời gian t = 0, 1, 2, cùng xuất phát từ bàn p. Hàng trên: mũi tên X 4, O 1 mang R 1 = 0 tới bàn q. Hàng dưới: mũi tên X 1, O 9 mang R 1 = 0. Hai nhãn R 1 = 0 (màu gạch) căn thẳng trong một đường bao nét đứt; ngoặc một chuyển dưới mũi tên hàng dưới."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-01/delayed-reward-deck-l1.svg" width="830" alt="Hàng trên thêm mũi tên X 6 mang R 2 = 1 tới bàn X thắng, hàng 4–5–6 tô vàng, quân X ở ô 4 khoanh nét đứt; hàng dưới thêm bàn thua, O ở ô 9, hàng 7–8–9 tô vàng."/>
-<img class="fragment" data-fragment-index="2" src="img/lec-01/delayed-reward-deck-l2.svg" width="830" alt="Thẻ T = 2 dưới bàn thắng ở hàng trên, thẻ T = 1 bên phải bàn thua ở hàng dưới; mũi tên đứt màu vàng từ nhãn R 2 = 1 vòng ngược về nước X 4 của chuyển đầu, nhãn góp vào thắng."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/delayed-reward-deck-l2.svg" width="830" alt="Thẻ T = 2 dưới bàn thắng ở hàng trên, thẻ T = 1 bên phải bàn thua ở hàng dưới; mũi tên đứt màu vàng từ nhãn R 2 = 1 vòng ngược về nước X 4 của chuyển đầu, nhãn nước 4 góp phần."/>
 </div>
 </div>
 <aside class="notes"><p>Định nghĩa 01.7, phần lượt và thời điểm kết thúc. Một chuyển được đếm theo hành động của X, gồm cả nước trả lời của O nếu có. Ván thắng có $T=2$, ván thua có $T=1$. Lượt dừng khi có sự kiện kết thúc do luật quy định, hoặc bị cắt sau $L$ hành động (truncation). Quân X ở ô 4 nằm trong hàng thắng mà nước đó nhận $0$: hậu quả chỉ hiện ở chuyển cuối. Lần ngược từ kết quả về nước đã nhận $0$ là câu hỏi gán công. Quảng cáo trả thưởng ngay sau lần hiện, nên không có độ trễ này.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Định nghĩa 01.7, Ví dụ 01.4.</p></aside>
@@ -338,7 +347,7 @@
 <section data-slide-id="L01-3-05" data-buoc="tinh-chat" class="compact">
 <h2>Lợi tức</h2>
 <div class="grid2 fig-left">
-<img src="img/lec-01/delayed-reward-deck-l3.svg" width="760" alt="Hai ván thu gọn thành mốc thời gian và mũi tên. Hàng trên (X thắng): mốc 0, 1, 2; mũi tên R 1 = 0 và R 2 = 1 (màu gạch); ngoặc dưới cả hai chuyển ghi G 0 = 0 + 1 = 1 (màu xanh). Hàng dưới (X thua): mốc 0, 1; mũi tên R 1 = 0; ngoặc dưới chuyển duy nhất ghi G 0 = 0. Dưới cùng một hộp xanh: G 0 = R T; dưới hộp: thưởng giữa ván 0."/>
+<img src="img/lec-01/delayed-reward-deck-l3.svg" width="760" alt="Hai ván thu gọn thành mốc thời gian và mũi tên. Hàng trên (X thắng): mốc 0, 1, 2; mũi tên R 1 = 0 và R 2 = 1 (màu gạch); ngoặc dưới cả hai chuyển ghi G 0 = 0 + 1 = 1 (màu xanh). Hàng dưới (X thua): mốc 0, 1; mũi tên R 1 = 0; ngoặc dưới chuyển duy nhất ghi G 0 = 0. Dưới cùng một hộp xanh hai dòng: giữa ván thưởng 0, nên G 0 = R T."/>
 <div>
 <p class="fragment" data-fragment-index="1"><strong>Trực quan.</strong> Hai ván cùng nhận $\tA{0}$ đầu, khác lợi tức.</p>
 <p class="fragment" data-fragment-index="2"><strong>Định nghĩa.</strong> Lợi tức (return) từ bước $t$:</p>
@@ -356,10 +365,10 @@
 <div class="r-stack">
 <img src="img/lec-01/truc-loi-tuc-deck-base.svg" width="820" alt="Hai dải cạnh nhau, mỗi dải một trục thời gian ván thắng, ba mốc 0, 1, 2, hai mũi tên phần thưởng mang 0 và 1 (màu gạch). Dải trái, Ví dụ: ngoặc từ mốc 0 tới mốc 2 ghi G 0 = 0 + 1 = 1; ngoặc từ mốc 1 tới mốc 2 ghi G 1 = R 2 = 1. Dải phải, Phi ví dụ: chỉ có trục."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-01/truc-loi-tuc-deck-l1.svg" width="820" alt="Ở dải phải, ngoặc đỏ chỉ dưới mũi tên đầu, dấu gạch chéo, ghi R 1 ≠ G 0, thiếu R 2."/>
-<img class="fragment" data-fragment-index="3" src="img/lec-01/truc-loi-tuc-deck-l2.svg" width="820" alt="Ở dải trái, tại mốc 2 ghi G 2 = 0. Ở dải phải, vạch đứng tại mốc 2; ngoặc đỏ dưới cả hai mũi tên, dấu gạch chéo, ghi R 1 + R 2 ≠ G 2, đã nhận đến mốc 2."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/truc-loi-tuc-deck-l2.svg" width="820" alt="Ở dải trái, tại mốc 2 ghi G 2 = 0. Ở dải phải, vạch đứng tại mốc 2; ngoặc đỏ dưới cả hai mũi tên, dấu gạch chéo, ghi R 1 + R 2 ≠ G 2, đã nhận đến bước 2."/>
 </div>
 <div class="box fragment" data-fragment-index="2"><p><strong>Câu hỏi:</strong> ở ván thắng, $\tA{R_1}+\tA{R_2}$ có phải $\tB{G_2}$?</p></div>
-<p class="fragment" data-fragment-index="3"><strong>Lời giải:</strong> không; sau mốc 2 không còn thưởng nên $\tB{G_2}=0$.</p>
+<p class="fragment" data-fragment-index="3"><strong>Lời giải:</strong> không; sau bước 2 không còn thưởng nên $\tB{G_2}=0$.</p>
 <aside class="notes"><p>Lợi tức có hai điều: gồm mọi phần thưởng sau bước $t$, mỗi phần thưởng trọng số $1$; và tính trên một lượt cụ thể. Đứng ở mốc nào thì cộng các mũi tên bên phải mốc đó. $R_1$ đứng riêng bỏ mất phần thưởng $R_2=1$ của ván thắng. Ở chuyển cuối, phần thưởng đứng riêng vẫn bằng lợi tức, $G_1=R_2$. Câu hỏi là câu tự kiểm tra 3 của ghi chú §3: lượt đã kết thúc ở bước 2. Tổng cộng dồn từ đầu lượt là $G_0-G_t$ (Bài tập 01.4), không phải $G_t$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §3.2, câu tự kiểm tra 3, Bài tập 01.4.</p></aside>
 </section>
 
@@ -371,35 +380,36 @@
 <div class="grid2">
 <div>
 <p><strong>Chứng minh.</strong> Gộp phần sau số hạng đầu.</p>
-<p class="fragment" data-fragment-index="5"><strong>Nhận xét.</strong> Mỗi bước một phép cộng; cần ván đã kết thúc.</p>
+<p class="fragment" data-fragment-index="5"><strong>Nhận xét.</strong> Mỗi lần lùi một phép cộng; cần ván đã kết thúc.</p>
 </div>
-<table class="trace calc">
-<thead><tr><th>$t$</th><th>$\tA{R_{t+1}}$</th><th>$\tB{G_t}$</th></tr></thead>
-<tbody>
-<tr class="trace-step fragment" data-fragment-index="2"><td>$2$</td><td>hết lượt</td><td>$0$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="3"><td>$1$</td><td>$1$</td><td>$1+$<span class="trace-cell-changed">$0$</span>$=1$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="4"><td>$0$</td><td>$0$</td><td>$0+$<span class="trace-cell-changed">$1$</span>$=1$</td></tr>
-</tbody>
-</table>
+<div class="r-stack">
+<img src="img/lec-01/truy-hoi-loi-tuc-deck-base.svg" width="480" alt="Hàng tiêu đề ba cột: t, R t+1, G t. Bảng tính ngược lợi tức, ba cột t, R t+1, G t. Hàng t = 2: hết lượt, G = 0. Hàng t = 1: R = 1, G = 1 + 0 = 1, số 0 trong ô vàng. Hàng t = 0: R = 0, G = 0 + 1 = 1, số 1 trong ô vàng."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/truy-hoi-loi-tuc-deck-l1.svg" width="480" alt="Hàng t = 2: hết lượt, G 2 = 0."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/truy-hoi-loi-tuc-deck-l2.svg" width="480" alt="Hàng t = 1: R 2 = 1, G 1 = 1 + 0 = 1; số 0 trong ô vàng; mũi tên cong xanh từ kết quả G 2 = 0 xuống ô vàng."/>
+<img class="fragment" data-fragment-index="4" src="img/lec-01/truy-hoi-loi-tuc-deck-l3.svg" width="480" alt="Hàng t = 0: R 1 = 0, G 0 = 0 + 1 = 1; số 1 trong ô vàng; mũi tên cong xanh từ kết quả G 1 = 1 xuống ô vàng."/>
+</div>
 </div>
 <aside class="notes"><p>Mệnh đề 01.9, công thức (3.2): tách số hạng $R_{t+1}$ khỏi tổng (3.1), phần còn lại là $G_{t+1}$; hệ thức đúng trên từng lượt, với mọi phần thưởng và mọi luật. Bảng là ván X 4, O 1, X 6, đi từ cuối lượt về: $G_2=0$, rồi $G_1=R_2+G_2=1$, rồi $G_0=R_1+G_1=1$; cộng trực tiếp theo (3.1) cũng ra $0+1=1$. Mỗi hàng dùng kết quả của hàng ngay trên, ô được tô: ván đi xuôi, lợi tức tính ngược từ cuối. Cách tính này chỉ dùng được khi lượt đã kết thúc, trong khi nước phải chọn ngay trong ván.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Mệnh đề 01.9, Ví dụ 01.4.</p></aside>
 </section>
 
 <section data-slide-id="L01-3-08" data-buoc="tinh-chat" class="compact">
 <h2>Cận của lợi tức khi độ dài lượt bị chặn</h2>
-<img src="img/lec-01/can-loi-tuc-deck.svg" width="560" alt="Dải năm ô là giới hạn số chuyển. Hai ô đầu viền đậm màu gạch ghi R 1 0 và R 2 1; ba ô sau mờ, nét đứt, nhãn chung giới hạn. Ngoặc trên hai ô đầu: T = 2, ván từ p. Ngoặc dưới cả năm ô: L = 5: từ bàn trống."/>
+<div class="grid2">
+<img src="img/lec-01/can-loi-tuc-deck.svg" width="560" alt="Bên trái bàn p, dưới bàn ghi X chọn tối đa hai lần. Bên phải hai hàng ô, mỗi ô một chuyển. Hàng trên, ván X 4, O 1, X 6: hai ô viền đậm màu gạch R 1 = 0, R 2 = 1, nhãn T = 2. Hàng dưới, ván X 1, O 9: ô R 1 = 0 và một ô mờ nét đứt, nhãn T = 1. Ngoặc chung trên hai cột: từ p, T ≤ 2. Góc trên phải: mọi ván, L = 5. Dưới hai cột ghi mỗi khoản tối đa 1."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/robot-di-mai-deck.svg" width="420" alt="Robot kẹt ở mép trái (vách xám), không giới hạn số lệnh: dãy ô phần thưởng −0,1, −0,1, −0,1, dấu ba chấm, trục thời gian kéo dài sang phải; dưới robot ghi kẹt ở mép, dưới trục ghi tổng giảm mãi; trên dãy ô ghi không giới hạn lệnh."/>
+</div>
 <p><strong>Giả thiết:</strong> mọi lượt $T\le L$; $\lvert \tA{R_k}\rvert\le R_{\max}$.</p>
 <div class="grid2">
 <div>
 <div>$$\lvert \tB{G_t}\rvert\le\sum_{k=t+1}^{T}\lvert \tA{R_k}\rvert\le (T-t)\,R_{\max}\le L\,R_{\max}$$</div>
-<div class="fragment" data-fragment-index="1">$$\lvert \tB{G_0}\rvert=1\le 2\cdot 1\le 5\cdot 1$$</div>
+<div class="fragment" data-fragment-index="1">$$\lvert \tB{G_0}\rvert=\lvert \tA{0}+\tA{1}\rvert\le\lvert\tA{0}\rvert+\lvert\tA{1}\rvert\le \underbrace{2\cdot 1}_{(T-t)R_{\max}}\le \underbrace{5\cdot 1}_{L R_{\max}}$$</div>
 </div>
 <div>
 <p class="fragment" data-fragment-index="2"><strong>Chứng minh.</strong> Bất đẳng thức tam giác, rồi đếm $T-t$ số hạng.</p>
-<p class="fragment" data-fragment-index="3"><strong>Lưu ý:</strong> robot đi mãi, mỗi lần $\tA{-0{,}1}$: không còn cận.</p>
+<p class="fragment" data-fragment-index="3"><strong>Lưu ý:</strong> lượt vô hạn cần định nghĩa lại lợi tức.</p>
 </div>
 </div>
-<aside class="notes"><p>Từ bước $t$ còn $T-t\le L$ phần thưởng, mỗi phần thưởng có độ lớn không quá $R_{\max}$. Định nghĩa 01.10. Phần thưởng có thể âm, nên ta chặn độ lớn của tổng bằng tổng các độ lớn. $L=5$ là số nước tối đa của X trong cả ván từ bàn trống, chín ô; ván thắng từ $p$ có $T=2$. Với robot, $\lvert G_0\rvert\le4\cdot1=4$, và $G_0=0{,}7$ nằm trong cận đó. Cận có thể lớn hơn nhiều so với lợi tức thực nhận. Robot bị kẹt ở mép và không giới hạn số lệnh thì mỗi bước mất $0{,}1$, tổng giảm không chặn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §3.2.</p></aside>
+<aside class="notes"><p>Từ bước $t$ còn $T-t\le L$ phần thưởng, mỗi phần thưởng có độ lớn không quá $R_{\max}$. Định nghĩa 01.10. Phần thưởng có thể âm, nên ta chặn độ lớn của tổng bằng tổng các độ lớn. $L=5$ là số nước tối đa của X trong một ván; từ $p$, X đi tối đa hai nước, nên $T\le 2$; ván X 4, O 1, X 6 có $T=2$ và $G_0=0+1=1$. Với robot, $\lvert G_0\rvert\le4\cdot1=4$, và $G_0=0{,}7$ nằm trong cận đó. Cận có thể lớn hơn nhiều so với lợi tức thực nhận. Robot bị kẹt ở mép và không giới hạn số lệnh thì mỗi bước mất $0{,}1$, tổng giảm không chặn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §3.2.</p></aside>
 </section>
 
 <section data-slide-id="L01-3-09" data-buoc="ung-dung" class="compact">
@@ -408,14 +418,14 @@
 <table>
 <thead><tr><th>Hệ thống</th><th>Phần thưởng</th><th>Lợi tức</th></tr></thead>
 <tbody>
-<tr><td>DQN khi đánh giá</td><td>đổi điểm gốc</td><td>điểm cuối trừ đầu</td></tr>
-<tr><td>Quảng cáo</td><td>bấm $\tA{1}$, khác $\tA{0}$</td><td>tổng lần bấm mọi lượt ghé</td></tr>
+<tr><td>DQN khi đánh giá</td><td>mức đổi điểm</td><td>điểm cuối trừ đầu</td></tr>
+<tr><td>Quảng cáo, nhiều lần ghé</td><td>bấm $\tA{1}$, khác $\tA{0}$</td><td>tổng lần bấm</td></tr>
 <tr><td>TD-Gammon</td><td>thắng $\tA{1}$, khác $\tA{0}$</td><td>$\tB{1}$ khi thắng</td></tr>
-<tr><td>Robot</td><td>đi $\tA{-0{,}1}$, hút $\tA{1}$</td><td>$\tB{1-0{,}3=0{,}7}$</td></tr>
+<tr><td>Robot</td><td>đi $\tA{-0{,}1}$, hút $\tA{1}$</td><td>$\tB{1-3\cdot0{,}1=0{,}7}$</td></tr>
 </tbody>
 </table>
 <div>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/cung-nuoc-4-deck.svg" width="500" alt="Từ bàn p, nước X 4 tới điểm phân nhánh, nhãn O chọn (màu lục), rồi ba nhánh. Nhánh O 1: X 6, đường 4–5–6, G 0 = 1. Nhánh O 6: X 9 chặn, O 1 chặn, bàn kín, hòa, G 0 = 0. Nhánh O 9: đường 7–8–9 màu lục, O thắng, G 0 = 0."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/cung-nuoc-4-deck.svg" width="500" alt="Từ bàn p, nước X 4 tới điểm phân nhánh, nhãn O chọn (màu lục), rồi ba nhánh, mỗi nhánh ghi cả diễn biến. Nhánh O 1 → X 6: đường 4–5–6, G 0 = 1. Nhánh O 6 → X 9 → O 1 (đánh dấu sao): X 9 chặn, O 1 chặn, bàn kín, hòa, G 0 = 0. Nhánh O 9: đường 7–8–9 màu lục, O thắng, G 0 = 0. Góc dưới trái: dấu sao, các nhánh minh họa."/>
 </div>
 </div>
 <p class="fragment" data-fragment-index="2"><strong>Kết luận:</strong> cần nhiều diễn biến để đánh giá nước 4.</p>
@@ -446,18 +456,18 @@
 
 <section data-slide-id="L01-4-01" data-buoc="bai-toan">
 <h2>Quy tắc chọn nước ở mọi thế cờ</h2>
-<p>Ở $q$, $\mathcal A(q)=\{6,9\}$; nước chọn trước khi biết lợi tức.</p>
+<p>Ở $q$, $\mathcal A(q)=\{6,9\}$; chọn trước khi biết lợi tức.</p>
 <div class="grid2 fig-left">
 <div>
 <img src="img/lec-01/vong-tuong-tac-don-deck-l5.svg" width="380" alt="Sơ đồ neo rút gọn, chỉ khối tác tử; bên trong ô chính sách π(a | s) tô vàng."/>
 <img src="img/lec-01/ban-co-q-deck.svg" width="220" alt="Thế cờ q: X ở ô 3, 4, 5; O ở ô 1, 2, 7, 8; trống ô 6 và ô 9. Hàng 4–5–6 gạch liền, ô 6 ghi thắng; đường 7–8–9 nét đứt, ô 9 ghi chặn."/>
 </div>
 <table>
-<thead><tr><th>Quy tắc</th><th>Cách chọn</th><th>ô 6</th><th>ô 9</th></tr></thead>
+<thead><tr><th></th><th>Cách chọn</th><th>ô 6</th><th>ô 9</th></tr></thead>
 <tbody>
 <tr><td>$\tC{\pi_u}$</td><td>đều ô trống</td><td>$\tfrac12$</td><td>$\tfrac12$</td></tr>
 <tr><td>$\tC{\pi_w}$</td><td>đều nước thắng, không thì đều</td><td>$1$</td><td>$0$</td></tr>
-<tr><td>$\tC{\pi_d}$</td><td>thắng, chặn, ô nhỏ nhất</td><td>$1$</td><td>$0$</td></tr>
+<tr><td>$\tC{\pi_d}$</td><td>thắng, chặn, trống; ô nhỏ trước</td><td>$1$</td><td>$0$</td></tr>
 </tbody>
 </table>
 </div>
@@ -469,7 +479,7 @@
 <p><strong>Định nghĩa.</strong> Chính sách (policy) $\tC{\pi}$: gán mỗi trạng thái chưa kết thúc $s$ một phân phối trên $\mathcal A(s)$.</p>
 <div>$$\tC{\pi}(a\mid s)\ge 0\ \ \forall a\in\mathcal A(s),\qquad \sum_{a\in\mathcal A(s)}\tC{\pi}(a\mid s)=1.$$</div>
 <ul>
-<li><strong>xác định từ trạng thái;</strong></li>
+<li><strong>chỉ dựa vào trạng thái;</strong></li>
 <li><strong>chỉ trên $\mathcal A(s)$,</strong> tập hành động hợp lệ;</li>
 <li><strong>không âm, tổng bằng 1</strong>.</li>
 </ul>
@@ -497,7 +507,7 @@
 <div class="r-stack">
 <img src="img/lec-01/chinh-sach-hai-the-co-deck-l2.svg" width="760" alt="Hiện trước tiên: cặp hàng ở q, cột ô 6, ô 9; π w: 1, 0; π d: 1, 0."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-01/chinh-sach-hai-the-co-deck-l1.svg" width="760" alt="Cặp hàng ở p, cột ô 1, 4, 6, 9; π w: 1/4, 1/4, 1/4, 1/4 (bốn ô tô vàng), cạnh hàng ghi không có nước thắng; π d: 0, 0, 0, 1, cạnh hàng ghi không thắng: chặn ô 9."/>
-<img class="fragment" data-fragment-index="2" src="img/lec-01/chinh-sach-hai-the-co-deck-base.svg" width="760" alt="Tập chính sách tất định nằm trong tập chính sách ngẫu nhiên; ở q, πw và πd cùng chọn ô 6; ở p, πw chọn đều bốn ô, πd chọn ô 9. Lớp hiện sau cùng, nền trong suốt: bên trái elip lớn ghi chính sách ngẫu nhiên chứa elip nhỏ ghi tất định; chấm π u, π w ngoài elip nhỏ, cạnh π w ghi ở p: bốn ô; chấm π d trong elip nhỏ, dưới ghi luôn một ô."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/chinh-sach-hai-the-co-deck-base.svg" width="760" alt="Tập chính sách tất định nằm trong tập chính sách ngẫu nhiên; ở q, πw và πd cùng chọn ô 6; ở p, πw chọn đều bốn ô, πd chọn ô 9. Lớp hiện sau cùng, nền trong suốt: bên trái elip lớn ghi chính sách ngẫu nhiên chứa elip nhỏ ghi tất định; chấm π u, π w ngoài elip nhỏ, cạnh π w ghi ở p: bốn ô; chấm π d trong elip nhỏ, dưới ghi mỗi thế một ô."/>
 </div>
 <p class="fragment" data-fragment-index="3">$\tC{\pi_w}$: một ô ở $q$, ngẫu nhiên ở $p$.</p>
 <aside class="notes"><p>Định nghĩa 01.12. Mọi chính sách tất định là chính sách ngẫu nhiên; một chính sách ngẫu nhiên là tất định khi và chỉ khi ở mỗi trạng thái nó có một xác suất bằng $1$. $\pi_d(q)=6$, $\pi_d(p)=9$. $\pi_w$ chọn đều ở $p$, nên không tất định. Dạng ngẫu nhiên cần cho thăm dò (exploration), vì chính sách luôn đánh ô 1 ở $p$ không bao giờ thấy $q$, và cho mô tả $\sigma$ của O. Ở oẳn tù tì, chọn đều cho kỳ vọng $0$ trước mọi đối thủ, còn chính sách tất định bị khắc chế.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Định nghĩa 01.12.</p></aside>
@@ -512,7 +522,7 @@
 
 <section data-slide-id="L01-4-06" data-buoc="tinh-chat">
 <h2>Hàm giá trị</h2>
-<p><strong>Định nghĩa.</strong> Giá trị (value) của $s$ dưới $\tC{\pi}$:</p>
+<p><strong>Định nghĩa.</strong> Giá trị (value) của $s$ dưới $\tC{\pi}$, luật cố định:</p>
 <div>$$\tD{v_\pi}(s)=\underbrace{\mathbb E_{\tC{\pi}}}_{(1)}\big[\,\underbrace{\tB{G_t}}_{(2)}\;\big|\;\underbrace{S_t=s}_{(3)}\,\big].$$</div>
 <p class="formula-legend"><span class="legend-item">(1) kỳ vọng</span> · <span class="legend-item">(2) lợi tức</span> · <span class="legend-item">(3) trạng thái hiện tại</span></p>
 <p class="fragment"><strong>Ví dụ.</strong> $\tD{v_{\pi_w}}(q)=1$: luôn thắng.</p>
@@ -530,7 +540,7 @@
 <img class="fragment" data-fragment-index="3" src="img/lec-01/cay-mot-muc-q-deck-l3.svg" width="600" alt="Trên mỗi nhánh một cột ba nhãn: nhánh X 6 ghi π u: ½, π w: 1, π d: 1; nhánh X 9, O 6 ghi π u: ½, π w: 0, π d: 0. Hàng π d tô vàng; ô góc dưới phải ghi v π d(q) = 1."/>
 </div>
 <div>
-<p>O chỉ còn ô 6: chỉ $\tC{\pi}$ tạo ngẫu nhiên.</p>
+<p>Sau X 9, O chỉ còn ô 6: chỉ $\tC{\pi}$ tạo ngẫu nhiên.</p>
 <table class="trace calc">
 <tbody>
 <tr class="trace-step fragment" data-fragment-index="1"><td>$\tC{\pi_u}$</td><td>$\tfrac12\cdot1+\tfrac12\cdot0=\tfrac12$</td></tr>
@@ -556,25 +566,30 @@
 <tr><td>$\tA{R_1}=0$ của nước 4</td><td>chỉ là thưởng ngay</td></tr>
 </tbody>
 </table>
-<p class="fragment">Thưởng $(1,0,0)$: $\tB{G}\in\{0,1\}$ nên giá trị là xác suất thắng.</p>
+<p class="fragment">Thắng $1$, khác $0$: $\tB{G}\in\{0,1\}$ nên giá trị là xác suất thắng.</p>
 </div>
 </div>
 <aside class="notes"><p>Ví dụ 01.8: robot theo $\pi_r$, thấy sạch thì sang phải, thấy bẩn thì hút, có đúng một diễn biến từ mỗi ô, nên giá trị bằng lợi tức $1-0{,}1(4-k)$ ở ô $k$. Môi trường tất định, phần thưởng ở nhiều bước: khác Ví dụ 01.7 ở cả hai điểm. Câu "$\tfrac12$" đúng dưới $\pi_u$, sai dưới $\pi_w$. Nhận xét 01.14: $p$ dưới $\pi_d$ có phần thưởng tức thời $0$ mà giá trị $1$. Ở $p$, $v_{\pi_u}(p)=\tfrac5{12}$, $v_{\pi_w}(p)=\tfrac23$, $v_{\pi_d}(p)=1$: giá trị đổi khi chính sách đổi.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Ví dụ 01.8, Nhận xét 01.14.</p></aside>
 </section>
 
-<section data-slide-id="L01-4-09" data-buoc="bai-toan">
+<section data-slide-id="L01-4-09" data-buoc="bai-toan" class="compact">
 <h2>Tính trước bốn kỳ vọng cần biết gì về O</h2>
 <div class="grid2 fig-right">
 <div>
 <p>Ở $p$, cố định nước đầu; O chọn đều, X theo $\tC{\pi_w}$.</p>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/x9-hai-duong-deck.svg" width="300" alt="Thế cờ p sau khi X đi ô 9 (ô 9 tô vàng, khoanh): X ở ô 3, 5, 9; O ở ô 2, 7, 8; các ô trống 1, 4, 6 mang số ở góc trên phải. Hai đường nét đứt màu gạch 1–5–9 và 3–6–9, bên phải ghi hai đường thắng; cạnh hàng dưới ghi chặn 7–8–9 (màu lục). Dưới bàn ghi O chỉ chặn một."/>
 <p class="fragment" data-fragment-index="3"><strong>Kết luận:</strong> ô 9 tốt nhất; $\tC{\pi_d}$ chọn ô 9.</p>
-<p class="fragment" data-fragment-index="4">Tính trước cần luật và cách O chọn.</p>
 </div>
 <div class="r-stack">
-<img src="img/lec-01/ky-vong-bon-nuoc-p-deck-base.svg" width="760" alt="Kỳ vọng sau từng nước đầu của X ở p; O chọn đều, X đi tiếp thắng ngay nếu được. Cột: nước đầu cố định, nước O, kết quả, kỳ vọng sau nước. Lớp nền: hàng X 4; ô X 4, vạch phân cách đứt, ba cạnh 1/3 tới O 1 → 1, O 6 → 0 (X không thắng; dưới đó O chặn 4–5–6), O 9 → 0 (O thắng); cột kỳ vọng còn trống."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/ky-vong-bon-nuoc-p-deck-l1.svg" width="760" alt="Ngoặc gom ba lá của hàng X 4 tới ô kỳ vọng 1/3 (màu lục lam)."/>
-<img class="fragment" data-fragment-index="2" src="img/lec-01/ky-vong-bon-nuoc-p-deck-l2.svg" width="760" alt="Ba hàng nữa, mỗi hàng có ngoặc và kỳ vọng. X 1: O 4 → 1, O 6 → 1, O 9 → 0 (O thắng), kỳ vọng 2/3. X 6: O 1 → 1, O 4 → 1, O 9 → 0 (O thắng), kỳ vọng 2/3. X 9: O 1, O 4, O 6 → 1, 1, 1, kỳ vọng 1, ô viền vàng, dưới ghi lớn nhất. Dòng cuối: π w: trung bình 2/3."/>
+<img src="img/lec-01/ky-vong-bon-nuoc-p-deck-base.svg" width="700" alt="Kỳ vọng sau từng nước đầu của X ở p; O chọn đều, X đi tiếp thắng ngay nếu được. Cột: nước đầu cố định, nước O, kết quả, kỳ vọng sau nước; hàng theo thứ tự X 1, X 4, X 6, X 9. Lớp nền: hàng X 4 (hàng thứ hai); ô X 4, vạch phân cách đứt, ba cạnh 1/3 màu lục tới O 1 → 1, O 6 → 0 (X không thắng; dưới đó O chặn 4–5–6), O 9 → 0 (O thắng); cột kỳ vọng còn trống."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/ky-vong-bon-nuoc-p-deck-l1.svg" width="700" alt="Ngoặc gom ba lá của hàng X 4 tới ô kỳ vọng 1/3 (màu lục lam)."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/ky-vong-bon-nuoc-p-deck-l2.svg" width="700" alt="Ba hàng nữa, mỗi hàng có ngoặc và kỳ vọng. X 1 (hàng đầu): O 4 → 1, O 6 → 1, O 9 → 0 (O thắng), kỳ vọng 2/3. X 6: O 1 → 1, O 4 → 1, O 9 → 0 (O thắng), kỳ vọng 2/3. X 9: O 1, O 4, O 6 → 1, 1, 1, kỳ vọng 1, ô viền vàng, nối xuống dòng cuối bên phải: luôn chặn ô 9 → v π d (p) = 1. Ngoặc tím bên trái gom bốn nước đầu, nối xuống dòng cuối bên trái: X chọn đều → v π w (p) = 2/3."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/ky-vong-bon-nuoc-p-deck-l3.svg" width="700" alt="Ở cột kết quả của hàng X 9, sau mỗi nước O ghi nước thắng của X: O 1 → X 6 thắng; O 4 → X 1 hay 6; O 6 → X 1 thắng."/>
 </div>
+</div>
+<div class="grid2">
+<div class="fragment" data-fragment-index="2">$$\tD{v_{\pi_w}}(p)=\tfrac14\big(\tfrac23+\tfrac13+\tfrac23+1\big)=\tfrac23$$</div>
+<p class="fragment" data-fragment-index="4">Tính trước cần luật, gồm cách O chọn.</p>
 </div>
 <aside class="notes"><p>Ví dụ 01.9. Luật một bước của Định nghĩa 01.10: đặt quân X; nếu X có ba quân thẳng hàng thì phần thưởng $1$ và hết ván; nếu bàn đầy thì hòa; nếu không, O chọn ô trống theo $\sigma$. Hàng X 4: O 1 để X thắng ở ô 6; O 6 chặn và ván cho $0$; O 9 thắng đường 7–8–9. Kỳ vọng $\tfrac13(1+0+0)=\tfrac13$. Mỗi số là kỳ vọng sau khi đã ấn định nước đầu, chưa phải giá trị của $p$; $v_{\pi_w}(p)=\tfrac14\big(\tfrac23+\tfrac13+\tfrac23+1\big)=\tfrac23$ vì $\pi_w$ chọn đều bốn nước, nhỏ hơn $v_{\pi_d}(p)=1$: so hai chính sách bằng giá trị.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Ví dụ 01.9, Định nghĩa 01.10.</p></aside>
 </section>
@@ -592,29 +607,26 @@
 
 <section data-slide-id="L01-4-11" data-buoc="vi-du">
 <h2>Mô hình: ví dụ và phi ví dụ</h2>
-<table>
-<thead><tr><th>Đối tượng</th><th>Nhận</th><th>Trả về</th><th>Mô hình?</th></tr></thead>
-<tbody>
-<tr><td>bản luật, $\sigma$ X giữ</td><td>$(s,a)$</td><td>$(s',\tA{r})$</td><td>có</td></tr>
-<tr><td>robot trượt</td><td>ô 2, phải</td><td>ô 3: $0{,}9$; ô 2: $0{,}1$</td><td>có</td></tr>
-<tr><td>$\tD{v_\pi}$</td><td>$s$</td><td>lợi tức kỳ vọng</td><td>không</td></tr>
-<tr><td>$\tC{\pi}$</td><td>$s$</td><td>xác suất chọn</td><td>không</td></tr>
-</tbody>
-</table>
-<p class="fragment">Mô hình cho sẵn, hoặc học từ kinh nghiệm.</p>
+<div class="r-stack">
+<img src="img/lec-01/ba-vai-tro-q-p-deck-base.svg" width="720" alt="Ba hàng trong cùng khung tác tử viền đứt. Hàng chính sách (tím): vào bàn q, hộp chính sách π w, ra ô 6: 1, ô 9: 0, ghi xác suất chọn. Hàng giá trị (lục lam): vào bàn q, hộp giá trị v π w, ra số 1, ghi lợi tức kỳ vọng. Hàng mô hình (lục): vào bàn p với X ở ô 4 (khoanh), hộp mô hình, ra ba nhánh O 1, O 6, O 9 tới ba bàn nhỏ, mỗi nhánh 1/3, r = 0; bàn sau O 1 là q; bàn sau O 9 có đường 7–8–9, hết ván; trên ba nhánh ghi xác suất phản hồi."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/ba-vai-tro-q-p-deck-l1.svg" width="720" alt="Hai hàng chính sách và giá trị mờ đi; hàng mô hình giữ nguyên."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/ba-vai-tro-q-p-deck-l2.svg" width="720" alt="Dưới hộp mô hình một thẻ xám: đếm nước O, nối nét đứt lên hộp."/>
+</div>
+<p class="fragment" data-fragment-index="1">Chỉ mô hình dự báo phản hồi của môi trường.</p>
+<p class="fragment" data-fragment-index="2">Mô hình cho sẵn, hoặc học từ kinh nghiệm.</p>
 <aside class="notes"><p>Mô hình là bản luật và $\sigma$ mà X giữ để tính trước; luật thật vẫn thuộc môi trường. Ví dụ 01.11 là một biến thể của robot dãy bốn ô: bánh xe đôi khi trượt, nên lệnh sang phải có lúc để robot đứng yên. Ở ô 2, trong $10$ lần sang phải, robot tới ô 3 chín lần, ở lại ô 2 một lần, nên ước lượng xác suất tới ô 3 là $0{,}9$; bảng tần suất này dự báo trạng thái kế tiếp từ trạng thái và hành động. Hàm giá trị dự báo lợi tức của cả phần lượt còn lại, không dự báo trạng thái kế tiếp; chính sách trả về hành động của X, không trả về phản hồi của môi trường.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Ví dụ 01.11.</p></aside>
 </section>
 
 <section data-slide-id="L01-4-12" data-buoc="tinh-chat">
 <h2>Lập kế hoạch với mô hình sai</h2>
 <p><strong>Định nghĩa.</strong> Lập kế hoạch (planning): xét trước bằng mô hình.</p>
-<p>Phi ví dụ: tra bảng đã học.</p>
 <div class="r-stack">
-<img src="img/lec-01/mo-hinh-sai-deck-base.svg" width="760" alt="Mô hình sai của O. Bốn hàng X 1, X 4, X 6, X 9 ở thế cờ p, X đi tiếp thắng ngay nếu được. Cột mô hình sai (O đánh ô nhỏ nhất) ghi nước O được dự báo và kết quả: O 4, X 9 thắng; O 1, X 6 thắng; O 1, X 4 hay 9 thắng; O 1, X 6 thắng; kỳ vọng đều 1. Cột O thật (σ) (O chọn đều): thanh ngang 2/3, 1/3, 2/3, 1."/>
+<img src="img/lec-01/mo-hinh-sai-deck-base.svg" width="760" alt="Mô hình sai của O. Bốn hàng X 1, X 4, X 6, X 9 ở thế cờ p, X đi tiếp thắng ngay nếu được. Cột mô hình sai (O đánh ô nhỏ nhất) ghi nước O được dự báo và kết quả: O 4, X 9 thắng; O 1, X 6 thắng; O 1, X 4 hay 9 thắng; O 1, X 6 thắng; kỳ vọng đều 1. Cột mô hình đúng (σ) (O chọn đều): thanh ngang 2/3, 1/3, 2/3, 1."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-01/mo-hinh-sai-deck-l1.svg" width="760" alt="Hàng X 1 viền vàng cả hai cột; nhánh nét đứt từ X 1 tới ô O 9 thắng (tô vàng), nhãn bỏ sót: nhánh mà σ̂ không có."/>
 <img class="fragment" data-fragment-index="2" src="img/lec-01/mo-hinh-sai-deck-l2.svg" width="760" alt="Thẻ bằng nhau, lấy ô nhỏ ở hàng X 1, giữa hai cột; dưới cột mô hình sai thẻ chọn lớn nhất; thanh của hàng X 9 cột σ viền vàng, thẻ dưới: tốt nhất trước O thật."/>
 </div>
-<p class="fragment" data-fragment-index="3"><strong>Kết luận:</strong> X chọn ô 1, thắng $\tfrac23$ thay vì $1$.</p>
+<p class="fragment" data-fragment-index="3"><strong>Kết luận:</strong> chọn ô 1, thắng $\tfrac23$ thay vì $1$.</p>
+<p class="fragment" data-fragment-index="4">Phi ví dụ: tra giá trị, không xét trước.</p>
 <aside class="notes"><p>Ví dụ 01.10. Theo mô hình sai $\hat\sigma$, mỗi nước của X có đúng một nước trả lời, và cả bốn nhánh đều cho X thắng, nên bốn kỳ vọng bằng $1$. X chọn nước có kỳ vọng lớn nhất; khi nhiều nước bằng nhau, X chọn ô số nhỏ nhất, tức ô 1, có kỳ vọng thật $\tfrac23$. Sau X 1, $\hat\sigma$ cho O đánh ô 4; O thật đánh ô 9 với xác suất $\tfrac13$ và thắng đường 7–8–9. Với quy tắc phá hòa khác, X có thể tình cờ chọn đúng ô 9 dù mô hình vẫn sai. Nhận xét 01.16: mô hình là tùy chọn; tác tử phi mô hình để trống ô mô hình.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Ví dụ 01.10, Nhận xét 01.16.</p></aside>
 </section>
 
@@ -623,21 +635,21 @@
 <table>
 <thead><tr><th>Hệ thống</th><th>Chính sách</th><th>Giá trị</th><th>Mô hình</th></tr></thead>
 <tbody>
-<tr><td>AlphaGo</td><td>mạng đề xuất</td><td>mạng đánh giá</td><td>luật cờ vây</td></tr>
-<tr><td>DQN</td><td>khi khai thác: lệnh tốt nhất</td><td>lợi tức kỳ vọng từng lệnh</td><td>không</td></tr>
+<tr><td>AlphaGo</td><td>mạng đề xuất</td><td>mạng đánh giá thế cờ</td><td>luật cờ vây</td></tr>
+<tr><td>DQN</td><td>lệnh giá trị cao nhất</td><td>lợi tức kỳ vọng từng lệnh</td><td>không</td></tr>
 </tbody>
 </table>
 <ul>
-<li class="fragment">Có mô hình (model-based): xét trước bằng mô hình.</li>
-<li class="fragment">Phi mô hình (model-free): học từ tương tác.</li>
+<li class="fragment">Có mô hình (model-based), như AlphaGo: xét trước.</li>
+<li class="fragment">Phi mô hình (model-free), như DQN: học trực tiếp.</li>
 </ul>
 <p class="source-note">Silver và cộng sự (2016); Mnih và cộng sự (2015).</p>
 <aside class="notes"><p>Liên hệ thực tế của ba cụm. Mạng chính sách của AlphaGo trả về một phân phối trên các nước hợp lệ, tức một chính sách ngẫu nhiên; mạng giá trị ước lượng kết quả của ván khi các nước sau theo một chính sách cố định. AlphaGo mô phỏng nhiều diễn biến theo luật cờ vây bằng tìm kiếm cây Monte Carlo (Monte Carlo tree search). Phi mô hình nghĩa là học chính sách hay giá trị trực tiếp từ tương tác, không dùng mô hình; DQN không mô phỏng trước.</p><p class="note-source"><strong>Nguồn:</strong> Mnih và cộng sự (2015); Silver và cộng sự (2016); Sutton và Barto (2018), §16.6; ghi chú bài giảng Bài 01, Định nghĩa 01.15.</p></aside>
 </section>
 
 <section data-slide-id="L01-4-14" data-buoc="cau-hoi">
-<h2>Câu hỏi: bảng xác suất thắng là gì</h2>
-<div class="box"><p><strong>Câu hỏi:</strong> bảng <span class="fragment highlight-blue" data-fragment-index="1">tỉ lệ thắng</span> từ mỗi thế cờ khi X theo $\tC{\pi_w}$ là gì?</p></div>
+<h2>Câu hỏi: bảng tỉ lệ thắng là gì</h2>
+<div class="box"><p><strong>Câu hỏi:</strong> bảng <span class="fragment highlight-blue" data-fragment-index="1">tỉ lệ thắng</span> theo thế cờ, từ các ván X chơi theo $\tC{\pi_w}$, là gì?</p></div>
 <ol type="a">
 <li class="fragment semi-fade-out" data-fragment-index="1">Mô hình.</li>
 <li>Ước lượng giá trị.</li>
@@ -664,20 +676,20 @@
 <section data-slide-id="L01-5-00" id="mach-5" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
 <h2><span class="strand-number">5.</span>Ứng dụng của Học tăng cường</h2>
-<p class="strand-keys strand-keys-list"><span class="key">bốn thành phần của một ứng dụng</span> <span class="key">phần thưởng từ kết quả và điểm số</span> <span class="key">phần thưởng từ hành vi người dùng</span> <span class="key">phần thưởng học từ sở thích con người</span></p>
+<p class="strand-keys strand-keys-list"><span class="key">bốn thành phần của một ứng dụng</span> <span class="key">phần thưởng từ kết quả và thay đổi điểm</span> <span class="key">phần thưởng từ hành vi người dùng</span> <span class="key">phần thưởng học từ sở thích con người</span> <span class="key">cắt thưởng có thể đảo thứ tự hai lượt</span></p>
 </div>
 <aside class="notes"><p>Thừa hưởng: tám khái niệm, mỗi khái niệm đã có một dòng liên hệ thực tế. Việc của mạch: mô tả trọn một hệ thống bằng bốn thành phần tác tử, môi trường, hành động, phần thưởng, rồi so năm hệ thống theo nguồn của phần thưởng. Đầu ra: phần thưởng do người thiết kế chọn, và chưa có tiêu chí kiểm nó đúng mục tiêu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §5.</p></aside>
 </section>
 
 <section data-slide-id="L01-5-01" data-buoc="ung-dung">
 <h2>Ví dụ: InstructGPT bằng bốn thành phần</h2>
-<p class="fragment" data-fragment-index="2">Bộ chấm học từ so sánh, rồi giữ cố định: thuộc môi trường.</p>
+<p class="fragment" data-fragment-index="2">Bộ chấm học từ so sánh, rồi được giữ cố định: thuộc môi trường.</p>
 <div class="r-stack">
-<img src="img/lec-01/instructgpt-vong-tuong-tac-deck-base.svg" width="760" alt="Sơ đồ vòng tương tác của InstructGPT, cùng bố cục với sơ đồ neo. Lớp nền: khối trái tác tử (huy hiệu 1), khối phải môi trường (huy hiệu 2), cả hai còn trống."/>
+<img src="img/lec-01/instructgpt-vong-tuong-tac-deck-base.svg" width="760" alt="Sơ đồ vòng tương tác của InstructGPT, cùng bố cục với sơ đồ neo. Lớp nền: khối trái tác tử (huy hiệu 1), khối phải môi trường (huy hiệu 2), cả hai còn trống; giữa hai khối hai mũi tên xám nét đứt mang tên tổng quát: hành động (huy hiệu 3) sang phải, phần thưởng (huy hiệu 4) về trái."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-01/instructgpt-vong-tuong-tac-deck-l1.svg" width="760" alt="Trong khối tác tử nhãn mô hình ngôn ngữ (tô vàng)."/>
-<img class="fragment" data-fragment-index="2" src="img/lec-01/instructgpt-vong-tuong-tac-deck-l2.svg" width="760" alt="Trong khối môi trường nhãn câu lệnh (tô vàng) và ô riêng bộ chấm, chấm câu trả lời; trong ô một hình nhỏ: người chọn câu trả lời b thay vì a, nhãn điểm b > a; mũi tên câu lệnh O 0 từ môi trường sang tác tử."/>
-<img class="fragment" data-fragment-index="3" src="img/lec-01/instructgpt-vong-tuong-tac-deck-l3.svg" width="760" alt="Mũi tên câu trả lời A 0 từ tác tử tới ô bộ chấm, huy hiệu 3 (hành động)."/>
-<img class="fragment" data-fragment-index="4" src="img/lec-01/instructgpt-vong-tuong-tac-deck-l4.svg" width="760" alt="Mũi tên điểm chấm R 1 (màu gạch) từ bộ chấm về tác tử, huy hiệu 4 (phần thưởng). Dưới sơ đồ một trục thời gian: mốc 0, mũi tên R 1, mốc 1 có dấu dừng, nhãn kết thúc, G 1 = 0; ngoặc dưới ghi G 0 = R 1 + G 1 = R 1."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/instructgpt-vong-tuong-tac-deck-l2.svg" width="760" alt="Trong khối môi trường nhãn câu lệnh (tô vàng) và ô riêng bộ chấm đã học, chấm câu trả lời; mũi tên ngắn từ câu lệnh xuống bộ chấm; mũi tên câu lệnh O 0 từ môi trường sang tác tử. Dưới khối môi trường một hình nhỏ: người chọn câu trả lời b thay vì a, nhãn điểm b > điểm a; mũi tên lục nét đứt từ hình đó lên ô bộ chấm, nhãn học từ so sánh."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/instructgpt-vong-tuong-tac-deck-l3.svg" width="760" alt="Mũi tên đậm câu trả lời A 0 từ tác tử tới ô bộ chấm; phần người so sánh mờ đi."/>
+<img class="fragment" data-fragment-index="4" src="img/lec-01/instructgpt-vong-tuong-tac-deck-l4.svg" width="760" alt="Mũi tên đậm điểm chấm R 1 (màu gạch) từ bộ chấm về tác tử. Dưới sơ đồ, bên trái, một trục thời gian: mốc 0, mũi tên R 1, mốc 1 có dấu dừng, nhãn kết thúc, G 1 = 0; ngoặc dưới ghi G 0 = R 1 + G 1 = R 1."/>
 </div>
 <p class="fragment" data-fragment-index="4">Phi ví dụ: câu trả lời mẫu là nhãn vì chỉ cách trả lời.</p>
 <aside class="notes"><p>Tình huống 01.5. Tác tử là mô hình ngôn ngữ; môi trường gồm câu lệnh và bộ chấm; hành động là câu trả lời; phần thưởng là điểm chấm. Mô hình ngôn ngữ không đổi được cách bộ chấm cho điểm, nên bộ chấm thuộc môi trường. Mô hình phần thưởng (reward model) là mạng học từ việc người gán nhãn so sánh hai câu trả lời. Lượt kết thúc ngay sau khi chấm, nên lợi tức bằng phần thưởng duy nhất. Phi ví dụ khái niệm, ghi chú §5 không nêu: câu trả lời mẫu do người viết chỉ ra đầu ra đúng, nên là nhãn. Mục tiêu còn trừ một phạt khi câu trả lời lệch xa mô hình xuất phát.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Tình huống 01.5; Ouyang và cộng sự (2022), §3.5.</p></aside>
@@ -690,19 +702,19 @@
 <tbody>
 <tr><td>TD-Gammon</td><td rowspan="2">kết quả</td><td>thắng $\tA{1}$, thua $\tA{0}$</td></tr>
 <tr><td>AlphaGo</td><td>thắng $\tA{1}$, thua $\tA{-1}$</td></tr>
-<tr><td>DQN</td><td>điểm số</td><td>điểm cắt</td></tr>
+<tr><td>DQN</td><td>thay đổi điểm</td><td>thưởng đã cắt</td></tr>
 <tr><td>Quảng cáo</td><td>hành vi người dùng</td><td>bấm $\tA{1}$, không $\tA{0}$</td></tr>
 <tr><td>InstructGPT</td><td>sở thích con người</td><td>điểm chấm</td></tr>
 </tbody>
 </table>
 <div class="grid2 fig-left">
 <div class="r-stack fragment" data-fragment-index="1">
-<img src="img/lec-01/cat-thuong-dqn-deck.svg" width="540" alt="Cắt phần thưởng của DQN, hai lượt. Lượt A: một lần điểm tăng +200. Lượt B: ba lần +10. Hai mũi tên đi qua cùng một khối cắt thưởng khi học, trên khối ghi cùng thang mọi trò, trong khối ghi dương → +1, âm → −1. Phải: hai ô trống viền đứt màu gạch dưới tiêu đề dùng để học."/>
-<img class="fragment" data-fragment-index="3" src="img/lec-01/cat-thuong-dqn-deck-l1.svg" width="540" alt="Ô bên phải lượt A ghi +1, cuối hàng G = 1; ô bên phải lượt B ghi +1 +1 +1, cuối hàng G = 3 (màu xanh); một khung vàng khoanh chung cả hai."/>
+<img src="img/lec-01/cat-thuong-dqn-deck.svg" width="540" alt="Cắt phần thưởng của DQN, hai lượt, ba cột. Cột điểm khi đánh giá: lượt A một lần +200, = 200; lượt B ba lần +10, = 30. Cột phép cắt: hai mũi tên đi qua cùng một khối, trên khối ghi cùng thang mọi trò, trong khối ghi dương → +1, 0 → 0, âm → −1. Cột lợi tức khi học: hai ô trống viền đứt màu gạch."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/cat-thuong-dqn-deck-l1.svg" width="540" alt="Ô bên phải lượt A ghi +1, cuối hàng G 0 = 1; ô bên phải lượt B ghi +1 +1 +1, cuối hàng G 0 = 3 (màu xanh); hai vòng vàng khoanh riêng: tổng 200 của lượt A ở cột điểm khi đánh giá và G 0 = 3 của lượt B ở cột lợi tức khi học."/>
 </div>
 <div>
 <div class="box fragment" data-fragment-index="2"><p><strong>Câu hỏi:</strong> cắt thưởng có giữ thứ tự hai lượt?</p></div>
-<p class="fragment" data-fragment-index="3"><strong>Lời giải:</strong> không: sau cắt B hơn, điểm gốc A hơn.</p>
+<p class="fragment" data-fragment-index="3"><strong>Lời giải:</strong> không; cần kiểm thưởng đã cắt có xếp chính sách như điểm.</p>
 </div>
 </div>
 <aside class="notes"><p>Tình huống 01.1–01.4; DQN chơi trò Atari. Khi học, DQN cắt phần thưởng dương về $+1$, âm về $-1$ để mọi trò dùng chung một thang; khi đánh giá, điểm không sửa. Lượt A có lợi tức cắt $1$, điểm gốc $200$; lượt B có lợi tức cắt $3$, điểm gốc $30$: thưởng cắt xếp hai lượt ngược với điểm gốc. TD-Gammon và AlphaGo không có hòa; với xác suất thắng $P_w$, lợi tức kỳ vọng là $P_w$ và $2P_w-1$, nên hai cách mã hóa xếp chính sách như nhau. Ở cả năm hệ thống, người thiết kế chọn con số phần thưởng.</p><p class="note-source"><strong>Nguồn:</strong> Tesauro (1995); Sutton và Barto (2018), §16.1, §16.7; Silver và cộng sự (2016); Mnih và cộng sự (2015), Methods; Ouyang và cộng sự (2022).</p></aside>
@@ -711,16 +723,14 @@
 <section data-slide-id="L01-5-03" data-buoc="bai-tap" class="compact">
 <h2>Bài tập: học chơi trò chơi Atari từ ảnh màn hình</h2>
 <div class="r-stack">
-<img src="img/lec-01/bon-khung-atari-deck.svg" width="760" alt="Khung hình cuối của một trò chơi Atari, vẽ bằng khối đơn giản: hàng gạch trên, thanh đỡ dưới, một quả bóng; nhãn t."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/bon-khung-atari-deck-l1.svg" width="760" alt="Khung t − 3, quả bóng ở vị trí khác."/>
-<img class="fragment" data-fragment-index="2" src="img/lec-01/bon-khung-atari-deck-l2.svg" width="760" alt="Khung t − 2, quả bóng ở vị trí khác."/>
-<img class="fragment" data-fragment-index="3" src="img/lec-01/bon-khung-atari-deck-l3.svg" width="760" alt="Khung t − 1, quả bóng ở vị trí khác; ngoặc dưới cả bốn khung ghi ghép bốn ảnh."/>
+<img src="img/lec-01/bon-khung-atari-deck.svg" width="760" alt="Bốn khung hình liên tiếp của một trò chơi Atari, vẽ bằng khối đơn giản: hàng gạch trên, thanh đỡ dưới, một quả bóng. Lớp nền chỉ có khung cuối, nhãn t."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/bon-khung-atari-deck-l1.svg" width="760" alt="Ba khung cũ t − 3, t − 2, t − 1 bên trái khung t, quả bóng mỗi khung một vị trí."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/bon-khung-atari-deck-l2.svg" width="760" alt="Ngoặc dưới cả bốn khung: ghép bốn ảnh."/>
 </div>
 <p>Sau mỗi lệnh, trình giả lập trả ảnh và mức thay đổi điểm.</p>
-<p>DQN không mô phỏng trước.</p>
 <ol type="a">
 <li>Quan sát thiếu gì so với trạng thái? Ghép ảnh giúp gì?</li>
-<li>Có mô hình hay phi mô hình? Vì sao cần thử lệnh khác?</li>
+<li>Có trình giả lập, DQN có mô hình hay phi mô hình? Vì sao cần thử lệnh khác?</li>
 <li>Xác định tác tử, môi trường, hành động, phần thưởng khi học.</li>
 </ol>
 <p class="source-note">Mnih và cộng sự (2015).</p>
@@ -740,17 +750,17 @@
 
 <section data-slide-id="L01-6-01" data-buoc="tinh-chat">
 <h2>Giả thuyết phần thưởng</h2>
-<p>Tác tử chỉ nhận số.</p>
+<p>Phần thưởng là một số.</p>
 <p><strong>Giả thuyết phần thưởng</strong> (reward hypothesis): mọi mục tiêu có thể hiểu là làm lớn nhất</p>
-<div>$$\underbrace{\max_{\tC{\pi}}}_{(4)}\ \underbrace{\mathbb E_{\tC{\pi}}}_{(1)}\big[\,\underbrace{\underbrace{\tA{R_1}}_{(3)}+\tA{R_2}+\dots+\tA{R_T}}_{(2)}\,\big]=\max_{\tC{\pi}}\ \mathbb E_{\tC{\pi}}\big[\tB{G_0}\big]$$</div>
-<p class="formula-legend"><span class="legend-item">(1) kỳ vọng</span> · <span class="legend-item">(2) lợi tức</span> · <span class="legend-item">(3) thưởng</span> · <span class="legend-item">(4) chọn chính sách</span></p>
+<div>$$\underbrace{\max_{\tC{\pi}}}_{(4)}\ \underbrace{\mathbb E_{\tC{\pi}}}_{(3)}\big[\,\underbrace{\underbrace{\tA{R_1}}_{(1)}+\tA{R_2}+\dots+\tA{R_T}}_{(2)}\,\big]=\max_{\tC{\pi}}\ \mathbb E_{\tC{\pi}}\big[\tB{G_0}\big]$$</div>
+<p class="formula-legend"><span class="legend-item">(1) thưởng</span> · <span class="legend-item">(2) lợi tức</span> · <span class="legend-item">(3) kỳ vọng</span> · <span class="legend-item">(4) chọn chính sách</span></p>
 <p class="fragment">Phải kiểm cho từng mục tiêu.</p>
 <aside class="notes"><p>Nhận xét 01.17. Nguyên văn của Sutton và Barto: "That all of what we mean by goals and purposes can be well thought of as the maximization of the expected value of the cumulative sum of a received scalar signal (called reward)." Mục tiêu của người thiết kế thường viết bằng lời: chơi giỏi, lái an toàn, trả lời hữu ích. Mỗi thành phần của phát biểu là một khái niệm của mạch 3 và mạch 4.</p><p class="note-source"><strong>Nguồn:</strong> Sutton và Barto (2018), §3.2, tr. 53; ghi chú bài giảng Bài 01, Nhận xét 01.17.</p></aside>
 </section>
 
 <section data-slide-id="L01-6-02" data-buoc="vi-du">
 <h2>Khi giả thuyết áp dụng được</h2>
-<p>Đúng khi có thưởng mà lợi tức kỳ vọng xếp chính sách như mục tiêu.</p>
+<p>Áp dụng khi có thưởng làm lợi tức kỳ vọng xếp chính sách đúng mục tiêu.</p>
 <table>
 <thead><tr><th>Mục tiêu</th><th>Phần thưởng</th><th>Lợi tức</th></tr></thead>
 <tbody>
@@ -771,7 +781,7 @@
 <img class="fragment" data-fragment-index="3" src="img/lec-01/cay-p-phay-x6-deck-l2.svg" width="520" alt="Tô màu lục hai đường O thắng (qua O 4; qua O 9, X 8 rồi O 4), viền vàng hai lá O thắng; P l = 1/3 + 1/3 · 1/2 = 1/2."/>
 </div>
 <div>
-<p>Chỉ tính thắng, hay thắng trừ thua.</p>
+<p>Giữ cách chơi, chỉ đổi $r_l$: thưởng khi thua.</p>
 <p><strong>Giả thiết:</strong> sau nước đầu, X, O chọn đều.</p>
 <div class="fragment" data-fragment-index="1">$$\mathbb E_{\tC{\pi}}[\tB{G_0}\mid a]=1\cdot P_w+0\cdot P_d+r_l P_l$$</div>
 <p class="formula-legend fragment" data-fragment-index="1">$P_w$, $P_d$, $P_l$: xác suất thắng, hòa, thua sau nước $a$</p>
@@ -792,8 +802,8 @@
 <tr class="trace-step fragment" data-fragment-index="4"><td>$9$</td><td>$(\tfrac16,\tfrac13,\tfrac12)$</td><td>$\tfrac16$</td><td>$-\tfrac13$</td></tr>
 </tbody>
 </table>
-<div class="fragment" data-fragment-index="1">$$P_w(4)=\underbrace{\tfrac13\cdot\tfrac12}_{\mathrm{O}\,8}+\underbrace{\tfrac13\cdot\tfrac12}_{\mathrm{O}\,9}=\tfrac13,\qquad P_l(4)=0$$</div>
-<div class="fragment" data-fragment-index="2">$$\tfrac12+0\cdot\tfrac12=\tfrac12,\qquad \tfrac12-\tfrac12=0$$</div>
+<div class="fragment" data-fragment-index="1">$$P_w(4)=\underbrace{\tfrac13\cdot\tfrac12}_{\mathrm{O}\,8,\ \mathrm{X}\,6}+\underbrace{\tfrac13\cdot\tfrac12}_{\mathrm{O}\,9,\ \mathrm{X}\,6}=\tfrac13,\qquad P_l(4)=0$$</div>
+<div class="fragment" data-fragment-index="2">$$\underbrace{\tfrac12+0\cdot\tfrac12}_{a=6,\ r_l=0}=\tfrac12,\qquad \underbrace{\tfrac12-\tfrac12}_{a=6,\ r_l=-1}=0$$</div>
 <p class="fragment" data-fragment-index="5"><strong>Kết luận:</strong> $(1,0,0)$ chọn ô 6, nước liều; $(1,0,-1)$ chọn ô 4, nước chặn.</p>
 <p class="fragment" data-fragment-index="6">Cả hai hợp lệ: hai mục tiêu.</p>
 <aside class="notes"><p>Mỗi hàng dùng cùng cách tính với hàng làm mẫu ô 6: kỳ vọng bằng $P_w+r_lP_l$. Sau X 4, O chọn đều ô 6, 8, 9: O 6 chặn và ván hòa; sau O 8 hay O 9, X theo $\pi_u$ thắng ở ô 6 với xác suất $\tfrac12$; ô 4 đã chặn đường 1–4–7 nên X không thua. Ô 6 tạo hai đe dọa nhưng để O thắng ở ô 4 với xác suất $\tfrac12$; ô 4 chặn đường của O và hòa với xác suất $\tfrac23$. Mã hóa $(1,0,0)$ coi hòa như thua nên ưu tiên nước liều; mã hóa $(1,0,-1)$ phạt thua nên ưu tiên nước chặn. Ở $p$, nước 9 không bao giờ thua và có xác suất thắng lớn nhất, nên đứng đầu dưới cả hai mã hóa (Bài tập 01.9).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Ví dụ 01.12, Bài tập 01.9.</p></aside>
@@ -803,68 +813,74 @@
 <h2>Phần thưởng đặt sai</h2>
 <p>Mục tiêu rõ, thưởng chọn sai.</p>
 <div class="r-stack">
-<img src="img/lec-01/dat-sai-deck-base.svg" width="860" alt="Phần thưởng đặt sai, hai hàng ba khối nối bằng mũi tên. Hàng trên: p phẩy, mục tiêu thắng trừ thua → thưởng (1, 0, 0) (màu gạch) → chọn ô 6, thua ½. Hàng dưới: CoastRunners → thưởng điểm số (màu gạch) → chạy vòng, bỏ đích; cạnh khối cuối một đường vòng nét đứt có ba biểu tượng mục tiêu, nhãn mục tiêu điểm hiện lại."/>
+<img src="img/lec-01/dat-sai-deck-base.svg" width="860" alt="Phần thưởng đặt sai, hai hàng ba khối nối bằng mũi tên. Hàng trên: p phẩy, mục tiêu thắng trừ thua → thưởng (1, 0, 0) (màu gạch) → chọn ô 6, thua ½. Hàng dưới: CoastRunners → thưởng điểm số (màu gạch) → chạy vòng, bỏ đích; cạnh khối cuối một đường vòng nét đứt có ba biểu tượng hồng tâm, nhãn vật ghi điểm hiện lại."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-01/dat-sai-deck-l1.svg" width="860" alt="Dưới khối p phẩy một nhánh tới khối thưởng (1, 0, −1), rồi khối chọn ô 4, thua 0."/>
 </div>
 <p class="fragment" data-fragment-index="2">Khai thác kẽ hở (reward hacking): điểm tăng, kết quả kém.</p>
-<p class="fragment" data-fragment-index="3">Sửa: đổi thưởng, giữ trạng thái.</p>
+<p class="fragment" data-fragment-index="3"><strong>Kết luận:</strong> đổi thưởng, giữ trạng thái.</p>
 <p class="source-note">Clark và Amodei (2016).</p>
 <aside class="notes"><p>Ví dụ 01.13: mục tiêu thắng ván viết được bằng $+1$ thắng, $-1$ thua, nên giả thuyết không bị bác bỏ; phần thưởng nói điều cần đạt, không nói cách đạt. CoastRunners: các mục tiêu tính điểm xuất hiện lại sau khi bị đâm, nên tác tử chạy vòng tròn trong một vũng nước để đâm chúng mãi, không về đích. Đặt sai sửa được bằng cách đổi thưởng mà giữ nguyên trạng thái. Định nghĩa khai thác kẽ hở theo Skalse và cộng sự. Phần thưởng học từ so sánh của con người vẫn có thể bị khai thác.</p><p class="note-source"><strong>Nguồn:</strong> Sutton và Barto (2018), §3.2, tr. 54; Clark và Amodei (2016); Skalse và cộng sự (2022).</p></aside>
 </section>
 
 <section data-slide-id="L01-6-06" data-buoc="vi-du" class="compact">
 <h2>So sánh: các mục tiêu giả thuyết gặp khó</h2>
-<p>Đổi thưởng vẫn chưa đủ.</p>
 <div class="grid2 fig-right">
 <div>
 <table>
 <thead><tr><th>Mục tiêu</th><th>Vì sao</th><th>Cách vượt</th></tr></thead>
 <tbody>
-<tr><td>an toàn tuyệt đối trước</td><td>nhanh bù rủi ro</td><td><em>xét an toàn trước</em></td></tr>
-<tr><td>va chạm dưới ngưỡng</td><td>trộn có thể hơn cả hai</td><td><em>ràng buộc riêng</em></td></tr>
-<tr><td>phụ thuộc lịch sử</td><td>thưởng chỉ thấy chuyển hiện tại</td><td class="trace-cell-changed">ghi vào trạng thái</td></tr>
+<tr><td>phụ thuộc lịch sử</td><td>thưởng chỉ thấy chuyển</td><td class="trace-cell-changed">ghi vào trạng thái</td></tr>
+<tr><td>an toàn trước</td><td>thời gian bù va chạm hiếm</td><td><em>xét an toàn trước</em></td></tr>
+<tr><td>va chạm không quá ngưỡng</td><td>cách trộn có thể hơn</td><td><em>ràng buộc riêng</em></td></tr>
 </tbody>
 </table>
-<p class="fragment">Ô vàng: chỉ cần mở rộng trạng thái.</p>
+<div class="fragment" data-fragment-index="5">$$\begin{aligned}P_l&=\tfrac12\cdot0+\tfrac12\cdot\tfrac12=\tfrac14\\ P_w&=\tfrac12\cdot\tfrac13+\tfrac12\cdot\tfrac12=\tfrac5{12}\end{aligned}$$</div>
+<p class="fragment" data-fragment-index="5">Với mọi thưởng, kỳ vọng cách trộn nằm giữa hai kỳ vọng, nên không đứng đầu.</p>
 </div>
 <div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="3"><div class="r-stack">
 <img src="img/lec-01/hai-lich-su-huong-deck.svg" width="420" alt="Hai lịch sử ngắn trên dãy ba ô. Hàng trên: vào ô giữa từ bên trái, rồi sang phải; nhãn giữ hướng. Hàng dưới: vào cùng ô giữa từ bên phải, rồi sang phải; nhãn đổi hướng."/>
-<img class="fragment" src="img/lec-01/hai-lich-su-huong-deck-l1.svg" width="420" alt="Trong ô hiện tại của mỗi hàng một thẻ ghi hướng vừa đi: hàng trên sang phải, hàng dưới sang trái; nhãn hướng trước."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/hai-lich-su-huong-deck-l1.svg" width="420" alt="Trong ô hiện tại của mỗi hàng một thẻ ghi hướng vừa đi: hàng trên sang phải, hàng dưới sang trái; nhãn hướng trước."/>
+</div></div>
+<div class="fragment" data-fragment-index="3"><div class="r-stack">
+<img src="img/lec-01/mat-phang-thua-thang-deck-base.svg" width="420" alt="Mặt phẳng ở thế cờ p phẩy, X chơi tiếp theo pi u: trục ngang P l, xác suất thua, vạch 0, 1/4, 1/2; trục dọc P w, xác suất thắng, vạch 1/3, 1/2. Điểm ô 4 tại (0, 1/3), điểm ô 6 tại (1/2, 1/2)."/>
+<img class="fragment" data-fragment-index="4" src="img/lec-01/mat-phang-thua-thang-deck-l1.svg" width="420" alt="Đường đứng nét đứt màu lục tại P l = 1/4, ghi ngưỡng 1/4; miền bên trái tô lục nhạt, ghi thỏa. Ô 4 nằm trong miền, ô 6 ngoài miền."/>
+<img class="fragment" data-fragment-index="5" src="img/lec-01/mat-phang-thua-thang-deck-l2.svg" width="420" alt="Đoạn nét đứt nối ô 4 và ô 6; trung điểm (1/4, 5/12) tô vàng, nằm đúng trên ngưỡng và cao hơn ô 4; vạch 5/12 trên trục dọc; thẻ chọn đều 4 và 6."/>
+</div></div>
 </div>
 </div>
-<aside class="notes"><p>Với trạng thái đã chọn, không phần thưởng nào trên chuyển làm kỳ vọng của tổng xếp chính sách như mục tiêu. Hàng hai: ở $p'$, mục tiêu "thắng nhiều nhất, xác suất thua không quá $\tfrac14$". Trong bốn nước, chỉ ô 4 thỏa, $P_w=\tfrac13$; trộn ô 4 và ô 6 mỗi nước $\tfrac12$ cho $P_l=\tfrac14$, $P_w=\tfrac5{12}$, tốt hơn cả hai, nên chính sách tốt nhất có thể phải ngẫu nhiên hóa. Với mọi mã hóa, kỳ vọng của chính sách trộn là trung bình của hai nước, nên không cao hơn cả hai. Hàng ba gồm phạt dao động và luôn đi một hướng: cùng ô hiện tại, hai lịch sử khác hướng. Bowling và cộng sự: giả thuyết đúng khi và chỉ khi thứ tự ưu tiên thỏa năm tiên đề.</p><p class="note-source"><strong>Nguồn:</strong> Bowling và cộng sự (2023), §7.2; Vamplew và cộng sự (2022); Altman (1999); Abel và cộng sự (2021), Định lý 4.1.</p></aside>
+<aside class="notes"><p>Với trạng thái đã chọn, không phần thưởng nào trên chuyển làm kỳ vọng của tổng xếp chính sách như mục tiêu. Hàng một: nhiệm vụ luôn đi một hướng; cùng ô hiện tại, hai lịch sử khác hướng, nên ghi hướng vừa đi vào trạng thái là đủ. Hàng hai: phạt va chạm lớn đến đâu, tổng vẫn đổi một xác suất va chạm đủ nhỏ lấy thời gian. Hàng ba: ở $p'$, mục tiêu "thắng nhiều nhất, xác suất thua không quá $\tfrac14$". Chỉ ô 4 thỏa, $P_w=\tfrac13$; trộn ô 4 và ô 6 mỗi nước $\tfrac12$ cho $P_l=\tfrac14$, $P_w=\tfrac5{12}$, được ưu tiên hơn cả hai. Với mọi phần thưởng cố định, kỳ vọng của cách trộn là trung bình của hai kỳ vọng, nên không cao hơn cả hai.</p><p class="note-source"><strong>Nguồn:</strong> Bowling và cộng sự (2023), §7.2; Vamplew và cộng sự (2022); Altman (1999); Abel và cộng sự (2021), Định lý 4.1.</p></aside>
 </section>
 
 <section data-slide-id="L01-6-07" data-buoc="tinh-chat" class="compact">
 <h2>Hệ quả của giả thuyết</h2>
-<p>$\tA{R_1}+\dots+\tA{R_T}$: H1, H3; $\mathbb E_{\tC{\pi}}$: H2, H4, H6; $\max_{\tC{\pi}}$: H5; nới giả thiết: H7.</p>
+<p>Khi biểu diễn được mục tiêu, cần tìm chính sách tối ưu.</p>
 <div class="r-stack">
-<img src="img/lec-01/he-qua-cac-phan-deck-g1.svg" width="1000" alt="Nhóm 1 (xác định bài toán): tiêu đề ba cột vì, H, việc cần làm; hàng H1: cận cần L hữu hạn, lượt có thể vô hạn → H1 → định lại lợi tức, chính sách tối ưu."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/he-qua-cac-phan-deck-g2.svg" width="1000" alt="Nhóm 2 (nguồn thông tin về môi trường): hàng H2, H3, H6 và chú giải dùng mô hình, không mô hình, trắng: cả hai."/>
-<img class="fragment" data-fragment-index="2" src="img/lec-01/he-qua-cac-phan-deck-g3.svg" width="1000" alt="Nhóm 3 (biểu diễn và đối tượng điều chỉnh): hàng H4, H5."/>
-<img class="fragment" data-fragment-index="3" src="img/lec-01/he-qua-cac-phan-deck-g4.svg" width="1000" alt="Nhóm 4 (mở rộng giả thiết): hàng H7; đối thủ học: σ đổi dần; mục tiêu khó viết thành số."/>
+<img src="img/lec-01/he-qua-cac-phan-deck-g1.svg" width="920" alt="Nhóm 1 (xác định bài toán): tiêu đề ba cột vì, H, việc cần làm; hàng H1: cận cần L hữu hạn, lượt có thể vô hạn → H1 → định lại lợi tức, chính sách tối ưu."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/he-qua-cac-phan-deck-g2.svg" width="920" alt="Nhóm 2 (nguồn thông tin về môi trường): hàng H2, H3, H6 và chú giải dùng mô hình, không mô hình, trắng: cả hai."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/he-qua-cac-phan-deck-g3.svg" width="920" alt="Nhóm 3 (biểu diễn và đối tượng điều chỉnh): hàng H4, H5."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/he-qua-cac-phan-deck-g4.svg" width="920" alt="Nhóm 4 (mở rộng giả thiết): hàng H7; đối thủ học: σ đổi dần; mục tiêu khó viết thành số."/>
 </div>
-<aside class="notes"><p>Nhận xét 01.18. Mỗi hệ quả xuất phát từ một thành phần của $\max_\pi\mathbb E_\pi[R_1+\dots+R_T]$: tổng phần thưởng cho H1, H3; kỳ vọng cho H2, H4, H6; cực đại cho H5; H7 nới giả thiết một tác tử, một phần thưởng cho sẵn. H1: cận cần $L$ hữu hạn, nên lượt dài tùy ý đòi định nghĩa lại lợi tức và chính sách tốt nhất. H2: biết luật thì tính được giá trị. H3: không có mô hình thì học từ kinh nghiệm, với gán công (credit assignment) và cân bằng thăm dò với khai thác (exploitation). H4: quá nhiều trạng thái đòi đánh giá chỗ chưa gặp. H5: chỉnh trực tiếp chính sách. H6: luật học được đủ để lập kế hoạch. H7: nhiều tác tử, hay phần thưởng học từ sở thích. Ô xanh dùng mô hình, ô cam không.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Nhận xét 01.18.</p></aside>
+<aside class="notes"><p>Nhận xét 01.18. Mỗi hệ quả xuất phát từ một thành phần của $\max_\pi\mathbb E_\pi[R_1+\dots+R_T]$: tổng phần thưởng cho H1; kỳ vọng cho H2, H3, H6; kỳ vọng và cực đại cho H4, H5; H7 nới giả thiết một tác tử, một phần thưởng cho sẵn. H1: cận cần $L$ hữu hạn, nên lượt dài tùy ý đòi định nghĩa lại lợi tức và chính sách tốt nhất. H2: biết luật thì tính được giá trị. H3: không có mô hình thì học từ kinh nghiệm, với gán công (credit assignment) và cân bằng thăm dò với khai thác (exploitation). H4: quá nhiều trạng thái đòi đánh giá chỗ chưa gặp. H5: chỉnh trực tiếp chính sách. H6: luật học được đủ để lập kế hoạch. H7: nhiều tác tử, hay phần thưởng học từ sở thích. Xanh: dùng mô hình; cam: không.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Nhận xét 01.18.</p></aside>
 </section>
 
 <section data-slide-id="L01-6-08" data-buoc="tinh-chat">
-<h2>Bài toán chọn lặp lại một bước (multi-armed bandit), dạng đơn giản nhất của H3</h2>
-<p><strong>Định nghĩa.</strong> Mỗi lượt chọn một hành động trong cùng tình huống.</p>
-<p>Phân phối thưởng cố định, chưa biết; các lượt độc lập.</p>
+<h2>Bài toán chọn lặp lại một bước (multi-armed bandit): H3 đơn giản nhất</h2>
+<p><strong>Định nghĩa.</strong> Mỗi lượt chọn trong cùng tập hành động hữu hạn, cùng tình huống.</p>
+<p>Mỗi hành động: phân phối thưởng cố định, chưa biết, độc lập giữa các lượt.</p>
 <div class="r-stack">
 <img src="img/lec-01/bandit-quang-cao-deck-base.svg" width="760" alt="Bài toán chọn lặp lại một bước, ví dụ quảng cáo. Trái: ba thẻ quảng cáo A, B, C xếp dọc, con trỏ chọn B (viền đậm); trên ghi không dùng hồ sơ, dưới ghi các lượt độc lập. Từ B hai mũi tên tới nhấp: 1 và không nhấp: 0 (số màu gạch); giữa hai ô ghi giá trị: xác suất nhấp. Phải, khung viền đứt phi ví dụ: InstructGPT → câu lệnh thay đổi (tô vàng)."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/bandit-quang-cao-deck-l1.svg" width="760" alt="Thưởng ngay → không cần gán công (tô vàng)."/>
-<img class="fragment" data-fragment-index="2" src="img/lec-01/bandit-quang-cao-deck-l2.svg" width="760" alt="Chưa biết quảng cáo tốt → vẫn cần thăm dò (tô vàng); dưới đó thử quảng cáo khác ↔ dùng quảng cáo tốt."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/bandit-quang-cao-deck-l1.svg" width="760" alt="Thưởng ngay → không cần gán công (tô vàng). Bên phải hai dải: ván cờ X 4, O 1, X 6 rồi ô +1, mũi tên đứt màu gạch từ +1 quay về nước đầu, nhãn nước nào góp phần?; quảng cáo: chọn B, ngay ô 1, nhãn một lựa chọn."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/bandit-quang-cao-deck-l2.svg" width="760" alt="Chưa biết quảng cáo tốt → vẫn cần thăm dò (tô vàng); dưới đó thử quảng cáo khác ↔ dùng quảng cáo tốt. Thẻ A và C tô vàng, nhãn chưa thử."/>
 </div>
 <aside class="notes"><p>Định nghĩa 01.19: mỗi lượt chỉ gồm một hành động trong một tập hữu hạn cố định; mọi lượt bắt đầu từ cùng một tình huống; phần thưởng của mỗi hành động có phân phối cố định chưa biết, độc lập giữa các lượt. Lợi tức bằng phần thưởng, giá trị của hành động là kỳ vọng của phần thưởng. Ví dụ: chọn một trong ba mẫu quảng cáo cho mỗi người dùng mới, không dùng thông tin về người dùng, nhận $1$ nếu nhấp. Không có phần thưởng trễ; chỉ còn cân bằng thăm dò với khai thác. InstructGPT bắt đầu mỗi lượt từ một câu lệnh mới, nên không thuộc dạng này; quảng cáo của Tình huống 01.4 tác động tới các lần ghé sau, cũng không.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Định nghĩa 01.19.</p></aside>
 </section>
 
 <section data-slide-id="L01-6-09" data-buoc="tinh-chat">
 <h2>Từ hệ quả đến bảy phần của học phần</h2>
-<p>Mỗi hệ quả mở một phần của học phần.</p>
 <div class="r-stack">
-<img src="img/lec-01/he-qua-cac-phan-deck-base.svg" width="1000" alt="Sơ đồ ba cột vì → H → việc cần làm, bảy hàng nối bằng mũi tên. Cận cần L hữu hạn, lượt có thể vô hạn → H1 → định lại lợi tức, chính sách tối ưu. Biết mô hình, cho sẵn → H2 → lập kế hoạch. Không có mô hình, hai ô con xếp dọc thưởng trễ; chỉ chấm nước chọn → H3 → học từ tương tác, hai ô con tương ứng gán công; thăm dò, khai thác. Quá nhiều trạng thái → H4 → ước lượng chỗ mới. Kỳ vọng E π của G 0 đổi theo π → H5 → chỉnh trực tiếp chính sách. Học được mô hình → H6 → học rồi lập kế hoạch. Đối thủ học: σ đổi dần; mục tiêu khó viết thành số → H7 → đối thủ học, sở thích. Ô H2 và H6 nền lục nhạt (dùng mô hình), ô H3 nền cam nhạt (không mô hình), các ô trắng dùng cho cả hai; chú giải dưới. Bên phải để trống cho lớp sau."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/he-qua-cac-phan-deck-l1.svg" width="1000" alt="Thêm cột phần, mũi tên việc cần làm → phần. H1 → I. Mô hình hóa bài toán. H2 → II. Lập kế hoạch, biết mô hình. H3 → III. Phi mô hình, dạng bảng. H4 → IV. Xấp xỉ hàm. H5 → V. Gradient chính sách. H6 → VI. Mô hình học được. H7 → VII. Nhiều tác tử, học phần thưởng."/>
+<img src="img/lec-01/he-qua-cac-phan-deck-cum-base.svg" width="880" alt="Sơ đồ ba cột vì → H → việc cần làm, bảy hàng xếp thành bốn cụm, mỗi cụm một nền xám nhạt có tên ở dòng đầu. Cụm 1, độ dài lượt, R 1 + ⋯ + R T: cận cần L hữu hạn, lượt có thể vô hạn → H1 → định lại lợi tức, chính sách tối ưu. Cụm 2, nguồn thông tin, 𝔼 π: biết mô hình, cho sẵn → H2 → lập kế hoạch; không có mô hình, hai ô con thưởng trễ và chỉ chấm nước chọn, mỗi ô con một mũi tên riêng qua H3 tới ô con tương ứng gán công và thăm dò, khai thác (ô lớn: học từ tương tác); học được mô hình → H6 → học rồi lập kế hoạch. Cụm 3, biểu diễn, tối ưu, 𝔼 π, max π: quá nhiều trạng thái → H4 → giá trị trạng thái mới; 𝔼 π của G 0 đổi theo π → H5 → chỉnh trực tiếp chính sách. Cụm 4, nới giả thiết: đối thủ học: σ đổi dần; mục tiêu khó viết thành số → H7 tách hai nhánh: đối thủ thay đổi; học từ sở thích. Ô H2 và H6 nền lục nhạt (dùng mô hình), ô H3 nền cam nhạt (không mô hình), các ô trắng dùng cho cả hai; chú giải dưới. Bên phải để trống cho lớp sau."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/he-qua-cac-phan-deck-cum-l1.svg" width="880" alt="Thêm cột phần, mũi tên việc cần làm → phần, theo thứ tự các cụm: H1 → I. Mô hình hóa bài toán; H2 → II. Lập kế hoạch, biết mô hình; H3 → III. Phi mô hình, dạng bảng; H6 → VI. Mô hình học được; H4 → IV. Xấp xỉ hàm; H5 → V. Gradient chính sách; H7 → VII. Nhiều tác tử, học phần thưởng."/>
 </div>
 <aside class="notes"><p>Mỗi hệ quả mở một phần. Phần II biết mô hình; phần III bỏ mô hình nhưng giữ bảng giá trị; phần IV bỏ bảng; phần V tối ưu chính sách trực tiếp; phần VI học lại mô hình; phần VII bỏ khung một tác tử, một phần thưởng cho sẵn. Bài 02 và 03 thuộc phần I, Bài 04 phần II, Bài 05 và 06 phần III, Bài 07, 08 và một phần Bài 09 thuộc phần IV, phần còn lại của Bài 09 và Bài 10 thuộc phần V, Bài 11 phần VI, Bài 12 và 13 phần VII.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §6.4.</p></aside>
 </section>
@@ -879,7 +895,7 @@
 </ol>
 <p class="fragment"><strong>Lời giải:</strong> (a) đặt sai: chiếu vẫn thua;</p>
 <p class="fragment">(b) gặp khó: ràng buộc;</p>
-<p class="fragment">(c) H4, phần IV.</p>
+<p class="fragment">(c) H4: nhiều trạng thái.</p>
 <aside class="notes"><p>Câu tự kiểm tra 1, 2 và 3 của ghi chú §6. Câu (a) giống Ví dụ 01.13: cờ vua viết được bằng $+1$ thắng, $-1$ thua, nên thưởng thắng ván là đủ; phần thưởng chiếu tướng thưởng một cách đạt, không thưởng điều cần đạt. Câu (b) là ràng buộc an toàn trên xác suất va chạm: trộn hai chính sách với cùng một chính sách thứ ba làm đảo thứ tự ưu tiên giữa chúng, nên phải giữ ràng buộc riêng. Câu (c): quá nhiều trạng thái để lưu riêng giá trị, mạng tổng quát hóa sang trạng thái chưa gặp. Phân biệt (a) với (b): có hay không một phần thưởng trên chuyển xếp chính sách đúng như mục tiêu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, §6, câu tự kiểm tra; Bowling và cộng sự (2023), §7.2.</p></aside>
 </section>
 
@@ -914,14 +930,24 @@
 
 <section data-slide-id="L01-6-13" data-buoc="bai-tap">
 <h2>Bài tập tổng hợp: thế cờ $p''$, lời giải</h2>
-<p><strong>Lời giải:</strong></p>
+<div class="grid2 fig-right">
+<div>
 <ul>
-<li class="fragment">(a) Tác tử X; môi trường: bàn, luật, O; phiên X; $\mathcal A(p'')=\{2,6,8\}$.</li>
-<li class="fragment">(b) Ô 5 có quân: không hợp lệ.</li>
-<li class="fragment">(c) Thắng cột 3–6–9, $\tA{R_{t+1}}=1$; hết ván, giá trị $0$.</li>
-<li class="fragment">(d) Không đổi: X 6 thắng ngay.</li>
+<li class="fragment" data-fragment-index="1">(a) Tác tử X; môi trường: bàn, luật, O; phiên X.</li>
+<li class="fragment" data-fragment-index="2">(b) Không hợp lệ.</li>
+<li class="fragment" data-fragment-index="3">(c) $\tA{R}=1$, kết thúc; giá trị $0$.</li>
+<li class="fragment" data-fragment-index="4">(d) Không đổi: X 6 thắng ngay.</li>
 </ul>
-<aside class="notes"><p>Câu (a): chưa ai thắng, vì mỗi đường đã đầy (1–5–9, 3–5–7, 1–4–7) có cả X lẫn O; X đi trước và hai bên cùng ba quân, nên đến phiên X. Câu (b): quy tắc đặt xác suất lên một hành động ngoài $\mathcal A(p'')$ vi phạm Định nghĩa 01.11, nên không là chính sách. Câu (c): lượt kết thúc sau nước thắng; giá trị của trạng thái kết thúc bằng $0$ dưới mọi chính sách (Định nghĩa 01.13); phần thưởng $1$ đã nằm trong lợi tức của bước trước. Câu (d): X 6 cho lợi tức $1$ chắc chắn, lớn nhất dưới mọi mã hóa; khác với $p'$, ở đây không nước nào phải đánh đổi giữa thắng và nguy cơ thua.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Bài tập 01.10, lời giải.</p></aside>
+</div>
+<div class="r-stack">
+<img src="img/lec-01/p-hai-phay-loi-giai-deck-base.svg" width="300" alt="Bàn p hai phẩy: X ở ô 3, 4, 9; O ở ô 1, 5, 7; ô 2, 6, 8 trống và mang số."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/p-hai-phay-loi-giai-deck-l1.svg" width="300" alt="Khoanh vàng ba ô 2, 6, 8; dưới bàn ghi (a) ô 2, 6, 8."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/p-hai-phay-loi-giai-deck-l2.svg" width="300" alt="Khoanh nét đứt ô 5 (đã có quân O); dưới bàn ghi (b) ô 5 có quân."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/p-hai-phay-loi-giai-deck-l3.svg" width="300" alt="X vào ô 6, đường 3–6–9 nét liền; dưới bàn ghi (c) R = 1, hết ván."/>
+<img class="fragment" data-fragment-index="4" src="img/lec-01/p-hai-phay-loi-giai-deck-l4.svg" width="300" alt="Đường 3–6–9 tô vàng đậm; dưới bàn ghi (d) thắng vẫn là 1."/>
+</div>
+</div>
+<aside class="notes"><p>Câu (a): chưa ai thắng, vì mỗi đường đã đầy (1–5–9, 3–5–7, 1–4–7) có cả X lẫn O; X đi trước và hai bên cùng ba quân, nên đến phiên X. Câu (b): quy tắc đặt xác suất lên một hành động ngoài $\mathcal A(p'')$ vi phạm Định nghĩa 01.11, nên không là chính sách. Câu (c): lượt kết thúc sau nước thắng; giá trị của trạng thái kết thúc bằng $0$ dưới mọi chính sách (Định nghĩa 01.13); phần thưởng $1$ đã nằm trong lợi tức của bước trước. Câu (d): X 6 cho lợi tức $1$ chắc chắn, lớn nhất dưới mọi mã hóa $(1,0,r_l)$; khác với $p'$, ở đây không nước nào phải đánh đổi giữa thắng và nguy cơ thua.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Bài tập 01.10, lời giải.</p></aside>
 </section>
 </section>
 
@@ -939,21 +965,20 @@
 <h2>Tổng kết: các thành phần mô tả bài toán</h2>
 <div class="grid2 fig-left">
 <div class="r-stack">
-<img src="img/lec-01/vong-tuong-tac-tong-ket-deck-base.svg" width="560" alt="Khối tác tử và khối môi trường, chưa có nội dung."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/vong-tuong-tac-tong-ket-deck-l1.svg" width="560" alt="Ô chính sách (chọn hành động), ô mô hình viền đứt (dự báo bước tới, tùy chọn), mũi tên lập kế hoạch; mũi tên hành động A t và quan sát O t."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-01/vong-tuong-tac-tong-ket-deck-l2.svg" width="560" alt="Bàn cờ và nhãn S t: trạng thái trong môi trường; mũi tên phần thưởng R t+1 về tác tử, nhãn đánh giá hành động."/>
-<img class="fragment" data-fragment-index="2" src="img/lec-01/vong-tuong-tac-tong-ket-deck-l3.svg" width="560" alt="Ô giá trị dưới π (lợi tức kỳ vọng); từ một thế cờ hai nhánh, hai ô thưởng đầu cùng màu, nhánh thắng và nhánh thua."/>
-<img class="fragment" data-fragment-index="3" src="img/lec-01/vong-tuong-tac-tong-ket-deck-l5.svg" width="560" alt="Giữa hai khối, trên mũi tên phần thưởng, hai thẻ đặt sai và gặp khó."/>
-<img class="fragment" data-fragment-index="4" src="img/lec-01/vong-tuong-tac-tong-ket-deck-l4.svg" width="560" alt="Dãy phần thưởng R 1, R 2, …, R T, mốc T ≤ L, nhãn L: số chuyển tối đa, ngoặc lợi tức G 0."/>
+<img src="img/lec-01/vong-tuong-tac-tong-ket-v3-deck-base.svg" width="560" alt="Khối tác tử và khối môi trường, chưa có nội dung."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-01/vong-tuong-tac-tong-ket-v3-deck-l1.svg" width="560" alt="Mũi tên hành động A t từ tác tử sang môi trường; trong môi trường bàn cờ và nhãn S t: trạng thái; mũi tên phần thưởng R t+1 (màu gạch) về tác tử, nhãn đánh giá hành động; mũi tên quan sát O t+1 về tác tử."/>
+<img class="fragment" data-fragment-index="2" src="img/lec-01/vong-tuong-tac-tong-ket-v3-deck-l2.svg" width="560" alt="Trong tác tử ô giá trị dưới π. Dưới khối tác tử, từ bàn p hai diễn biến minh họa và một nhánh nét đứt có dấu ba chấm. Nhánh trên: hai ô thưởng 0, 1 dưới ngoặc nhỏ, G 0 = 1; nhánh dưới: một ô thưởng 0, G 0 = 0; hai ô thưởng đầu cùng màu, cùng cỡ; trên nhánh trên ghi cộng theo thời gian. Ngoặc đứng màu lục lam gom các kết quả, mũi tên từ ngoặc lên ô giá trị; dưới ngoặc ghi trung bình theo xác suất."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-01/vong-tuong-tac-tong-ket-v3-deck-l3.svg" width="560" alt="Ô chính sách: chọn hành động, bên phải hai vòng lồng nhau, vòng ngoài ngẫu nhiên, vòng trong tất định; ô mô hình viền đứt: dự báo bước tới, có → lập kế hoạch, dưới đó bỏ sót nhánh: có thể chọn sai, không → học từ tương tác; mũi tên lập kế hoạch từ ô mô hình lên ô chính sách. Dưới cùng: giữ nguyên trạng thái, tách hai thẻ: đặt sai (viền liền) → đổi thưởng là đủ; gặp khó (viền đứt) → đổi thưởng chưa đủ."/>
+<img class="fragment" data-fragment-index="4" src="img/lec-01/vong-tuong-tac-tong-ket-v3-deck-l4.svg" width="560" alt="Dãy phần thưởng R 1, R 2, …, R T trên trục thời gian, ngoặc trên R 2: độ lớn tối đa R max; mốc T ≤ L; ngoặc lợi tức G 0; dòng L: số chuyển tối đa; hai dòng cuối: lượt có thể vô hạn → định lại lợi tức."/>
 </div>
 <div>
 <ol>
 <li class="fragment" data-fragment-index="1">Tác tử chọn hành động; môi trường trả quan sát, thưởng.</li>
-<li class="fragment" data-fragment-index="2">Cùng thưởng đầu, lợi tức vẫn khác.</li>
-<li class="fragment" data-fragment-index="3">Chọn thưởng để lợi tức kỳ vọng xếp chính sách đúng mục tiêu.</li>
-<li class="fragment" data-fragment-index="4">Chặn độ dài, độ lớn thưởng: lợi tức bị chặn.</li>
+<li class="fragment" data-fragment-index="2">Cùng thưởng đầu, lợi tức có thể khác.</li>
+<li class="fragment" data-fragment-index="3">Lợi tức kỳ vọng phải xếp chính sách đúng mục tiêu.</li>
+<li class="fragment" data-fragment-index="4">Chặn độ dài và độ lớn thưởng để chặn lợi tức.</li>
 </ol>
-<p class="fragment" data-fragment-index="5"><strong>Kết luận:</strong> tác tử, môi trường, hành động, phần thưởng; chọn chính sách tối đa lợi tức kỳ vọng.</p>
+<p class="fragment" data-fragment-index="5"><strong>Kết luận:</strong> khi ấy, chọn chính sách tối đa hóa lợi tức kỳ vọng.</p>
 </div>
 </div>
 <aside class="notes"><p>Câu trả lời cho câu hỏi trung tâm của bài. Ranh giới tác tử–môi trường là quyền điều khiển; quan sát có thể khác trạng thái. Phần thưởng đánh giá hành động đã chọn, không chỉ ra hành động đúng. Giá trị là lợi tức kỳ vọng dưới một chính sách; mô hình là tùy chọn. Điều kiện là giả thuyết phần thưởng: phần thưởng đặt sai thì đổi thưởng là sửa được, còn khi không có thưởng nào xếp đúng, như ràng buộc an toàn, giả thuyết gặp khó. Lượt bị chặn để cận của lợi tức hữu hạn; bỏ giới hạn ấy là hệ quả H1, câu hỏi của phần I.</p><p class="note-source"><strong>Nguồn:</strong> Sutton và Barto (2018), §3.2; Bowling và cộng sự (2023); ghi chú bài giảng Bài 01, Tóm tắt chương.</p></aside>
@@ -966,14 +991,13 @@
 <tbody>
 <tr class="trace-step fragment" data-fragment-index="1"><td>tính ngược</td><td>lượt kết thúc</td><td>(1)</td></tr>
 <tr class="trace-step fragment" data-fragment-index="2"><td>cận lợi tức</td><td>lượt, thưởng bị chặn</td><td>$\lvert\tB{G_t}\rvert\le L\,R_{\max}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="3"><td>chính sách tất định</td><td>một hành động</td><td>$\tC{\pi}(a\mid s)\in\{0,1\}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td>chính sách tất định</td><td>mỗi trạng thái một hành động</td><td>$\tC{\pi}(a\mid s)\in\{0,1\}$</td></tr>
 <tr class="trace-step fragment" data-fragment-index="4"><td>giá trị</td><td>chính sách, luật cố định</td><td>(2)</td></tr>
-<tr class="trace-step fragment" data-fragment-index="5"><td>lập kế hoạch đúng</td><td>mô hình đúng</td><td>trung bình theo mô hình</td></tr>
+<tr class="trace-step fragment" data-fragment-index="5"><td>lập kế hoạch</td><td>mô hình đúng</td><td>kỳ vọng lợi tức theo mô hình</td></tr>
 <tr class="trace-step fragment" data-fragment-index="6"><td>xếp chính sách</td><td>thưởng đúng mục tiêu</td><td>$\max_{\tC{\pi}}\mathbb E_{\tC{\pi}}[\tB{G_0}]$</td></tr>
 </tbody>
 </table>
-<div class="fragment" data-fragment-index="1">$$(1)\quad \tB{G_t}=\underbrace{\tA{R_{t+1}}}_{\mathrm{(a)}}+\underbrace{\tB{G_{t+1}}}_{\mathrm{(b)}},\qquad \tB{G_T}=0$$</div>
-<p class="formula-legend fragment" data-fragment-index="1"><span class="legend-item">(a) ngay sau</span> · <span class="legend-item">(b) còn lại</span></p>
+<div class="fragment" data-fragment-index="1">$$(1)\quad \tB{G_t}=\tA{R_{t+1}}+\tB{G_{t+1}},\qquad \tB{G_T}=0$$</div>
 <div class="fragment" data-fragment-index="4">$$(2)\quad \tD{v_\pi}(s)=\mathbb E_{\tC{\pi}}\big[\tB{G_t}\mid S_t=s\big]$$</div>
 <aside class="notes"><p>Mỗi hàng một kết quả chính. Hàng 1: bỏ giả thiết lượt kết thúc thì tổng có thể không hội tụ. Hàng 2: cận cần số chuyển tối đa $L$ và giả thiết $\lvert R_{t+1}\rvert\le R_{\max}$; bỏ $L$ thì cận mất (hệ quả H1). Hàng 3: chính sách tất định là trường hợp con của chính sách ngẫu nhiên, xác suất dồn hết vào một hành động. Hàng 4: đổi chính sách hay đổi luật của O thì giá trị đổi. Hàng 5: lập kế hoạch tính đúng kỳ vọng sau mỗi nước khi mô hình đúng; mô hình sai có thể đưa tới nước sai. Hàng 6: phần thưởng đặt sai không bác bỏ giả thuyết; ràng buộc an toàn thì có.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Mệnh đề 01.9, Định nghĩa 01.10, 01.12, 01.13, 01.15, Nhận xét 01.17.</p></aside>
 </section>
@@ -982,13 +1006,13 @@
 <h2>Tổng kết: câu hỏi tự kiểm tra</h2>
 <div class="box"><p><strong>Câu hỏi:</strong> nêu lý do.</p></div>
 <ol>
-<li>O thắng ngay nếu được, không thì chọn đều: $\tD{v_{\pi_w}}(p)$ tăng hay giảm?</li>
+<li>O đang chọn đều, nay ưu tiên thắng ngay: $\tD{v_{\pi_w}}(p)$ tăng hay giảm?</li>
 <li>Robot nghe “nên sang phải”: thưởng hay nhãn?</li>
-<li>Ở $p'$, chỉ cần thắng nhiều nhất: phạt thua $-1$ hợp không?</li>
+<li>Ở $p'$, muốn thắng nhiều nhất: dùng thắng trừ thua có hợp?</li>
 </ol>
-<p class="fragment"><strong>Lời giải:</strong> (1) giảm: chỉ nước chặn thắng;</p>
+<p class="fragment"><strong>Lời giải:</strong> (1) giảm: không chặn, O thắng;</p>
 <p class="fragment">(2) nhãn: chỉ hành động;</p>
-<p class="fragment">(3) không: nước chặn ít thắng hơn.</p>
+<p class="fragment">(3) đặt sai: nước chặn ít thắng hơn.</p>
 <aside class="notes"><p>Câu 1 dùng giá trị và mô hình: sau nước 1, 4, 6, O đánh ô 9 và thắng, nên ba kỳ vọng thành $0$, nước 9 vẫn cho $1$; $v_{\pi_w}(p)=\tfrac14(0+0+0+1)=\tfrac14$ thay cho $\tfrac23$. Mô hình của X phải đổi; $\pi_w$ không dùng $\sigma$ nên giữ nguyên được. Câu 2 dùng tín hiệu học: câu báo chỉ ra hành động cần chọn, không chấm hành động đã chọn, nên là nhãn. Câu 3 dùng giả thuyết phần thưởng: với mục tiêu chỉ tối đa xác suất thắng, phạt thua $-1$ đổi nước được chọn ở $p'$ từ ô 6 sang ô 4, nên phần thưởng đặt sai. Nếu mục tiêu là thắng trừ thua thì $(1,0,-1)$ lại đúng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, câu hỏi ôn cuối chương, Định nghĩa 01.5, Ví dụ 01.12.</p></aside>
 </section>
 
@@ -1004,7 +1028,7 @@
 <tr><td>6. Giả thuyết phần thưởng</td><td>01.17: cải tiến X</td><td>01.9</td></tr>
 </tbody>
 </table>
-<p><a href="material-viewer.html?doc=materials/lec-01/lecture-note.md&amp;deck=lecture-01-gioi-thieu-hoc-tang-cuong.html">Ghi chú bài giảng</a> · <a href="material-viewer.html?doc=materials/lec-01/exercises.md&amp;deck=lecture-01-gioi-thieu-hoc-tang-cuong.html">Bài tập</a></p>
+<p><a href="material-viewer.html?doc=materials/lec-01/exercises.md&amp;deck=lecture-01-gioi-thieu-hoc-tang-cuong.html">Bài tập</a> · <a href="material-viewer.html?doc=materials/lec-01/lecture-note.md&amp;deck=lecture-01-gioi-thieu-hoc-tang-cuong.html">Ghi chú bài giảng</a></p>
 <aside class="notes"><p>Mỗi bài xếp vào mạch cung cấp kiến thức cuối cùng mà bài cần, theo bảng mạch của tệp bài tập. Cột giữa là tệp bài tập chính thức; cột phải là bài tập củng cố trong ghi chú; tên ngắn chỉ trang bài tập đã làm trên lớp. Bài 01.14 đến 01.17 lấy từ chương 1 của Sutton và Barto (Bài tập 1.3, 1.1, 1.2, 1.5); bài của ghi chú là bài tập củng cố có lời giải thu gọn. Bài 01.10 là bài tổng hợp đã giải trên lớp.</p><p class="note-source"><strong>Nguồn:</strong> tệp bài tập Bài 01; ghi chú bài giảng Bài 01, Bài tập củng cố.</p></aside>
 </section>
 
@@ -1012,9 +1036,9 @@
 <h2>Tài liệu tham khảo</h2>
 <ul>
 <li>Sutton và Barto (2018). <em>Reinforcement Learning: An Introduction</em>.</li>
-<li>Tesauro (1995); Silver và cộng sự (2016); Mnih và cộng sự (2015); Ouyang và cộng sự (2022).</li>
+<li>Tesauro (1995); Silver và cộng sự (2016); Mnih và cộng sự (2015); Ouyang và cộng sự (2022); Clark và Amodei (2016).</li>
 <li>Bowling và cộng sự (2023). <em>Settling the reward hypothesis</em>.</li>
-<li>Skalse và cộng sự (2022). <em>Defining and characterizing reward hacking</em>. Abel và cộng sự (2021).</li>
+<li>Skalse và cộng sự (2022); Abel và cộng sự (2021).</li>
 </ul>
 <p><a href="lecture-02-giao-dien-tac-tu-moi-truong.html">Lượt có thể vô hạn: cần định nghĩa lại lợi tức.</a></p>
 <aside class="notes"><p>Sutton, R. S. và Barto, A. G., ấn bản 2, MIT Press, §1.1–1.5, §3.1–3.2, Chương 16.  Theocharous, Thomas và Ghavamzadeh (2015) cho quảng cáo; Clark và Amodei (2016) cho CoastRunners; Vamplew và cộng sự (2022) cho thứ tự từ điển; Altman (1999) cho ràng buộc; Reddy và cộng sự (2016) cho Tình huống 01.6. Abel và cộng sự (2021): <em>On the expressivity of Markov reward</em>. Dòng cuối nối hệ quả H1 với bài sau.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 01, Tài liệu tham khảo.</p></aside>

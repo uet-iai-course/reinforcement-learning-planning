@@ -2659,3 +2659,50 @@ G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy son
 - Kiểm lại độ chính xác bản v4 (`g5/do-chinh-xac-v3.md`): 0 chặn / 0 nghiêm trọng / 0 trung bình / 4 nhẹ; bốn mục nhẹ để sang chu kỳ 2.
 - Điều phối viên chạy `deck_lint`: 0 nghiêm trọng, trung vị 30. Còn cờ STRUCT "Nội dung có 0 mục", được chấp nhận vì trang Nội dung là hình đánh số bảy mạch.
 - Commit và đẩy lên. Chu kỳ 2 gồm: 21 mục hình (người vẽ), bốn mục nhẹ, rồi chấm vòng 3.
+
+**Chu kỳ 2, deck v5** (01:26):
+- Người vẽ sửa 21 mục hình, có sáu hình mới. Điều phối viên xem contact sheet và yêu cầu sửa hai chỗ chồng nhãn (`ba-vai-tro`, `robot-than`); đã sửa, chấp nhận.
+- Người biên tập gắn hình và sửa bốn mục nhẹ. Lint 0 lỗi nghiêm trọng; trình duyệt sạch.
+- Đóng băng `g5/frozen/deck-v5.html`. Chạy song song: vai độ chính xác kiểm v4→v5 và các hình mới; chấm vòng 3 có `--prev` vòng 2.
+- Vai độ chính xác, deck v5 (01:28): mọi số trên hình mới và hình đã sửa đều đúng. 0 chặn / 0 nghiêm trọng / 0 trung bình / 3 nhẹ (3-08 "L=2" so với L=5; 6-13 "mọi mã hóa"; 7-01 thiếu điều kiện trạng thái). Ba mục nhẹ gộp vào lượt biên tập sau vòng 3.
+
+**Deck: chấm vòng 3** (01:54, engine codex)
+- Điểm theo mạch:
+  - mạch 1: 9 / 8,5 / 8,5 / 8,5 / 9 / 9;
+  - mạch 2: 8,5 / 8,5 / 8 / 8,5 / 9 / 8,5;
+  - mạch 3: 8,5 / 8,5 / 8 / 8,5 / 8,5 / 9;
+  - mạch 4: 9 / 8,5×5;
+  - mạch 5: 9 / 8,5 / 8,5 / 8,5 / 9 / 9;
+  - mạch 6: 8,5 / 8,5 / 8 / 8,5 / 8,5 / 8;
+  - mạch 7: 8,5 / 9 / 8,5 / 8,5 / 8,5.
+- Phân loại `g5/xu-ly-deck-v3.md`: chấp nhận mọi đề xuất sửa trong trang cùng ba mục nhẹ của báo cáo độ chính xác.
+- Người biên tập bắt đầu sửa.
+- Vai độ chính xác, deck v6 (02:12): số mới và SVG đã sửa đều đúng. 0 chặn / 0 nghiêm trọng. Ba mục nhẹ bị lùi do lược chữ:
+  - 6-08 mất "độc lập giữa các lượt";
+  - 6-06 mất "có thể";
+  - 6-02 mất "có thưởng mà".
+  Ba mục này sửa cùng lúc gắn hình.
+
+**Deck v7** (02:37):
+- Người vẽ làm lượt hình sau vòng 3: bảy hình mới; đồng bộ bộ sinh hình, 14 tệp sinh lại giống từng byte. Điều phối viên xem contact sheet và kiểm thế cờ X đi ô 9 (hai đường đe dọa): chấp nhận.
+- Người biên tập gắn hình và sửa F1–F3. Lint 0 lỗi nghiêm trọng.
+- Đóng băng `g5/frozen/deck-v7.html`. Chạy chấm vòng 4, có `--prev` vòng 3.
+
+**Deck: chấm vòng 4** (03:10, engine codex)
+- Điểm theo mạch:
+  - mạch 1: 9 / 8,5 / 8,5 / 8,5 / 9 / 9;
+  - mạch 2: 8,5 / 8,5 / 8 / 8,5 / 9 / 8,5;
+  - mạch 3: 8,5 / 8,5 / 8,5 / 8,5 / 8 / 9;
+  - mạch 4: 9 / 8,5 / 9 / 8,5 / 8,5 / 9;
+  - mạch 5: 9 / 8,5 / 8,5 / 8,5 / 9 / 9;
+  - mạch 6: 8,5 / 8,5 / 8 / 8,5 / 8,5 / 8;
+  - mạch 7: 9 / 9 / 9 / 8,5 / 9 / 9.
+- Mạch 1, 2, 3, 5, 6 đứng điểm lần 1. Đổi chiến lược sang lấp chỗ hổng trong phần kể lại (`g5/xu-ly-deck-v4.md`).
+- Người biên tập bắt đầu sửa. Đây là lần sửa thứ hai của chu kỳ 2.
+
+**Đóng chu kỳ 2 của deck** (03:30):
+- Kiểm lại độ chính xác bản v8 (`g5/do-chinh-xac-v6.md`): không có lỗi số; 1 trung bình (6-07 ghi chú H3) và 2 nhẹ (6-06). Người biên tập đã sửa cả ba; điều phối viên kiểm chuỗi chữ ở dòng 833 và 838.
+- `deck_lint`: 0 nghiêm trọng, trung vị 30.
+- Commit và đẩy lên.
+- Chuyển tác giả: muốn tăng "mạch dẫn dắt" ở mạch 2 và 6 thì phải đổi thứ tự hoặc thêm trang.
+- Chu kỳ 3 (vòng 5–6) là chu kỳ cuối theo luật dừng.
