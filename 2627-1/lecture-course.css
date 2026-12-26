@@ -324,3 +324,18 @@
     margin: 0;
     object-fit: contain;
 }
+
+/* Dòng từ khóa dạng danh sách (NT-RL-18, sửa 2026-12-26): mỗi cụm nêu một
+   kiến thức thu được sau mạch, đứng trên một dòng riêng có dấu đầu dòng. */
+.reveal .slides section.strand-title .strand-keys-list .key {
+    display: block;
+    padding-left: 1em;
+    text-indent: -1em;
+}
+.reveal .slides section.strand-title .strand-keys-list .key::before {
+    content: "•";
+    display: inline-block;
+    width: 1em;
+    text-indent: 0;
+    color: #B15A2B;
+}
