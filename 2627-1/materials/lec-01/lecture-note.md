@@ -1142,7 +1142,7 @@ Các định nghĩa của chương chỉ dùng cho lượt có nhiều nhất $L
 ### Mức nhận biết
 
 ::: exercise Bài tập 01.10 (Thế cờ $p''$)
-Thế cờ $p''$: X ở ô 3, 4 và 9; O ở ô 1, 5 và 7; các ô 2, 6, 8 trống. Phần thưởng của X theo Định nghĩa 01.10.
+Thế cờ $p''$: X ở ô 3, 4 và 9; O ở ô 1, 5 và 7; các ô 2, 6, 8 trống. Ván này X đi trước. Phần thưởng của X theo Định nghĩa 01.10.
 
 - (a) Xác định tác tử, môi trường, ai đến phiên, và tập hành động hợp lệ $\mathcal A(p'')$.
 - (b) Một chương trình cho X chọn ô 5. Chương trình đó sai ở đâu?
@@ -1154,7 +1154,7 @@ Kiểm tra cột 3–6–9 sau khi X đánh ô 6.
 :::
 
 ::: solution
-**Câu (a).** Tác tử là X; môi trường gồm bàn cờ, luật chơi và O. X và O cùng có ba quân, nên X đi trước và bây giờ đến phiên X. Chưa ai thắng: mỗi đường đã đầy (1–5–9, 3–5–7, 1–4–7) có cả X lẫn O. Tập hành động hợp lệ là $\mathcal A(p'')=\{2,6,8\}$.
+**Câu (a).** Tác tử là X; môi trường gồm bàn cờ, luật chơi và O. X đi trước và hai bên cùng có ba quân, nên bây giờ đến phiên X. Chưa ai thắng: mỗi đường đã đầy (1–5–9, 3–5–7, 1–4–7) có cả X lẫn O. Tập hành động hợp lệ là $\mathcal A(p'')=\{2,6,8\}$.
 
 **Câu (b).** Ô 5 đã có quân O, nên $5\notin\mathcal A(p'')$; quy tắc đặt xác suất lên một hành động không hợp lệ, nên không phải chính sách (Định nghĩa 01.11).
 
