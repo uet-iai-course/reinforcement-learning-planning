@@ -21,7 +21,7 @@ Bảng dưới xếp mỗi bài vào mạch trang chiếu cung cấp kiến th�
 
 Ký hiệu, giả thiết và số hiệu theo ghi chú bài giảng Bài 04; số hiệu `02.k`, `03.k` chỉ ghi chú Bài 02, Bài 03. Công thức của ghi chú được dẫn bằng số trong ngoặc, chẳng hạn (2.1); công thức của Bài 03 ghi kèm tên bài, còn công thức của sách được ghi rõ "của sách". Số thập phân viết bằng dấu phẩy, chẳng hạn $0{,}4$.
 
-**MDP hữu hạn và bảng giá trị** (Định nghĩa 02.8, 02.12, 02.14, 02.15). MDP hữu hạn là bộ $(\mathcal S,\mathcal A,p)$:
+**MDP hữu hạn và bảng giá trị** (Định nghĩa 02.8, Nhận xét 02.12, Định nghĩa 02.14, 02.15). MDP hữu hạn là bộ $(\mathcal S,\mathcal A,p)$:
 
 - $\mathcal S=\{s_1,\dots,s_n\}$ là tập trạng thái không kết thúc; trạng thái kết thúc là trạng thái hấp thụ, sau khi vào đó mọi phần thưởng bằng $0$;
 - $\mathcal A(s)$ là tập hành động hợp lệ ở $s$, $m=\max_s\lvert\mathcal A(s)\rvert$;
