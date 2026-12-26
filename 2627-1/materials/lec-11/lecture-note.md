@@ -17,8 +17,8 @@ Sau chương này, người học có thể:
 
 Số hiệu `01.k`, …, `10.k` chỉ khối trong ghi chú Bài 01–10; `11.k` chỉ ghi chú này. Công thức đánh số theo mục, như (2.1) là công thức thứ nhất của Mục 2.
 
-- **Mô hình, lập kế hoạch, thăm dò** (Định nghĩa 01.18, 01.26). Mô hình cho dự báo $(\widehat S_{t+1},\widehat R_{t+1})$ hoặc phân phối của chúng khi biết trạng thái và hành động; lập kế hoạch là dùng mô hình để chọn hành động bằng cách xét trước diễn biến tương lai. Khi chọn lặp lại trong tập hữu hạn hành động, $N(a)$ là số lần đã chọn $a$, $\bar r(a)$ là trung bình mẫu phần thưởng của $a$; thăm dò là chọn hành động không tham lam theo $\bar r$.
-- **MDP hữu hạn, động lực, giá trị** (Định nghĩa 02.7, 02.8, 02.9, 02.12; Mệnh đề 03.3, 03.4; Bổ đề 03.2; Định lý 03.5, 03.10). $p(s',r\mid s,a)$ cho $p(s'\mid s,a)$, $r(s,a)$; $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ và $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$. Với chính sách Markov dừng, phần tương lai khi biết lịch sử tới $S_t=s$ có cùng phân phối với quá trình xuất phát tại $s$; với $0\le\gamma<1$, $v_\pi$ là nghiệm duy nhất của phương trình Bellman kỳ vọng.
+- **Mô hình, lập kế hoạch, thăm dò** (Định nghĩa 01.15, 01.19). Mô hình cho dự báo $(\widehat S_{t+1},\widehat R_{t+1})$ hoặc phân phối của chúng khi biết trạng thái và hành động; lập kế hoạch là dùng mô hình để chọn hành động bằng cách xét trước diễn biến tương lai. Khi chọn lặp lại trong tập hữu hạn hành động, $N(a)$ là số lần đã chọn $a$, $\bar r(a)$ là trung bình mẫu phần thưởng của $a$; thăm dò là chọn hành động không tham lam theo $\bar r$.
+- **MDP hữu hạn, động lực, giá trị** (Định nghĩa 02.7, 02.8, 02.9, Nhận xét 02.12; Mệnh đề 03.3, 03.4; Bổ đề 03.2; Định lý 03.5, 03.10). $p(s',r\mid s,a)$ cho $p(s'\mid s,a)$, $r(s,a)$; $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ và $v_\pi(s)=\sum_a\pi(a\mid s)q_\pi(s,a)$. Với chính sách Markov dừng, phần tương lai khi biết lịch sử tới $S_t=s$ có cùng phân phối với quá trình xuất phát tại $s$; với $0\le\gamma<1$, $v_\pi$ là nghiệm duy nhất của phương trình Bellman kỳ vọng.
 - **Toán tử Bellman và ánh xạ co** (Định nghĩa 04.1, 04.2, 04.20; Mệnh đề 04.3(b), 04.21; Định lý 04.4, 04.29; Hệ quả 03.18, 04.23). $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$ trên tập chỉ số hữu hạn. Ánh xạ co hệ số $\beta<1$ theo chuẩn vô cùng có điểm bất động duy nhất $\bar V$ và $\lVert V_k-\bar V\rVert_\infty\le\beta^k\lVert V_0-\bar V\rVert_\infty$. Toán tử Bellman tối ưu là $(T_*V)(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[r+\gamma V(s')]$, một ánh xạ co hệ số $\gamma$; $v_*$ là điểm bất động duy nhất của nó, $v_*(s)=\max_aq_*(s,a)$ và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma\max_{a'}q_*(s',a')]$; chính sách tham lam theo $v_*$ tối ưu trên mọi chính sách, kể cả phụ thuộc lịch sử.
 - **Cải thiện chính sách** (Định lý 04.14). Nếu $\pi$ là chính sách trên trạng thái có giá trị chính xác và $\pi'$ là chính sách tất định trên trạng thái thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$, thì $v_{\pi'}\ge v_\pi$, nghiêm ngặt tại $s$ khi điều kiện nghiêm ngặt tại $s$.
 - **Lặp giá trị** (Thuật toán 04.22, 04.26; Định lý 04.27). Lặp giá trị cần mô hình phân phối đã biết; bản bất đồng bộ hội tụ về $v_*$ với lịch tùy ý khi mỗi trạng thái được cập nhật vô hạn lần.
@@ -486,7 +486,7 @@ $$0{,}9\,(0{,}8\cdot0{,}5+0{,}2\cdot0)=0{,}36.$$
 Cho một MDP với tập trạng thái $\mathcal S^+$ và tập hành động $\mathcal A(s)$. **Mô hình phân phối** (distribution model) là một hàm gán cho mỗi cặp hợp lệ $(s,a)$ một phân phối $\hat p(\cdot,\cdot\mid s,a)$ trên các cặp (trạng thái kế, phần thưởng).
 :::
 
-Mô hình phân phối và mô hình mẫu (Định nghĩa 11.2) là hai cách hiện thực mô hình của Định nghĩa 01.18. Từ mô hình phân phối luôn rút được mẫu, nên mọi mô hình phân phối cho một mô hình mẫu. Mô hình mẫu dễ xây dựng hơn (Sutton và Barto, 2018, tr. 160). Mô hình đếm (Định nghĩa 11.1) là một mô hình phân phối. Mô hình tất định thuộc cả hai loại.
+Mô hình phân phối và mô hình mẫu (Định nghĩa 11.2) là hai cách hiện thực mô hình của Định nghĩa 01.15. Từ mô hình phân phối luôn rút được mẫu, nên mọi mô hình phân phối cho một mô hình mẫu. Mô hình mẫu dễ xây dựng hơn (Sutton và Barto, 2018, tr. 160). Mô hình đếm (Định nghĩa 11.1) là một mô hình phân phối. Mô hình tất định thuộc cả hai loại.
 
 Theo mô hình đếm của Ví dụ 11.2, $(\mathrm A,\rightarrow)$ có hai trạng thái kế đồng khả năng. Dyna-Q cập nhật cặp này bằng một mẫu; lặp giá trị cập nhật bằng cả phân phối. Chúng ta cần biết mỗi loại cập nhật tốn bao nhiêu lần đánh giá và cho mục tiêu gì.
 
@@ -768,7 +768,7 @@ $$\begin{aligned}&\Pr\{Z\ge0\}\\&\quad\le\exp\Bigl(-\frac{2m^2\Delta^2}{2mB^2}\B
 
 Thuật toán rollout chia đều $m$ mô phỏng cho bốn hành động tại $\mathrm F$, kể cả $\uparrow$ có giá trị $0{,}1181$, kém xa $\rightarrow$. Với $\Delta=q_{\pi_0}(\mathrm F,\rightarrow)-q_{\pi_0}(\mathrm F,\uparrow)=0{,}2704$, sau $m$ mô phỏng mỗi hành động, (3.1) cho xác suất $\bar G(\uparrow)\ge\bar G(\rightarrow)$ không quá $\exp(-0{,}0731\,m)$, nên phần lớn mô phỏng dành cho $\uparrow$ không đổi quyết định.
 
-Một cách trực quan, lựa chọn hành động tại $\mathrm F$ là một bài toán chọn lặp lại một bước (multi-armed bandit) theo Định nghĩa 01.26. Một quy tắc tốt ưu tiên hành động có trung bình cao, hoặc còn ít mẫu nên trung bình có thể sai nhiều, như ví dụ sau.
+Một cách trực quan, lựa chọn hành động tại $\mathrm F$ là một bài toán chọn lặp lại một bước (multi-armed bandit) theo Định nghĩa 01.19. Một quy tắc tốt ưu tiên hành động có trung bình cao, hoặc còn ít mẫu nên trung bình có thể sai nhiều, như ví dụ sau.
 
 ::: example Ví dụ 11.15 (Quy tắc cận tin cậy trên, hai hành động)
 **Dữ kiện.** Bài toán chọn lặp lại một bước. Sau $8$ lần chọn, hành động 1 có $\bar r(1)=0{,}6$, $N(1)=6$; hành động 2 có $\bar r(2)=0{,}4$, $N(2)=2$; $c_{\mathrm{ucb}}=1$. Lần chọn kế tiếp là bước $t=9$, và $\ln9=2{,}1972$.
@@ -1000,7 +1000,7 @@ $$\begin{aligned}&\min_{u_0,\dots,u_{h-1}\in\mathbb R}J(u_{0:h-1}),\\&J=\sum_{t=
 trong đó các trạng thái được thế bằng $x_{t+1}=\hat f(x_t,u_t)$ từ $x_0$. Cách viết $J$ chỉ theo chuỗi hành động, với trạng thái tính bằng mô hình, gọi là **phép bắn** (shooting), hay phép bắn đơn (single shooting).
 :::
 
-Lời giải của (4.1) là một chuỗi hành động cho một trạng thái đầu, gọi là kế hoạch vòng hở (open-loop), khác một chính sách Markov dừng (Định nghĩa 02.12). Ví dụ 11.17 là (4.1) với $h=2$. Giải (4.1) bằng đạo hàm của $J$ theo chuỗi hành động là tối ưu kế hoạch dựa trên đạo hàm (gradient-based planning).
+Lời giải của (4.1) là một chuỗi hành động cho một trạng thái đầu, gọi là kế hoạch vòng hở (open-loop), khác một chính sách Markov dừng (Nhận xét 02.12). Ví dụ 11.17 là (4.1) với $h=2$. Giải (4.1) bằng đạo hàm của $J$ theo chuỗi hành động là tối ưu kế hoạch dựa trên đạo hàm (gradient-based planning).
 
 <!-- note-topic-id: lec-11-topic-16 -->
 ### 4.2 Đạo hàm qua mô hình
