@@ -2706,3 +2706,27 @@ G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy son
 - Commit và đẩy lên.
 - Chuyển tác giả: muốn tăng "mạch dẫn dắt" ở mạch 2 và 6 thì phải đổi thứ tự hoặc thêm trang.
 - Chu kỳ 3 (vòng 5–6) là chu kỳ cuối theo luật dừng.
+- Chu kỳ 3: đóng băng `deck-v9` (= d757d5e), chạy chấm vòng 5 có `--prev` vòng 4 (03:30).
+
+**Deck: chấm vòng 5** (03:55, engine codex)
+- Điểm theo mạch:
+  - mạch 1: 9 / 8,5 / 9 / 8,5 / 9 / 9, **STOP: passed**;
+  - mạch 2: 8,5 / 8,5 / 8 / 8,5 / 9 / 8,5;
+  - mạch 3: 8,5×5 / 9;
+  - mạch 4: 9 / 8,5 / 9 / 8,5 / 9 / 9;
+  - mạch 5: 9 / 8,5 / 8,5 / 8,5 / 9 / 9;
+  - mạch 6: 8,5 / 8,5 / 8 / 8,5 / 9 / 8;
+  - mạch 7: 9 / 9 / 9 / 8,5 / 9 / 9.
+- Mạch 2, 3, 5, 6 đứng điểm lần 2. Theo quy trình: một lượt sửa gọn rồi dừng chấm (`g5/xu-ly-deck-v5.md`).
+
+**Đóng G5** (04:02):
+- Lượt sửa gọn cuối `g5/xu-ly-bien-tap-deck-v6.md`: 10 chỗ sửa nhỏ ở mạch 2–6; mạch 1 giữ nguyên.
+- Kiểm độ chính xác lần cuối `g5/do-chinh-xac-v7.md`: 1 mục trung bình ở 4-12, nhãn "(đếm từ ít ván)" không có trong ghi chú, nay đổi thành "(giả thiết sai)".
+- `deck_lint`: 0 lỗi nghiêm trọng.
+- Dừng chấm theo quy trình (đứng điểm lần 2), sau năm vòng. Điểm cuối ở vòng 5:
+  - mạch 1 đạt luật dừng;
+  - mạch 7: năm tiêu chí 9, bảng 8,5;
+  - mạch 4: bốn tiêu chí 9;
+  - mạch 2, 3, 5, 6: từ 8 đến 9.
+- Các mục "Chờ tác giả" ở `g5/xu-ly-bien-tap-deck-v{2..6}.md` gom vào `de-xuat-tac-gia` ở G6.
+- G6 phần 1: dòng 78 của ghi chú Bài 01 đồng bộ với nhãn $O_t$, $S_t$ trên hình. Người viết ghi chú làm, điều phối viên đọc diff.

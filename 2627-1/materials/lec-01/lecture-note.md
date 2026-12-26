@@ -75,9 +75,9 @@ Trong một ván Tic-tac-toe, người chơi X đứng trước bốn ô trống
 
 Bài toán có ba đặc điểm đó gọi là **bài toán quyết định tuần tự** (sequential decision problem). Học tăng cường (reinforcement learning) giải bài toán quyết định tuần tự từ dữ liệu do các quyết định sinh ra.
 
-![Vòng tương tác: hành động đi từ tác tử sang môi trường; trạng thái và phần thưởng đi về tác tử. Trong tác tử có chính sách, giá trị, mô hình; bên dưới là dòng thời gian các phần thưởng.](img/lec-01/vong-tuong-tac-deck.svg)
+![Vòng tương tác: hành động đi từ tác tử sang môi trường; quan sát và phần thưởng đi về tác tử; trạng thái nằm trong môi trường. Trong tác tử có chính sách, giá trị, mô hình; bên dưới là dòng thời gian các phần thưởng.](img/lec-01/vong-tuong-tac-deck.svg)
 
-Tác tử gửi hành động; môi trường trả phần thưởng và trạng thái (khi tác tử quan sát đầy đủ; nếu không, một quan sát); dòng thời gian bên dưới cộng các phần thưởng của một lượt thành lợi tức. Bên trong tác tử có chính sách để chọn hành động, giá trị để đánh giá tình huống, và mô hình là bản sao nhỏ của môi trường.
+Tác tử gửi hành động $A_t$; môi trường giữ trạng thái $S_t$, trả quan sát $O_t$ và phần thưởng; dòng thời gian bên dưới cộng các phần thưởng của một lượt thành lợi tức. Bên trong tác tử có chính sách để chọn hành động, giá trị để đánh giá tình huống, và mô hình là bản sao nhỏ của môi trường.
 
 <!-- note-topic-id: lec-01-topic-01 -->
 ### 1.1 Ví dụ: Tic-tac-toe
