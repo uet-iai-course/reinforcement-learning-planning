@@ -57,6 +57,49 @@
   - Phần bối cảnh giới thiệu cả chính sách tất định như một trường hợp con của chính sách ngẫu nhiên: $\pi(a\mid s)$ là dạng tổng quát, $\pi:\mathcal S\to\mathcal A$ ứng với $\pi(a\mid s)=1$ khi $a=\pi(s)$; mỗi loại một ví dụ (người dùng 2026-12-26, nhật ký hàng 85: "chính sách cần giới thiệu thêm chính sách tất định (một trường hợp con của chính sách ngẫu nhiên)"). Nhận xét 02.13 của Bài 02 đổi thành nhắc lại khi đồng bộ.
   - Bài 01 không dạy thuật toán học: không có cập nhật sai phân thời gian, không có nước ε-tham lam, không có định lý hội tụ. Các nội dung này đã có ở Bài 05 (dự đoán phi mô hình) và Bài 06 (điều khiển phi mô hình).
   - Áp dụng cho ghi chú, bài tập và deck Bài 01 khi dựng lại; thay GC-RL-14 (mục "Ví dụ: Tic-tac-toe" với Định nghĩa 01.18) ở phần mâu thuẫn. Dẫn chiếu 01.k ở Bài 02–13 đồng bộ trong G6 của đợt dựng lại.
+- **GC-RL-23. Trình bày một khái niệm mới** (người dùng 2026-12-26, nhật ký yêu cầu thay đổi hàng 86–87: "nên làm rõ từng khái niệm … nghiên cứu cách thể hiện một khái niệm mới một cách quy củ"; "Phần thưởng và lợi tức cũng vậy, phải có một quy tắc trình bày một khái niệm mới"; "Tác tử, môi trường và tín hiệu học cũng vậy". Điều phối viên chốt từ đề xuất nghiên cứu khi tác giả đang bay; tác giả xem lại sau.)
+
+  Phạm vi: cụ thể hóa GC18 cho mọi *khái niệm định nghĩa* của rl-plan, tức khái niệm không đi kèm thuật toán riêng: tác tử, chính sách, mô hình, chính sách hành vi, hàm lợi thế, bộ nhớ phát lại, trò chơi Markov. Bài toán và thuật toán vẫn theo NT-RL-14 và GC-RL-20. Tính chất của bài toán (bước 4 của NT-RL-14: phương trình Bellman, tính co) vẫn theo TB27 và TB28. Khung này không thay GC18; nó thay bước 4–6 của GC18 bằng các thành phần 6–9 dưới đây cho khái niệm định nghĩa.
+
+  **Ba tầng.**
+
+  - **Đầy đủ**: khái niệm trọng tâm của bài, tối đa bốn, theo GC18. Ngoại lệ: Bài 01 trình bày đủ tầng này cho cả tám khái niệm tác tử, môi trường, tín hiệu học, phần thưởng, lợi tức, chính sách, hàm giá trị, mô hình (tác giả, hàng 86–87).
+  - **Gọn**: khái niệm mới khác mà một mục tiêu học tập gọi tên hoặc được dùng ở từ hai mục `##` trở lên.
+  - **Phụ**: các khái niệm còn lại, chỉ có định nghĩa và một ví dụ ở chỗ được dùng (câu cuối của GC18).
+
+  | # | Thành phần, theo thứ tự | Đầy đủ | Gọn | Chức năng; quy tắc đã có |
+  |---|---|---|---|---|
+  | 1 | nhu cầu | bắt buộc | bắt buộc, một mệnh đề | câu hỏi khái niệm trả lời, nêu trên ví dụ xuyên suốt; GC18 b1 |
+  | 2 | trực quan | bắt buộc | gộp vào 1 hoặc 3 | ý bằng lời giản dị hoặc hình; GC18 b2, VP19 |
+  | 3 | định nghĩa | bắt buộc | bắt buộc | khối `definition`; thuộc tính thiết yếu thành danh sách có nhãn đậm khi có từ hai thuộc tính; miền, kiểu theo GC7 |
+  | 4 | ví dụ trên ví dụ xuyên suốt | bắt buộc, hai ví dụ | bắt buộc, một | câu chỉ mỗi thuộc tính thỏa ở đâu (GC9, GC10). Ví dụ thứ hai khác ví dụ đầu ở một đặc điểm không thiết yếu, và một câu khẳng định đặc điểm đó được phép thay đổi (Frayer; ví dụ phân kỳ) |
+  | 5 | phi ví dụ | bắt buộc | bắt buộc | ghép cặp với ví dụ, vi phạm đúng một thuộc tính thiết yếu và nói tên thuộc tính đó; ưu tiên phi ví dụ sinh từ nghĩa thường ngày của từ (Tall–Vinner) |
+  | 6 | phân loại hoặc trường hợp con | khi có | khi có | dạng tổng quát trước (TB27); trường hợp con là định nghĩa thêm một điều kiện, có công thức nối; mỗi loại một ví dụ |
+  | 7 | tính chất | khi có | không | khẳng định kiểm được trên ví dụ. Có chứng minh thì dùng `proposition` (GC21, GC22); tính chất định tính thì một câu, một lý do, một phép kiểm có số trên ví dụ |
+  | 8 | quan hệ với khái niệm đã có | bắt buộc | bắt buộc, một câu | tên quan hệ (trường hợp riêng, tổng quát hóa, đầu vào của, phụ thuộc vào, đối lập với), bằng công thức khi được; GC14 |
+  | 9 | liên hệ thực tế | bắt buộc | tùy chọn | một hệ thống hay bài toán thật và khái niệm là gì trong đó, một đến ba câu, có nguồn (GC25, NT-RL-14 b3); tình huống trọn vẹn vẫn ở mục cố định (GC24, GC-RL-8) |
+  | 10 | nhầm lẫn thường gặp | khi có nguồn | khi có nguồn | ba phần, nguồn ghi trong `review-log.md`; GC11, GC18 b7 |
+  | 11 | tự kiểm tra | bắt buộc | trong khối của mục | trong khối "**Câu hỏi tự kiểm tra.**" của mục (GC27), ít nhất một câu phân loại có lý do ("đối tượng này có là … không, vì sao") hoặc câu đổi một thuộc tính |
+
+  **Thứ tự và cách viết.**
+
+  - Thành phần 1 đứng đầu. Định nghĩa đứng trước mọi chỗ dùng (GC3).
+  - Ví dụ đứng trước hay sau định nghĩa đều được. Với khái niệm có nội dung cụ thể, ví dụ đứng trước; với khái niệm nhiều thành phần, định nghĩa đứng trước (GC-M4A-21, D2). Cả hai cách đều có câu chỉ tương ứng.
+  - Thành phần 4 và 5 có thể chung một khối `example`.
+  - Không có nhãn thành phần ("Nhu cầu.", "Phi ví dụ.", "Liên hệ thực tế.") ở tiêu đề hay đầu đoạn, không câu khung lặp (GC28). Tiêu đề `###` gọi tên khái niệm hay đối tượng.
+
+  **Khái niệm định nghĩa ở hai mức.**
+
+  - Ở bài đầu, khái niệm định nghĩa ở mức đối tượng cụ thể của bài, như một định nghĩa trọn vẹn, không câu chỉ tới bài sau, không câu nói đây "chưa phải" định nghĩa (VP19, VP20).
+  - Ở bài sau, có "Nhắc lại:" một câu định nghĩa cũ kèm số hiệu, rồi định nghĩa mới, rồi một câu GC14 nói định nghĩa mới tổng quát hóa hay chính xác hóa định nghĩa cũ ở điểm nào, rồi phép kiểm lại trên ví dụ của bài trước.
+  - Bài sau không chạy lại phi ví dụ và liên hệ thực tế của bài trước.
+
+  **Cách áp cho các bài sau** (dự kiến; người lập kế hoạch mỗi bài chốt danh sách và tầng):
+
+  - Bài 02: đầy đủ cho tính Markov của một biểu diễn và MDP hữu hạn; mức hai cho lợi tức (lợi tức chiết khấu), chính sách trên trạng thái và hàm giá trị trạng thái; hàm giá trị hành động là khái niệm mới, tầng đầy đủ hay gọn tùy mục tiêu học tập.
+  - Bài 03: chính sách tối ưu, thứ tự giữa các chính sách, giá trị tối ưu là khái niệm định nghĩa theo khung này. Phương trình Bellman là tính chất của bài toán, theo TB27.
+  - Bài 04–13: bài và mạch theo NT-RL-14. Khái niệm mới xuất hiện bên trong một bước thì đi tầng gọn, đặt ở bước dùng nó lần đầu, chẳng hạn chính sách hành vi và chính sách mục tiêu (Bài 06), đặc trưng (Bài 07), bộ nhớ phát lại và mạng mục tiêu (Bài 08), hàm lợi thế (Bài 09–10). Ở Bài 11, mô hình học được là mức hai của mô hình. Ở Bài 12, một tác tử khác trong môi trường là mức hai của ranh giới tác tử–môi trường.
+  - Bộ kiểm của NT-RL-16 thêm một dòng: mỗi khái niệm tầng đầy đủ hay gọn có định nghĩa, ví dụ, phi ví dụ và câu quan hệ, kiểm theo bảng khái niệm của `outline.md`.
 
 ## 2. Bài tập
 
@@ -142,6 +185,27 @@
     - Mỗi cụm của dòng từ khóa là một khái niệm, kết quả hay kỹ thuật sinh viên nắm được sau khi học mạch, gọi bằng thuật ngữ của ghi chú. Dòng từ khóa thể hiện kiến thức sinh viên thu được sau khi học mạch (người dùng 2026-12-26, nhật ký hàng 88: "cần thể hiện bằng các kiến thức thu được sau khi học mạch"). Vì vậy: không ghi điều đã có trước mạch; không chỉ lặp tên mạch; không ghi việc làm ("lập hệ", "so sánh hai chính sách"); không ghi ký hiệu trơ không có tên gọi; mỗi cụm nói được nội dung của kiến thức, ví dụ "nghiệm duy nhất của phương trình Bellman kỳ vọng", không phải nhãn trống như "nghiệm duy nhất". Dòng này không có số, không có đối tượng của ví dụ, không có văn nói.
     - Ý cốt lõi của mạch, kết quả kế thừa và kết quả trao đi nằm ở ghi chú diễn giả: 40–100 âm tiết, câu thường.
     - Phạm vi: mọi deck dựng lại theo NT-RL-14/NT-RL-17 (Bài 01–13). Deck đang dựng bỏ dòng dẫn ngay; storyboard từ nay không còn dòng dẫn. Quy tắc này thay phần "dòng dẫn" của NT12, của TB30 và của `CLAUDE.md` mục "Strand title slides". Câu mở của trang đầu mạch (TB30) vẫn nêu bài toán của mạch.
+  - **NT-RL-19. Một khái niệm mới trên trang chiếu** (cùng căn cứ với GC-RL-23).
+
+    - Áp cho khái niệm của GC-RL-23 trong deck dựng mới hoặc dựng lại. NT8, NT23, NT29–NT34 giữ nguyên, và NT-RL-14 vẫn áp cho bài toán và thuật toán.
+    - Số trang: tầng đầy đủ 3–4 trang, tầng gọn 2–3 trang. Khung không thêm trang tiêu đề hay trang tổng kết riêng cho từng khái niệm.
+
+    | Thành phần | Trên deck | Hình hay bảng |
+    |---|---|---|
+    | nhu cầu + trực quan | một trang mở cụm, hoặc chung trang với định nghĩa ở tầng gọn | hình neo của bài với phần của khái niệm được tô (NT25, NT32) |
+    | định nghĩa | một trang; nhãn và phát biểu khớp ghi chú (NT2); công thức trung tâm theo NT31 | hàng chú giải hoặc bảng `Thành phần \| Vai trò` |
+    | ví dụ + phi ví dụ | một trang so sánh, ví dụ bên trái và phi ví dụ bên phải, cùng đối tượng, thuộc tính bị vi phạm được tô | hai hình nhỏ cùng khung hoặc bảng (NT30, loại 3) |
+    | ví dụ tính tay | chỉ cho khái niệm sở hữu ví dụ của mạch, 1–2 trang theo NT23; các khái niệm khác có một dòng kết quả có số | bảng mỗi hàng một bước |
+    | phân loại, trường hợp con | một trang khi có | tập lồng nhau hoặc bảng hai cột, có công thức nối |
+    | tính chất | một dòng trên trang ví dụ, hoặc một trang khi có phép kiểm số | khi có biểu diễn đúng cấu trúc |
+    | quan hệ | không có trang riêng; sơ đồ phụ thuộc khái niệm lớn dần qua các cụm, đầy đủ ở mạch Tổng kết | sơ đồ cấu trúc (NT30, loại 1) |
+    | liên hệ thực tế | một bảng chung cho cả mạch, mỗi hàng một hệ thống | bảng ô ≤ 6 âm tiết (`CELL6`); nguồn ở ghi chú diễn giả và trang "Tài liệu tham khảo" |
+    | nhầm lẫn | "Câu hỏi:" của mạch (NT33), 3–4 phương án, mỗi phương án sai là một nhầm lẫn có nguồn | — |
+    | tự kiểm tra | không thêm trang | — |
+
+    - Không có nhãn thành phần trên mặt trang. Tiêu đề trang gọi tên đối tượng, như "Chính sách ngẫu nhiên và chính sách tất định".
+    - Phi ví dụ trên mặt trang nói thuộc tính bị vi phạm bằng một cụm ≤ 6 âm tiết, đặt trên hình (NT30).
+    - Storyboard có bảng `Khái niệm | Tầng | Trang | Ví dụ | Phi ví dụ (thuộc tính vi phạm) | Quan hệ | Nguồn liên hệ thực tế`. Cổng storyboard bác khái niệm tầng đầy đủ hay gọn thiếu một ô bắt buộc.
 - Bộ trang chiếu đã có (01–12) giữ quy định cũ tới đợt sửa có ghi nhật ký. Mức đề xuất cho 01–12 là mức 2 (`lectures/nhat-ky/ke-hoach-sua-deck-theo-NT.md`, mục 2 và 8.4): làm thử deck 01 trước, kèm các yêu cầu của tác giả 2026-11-14 (nhật ký yêu cầu thay đổi dòng 19–23: tiêu đề "Ví dụ: Tic-tac-toe", dòng dẫn mạch 2 "Tác tử chọn hành động, môi trường cho phản hồi.", trang A00 liệt kê ngay hành động và hệ quả); giữ mọi `data-slide-id` và liên kết sâu từ `exercises.md` (`#/N/1`; deck 08, 09 có liên kết tới trang đề và lời giải); mẫu của học phần dựng cùng deck đầu tiên làm mức 2 (kế hoạch mục 4).
 - **Số trang ở đợt sửa** (tác giả 2026-11-17 và 2026-11-18, `ke-hoach-sua-deck-theo-NT.md` mục 6; nhật ký yêu cầu thay đổi hàng 22): số trang hiện có được giữ, kể cả deck 10 có 101 trang; không thêm bớt trang chỉ để đạt P6; ở mức sửa 2 được thêm các trang cấu trúc NT11/NT15 ("Tiên quyết và quy ước", "Vấn đề trung tâm" ở mở đầu và ở "Tổng kết", trang "Tài liệu tham khảo" tách riêng) và trang tiêu đề mạch, không bớt trang, giữ mọi `data-slide-id`. Deck mới hoặc dựng lại theo P6 (45–55 trang, trần 60 khi có lý do); deck dựng theo NT-RL-14 theo NT-RL-15(a) (tối đa 72 trang phần giảng, người dùng 2026-12-23).
 
