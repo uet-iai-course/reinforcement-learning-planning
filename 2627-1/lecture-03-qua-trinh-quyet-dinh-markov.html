@@ -10,10 +10,9 @@
 <section data-slide-id="L03-1-01" data-buoc="bia">
 <h3>Học tăng cường và lập kế hoạch · Bài 03</h3>
 <h1>Phương trình Bellman</h1>
-<p class="thesis"><strong>Giá trị mỗi trạng thái là kỳ vọng của phần thưởng một bước cộng giá trị chiết khấu của trạng thái kế.</strong></p>
 <p>Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội</p>
 <p>Năm học 2026–2027, học kỳ 1</p>
-<aside class="notes"><p>Luận điểm đúng với MDP hữu hạn, chính sách không đổi theo thời gian và $0\le\gamma\lt 1$. Viết cho mọi trạng thái, nó thành một hệ phương trình có đúng một nghiệm. Nửa sau của bài thay kỳ vọng theo chính sách bằng cực đại theo hành động để đặc trưng chính sách tốt nhất.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, phần mở chương.</p></aside>
+<aside class="notes"><p>Giá trị của mỗi trạng thái bằng kỳ vọng của phần thưởng một bước cộng giá trị đã chiết khấu của trạng thái kế. Hệ thức này đúng với MDP hữu hạn, chính sách không đổi theo thời gian và $0\le\gamma\lt 1$. Viết cho mọi trạng thái, nó thành một hệ phương trình có đúng một nghiệm. Nửa sau của bài thay kỳ vọng theo chính sách bằng cực đại theo hành động để đặc trưng chính sách tốt nhất.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, phần mở chương.</p></aside>
 </section>
 
 <section data-slide-id="L03-1-02" data-buoc="tien-quyet" class="compact">
@@ -127,7 +126,7 @@
 <section data-slide-id="L03-2-00" id="mach-2" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
 <h2><span class="strand-number">2.</span>Phương trình Bellman kỳ vọng</h2>
-<p class="strand-keys">tính Markov của phần tương lai · $q_\pi$ theo $v_\pi$ · $v_\pi$ theo $q_\pi$ · phương trình Bellman · sơ đồ cập nhật</p>
+<p class="strand-keys strand-keys-list"><span class="key">tính Markov của phần tương lai</span> <span class="key">giá trị hành động qua giá trị trạng thái kế</span> <span class="key">giá trị trạng thái như kỳ vọng của giá trị hành động</span> <span class="key">phương trình Bellman kỳ vọng cho $v_\pi$ và $q_\pi$</span> <span class="key">chỗ dùng tính dừng của chính sách</span></p>
 </div>
 <aside class="notes"><p>Ý chính của mạch: giá trị của một trạng thái bằng kỳ vọng của phần thưởng một bước cộng giá trị chiết khấu của trạng thái kế. Mạch nhận truy hồi của lợi tức và bảng giá trị của mạch 1, rồi tách giá trị theo cùng cách tách lợi tức. Đầu ra là một phương trình cho mỗi trạng thái.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, §2.</p></aside>
 </section>
@@ -252,7 +251,7 @@
 <section data-slide-id="L03-3-00" id="mach-3" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
 <h2><span class="strand-number">3.</span>Dạng ma trận và nghiệm duy nhất</h2>
-<p class="strand-keys">ma trận chuyển $P_\pi$, vector $r_\pi$ · dạng ma trận · nghiệm duy nhất khi $\gamma\lt 1$ · chuỗi Neumann · hệ có thể suy biến khi $\gamma=1$</p>
+<p class="strand-keys strand-keys-list"><span class="key">ma trận chuyển và vector phần thưởng của chính sách</span> <span class="key">phương trình Bellman kỳ vọng dạng ma trận</span> <span class="key">nghiệm duy nhất của phương trình Bellman kỳ vọng</span> <span class="key">nghiệm dạng chuỗi Neumann</span> <span class="key">khả năng suy biến của hệ khi không chiết khấu</span></p>
 </div>
 <aside class="notes"><p>Ý chính của mạch: giá trị của một chính sách là nghiệm duy nhất của một hệ tuyến tính khi $\gamma\lt 1$. Mạch nhận một phương trình Bellman cho mỗi trạng thái, viết các phương trình đó thành dạng ma trận và chứng minh hệ có đúng một nghiệm. Đầu ra là công thức $v_\pi=(I-\gamma P_\pi)^{-1}r_\pi$ và định lý nghiệm duy nhất.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, §3.</p></aside>
 </section>
@@ -369,7 +368,7 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 <section data-slide-id="L03-4-00" id="mach-4" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
 <h2><span class="strand-number">4.</span>Đánh giá chính sách bằng giải hệ</h2>
-<p class="strand-keys">khử Gauss · lập hệ · phần dư · giá trị hành động · chi phí bậc ba</p>
+<p class="strand-keys strand-keys-list"><span class="key">hệ tuyến tính lập từ hàm động lực</span> <span class="key">kiểm nghiệm bằng phần dư</span> <span class="key">giá trị hành động suy từ giá trị trạng thái</span> <span class="key">chi phí thời gian và bộ nhớ của phép giải hệ</span> <span class="key">sự phụ thuộc vào mô hình</span></p>
 </div>
 <aside class="notes"><p>Ý chính của mạch: đánh giá một chính sách là lập rồi giải một hệ tuyến tính, sau hữu hạn phép tính. Mạch nhận kết quả hệ có đúng một nghiệm, mở đầu bằng phép khử từng ẩn trên hệ hai ẩn của $\pi_1$, rồi viết quy trình cho MDP hữu hạn bất kỳ, chạy tay trên luôn nhanh và nêu chi phí. Đầu ra là thuật toán ĐÁNH-GIÁ-GIẢI-HỆ và giá trị hành động của luôn nhanh.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, §4.</p></aside>
 </section>
@@ -581,7 +580,7 @@ $$\tD{v_\pi}=(I-\tB\gamma P_\pi)^{-1}\tA{r_\pi}=\textstyle\sum_{k\ge0}\tB{\gamma
 <section data-slide-id="L03-5-00" id="mach-5" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
 <h2><span class="strand-number">5.</span>Thứ tự giữa các chính sách và giá trị tối ưu</h2>
-<p class="strand-keys">so sánh hai chính sách · thứ tự bộ phận · $v_*$ · $q_*$ · chính sách tối ưu</p>
+<p class="strand-keys strand-keys-list"><span class="key">thứ tự bộ phận theo giá trị ở từng trạng thái</span> <span class="key">cặp chính sách không so sánh được</span> <span class="key">giá trị tối ưu lấy riêng ở từng trạng thái</span> <span class="key">giá trị hành động tối ưu</span> <span class="key">chính sách tối ưu trội mọi chính sách</span></p>
 </div>
 <aside class="notes"><p>Ý chính của mạch: một chính sách tốt hơn chính sách khác khi giá trị của nó lớn hơn hoặc bằng ở mọi trạng thái. Mạch nhận thuật toán giải hệ và dữ kiện giá trị hành động lớn hơn giá trị trạng thái ở luôn nhanh, rồi định nghĩa thứ tự, giá trị tối ưu và chính sách tối ưu. Đầu ra là $v_*$, $q_*$ và câu hỏi một chính sách có đạt $v_*$ ở mọi trạng thái hay không.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, §5.</p></aside>
 </section>
@@ -690,7 +689,7 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 <section data-slide-id="L03-6-00" id="mach-6" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
 <h2><span class="strand-number">6.</span>Phương trình Bellman tối ưu</h2>
-<p class="strand-keys">cực đại thay trung bình · chính sách tham lam · chứng nhận tối ưu · $q_*$ · giới hạn của giải trực tiếp</p>
+<p class="strand-keys strand-keys-list"><span class="key">cực đại thay kỳ vọng ở tầng hành động</span> <span class="key">chính sách tham lam và quy tắc phá hòa</span> <span class="key">chứng nhận tối ưu bằng phương trình Bellman tối ưu</span> <span class="key">chính sách tối ưu đọc từ giá trị hành động tối ưu</span> <span class="key">tính phi tuyến của phương trình tối ưu</span></p>
 </div>
 <aside class="notes"><p>Ý chính của mạch: giá trị tối ưu thỏa phương trình Bellman với cực đại theo hành động thay cho trung bình theo chính sách, và một nghiệm của phương trình đó chứng nhận chính sách tối ưu. Mạch nhận định nghĩa $v_*$, phép so sánh theo mọi trạng thái, định lý nghiệm duy nhất và chuỗi Neumann. Đầu ra là kết luận $\pi_1$ tối ưu trên mọi chính sách của xe đua, và giới hạn của phép giải trực tiếp.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, §6.</p></aside>
 </section>
@@ -885,7 +884,7 @@ $$\textstyle\tD{v_*}(s)=\sup_{\tC\pi\in\Pi}\,\tD{v_\pi}(s),\qquad\tD{q_*}(s,a)=\
 <section data-slide-id="L03-7-00" id="mach-7" class="strand-title" data-buoc="tieu-de-mach">
 <div class="strand-title-body">
 <h2><span class="strand-number">7.</span>Tổng kết</h2>
-<p class="strand-keys">Bellman kỳ vọng · giải hệ · thứ tự · chứng nhận tối ưu</p>
+<p class="strand-keys strand-keys-list"><span class="key">phương trình Bellman kỳ vọng và nghiệm duy nhất</span> <span class="key">đánh giá chính sách bằng giải hệ tuyến tính</span> <span class="key">thứ tự bộ phận giữa các chính sách</span> <span class="key">phương trình Bellman tối ưu và chứng nhận tối ưu</span> <span class="key">giới hạn của phép giải trực tiếp</span></p>
 </div>
 <aside class="notes"><p>Ý chính của mạch: câu hỏi trung tâm có câu trả lời kèm điều kiện, và mỗi kết quả của bài có một giả thiết không được bỏ. Mạch nhận hai phương trình Bellman, thuật toán giải hệ và định lý chứng nhận, gom chúng thành các bảng kết quả và chỉ ra giới hạn của từng cách tính.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 03, §1–§6.</p></aside>
 </section>

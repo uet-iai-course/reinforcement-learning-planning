@@ -16,7 +16,7 @@ Tệp này thay toàn bộ storyboard cũ (deck 72 trang, robot thu gom lon, đ�
 
 **Câu hỏi trung tâm (trang `L03-1-07`, đúng câu của ghi chú):** Khi biết hàm động lực, phương trình nào xác định giá trị của một chính sách?
 
-**Luận điểm bìa (NT11, NT-RL-8, ≤ 22 âm tiết; dàn ý rủi ro 12, phương án 1):** "Giá trị mỗi trạng thái là kỳ vọng của phần thưởng một bước cộng giá trị chiết khấu của trạng thái kế." (22 âm tiết, một câu, không `<br>`). Lệch dàn ý: "trung bình" đổi thành "kỳ vọng" theo TB26 ("kỳ vọng" cho biến ngẫu nhiên), cùng số âm tiết; mọi từ đã có sau Bài 02. Điều kiện $\gamma<1$, MDP hữu hạn và phần tối ưu ở ghi chú diễn giả của bìa và ở `L03-7-02`.
+**Bìa (Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88)):** không có dòng luận điểm. Câu cũ "Giá trị mỗi trạng thái là kỳ vọng của phần thưởng một bước cộng giá trị chiết khấu của trạng thái kế." bỏ khỏi mặt trang; ý của nó nằm ở ghi chú diễn giả của bìa.
 
 **Mục tiêu học tập (trang `L03-1-03`, NT-RL-13):** mở bằng "Sau bài này, sinh viên có thể:" (7 âm tiết); năm dòng, mỗi mạch nội dung một dòng (luật cố định "3–5 dòng", TB19). Lệch dàn ý (sáu dòng): gộp mục tiêu 1 và 2 của ghi chú thành dòng 1 (giữ cả tính Markov và tính dừng); dòng 2 giữ vế "hệ suy biến" của mục tiêu 4; dòng "giải hệ" thêm vế chi phí; dòng 5 viết theo mục tiêu 6 của ghi chú, không dùng ký hiệu (NT9). Vế "phương trình tối ưu không là hệ tuyến tính" của mục tiêu 6 ở ghi chú diễn giả và ở `L03-6-09`, `L03-7-02`.
 
@@ -188,13 +188,13 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 - **Mặt trang:**
   - h3 "Học tăng cường · Bài 03"
   - h1 "Phương trình Bellman"
-  - luận điểm: "Giá trị mỗi trạng thái là kỳ vọng của phần thưởng một bước cộng giá trị chiết khấu của trạng thái kế."
   - "Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội"
   - "Năm học 2026–2027, học kỳ 1"
-- **Số đếm:** không tính (bìa). Luận điểm 22 âm tiết (`THESIS22`).
+- **Số đếm:** không tính (bìa).
 - **Ghi chú diễn giả:** luận điểm đúng với MDP hữu hạn, chính sách không đổi theo thời gian và $0\le\gamma<1$; viết cho mọi trạng thái, nó thành một hệ phương trình có đúng một nghiệm. Nửa sau của bài thay kỳ vọng theo chính sách bằng cực đại theo hành động để đặc trưng chính sách tốt nhất. (≈ 70 âm tiết)
 - **Lý do:** khung NT11, NT-RL-8. **Mục tiêu:** khung. **Liên kết:** → tiên quyết.
 - **Quyết định:** sửa `L03R-01-01` (tên bài đổi từ "Quá trình quyết định Markov" thành "Phương trình Bellman", luận điểm mới; phần MDP đã sang Bài 02). Nguồn: deck nguồn tr. 28.
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** bỏ `p.thesis` khỏi mặt trang; ghi chú diễn giả giữ ý của câu cũ, viết thành câu thường.
 
 #### `L03-1-02` Tiên quyết và quy ước
 - **Dữ liệu:** `data-buoc="tien-quyet"`.
@@ -329,11 +329,12 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 
 #### `L03-2-00` Phương trình Bellman kỳ vọng (điểm vào mạch 2)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-2"`.
-- **Mặt trang:** `span.strand-number` "2."; h2 "Phương trình Bellman kỳ vọng"; `p.strand-keys` "tính Markov của phần tương lai · $q_\pi$ theo $v_\pi$ · $v_\pi$ theo $q_\pi$ · phương trình Bellman · sơ đồ cập nhật".
+- **Mặt trang:** `span.strand-number` "2."; h2 "Phương trình Bellman kỳ vọng"; `p.strand-keys` "tính Markov của phần tương lai · giá trị hành động qua giá trị trạng thái kế · giá trị trạng thái như kỳ vọng của giá trị hành động · phương trình Bellman kỳ vọng cho $v_\pi$ và $q_\pi$ · chỗ dùng tính dừng của chính sách".
 - **Số đếm:** không tính (trang tiêu đề mạch).
 - **Ghi chú diễn giả:** ý chính của mạch: giá trị của một trạng thái bằng kỳ vọng của phần thưởng một bước cộng giá trị chiết khấu của trạng thái kế. Thừa hưởng: truy hồi của lợi tức và bảng giá trị của mạch 1. Việc của mạch: tách giá trị theo cùng cách tách lợi tức. Đầu ra: một phương trình cho mỗi trạng thái. (≈ 70 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← câu hỏi `L03-1-09`; → vấn đề `L03-2-01`.
 - **Quyết định:** sửa trang tiêu đề mạch 5 của deck cũ (`L03R-05-00`, "Phương trình Bellman kỳ vọng"); bỏ dòng dẫn và mã chữ cái.
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "tính Markov của phần tương lai · $q_\pi$ theo $v_\pi$ · $v_\pi$ theo $q_\pi$ · phương trình Bellman · sơ đồ cập nhật".
 
 #### `L03-2-01` Vấn đề: giá trị qua một bước
 - **Dữ liệu:** `data-buoc="bai-toan"`.
@@ -485,12 +486,13 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 
 #### `L03-3-00` Dạng ma trận và nghiệm duy nhất (điểm vào mạch 3)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-3"`.
-- **Mặt trang:** `span.strand-number` "3."; h2 "Dạng ma trận và nghiệm duy nhất"; `p.strand-keys` "ma trận chuyển $P_\pi$, vector $r_\pi$ · dạng ma trận · nghiệm duy nhất khi $\gamma<1$ · chuỗi Neumann · hệ suy biến khi $\gamma=1$".
+- **Mặt trang:** `span.strand-number` "3."; h2 "Dạng ma trận và nghiệm duy nhất"; `p.strand-keys` "ma trận chuyển và vector phần thưởng của chính sách · phương trình Bellman kỳ vọng dạng ma trận · nghiệm duy nhất của phương trình Bellman kỳ vọng · nghiệm dạng chuỗi Neumann · khả năng suy biến của hệ khi không chiết khấu".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: giá trị của một chính sách là nghiệm duy nhất của một hệ tuyến tính khi $\gamma<1$. Thừa hưởng: một phương trình Bellman cho mỗi trạng thái. Việc của mạch: viết các phương trình thành dạng ma trận và chứng minh hệ có đúng một nghiệm. Đầu ra: công thức $v_\pi=(I-\gamma P_\pi)^{-1}r_\pi$ và định lý nghiệm duy nhất. (≈ 75 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← câu hỏi `L03-2-10`; → bài toán hai ẩn.
 - **Quyết định:** sửa trang tiêu đề mạch 6 của deck cũ (`L03R-06-00`); bỏ dòng dẫn.
 - **Vòng chấm deck 1 (2026-12-24):** từ khóa "hệ có thể suy biến khi $\gamma=1$".
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "ma trận chuyển $P_\pi$, vector $r_\pi$ · dạng ma trận · nghiệm duy nhất khi $\gamma\lt 1$ · chuỗi Neumann · hệ có thể suy biến khi $\gamma=1$".
 
 #### `L03-3-01` Bài toán: hai phương trình, hai ẩn
 - **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`.
@@ -639,11 +641,13 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 
 #### `L03-4-00` Đánh giá chính sách bằng giải hệ (điểm vào mạch 4)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-4"`.
-- **Mặt trang:** `span.strand-number` "4."; h2 "Đánh giá chính sách bằng giải hệ"; `p.strand-keys` "khử Gauss · lập hệ · phần dư · giá trị hành động · chi phí bậc ba".
+- **Mặt trang:** `span.strand-number` "4."; h2 "Đánh giá chính sách bằng giải hệ"; `p.strand-keys` "hệ tuyến tính lập từ hàm động lực · kiểm nghiệm bằng phần dư · giá trị hành động suy từ giá trị trạng thái · chi phí thời gian và bộ nhớ của phép giải hệ · sự phụ thuộc vào mô hình".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: đánh giá một chính sách là lập rồi giải một hệ tuyến tính, sau hữu hạn phép tính. Thừa hưởng: hệ có đúng một nghiệm. Việc mở đầu: khử từng ẩn trên hệ $2\times2$ của $\pi_1$. Việc của mạch: viết quy trình cho MDP hữu hạn bất kỳ, chạy tay trên luôn nhanh, nêu chi phí. Đầu ra: thuật toán `ĐÁNH-GIÁ-GIẢI-HỆ` và giá trị hành động của luôn nhanh. (≈ 85 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← câu hỏi `L03-3-08`; → ý tưởng `L03-4-01`.
 - **Quyết định:** thêm (deck cũ đặt thuật toán trong mạch 6 cùng dạng ma trận; nay tách mạch thuật toán chính theo NT-RL-14).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "khử Gauss · lập hệ · phần dư · giá trị hành động · chi phí bậc ba".
+
 #### `L03-4-01` Ý tưởng: khử từng ẩn, hữu hạn bước
 - **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="giai-he"`.
 - **Mặt trang:**
@@ -869,11 +873,12 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 
 #### `L03-5-00` Thứ tự giữa các chính sách và giá trị tối ưu (điểm vào mạch 5)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-5"`.
-- **Mặt trang:** `span.strand-number` "5."; h2 "Thứ tự giữa các chính sách và giá trị tối ưu"; `p.strand-keys` "so sánh hai chính sách · thứ tự bộ phận · $v_*$ · $q_*$ · chính sách tối ưu".
+- **Mặt trang:** `span.strand-number` "5."; h2 "Thứ tự giữa các chính sách và giá trị tối ưu"; `p.strand-keys` "thứ tự bộ phận theo giá trị ở từng trạng thái · cặp chính sách không so sánh được · giá trị tối ưu lấy riêng ở từng trạng thái · giá trị hành động tối ưu · chính sách tối ưu trội mọi chính sách".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: một chính sách tốt hơn chính sách khác khi giá trị của nó lớn hơn hoặc bằng ở mọi trạng thái. Thừa hưởng: thuật toán giải hệ, và giá trị hành động lớn hơn giá trị trạng thái ở luôn nhanh. Việc của mạch: định nghĩa thứ tự, giá trị tối ưu, chính sách tối ưu. Đầu ra: $v_*$, $q_*$ và câu hỏi một chính sách có đạt $v_*$ ở mọi trạng thái hay không. (≈ 90 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← bài tập `L03-4-10`; → bảng bốn chính sách.
 - **Quyết định:** thêm (deck cũ không có phần tối ưu).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "so sánh hai chính sách · thứ tự bộ phận · $v_*$ · $q_*$ · chính sách tối ưu".
 
 #### `L03-5-01` Bài toán: chính sách nào tốt nhất
 - **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`.
@@ -983,11 +988,12 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 
 #### `L03-6-00` Phương trình Bellman tối ưu (điểm vào mạch 6)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-6"`.
-- **Mặt trang:** `span.strand-number` "6."; h2 "Phương trình Bellman tối ưu"; `p.strand-keys` "cực đại thay trung bình · chính sách tham lam · chứng nhận tối ưu · $q_*$ · giới hạn của giải trực tiếp".
+- **Mặt trang:** `span.strand-number` "6."; h2 "Phương trình Bellman tối ưu"; `p.strand-keys` "cực đại thay kỳ vọng ở tầng hành động · chính sách tham lam và quy tắc phá hòa · chứng nhận tối ưu bằng phương trình Bellman tối ưu · chính sách tối ưu đọc từ giá trị hành động tối ưu · tính phi tuyến của phương trình tối ưu".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: giá trị tối ưu thỏa phương trình Bellman với cực đại theo hành động thay cho trung bình theo chính sách, và một nghiệm của phương trình đó chứng nhận chính sách tối ưu. Thừa hưởng: định nghĩa $v_*$, thứ tự bộ phận, nghiệm duy nhất và chuỗi Neumann. Đầu ra: $\pi_1$ tối ưu trên mọi chính sách của xe đua, và giới hạn của phép giải trực tiếp. (≈ 95 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← câu hỏi `L03-5-06`; → hình vuông chính sách.
 - **Quyết định:** thêm (deck cũ không có phần tối ưu).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "cực đại thay trung bình · chính sách tham lam · chứng nhận tối ưu · $q_*$ · giới hạn của giải trực tiếp".
 
 #### `L03-6-01` Bài toán: so $\pi_1$ với mọi chính sách ngẫu nhiên
 - **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`.
@@ -1211,12 +1217,13 @@ Mỗi mục ghi: dữ liệu markup; mặt trang; số đếm ước lượng; g
 
 #### `L03-7-00` Tổng kết (điểm vào mạch 7)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-7"`.
-- **Mặt trang:** `span.strand-number` "7."; h2 "Tổng kết"; `p.strand-keys` "Bellman kỳ vọng · giải hệ · thứ tự · Bellman tối ưu".
+- **Mặt trang:** `span.strand-number` "7."; h2 "Tổng kết"; `p.strand-keys` "phương trình Bellman kỳ vọng và nghiệm duy nhất · đánh giá chính sách bằng giải hệ tuyến tính · thứ tự bộ phận giữa các chính sách · phương trình Bellman tối ưu và chứng nhận tối ưu · giới hạn của phép giải trực tiếp".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: câu hỏi trung tâm có câu trả lời kèm điều kiện, và mỗi kết quả của bài có một giả thiết không được bỏ. Thừa hưởng: hai phương trình Bellman, thuật toán giải hệ, định lý chứng nhận. Việc của mạch: gom kết quả, chỉ ra giới hạn. (≈ 60 âm tiết)
 - **Lý do:** NT15, NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← lời giải bài tổng hợp `L03-6-13`; → sơ đồ neo.
 - **Quyết định:** sửa trang tiêu đề mạch 7 của deck cũ (`L03R-07-00`).
 - **Vòng chấm deck 1 (2026-12-24):** từ khóa "chứng nhận tối ưu".
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "Bellman kỳ vọng · giải hệ · thứ tự · chứng nhận tối ưu".
 
 #### `L03-7-01` Tổng kết: sơ đồ của bài
 - **Dữ liệu:** `data-buoc="tong-ket"`.
