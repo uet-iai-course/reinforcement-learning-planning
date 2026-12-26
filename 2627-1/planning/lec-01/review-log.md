@@ -2559,3 +2559,52 @@ G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy son
 - Người viết storyboard sửa.
 
 **exercises.md, sửa theo N2** (19:01): bỏ luật cập nhật dạng sai phân thời gian, chỉ mô tả định tính. Điều phối viên đọc diff và grep; chuỗi kẹt ở 01.14 vẫn đúng chỉ với các tính chất định tính. Chấp nhận.
+
+**Storyboard v2** (19:18):
+- Người viết đã sửa hết các mục chấp nhận. Còn 72 trang, trung vị 30. Bảng xử lý: `g4/xu-ly-bien-tap-sb-v1.md`.
+- Chạy chấm toàn bài vòng 2 (`--prev` vòng 1) và chấm từng mạch 1–7 vòng 1; tối đa 2 bản chạy song song (MAXJ=2). Mạch 7 dùng `--summary-criteria`.
+- Người vẽ hình vẽ 5 hình mới và sửa nhãn 2 hình.
+- Người viết ghi chú sửa Bài tập 01.10(a), câu suy luận sai "X đi trước" do người viết storyboard phát hiện.
+
+**Storyboard: điểm vòng 1 theo mạch và toàn bài vòng 2** (19:55)
+
+| Phần | Ý đồ | Hiểu | Dẫn dắt | Trực quan | VD–toán | Cân bằng | LT→TT |
+|---|---|---|---|---|---|---|---|
+| toàn bài v2 | 8,5 | 8 | 8,5 | 8,5 | 8,5 | 8 | 8 |
+| mạch 1 v1 | 8 | 8 | 8 | 8 | 7 | 8 | 7 |
+| mạch 2 v1 | 8 | 8 | 7,5 | 8 | 8 | 8 | 7,5 |
+| mạch 3–6 v1 | 7–8,5 | | | | | | |
+| mạch 7 v1 (tổng kết) | 8 | 8,5 (trả lời câu hỏi trung tâm) | 8,5 | 8 (bảng) | 7,5 | 8 | 8 (tự kiểm tra) |
+
+- Phân loại ở `g4/xu-ly-sb-v2.md`: chấp nhận mọi đề xuất.
+- Bác bỏ đề xuất chuyển Bài tập 01.2 sang `exercises.md`, vì trái BT-RL-1.
+- Người viết storyboard sửa vòng 2.
+- Người vẽ hình đã nộp 5 hình mới cùng các nhãn đã sửa. Điều phối viên xem contact sheet, tính lại bốn kỳ vọng 2/3, 1/3, 2/3, 1: khớp. Chấp nhận.
+
+**Storyboard v3** (20:15):
+- Người viết đã sửa theo tám báo cáo. Vẫn 72 trang, trung vị 30. Bảng xử lý: `g4/xu-ly-bien-tap-sb-v2.md`.
+- Chạy chấm toàn bài vòng 3 (`--prev` vòng 2) và chấm từng mạch vòng 2 (`--prev` vòng 1).
+- Hình: 18 hình mới và 9 hình sửa, chia hai lô ghi tệp riêng.
+  - Lô A: người vẽ cũ (general-purpose, opus, high).
+  - Lô B: tác tử mới (general-purpose, opus, high).
+
+**Storyboard: điểm vòng toàn bài 3 và mạch vòng 2** (21:10)
+- Toàn bài: 8,5 / 8,5 / 8,5 / 8,5 / 8,5 / 8 / 8. Đứng điểm lần 1.
+- Từng mạch: 8–9. Mạch 4 đứng điểm lần 1.
+- Phân loại `g4/xu-ly-sb-v3.md`: đổi chiến lược, lấp các chỗ hổng trong phần kể lại của người chấm.
+
+**Storyboard v4** (21:22):
+- Người viết đã lấp 33 chỗ hổng kể lại; 3 chỗ để lại vì trang đã chạm trần. Bảng xử lý: `g4/xu-ly-bien-tap-sb-v3.md`.
+- Chạy chấm toàn bài vòng 4 và chấm từng mạch vòng 3.
+
+**Storyboard: đứng điểm lần 2** (21:54)
+- Toàn bài vòng 4: 8,5 / 8,5 / 8,5 / 8,5 / 8,5 / 8 / 8,5.
+- Mạch 1–7 vòng 3: 8–9; mạch 3, 5, 6 có một tiêu chí đạt 9.
+- Mọi phần đều đứng điểm lần 2.
+- Theo luật dừng: một lượt sửa gọn rồi dừng chấm storyboard. Các mục cấu trúc còn lại chờ tác giả.
+
+**Đóng G4** (21:59):
+- Lượt sửa gọn: 26 chỗ sửa tại chỗ; 18 đề xuất ghi vào mục "Chờ tác giả" của `g4/xu-ly-bien-tap-sb-v4.md`.
+- Vẫn 72 trang, trung vị 30, 0 trang vượt trần.
+- Dừng chấm storyboard theo luật dừng (đứng điểm lần 2).
+- Commit storyboard, outline, các báo cáo và hình (lô A, lô B, lượt sửa nhãn).

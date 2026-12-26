@@ -54,11 +54,11 @@ Bản kế hoạch G1 của lượt dựng lại 2026-12-26 (`planning/quy-trinh
 
 | # | Dòng trên trang | Âm tiết | Mạch | Bài tập (ghi chú; `exercises.md`) |
 |---|---|---:|---|---|
-| M1 | Nhận diện tác tử, môi trường của một bài toán. | 11 | 2 | 01.1, 01.10, 01.12; 01.14 |
+| M1 | Nhận diện tác tử, môi trường của một bài toán. | 11 | 2 | 01.1, 01.10, 01.12; 01.15 |
 | M2 | Phân biệt phần thưởng với nhãn. | 7 | 2, 3 | 01.2 |
 | M3 | Giải thích lợi tức của một lượt. | 8 | 3 | 01.3, 01.4, 01.11 |
-| M4 | Phân biệt chính sách ngẫu nhiên và tất định. | 10 | 4 | 01.5; 01.16 |
-| M5 | Phân biệt hàm giá trị với mô hình. | 8 | 4 | 01.6, 01.7, 01.8, 01.13; 01.15 |
+| M4 | Phân biệt chính sách ngẫu nhiên và tất định. | 10 | 4 | 01.5; 01.14 |
+| M5 | Phân biệt hàm giá trị với mô hình. | 8 | 4 | 01.6, 01.7, 01.8, 01.13; 01.16 |
 | M6 | Mô tả một ứng dụng bằng bốn thành phần. | 9 | 5 | 01.12, 01.13 |
 | M7 | Đánh giá khi nào giả thuyết phần thưởng đứng vững. | 11 | 6 | 01.9 |
 | M8 | Giải thích vì sao học phần chia thành các phần. | 11 | 6 | 01.17 |
@@ -290,7 +290,7 @@ Trang tiêu đề `L01-G00`, `id="mach-7"`. Không có khái niệm mới (TB32,
 | 1 | G00 | Tổng kết | tiêu đề mạch; sơ đồ neo đủ |
 | 2 | G01 | Vấn đề trung tâm | câu trả lời cả bài: tác tử, môi trường, trạng thái, hành động, phần thưởng; mục tiêu là kỳ vọng của lợi tức dưới chính sách; mô hình là tùy chọn; điều kiện là giả thuyết phần thưởng |
 | 3 | G02 | Tám khái niệm | bảng `Khái niệm \| Định nghĩa một dòng \| Ví dụ trên Tic-tac-toe \| Phần dùng tiếp` (thay bảng kết quả, vì bài không có định lý chính) |
-| 4 | G03 | Bài tập tổng hợp: thế cờ $u$ | Bài tập 01.10, đề trên mặt trang: thế cờ $u$ (X 3, 4, 9; O 1, 5, 7); viết tác tử, môi trường, $\mathcal A(u)=\{2,6,8\}$, phần thưởng sau X6; giá trị của thế cờ sau X6. Lời giải hiện dần: $R_{t+1}=1$, lượt kết thúc, giá trị $0$ với mọi chính sách |
+| 4 | G03 | Bài tập tổng hợp: thế cờ $p''$ | Bài tập 01.10, đề trên mặt trang: thế cờ $p''$ (X 3, 4, 9; O 1, 5, 7); viết tác tử, môi trường, $\mathcal A(p'')=\{2,6,8\}$, phần thưởng sau X6; giá trị của thế cờ sau X6. Lời giải hiện dần: $R_{t+1}=1$, lượt kết thúc, giá trị $0$ với mọi chính sách |
 | 5 | G04 | Câu hỏi tự kiểm tra | "Câu hỏi: trả lời và nêu kết quả đã dùng." + 3 câu |
 | 6 | G05 | Bài tập về nhà | bảng `Mục \| Bài tập` (mục 9); dòng "Ghi chú bài giảng · Bài tập" |
 | 7 | G06 | Tài liệu tham khảo | Sutton và Barto (2018) Ch. 1, §3.1–3.2, §16.1, §16.5–16.8; các bài báo của mục 5 và mạch 5; một dòng nối Bài 02 |
@@ -408,7 +408,7 @@ Chính sách của X:
 | đổi mã hóa ở $p'$, X tiếp theo $\pi_w$ | $(1,0,0)$: $\tfrac23,\tfrac23,0,\tfrac13$ (ô 4 bằng ô 6); $(1,0,-1)$: $\tfrac23,\tfrac13,-\tfrac23,-\tfrac16$ (ô 4 hơn ô 6) | ghi chú §6.2 |
 | đổi mã hóa ở $p$ (đối chứng) | dưới $\pi_u$: $(1,0,0)$ cho $\tfrac13,\tfrac16,\tfrac12,\tfrac23$; $(1,0,-1)$ cho $-\tfrac13,-\tfrac13,0,\tfrac23$; $(1,0,-2)$ cho $-1,-\tfrac56,-\tfrac12,\tfrac23$; $(1,\tfrac12,0)$ cho $\tfrac13,\tfrac13,\tfrac12,\tfrac56$; ô 9 luôn đứng đầu | Bài tập 01.9 |
 | cây trò chơi | cây đầy đủ từ $p$: 21 lá (10 thắng, 4 hòa, 7 thua); bàn trống: $255\,168$ ván, $5\,478$ thế cờ | ghi chú §1.2 |
-| thế cờ $u$ (X 3, 4, 9; O 1, 5, 7) | $\mathcal A(u)=\{2,6,8\}$; X6 thắng cột 3–6–9, $R_{t+1}=1$, lượt kết thúc | G03, Bài tập 01.10 |
+| thế cờ $p''$ (X 3, 4, 9; O 1, 5, 7) | $\mathcal A(p'')=\{2,6,8\}$; X6 thắng cột 3–6–9, $R_{t+1}=1$, lượt kết thúc | G03, Bài tập 01.10 |
 
 **Lưu ý của vai số liệu** (giữ khi viết):
 - Bốn xác suất $\tfrac23,\tfrac13,\tfrac23,1$ tính với X thắng ngay nếu được, không phải với $\pi_u$.
@@ -652,19 +652,19 @@ Một bộ đếm Bài tập chung cho ghi chú và `exercises.md` (CLAUDE.md c�
 | 01.1 | Trạng thái và quan sát của robot bắt đầu ở ô 3 | §2.2 | M1 | cũ 01.1, giữ |
 | 01.2 | Nhận dạng tín hiệu học | §2.3 | M2 | cũ 01.2, giữ |
 | 01.3 | Lợi tức trên dãy bốn ô có ghế | §3.2 | M3 | cũ 01.3; $G_0..G_4=0;\,0;\,1;\,1;\,0$ |
-| 01.4 | Lợi tức tích lũy và số phép cộng | §3.2 | M3 | cũ 01.4; $\tfrac{T(T-1)}2$ so với $T-1$ |
+| 01.4 | Lợi tức tích lũy | §3.2 | M3 | cũ 01.4, một đề: chứng minh $G_0=\sum_{k=1}^{t}R_k+G_t$; câu (b) cũ về số phép cộng đã bỏ |
 | 01.5 | Chính sách tất định và ngẫu nhiên ở $q$: kiểm ba bảng (tất định, ngẫu nhiên hợp lệ, không phải phân phối); viết $\pi_d$ ở $p$ và $q$ dưới dạng phân phối | §4.1 | M4 | mới; `so-lieu.md` nhóm 2 |
 | 01.6 | Giá trị của robot dưới chính sách chọn đều phải/hút | §4.2 | M5 | cũ 01.5; $\tfrac1{16}$ |
 | 01.7 | X biết luật nhưng không biết $\sigma$: X có mô hình không; ước lượng $\hat p$ của robot trượt từ số lần đếm | §4.3 | M5 | mới |
-| 01.8 | Đổi quy tắc phá hòa của Ví dụ 01.10 sang ô lớn nhất: nước được chọn; vì sao kết luận "chọn ô 1" dựa vào quy tắc phá hòa | §4.3 | M5 | mới; `so-lieu.md` nhóm 6 |
+| 01.8 | Đổi quy tắc phá hòa của Ví dụ 01.10 sang ô lớn nhất: nước được chọn, kỳ vọng thật của nó, các giả thiết của kết luận "chọn ô 1"; câu (b) cũ gộp vào đề, không chia câu | §4.3 | M5 | mới; `so-lieu.md` nhóm 6 |
 | 01.9 | Mã hóa $(1,0,-2)$ và $(1,\tfrac12,0)$ ở $p$ dưới $\pi_u$: kỳ vọng của bốn nước, nước ưu tiên | §6.2 | M7 | mới; `so-lieu.md` nhóm 4 |
 
 **Ghi chú, Bài tập củng cố** (ba mức):
 
 | Số | Mức | Bài | Mục tiêu | Ghi chú |
 |---|---|---|---|---|
-| 01.10 | nhận biết | Thế cờ $u$: tác tử, môi trường, $\mathcal A(u)$, phần thưởng và giá trị sau X6 | M1, M3, M5 | cũ 01.7, viết lại theo Định nghĩa 01.13 mới; bài tổng hợp có lời giải trên trang G03 |
-| 01.11 | tính toán | Lợi tức theo hai góc nhìn trong Tic-tac-toe | M3 | cũ 01.11, giữ |
+| 01.10 | nhận biết | Thế cờ $p''$: tác tử, môi trường, $\mathcal A(p'')$, nước ô 5 không hợp lệ, phần thưởng và giá trị sau X6 | M1, M3, M5 | cũ 01.7, viết lại theo Định nghĩa 01.13 mới; bài tổng hợp có lời giải trên trang G03 |
+| 01.11 | tính toán | Lợi tức theo hai góc nhìn trong Tic-tac-toe | M3 | cũ 01.11; giữ câu (a), (b), câu (c) đã bỏ |
 | 01.12 | vận dụng | Học chơi trò chơi Atari từ ảnh màn hình | M1, M6 | cũ 01.12. Câu (a) đổi phần thưởng theo `phan-tich-nguon.md`: cắt khi huấn luyện. Câu (c) bỏ vế "vì sao cần thăm dò" hoặc trả lời ở mức trực quan, không có ε-tham lam. Số "bốn khung $84\times84$, tối đa 18 hành động" kiểm ở Mnih và cộng sự (2015), Methods, ở G2 |
 | 01.13 | vận dụng | Ba thành phần trong AlphaGo | M5, M6 | cũ 01.10; dẫn số mới (01.11, 01.13, 01.15) |
 
@@ -672,14 +672,14 @@ Một bộ đếm Bài tập chung cho ghi chú và `exercises.md` (CLAUDE.md c�
 
 | Số | Bài giáo trình | Trang in | Mức | Mục tiêu | Cách dùng ở mức bối cảnh |
 |---|---|---|---|---|---|
-| 01.14 | 1.1 Tự chơi | 12 | vận dụng | M1 | đối thủ cũng học thì môi trường của X đổi theo thời gian; giữ chữ "random opponent" của đề |
-| 01.15 | 1.2 Đối xứng | 12 | vận dụng | M5 | trạng thái tương đương do đối xứng; câu "giá trị có nhất thiết bằng nhau" trả lời bằng giá trị phụ thuộc chính sách của đối thủ |
-| 01.16 | 1.3 Chơi luôn tham lam | 12–13 | nhận biết | M4 | trả lời bằng nhu cầu thăm dò ở mức trực quan; không có ε-tham lam |
+| 01.14 | 1.3 Chơi luôn tham lam | 12–13 | nhận biết | M4 | trả lời bằng nhu cầu thăm dò ở mức trực quan; không có ε-tham lam |
+| 01.15 | 1.1 Tự chơi | 12 | vận dụng | M1 | đối thủ cũng học thì môi trường của X đổi theo thời gian; giữ chữ "random opponent" của đề |
+| 01.16 | 1.2 Đối xứng | 12 | vận dụng | M5 | trạng thái tương đương do đối xứng; câu "giá trị có nhất thiết bằng nhau" trả lời bằng giá trị phụ thuộc chính sách của đối thủ |
 | 01.17 | 1.5 Các cải tiến khác | 13 | vận dụng | M8 | nối với các phần của học phần |
 
 - Đề các bài 1.1–1.5 nói về "the reinforcement learning player" của §1.5, tức người chơi lưu một bảng ước lượng xác suất thắng và sửa bảng từ các ván đã chơi. Phần "Hướng dẫn và ký hiệu" của `exercises.md` tả người chơi này bằng một đoạn lời, không có công thức cập nhật (GC-RL-22). Lời giải chỉ dùng khái niệm của Bài 01.
 - Bài 1.4 (học từ nước thăm dò), 2.1 và 2.2 (ε-tham lam) không dùng ở Bài 01. Đề xuất đưa vào `exercises.md` Bài 06 khi dựng lại bài đó; Bài 06 chưa dùng ba bài này (đã `grep`).
-- Trang "Bài tập về nhà" (G05): bảng `Mục | Bài tập`, mỗi bài đặt ở mạch cấp kiến thức cuối cùng nó cần: mạch 2: 01.14; mạch 4: 01.15, 01.16; mạch 6: 01.17.
+- Trang "Bài tập về nhà" (G05): bảng `Mục | Bài tập`, mỗi bài đặt ở mạch cấp kiến thức cuối cùng nó cần: mạch 4: 01.14, 01.15, 01.16; mạch 6: 01.17. `exercises.md` đánh số theo thứ tự xuất hiện (điều phối viên 2026-12-26).
 
 ## 10. Phân loại chủ đề (`note-topic-id`, bốn nhóm; chỉ ở đây, không thành mục của ghi chú)
 
