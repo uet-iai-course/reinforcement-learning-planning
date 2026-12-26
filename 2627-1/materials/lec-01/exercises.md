@@ -50,7 +50,7 @@ Phép tính dùng luật chơi và cách chơi của O làm mô hình của môi
 
 ### Bài tập 01.14. Chơi luôn tham lam
 
-**Mức độ:** vận dụng; mục tiêu học tập 4.
+**Mức độ:** vận dụng; mục tiêu học tập 4. Trùng trang chiếu [Bài tập 01.14: chơi luôn tham lam](lecture-01-gioi-thieu-hoc-tang-cuong.html#/4/16).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 1.3, §1.5, trang 12–13.
 
@@ -224,7 +224,7 @@ Trước $\sigma_{\min}$, hai thế cờ đối xứng $\tilde s_1$ và $w$ có 
 
 ### Bài tập 01.17. Các cải tiến khác
 
-**Mức độ:** vận dụng; mục tiêu học tập 9.
+**Mức độ:** vận dụng; mục tiêu học tập 9. Trùng trang chiếu [Bài tập 01.17: cải tiến người chơi X học bảng](lecture-01-gioi-thieu-hoc-tang-cuong.html#/6/12).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 1.5, §1.5, trang 13.
 

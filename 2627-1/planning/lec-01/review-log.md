@@ -2731,3 +2731,10 @@ G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy son
 - Các mục "Chờ tác giả" ở `g5/xu-ly-bien-tap-deck-v{2..6}.md` gom vào `de-xuat-tac-gia` ở G6.
 - G6 phần 1: dòng 78 của ghi chú Bài 01 đồng bộ với nhãn $O_t$, $S_t$ trên hình. Người viết ghi chú làm, điều phối viên đọc diff.
 - Ghi chú engine: vòng 4 và vòng 5 của deck do người chấm Claude CLI độc lập chấm (`--engine auto`, Codex hết lượt), nên báo cáo mang tên `nhan-xet-claude-mach?-2026-12-27-vong{4,5}.md`. Các dòng ghi "engine codex" ở hai vòng này là nhầm.
+
+**G6 (Bài 01)** (04:10):
+- Sửa dẫn chiếu ở các bài khác, mỗi bài một commit: Bài 02 (`0fb45ad`), 03–05 và 09 (đổi "Định nghĩa 02.12" thành "Nhận xét 02.12"), 11 (`0359ff2`). Viewer ở 1280 và 390: không lỗi.
+- `exercises.md`: thêm hai dòng "Trùng trang chiếu" (01.14 → #/4/16, 01.17 → #/6/12). Người viết bài tập mở bằng Playwright cả 7 liên kết: đúng.
+- Thẻ Bài 1 trong `index.html`: bỏ sai phân thời gian và ε-tham lam, viết theo bảy mạch.
+- Đề xuất cho tác giả: `de-xuat-tac-gia-2026-12-27.md`, gồm 6 đề xuất cấu trúc, 5 sửa ghi chú, 4 câu hỏi ký hiệu và luật, cùng các sửa hình còn lại.
+- Bài 01 xong. Dừng ở đây theo yêu cầu cũ của tác giả: chưa làm Bài 05.
