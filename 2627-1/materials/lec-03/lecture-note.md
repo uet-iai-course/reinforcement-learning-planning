@@ -25,7 +25,7 @@ Số hiệu `02.k` chỉ ghi chú Bài 02, `03.k` chỉ ghi chú này.
 - **Kỳ vọng toàn phần, chuỗi hình học, ma trận khả nghịch.** Nếu $Y$ nhận hữu hạn giá trị và $X$ bị chặn thì $\mathbb E[X\mid B]=\sum_y\Pr(Y=y\mid B)\,\mathbb E[X\mid Y=y,B]$, tổng trên các $y$ có $\Pr(Y=y\mid B)>0$. Với $0\le\gamma<1$, $\sum_{k\ge0}\gamma^k=\frac1{1-\gamma}$. Ma trận vuông $A$ khả nghịch khi và chỉ khi $Ax=0$ chỉ có nghiệm $x=0$; với $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ và $ad-bc\ne0$, $A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.
 - **Tính Markov, MDP hữu hạn và hàm động lực** (Định nghĩa 02.3, 02.4, 02.7, 02.8). MDP hữu hạn là bộ $(\mathcal S,\mathcal A,p)$ với tập trạng thái không kết thúc $\mathcal S$, tập hành động hợp lệ $\mathcal A(s)$ và hàm động lực $p(s',r\mid s,a)=\Pr(S_{t+1}=s',R_{t+1}=r\mid S_t=s,A_t=a)$, như nhau ở mọi bước (tính dừng của $p$) và không đổi khi lấy điều kiện thêm theo các bước trước $t$; điều kiện sau là tính Markov của trạng thái. Từ $p$ suy ra $p(s'\mid s,a)=\sum_rp(s',r\mid s,a)$ và $r(s,a)=\sum_{s',r}r\,p(s',r\mid s,a)$. Lượt kết thúc khi trạng thái thuộc $\mathcal S^+\setminus\mathcal S$.
 - **Lợi tức chiết khấu** (Định nghĩa 02.9, Mệnh đề 02.10). $G_t=\sum_{k\ge0}\gamma^kR_{t+k+1}$, với quy ước trạng thái kết thúc hấp thụ, phần thưởng $0$ sau khi kết thúc. Lợi tức thỏa $G_t=R_{t+1}+\gamma G_{t+1}$, và $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$ khi $\gamma<1$, $\lvert R_{t+1}\rvert\le R_{\max}$.
-- **Chính sách trên trạng thái** (Định nghĩa 02.12, Nhận xét 02.13). Chính sách $\pi$ gán cho mỗi $s\in\mathcal S$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A(s)$, không phụ thuộc thời điểm $t$ (**tính dừng** của chính sách); chính sách tất định viết $\pi(s)$.
+- **Chính sách trên trạng thái** (Nhận xét 02.12, 02.13). Chính sách $\pi$ gán cho mỗi $s\in\mathcal S$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A(s)$, không phụ thuộc thời điểm $t$ (**tính dừng** của chính sách); chính sách tất định viết $\pi(s)$.
 - **Giá trị trạng thái và giá trị hành động** (Định nghĩa 02.14, 02.15, Nhận xét 02.16, 02.17). $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$ và $q_\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a]$, không phụ thuộc $t$; giá trị ở trạng thái kết thúc bằng $0$; với $\gamma<1$, $\lvert v_\pi\rvert,\lvert q_\pi\rvert\le R_{\max}/(1-\gamma)$. Dự đoán là tính $v_\pi$, $q_\pi$ của một $\pi$ cho trước; điều khiển là tìm chính sách có giá trị lớn nhất ở mọi trạng thái.
 
 **Câu hỏi ôn nhanh.**
@@ -204,7 +204,7 @@ tổng lấy trên các $(s',r)$ có $p(s',r\mid s,a)>0$.
 :::
 
 ::: proof Chứng minh Bổ đề 03.1
-**Tầng hành động.** $A_t$ nhận hữu hạn giá trị. Kỳ vọng toàn phần với điều kiện nền $\{H_t=h_t\}$ cho tổng có trọng số $\Pr(A_t=a\mid H_t=h_t)$; theo Định nghĩa 02.12, trọng số này bằng $\pi(a\mid s)$, vì $h_t$ kết thúc ở $s$.
+**Tầng hành động.** $A_t$ nhận hữu hạn giá trị. Kỳ vọng toàn phần với điều kiện nền $\{H_t=h_t\}$ cho tổng có trọng số $\Pr(A_t=a\mid H_t=h_t)$; theo Nhận xét 02.12, trọng số này bằng $\pi(a\mid s)$, vì $h_t$ kết thúc ở $s$.
 
 **Tầng phản hồi.** Cặp $(S_{t+1},R_{t+1})$ nhận hữu hạn giá trị. Kỳ vọng toàn phần với điều kiện nền $\{H_t=h_t,A_t=a\}$ cho tổng có trọng số $\Pr(S_{t+1}=s',R_{t+1}=r\mid H_t=h_t,A_t=a)$; theo Định nghĩa 02.7 và 02.8, trọng số này bằng $p(s',r\mid s,a)$. $\square$
 :::
@@ -809,7 +809,7 @@ Trên các vector giá trị, $\ge$ theo từng thành phần là một **thứ 
 Ở Ví dụ 03.9, $\pi_1$ có giá trị lớn nhất trong bốn chính sách tất định ở Mát và ở Nóng cùng lúc.
 
 ::: definition Định nghĩa 03.14 (Giá trị tối ưu và chính sách tối ưu)
-**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $\Pi$ là tập mọi chính sách trên trạng thái (Định nghĩa 02.12), kể cả chính sách ngẫu nhiên.
+**Giả thiết.** MDP hữu hạn; $0\le\gamma<1$; $\Pi$ là tập mọi chính sách trên trạng thái (Nhận xét 02.12), kể cả chính sách ngẫu nhiên.
 
 **Định nghĩa.** **Hàm giá trị tối ưu** (optimal value function) và hàm giá trị hành động tối ưu là
 $$
@@ -1283,7 +1283,7 @@ $$
 \Pr\bigl(E_0\cap\dots\cap E_{K-1}\mid H_t=h_t\bigr)=\prod_{i=0}^{K-1}\pi(a_{t+i}\mid s_{t+i})\,p(s_{t+i+1},r_{t+i+1}\mid s_{t+i},a_{t+i}).
 \tag{Đ.1}
 $$
-Theo quy ước hấp thụ, sau khi vào trạng thái kết thúc, mọi hành động cho trạng thái kế là chính trạng thái đó, phần thưởng $0$, với xác suất $1$; vì hành động ở đó không đổi kết quả, mỗi bộ sau bước kết thúc góp thừa số $1$. Với $K=1$, quy tắc nhân tách vế trái thành $\Pr(A_t=a_t\mid H_t=h_t)$ nhân $\Pr(S_{t+1}=s_{t+1},R_{t+1}=r_{t+1}\mid H_t=h_t,A_t=a_t)$; thừa số đầu là $\pi(a_t\mid s)$ (Định nghĩa 02.12), thừa số sau là $p(s_{t+1},r_{t+1}\mid s,a_t)$ (Định nghĩa 02.8). Từ $K$ sang $K+1$: nếu vế phải với $K$ bằng $0$ thì cả hai vế với $K+1$ bằng $0$; nếu dương, sự kiện $\{H_t=h_t\}\cap E_0\cap\dots\cap E_{K-1}$ là một lịch sử $h_{t+K}$ có xác suất dương, kết thúc ở $s_{t+K}$, và trường hợp $K=1$ áp dụng tại bước $t+K$ cho thừa số thứ $K+1$.
+Theo quy ước hấp thụ, sau khi vào trạng thái kết thúc, mọi hành động cho trạng thái kế là chính trạng thái đó, phần thưởng $0$, với xác suất $1$; vì hành động ở đó không đổi kết quả, mỗi bộ sau bước kết thúc góp thừa số $1$. Với $K=1$, quy tắc nhân tách vế trái thành $\Pr(A_t=a_t\mid H_t=h_t)$ nhân $\Pr(S_{t+1}=s_{t+1},R_{t+1}=r_{t+1}\mid H_t=h_t,A_t=a_t)$; thừa số đầu là $\pi(a_t\mid s)$ (Nhận xét 02.12), thừa số sau là $p(s_{t+1},r_{t+1}\mid s,a_t)$ (Định nghĩa 02.8). Từ $K$ sang $K+1$: nếu vế phải với $K$ bằng $0$ thì cả hai vế với $K+1$ bằng $0$; nếu dương, sự kiện $\{H_t=h_t\}\cap E_0\cap\dots\cap E_{K-1}$ là một lịch sử $h_{t+K}$ có xác suất dương, kết thúc ở $s_{t+K}$, và trường hợp $K=1$ áp dụng tại bước $t+K$ cho thừa số thứ $K+1$.
 
 **Đoạn hữu hạn, phần (a).** Áp dụng (Đ.1) cho quá trình xuất phát ở $s$, với $t=0$ và $h_0=(s)$, ta được cùng tích. Hai tích bằng nhau vì $\pi$ và $p$ là cùng một hàm ở bước $t+i$ và ở bước $i$: đó là chỗ dùng tính dừng. Việc mỗi thừa số chỉ chứa trạng thái hiện tại, không chứa phần lịch sử trước $s$, là chỗ dùng tính Markov.
 

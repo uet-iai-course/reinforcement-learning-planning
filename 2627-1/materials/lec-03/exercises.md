@@ -35,7 +35,7 @@ $$
 
 **Quy ước lợi tức** (Định nghĩa 02.9, Mệnh đề 02.10). $R_{t+1}$ là phần thưởng của chuyển từ bước $t$ sang bước $t+1$. Trạng thái kết thúc là trạng thái hấp thụ: sau khi vào đó, mọi phần thưởng bằng $0$. Lợi tức từ bước $t$ là $G_t=\sum_{k\ge0}\gamma^kR_{t+k+1}$, và trên mọi quỹ đạo $G_t=R_{t+1}+\gamma G_{t+1}$. Khi $\lvert R_{t+1}\rvert\le R_{\max}$ và $0\le\gamma<1$, $\lvert G_t\rvert\le R_{\max}/(1-\gamma)$. Mọi bài dùng $0\le\gamma<1$.
 
-**Chính sách và giá trị** (Định nghĩa 02.12, 02.14, 02.15). Chính sách $\pi$ trên trạng thái gán cho mỗi $s\in\mathcal S$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A(s)$, không phụ thuộc bước $t$; chính sách tất định viết $\pi(s)$. $\mathbb E_\pi$ là kỳ vọng khi hành động theo $\pi$ và phản hồi theo $p$. Giá trị trạng thái và giá trị hành động là
+**Chính sách và giá trị** (Nhận xét 02.12, Định nghĩa 02.14, 02.15). Chính sách $\pi$ trên trạng thái gán cho mỗi $s\in\mathcal S$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A(s)$, không phụ thuộc bước $t$; chính sách tất định viết $\pi(s)$. $\mathbb E_\pi$ là kỳ vọng khi hành động theo $\pi$ và phản hồi theo $p$. Giá trị trạng thái và giá trị hành động là
 $$
 v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s],\qquad q_\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a],
 $$
@@ -123,7 +123,7 @@ Cho MDP hữu hạn với hàm động lực $p(s',r\mid s,a)$, chính sách $\p
 $$
 v_\pi(s)=\mathbb E_\pi\bigl[q_\pi(S_t,A_t)\mid S_t=s\bigr]=\sum_{a\in\mathcal A(s)}\pi(a\mid s)\,q_\pi(s,a).
 $$
-Khi biết $S_t=s$, biến $q_\pi(S_t,A_t)$ bằng $q_\pi(s,A_t)$, nên kỳ vọng của nó là $\sum_a\Pr_\pi(A_t=a\mid S_t=s)\,q_\pi(s,a)$. Theo Định nghĩa 02.12, $\Pr_\pi(A_t=a\mid H_t=h_t)=\pi(a\mid s)$ với mọi lịch sử $h_t$ có xác suất dương kết thúc ở $s$. Lấy trung bình theo các lịch sử đó, với trọng số $\Pr_\pi(H_t=h_t\mid S_t=s)$ có tổng $1$, ta được $\Pr_\pi(A_t=a\mid S_t=s)=\pi(a\mid s)$. Vế phải bằng $v_\pi(s)$ theo (2.2) của Mệnh đề 03.4.
+Khi biết $S_t=s$, biến $q_\pi(S_t,A_t)$ bằng $q_\pi(s,A_t)$, nên kỳ vọng của nó là $\sum_a\Pr_\pi(A_t=a\mid S_t=s)\,q_\pi(s,a)$. Theo Nhận xét 02.12, $\Pr_\pi(A_t=a\mid H_t=h_t)=\pi(a\mid s)$ với mọi lịch sử $h_t$ có xác suất dương kết thúc ở $s$. Lấy trung bình theo các lịch sử đó, với trọng số $\Pr_\pi(H_t=h_t\mid S_t=s)$ có tổng $1$, ta được $\Pr_\pi(A_t=a\mid S_t=s)=\pi(a\mid s)$. Vế phải bằng $v_\pi(s)$ theo (2.2) của Mệnh đề 03.4.
 
 **Câu (b).**
 $$
