@@ -2730,3 +2730,4 @@ G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy son
   - mạch 2, 3, 5, 6: từ 8 đến 9.
 - Các mục "Chờ tác giả" ở `g5/xu-ly-bien-tap-deck-v{2..6}.md` gom vào `de-xuat-tac-gia` ở G6.
 - G6 phần 1: dòng 78 của ghi chú Bài 01 đồng bộ với nhãn $O_t$, $S_t$ trên hình. Người viết ghi chú làm, điều phối viên đọc diff.
+- Ghi chú engine: vòng 4 và vòng 5 của deck do người chấm Claude CLI độc lập chấm (`--engine auto`, Codex hết lượt), nên báo cáo mang tên `nhan-xet-claude-mach?-2026-12-27-vong{4,5}.md`. Các dòng ghi "engine codex" ở hai vòng này là nhầm.
