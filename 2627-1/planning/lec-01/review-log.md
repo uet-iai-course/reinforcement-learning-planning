@@ -2608,3 +2608,54 @@ G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy son
 - Vẫn 72 trang, trung vị 30, 0 trang vượt trần.
 - Dừng chấm storyboard theo luật dừng (đứng điểm lần 2).
 - Commit storyboard, outline, các báo cáo và hình (lô A, lô B, lượt sửa nhãn).
+
+**G5 deck** (21:59): người viết deck là tác tử biên tập deck đã sửa bìa (general-purpose, opus, high), làm tiếp. Bản giao việc: `scratchpad/lec01/g5/brief-deck.md`.
+
+**Deck v1** (22:24):
+- Người viết deck đã bàn giao 72 trang.
+- Kiểm máy (người viết chạy): `deck_lint` 0 lỗi chặn, 0 lỗi nghiêm trọng, trung vị 30; trình duyệt 1600 và 390: 0 lỗi; `footer_check` 0; `formula_overflow` []. Còn một cờ STRUCT mức trung bình: trang Nội dung là hình đánh số, không có danh sách.
+- Điều phối viên xem ảnh 1-05, 3-05, 5-02, 6-07. Chấp nhận các chỗ lệch storyboard; nguồn ứng dụng đặt ở ghi chú diễn giả, đúng rl-plan CLAUDE.md.
+- Đóng băng `g5/frozen/deck-v1.html`.
+- Chạy song song:
+  - vai độ chính xác: tác tử cũ, opus, high;
+  - chấm vòng 1 cho mạch 1–7 bằng `run_review.sh`; mạch 7 dùng `--summary-criteria`.
+- Vai độ chính xác, deck v1 (22:30): mọi số trên mặt trang và trên hình tính lại đều khớp. 0 chặn / 0 nghiêm trọng / 0 trung bình / 6 nhẹ. Báo cáo: `g5/do-chinh-xac-v1.md`. Sáu mục nhẹ gộp vào lượt biên tập sau vòng chấm 1.
+
+**Deck: chấm vòng 1** (22:55, engine claude vì Codex hết lượt)
+- Điểm theo mạch:
+  - mạch 1: 8 / 7,5 / 7,5 / 8 / 8 / 8;
+  - mạch 2: 8 / 7,5 / 7 / 7,5 / 8 / 8;
+  - mạch 3: 8 / 8 / 7,5 / 8 / 8 / 8,5;
+  - mạch 4: 8,5 / 8 / 8 / 8 / 8,5 / 8,5;
+  - mạch 5: 7,5 / 7 / 7,5 / 8 / 7,5 / 8;
+  - mạch 6: 8 / 7,5 / 7,5 / 8 / 8 / 7,5;
+  - mạch 7: 8 / 8 / 7,5 / 7,5 / 8 / 8.
+- Phân loại `g5/xu-ly-deck-v1.md`: chấp nhận mọi đề xuất sửa trong trang. Ba đề xuất cấu trúc chờ tác giả:
+  - trang riêng cho phần thưởng trễ;
+  - trang định nghĩa riêng ở mạch 5;
+  - gộp 6-07 với 6-09.
+- Người biên tập deck (cùng tác tử, opus, high) bắt đầu sửa.
+
+**Deck v3** (23:54):
+- Đã sửa phần chữ theo vòng 1 và theo lượt kiểm lại độ chính xác v2 (11 mục).
+- Người vẽ đã sửa 28 mục hình, có 4 hình mới. Điều phối viên xem contact sheet và kiểm các ván trên hình `kinh-nghiem-p`: chấp nhận.
+- Đã gắn hình mới, cập nhật alt. Lint 0 lỗi nghiêm trọng; trình duyệt sạch.
+- Đóng băng `g5/frozen/deck-v3.html`. Chạy chấm vòng 2 cho mạch 1–7, có `--prev` vòng 1.
+
+**Deck: chấm vòng 2** (00:25, engine codex)
+- Điểm theo mạch:
+  - mạch 1: 8,5 / 8 / 8,5 / 8,5 / 8,5 / 8;
+  - mạch 2: 8,5 / 8 / 7,5 / 8,5 / 8,5 / 8,5;
+  - mạch 3: 8,5 / 8,5 / 8 / 8,5 / 8 / 8,5;
+  - mạch 4: 9 / 8,5×5;
+  - mạch 5: 8,5×5 / 9;
+  - mạch 6: 8,5 / 8 / 8 / 8,5 / 8,5 / 8;
+  - mạch 7: 8,5 / 8,5 / 8,5 / 8 / 8,5.
+- Kết quả `STOP`: chưa đạt. So với vòng 1, các mạch tăng 0,5–1.
+- Phân loại `g5/xu-ly-deck-v2.md`: chấp nhận mọi đề xuất sửa trong trang; đề xuất cấu trúc chuyển cho tác giả.
+- Người biên tập (cùng tác tử) bắt đầu sửa.
+
+**Đóng chu kỳ 1 của deck** (00:46):
+- Kiểm lại độ chính xác bản v4 (`g5/do-chinh-xac-v3.md`): 0 chặn / 0 nghiêm trọng / 0 trung bình / 4 nhẹ; bốn mục nhẹ để sang chu kỳ 2.
+- Điều phối viên chạy `deck_lint`: 0 nghiêm trọng, trung vị 30. Còn cờ STRUCT "Nội dung có 0 mục", được chấp nhận vì trang Nội dung là hình đánh số bảy mạch.
+- Commit và đẩy lên. Chu kỳ 2 gồm: 21 mục hình (người vẽ), bốn mục nhẹ, rồi chấm vòng 3.
