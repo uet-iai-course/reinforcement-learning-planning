@@ -1,412 +1,720 @@
-# Dàn ý Bài 01: Giới thiệu Học tăng cường (dựng lại theo NT-RL-14, GC-RL-20)
+# Dàn ý Bài 01: Giới thiệu Học tăng cường (dựng lại theo GC-RL-22, GC-RL-23, NT-RL-19)
 
-Bản kế hoạch G1 của lượt dựng lại 2026-12-23 (`planning/quy-trinh-dung-bai.md` mục 3). Thay bản dàn ý ngày 2026-10-12/2026-11-13 (deck 70 trang, 7 mạch theo quy định cũ); bản cũ còn trong lịch sử git. Căn cứ: `NGUYEN-TAC-HOC-PHAN.md` (GC-RL-1–21, NT-RL-13–17, TB1–TB33, VP-RL-3, VP-RL-5, VP-RL-11), `lectures/nhat-ky/trinh-tu-rl-plan-2026-12-23.md` mục 3–4, báo cáo phân tích nguồn `scratchpad/lec01/phan-tich-nguon.md`, deck nguồn `RL-hk2-2025-2026/lecture1-introduction-to-RL.pptx` (45 trang), Sutton và Barto (2018) Chương 1 (tr. in 1–22) và §2.2, §3.1, §6.8, §16.1, §16.5, §16.6; mục lục *Giáo trình Học tăng cường và lập kế hoạch*, Chương 1 (1.1 tổng quan; 1.2 tác tử và môi trường, lịch sử, trạng thái ẩn; 1.3 lập kế hoạch và điều khiển, biết mô hình so với học mô hình; 1.4 ứng dụng: trò chơi, robot, mô hình ngôn ngữ và học từ phản hồi con người).
+Bản kế hoạch G1 của lượt dựng lại 2026-12-26 (`planning/quy-trinh-dung-bai.md` mục 3). Bản này thay dàn ý ngày 2026-12-23 (deck 72 trang, 7 mạch, có mạch sai phân thời gian và mạch ε-tham lam); bản cũ còn trong lịch sử git (commit 51a6056).
 
-Mọi con số dưới đây là số dự kiến; vai số liệu tính lại bằng `scratchpad/lec01/so-lieu.py`, vai độ chính xác tính lại độc lập (NT-RL-16 giai đoạn 1). Số đánh dấu "(đã thử)" được người lập kế hoạch tính bằng script nháp `scratchpad/lec01/explore/` và cần được kiểm lại.
+**Căn cứ.**
+- Quy định của tác giả ngày 2026-12-26 (nhật ký yêu cầu thay đổi hàng 81–89):
+  - GC-RL-22: Bài 01 chỉ làm rõ bối cảnh, ứng dụng và các phần của học phần; có phần giả thuyết phần thưởng; chính sách tất định là trường hợp con của chính sách ngẫu nhiên;
+  - GC-RL-23, NT-RL-19: khung trình bày khái niệm, cả tám khái niệm của Bài 01 ở tầng đầy đủ;
+  - NT-RL-8: bìa không có dòng luận điểm;
+  - NT-RL-18: cụm khóa của trang tiêu đề mạch nêu kiến thức thu được sau mạch.
+- Quy định có sẵn: GC-RL-1, GC-RL-4, GC-RL-20 (Bài 01–03), GC-RL-21, NT-RL-13, NT-RL-15, VP-RL-11, BT-RL-1; `tools/courses/rl-plan/luat-co-dinh.md`.
+- Quyết định G1 của điều phối viên: `scratchpad/lec01/quyet-dinh-g1.md`. Mọi quyết định ở đó thắng kế hoạch `scratchpad/lec01/ke-hoach-bai01.md`.
+- Khung khái niệm, tám bảng: `scratchpad/lec01/khung-khai-niem.md` mục 3. Bảng ở mục 3 dưới đây đã sửa theo quyết định G1: không có chiết khấu, giá trị viết bằng kỳ vọng, bỏ nhầm lẫn không có nguồn.
+- Kiểm nguồn: `scratchpad/lec01/phan-tich-nguon.md` (2026-12-26). Chỉ dùng nhận định đã kiểm; mọi trang ghi theo bản in.
+- Số liệu: `scratchpad/lec01/so-lieu.py`, `so-lieu.md` (mọi `assert` đạt). Mọi số ở mục 4 lấy từ đó.
+- Giáo trình: Sutton và Barto (2018), Chương 1 (§1.1–1.4 cho bối cảnh, ví dụ, thành phần; §1.5 cho Tic-tac-toe và bài tập 1.1–1.5); §3.1–3.2 ở mức trực quan; Chương 16 cho ứng dụng.
+
+**Ranh giới Bài 01 / Bài 02 (đã chốt).**
+- Bài 01 không có thuật toán học: không có cập nhật sai phân thời gian, không có nước ε-tham lam, không có định lý hội tụ, không có phân tích một bước.
+- Bài 01 không có chiết khấu. Lợi tức là tổng trên lượt hữu hạn, $T\le L$.
+- Bài 01 chỉ có chính sách trên trạng thái, trên Tic-tac-toe quan sát đầy đủ. Một câu nói rằng khi quan sát không đủ, chính sách dùng lịch sử.
+- Bài 02 nhắc lại Định nghĩa 01.2, 01.3, 01.7–01.13, 01.15, 01.17 bằng "Nhắc lại:" và mở rộng sang quỹ đạo vô hạn, tính Markov, hàm động lực, lợi tức chiết khấu, $q_\pi$.
+- Định nghĩa 02.12 đổi thành "Nhận xét 02.12 (Chính sách trên MDP)", giữ số, nhắc Định nghĩa 01.11–01.12 (mục 7).
+
+**Không dùng trong phần sinh viên đọc:** câu chỉ tới bài sau kiểu "sẽ học ở…" (VP20). Bảng "các phần của học phần" là nội dung của mạch 6, nên được phép.
 
 ## 1. Câu hỏi trung tâm, câu chuyện, mục tiêu
 
 ### 1.1 Câu hỏi trung tâm (một ý)
 
-**Người chơi học chọn nước đi tốt thế nào khi thắng thua chỉ biết ở cuối ván?**
+**Bài toán của Học tăng cường được mô tả bằng những thành phần nào?**
 
-- Trang "Vấn đề trung tâm" của deck: hộp "Câu hỏi:" đúng một câu trên (TB20, nhật ký yêu cầu hàng 3); câu trả lời có điều kiện của từng mạch chỉ ở ghi chú diễn giả.
-- Đoạn dẫn của ghi chú (GC16, GC-RL-1): câu hỏi trên, cùng năm đối tượng chính: vòng tương tác tác tử–môi trường; lợi tức; chính sách và hàm giá trị; mô hình; cập nhật giá trị bằng sai phân thời gian với nước ε-tham lam.
-- Luận điểm trang bìa (NT11, NT-RL-8, ≤ 22 âm tiết, chỉ từ sinh viên đã có): "Học chọn nước đi tốt từ kết quả của các ván đã chơi." (12 âm tiết).
+- Trang "Vấn đề trung tâm" của deck: hộp "Câu hỏi:" chỉ có câu trên (TB20, NT11).
+- Câu trả lời của từng mạch đặt ở ghi chú diễn giả. Câu trả lời cả bài đặt ở trang "Tổng kết".
+- Đoạn dẫn của ghi chú (GC16, GC-RL-1) nêu câu hỏi trên cùng năm đối tượng chính:
+  - tác tử, môi trường và vòng tương tác;
+  - phần thưởng và lợi tức;
+  - chính sách, hàm giá trị và mô hình;
+  - giả thuyết phần thưởng;
+  - các phần của học phần.
+- Bìa (NT-RL-8 bản 2026-12-26) gồm: "Học tăng cường và lập kế hoạch", "Bài 01", "Giới thiệu Học tăng cường", "Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội", "Năm học 2026–2027, học kỳ 1". Không có dòng luận điểm.
 
 ### 1.2 Câu chuyện của bài (TB1, năm câu)
 
-1. Ở thế cờ Tic-tac-toe $p$ (X ở ô 3, 5; O ở ô 2, 7, 8; đến phiên X), X có bốn nước, còn thắng thua chỉ biết khi ván kết thúc.
-2. Gọi X là tác tử, bàn cờ cùng người chơi O là môi trường; kết quả ván được ghi thành phần thưởng $1$ khi X thắng, $0$ khi hòa hay thua, và lợi tức là tổng các phần thưởng đến sau một nước.
-3. Nếu O chọn đều trên ô trống và X không bỏ lỡ nước thắng, xác suất thắng sau nước 9 là $1$, sau nước 4 chỉ $\tfrac13$; hàm giá trị đo đúng các con số này, nhưng tính chúng phải biết cách chơi của O.
-4. Không biết O, X giữ một bảng giá trị khởi tạo $0{,}5$ và sau mỗi nước dời giá trị của thế cờ trước về giá trị của thế cờ sau; sau hai ván với bước học $0{,}5$, nước 1 còn $0{,}25$, nước 4 lên $0{,}75$.
-5. Luôn chọn theo bảng thì X bám nước 4 và không thử nước 9; chọn ngẫu nhiên với xác suất $\varepsilon=0{,}2$ cho nước 9 xác suất $0{,}05$ ở mỗi lần chọn, đủ để bảng tìm ra nước tốt hơn.
+1. Ở thế cờ Tic-tac-toe $p$ (X ở ô 3, 5; O ở ô 2, 7, 8; đến phiên X), X có bốn nước hợp lệ, và thắng thua chỉ biết khi ván kết thúc.
+2. Người chơi X là tác tử. Bàn cờ, luật chơi và người chơi O là môi trường. Ván X 4, O 1, X 6 là dãy $O_0=p$, $A_0=4$, $R_1=0$, $O_1=q$, $A_1=6$, $R_2=1$.
+3. Phần thưởng chỉ khác $0$ ở chuyển cuối, nên $R_1$ không phân biệt nước 1 (thua) với nước 4 (thắng). Lợi tức $G_0$ bằng $0$ ở ván thua và $1$ ở ván thắng, nên phân biệt được.
+4. Một chính sách chọn nước ở mọi thế cờ. Ở $q$, chọn đều cho giá trị $\tfrac12$; chính sách tất định "thắng ngay, nếu không thì chặn, nếu không thì ô nhỏ nhất" cho giá trị $1$. Muốn tính trước các giá trị đó, X cần một mô hình của O.
+5. Mọi ví dụ trên đều giả thiết mục tiêu là kỳ vọng của tổng phần thưởng. Giả thuyết đó đúng cho nhiều ứng dụng và gặp khó khi có nhiều mục tiêu, ràng buộc an toàn hoặc phần thưởng đặt sai. Mỗi hệ quả của nó mở một phần của học phần.
 
 ### 1.3 Mục tiêu học tập
 
-**Deck** (NT-RL-13: mở bằng "Sau bài này, sinh viên có thể:", định tính, mỗi dòng ≤ 12 âm tiết, trần 60 âm tiết; TB19: mỗi mạch nội dung một dòng):
+**Deck**: hai trang (NT-RL-13, quyết định G1). Mỗi trang mở bằng "Sau bài này, sinh viên có thể:" (8 âm tiết); mỗi mục tiêu định tính, một dòng ≤ 12 âm tiết; mỗi trang ≤ 60 âm tiết.
 
 | # | Dòng trên trang | Âm tiết | Mạch | Bài tập (ghi chú; `exercises.md`) |
 |---|---|---:|---|---|
-| 1 | Nhận diện một bài toán quyết định tuần tự. | 10 | 1, 2 | 01.1, 01.2, 01.12; 01.15 (a) |
-| 2 | Giải thích lợi tức của một lượt. | 8 | 3 | 01.3, 01.4, 01.11 |
-| 3 | Phân biệt chính sách, giá trị và mô hình. | 10 | 4 | 01.5, 01.6, 01.7, 01.10 |
-| 4 | Thực hiện cập nhật giá trị thế cờ. | 8 | 5 | 01.8; 01.15, 01.16 |
-| 5 | Giải thích vì sao cần thăm dò. | 7 | 6 | 01.9; 01.13, 01.14, 01.17, 01.18, 01.19 |
+| M1 | Nhận diện tác tử, môi trường của một bài toán. | 11 | 2 | 01.1, 01.10, 01.12; 01.14 |
+| M2 | Phân biệt phần thưởng với nhãn. | 7 | 2, 3 | 01.2 |
+| M3 | Giải thích lợi tức của một lượt. | 8 | 3 | 01.3, 01.4, 01.11 |
+| M4 | Phân biệt chính sách ngẫu nhiên và tất định. | 10 | 4 | 01.5; 01.16 |
+| M5 | Phân biệt hàm giá trị với mô hình. | 8 | 4 | 01.6, 01.7, 01.8, 01.13; 01.15 |
+| M6 | Mô tả một ứng dụng bằng bốn thành phần. | 9 | 5 | 01.12, 01.13 |
+| M7 | Đánh giá khi nào giả thuyết phần thưởng đứng vững. | 11 | 6 | 01.9 |
+| M8 | Giải thích vì sao học phần chia thành các phần. | 11 | 6 | 01.17 |
 
-Tổng 43 âm tiết, cộng dòng mở 8 âm tiết: 51 ≤ 60.
+Trang 1 (M1–M4): 8 + 36 = 44 âm tiết. Trang 2 (M5–M8): 8 + 39 = 47 âm tiết.
 
-**Ghi chú** (danh sách đầy đủ, mỗi dòng động từ + đối tượng, kèm bài tập như ghi chú hiện có):
+**Ghi chú** (danh sách đầy đủ; mỗi dòng động từ + đối tượng):
 
-1. Mô tả một bài toán ra quyết định bằng tác tử, môi trường, trạng thái, quan sát, hành động và phần thưởng; chỉ ra một trường hợp trạng thái khác quan sát.
-2. Phân biệt phần thưởng với nhãn của học có giám sát và nhận diện các dấu hiệu của một bài toán Học tăng cường.
-3. Giải thích lợi tức của một lượt hữu hạn và dùng hệ thức $G_t=R_{t+1}+G_{t+1}$ để tính ngược.
-4. Phân biệt chính sách, hàm giá trị và mô hình; giải thích vì sao giá trị phụ thuộc chính sách và vì sao lập kế hoạch cần mô hình.
-5. Thực hiện phép cập nhật giá trị thế cờ bằng sai phân thời gian trên một ván Tic-tac-toe.
-6. Giải thích xung đột giữa thăm dò và khai thác và vai trò của nước ε-tham lam.
+1. Mô tả một bài toán ra quyết định bằng tác tử, môi trường, trạng thái, quan sát, hành động và vòng tương tác; chỉ ra ranh giới giữa tác tử và môi trường và một trường hợp trạng thái khác quan sát.
+2. Phân biệt phần thưởng với nhãn của học có giám sát và với dữ liệu không nhãn của học không giám sát.
+3. Viết phần thưởng của từng chuyển trong một lượt; tính lợi tức của một lượt hữu hạn bằng hệ thức truy hồi, đi ngược từ cuối lượt.
+4. Kiểm một quy tắc chọn hành động có phải chính sách hay không; phân biệt chính sách ngẫu nhiên với chính sách tất định và viết chính sách tất định dưới dạng phân phối.
+5. Tính giá trị của một trạng thái dưới một chính sách bằng liệt kê các diễn biến; giải thích vì sao giá trị phụ thuộc chính sách và khác phần thưởng.
+6. Phân biệt mô hình với hàm giá trị và chính sách; giải thích lập kế hoạch dùng mô hình thế nào và vì sao mô hình sai dẫn tới lựa chọn sai.
+7. Chỉ ra tác tử, môi trường, hành động, phần thưởng của một hệ thống Học tăng cường thực tế.
+8. Phát biểu giả thuyết phần thưởng; đánh giá một mục tiêu có quy được về kỳ vọng của tổng phần thưởng hay không; nối mỗi hệ quả của giả thuyết với một phần của học phần.
 
-## 2. Bố cục mạch (GC-RL-20, NT-RL-14 cho bài khái niệm)
+### 1.4 Khung lý thuyết chung
 
-Bài 01 là bài khái niệm: mạch 1 theo bước 1–3 (bài toán, ví dụ, ứng dụng có nguồn) trong khung mở đầu NT11 và TB19; mạch 2–4 theo chu trình khái niệm TB27 (bài toán → trực quan trên ví dụ chung → định nghĩa → kết quả → ví dụ); mạch 5 là thuật toán chính đi vòng rút gọn (ý tưởng kèm một cập nhật tính tay, listing đủ bước chia hàm con, lượt chạy tay hiện dần ngay sau listing, điểm cài đặt, đánh giá một dòng); mạch 6 là cải tiến ε-tham lam, vòng rút gọn (ý tưởng, listing chỉ ghi các dòng đổi, một bước chạy tay, đánh giá một dòng), mở bằng giới hạn có số của mạch 5 (bước 9); mạch 7 "Tổng kết" (TB32, NT-RL-9, GC-RL-15). Bảy mạch, ≤ 8 (NT-RL-15(a)).
+- **Bài toán trung tâm:** như 1.1.
+- **Đối tượng chung:**
+  - tác tử, môi trường;
+  - bước $t=0,1,\dots$, thời điểm kết thúc $T\le L$;
+  - trạng thái $S_t\in\mathcal S$ hữu hạn, quan sát $O_t$, lịch sử $H_t$;
+  - hành động $A_t\in\mathcal A(S_t)$;
+  - phần thưởng $R_{t+1}$ với $\lvert R_{t+1}\rvert\le R_{\max}$;
+  - lợi tức $G_t=R_{t+1}+\dots+R_T$;
+  - chính sách $\pi(a\mid s)$, chính sách tất định $\pi:\mathcal S\to\mathcal A$;
+  - giá trị $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$;
+  - mô hình $\hat p$ dự báo $(S_{t+1},R_{t+1})$ từ $(S_t,A_t)$.
+- **Giả thiết:**
+  - các tập hữu hạn;
+  - lượt hữu hạn, $T\le L$, không chiết khấu;
+  - luật của môi trường không đổi trong một bài toán;
+  - quan sát đầy đủ trên Tic-tac-toe; quan sát một phần chỉ trên robot dãy bốn ô.
+- **Chuỗi khái niệm:** tác tử, môi trường → vòng tương tác, trạng thái, quan sát → tín hiệu học → phần thưởng → lợi tức → chính sách → hàm giá trị (kỳ vọng của lợi tức dưới chính sách) → mô hình (dự báo môi trường, dùng để lập kế hoạch) → giả thuyết phần thưởng → hệ quả H1–H7 → bảy phần của học phần.
+- **Sơ đồ neo** (TB2, NT-RL-19): vòng tương tác gồm hai khối "tác tử", "môi trường", mũi tên "hành động" và mũi tên "trạng thái, phần thưởng". Bên trong khối tác tử có ba ô "chính sách", "giá trị", "mô hình"; ô mô hình vẽ như bản sao nhỏ của môi trường. Mỗi cụm khái niệm tô phần của mình (NT25, NT32). Lợi tức vẽ thành dòng thời gian các phần thưởng dưới vòng.
 
-**Sơ đồ neo** (TB2, NT-RL-14): bốn khối "Bài toán: chọn nước, kết quả ở cuối ván" → "Khái niệm: tương tác, lợi tức, chính sách–giá trị–mô hình" → "Cập nhật giá trị thế cờ" → "Nước ε-tham lam". Vẽ ở trang "Nội dung", thu nhỏ trên trang tiêu đề mỗi mạch với khối của mạch được tô, dùng lại ở "Tổng kết" chỉ ghi tên khối (TB32).
+## 2. Bố cục mạch (GC-RL-22, GC-RL-23, NT-RL-19; bài không có thuật toán)
 
-**Khung chung** (CLAUDE.md của học phần): bài toán trung tâm như 1.1; đối tượng chung: bước $t$, lượt kết thúc tại $T\le L$, $S_t,O_t,A_t,R_{t+1}$, lịch sử $H_t$, lợi tức $G_t$, chính sách $\pi$, giá trị $v_\pi$, mô hình đối thủ $\sigma$, bảng ước lượng $V$; giả thiết: lượt hữu hạn, không chiết khấu, luật của môi trường cố định, đối thủ cố định; chuỗi định nghĩa → kết quả → phương pháp: vòng tương tác → lợi tức và hệ thức đệ quy → chính sách, giá trị, phân tích một bước → cập nhật giá trị → ε-tham lam; giới hạn: bảng trên thế cờ, đối thủ cố định, chưa có tính Markov và hệ số chiết khấu (Bài 02).
+Bài 01 không có bài toán–thuật toán theo mười bước của NT-RL-14. Mạch 1 làm bước 1–2 (bài toán, ví dụ). Các mạch 2–4 trình bày tám khái niệm theo khung GC-RL-23, NT-RL-19, ở tầng đầy đủ. Mạch 5 làm bước 3 (ứng dụng có nguồn). Mạch 6 trình bày giả thuyết phần thưởng, các hệ quả và các phần của học phần. Mạch 7 là "Tổng kết". Không có mạch "Phụ lục". `order_check.py` miễn cho Bài 01, lý do ghi trong `review-log.md` (quyết định G1).
 
-### Mạch 1. Mở đầu (khung NT11; ghi chú `## 1. Bài toán quyết định tuần tự`)
+| Mạch | Mã | Tên mạch (h2) | `p.strand-keys` (NT-RL-18: kiến thức thu được sau mạch) | Ghi chú | Trang |
+|---|---|---|---|---|---:|
+| 1 | `L01-A` | Mở đầu (không có trang tiêu đề mạch) | — | `## 1. Bài toán quyết định tuần tự` | 7 |
+| 2 | `L01-B` | Tác tử, môi trường và tín hiệu học | ranh giới tác tử–môi trường · vòng tương tác · trạng thái và quan sát · ba dạng tín hiệu học | `## 2.` cùng tên | 14 |
+| 3 | `L01-C` | Phần thưởng và lợi tức | phần thưởng của một chuyển · phần thưởng trễ · lợi tức của một lượt · hệ thức truy hồi của lợi tức | `## 3.` | 11 |
+| 4 | `L01-D` | Chính sách, hàm giá trị và mô hình | chính sách ngẫu nhiên · chính sách tất định · giá trị dưới một chính sách · mô hình của môi trường · lập kế hoạch | `## 4.` | 15 |
+| 5 | `L01-E` | Ứng dụng của Học tăng cường | bốn thành phần của một hệ thống thực · phần thưởng của trò chơi · phần thưởng từ hành vi người dùng · phần thưởng từ mô hình phần thưởng | `## 5.` | 5 |
+| 6 | `L01-F` | Giả thuyết phần thưởng và các phần của học phần | giả thuyết phần thưởng · giới hạn của phần thưởng vô hướng · khai thác kẽ hở của phần thưởng · bảy phần của học phần | `## 6.` | 11 |
+| 7 | `L01-G` | Tổng kết | tác tử và môi trường · phần thưởng và lợi tức · chính sách, giá trị, mô hình · giả thuyết phần thưởng | `## Tóm tắt chương` | 7 |
+| | | | | **Tổng** | **70** |
 
-- **Dòng dẫn:** không có trang tiêu đề mạch (mạch mở đầu).
-- **Câu chuyện:** Trên thế cờ $p$, X chọn một trong bốn nước nhưng kết quả chỉ đến cuối ván. Tìm kiếm trên cây trò chơi từ $p$ cho ngay xác suất thắng của từng nước nếu biết O chọn đều; không biết cách chơi của O thì không tính được, còn từ bàn trống cây có $255\,168$ ván. Câu hỏi là người chơi học chọn nước thế nào từ chính các ván đã chơi. Cùng bài toán đó đã được giải ở cờ backgammon, trò chơi Atari, cờ vây và ở việc tinh chỉnh mô hình ngôn ngữ.
-- **Trang (9):** bìa · Tiên quyết và quy ước · Mục tiêu học tập · Nội dung (bảy mạch, sơ đồ neo) · Vấn đề trung tâm · Ví dụ: Tic-tac-toe (thế cờ $p$, liệt kê ngay bốn nước và hệ quả của từng nước, không câu "Nhu cầu:", nhật ký yêu cầu hàng 5) · Cây trò chơi từ $p$ (cách làm thô của bước 2: cần mô hình đối thủ; minimax giả định một cách chơi của đối thủ, Sutton và Barto §1.5 tr. in 8; là mốc so sánh của mạch 5) · Ứng dụng: trò chơi (TD-Gammon, DQN trên Atari, AlphaGo) · Ứng dụng: mô hình ngôn ngữ (InstructGPT). Thứ tự khung mở đầu như deck Bài 13 đã dựng lại của ds-foundation-algorithms (bìa, tiên quyết, mục tiêu, nội dung, vấn đề trung tâm, rồi bài toán, ví dụ, ứng dụng). Ba trang chữ trước ví dụ đầu (tiên quyết, mục tiêu, vấn đề trung tâm; trang nội dung là hình), đúng TB19. Hiện dần được dùng (NT-RL-15(c)).
-- **Bước 1 (bài toán):** điều khiển; X có luật chơi và các ván đã chơi, không có $\sigma$; cần ra cách chọn nước (chính sách) có xác suất thắng cao; giới hạn: $\sigma$ chưa biết, $5\,478$ thế cờ đạt được từ bàn trống (đã thử, đếm bằng liệt kê).
-- **Bước 3 (ứng dụng có nguồn):** chỉ bốn hệ thống đã kiểm trong báo cáo phân tích nguồn mục 3. Mỗi hệ thống một dòng "Học tăng cường học gì": TD-Gammon (giá trị = xác suất thắng, cùng phép cập nhật của mạch 5 với mạng nơ-ron; Tesauro 1995; Sutton và Barto §1.5 tr. in 11, §16.1 tr. in 421–426); DQN (giá trị hành động từ điểm ảnh, chọn ε-tham lam; Mnih và cộng sự 2015; §16.5 tr. in 436–441); AlphaGo (mạng chính sách, mạng giá trị, tìm kiếm cây với luật cờ là mô hình; Silver và cộng sự 2016; §16.6 tr. in 441–450); InstructGPT (phần thưởng do mô hình học từ so sánh của người, tối ưu bằng PPO, mỗi lượt một bước; Ouyang và cộng sự 2022, §3.1, §3.5). Số liệu hiệu năng chỉ chép đúng câu nguồn, đặt ở ghi chú diễn giả và ghi chú (GC25); không dùng làm mát trung tâm dữ liệu, tay robot Rubik, Dota 2 (chưa kiểm).
-- **Ghi chú `## 1.`** (≈ 1 500 từ): đoạn mở chương (GC-RL-2, không có bài trước: mở bằng bài toán có số), `### 1.1 Ví dụ: Tic-tac-toe` (GC-RL-14), `### 1.2 Cây trò chơi và giới hạn của mô hình cố định` (định nghĩa cây trò chơi (game tree), theo đề nghị chờ của tác giả 2026-11-13, G01), `### 1.3 Ứng dụng`, hình cấu trúc chương có đoạn đọc hình (vẽ lại `chapter-map.svg` theo sơ đồ neo), câu hỏi tự kiểm tra.
-- **Khối giữ/bỏ/chuyển:** Nhận xét 01.4 cũ (giới hạn của điều khiển với mô hình cố định, nguồn tr. 6–8) giữ, viết lại trên Tic-tac-toe, một dòng về robot dọn nhà; hình `control-learning.svg` bỏ (sơ đồ neo thay); Đọc thêm cũ "tác tử nhiều nhiệm vụ và mô hình thế giới" chuyển vào vùng Đọc thêm mới (nguồn tr. 14–15, 43–44).
+70 ≤ 72 (NT-RL-15(a)); bảy mạch ≤ 8. Dự phòng 2 trang cho tách trang vượt mật độ ở G5; trang nào thêm phải bớt một trang trong cùng mạch.
 
-### Mạch 2. Tác tử, môi trường và tín hiệu học (ghi chú `## 2.` cùng tiêu đề)
+Cụm khóa không có số, không có đối tượng của ví dụ, không có mệnh đề (NT-RL-18 bản 2026-12-26: "cần thể hiện bằng các kiến thức thu được sau khi học mạch"). Ghi chú diễn giả của mỗi trang tiêu đề mạch (40–100 âm tiết) nêu kết quả kế thừa, việc của mạch, kết quả trao đi.
 
-- **Dòng dẫn (≤ 25 âm tiết):** "Ván cờ được mô tả bằng hai bên: bên chọn nước và bên phản hồi." (15 âm tiết; theo phương án tác giả gợi ý, nhật ký yêu cầu hàng 4.)
-- **Câu chuyện:** Một ván từ $p$ là một dãy luân phiên: X đặt quân, rồi bàn cờ và O trả lại thế cờ mới và kết quả. Tách bên chọn khỏi bên phản hồi cho định nghĩa tác tử, môi trường và vòng tương tác; ở Tic-tac-toe X thấy cả bàn cờ, còn robot dọn dãy bốn ô chỉ thấy ô đang đứng, nên quan sát có thể khác trạng thái và dữ liệu của tác tử là lịch sử. Sau nước 4 ở $p$, X nhận phần thưởng $0$, con số không cho biết nước 4 đúng hay sai như một nhãn. Dữ liệu tương tác vì vậy khác dữ liệu có nhãn ở bốn điểm, nhưng chưa có đại lượng đo kết quả của cả ván.
-- **Trang (8):** tiêu đề mạch · Ví dụ: một ván từ $p$ (X 4, O 1, X 6, hình vòng tương tác) · Định nghĩa. tác tử, môi trường, vòng tương tác · Trạng thái, quan sát và lịch sử (Tic-tac-toe $O_t=S_t$; một dòng kết quả của robot: ba vị trí cùng quan sát "sạch") · Phần thưởng và nhãn · Ba dạng tín hiệu học (hình) · Bốn khác biệt của Học tăng cường (bảng trên ván ví dụ) · Câu hỏi: đối thủ O thuộc tác tử hay môi trường (trắc nghiệm, nhầm lẫn thật: coi nước của O là bước của tác tử, ghi chú cũ dòng 861).
-- **Ghi chú `## 2.`** (≈ 1 600 từ): `### 2.1 Vòng tương tác` (Định nghĩa 01.2), `### 2.2 Trạng thái, quan sát và lịch sử` (Định nghĩa 01.3, Ví dụ 01.2 robot rút gọn, Nhận xét 01.4), `### 2.3 Ba dạng tín hiệu học` (Định nghĩa 01.5, Nhận xét 01.6), Bài tập 01.1, 01.2, câu hỏi tự kiểm tra.
-- **Khối:** giữ Định nghĩa 01.1, 01.2, 01.5, Nhận xét 01.3, 01.6 cũ (Bài 02 dẫn cả năm, mục 6); Ví dụ 01.1 cũ (robot) giữ, rút còn bảng và một đoạn; Ví dụ 01.2 cũ (đổi thứ tự mẫu) bỏ, một câu kết quả vào Nhận xét 01.6; Mục 1.4 cũ chuyển lên mạch 1; hình `robot-four-cells.svg`, `agent-environment.svg` (vẽ lại với X, bàn cờ và O), `learning-signals.svg` giữ.
+**Mỗi cụm khái niệm ở tầng đầy đủ** (NT-RL-19: 3–4 trang; không có trang tiêu đề hay trang tổng kết riêng cho từng khái niệm):
 
-### Mạch 3. Phần thưởng và lợi tức (ghi chú `## 3.`)
+| Trang của cụm | Thành phần GC-RL-23 | Hình |
+|---|---|---|
+| mở cụm | nhu cầu + trực quan, trên ví dụ xuyên suốt | sơ đồ neo, phần của khái niệm được tô |
+| định nghĩa | khối định nghĩa; thuộc tính thiết yếu có nhãn đậm; bảng `Thành phần \| Vai trò` khi có công thức | — |
+| ví dụ và phi ví dụ | hai ví dụ (ví dụ thứ hai khác ở một đặc điểm không thiết yếu) bên trái; phi ví dụ bên phải, thuộc tính bị vi phạm được tô | hai hình nhỏ cùng khung hoặc bảng |
+| tính chất, quan hệ, liên hệ thực tế | tính chất có phép kiểm số; quan hệ với khái niệm đã có; một hệ thống thật có nguồn (nguồn ở ghi chú diễn giả) | bảng ba hàng hoặc hình nhỏ |
 
-- **Dòng dẫn:** "Kết quả của cả ván được đo bằng tổng các phần thưởng đến sau một nước." (17 âm tiết.)
-- **Câu chuyện:** Trên ván X 4, O 1, X 6, nước đầu nhận $0$ và chỉ nước sau nhận $1$, nên phần thưởng một bước không đánh giá được nước 4. Cộng mọi phần thưởng đến sau một nước cho lợi tức, với $G_0=G_1=1$, $G_2=0$, và hệ thức $G_t=R_{t+1}+G_{t+1}$ tính được ngược từ cuối lượt. Lợi tức chỉ đo điều phần thưởng ghi nhận: mã hóa thắng, hòa, thua bằng $1,0,0$ hay $1,0,-1$ cho hai bảng giá trị khác nhau ở $p$, và giả thuyết phần thưởng là một giả thiết mô hình hóa. Tổng của một ván chưa cho cách đánh giá một thế cờ trước khi ván diễn ra.
-- **Trang (8):** tiêu đề mạch · Phần thưởng trễ trên một ván (bảng hai ván: ván thua X 1, O 9 và ván thắng X 4, O 1, X 6) · Định nghĩa. lượt, thời điểm kết thúc, lợi tức · Mệnh đề. hệ thức đệ quy (một dòng "Chứng minh.") · Ví dụ: tính ngược lợi tức (ván thắng; một dòng kết quả robot có chi phí $G_0=0{,}7$) · Bài toán Tic-tac-toe (Định nghĩa., luật một bước, phần thưởng $1/0/0$) · Giả thuyết phần thưởng và hai cách mã hóa (bảng $v_{\pi_u}$ của bốn nước dưới hai cách mã hóa) · Câu hỏi: lợi tức của X sau nước thắng bằng bao nhiêu ($G_T=0$, nhầm lẫn thật: Nhận xét 01.13 cũ).
-- **Ghi chú `## 3.`** (≈ 1 500 từ): `### 3.1 Phần thưởng trễ và lợi tức` (Ví dụ 01.3, Định nghĩa 01.7, 01.8), `### 3.2 Hệ thức đệ quy của lợi tức` (Mệnh đề 01.9 với chứng minh ba dòng, Ví dụ 01.4 robot có chi phí), `### 3.3 Giả thuyết phần thưởng` (Nhận xét 01.10, Ví dụ 01.5), `### 3.4 Bài toán Tic-tac-toe` (Định nghĩa 01.11), Bài tập 01.3, 01.4, câu hỏi tự kiểm tra.
-- **Khối:** Định nghĩa 01.7, 01.8, Mệnh đề 01.9, Nhận xét 01.10 giữ số; bỏ nhãn "Điều kiện áp dụng." trong Mệnh đề 01.9 cũ (GC-RL-7); Ví dụ 01.3 cũ (robot) thay bằng ván cờ; Ví dụ 01.4 cũ giữ; Ví dụ 01.5 cũ (bình hoa) bỏ, một câu kết quả trong Nhận xét 01.10; Định nghĩa 01.18 cũ chuyển lên đây thành Định nghĩa 01.11 (Bài toán Tic-tac-toe) (GC-RL-14), đổi phần thưởng thua từ $-1$ thành $0$ (quyết định D2, mục 8); hình `delayed-reward.svg` vẽ lại trên ván cờ.
+Tín hiệu học dùng 3 trang (quyết định G1): trang mở cụm gộp với định nghĩa, vì định nghĩa là phép so sánh ba dạng trên một hình.
 
-### Mạch 4. Chính sách, hàm giá trị và mô hình (ghi chú `## 4.`)
+### Mạch 1. Mở đầu (khung NT11; mã `L01-A`, 7 trang)
 
-- **Dòng dẫn:** "Một quy tắc chọn nước và một con số đánh giá thế cờ theo quy tắc đó." (16 âm tiết.)
-- **Câu chuyện:** Ở thế cờ $q$ (X ở 3, 4, 5; O ở 1, 2, 7, 8; còn ô 6, 9), quy tắc "thắng ngay nếu được" chọn ô 6 chắc chắn, quy tắc chọn đều chọn ô 6 với xác suất $\tfrac12$, nên việc chọn nước là một phân phối và việc đánh giá ($1$ và $\tfrac12$) phụ thuộc quy tắc. Hai việc đó thành chính sách và hàm giá trị; phân tích một bước tách giá trị của một nước thành phần thưởng kế tiếp cộng giá trị của thế cờ kế tiếp, cho ở $p$ bốn số $\tfrac23,\tfrac13,\tfrac23,1$ và nước tham lam theo giá trị là ô 9. Phép tính đó cần mô hình của O: với mô hình sai "O đánh ô trống số nhỏ nhất", cả bốn nước đều có giá trị $1$ và quy tắc phá hòa chọn ô 1, nước có xác suất thắng thật $\tfrac23$. Khi không có mô hình của O, các giá trị phải ước lượng từ các ván đã chơi.
-- **Trang (12):** tiêu đề mạch · Hai việc trên thế cờ $q$ · Định nghĩa. chính sách · Ví dụ: giá trị của thế cờ $q$ ($\tfrac12$ và $1$) · Định nghĩa. hàm giá trị (trên lịch sử; trên thế cờ khi quan sát đầy đủ, dòng "Ý nghĩa:") · Ví dụ: phân tích một bước ở $p$ (bảng bốn nước × ba nước trả lời, chuỗi dựng dần tính một trang) · Mệnh đề. phân tích một bước · Ý tưởng chứng minh: phân tích một bước (3 bước: tách lợi tức, kỳ vọng toàn phần, lấy trung bình theo $\pi$) · Định nghĩa. nước tham lam theo một hàm giá trị ($a^*=9$) · Ví dụ: mô hình sai của đối thủ · Định nghĩa. mô hình, lập kế hoạch, có mô hình và phi mô hình (một dòng AlphaGo: ba thành phần) · Câu hỏi: đổi chính sách thì giá trị của $q$ có đổi không.
-- **Ghi chú `## 4.`** (≈ 2 100 từ): `### 4.1 Chính sách`, `### 4.2 Hàm giá trị` (Định nghĩa 01.13 trên lịch sử, giữ cho Bài 02; Nhận xét 01.14 giá trị trên thế cờ với ba điều kiện, chứng minh chuyển Đọc thêm; Nhận xét 01.15), `### 4.3 Phân tích một bước` (Mệnh đề 01.16 dạng thế cờ, chứng minh ngắn theo kỳ vọng toàn phần; Ví dụ 01.8; Định nghĩa 01.17), `### 4.4 Mô hình của môi trường` (Ví dụ 01.9, Định nghĩa 01.18, Nhận xét 01.19; Sutton và Barto §1.3 tr. in 6 nêu bốn thành phần, kể cả tín hiệu phần thưởng; deck nguồn tr. 26 nêu ba), Bài tập 01.5, 01.6, 01.7, câu hỏi tự kiểm tra.
-- **Khối:** Định nghĩa 01.11, 01.12, 01.14 cũ giữ nội dung, đổi số; Nhận xét 01.19 cũ giữ phát biểu (Bài 02 dẫn), chứng minh và ví dụ bỏ điều kiện 2 chuyển Đọc thêm; đoạn Bayes về trạng thái ẩn (ghi chú cũ dòng 651–664) chuyển Đọc thêm; Mệnh đề 01.20 cũ giữ phần (b), (c) dạng thế cờ, phần (a) dạng lịch sử và chứng minh bốn bước chuyển Đọc thêm; Định nghĩa 01.21 cũ đổi tên "Nước tham lam theo một hàm giá trị" (khai thác định nghĩa ở mạch 6); Nhận xét 01.22 cũ: ý "phụ thuộc $\pi$" và "cần mô hình" vào Nhận xét 01.19 và câu kết mục, ý "không bảo đảm tối ưu" chuyển Đọc thêm kèm sửa "với $0\le\gamma<1$ hoặc khi mọi lượt kết thúc" (đề nghị chờ 2026-11-13); Ví dụ 01.8 cũ (mô hình M1, M2 của robot) thay bằng mô hình sai của đối thủ; hình `rl-components.svg` giữ, thêm khối phần thưởng hoặc ghi chú theo S&B; `tictactoe-board.svg`, `tictactoe-four-moves.svg` vẽ lại cho $p$.
+Không có trang tiêu đề mạch. Câu chuyện: X đứng trước bốn nước ở $p$, kết quả chỉ biết khi hết ván; bài toán là mô tả tình huống đó bằng các thành phần chung cho mọi bài toán cùng loại.
 
-### Mạch 5. Học giá trị thế cờ bằng sai phân thời gian (ghi chú `## 5.`; thuật toán chính, vòng rút gọn)
+| # | Mã | Tiêu đề | Nội dung chính | Hình |
+|---|---|---|---|---|
+| 1 | A01 | (bìa) | NT-RL-8 bản 2026-12-26, không có luận điểm | — |
+| 2 | A02 | Tiên quyết và quy ước | "Nhắc lại:" kỳ vọng, kỳ vọng có điều kiện, học có giám sát (nhãn, mất mát); "Ký hiệu:" bước $t$, chỉ số $t+1$ cho phản hồi, $\mathbb E_\pi$ | — |
+| 3 | A03 | Mục tiêu học tập | M1–M4 | — |
+| 4 | A04 | Mục tiêu học tập | M5–M8 (cùng tiêu đề, trang tiếp) | — |
+| 5 | A05 | Nội dung | sáu khối đánh số 2–7, khớp `#/N` | `noi-dung-deck.svg` |
+| 6 | A06 | Bài toán quyết định tuần tự: thế cờ $p$ | ba đặc điểm của bài toán (chọn liên tiếp; mỗi hành động đổi tình huống sau; đánh giá đến sau cả chuỗi); bàn cờ $p$, bốn ô trống 1, 4, 6, 9; một dòng: sau nước 9 X thắng chắc, sau ba nước kia kết quả tùy O | `ban-co-p.svg` |
+| 7 | A07 | Vấn đề trung tâm | hộp "Câu hỏi:" mục 1.1 | — |
 
-- **Dòng dẫn:** "Bảng giá trị thế cờ được ước lượng từ các ván đã chơi, không cần biết đối thủ." (19 âm tiết.)
-- **Câu chuyện:** Không có mô hình của O, X lưu một bảng $V$ trên các thế cờ ngay sau nước của mình, khởi tạo $1$ ở thế cờ X thắng, $0$ ở thế cờ X không thể thắng, $0{,}5$ ở mọi thế cờ khác. Sau mỗi nước, giá trị của thế cờ trước được dời một phần $\alpha$ về giá trị của thế cờ sau: ở ván thứ nhất từ $p$, X đánh ô 1, O đánh ô 9 và thắng, nên $V$ của thế cờ sau nước 1 giảm từ $0{,}5$ về $0{,}25$. Thuật toán gồm vòng chơi một ván và hai hàm con chọn nước tham lam và cập nhật giá trị; ván thứ hai (X 4, O 1, X 6) đưa $V$ của thế cờ sau nước 4 lên $0{,}75$. Mỗi cập nhật tốn một phép tính và mỗi nước xét tối đa chín thế cờ, nhưng chọn luôn tham lam thì X bám nước 4.
-- **Trang (10):** tiêu đề mạch · Bài toán: ước lượng giá trị khi không biết đối thủ (hình $p$ và bốn thế cờ sau nước đi, $V=0{,}5$; câu "tương tự giá trị của mạch 4 nhưng khác ở chỗ dùng ước lượng của thế cờ kế tiếp thay cho kỳ vọng") · Ý tưởng: dời giá trị về thế cờ sau (hình theo Hình 1.1 Sutton và Barto tr. in 10, vẽ lại SVG) · Ví dụ: cập nhật sau ván thua (mục tiêu $0$, sai số $-0{,}5$, giá trị mới $0{,}25$) · Thuật toán. học giá trị thế cờ (listing hai cột: CHƠI-MỘT-VÁN; CHỌN-NƯỚC-THAM-LAM, CẬP-NHẬT-GIÁ-TRỊ, GIÁ-TRỊ-BAN-ĐẦU; mỗi thủ tục ≤ 20 dòng, mỗi cột ≤ 14 dòng) · Chạy tay: ván thứ hai (hiện dần, mỗi lượt bấm một hàm con, phần đổi tô màu, 1–2 trang tính một chuỗi) · Cài đặt: điểm cần lưu ý · Đánh giá: hội tụ và chi phí (một dòng mỗi ý) · Câu hỏi: sau ván thứ hai, ô nào được chọn ở ván thứ ba · Bài tập: tự chơi (Sutton và Barto Bài tập 1.1, `exercises.md` 01.15).
-- **Listing (NT-RL-14 bước 6, TB31):** câu bài toán; "Đầu vào:" tập thế cờ đầu, bước học $\alpha\in(0,1]$, số ván $N$; "Đầu ra:" bảng $V$; mọi đại lượng có công thức trong bước (mục tiêu, sai số $\delta=V(\tilde s')-V(\tilde s)$). Thân chính CHƠI-MỘT-VÁN: đặt thế cờ đầu, $\tilde s_{\text{trước}}\leftarrow$ không có; lặp: $\tilde s\leftarrow$ CHỌN-NƯỚC-THAM-LAM$(s,V)$; nếu có $\tilde s_{\text{trước}}$ thì CẬP-NHẬT-GIÁ-TRỊ$(\tilde s_{\text{trước}},V(\tilde s))$; nếu $\tilde s$ kết thúc thì dừng; O đánh, được $s$; nếu $s$ kết thúc thì CẬP-NHẬT-GIÁ-TRỊ$(\tilde s,0)$ và dừng; $\tilde s_{\text{trước}}\leftarrow\tilde s$. CHỌN-NƯỚC-THAM-LAM: trả về thế cờ sau nước có $V$ lớn nhất, phá hòa bằng ô số nhỏ nhất. CẬP-NHẬT-GIÁ-TRỊ$(\tilde s,m)$: $V(\tilde s)\leftarrow V(\tilde s)+\alpha\,[m-V(\tilde s)]$. GIÁ-TRỊ-BAN-ĐẦU: $1$, $0$, $0{,}5$ như trên. Quy ước cặp được cập nhật theo Hình 1.1 (hai thế cờ liên tiếp ngay sau nước của X) và quy ước cập nhật về $0$ khi ván kết thúc sau nước của O là quy ước của học phần, không gán cho Sutton và Barto (báo cáo nguồn mục 5).
-- **Cài đặt (trang: điểm lưu ý, không mã):** khóa của bảng là chuỗi chín ký tự của thế cờ sau nước đi; giá trị khởi tạo khi gặp lần đầu; thế cờ kết thúc không được cập nhật; phá hòa cố định để lượt chạy tay trùng mã; hạt giống cố định cho nước của O. **Ghi chú:** các hàm ```` ```python fold ```` `gia_tri_ban_dau`, `chon_nuoc_tham_lam`, `cap_nhat_gia_tri`, `choi_mot_van`, mỗi hàm 10–30 dòng, trùng tên hàm con (GC29); người viết mã kiểm bằng `assert` hai cập nhật $0{,}25$ và $0{,}75$.
-- **Đánh giá (một dòng mỗi ý):** chi phí mỗi cập nhật $O(1)$, mỗi nước xét $\lvert\mathcal A(s)\rvert\le9$ thế cờ, bảng có tối đa $3^9=19\,683$ ô và thực tế không quá $5\,478$ thế cờ đạt được; với nước luôn tham lam không có bảo đảm hội tụ tới xác suất thắng thật (mở mạch 6); giá trị lan ngược mỗi ván một nước (Bài tập 01.8).
-- **Ghi chú `## 5.`** (≈ 1 700 từ, mã không tính): `### 5.1 Bài toán và ý tưởng` (Ví dụ 01.10), `### 5.2 Thuật toán` (Thuật toán 01.20, khối `algorithm` theo GC-RL-7), `### 5.3 Chạy tay một ván` (Ví dụ 01.11), `### 5.4 Cài đặt và đánh giá` (khối mã thu gọn, đoạn chi phí), Bài tập 01.8, câu hỏi tự kiểm tra. "Trong thực hành" cũ dòng 1036 thay bằng mục này.
+- **Ghi chú diễn giả A06** chứa cây trò chơi hai mức. Bốn xác suất $\tfrac23,\tfrac13,\tfrac23,1$ đúng khi O chọn đều và X thắng ngay nếu được; khi O thắng ngay nếu được, ba số đầu thành $0$. Quyết định G1: trang "cây trò chơi" và trang "ứng dụng" của mạch 1 bỏ.
+- **Câu hỏi của mạch** (NT33): không có; khung NT11 được miễn.
+- **Ghi chú:** `## 1. Bài toán quyết định tuần tự` (≈ 900 từ).
+  - Đoạn mở (≈ 150): bài toán và ba đặc điểm; hình sơ đồ neo.
+  - `### 1.1 Ví dụ: Tic-tac-toe` (≈ 450): luật, tám đường thẳng hàng, Ví dụ 01.1 (thế cờ $p$ và bốn nước).
+  - `### 1.2 Cây trò chơi cần biết cách chơi của đối thủ` (≈ 200): hình cây hai mức, bốn xác suất, Nhận xét 01.1 rút gọn. Hai gạch giữ: cần biết đối thủ, không gian lớn ($255\,168$ ván, $5\,478$ thế cờ; backgammon khoảng $10^{20}$ thế cờ, Sutton và Barto §1.5). Bỏ câu "Học tăng cường xử lý giới hạn thứ nhất và thứ ba…", vì câu đó nói về phép học không còn trong bài.
+  - "Câu hỏi tự kiểm tra" (≈ 100).
 
-### Mạch 6. Thăm dò bằng nước ε-tham lam (ghi chú `## 6.`; cải tiến, vòng rút gọn)
+### Mạch 2. Tác tử, môi trường và tín hiệu học (mã `L01-B`, 14 trang)
 
-- **Dòng dẫn:** "Luôn chọn nước có giá trị lớn nhất có thể bỏ qua một nước tốt hơn." (16 âm tiết.)
-- **Câu chuyện:** Sau hai ván, bảng ghi $0{,}25;\,0{,}75;\,0{,}5;\,0{,}5$ cho các nước 1, 4, 6, 9, trong khi xác suất thắng thật là $\tfrac23,\tfrac13,\tfrac23,1$; người chơi luôn tham lam đánh nước 4 và không bao giờ biết nước 9 thắng chắc. Chọn theo ước lượng là khai thác, chọn nước khác để thu thêm dữ liệu là thăm dò, và xung đột giữa hai việc chỉ có khi ước lượng còn dựa trên ít ván. Nước ε-tham lam với $\varepsilon=0{,}2$ chọn nước 4 với xác suất $0{,}85$ và mỗi nước khác $0{,}05$, nên nước 9 được thử trung bình một lần sau 20 lần chọn; một ván thăm dò X 9, O 1, X 6 đưa $V$ của thế cờ sau nước 9 lên $0{,}75$. Với đối thủ cố định và bước học giảm dần hợp lý, cách chơi này hội tụ tới xác suất thắng khi X chơi tối ưu (Sutton và Barto §1.5, tr. in 10), và nước thăm dò không tạo cập nhật cho thế cờ trước nó.
-- **Trang (11):** tiêu đề mạch · Giới hạn của nước luôn tham lam (bảng: nước, $V$ sau hai ván, xác suất thắng thật) · Định nghĩa. khai thác và thăm dò (trên bảng $V$) · Nhận xét. về thăm dò và khai thác (ước lượng từ một ván so với nhiều ván) · Ý tưởng và Thuật toán. nước ε-tham lam (listing chỉ ghi dòng đổi: CHỌN-NƯỚC-ε-THAM-LAM thay CHỌN-NƯỚC-THAM-LAM, dòng "chỉ cập nhật khi nước vừa đi không phải nước thăm dò", phần đổi tô màu) · Chạy tay: một nước ε-tham lam ở $p$ (xác suất bốn nước; ván thăm dò X 9, O 1, X 6) · Đánh giá: hội tụ (giả thiết quyết định trên mặt trang: đối thủ cố định, bước học giảm dần, nước thăm dò không cập nhật) · Câu hỏi: nước thăm dò có làm đổi giá trị của thế cờ trước nó không · Bài tập tổng hợp có "Lời giải:" (TB32: ván thứ ba từ $p$ với một nước thăm dò; dùng lợi tức, giá trị, cập nhật, thăm dò; 2 trang) · Bài tập: người chơi luôn tham lam (Sutton và Barto Bài tập 1.3, `exercises.md` 01.17).
-- **Ghi chú `## 6.`** (≈ 1 300 từ): `### 6.1 Giới hạn của nước luôn tham lam` (Ví dụ 01.12), `### 6.2 Khai thác và thăm dò` (Định nghĩa 01.21, Nhận xét 01.22), `### 6.3 Nước ε-tham lam` (Thuật toán 01.23, Ví dụ 01.13, đoạn hội tụ dẫn Sutton và Barto §1.5 và §2.2 tr. in 28 theo GC25), Bài tập 01.9, câu hỏi tự kiểm tra.
-- **Khối:** Định nghĩa 01.16 cũ (hành động tham lam, khai thác, thăm dò trên trung bình mẫu $\bar r(a)$) viết lại trên bảng $V$, giữ một mệnh đề cho bài toán chọn lặp lại một bước (multi-armed bandit) với trung bình mẫu $\bar r(a)$, vì Bài 11 dẫn Định nghĩa 01.16 cũ theo nghĩa này (mục 6) và `exercises.md` 01.13, 01.14 cần nó; Nhận xét 01.17 cũ giữ ý, đổi số; Ví dụ 01.9 cũ (hai chế độ hút) và Bài tập 01.6 cũ chuyển Đọc thêm dưới tên "Bài toán chọn lặp lại một bước" (cần cho `exercises.md` 01.13, 01.14, được nhắc lại trong "Hướng dẫn và ký hiệu" của tệp đó); đoạn "Trong thực hành" về ε-tham lam (dòng 796) thành Thuật toán 01.23; hình `explore-exploit.svg` giữ hoặc thay bằng bảng.
+Trang tiêu đề `L01-B00`, `id="mach-2"`. Ví dụ tính tay của mạch (NT23): dãy tương tác của ván X 4, O 1, X 6, thuộc cụm môi trường.
 
-### Mạch 7. Tổng kết (ghi chú `## Tóm tắt chương`; GC-RL-15, TB32, NT-RL-9)
+| # | Mã | Tiêu đề | Thành phần | Nội dung chính | Hình |
+|---|---|---|---|---|---|
+| 1 | B00 | Tác tử, môi trường và tín hiệu học | tiêu đề mạch | cụm khóa mục 2 | — |
+| 2 | B01 | Ai chọn nước ở thế cờ $p$ | tác tử: nhu cầu + trực quan | X chọn trong $\mathcal A(p)=\{1,4,6,9\}$; O cũng chọn nước, nhưng X không điều khiển O | `vong-tuong-tac-deck.svg`, tô khối tác tử |
+| 3 | B02 | Tác tử | định nghĩa | Định nghĩa 01.2 (phần tác tử): bộ phận ra quyết định; ở mỗi bước nhận quan sát, chọn $A_t\in\mathcal A(S_t)$. Thuộc tính: **ra quyết định**; **chỉ gồm những gì tác tử điều khiển được** | — |
+| 4 | B03 | Tác tử: ví dụ và phi ví dụ | ví dụ, phi ví dụ | ví dụ: người chơi X; chương trình chọn trái, phải, hút của robot (khác ở loại hành động). Phi ví dụ: người chơi O (vi phạm "điều khiển được"); bánh xe, cảm biến của robot (Sutton và Barto §3.1, tr. 50) | hai hình nhỏ cùng khung |
+| 5 | B04 | Tác tử: ranh giới và liên hệ thực tế | tính chất, quan hệ, liên hệ | ranh giới do người mô hình hóa chọn, theo quyền điều khiển, không theo hiểu biết (Sutton và Barto §3.1); chính sách, giá trị, mô hình nằm trong tác tử; InstructGPT: tác tử là mô hình ngôn ngữ (Ouyang và cộng sự 2022) | bảng ba hàng |
+| 6 | B05 | Điều gì quyết định thế cờ kế tiếp | môi trường: nhu cầu + trực quan | sau nước của X, bàn cờ, luật và O cho thế cờ mới và kết quả | sơ đồ neo, tô khối môi trường |
+| 7 | B06 | Môi trường, trạng thái và quan sát | định nghĩa | Định nghĩa 01.2 (phần môi trường), 01.3 rút gọn: môi trường là mọi thứ ngoài tác tử; trạng thái $S_t$ là cấu hình mà luật của môi trường dùng tới; quan sát $O_t$ là phần tác tử nhận; quan sát đầy đủ khi $O_t=S_t$ | bảng `Thành phần \| Vai trò` |
+| 8 | B07 | Môi trường: ví dụ và phi ví dụ | ví dụ, phi ví dụ | ví dụ: bàn cờ, luật và O (ngẫu nhiên); dãy bốn ô (tất định, quan sát một phần: ba ô cho cùng "sạch"). Đặc điểm được phép đổi: tất định hay ngẫu nhiên, quan sát đầy đủ hay một phần. Phi ví dụ: bảng giá trị X tự ghi (vi phạm "ngoài tác tử") | `robot-four-cells.svg` (giữ) |
+| 9 | B08 | Ví dụ: dãy tương tác của ván X 4, O 1, X 6 | ví dụ tính tay của mạch | bảng một hàng mỗi bước: $t$, $O_t$, $A_t$, $R_{t+1}$; $T=2$; nước O1 nằm trong phản hồi của chuyển đầu | bàn cờ $p\to q\to$ kết thúc |
+| 10 | B09 | Môi trường: tính chất và liên hệ thực tế | tính chất, quan hệ, liên hệ | luật có thể ngẫu nhiên; trạng thái có thể khác quan sát (robot); mô hình là bản dự báo của môi trường trong tác tử; TD-Gammon: môi trường gồm bàn cờ, xúc xắc, đối thủ (Sutton và Barto §16.1) | bảng ba hàng |
+| 11 | B10 | Tín hiệu học: ba dạng | nhu cầu + định nghĩa | Định nghĩa 01.5: nhãn đúng; dữ liệu không nhãn; phần thưởng đánh giá hành động đã chọn. Thuộc tính của phần thưởng: **đánh giá hành động đã chọn**; **không chỉ ra hành động đúng** | `learning-signals.svg` (sửa nhãn) |
+| 12 | B11 | Tín hiệu học: ví dụ và phi ví dụ | ví dụ, phi ví dụ | ví dụ: nhãn "nước đúng ở $p$ là ô 9"; phần thưởng: nước 1 và nước 4 cùng nhận $R_1=0$. Phi ví dụ: tập ván của kiện tướng ghi (thế cờ, nước đi) là nhãn chỉ dẫn, vi phạm "đánh giá hành động đã chọn" | bảng hai cột |
+| 13 | B12 | Tín hiệu học: tính chất và liên hệ thực tế | tính chất, quan hệ, liên hệ | phản hồi đánh giá phụ thuộc hành động đã chọn, phản hồi chỉ dẫn thì không (Sutton và Barto Ch. 2, tr. 25), nên phải thử một hành động mới biết nó tốt đến đâu; Nhận xét 01.6 (bốn khác biệt) thành bảng; AlphaGo: học có giám sát từ ván của người rồi Học tăng cường bằng tự chơi (Silver và cộng sự 2016) | bảng |
+| 14 | B13 | Câu hỏi: ai thuộc môi trường | câu hỏi của mạch (NT33) | "Câu hỏi:" người chơi O thuộc tác tử hay môi trường; nếu O thắng ngay sau $A_t$, kết quả ghi ở đại lượng nào? Lời giải trên mặt trang: môi trường; $R_{t+1}$ | — |
 
-- **Dòng dẫn:** "Bốn khái niệm và một phép cập nhật trả lời câu hỏi của bài." (14 âm tiết.)
-- **Câu chuyện:** Sơ đồ neo cuối chỉ ghi tên khối. Câu trả lời định tính: người chơi học được khi kết quả của mỗi ván được truyền ngược thành giá trị của từng thế cờ, với điều kiện đối thủ cố định, mọi nước còn được thử và bước học giảm dần. Bảng phương pháp đặt tìm kiếm với mô hình đối thủ, cập nhật giá trị luôn tham lam và cập nhật giá trị với nước ε-tham lam trên cùng các cột, có cột "Giới hạn". Câu hỏi tự kiểm tra hỏi khái niệm và một câu vận dụng sang tình huống mới (đối thủ đổi cách chơi).
-- **Trang (7):** tiêu đề mạch · Sơ đồ neo cuối · Vấn đề trung tâm: kết luận · Bảng phương pháp (`Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Bảo đảm | Giới hạn`) · Câu hỏi tự kiểm tra ("Câu hỏi: trả lời và nêu kết quả đã dùng.") · Bài tập về nhà (bảng `Mục | Bài tập`, liên kết trình xem) · Tài liệu tham khảo (một dòng sang Bài 02). Hiện dần được dùng. Không số của ví dụ (TB32).
+- **Nhầm lẫn có nguồn** (GC11, chỉ ở ghi chú):
+  - "tác tử là cả robot" (Sutton và Barto §3.1, ranh giới gần tác tử hơn ranh giới thân);
+  - "môi trường là phần tác tử chưa biết" (§3.1: giới hạn của quyền điều khiển, không phải của hiểu biết);
+  - "không có nhãn thì là học không giám sát" (§1.1, tr. 2).
+- **Ghi chú:** `## 2. Tác tử, môi trường và tín hiệu học` (≈ 2 700 từ).
+  - `### 2.1 Tác tử` (≈ 800).
+  - `### 2.2 Môi trường, trạng thái và quan sát` (≈ 1 050), gồm Ví dụ 01.2 (robot), Ví dụ 01.3 (dãy tương tác), Nhận xét 01.4.
+  - `### 2.3 Tín hiệu học` (≈ 700), gồm Định nghĩa 01.5, Nhận xét 01.6.
+  - Bài tập 01.1, 01.2 (giữ), "Câu hỏi tự kiểm tra" (≈ 150).
 
-**Tổng số trang dự kiến:** 9 + 8 + 8 + 12 + 10 + 11 + 7 = **65** (≤ 72; không thêm trang để đạt trần; lượt chạy tay của mạch 5 có thể cần thêm một trang, tối đa 66). Không có mạch "Phụ lục".
+### Mạch 3. Phần thưởng và lợi tức (mã `L01-C`, 11 trang)
 
-### Phân loại chủ đề và `note-topic-id` (GC-RL-12)
+Trang tiêu đề `L01-C00`, `id="mach-3"`. Ví dụ tính tay của mạch: lợi tức ngược của robot có chi phí, thuộc cụm lợi tức.
+
+| # | Mã | Tiêu đề | Thành phần | Nội dung chính | Hình |
+|---|---|---|---|---|---|
+| 1 | C00 | Phần thưởng và lợi tức | tiêu đề mạch | cụm khóa mục 2 | — |
+| 2 | C01 | Kết quả của ván ghi bằng con số nào | phần thưởng: nhu cầu + trực quan | sau mỗi nước, môi trường chấm chuyển vừa xảy ra bằng một số; mã hóa $(1,0,0)$ | `delayed-reward.svg` (giữ) |
+| 3 | C02 | Phần thưởng | định nghĩa | Định nghĩa 01.7: $R_{t+1}\in\mathbb R$, $\lvert R_{t+1}\rvert\le R_{\max}$; lượt, thời điểm kết thúc $T\le L$, cắt lượt. Thuộc tính: **một số thực**; **mỗi chuyển một số**; **do bài toán quy định, ngoài tác tử** | bảng `Thành phần \| Vai trò` |
+| 4 | C03 | Phần thưởng: ví dụ và phi ví dụ | ví dụ, phi ví dụ | ví dụ: ván X 4, O 1, X 6 cho $(R_1,R_2)=(0,1)$; robot có chi phí $-0{,}1$ mỗi lần di chuyển, $+1$ khi hút được rác (khác ở dấu). Phi ví dụ: "nước đúng là ô 9" (vi phạm "một số thực"); "tổng điểm cả ván" (vi phạm "mỗi chuyển một số") | bảng hai cột |
+| 5 | C04 | Phần thưởng: tính chất và liên hệ thực tế | tính chất, quan hệ, liên hệ | phần thưởng đánh giá chuyển, không chỉ ra hành động tốt hơn; nhiều chuyển có phần thưởng $0$ (phần thưởng trễ); phần thưởng nói điều cần đạt, không nói cách đạt (Sutton và Barto §3.2, tr. 54); DQN: thay đổi điểm số của trò chơi, cắt về $\pm1$ khi huấn luyện (Mnih và cộng sự 2015); quảng cáo: $1$ nếu bấm, $0$ nếu không (Sutton và Barto §16.7, tr. 452) | bảng |
+| 6 | C05 | $R_1$ không phân biệt nước 1 với nước 4 | lợi tức: nhu cầu + trực quan | hai ván từ $p$: thua (X1, O9) và thắng (X4, O1, X6); cùng $R_1=0$ | dòng thời gian hai ván |
+| 7 | C06 | Lợi tức | định nghĩa | Định nghĩa 01.8: $G_t=R_{t+1}+\dots+R_T$, $G_T=0$; ghi chú bằng `\underbrace` và dòng chú giải (NT31) | — |
+| 8 | C07 | Lợi tức: ví dụ và phi ví dụ | ví dụ, phi ví dụ | ví dụ: ván thua $G_0=0$; ván thắng $G_0=G_1=1$, $G_2=0$. Phi ví dụ: $R_{t+1}$ đứng riêng; tổng các phần thưởng trước bước $t$ (vi phạm "các phần thưởng sau bước $t$") | bảng |
+| 9 | C08 | Ví dụ: tính lợi tức ngược | ví dụ tính tay của mạch + tính chất | Mệnh đề 01.9: $G_t=R_{t+1}+G_{t+1}$; robot $c=0{,}1$: bảng $t=4,3,2,1,0$ cho $0;\ 1;\ 0{,}9;\ 0{,}8;\ 0{,}7$; kiểm $3\cdot(-0{,}1)+1=0{,}7$ | bảng mỗi hàng một bước |
+| 10 | C09 | Lợi tức: tính chất và liên hệ thực tế | tính chất, quan hệ, liên hệ | $\lvert G_t\rvert\le L R_{\max}$; lợi tức của một ván là số ngẫu nhiên; giá trị là kỳ vọng của lợi tức; TD-Gammon: phần thưởng chỉ khác $0$ ở bước thắng, nên lợi tức của một ván là $1$ khi thắng, $0$ khi không (Sutton và Barto §16.1, tr. 422) | — |
+| 11 | C10 | Câu hỏi: lợi tức sau nước thắng | câu hỏi của mạch | "Câu hỏi:" X đánh nước thắng ở bước $t$. $G_{t+1}$ bằng bao nhiêu? Lời giải: $0$, vì $T=t+1$ | — |
+
+- **Định nghĩa 01.10 (Bài toán Tic-tac-toe)** đặt cuối §3 của ghi chú: ghép các định nghĩa đã có thành bài toán đầy đủ, gồm luật một bước, $\sigma$, $L=5$. Trên deck chỉ có một dòng ở C04.
+- **Ghi chú:** `## 3. Phần thưởng và lợi tức` (≈ 2 100 từ).
+  - `### 3.1 Phần thưởng` (≈ 800).
+  - `### 3.2 Lợi tức và hệ thức truy hồi` (≈ 900): Định nghĩa 01.8, Mệnh đề 01.9 có chứng minh, Ví dụ 01.4, 01.5.
+  - `### 3.3 Bài toán Tic-tac-toe` (≈ 250): Định nghĩa 01.10.
+  - Bài tập 01.3, 01.4, "Câu hỏi tự kiểm tra" (≈ 150).
+  - Giả thuyết phần thưởng chuyển sang §6.
+
+### Mạch 4. Chính sách, hàm giá trị và mô hình (mã `L01-D`, 15 trang)
+
+Trang tiêu đề `L01-D00`, `id="mach-4"`. Ví dụ tính tay của mạch: giá trị của $q$ dưới $\pi_u$, $\pi_w$, $\pi_d$, thuộc cụm hàm giá trị.
+
+| # | Mã | Tiêu đề | Thành phần | Nội dung chính | Hình |
+|---|---|---|---|---|---|
+| 1 | D00 | Chính sách, hàm giá trị và mô hình | tiêu đề mạch | cụm khóa mục 2 | — |
+| 2 | D01 | Quy tắc chọn nước ở mọi thế cờ | chính sách: nhu cầu + trực quan | ở $q$, X chọn ô 6 hay ô 9; quy tắc nhận thế cờ, trả một nước, có thể kèm tung đồng xu | sơ đồ neo, tô ô chính sách |
+| 3 | D02 | Chính sách | định nghĩa | Định nghĩa 01.11: $\pi(\cdot\mid s)$ là phân phối trên $\mathcal A(s)$ với mọi $s$. Thuộc tính: **xác định ở mọi trạng thái**; **chỉ đặt xác suất lên hành động hợp lệ**; **không âm, tổng bằng 1** | công thức có chú giải (NT31) |
+| 4 | D03 | Chính sách: ví dụ và phi ví dụ | ví dụ, phi ví dụ | ví dụ: $\pi_u(6\mid q)=\pi_u(9\mid q)=\tfrac12$; $\pi_w(6\mid q)=1$. Phi ví dụ: "đánh ô 5" ở $q$ (vi phạm "hợp lệ"); $\tfrac12$ và $\tfrac13$ (vi phạm "tổng bằng 1"); $0{,}6$ và $0{,}6$ (tổng $1{,}2$); "đánh ô O định đánh" (dùng điều X không biết) | bảng hai cột |
+| 5 | D04 | Chính sách tất định là trường hợp con | phân loại, tính chất, liên hệ | Định nghĩa 01.12: $\pi:\mathcal S\to\mathcal A$, ứng với $\pi(a\mid s)=1$ khi $a=\pi(s)$; ví dụ $\pi_d$: $\pi_d(q)=6$, $\pi_d(p)=9$. Tính tất định xét theo từng trạng thái: $\pi_w$ tất định ở $q$, ngẫu nhiên ở thế cờ không có nước thắng. Vì sao cần dạng ngẫu nhiên (mục 3): thăm dò; mô tả cách chơi không chắc chắn của người khác, như $\sigma$ của O. Liên hệ: mạng chính sách của AlphaGo cho một phân phối trên các nước (Silver và cộng sự 2016) | hai tập lồng nhau; mỗi hàng của bảng tất định có một ô $1$ |
+| 6 | D05 | Thế cờ $q$ tốt đến đâu cho X | hàm giá trị: nhu cầu + trực quan | trước khi X chọn nước, đánh giá $q$ bằng lợi tức kỳ vọng khi đi theo một chính sách cố định | sơ đồ neo, tô ô giá trị; cây một mức từ $q$ |
+| 7 | D06 | Hàm giá trị | định nghĩa | Định nghĩa 01.13: $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$ trên lượt hữu hạn. Thuộc tính: **gắn với một chính sách**; **đo lợi tức, không đo phần thưởng một bước** | công thức có chú giải; dòng "Trực quan." |
+| 8 | D07 | Ví dụ: giá trị của $q$ dưới ba chính sách | ví dụ tính tay của mạch | X6 thắng, lợi tức $1$; X9, O6 hòa, lợi tức $0$; $v_{\pi_u}(q)=\tfrac12\cdot1+\tfrac12\cdot0=\tfrac12$; $v_{\pi_w}(q)=1$; $v_{\pi_d}(q)=1$. Ví dụ thứ hai, một dòng: robot $c=0{,}1$, chính sách "phải tới ô 4 rồi hút", giá trị các ô 1–4 lần lượt $0{,}7;\ 0{,}8;\ 0{,}9;\ 1$ | bảng mỗi hàng một bước |
+| 9 | D08 | Hàm giá trị: phi ví dụ, tính chất, liên hệ thực tế | phi ví dụ, tính chất, liên hệ | phi ví dụ: "giá trị của $q$ là $\tfrac12$" khi không nêu chính sách; $R_1=0$ của nước 4 ở $p$. Tính chất: giá trị đổi khi chính sách đổi; bằng $0$ ở trạng thái kết thúc; với $(1,0,0)$ là xác suất thắng. Quan hệ: chọn nước có giá trị sau nước lớn nhất (một câu). Liên hệ: mạng giá trị của AlphaGo (Silver và cộng sự 2016); TD-Gammon ước lượng xác suất thắng (Sutton và Barto §16.1) | bảng |
+| 10 | D09 | Tính trước xác suất thắng cần biết gì về O | mô hình: nhu cầu + trực quan | bốn số $\tfrac23,\tfrac13,\tfrac23,1$ sau nước 1, 4, 6, 9 cần luật và $\sigma$; mô hình là bản dự báo môi trường mà tác tử mang theo | sơ đồ neo, tô ô mô hình (bản sao nhỏ của môi trường) |
+| 11 | D10 | Mô hình và lập kế hoạch | định nghĩa | Định nghĩa 01.15: mô hình dự báo $(S_{t+1},R_{t+1})$ từ $(S_t,A_t)$, bằng một kết quả hay một phân phối; do người thiết kế cho hoặc tác tử học. Lập kế hoạch là dùng mô hình để chọn hành động trước khi diễn biến xảy ra. Có mô hình, phi mô hình | bảng `Thành phần \| Vai trò` |
+| 12 | D11 | Mô hình: ví dụ và phi ví dụ | ví dụ, phi ví dụ | ví dụ: luật + $\sigma$ (cho sẵn); robot trượt, sau 10 lần "phải" ở ô 2 thì 9 lần tới ô 3, $\hat p=0{,}9$ (học được; khác ở nguồn gốc). Phi ví dụ: hàm giá trị (dự báo lợi tức, không dự báo trạng thái kế tiếp); chính sách (trả hành động của X) | hai hình nhỏ |
+| 13 | D12 | Mô hình sai dẫn tới nước sai | tính chất, liên hệ | Ví dụ 01.10: theo $\hat\sigma$ "O đánh ô nhỏ nhất", bốn nước cùng giá trị $1$, phá hòa chọn ô 1; theo $\sigma$ thật, ô 1 chỉ $\tfrac23$, ô 9 là $1$. Liên hệ: AlphaGo dùng luật cờ vây cho tìm kiếm cây Monte Carlo (Sutton và Barto §16.6); DQN là phi mô hình (Mnih và cộng sự 2015) | bảng hai cột |
+| 14 | D13 | Ba thành phần trong một tác tử | quan hệ | sơ đồ neo đủ: chính sách chọn hành động; giá trị đánh giá trạng thái dưới chính sách; mô hình dự báo môi trường; mô hình là tùy chọn | `rl-components.svg` (vẽ lại theo sơ đồ neo) |
+| 15 | D14 | Câu hỏi: tất định hay ngẫu nhiên | câu hỏi của mạch | "Câu hỏi:" bảng $\pi(6\mid q)=1$, $\pi(9\mid q)=0$ là chính sách ngẫu nhiên, tất định hay cả hai? Lời giải: cả hai, vì chính sách tất định là chính sách ngẫu nhiên có một xác suất bằng $1$ | — |
+
+- **Chính sách ngẫu nhiên tốt hơn mọi chính sách tất định:** oẳn tù tì, một dòng ở ghi chú và ghi chú diễn giả D04, không gán cho Tic-tac-toe. Nguồn kiểm ở G2 (mục 11, rủi ro 4).
+- **Không có trong Bài 01:** Mệnh đề 01.14 cũ (giá trị trên thế cờ), Mệnh đề 01.16 cũ (phân tích một bước), Định nghĩa 01.17 cũ (nước tham lam). Bảng 12 dòng của Ví dụ 01.7 cũ chỉ còn bốn số kỳ vọng ở D09.
+- **Nhầm lẫn có nguồn** (chỉ ở ghi chú):
+  - "giá trị là phần thưởng" (Sutton và Barto §1.3, tr. 6);
+  - "phi mô hình nghĩa là tác tử không biết gì về môi trường" (§3.1).
+  - Hai nhầm lẫn "tất định không phải ngẫu nhiên", "ngẫu nhiên là chọn bừa" không có nguồn, nên chỉ đi qua phi ví dụ và câu D14 (quyết định G1).
+- **Ghi chú:** `## 4. Chính sách, hàm giá trị và mô hình` (≈ 3 300 từ).
+  - Đoạn mở (≈ 100).
+  - `### 4.1 Chính sách` (≈ 1 100): Ví dụ 01.6; Định nghĩa 01.11, 01.12; Bài tập 01.5.
+  - `### 4.2 Hàm giá trị` (≈ 1 000): Ví dụ 01.7, 01.8; Định nghĩa 01.13; Nhận xét 01.14; Bài tập 01.6.
+  - `### 4.3 Mô hình` (≈ 1 000): Ví dụ 01.9, 01.10, 01.11; Định nghĩa 01.15; Nhận xét 01.16; Bài tập 01.7, 01.8.
+  - "Câu hỏi tự kiểm tra" (≈ 100).
+
+### Mạch 5. Ứng dụng của Học tăng cường (mã `L01-E`, 5 trang)
+
+Trang tiêu đề `L01-E00`, `id="mach-5"`. Mỗi trang nội dung có một bảng cùng bố cục `Tác tử | Môi trường | Hành động | Phần thưởng`, một hàng mỗi hệ thống, và một dòng nêu điều hệ thống cho thấy. Nguồn ở ghi chú diễn giả và trang "Tài liệu tham khảo" (NT-RL-14 bước 3). Không có số liệu hiệu năng.
+
+| # | Mã | Tiêu đề | Nội dung (đã kiểm ở `phan-tich-nguon.md`) |
+|---|---|---|---|
+| 1 | E00 | Ứng dụng của Học tăng cường | tiêu đề mạch |
+| 2 | E01 | Trò chơi bàn cờ: TD-Gammon và AlphaGo | TD-Gammon: chương trình backgammon; bàn cờ, xúc xắc, đối thủ; nước đi hợp lệ; phần thưởng $0$ ở mọi bước trừ bước thắng ván (Sutton và Barto §16.1, tr. 422; Tesauro 1995). AlphaGo: chương trình cờ vây; bàn cờ và đối thủ (các bản cũ của chính nó khi tự chơi); nước đặt quân; $+1$ thắng, $-1$ thua ở cuối ván, $0$ ở mọi bước khác (Silver và cộng sự 2016, tr. 485) |
+| 3 | E02 | Trò chơi Atari: DQN | tác tử là mạng giá trị hành động; môi trường là trò chơi, quan sát là ảnh màn hình; hành động là lệnh tay cầm; phần thưởng gốc là thay đổi điểm số giữa hai bước, khi huấn luyện cắt về $+1$, $-1$, giữ $0$; đánh giá trên trò chơi không sửa (Mnih và cộng sự 2015, Methods). Câu hỏi của mạch: cắt phần thưởng đổi bài toán thế nào? Lời giải: tác tử không còn phân biệt phần thưởng lớn nhỏ ("cannot differentiate between rewards of different magnitude") |
+| 4 | E03 | Quảng cáo cá nhân hóa | tác tử là hệ thống chọn quảng cáo; môi trường là khách hàng qua nhiều lần ghé trang; hành động là quảng cáo hiển thị; phần thưởng $1$ nếu bấm, $0$ nếu không; mục tiêu là tổng lượt bấm qua nhiều lần ghé, khác chính sách tham lam theo tỉ lệ bấm (Sutton và Barto §16.7, tr. 450–453; Theocharous, Thomas và Ghavamzadeh 2015) |
+| 5 | E04 | Mô hình ngôn ngữ: InstructGPT | tác tử là mô hình ngôn ngữ; môi trường đưa một câu lệnh ngẫu nhiên, nhận câu trả lời, trả điểm của mô hình phần thưởng rồi kết thúc lượt; hành động là câu trả lời; phần thưởng là điểm của mô hình phần thưởng trừ phạt KL theo từng từ với mô hình tinh chỉnh có giám sát (Ouyang và cộng sự 2022, §3.5) |
+
+- **Ghi chú:** `## 5. Ứng dụng của Học tăng cường` (≈ 900 từ): năm khối `application` (Tình huống 01.1–01.5: TD-Gammon, AlphaGo, DQN, quảng cáo, InstructGPT), mỗi khối nêu bốn thành phần và điều hệ thống cho thấy; "Câu hỏi tự kiểm tra" (≈ 100).
+- **Mục cố định `## Tình huống áp dụng và ứng dụng`** (GC-RL-1, ≈ 300 từ): Tình huống 01.6, bay lượn theo cột khí nóng. Phần thưởng đơn giản (cuối lượt thưởng theo độ cao thu được, phạt lớn nếu chạm đất) không học được với lượt có độ dài thực tế. Phần thưởng học tốt nhất là tổ hợp tuyến tính của vận tốc và gia tốc gió thẳng đứng ở bước trước (Sutton và Barto §16.8, tr. 455; Reddy và cộng sự 2016, *PNAS* 113(33)). Tình huống này nối sang §6: giả thuyết đúng, nhưng chọn phần thưởng là một phần của bài toán.
+
+### Mạch 6. Giả thuyết phần thưởng và các phần của học phần (mã `L01-F`, 11 trang)
+
+Trang tiêu đề `L01-F00`, `id="mach-6"`. Ví dụ tính tay của mạch: đổi mã hóa kết quả ván ở thế cờ $p'$. Nội dung chi tiết và nguồn ở mục 5.
+
+| # | Mã | Tiêu đề | Nội dung chính | Hình |
+|---|---|---|---|---|
+| 1 | F00 | Giả thuyết phần thưởng và các phần của học phần | tiêu đề mạch | — |
+| 2 | F01 | Giả thuyết phần thưởng | phát biểu nguyên văn và bản dịch (Nhận xét 01.17); thuộc tính: **một tín hiệu vô hướng**; **tổng tích lũy**; **kỳ vọng** | — |
+| 3 | F02 | Giả thuyết áp dụng được | bảng bốn ví dụ của Sutton và Barto §3.2 (robot học đi, thoát mê cung, nhặt lon, cờ đam hoặc cờ vua); Tic-tac-toe $(1,0,0)$: kỳ vọng của lợi tức là xác suất thắng; bốn ứng dụng của mạch 5 | bảng |
+| 4 | F03 | Ví dụ: đổi mã hóa kết quả ở thế cờ $p'$ | thế cờ $p'$ (X ở 3, 5; O ở 1, 2, 7); bảng (thắng, hòa, thua) sau nước 4, 6, 8, 9 khi X tiếp theo $\pi_u$ | `ban-co-p-phay.svg`; bảng |
+| 5 | F04 | Ví dụ: đổi mã hóa kết quả ở thế cờ $p'$, hai cột kỳ vọng | cột $(1,0,0)$: $\tfrac13,\tfrac12,0,\tfrac16$; cột $(1,0,-1)$: $\tfrac13,0,-\tfrac23,-\tfrac13$; "Câu hỏi:" nước nào được ưu tiên dưới mỗi mã hóa? Lời giải hiện dần: ô 6 thành ô 4. Diễn giải: mỗi cách chọn con số định nghĩa một bài toán khác | bảng, phần đổi được tô |
+| 6 | F05 | Gặp khó: nhiều mục tiêu và rủi ro | thứ tự từ điển (an toàn trước, thời gian sau) không biểu diễn được bằng một giá trị vô hướng (Vamplew và cộng sự 2022); phạt phương sai vi phạm tiên đề thứ năm của Bowling và cộng sự (2023, §7.2) | bảng hai cột |
+| 7 | F06 | Gặp khó: ràng buộc và nhiệm vụ không có phần thưởng | ràng buộc "xác suất va chạm ≤ δ": chính sách tối ưu có thể cần ngẫu nhiên hóa, nhiều nhất $K$ lần với $K$ ràng buộc (Altman 1999, Định lý 3.8); có nhiệm vụ (tập hành vi chấp nhận được, như "luôn đi cùng một hướng") không phần thưởng Markov nào thực hiện được (Abel và cộng sự 2021) | — |
+| 8 | F07 | Phần thưởng đặt sai | cờ vua thưởng việc ăn quân thì tác tử ăn quân mà thua ván (Sutton và Barto §3.2, tr. 54); thuyền đua chạy vòng tròn nhặt điểm thay vì về đích (Clark và Amodei 2016); khai thác kẽ hở của phần thưởng (reward hacking; Skalse và cộng sự 2022). Lưu ý: giả thuyết có thể vẫn đúng, phần thưởng mới sai | — |
+| 9 | F08 | Từ giả thuyết đến các phần của học phần | sơ đồ ba cột "hệ quả → phần → bài", H1–H7 (mục 5) | `he-qua-cac-phan-deck.svg` |
+| 10 | F09 | Các phần I–IV | bảng `Hệ quả \| Phần \| Câu hỏi trung tâm \| Bài`, H1–H4; H3 có một dòng về bài toán chọn lặp lại một bước (Định nghĩa 01.19) | bảng |
+| 11 | F10 | Các phần V–VII | bảng cùng bố cục, H5–H7 | bảng |
+
+- **Ghi chú:** `## 6. Giả thuyết phần thưởng và các phần của học phần` (≈ 2 400 từ).
+  - `### 6.1 Phát biểu` (≈ 300): Nhận xét 01.17.
+  - `### 6.2 Khi giả thuyết áp dụng được` (≈ 500): Ví dụ 01.12.
+  - `### 6.3 Khi giả thuyết gặp khó` (≈ 700): Ví dụ 01.13 (cờ vua ăn quân).
+  - `### 6.4 Các hệ quả và các phần của học phần` (≈ 750): Nhận xét 01.18; Định nghĩa 01.19 ở H3; bảng bảy phần.
+  - Bài tập 01.9; "Câu hỏi tự kiểm tra" (≈ 150).
+
+### Mạch 7. Tổng kết (mã `L01-G`, 7 trang)
+
+Trang tiêu đề `L01-G00`, `id="mach-7"`. Không có khái niệm mới (TB32, NT15). Mạch được dùng hiện dần (NT-RL-15(c)). Tiêu chí riêng của "Tổng kết" theo NT-RL-16.
+
+| # | Mã | Tiêu đề | Nội dung chính |
+|---|---|---|---|
+| 1 | G00 | Tổng kết | tiêu đề mạch; sơ đồ neo đủ |
+| 2 | G01 | Vấn đề trung tâm | câu trả lời cả bài: tác tử, môi trường, trạng thái, hành động, phần thưởng; mục tiêu là kỳ vọng của lợi tức dưới chính sách; mô hình là tùy chọn; điều kiện là giả thuyết phần thưởng |
+| 3 | G02 | Tám khái niệm | bảng `Khái niệm \| Định nghĩa một dòng \| Ví dụ trên Tic-tac-toe \| Phần dùng tiếp` (thay bảng kết quả, vì bài không có định lý chính) |
+| 4 | G03 | Bài tập tổng hợp: thế cờ $u$ | Bài tập 01.10, đề trên mặt trang: thế cờ $u$ (X 3, 4, 9; O 1, 5, 7); viết tác tử, môi trường, $\mathcal A(u)=\{2,6,8\}$, phần thưởng sau X6; giá trị của thế cờ sau X6. Lời giải hiện dần: $R_{t+1}=1$, lượt kết thúc, giá trị $0$ với mọi chính sách |
+| 5 | G04 | Câu hỏi tự kiểm tra | "Câu hỏi: trả lời và nêu kết quả đã dùng." + 3 câu |
+| 6 | G05 | Bài tập về nhà | bảng `Mục \| Bài tập` (mục 9); dòng "Ghi chú bài giảng · Bài tập" |
+| 7 | G06 | Tài liệu tham khảo | Sutton và Barto (2018) Ch. 1, §3.1–3.2, §16.1, §16.5–16.8; các bài báo của mục 5 và mạch 5; một dòng nối Bài 02 |
+
+- **Ghi chú:** `## Tóm tắt chương` (≈ 450 từ, GC-RL-3: năm đến tám gạch có công thức và số, câu hỏi ôn cuối chương); `## Bài tập củng cố` (≈ 750); `## Hướng dẫn đọc thêm và tài liệu tham khảo` (≈ 250).
+
+### Tổng số trang và thời gian
+
+| Mạch | Trang | Phút (dự kiến) |
+|---|---:|---:|
+| 1. Mở đầu | 7 | 8 |
+| 2. Tác tử, môi trường và tín hiệu học | 14 | 24 |
+| 3. Phần thưởng và lợi tức | 11 | 19 |
+| 4. Chính sách, hàm giá trị và mô hình | 15 | 27 |
+| 5. Ứng dụng của Học tăng cường | 5 | 9 |
+| 6. Giả thuyết phần thưởng và các phần của học phần | 11 | 21 |
+| 7. Tổng kết | 7 | 12 |
+| **Tổng** | **70** | **120** |
+
+### Danh sách SVG (`img/lec-01/`)
+
+Mọi hình có `role="img"`, `<title>`, `<desc>`, nhãn ≤ 5 âm tiết đặt trên phần tử, phần thay đổi được tô (NT25, NT30). Hình vẽ trước khi viết deck. Hình nhiều lớp dùng tệp `-base`/`-l1`/… Cỡ chữ đo theo NT-RL-15(f).
+
+| Tệp | Trang | Nội dung | Việc |
+|---|---|---|---|
+| `vong-tuong-tac-deck.svg` (+ lớp tô: tác tử, môi trường, phần thưởng, chính sách, giá trị, mô hình) | B01, B05, C01, D01, D05, D09, D13, G00 | sơ đồ neo mục 1.4 | vẽ mới, thay `agent-environment.svg` và `rl-components.svg` |
+| `noi-dung-deck.svg` | A05 | sáu khối đánh số 2–7 | vẽ mới |
+| `ban-co-p.svg`, `ban-co-q.svg` | A06, B08, D07 | bàn cờ $p$, $q$ | giữ |
+| `ban-co-p-phay.svg` | F03 | bàn cờ $p'$, ô 4 được tô | vẽ mới |
+| `robot-four-cells.svg` | B07, C08 | dãy bốn ô | giữ |
+| `learning-signals.svg` | B10 | ba khối tín hiệu học | sửa nhãn |
+| `delayed-reward.svg` | C01, C05 | dòng thời gian phần thưởng của hai ván | giữ, thêm ván thua |
+| `chinh-sach-long-nhau-deck.svg` | D04 | tập tất định nằm trong tập ngẫu nhiên; hai bảng $\pi(a\mid s)$ | vẽ mới |
+| `cay-mot-muc-q-deck.svg` | D05, D07 | cây một mức từ $q$: X6 → $1$, X9, O6 → $0$ | vẽ mới |
+| `mo-hinh-sai-deck.svg` | D12 | hai cột bốn giá trị: theo $\hat\sigma$ và theo $\sigma$ | vẽ mới |
+| `he-qua-cac-phan-deck.svg` | F08 | ba cột hệ quả → phần → bài | vẽ mới |
+| `cay-tro-choi-p.svg` | ghi chú §1.2 | cây hai mức | giữ |
+
+Các hình cũ của §5–§6 (bảng $V$, đường học, ε-tham lam) không dùng nữa. Chúng vẫn ở `img/lec-01/` cho tới G6, rồi bỏ nếu không trang nào dẫn.
+
+## 3. Bảng khái niệm (GC-RL-23; cả tám ở tầng đầy đủ, ngoại lệ của Bài 01)
+
+Chi tiết từng thành phần lấy từ `scratchpad/lec01/khung-khai-niem.md` mục 3, với ba sửa theo quyết định G1:
+- không có chiết khấu: mọi ví dụ $\gamma=0{,}9$ của robot thay bằng robot có chi phí $c=0{,}1$;
+- giá trị viết $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$, dùng chữ "kỳ vọng", không dùng "trung bình";
+- nhầm lẫn không có nguồn không đưa vào.
+
+Trang ghi theo mã ở mục 2.
+
+| Khái niệm | Tầng | Trang | Ví dụ (ví dụ thứ hai khác ở) | Phi ví dụ (thuộc tính vi phạm) | Quan hệ | Nguồn liên hệ thực tế |
+|---|---|---|---|---|---|---|
+| Tác tử | đầy đủ | B01–B04 | người chơi X, $\mathcal A(p)=\{1,4,6,9\}$; chương trình của robot (loại hành động) | người chơi O ("tác tử điều khiển được"); bánh xe, cảm biến của robot (như trên) | cùng môi trường tạo vòng tương tác; chứa chính sách, giá trị, mô hình | InstructGPT, tác tử là mô hình ngôn ngữ (Ouyang và cộng sự 2022, §3.5); ranh giới: Sutton và Barto §3.1, tr. 50 |
+| Môi trường (kèm trạng thái, quan sát) | đầy đủ | B05–B09 | bàn cờ, luật, O, quan sát đầy đủ; dãy bốn ô (tất định, quan sát một phần) | bảng giá trị X tự ghi ("ngoài tác tử") | trả $R_{t+1}$, $S_{t+1}$; mô hình là bản dự báo của nó | TD-Gammon: bàn cờ, xúc xắc, đối thủ (Sutton và Barto §16.1) |
+| Tín hiệu học | đầy đủ (3 trang) | B10–B12 | nhãn "ô 9"; $R_1=0$ cho cả nước 1 và nước 4 (dạng tín hiệu) | tập ván kiện tướng (thế cờ, nước đi) ("đánh giá hành động đã chọn") | phần thưởng là tín hiệu của Học tăng cường | AlphaGo: học có giám sát rồi tự chơi (Silver và cộng sự 2016); phản hồi đánh giá và chỉ dẫn: Sutton và Barto Ch. 2, tr. 25 |
+| Phần thưởng | đầy đủ | C01–C04 | $(R_1,R_2)=(0,1)$ của ván X 4, O 1, X 6; robot $-0{,}1$ / $+1$ (dấu) | "nước đúng là ô 9" ("một số thực"); tổng điểm cả ván ("mỗi chuyển một số") | đầu vào của lợi tức; giả thuyết phần thưởng phát biểu trên tổng của nó | DQN, thay đổi điểm số (Mnih và cộng sự 2015); quảng cáo, $1$ nếu bấm (Sutton và Barto §16.7, tr. 452) |
+| Lợi tức | đầy đủ | C05–C09 | ván thua $G_0=0$, ván thắng $G_0=1$; robot $c=0{,}1$, $G_0=0{,}7$ (phần thưởng khác $0$ ở nhiều bước) | $R_{t+1}$ đứng riêng; tổng phần thưởng trước $t$ ("các phần thưởng sau bước $t$") | tổng của phần thưởng; giá trị là kỳ vọng của nó | TD-Gammon: lợi tức của một ván là $1$ khi thắng (Sutton và Barto §16.1, tr. 422) |
+| Chính sách (ngẫu nhiên, tất định) | đầy đủ | D01–D04 | $\pi_u$, $\pi_w$ ở $q$; $\pi_d$ tất định (cách biểu diễn); bảng bốn hàng của robot | "đánh ô 5" ("hợp lệ"); $\tfrac12+\tfrac13$, $0{,}6+0{,}6$ ("tổng bằng 1"); "ô O định đánh" ("xác định từ trạng thái") | sinh dữ liệu cùng môi trường; giá trị định nghĩa cho từng chính sách | mạng chính sách của AlphaGo cho phân phối trên các nước (Silver và cộng sự 2016) |
+| Hàm giá trị | đầy đủ | D05–D08 | $v_{\pi_u}(q)=\tfrac12$, $v_{\pi_w}(q)=v_{\pi_d}(q)=1$; robot $0{,}7;\,0{,}8;\,0{,}9;\,1$ (môi trường) | "giá trị của $q$ là $\tfrac12$" không nêu chính sách ("gắn với một chính sách"); $R_1=0$ của nước 4 ("đo lợi tức") | kỳ vọng của lợi tức dưới chính sách; so sánh nước, so sánh chính sách | mạng giá trị của AlphaGo (Silver và cộng sự 2016); TD-Gammon ước lượng xác suất thắng (Sutton và Barto §16.1) |
+| Mô hình | đầy đủ | D09–D12 | luật + $\sigma$ (cho sẵn); robot trượt, $\hat p=0{,}9$ (học được) | hàm giá trị, chính sách ("dự báo phản hồi một bước") | bản xấp xỉ của môi trường trong tác tử; lập kế hoạch dùng nó để tính giá trị | AlphaGo dùng luật cờ vây cho tìm kiếm cây (Sutton và Barto §16.6); DQN phi mô hình (Mnih và cộng sự 2015) |
+
+**Tính chất cần có phép kiểm số** (vai số liệu đã kiểm, `so-lieu.md`):
+- lợi tức: hệ thức truy hồi trên robot $c=0{,}1$ và $c=0{,}2$;
+- chính sách: $0{,}6+0{,}6=1{,}2\ne1$; $\pi_d(a\mid s)=1$ đúng tại $a=\pi_d(s)$;
+- giá trị: với $(1,0,0)$, $v_\pi(s)=P(\text{X thắng})$ cho $\pi_u,\pi_w,\pi_d$ tại $p$, $q$;
+- mô hình: $\hat\sigma$ cho bốn giá trị $1$ và chọn ô 1, còn $\sigma$ cho $\tfrac23$ và $1$.
+
+**Vì sao cần cả hai dạng chính sách** (thay lý do "đối thủ khai thác được chính sách đoán trước", sai với Tic-tac-toe theo `so-lieu.md`, lưu ý 3):
+- thăm dò: muốn biết giá trị của một nước thì phải có lúc chọn nước đó;
+- mô tả hành vi không chắc chắn của người chơi khác: $\sigma$ của O là một chính sách ngẫu nhiên;
+- Tic-tac-toe luôn có một chính sách tất định tốt nhất: với $\sigma$ cố định, và cả khi O là đối thủ xấu nhất. Ví dụ chính sách ngẫu nhiên thật sự tốt hơn chỉ là oẳn tù tì, một dòng, không gán cho Tic-tac-toe.
+
+## 4. Ví dụ chung: Tic-tac-toe, ví dụ thứ hai: robot dãy bốn ô
+
+Quy ước (Định nghĩa 01.10):
+- ô 1–9 theo hàng;
+- X là tác tử, O thuộc môi trường;
+- bước $t$ đếm số nước X đã đi;
+- phần thưởng chỉ khác $0$ ở chuyển cuối, mã hóa (thắng, hòa, thua) $=(1,0,0)$;
+- $\sigma$: O chọn đều trên ô trống; $\hat\sigma$: O đánh ô trống số nhỏ nhất;
+- $L=5$.
+
+Thế cờ:
+- $p$: X ở 3, 5; O ở 2, 7, 8.
+- $q$: X ở 3, 4, 5; O ở 1, 2, 7, 8. Đây là $p$ sau X4, O1.
+- $p'$: X ở 3, 5; O ở 1, 2, 7. Thế cờ này chỉ dùng ở mạch 6.
+
+Chính sách của X:
+- $\pi_u$: chọn đều.
+- $\pi_w$: thắng ngay nếu được; nếu không, chọn đều.
+- $\pi_d$: thắng ngay; nếu không, chặn ô O sắp thắng; nếu không, ô trống số nhỏ nhất; phá hòa bằng ô nhỏ nhất. Đây là chính sách tất định.
+
+**Bảng số** (phân số đúng; `so-lieu.py`, mọi `assert` đạt):
+
+| Đối tượng | Số | Dùng ở |
+|---|---|---|
+| $\mathcal A(p)$, $\mathcal A(q)$ | $\{1,4,6,9\}$, $\{6,9\}$; ô 5 có quân X | A06, B01, D03 |
+| nước thắng ngay; ô O dọa | ở $p$: không có, O dọa ô 9; ở $q$: ô 6, O dọa ô 9; X9, O6 ở $q$ cho bàn đầy, hòa | A06, D07 |
+| dãy tương tác ván X 4, O 1, X 6 | $O_0=p$, $A_0=4$, $R_1=0$, $O_1=q$, $A_1=6$, $R_2=1$, $T=2$ | B08 |
+| ván thua X1, O9 | $T=1$, $R_1=0$, $G_0=G_1=0$; với $(1,0,-1)$: $R_1=-1$, $G_0=-1$ | C05, C07 |
+| ván thắng X4, O1, X6 | $(R_1,R_2)=(0,1)$; $G_0=G_1=1$, $G_2=0$ | C03, C07 |
+| robot $c=0$ (Ví dụ 01.2) | $O_0..O_3$: sạch, sạch, sạch, bẩn; $R=(0,0,0,1)$; ô 1, 2, 3 cùng "sạch", còn 3, 2, 1 lần "phải" | B07 |
+| robot $c=0{,}1$ (ô 1, rác ô 4, $L=4$) | $R=(-0{,}1;-0{,}1;-0{,}1;1)$; $G_4..G_0=0;\ 1;\ 0{,}9;\ 0{,}8;\ 0{,}7$; kiểm $3\cdot(-0{,}1)+1=0{,}7$ | C03, C08 |
+| robot $c=0{,}2$; $c$ làm $G_0=0$ | $G_3..G_0=1;\ 0{,}8;\ 0{,}6;\ 0{,}4$; $c=\tfrac13$ | câu hỏi tự kiểm tra §3 |
+| robot có ghế, $R=(0,-1,0,1)$ | $G_0..G_4=0;\ 0;\ 1;\ 1;\ 0$ | Bài tập 01.3 |
+| robot chọn đều phải/hút, $L=4$ | giá trị của trạng thái đầu $\tfrac1{16}$ | Bài tập 01.6 |
+| giá trị robot $c=0{,}1$, chính sách "phải tới ô 4 rồi hút" | ô 1–4: $0{,}7;\ 0{,}8;\ 0{,}9;\ 1$ (bằng $G_0..G_3$ của lượt tất định) | D07 |
+| chính sách ở $q$ | $\pi_u$: $\tfrac12,\tfrac12$; $\pi_w$: $1,0$; $\pi_d(q)=6$; $\pi_d(p)=9$ | D03, D04 |
+| giá trị ở $q$ | $v_{\pi_u}(q)=\tfrac12$; $v_{\pi_w}(q)=1$; $v_{\pi_d}(q)=1$ | D07 |
+| giá trị ở $p$ | $v_{\pi_u}(p)=\tfrac5{12}$; $v_{\pi_w}(p)=\tfrac23$; $v_{\pi_d}(p)=1$ (cây: X9 rồi mọi nước của O để lại một nước thắng; ba lượt, mỗi lượt xác suất $\tfrac13$, $G_0=1$) | ghi chú §4.2 |
+| kỳ vọng sau nước 1, 4, 6, 9 ở $p$ | tiếp theo $\pi_w$ hoặc $\pi_d$: $\tfrac23,\tfrac13,\tfrac23,1$; tiếp theo $\pi_u$: $\tfrac13,\tfrac16,\tfrac12,\tfrac23$; khi O thắng ngay nếu được: $0,0,0,1$ | A06 (diễn giả), D09 |
+| $\pi_d$ và $\pi_w$ khác nhau ở $p$ | chỉ ở nhánh X4, O6: (thắng, hòa, thua) $(\tfrac13,\tfrac13,\tfrac13)$ so với $(\tfrac13,\tfrac16,\tfrac12)$ | ghi chú §4.1 |
+| mô hình sai $\hat\sigma$ | nước trả lời O4, O1, O1, O1; bốn giá trị $1$; phá hòa chọn ô 1; thật: ô 1 $\tfrac23$, ô 9 $1$; $v_{\pi_w}(p)$ theo $\hat\sigma$ là $1$, thật $\tfrac23$; phá hòa bằng ô lớn nhất thì chọn ô 9 | D12, Bài tập 01.8 |
+| robot trượt (mô hình học được) | 9 trên 10 lần "phải" ở ô 2 tới ô 3: $\hat p=0{,}9$ | D11 |
+| đổi mã hóa ở $p'$, X tiếp theo $\pi_u$ | (thắng, hòa, thua) sau nước 4: $(\tfrac13,\tfrac23,0)$; 6: $(\tfrac12,0,\tfrac12)$; 8: $(0,\tfrac13,\tfrac23)$; 9: $(\tfrac16,\tfrac13,\tfrac12)$. $(1,0,0)$: $\tfrac13,\tfrac12,0,\tfrac16$, ưu tiên ô 6. $(1,0,-1)$: $\tfrac13,0,-\tfrac23,-\tfrac13$, ưu tiên ô 4 | F03, F04 |
+| đổi mã hóa ở $p'$, X tiếp theo $\pi_w$ | $(1,0,0)$: $\tfrac23,\tfrac23,0,\tfrac13$ (ô 4 bằng ô 6); $(1,0,-1)$: $\tfrac23,\tfrac13,-\tfrac23,-\tfrac16$ (ô 4 hơn ô 6) | ghi chú §6.2 |
+| đổi mã hóa ở $p$ (đối chứng) | dưới $\pi_u$: $(1,0,0)$ cho $\tfrac13,\tfrac16,\tfrac12,\tfrac23$; $(1,0,-1)$ cho $-\tfrac13,-\tfrac13,0,\tfrac23$; $(1,0,-2)$ cho $-1,-\tfrac56,-\tfrac12,\tfrac23$; $(1,\tfrac12,0)$ cho $\tfrac13,\tfrac13,\tfrac12,\tfrac56$; ô 9 luôn đứng đầu | Bài tập 01.9 |
+| cây trò chơi | cây đầy đủ từ $p$: 21 lá (10 thắng, 4 hòa, 7 thua); bàn trống: $255\,168$ ván, $5\,478$ thế cờ | ghi chú §1.2 |
+| thế cờ $u$ (X 3, 4, 9; O 1, 5, 7) | $\mathcal A(u)=\{2,6,8\}$; X6 thắng cột 3–6–9, $R_{t+1}=1$, lượt kết thúc | G03, Bài tập 01.10 |
+
+**Lưu ý của vai số liệu** (giữ khi viết):
+- Bốn xác suất $\tfrac23,\tfrac13,\tfrac23,1$ tính với X thắng ngay nếu được, không phải với $\pi_u$.
+- Ở $q$, O cũng dọa ô 9: X9 vừa chặn vừa dẫn tới hòa. Không viết "ô 9 không có tác dụng".
+- $\pi_d$ thua từ bàn trống khi O biết quy tắc (X1, O2, X3, O7, X4, O8, X5, O9). Cách sửa là một quy tắc tất định tốt hơn, không phải ngẫu nhiên hóa. Không đưa con số này lên trang.
+
+**Ký hiệu và màu** (NT32: một đại lượng một màu trong cả deck, không chỉ dựa vào màu):
+- `\tA`: phần thưởng $R$;
+- `\tB`: lợi tức $G$;
+- `\tC`: chính sách $\pi$;
+- `\tD`: giá trị $v_\pi$.
+
+Mô hình $\hat p$, $\sigma$ không có màu riêng.
+
+## 5. Giả thuyết phần thưởng, các hệ quả và bảy phần của học phần (mạch 6, ghi chú §6)
+
+Nguồn đã kiểm ở `scratchpad/lec01/phan-tich-nguon.md` mục 1, 3 và 4. Trang theo bản in.
+
+**Phát biểu** (Nhận xét 01.17; Sutton và Barto 2018, §3.2, tr. 53). Trích nguyên văn, giữ chữ "the" trước "maximization":
+
+> "That all of what we mean by goals and purposes can be well thought of as the maximization of the expected value of the cumulative sum of a received scalar signal (called reward)."
+
+Bản dịch đặt trên trang F01. Ba thuộc tính:
+- **một tín hiệu vô hướng** do môi trường gửi;
+- **tổng tích lũy** của tín hiệu đó;
+- **kỳ vọng** của tổng.
+
+Ghi chú thư mục của §3.2 (tr. 70) nêu phát biểu do Michael Littman gợi ý; dòng này chỉ ở ghi chú diễn giả và phần đọc thêm.
+
+**Áp dụng được:**
+- Bốn ví dụ của Sutton và Barto §3.2, tr. 53:
+  - robot học đi: mỗi bước, phần thưởng tỉ lệ quãng tiến về phía trước;
+  - thoát mê cung: $-1$ mỗi bước trước khi thoát;
+  - nhặt lon: $0$ hầu hết thời gian, $+1$ mỗi lon; có thể thêm phần thưởng âm khi va chạm;
+  - cờ đam hoặc cờ vua: $+1$ thắng, $-1$ thua, $0$ khi hòa và ở mọi thế chưa kết thúc.
+- Câu nối của sách: "If we want it to do something for us, we must provide rewards to it in such a way that in maximizing them the agent will also achieve our goals."
+- Tic-tac-toe $(1,0,0)$: kỳ vọng của lợi tức là xác suất thắng (`so-lieu.md`).
+- Ví dụ 01.12, ví dụ tính tay của mạch, do học phần dựng, không ghi nguồn §3.2: ở $p'$, đổi $(1,0,0)$ sang $(1,0,-1)$ thì nước ưu tiên đổi từ ô 6 sang ô 4 (mục 4).
+- Bốn ứng dụng của mạch 5.
+
+**Gặp khó hoặc không đúng** (F05–F07, ghi chú §6.3):
+
+| Trường hợp | Nội dung | Nguồn |
+|---|---|---|
+| nhiều mục tiêu | thứ tự từ điển không biểu diễn được bằng một giá trị vô hướng ("some forms of utility such as lexicographic ordering cannot be represented as a scalar value"); mở rộng vNM sang nhiều chiều phải bỏ tiên đề liên tục (Hausner 1953, theo Bowling và cộng sự) | Vamplew và cộng sự (2022), *Autonomous Agents and Multi-Agent Systems* 36, bài 41, arXiv tr. 4; Bowling và cộng sự (2023) §7.2, tr. 7 |
+| sở thích nhạy rủi ro | mục tiêu phạt phương sai vi phạm tiên đề thứ năm (bàng quan theo thời gian γ) | Bowling và cộng sự (2023) §7.2, tr. 8 |
+| ràng buộc an toàn | MDP có ràng buộc: chính sách tối ưu có thể cần ngẫu nhiên hóa, nhiều nhất $K$ lần với $K$ ràng buộc; ví dụ hai hành động vi phạm tiên đề độc lập và liên tục | Altman (1999), Định lý 3.8 (trang theo bản PDF của tác giả); Bowling và cộng sự (2023) Hình 2, tr. 8 |
+| nhiệm vụ không có phần thưởng Markov | với mỗi loại nhiệm vụ (tập hành vi chấp nhận được, thứ tự bộ phận trên hành vi, thứ tự bộ phận trên quỹ đạo), có cặp môi trường–nhiệm vụ không phần thưởng Markov nào thực hiện được; ví dụ "luôn đi cùng một hướng" | Abel và cộng sự (2021), NeurIPS, Định lý 4.1, tr. 6 |
+| phần thưởng đặt sai | cờ vua thưởng việc ăn quân thì tác tử có thể ăn quân mà thua ván; phần thưởng nói điều cần đạt, không nói cách đạt | Sutton và Barto §3.2, tr. 54 (Ví dụ 01.13) |
+| khai thác kẽ hở của phần thưởng | thuyền đua tìm một vũng nước, chạy vòng tròn đâm các mục tiêu xuất hiện lại thay vì đi hết đường đua; định nghĩa hình thức của "reward hacking" | Clark và Amodei (2016), blog OpenAI, câu trích chép lại từ trang gốc trước khi dùng; Skalse và cộng sự (2022), NeurIPS |
+
+Không gán nghịch lý Allais cho Bowling và cộng sự (bài báo không nhắc Allais). Hai dòng cuối là phần thưởng đặt sai; giả thuyết có thể vẫn đúng. Trang F07 nói rõ điều này.
+
+**Khi nào giả thuyết đúng** (phần đọc thêm, mức phát biểu). Bowling và cộng sự (2023), Định lý 4.1 (Markov Reward Theorem), tr. 5, và kết luận §8, tr. 8, dưới Giả thiết 1–4 của bài:
+- quan hệ sở thích trên phân phối của lịch sử thỏa năm tiên đề khi và chỉ khi tồn tại hàm phần thưởng Markov $r$ trên chuyển và hệ số chiết khấu phụ thuộc chuyển $\gamma(t)\in[0,1]$ biểu diễn được nó;
+- năm tiên đề gồm bốn tiên đề von Neumann–Morgenstern (đầy đủ, bắc cầu, độc lập, liên tục) và tiên đề "bàng quan theo thời gian γ" (Temporal γ-Indifference).
+
+Silver, Singh, Precup và Sutton (2021), "Reward is enough", *Artificial Intelligence* 299:103535, phát biểu một giả thuyết khác: trí tuệ và các năng lực của nó phục vụ việc làm lớn phần thưởng. Bài này chỉ có một dòng ở phần đọc thêm, phân biệt với giả thuyết của Sutton và Barto. Toàn văn chưa mở được, nên chỉ dùng câu được Bowling và cộng sự (tr. 1) trích.
+
+**Hệ quả và bảy phần** (Nhận xét 01.18; F08–F10, ghi chú §6.4). Mỗi hệ quả là một câu suy ra từ giả thuyết cùng các khái niệm của §2–§4. Bảng là nội dung của bài, không phải câu chỉ tới bài sau.
+
+| Hệ quả | Phần | Câu hỏi trung tâm của phần | Bài (tiêu đề theo `index.html`) |
+|---|---|---|---|
+| H1. Mục tiêu là kỳ vọng của tổng phần thưởng, nên tương tác, lợi tức trên lượt dài hay vô hạn và chính sách tốt nhất phải được định nghĩa chính xác | I. Mô hình hóa bài toán | Bài toán và lời giải tối ưu được định nghĩa thế nào? | 02 Giao diện tác tử–môi trường; 03 Phương trình Bellman |
+| H2. Biết mô hình thì tính được giá trị bằng phép tính, không cần thử | II. Lập kế hoạch khi biết mô hình | Biết mô hình thì tính chính sách tối ưu thế nào? | 04 Giải MDP bằng quy hoạch động |
+| H3. Phần thưởng đến trễ và chỉ đánh giá hành động đã chọn, nên phải học từ kinh nghiệm, gán công cho các hành động trước, và cân bằng thăm dò với khai thác (Định nghĩa 01.19: bài toán chọn lặp lại một bước là dạng đơn giản nhất của cân bằng này) | III. Học phi mô hình dạng bảng | Không biết mô hình thì học giá trị và chính sách từ kinh nghiệm thế nào? | 05 Dự đoán phi mô hình; 06 Điều khiển phi mô hình |
+| H4. Khi số trạng thái lớn, không lưu được một giá trị cho mỗi trạng thái | IV. Xấp xỉ hàm | Tổng quát hóa giá trị sang trạng thái chưa gặp thế nào? | 07 Xấp xỉ hàm; 08 Deep Q-Learning; phần DQN kép của 09 |
+| H5. Mục tiêu là một số, nên có thể tối ưu trực tiếp theo tham số của chính sách | V. Gradient chính sách | Đi theo gradient của lợi tức kỳ vọng thế nào cho ổn định? | phần gradient chính sách của 09; 10 TRPO và PPO |
+| H6. Mô hình có thể học từ dữ liệu rồi dùng để lập kế hoạch | VI. Lập kế hoạch dựa trên mô hình | Học mô hình và lập kế hoạch cùng lúc thế nào? | 11 Lập kế hoạch dựa trên mô hình |
+| H7. Các trường hợp gặp khó: nhiều tác tử, mỗi tác tử một phần thưởng; mục tiêu khó viết thành số | VII. Vượt khung một tác tử và một phần thưởng cho sẵn | Học thế nào khi có nhiều tác tử, hoặc khi phần thưởng phải học từ sở thích của con người? | 12 Nhập môn học tăng cường đa tác tử; 13 Học từ phản hồi con người |
+
+- `index.html` hiện liệt kê Bài 1–11. Deck 12 có tệp nhưng chưa có trên index; Bài 13 chưa có (`nhat-ky/trinh-tu-rl-plan-2026-12-23.md` mục 4). Bảng ghi tên bài, không hứa nội dung chi tiết của Bài 12–13.
+- Tiêu đề Bài 08, 09 theo VP-RL-11 ("DQN kép") đổi khi dựng lại các bài đó. Deck 01 dùng tiêu đề trên index tại thời điểm viết.
+- Dòng H3 không có nước ε-tham lam. Bài toán chọn lặp lại một bước chỉ có định nghĩa (bối cảnh), không có thuật toán (GC-RL-22).
+
+## 6. Kế hoạch độ dài ghi chú (GC-RL-4, GC30, GC-RL-21)
+
+Số đo bản hiện tại (`count_note_words.py`): raw 19 394, **prose 16 052**, gồm chính 14 110, đọc thêm 1 942, mã 577.
+
+Đích:
+- **phần chính ≈ 14 000 prose.** Vượt dải nhắm 9 500–13 000 nhưng trong trần 16 000. Lý do: tám khái niệm ở tầng đầy đủ (ngoại lệ GC-RL-23), cùng phần giả thuyết phần thưởng do tác giả thêm (GC-RL-22). Ghi lý do vào `review-log.md`.
+- **Đọc thêm ≈ 1 200** (≤ 4 000).
+- **Mã 0**, vì bài không có thuật toán.
+
+Mỗi tiểu mục giữ trong ngân sách + 10%.
+
+| Mục mới | Lấy từ mục cũ (prose cũ) | Từ đích | Việc |
+|---|---|---:|---|
+| Đoạn dẫn, Mục tiêu, Tiên quyết, Bảng ký hiệu | 87 + 145 + 226 + 235 | 750 | viết lại đoạn dẫn theo 1.1; tám mục tiêu; tiên quyết giữ (kỳ vọng, kỳ vọng có điều kiện, học có giám sát); bảng ký hiệu bỏ $\alpha$, $\varepsilon$, $V$, $\tilde s_a$; thêm $\pi_d$, $p'$, $\hat p$ |
+| §1 Bài toán quyết định tuần tự | §1 (1 499) | 900 | bỏ §1.3 Ứng dụng (sang §5); rút Nhận xét 01.1 |
+| §2 Tác tử, môi trường và tín hiệu học | §2 (1 994) | 2 700 | tách thành ba cụm đủ thành phần; thêm phi ví dụ, liên hệ thực tế, nhầm lẫn có nguồn; Ví dụ 01.3 mới (dãy tương tác) |
+| §3 Phần thưởng và lợi tức | §3.1, §3.2, §3.4 (≈ 1 450) | 2 100 | tách hai cụm; "hệ thức đệ quy" thành "hệ thức truy hồi"; §3.3 giả thuyết sang §6 |
+| §4 Chính sách, hàm giá trị và mô hình | §4 (3 118) | 3 300 | thêm chính sách tất định và $\pi_d$; giá trị định nghĩa trên trạng thái; bỏ Mệnh đề 01.14, 01.16, Định nghĩa 01.17, Ví dụ 01.7, 01.8 cũ; thêm ví dụ robot (giá trị, mô hình học được) |
+| §5 Ứng dụng của Học tăng cường | §1.3 cũ (≈ 250), Tình huống 01.1 cũ | 900 | năm khối `application` có nguồn đã kiểm |
+| §6 Giả thuyết phần thưởng và các phần của học phần | §3.3 cũ (≈ 150) | 2 400 | viết mới theo mục 5 |
+| Tình huống áp dụng và ứng dụng | 204 | 300 | Tình huống 01.6 (bay lượn) |
+| Tóm tắt chương | 371 | 450 | sáu gạch có công thức và số; câu hỏi ôn cuối chương |
+| Bài tập củng cố | 801 | 750 | 01.10–01.13 (mục 9) |
+| Hướng dẫn đọc thêm và tài liệu tham khảo | 229 | 300 | thêm các bài báo của mục 5 và mạch 5 |
+| **Phần chính** | **14 110** | **≈ 14 850** | trần 16 000 |
+| `## Đọc thêm: Khi nào giả thuyết phần thưởng đúng` | 1 942 (bỏ toàn bộ nội dung cũ) | 1 200 | định lý của Bowling và cộng sự ở mức phát biểu; "Reward is enough" một dòng; chính sách trên lịch sử khi quan sát một phần (≈ 200) |
+
+Ngân sách phần chính ≈ 14 850, trong trần 16 000 với dư 7%. Nếu bản viết vượt 15 500, cắt theo thứ tự: §5 (rút còn 700), §1.2 (bỏ hình cây, giữ bốn số), liên hệ thực tế của tác tử.
+
+**Cắt hẳn** (không chuyển sang Đọc thêm):
+- §5 cũ: Thuật toán 01.20, Ví dụ 01.10–01.11 cũ, mã `python fold`;
+- §6 cũ: Định nghĩa 01.21, Nhận xét 01.22, Thuật toán 01.23, Ví dụ 01.12–01.13 cũ;
+- trang hội tụ và bốn giả thiết;
+- Mệnh đề 01.14 và chứng minh; Mệnh đề 01.16, chứng minh dạng lịch sử;
+- Định nghĩa 01.17, Nhận xét 01.24, 01.25, Tình huống 01.2 cũ;
+- mục đọc thêm cũ. Nội dung các mục này đã có ở Bài 05 §3–§4 (TD(0), hội tụ), Bài 06 §1.2, §5 (ε-tham lam, GLIE, Robbins–Monro), Bài 03 (phương trình Bellman), Bài 02 §3 (trạng thái niềm tin).
+
+## 7. Bảng số hiệu cũ → mới
+
+### 7.1 Khối có số (một bộ đếm cho Định nghĩa, Mệnh đề, Nhận xét, Thuật toán)
+
+| Mới | Khối | Mục | Cũ | Ghi chú |
+|---|---|---|---|---|
+| Nhận xét 01.1 | Giới hạn của cây trò chơi khi chưa biết đối thủ | §1.2 | Nhận xét 01.1 | rút gọn |
+| Định nghĩa 01.2 | Tác tử, môi trường, vòng tương tác | §2.1–2.2 | Định nghĩa 01.2 | giữ số; một khối cho cả hai khái niệm, vì mỗi khái niệm định nghĩa qua khái niệm kia |
+| Định nghĩa 01.3 | Trạng thái, quan sát, lịch sử | §2.2 | Định nghĩa 01.3 | giữ số và câu "biết $S_t$, $A_t$ thì xác định được phân phối của $R_{t+1}$, $S_{t+1}$…" (Bài 02 dòng 267–293 dùng) |
+| Nhận xét 01.4 | Trạng thái khác quan sát | §2.2 | Nhận xét 01.4 | giữ |
+| Định nghĩa 01.5 | Ba dạng tín hiệu học | §2.3 | Định nghĩa 01.5 | giữ |
+| Nhận xét 01.6 | Bốn khác biệt của Học tăng cường | §2.3 | Nhận xét 01.6 | giữ |
+| Định nghĩa 01.7 | Phần thưởng, lượt, thời điểm kết thúc | §3.1 | Định nghĩa 01.7 | giữ |
+| Định nghĩa 01.8 | Lợi tức | §3.2 | Định nghĩa 01.8 | giữ |
+| Mệnh đề 01.9 | Hệ thức truy hồi của lợi tức | §3.2 | Mệnh đề 01.9 | giữ số, đổi tên |
+| Định nghĩa 01.10 | Bài toán Tic-tac-toe | §3.3 | Định nghĩa 01.11 | đổi số |
+| Định nghĩa 01.11 | Chính sách | §4.1 | Định nghĩa 01.12 | đổi số; trên trạng thái |
+| Định nghĩa 01.12 | Chính sách tất định | §4.1 | một câu của Định nghĩa 01.12 cũ | mới |
+| Định nghĩa 01.13 | Hàm giá trị | §4.2 | Định nghĩa 01.13 | giữ số; trên trạng thái, $\mathbb E_\pi[G_t\mid S_t=s]$ |
+| Nhận xét 01.14 | Giá trị khác phần thưởng và khác lợi tức của một lượt | §4.2 | Nhận xét 01.15 | đổi số |
+| Định nghĩa 01.15 | Mô hình, lập kế hoạch, có mô hình và phi mô hình | §4.3 | Định nghĩa 01.18 | đổi số |
+| Nhận xét 01.16 | Vai trò của mô hình | §4.3 | Nhận xét 01.19 | đổi số; bỏ gạch "phân tích một bước cần mô hình" |
+| Nhận xét 01.17 | Giả thuyết phần thưởng | §6.1 | Nhận xét 01.10 | đổi số, viết lại |
+| Nhận xét 01.18 | Các hệ quả của giả thuyết phần thưởng | §6.4 | — | mới |
+| Định nghĩa 01.19 | Bài toán chọn lặp lại một bước | §6.4 | Định nghĩa 01.26 | đổi số; không có thuật toán |
+| — | Mệnh đề 01.14, 01.16; Định nghĩa 01.17, 01.21; Nhận xét 01.22, 01.24, 01.25; Thuật toán 01.20, 01.23 | — | cũ | bỏ |
+
+**Ví dụ** (bộ đếm riêng): 01.1 thế cờ $p$ và bốn nước (cũ 01.1); 01.2 robot dọn dãy bốn ô (cũ 01.2, giữ số vì Bài 02 dẫn hai lần); 01.3 dãy tương tác của ván X 4, O 1, X 6 (mới); 01.4 phần thưởng và lợi tức của hai ván từ $p$ (cũ 01.3); 01.5 lợi tức ngược khi có chi phí (cũ 01.4); 01.6 ba chính sách ở $q$ (cũ 01.5, thêm $\pi_d$); 01.7 giá trị của $q$ dưới ba chính sách (cũ 01.6); 01.8 giá trị của robot có chi phí (mới); 01.9 mô hình đúng: kỳ vọng sau bốn nước ở $p$ (cũ 01.7, rút còn bốn số); 01.10 mô hình sai của đối thủ (cũ 01.9); 01.11 mô hình học được của robot trượt (mới); 01.12 đổi mã hóa kết quả ở $p'$ (thay cũ 01.8); 01.13 cờ vua thưởng việc ăn quân (mới, Sutton và Barto §3.2). Ví dụ 01.10–01.15 cũ bỏ.
+
+**Tình huống:** 01.1 TD-Gammon (cũ 01.1, viết lại); 01.2 AlphaGo; 01.3 DQN trên Atari; 01.4 quảng cáo cá nhân hóa; 01.5 InstructGPT; 01.6 bay lượn theo cột khí nóng (mục cố định). Tình huống 01.2 cũ bỏ.
+
+**Bài tập:** mục 9.
+
+**Công thức đánh số:** (3.1) $G_t=\sum_{k=t+1}^{T}R_k$; (3.2) $G_t=R_{t+1}+G_{t+1}$, $G_T=0$; (4.1) $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$. Bỏ (4.1)–(5.x) cũ.
+
+### 7.2 Dẫn chiếu 01.k ở Bài 02–13 (44 dẫn chiếu; sửa ở G6)
+
+Quét lại: `grep` mọi `01.k` trong `materials/lec-02..12/*.md` và `lecture-02..12-*.html`. Mười sáu số `01.xxxxxx` trong notebook Bài 09 là số thực, không phải dẫn chiếu. Kết quả: 37 dẫn chiếu ở ghi chú 02, 1 ở `exercises.md` 02, 4 ở ghi chú 11, 2 ở deck 11; deck 02 không có. Ngoài ra có 6 câu "Bài 01" không số ở ghi chú 02 và 8 câu ở ghi chú diễn giả deck 02; ghi chú 04 dòng 81 "Nhắc lại Bài 01: lập kế hoạch…" vẫn đúng.
+
+| Số cũ | Tệp: dòng | Lần | Số mới | Việc ở G6 |
+|---|---|---:|---|---|
+| Định nghĩa 01.2 | ghi chú 02: 27 | 1 | 01.2 | giữ |
+| Định nghĩa 01.3 | ghi chú 02: 28, 267, 270, 285, 293, 396 | 6 | 01.3 | giữ |
+| Ví dụ 01.2 | ghi chú 02: 218, 263 | 2 | Ví dụ 01.2 | giữ |
+| Định nghĩa 01.7 | ghi chú 02: 29, 153, 198 | 3 | 01.7 | giữ |
+| Định nghĩa 01.8 | ghi chú 02: 29, 70, 124, 437 | 4 | 01.8 | giữ |
+| Mệnh đề 01.9 | ghi chú 02: 29, 38, 471 | 3 | 01.9 | giữ số; dòng 29 đổi "hệ thức" theo tên mới nếu có chép tên |
+| Định nghĩa 01.13 | ghi chú 02: 31, 70 | 2 | 01.13 | giữ số; dòng 31 viết lại: giá trị định nghĩa trên trạng thái, không trên lịch sử |
+| Nhận xét 01.10 | ghi chú 02: 30, 715; `exercises.md` 02: 597 | 3 | 01.17 | đổi số |
+| Định nghĩa 01.11 | ghi chú 02: 30, 85 | 2 | 01.10 | đổi số |
+| Định nghĩa 01.12 | ghi chú 02: 31, 526, 536 | 3 | 01.11, 01.12 | đổi số; dòng 526, 536 viết lại theo quyết định G1 (dưới đây) |
+| Định nghĩa 01.18 | ghi chú 02: 32, 386; ghi chú 11: 20, 489; deck 11: 77 | 5 | 01.15 | đổi số |
+| Định nghĩa 01.26 | ghi chú 11: 20, 771; deck 11: 454 | 3 | 01.19 | đổi số |
+| Mệnh đề 01.14 | ghi chú 02: 31 (hai lần), 70, 580 | 4 | — | **mất**; viết lại theo Định nghĩa 01.13 mới |
+| Mệnh đề 01.16 | ghi chú 02: 31 (hai lần), 653 | 3 | — | **mất**; dòng 31 bỏ vế phân tích một bước; dòng 653 bỏ câu so sánh với Bài 01 |
+| **Tổng** | | **44** | | 21 giữ, 16 đổi số, 7 mất |
+
+**Bài 02 nhắc lại định nghĩa chính sách của Bài 01, không định nghĩa lại** (bổ sung của tác giả 2026-12-26; quyết định G1):
+- Định nghĩa 02.12 hiện trùng Định nghĩa 01.11–01.12 mới, cùng $\pi(a\mid s)$ và cùng ràng buộc phân phối. Định nghĩa 02.12 đổi thành "Nhận xét 02.12 (Chính sách trên MDP)", giữ số để không đổi dây chuyền 02.k. Khối mới mở bằng "Nhắc lại: Định nghĩa 01.11, 01.12" và giữ bảng ba chính sách tất định của xe đua làm ví dụ trên MDP.
+- Nhận xét 02.13 trùng chính sách tất định $\pi:\mathcal S\to\mathcal A$. Khối này rút còn ý "chính sách cố định trong suốt một phép đánh giá; một thuật toán học thay chính sách theo dữ liệu".
+- Phần tiên quyết của Bài 02 (dòng 27–32) viết lại theo số mới. Dòng 31 không còn "phân tích một bước" và "giá trị theo lịch sử".
+- Dòng 70 ("Mệnh đề 01.14 cho phép ghi giá trị theo thế cờ"), 580 ("Mệnh đề 01.14 là trường hợp riêng…") và 653 ("Mệnh đề 01.16(a)") viết lại.
+- Đây là sửa nội dung một ghi chú đã công bố. Ghi thành một lượt sửa nhỏ trong `planning/lec-02/review-log.md`, kèm kiểm trên viewer.
+
+**Trong Bài 01:**
+- liên kết `#/N/1` và dòng "Trùng trang chiếu" của `exercises.md` sửa theo deck mới (NT-RL-15(g));
+- bỏ toàn bộ `data-slide-id` cũ;
+- mã `note-topic-id` cũ không trang nào ngoài Bài 01 dẫn, nên đánh lại (mục 10).
+
+## 8. Bảng thuật ngữ Việt–Anh (VP-RL-11: tiếng Việt trước, tiếng Anh trong ngoặc ở lần đầu)
+
+| Tiếng Việt | Tiếng Anh | Lần đầu | Ghi chú |
+|---|---|---|---|
+| Học tăng cường | reinforcement learning | đoạn dẫn | |
+| bài toán quyết định tuần tự | sequential decision problem | §1 | |
+| nước đi; cây trò chơi | move; game tree | §1.1, §1.2 | |
+| tác tử | agent | Định nghĩa 01.2 | |
+| môi trường | environment | Định nghĩa 01.2 | |
+| vòng tương tác | agent–environment interaction loop | Định nghĩa 01.2 | |
+| hành động; tập hành động hợp lệ | action; set of admissible actions | Định nghĩa 01.2, 01.3 | |
+| luật của môi trường | environment dynamics | Định nghĩa 01.3 | Bài 02 gọi là hàm động lực |
+| trạng thái; quan sát; lịch sử | state; observation; history | Định nghĩa 01.3 | |
+| quan sát đầy đủ | fully observable | Định nghĩa 01.3 | |
+| tín hiệu học | learning signal | §2.3 | |
+| học có giám sát; nhãn | supervised learning; label | Định nghĩa 01.5 | |
+| học không giám sát | unsupervised learning | Định nghĩa 01.5 | |
+| phản hồi đánh giá; phản hồi chỉ dẫn | evaluative feedback; instructive feedback | §2.3 | Sutton và Barto Ch. 2 |
+| thử và sai | trial-and-error | §2.3 | |
+| phần thưởng; phần thưởng trễ | reward; delayed reward | Định nghĩa 01.7, §3.1 | |
+| chuyển | transition | Định nghĩa 01.7 | |
+| lượt; thời điểm kết thúc; trạng thái kết thúc | episode; terminal time; terminal state | Định nghĩa 01.7 | |
+| cắt lượt | truncation | Định nghĩa 01.7 | |
+| lợi tức | return | Định nghĩa 01.8 | |
+| hệ thức truy hồi | recursive relation | Mệnh đề 01.9 | như Bài 02; không dùng "hệ thức đệ quy" |
+| thế cờ sau nước đi | afterstate | Định nghĩa 01.10 | chỉ trong luật một bước |
+| chính sách | policy | Định nghĩa 01.11 | |
+| chính sách ngẫu nhiên; chính sách tất định | stochastic policy; deterministic policy | Định nghĩa 01.11, 01.12 | |
+| giá trị; hàm giá trị | value; value function | Định nghĩa 01.13 | |
+| mô hình (của môi trường) | model | Định nghĩa 01.15 | |
+| lập kế hoạch | planning | Định nghĩa 01.15 | |
+| phương pháp có mô hình; phi mô hình | model-based; model-free | Định nghĩa 01.15 | |
+| mô hình phân phối; mô hình mẫu | distribution model; sample model | §4.3, một dòng | Sutton và Barto §8.1 |
+| giả thuyết phần thưởng | reward hypothesis | Nhận xét 01.17 | |
+| tín hiệu vô hướng | scalar signal | Nhận xét 01.17 | |
+| nhiều mục tiêu; thứ tự từ điển | multi-objective; lexicographic ordering | §6.3 | |
+| MDP có ràng buộc | constrained MDP | §6.3 | "MDP" giữ (VP-RL-11); viết đủ "quá trình quyết định Markov (Markov decision process, MDP)" ở lần đầu |
+| khai thác kẽ hở của phần thưởng | reward hacking | §6.3 | |
+| thăm dò; khai thác | exploration; exploitation | §6.4 | |
+| gán công | credit assignment | §6.4 | |
+| bài toán chọn lặp lại một bước | multi-armed bandit | Định nghĩa 01.19 | khớp Bài 11 |
+| xấp xỉ hàm | function approximation | §6.4 | |
+| gradient chính sách | policy gradient | §6.4 | |
+| tự chơi | self-play | §5 | |
+| mạng nơ-ron | neural network | §5 | |
+| mô hình ngôn ngữ; mô hình phần thưởng | language model; reward model | §5 | |
+| tìm kiếm cây Monte Carlo | Monte Carlo tree search, MCTS | §4.3 | giữ "Monte Carlo", "MCTS" (VP-RL-11) |
+| tinh chỉnh có giám sát | supervised fine-tuning | §5 | |
+
+Tên riêng giữ nguyên: TD-Gammon, AlphaGo, DQN, InstructGPT, Atari, KL (phạt Kullback–Leibler, viết đủ ở lần đầu).
+
+## 9. Bài tập
+
+Một bộ đếm Bài tập chung cho ghi chú và `exercises.md` (CLAUDE.md của học phần). Bài tự soạn chỉ ở ghi chú (BT-RL-1). `exercises.md` chỉ lấy bài của giáo trình. Sutton và Barto 3.1–3.3 để ở Bài 02 (Bài tập 02.18–02.20; quyết định G1).
+
+**Ghi chú, bài tập cuối mục** (có gợi ý, lời giải):
+
+| Số | Bài | Mục | Mục tiêu | Nguồn số |
+|---|---|---|---|---|
+| 01.1 | Trạng thái và quan sát của robot bắt đầu ở ô 3 | §2.2 | M1 | cũ 01.1, giữ |
+| 01.2 | Nhận dạng tín hiệu học | §2.3 | M2 | cũ 01.2, giữ |
+| 01.3 | Lợi tức trên dãy bốn ô có ghế | §3.2 | M3 | cũ 01.3; $G_0..G_4=0;\,0;\,1;\,1;\,0$ |
+| 01.4 | Lợi tức tích lũy và số phép cộng | §3.2 | M3 | cũ 01.4; $\tfrac{T(T-1)}2$ so với $T-1$ |
+| 01.5 | Chính sách tất định và ngẫu nhiên ở $q$: kiểm ba bảng (tất định, ngẫu nhiên hợp lệ, không phải phân phối); viết $\pi_d$ ở $p$ và $q$ dưới dạng phân phối | §4.1 | M4 | mới; `so-lieu.md` nhóm 2 |
+| 01.6 | Giá trị của robot dưới chính sách chọn đều phải/hút | §4.2 | M5 | cũ 01.5; $\tfrac1{16}$ |
+| 01.7 | X biết luật nhưng không biết $\sigma$: X có mô hình không; ước lượng $\hat p$ của robot trượt từ số lần đếm | §4.3 | M5 | mới |
+| 01.8 | Đổi quy tắc phá hòa của Ví dụ 01.10 sang ô lớn nhất: nước được chọn; vì sao kết luận "chọn ô 1" dựa vào quy tắc phá hòa | §4.3 | M5 | mới; `so-lieu.md` nhóm 6 |
+| 01.9 | Mã hóa $(1,0,-2)$ và $(1,\tfrac12,0)$ ở $p$ dưới $\pi_u$: kỳ vọng của bốn nước, nước ưu tiên | §6.2 | M7 | mới; `so-lieu.md` nhóm 4 |
+
+**Ghi chú, Bài tập củng cố** (ba mức):
+
+| Số | Mức | Bài | Mục tiêu | Ghi chú |
+|---|---|---|---|---|
+| 01.10 | nhận biết | Thế cờ $u$: tác tử, môi trường, $\mathcal A(u)$, phần thưởng và giá trị sau X6 | M1, M3, M5 | cũ 01.7, viết lại theo Định nghĩa 01.13 mới; bài tổng hợp có lời giải trên trang G03 |
+| 01.11 | tính toán | Lợi tức theo hai góc nhìn trong Tic-tac-toe | M3 | cũ 01.11, giữ |
+| 01.12 | vận dụng | Học chơi trò chơi Atari từ ảnh màn hình | M1, M6 | cũ 01.12. Câu (a) đổi phần thưởng theo `phan-tich-nguon.md`: cắt khi huấn luyện. Câu (c) bỏ vế "vì sao cần thăm dò" hoặc trả lời ở mức trực quan, không có ε-tham lam. Số "bốn khung $84\times84$, tối đa 18 hành động" kiểm ở Mnih và cộng sự (2015), Methods, ở G2 |
+| 01.13 | vận dụng | Ba thành phần trong AlphaGo | M5, M6 | cũ 01.10; dẫn số mới (01.11, 01.13, 01.15) |
+
+**`exercises.md`** (Sutton và Barto 2018, §1.5; đề nguyên văn ở `phan-tich-nguon.md` mục 2):
+
+| Số | Bài giáo trình | Trang in | Mức | Mục tiêu | Cách dùng ở mức bối cảnh |
+|---|---|---|---|---|---|
+| 01.14 | 1.1 Tự chơi | 12 | vận dụng | M1 | đối thủ cũng học thì môi trường của X đổi theo thời gian; giữ chữ "random opponent" của đề |
+| 01.15 | 1.2 Đối xứng | 12 | vận dụng | M5 | trạng thái tương đương do đối xứng; câu "giá trị có nhất thiết bằng nhau" trả lời bằng giá trị phụ thuộc chính sách của đối thủ |
+| 01.16 | 1.3 Chơi luôn tham lam | 12–13 | nhận biết | M4 | trả lời bằng nhu cầu thăm dò ở mức trực quan; không có ε-tham lam |
+| 01.17 | 1.5 Các cải tiến khác | 13 | vận dụng | M8 | nối với các phần của học phần |
+
+- Đề các bài 1.1–1.5 nói về "the reinforcement learning player" của §1.5, tức người chơi lưu một bảng ước lượng xác suất thắng và sửa bảng từ các ván đã chơi. Phần "Hướng dẫn và ký hiệu" của `exercises.md` tả người chơi này bằng một đoạn lời, không có công thức cập nhật (GC-RL-22). Lời giải chỉ dùng khái niệm của Bài 01.
+- Bài 1.4 (học từ nước thăm dò), 2.1 và 2.2 (ε-tham lam) không dùng ở Bài 01. Đề xuất đưa vào `exercises.md` Bài 06 khi dựng lại bài đó; Bài 06 chưa dùng ba bài này (đã `grep`).
+- Trang "Bài tập về nhà" (G05): bảng `Mục | Bài tập`, mỗi bài đặt ở mạch cấp kiến thức cuối cùng nó cần: mạch 2: 01.14; mạch 4: 01.15, 01.16; mạch 6: 01.17.
+
+## 10. Phân loại chủ đề (`note-topic-id`, bốn nhóm; chỉ ở đây, không thành mục của ghi chú)
+
+Tám khái niệm ở tầng đầy đủ là `cốt lõi` (ngoại lệ GC-RL-23 cho Bài 01, vượt giới hạn hai đến bốn khái niệm của GC18). Mã cũ `lec-01-topic-01` … `-12` không trang nào ngoài Bài 01 dẫn (`grep -rln "lec-01-topic" 2627-1`), nên đánh lại theo thứ tự mới.
 
 | `note-topic-id` | Chủ đề | Nhóm | Mục ghi chú | Mạch |
 |---|---|---|---|---|
-| `lec-01-topic-01` | Bài toán quyết định tuần tự, cây trò chơi, ứng dụng | `cốt lõi` | §1 | 1 |
-| `lec-01-topic-08` | Giới hạn của mô hình cố định | `bổ sung` | §1.2 | 1 |
-| `lec-01-topic-02` | Tác tử, môi trường, tín hiệu học | `cốt lõi` | §2 | 2 |
-| `lec-01-topic-03` | Phần thưởng và lợi tức | `cốt lõi` | §3.1–3.2 | 3 |
-| `lec-01-topic-10` | Giả thuyết phần thưởng | `bổ sung` | §3.3 | 3 |
-| `lec-01-topic-06` | Bài toán Tic-tac-toe | `cầu nối` | §3.4 | 3 |
-| `lec-01-topic-04` | Chính sách, hàm giá trị, phân tích một bước, mô hình | `cốt lõi` | §4 | 4 |
-| `lec-01-topic-07` | Giá trị trên thế cờ (rút gọn lịch sử) | `cầu nối` | §4.2 (chứng minh ở Đọc thêm) | 4 |
-| `lec-01-topic-12` | Cập nhật giá trị bằng sai phân thời gian | `cốt lõi` | §5 | 5 |
-| `lec-01-topic-05` | Thăm dò, khai thác, nước ε-tham lam | `cốt lõi` | §6 | 6 |
-| `lec-01-topic-11` | Đọc thêm: giá trị trên lịch sử, đánh giá chính sách, bài toán chọn lặp lại một bước, tác tử nhiều nhiệm vụ | `đọc thêm` | `## Đọc thêm: …` | — |
+| `lec-01-topic-01` | Bài toán quyết định tuần tự, thế cờ $p$ | cầu nối | §1.1 | 1 |
+| `lec-01-topic-02` | Cây trò chơi cần biết cách chơi của đối thủ | bổ sung | §1.2 | 1 |
+| `lec-01-topic-03` | Tác tử và ranh giới tác tử–môi trường | cốt lõi | §2.1 | 2 |
+| `lec-01-topic-04` | Môi trường, trạng thái, quan sát, vòng tương tác | cốt lõi | §2.2 | 2 |
+| `lec-01-topic-05` | Tín hiệu học: nhãn, dữ liệu không nhãn, phần thưởng | cốt lõi | §2.3 | 2 |
+| `lec-01-topic-06` | Phần thưởng, lượt, phần thưởng trễ | cốt lõi | §3.1 | 3 |
+| `lec-01-topic-07` | Lợi tức và hệ thức truy hồi | cốt lõi | §3.2 | 3 |
+| `lec-01-topic-08` | Bài toán Tic-tac-toe | cầu nối | §3.3 | 3 |
+| `lec-01-topic-09` | Chính sách ngẫu nhiên và chính sách tất định | cốt lõi | §4.1 | 4 |
+| `lec-01-topic-10` | Hàm giá trị | cốt lõi | §4.2 | 4 |
+| `lec-01-topic-11` | Mô hình và lập kế hoạch | cốt lõi | §4.3 | 4 |
+| `lec-01-topic-12` | Ứng dụng: TD-Gammon, AlphaGo, DQN, quảng cáo, InstructGPT | bổ sung | §5 | 5 |
+| `lec-01-topic-13` | Giả thuyết phần thưởng: áp dụng được và gặp khó | cốt lõi | §6.1–6.3 | 6 |
+| `lec-01-topic-14` | Các hệ quả và bảy phần của học phần | cầu nối | §6.4 | 6 |
+| `lec-01-topic-15` | Bay lượn theo cột khí nóng: chọn phần thưởng | bổ sung | Tình huống | 6 |
+| `lec-01-topic-16` | Khi nào giả thuyết phần thưởng đúng; chính sách trên lịch sử | đọc thêm | `## Đọc thêm: …` | — |
 
-### Hình SVG (người vẽ hình, NT25, NT30, TB10, NT-RL-15(f))
+## 11. Rủi ro và quyết định (điều phối viên chốt từng dòng "KN:")
 
-Vẽ mới: sơ đồ neo bốn khối (dùng ở "Nội dung", trang tiêu đề mạch, "Tổng kết"); bàn cờ $p$ có số ô trống; cây trò chơi từ $p$ (bốn nhánh của X, ba nhánh của O, lá ghi kết quả); bốn thế cờ sau nước đi kèm $V$; sơ đồ cập nhật theo Hình 1.1 (mũi tên ngược từ thế cờ sau về thế cờ trước, nước thăm dò đứt nét, không mũi tên); bảng $V$ sau từng ván (có thể là bảng HTML). Vẽ lại: `chapter-map.svg`, `agent-environment.svg` (X ↔ bàn cờ và O), `delayed-reward.svg` (ván cờ), `tictactoe-board.svg`, `tictactoe-four-moves.svg` (cho $p$). Giữ: `robot-four-cells.svg` (ghi chú), `learning-signals.svg`, `rl-components.svg`, `explore-exploit.svg` (tùy). Bỏ: `control-learning.svg`. Không ảnh raster; ảnh của deck nguồn (tr. 10–14) không dùng.
-
-## 3. Ví dụ chung của bài (TB25, TB14, TB24, TB29)
-
-**Lựa chọn:** một đối tượng là ván Tic-tac-toe từ thế cờ $p$, với một cách tham số hóa: O chọn đều trên ô trống ($\sigma$ đều), phần thưởng của X là $1$ khi X thắng và $0$ khi hòa hoặc thua (Sutton và Barto §1.5 tr. in 8–9: "draws and losses to be equally bad"), không chiết khấu, giá trị là xác suất thắng; bảng ước lượng khởi tạo $0{,}5$, bước học $\alpha=0{,}5$, $\varepsilon=0{,}2$, phá hòa bằng ô số nhỏ nhất.
-
-**Lý do chọn Tic-tac-toe thay robot dọn dãy bốn ô làm ví dụ chung:**
-
-- là ví dụ của deck nguồn (tr. 28–30) và của Sutton và Barto §1.5, nơi có đúng thuật toán chính của bài và Bài tập 1.1–1.4;
-- có đối thủ ngẫu nhiên chưa biết, nên cho thấy vì sao phải học thay vì tính trước (bước 2), điều robot với luật tất định không cho thấy (báo cáo nguồn, phương án C);
-- ván từ $p$ đủ ngắn để liệt kê mọi diễn biến (tối đa hai nước của X), nên mọi giá trị thật tính được bằng tay và so được với bảng học được;
-- cùng một thế cờ phục vụ mọi mạch: tương tác (mạch 2), lợi tức (mạch 3), chính sách, giá trị, phân tích một bước, mô hình (mạch 4), cập nhật (mạch 5), bẫy tham lam và ε-tham lam (mạch 6).
-
-Robot dọn dãy bốn ô giữ trong ghi chú cho hai ý Tic-tac-toe không có: quan sát khác trạng thái (Ví dụ 01.2, Nhận xét 01.4, Bài tập 01.1, Tình huống 01.2, Bài 02 dẫn tới) và lợi tức thay đổi theo bước khi có chi phí di chuyển (Ví dụ 01.4, Bài tập 01.3). Trên deck, robot chỉ còn một dòng kết quả ở hai trang (TB25). Không dùng phương án bốc que của báo cáo nguồn (ví dụ tự dựng thứ ba, không có trong nguồn).
-
-**Bàn cờ** (ô đánh số 1–9 theo hàng, từ trái sang phải, từ trên xuống):
-
-```
-p:  . O X        q:  O O X
-    . X .            X X .
-    O O .            O O .
-```
-
-$p$: X ở 3, 5; O ở 2, 7, 8; trống 1, 4, 6, 9; đến phiên X; O đi trước. $q$ là thế cờ sau X 4, O 1. Ký hiệu thế cờ sau nước đi: $\tilde s_a$ là thế cờ ngay sau khi X đánh ô $a$ từ $p$ (đến phiên O).
-
-**Các con số vai số liệu phải tính** (script `scratchpad/lec01/so-lieu.py`, phân số đúng bằng `fractions.Fraction`, số thập phân in kèm dấu phẩy cho bản chữ; mỗi mục một hàm và một `assert`):
-
-1. Thế cờ $p$: kiểm hợp lệ (O đi trước, chưa ai thắng), tập nước hợp lệ $\{1,4,6,9\}$, X không có nước thắng ngay, O dọa đường 7–8–9 ở ô 9. Với mỗi nước $a$: các đường X dọa sau nước đó (ô 1: 1–5–9; ô 4: 4–5–6; ô 6: 3–6–9 và 4–5–6; ô 9: 1–5–9 và 3–6–9).
-2. Cây trò chơi từ $p$: số dãy nước tới kết thúc và số lá theo kết quả (X thắng, hòa, O thắng); ý cho trang "Cây trò chơi".
-3. Từ bàn trống, X đi trước: số ván $255\,168$ và số thế cờ đạt được $5\,478$ (đã thử); $3^9=19\,683$; nếu O đi trước, tính lại hai số tương ứng và ghi rõ quy ước đếm.
-4. Xác suất thắng của bốn thế cờ sau nước đi $\tilde s_1,\tilde s_4,\tilde s_6,\tilde s_9$ dưới ba chính sách tiếp tục của X: chọn đều $\pi_u$ ($\tfrac13,\tfrac16,\tfrac12,\tfrac23$), thắng ngay nếu được $\pi_w$ ($\tfrac23,\tfrac13,\tfrac23,1$), tối ưu (trùng $\pi_w$ ở đây; đã thử). $v_{\pi_u}(p)=\tfrac5{12}$, $v_{\pi_w}(p)=\tfrac23$, giá trị tối ưu của $p$ là $1$ (đã thử). Bảng đầy đủ bốn nước × ba nước trả lời của O × kết quả (cho Ví dụ 01.8, như bảng chín dòng của Ví dụ 01.10 cũ), kèm xác suất X thắng, hòa, O thắng.
-5. Thế cờ $q$: dưới $\pi_u$ giá trị $\tfrac12$ (X 6 thắng; X 9 rồi O 6, bàn đầy, hòa), dưới $\pi_w$ giá trị $1$; xác suất chọn ô 6 là $\tfrac12$ và $1$ (Ví dụ 01.6, 01.7).
-6. Hai ván của mạch 3: ván thua X 1, O 9 ($T=1$, $R_1=0$, $G_0=0$, $G_1=0$); ván thắng X 4, O 1, X 6 ($T=2$, $(R_1,R_2)=(0,1)$, $G_0=1$, $G_1=1$, $G_2=0$); lịch sử $H_1=(p,4,0,q)$ của ván thắng. Kiểm $G_t=R_{t+1}+G_{t+1}$ trên cả hai.
-7. Hai cách mã hóa (Ví dụ 01.5): giá trị bốn nước dưới $\pi_u$ và $\pi_w$ với phần thưởng $(1,0,0)$ và $(1,0,-1)$ cho (thắng, hòa, thua). Đã thử: $(1,0,-1)$, $\pi_u$: $-\tfrac13,-\tfrac13,0,\tfrac23$; $\pi_w$: $\tfrac13,-\tfrac16,\tfrac13,1$. Ý của ví dụ: dưới $\pi_u$, nước 1 hơn nước 4 với $(1,0,0)$ ($\tfrac13>\tfrac16$) nhưng bằng nhau với $(1,0,-1)$; thứ tự theo $\pi_w$ không đổi. Ghi chính xác cặp nào đổi thứ tự.
-8. Phân tích một bước ở $p$ (Mệnh đề 01.16 dạng thế cờ): với mỗi $a$, $\mathbb E[R_{t+1}+v_{\pi_w}(S_{t+1})\mid S_t=p,A_t=a]$ bằng trung bình ba dòng của bảng mục 4; nước tham lam theo $v_{\pi_w}$ là ô 9; kiểm (5.2 cũ, nay (4.2)): $v_{\pi_w}(p)$ bằng trung bình theo $\pi_w(\cdot\mid p)$ (chọn đều vì không có nước thắng ngay).
-9. Mô hình sai $\hat\sigma$ "O đánh ô trống số nhỏ nhất" (Ví dụ 01.9): giá trị bốn nước dưới $\pi_w$ theo $\hat\sigma$ (đã thử: cả bốn bằng $1$), nước được chọn sau phá hòa là ô 1, xác suất thắng thật của ô 1 là $\tfrac23$ so với $1$ của ô 9. Ghi nước trả lời của O theo $\hat\sigma$ cho từng nhánh.
-10. Thuật toán 01.20 trên các ván bắt đầu từ $p$, $\alpha=0{,}5$, $V$ khởi tạo: $1$ ở thế cờ X có ba quân thẳng hàng, $0$ ở thế cờ O có ba quân thẳng hàng hoặc bàn đầy, $0{,}5$ ở thế cờ khác; ván bắt đầu ở $p$ nên nước đầu không có thế cờ trước.
-    - Ván 1: CHỌN-NƯỚC-THAM-LAM ở $p$ (bốn giá trị $0{,}5$, phá hòa → ô 1); O đánh ô 9, thắng; CẬP-NHẬT-GIÁ-TRỊ$(\tilde s_1,0)$: mục tiêu $0$, sai số $-0{,}5$, $V(\tilde s_1)=0{,}25$.
-    - Ván 2: chọn ở $p$ ($0{,}25;0{,}5;0{,}5;0{,}5$ → ô 4); O đánh ô 1, được $q$; chọn ở $q$ (thế cờ sau ô 6 là X thắng, $V=1$; sau ô 9 là $0{,}5$ → ô 6); CẬP-NHẬT-GIÁ-TRỊ$(\tilde s_4,1)$: sai số $0{,}5$, $V(\tilde s_4)=0{,}75$; ván dừng.
-    - Bảng $V$ sau mỗi ván cho bốn thế cờ $\tilde s_a$ và mọi thế cờ khác đã gặp.
-11. Bài tập 01.8 (ván thứ ba, luôn tham lam, bảng $V$ sau hai ván): X chọn ô 4 ($0{,}75$); với từng nước trả lời của O (ô 1, 6, 9) tính dãy nước tham lam tiếp theo, cặp được cập nhật và giá trị mới; đã thử nhánh O 9: $V(\tilde s_4)=0{,}75+0{,}5(0-0{,}75)=0{,}375$, ván thứ tư chọn ô 6 (hòa $0{,}5$ giữa ô 6 và ô 9, phá hòa). Câu lan ngược: các ván bắt đầu từ $\tilde s_0$ (X ở 3, 5; O ở 2, 7; đến phiên O), O cố định đánh ô 8 để được $p$; tính $V(\tilde s_0)$ sau ván thứ hai và thứ ba (bản nháp người lập kế hoạch: giữ $0{,}5$ ở ván thứ nhất vì $V(\tilde s_1)$ mới được cập nhật sau khi $V(\tilde s_0)$ đã dời về $0{,}5$; vai số liệu chốt thứ tự cập nhật và con số, dự kiến $0{,}625$ ở một ván sau).
-12. Mạch 6, ε-tham lam với $\varepsilon=0{,}2$ chọn đều trên mọi nước hợp lệ (Sutton và Barto §2.2): ở $p$ sau hai ván, xác suất chọn ô 4 là $1-\varepsilon+\varepsilon/4=0{,}85$, mỗi ô 1, 6, 9 là $\varepsilon/4=0{,}05$; số lần chọn trung bình tới lần đầu thử ô 9 là $1/0{,}05=20$ (phân phối hình học, giả thiết nước tham lam vẫn là ô 4). Ván thăm dò X 9, O 1, X 6: nước 9 là thăm dò, không có thế cờ trước để bỏ qua; nước 6 tham lam (thắng), CẬP-NHẬT-GIÁ-TRỊ$(\tilde s_9,1)$: $V(\tilde s_9)=0{,}75$, bằng $V(\tilde s_4)$, phá hòa vẫn chọn ô 4; một ván thăm dò thắng nữa cho $0{,}875$ và nước tham lam đổi sang ô 9. Nếu dùng biến thể của §1.5 (nước thăm dò chọn đều trong các nước còn lại), ghi thêm xác suất $0{,}8$ và $0{,}2/3$ cho phần so sánh ở ghi chú.
-13. Bài tập 01.9 và bài tập tổng hợp của mạch 6: một ván từ $\tilde s_0$ có nước thăm dò ở giữa ván (vai số liệu chọn dãy O cố định); liệt kê cặp nào được cập nhật, cặp nào bị bỏ qua vì nước thăm dò, giá trị mới.
-14. Chi phí (mạch 5): số thế cờ xét ở mỗi nước của hai ván ($4$, rồi $2$), số cập nhật mỗi ván.
-
-Mọi số dùng dấu phẩy thập phân trong chữ (VP-RL-6); trong mã giữ dấu chấm. Ghi chú được dùng thêm hai ví dụ robot (mục trên); trang chiếu chỉ một câu kết quả của chúng.
-
-## 4. Kế hoạch cắt chữ (GC-RL-4, GC30, GC-RL-21)
-
-Số đo hiện có bằng `count_note_words.py` (cột `prose`, theo mục `##`/`###`): tổng **17 435**. Đích: phần chính **≈ 12 900** (nhắm 9 500–13 000, trần 16 000); vùng `## Đọc thêm: …` có `<!-- note-collapsed -->` **≈ 3 300** (≤ 4 000); mã `python fold` không tính. Số đo ghi ba phần trong `review-log.md`.
-
-Bảng theo mục mới (số đích gồm cả bài tập trong mục và khối câu hỏi tự kiểm tra ≈ 100 từ mỗi mục; khối mã không tính):
-
-| Mục mới | Lấy từ mục cũ (từ `prose` hiện có) | Từ đích | Giữ, viết lại, bỏ, chuyển Đọc thêm |
-|---|---|---:|---|
-| Đoạn dẫn, Mục tiêu, Kiến thức tiên quyết, Bảng ký hiệu | 111 + 227 + 187 + 450 = 975 | 870 | đoạn dẫn viết lại theo câu hỏi trung tâm; sáu mục tiêu mới; tiên quyết giữ ba mục, thêm "**Câu hỏi ôn nhanh.**" có lời giải gập (GC-RL-1), câu quy ước số hiệu rút một dòng; bảng ký hiệu ≤ 15 dòng (GC-RL-6): bỏ $N(a)$, $\pi_1$ (sang Đọc thêm), giữ $\bar r(a)$, thêm $\tilde s$, $V$, $\alpha$, $\varepsilon$ |
-| §1 Bài toán quyết định tuần tự | mở §1 và §1.4 cũ: 470 + 716 = 1 186 | 1 300 | ví dụ $p$ (≈ 400) và ứng dụng (≈ 350) viết mới; Nhận xét 01.4 cũ viết lại trên cây trò chơi (≈ 450); danh sách bốn điều kiện của học có giám sát chuyển §2.3; hình `control-learning.svg` và đoạn đọc hình bỏ |
-| §2 Tác tử, môi trường và tín hiệu học | §1.1–1.3 cũ 1 317; §2 cũ 1 233 | 1 700 | Ví dụ 01.1 cũ (robot) rút còn bảng và một đoạn; Định nghĩa 01.1, 01.2, 01.5, Nhận xét 01.3, 01.6 giữ, ví dụ minh họa đổi sang ván cờ; Ví dụ 01.2 cũ (đổi thứ tự mẫu) bỏ, một câu; câu "Một cách trực quan" lặp bỏ (VP19); Bài tập 01.1, 01.2 giữ |
-| §3 Phần thưởng và lợi tức | §3 cũ 1 962; §5.1 cũ 596 | 1 600 | Ví dụ 01.3 cũ thay bằng hai ván cờ; bỏ nhãn "Điều kiện áp dụng."; Ví dụ 01.4 giữ; Ví dụ 01.5 cũ (bình hoa) bỏ, một câu; Ví dụ 01.5 mới ngắn; Định nghĩa Tic-tac-toe bỏ đoạn bốn điều đọc từ hình (đã ở §1.1); Bài tập 01.3, 01.4 giữ |
-| §4 Chính sách, hàm giá trị và mô hình | §4.1–4.3 cũ 2 649; §5.2–5.4 cũ 3 123 | 2 000 | đoạn Bayes và ví dụ lịch sử có hành động $\pi$ không chọn (≈ 420), chứng minh Nhận xét 01.19 cũ và ba trường hợp vi phạm (≈ 480), chứng minh bốn bước của Mệnh đề 01.20 cũ (≈ 550) sang Đọc thêm; bảng chín dòng thành bảng mười hai dòng của $p$; "mỗi giả thiết có vai trò riêng" rút một câu; ví dụ mô hình đổi sang đối thủ; "Trong thực hành" cũ dòng 1036 bỏ (thay bằng §5); Bài tập 01.5, 01.6 giữ, 01.7 làm lại trên $p$ |
-| §5 Học giá trị thế cờ bằng sai phân thời gian | — | 1 500 | viết mới; Bài tập 01.8 mới |
-| §6 Thăm dò bằng nước ε-tham lam | §4.4 cũ 1 057 | 1 200 | Định nghĩa 01.16, Nhận xét 01.17 cũ viết lại trên bảng $V$ (≈ 400); Ví dụ 01.9, Bài tập 01.6 cũ (hai chế độ hút) sang Đọc thêm (≈ 650); §6.1, §6.3 viết mới; Bài tập 01.9 mới |
-| Tình huống áp dụng và ứng dụng | 1 076 | 800 | Tình huống 01.1 cũ (robot $w(k,m)$) sang Đọc thêm; Tình huống 01.1 mới (TD-Gammon) ≈ 350; Tình huống 01.2 giữ, rút ≈ 450; "Liên hệ với các bài sau" bỏ (không danh sách chỉ đường), một câu sang Bài 02 trong Tóm tắt |
-| Tóm tắt chương | 768 | 500 | 5–8 gạch đầu dòng có công thức và số hiệu (GC-RL-3); bỏ "Giả thiết hay bị bỏ quên" (ý chuyển vào câu hỏi ôn cuối chương); câu hỏi ôn cuối chương có lời giải gập |
-| Bài tập củng cố | 902 | 700 | 01.10 (AlphaGo), 01.11 (hai góc nhìn, mã hóa lại), 01.12 (sửa mô tả tay robot) |
-| Hướng dẫn đọc thêm và tài liệu tham khảo | 280 | 300 | thêm nguồn ứng dụng; Đọc thêm cũ (94) vào vùng thu gọn |
-| **Tổng phần chính** | **17 435** | **≈ 12 470** | trong khoảng nhắm 9 500–13 000 |
-
-**Vùng `<!-- note-collapsed -->` `## Đọc thêm: Giá trị trên lịch sử, đánh giá chính sách khi biết mô hình và bài toán chọn lặp lại một bước`** (đặt sau `## 6.`, trước `## Tình huống áp dụng và ứng dụng`, như ds-foundation): chứng minh Nhận xét 01.14 và ba trường hợp vi phạm (≈ 600); Nhận xét 01.24 về trạng thái ẩn và công thức Bayes (≈ 350); phân tích một bước dạng lịch sử và chứng minh bốn bước (≈ 700); Ví dụ 01.14 đánh giá chính sách chọn đều của robot $w(k,m)$, nối sang Bài 04 (≈ 650); Nhận xét 01.25 nước tham lam không bảo đảm tối ưu, sửa "với $0\le\gamma<1$ hoặc khi mọi lượt kết thúc" (≈ 120); bài toán chọn lặp lại một bước với Ví dụ 01.15 hai chế độ hút (≈ 650); tác tử nhiều nhiệm vụ và mô hình thế giới (≈ 100). Tổng ≈ 3 200. Không đặt vào vùng này điều mạch chính cần (GC-RL-21): phát biểu Nhận xét 01.14 và Định nghĩa 01.13 trên lịch sử ở phần chính.
-
-Nếu phần chính vượt 13 000 sau bản nháp, cắt theo thứ tự: Ví dụ 01.4 (robot có chi phí) rút còn bảng; Bài tập 01.4 chuyển Đọc thêm; Tình huống 01.2 rút còn hai lịch sử và kết luận.
-
-## 5. Bảng thuật ngữ Việt–Anh (VP-RL-3, VP-RL-11, VP2)
-
-Quy tắc: tên tiếng Việt trước, tiếng Anh trong ngoặc một lần ở lần dùng đầu trong ghi chú và một lần trên deck (trang đầu dùng, hoặc ghi chú diễn giả nếu trang quá trần); sau đó chỉ tiếng Việt. Tên riêng của hệ thống (TD-Gammon, DQN, AlphaGo, AlphaGo Zero, InstructGPT, PPO) giữ nguyên.
-
-| Tiếng Việt | Tiếng Anh | Ghi chú |
-|---|---|---|
-| Học tăng cường | reinforcement learning | không viết tắt RL trong văn bản sinh viên |
-| bài toán quyết định tuần tự | sequential decision problem | câu hỏi trung tâm |
-| tác tử | agent | VP-RL-3 |
-| môi trường | environment | |
-| vòng tương tác tác tử–môi trường | agent–environment interaction loop | |
-| trạng thái; quan sát; lịch sử | state; observation; history | |
-| trạng thái ẩn; quan sát đầy đủ | hidden state; fully observable | trạng thái ẩn chỉ ở §2.2 và Đọc thêm |
-| hành động; nước đi | action; move | "nước đi" là hành động trong trò chơi |
-| phần thưởng; tín hiệu phần thưởng | reward; reward signal | VP-RL-3 |
-| phần thưởng trễ | delayed reward | |
-| lượt; thời điểm kết thúc; trạng thái kết thúc | episode; terminal time; terminal state | VP-RL-3 |
-| lợi tức | return | VP-RL-3 |
-| giả thuyết phần thưởng | reward hypothesis | |
-| học có giám sát; học không giám sát; nhãn | supervised learning; unsupervised learning; label | |
-| chính sách (tất định, ngẫu nhiên) | policy (deterministic, stochastic) | |
-| hàm giá trị; giá trị của trạng thái | value function; state value | $v_\pi$ là giá trị thật, $V$ là bảng ước lượng (VP-RL-5) |
-| phân tích một bước | one-step analysis | tên của học phần cho Mệnh đề 01.16 |
-| kỳ vọng toàn phần | law of total expectation | trong chứng minh |
-| mô hình (của môi trường, của đối thủ) | model | |
-| lập kế hoạch | planning | |
-| có mô hình; phi mô hình | model-based; model-free | |
-| cây trò chơi | game tree | đề nghị chờ G01 của tác giả |
-| minimax | minimax | giữ tiếng Anh: tên phương pháp, không có tên tiếng Việt thông dụng; chỉ một câu ở §1.2 (Sutton và Barto §1.5 tr. in 8) |
-| trạng thái sau nước đi; thế cờ sau nước đi | afterstate | "trạng thái sau nước đi (afterstate)" như Bài 06 (§6.8 của Sutton và Barto); trong Tic-tac-toe viết "thế cờ sau nước đi" |
-| sai phân thời gian | temporal difference, TD | VP-RL-10, VP-RL-11; lần đầu "sai phân thời gian (temporal difference, TD)"; sau đó được viết "TD" trong tên phương pháp |
-| sai số sai phân thời gian | TD error | $\delta$; chỉ trong listing và chạy tay |
-| bước học | step size | $\alpha$, như Bài 05–06 |
-| tham lam; nước tham lam | greedy; greedy move | |
-| quy tắc phá hòa | tie-breaking rule | VP-RL-3 |
-| khai thác; thăm dò; nước thăm dò | exploitation; exploration; exploratory move | |
-| ε-tham lam | ε-greedy | như Bài 06 |
-| bài toán chọn lặp lại một bước | multi-armed bandit | như `exercises.md` hiện có và Bài 11 |
-| tự chơi | self-play | Bài tập 01.15 |
-| đối xứng | symmetry | Bài tập 01.16 |
-| mạng nơ-ron; mạng chính sách; mạng giá trị | neural network; policy network; value network | chỉ ở ứng dụng |
-| tìm kiếm cây Monte Carlo | Monte Carlo tree search, MCTS | giữ "Monte Carlo", "MCTS" (VP-RL-11); chỉ một dòng về AlphaGo |
-| mô hình phần thưởng | reward model | InstructGPT |
-| Học tăng cường từ phản hồi của con người | reinforcement learning from human feedback, RLHF | chỉ ở ứng dụng; không dùng chữ viết tắt sau lần đầu |
-| tinh chỉnh có giám sát | supervised fine-tuning | InstructGPT |
-| quá trình quyết định Markov | Markov decision process, MDP | chỉ ở câu kết chương sang Bài 02 |
-
-Từ giữ tiếng Anh trong bài và lý do: TD, MCTS, Monte Carlo, DQN, PPO, MDP (danh sách VP-RL-11); minimax (tên phương pháp, chưa có tên Việt thông dụng; đề nghị bổ sung VP-RL-11, mục 8); TD-Gammon, AlphaGo, AlphaGo Zero, AlphaZero, InstructGPT, Atari (tên riêng). Không dùng: "reward shaping", "bandit" đứng một mình, "afterstate" không có tên Việt, "agent" trên mặt trang.
-
-## 6. Bảng đổi số hiệu và các chỗ phải sửa ở bài khác (G6)
-
-### 6.1 Một bộ đếm chung (Định nghĩa, Mệnh đề, Nhận xét, Thuật toán)
-
-| Số mới | Khối (mục mới) | Số cũ | Ghi chú |
-|---|---|---|---|
-| Nhận xét 01.1 | Giới hạn của tìm kiếm với mô hình cố định (§1.2) | Nhận xét 01.4 | viết lại trên cây trò chơi; "cây trò chơi" định nghĩa in đậm trong đoạn, không đánh số |
-| Định nghĩa 01.2 | Tác tử, môi trường, vòng tương tác (§2.1) | Định nghĩa 01.1 | |
-| Định nghĩa 01.3 | Trạng thái, quan sát, lịch sử (§2.2) | Định nghĩa 01.2 | |
-| Nhận xét 01.4 | Trạng thái khác quan sát (§2.2) | Nhận xét 01.3 | |
-| Định nghĩa 01.5 | Ba dạng tín hiệu học (§2.3) | Định nghĩa 01.5 | giữ số |
-| Nhận xét 01.6 | Bốn khác biệt (§2.3) | Nhận xét 01.6 | giữ số |
-| Định nghĩa 01.7 | Phần thưởng, lượt, kết thúc (§3.1) | Định nghĩa 01.7 | giữ số |
-| Định nghĩa 01.8 | Lợi tức (§3.1) | Định nghĩa 01.8 | giữ số |
-| Mệnh đề 01.9 | Hệ thức đệ quy của lợi tức (§3.2) | Mệnh đề 01.9 | giữ số, bỏ "Điều kiện áp dụng." |
-| Nhận xét 01.10 | Giả thuyết phần thưởng (§3.3) | Nhận xét 01.10 | giữ số |
-| Định nghĩa 01.11 | Bài toán Tic-tac-toe (§3.4) | Định nghĩa 01.18 | GC-RL-14; phần thưởng thua $0$ |
-| Định nghĩa 01.12 | Chính sách (§4.1) | Định nghĩa 01.11 | |
-| Định nghĩa 01.13 | Hàm giá trị trên lịch sử (§4.2) | Định nghĩa 01.12 | |
-| Nhận xét 01.14 | Giá trị trên thế cờ khi quan sát đầy đủ (§4.2) | Nhận xét 01.19 | chứng minh ở Đọc thêm |
-| Nhận xét 01.15 | Hai nhầm lẫn về giá trị (§4.2) | Nhận xét 01.13 | |
-| Mệnh đề 01.16 | Phân tích một bước (§4.3) | Mệnh đề 01.20 | dạng thế cờ; dạng lịch sử ở Đọc thêm |
-| Định nghĩa 01.17 | Nước tham lam theo một hàm giá trị (§4.3) | Định nghĩa 01.21 | |
-| Định nghĩa 01.18 | Mô hình, lập kế hoạch, có mô hình, phi mô hình (§4.4) | Định nghĩa 01.14 | |
-| Nhận xét 01.19 | Mô hình khác môi trường; giá trị phụ thuộc chính sách và cần mô hình (§4.4) | Nhận xét 01.15 + một phần Nhận xét 01.22 | |
-| Thuật toán 01.20 | Học giá trị thế cờ bằng sai phân thời gian (§5.2) | mới | |
-| Định nghĩa 01.21 | Khai thác và thăm dò; bài toán chọn lặp lại một bước (§6.2) | Định nghĩa 01.16 | Bài 11 dẫn |
-| Nhận xét 01.22 | Về thăm dò và khai thác (§6.2) | Nhận xét 01.17 | |
-| Thuật toán 01.23 | Học giá trị thế cờ với nước ε-tham lam (§6.3) | mới | |
-| Nhận xét 01.24 | Trạng thái ẩn và công thức Bayes (Đọc thêm) | đoạn trong §4.2 cũ | |
-| Nhận xét 01.25 | Nước tham lam một bước không bảo đảm tối ưu (Đọc thêm) | phần còn lại của Nhận xét 01.22 | sửa "hoặc khi mọi lượt kết thúc" |
-
-Chứng minh của Nhận xét 01.14 và của Mệnh đề 01.16 dạng lịch sử là khối `proof` trong Đọc thêm, không có số riêng.
-
-**Công thức đánh số:** (3.1) $G_t=\sum_{k=t+1}^{T}R_k$; (3.2) $G_t=R_{t+1}+G_{t+1}$ (giữ như cũ); (4.1) phân tích một bước cho một nước, (4.2) giá trị bằng trung bình theo chính sách (thay (5.1), (5.2) cũ); (5.1) phép cập nhật $V(\tilde s)\leftarrow V(\tilde s)+\alpha[V(\tilde s')-V(\tilde s)]$ (mới; (5.3) cũ bỏ).
-
-### 6.2 Ví dụ (bộ đếm riêng)
-
-| Số mới | Nội dung | Số cũ |
-|---|---|---|
-| Ví dụ 01.1 | Thế cờ $p$ và bốn nước | mới |
-| Ví dụ 01.2 | Robot dọn dãy bốn ô: quan sát khác trạng thái | Ví dụ 01.1 (rút gọn) |
-| Ví dụ 01.3 | Phần thưởng và lợi tức của hai ván từ $p$ | mới (thay Ví dụ 01.3 cũ) |
-| Ví dụ 01.4 | Lợi tức khi có chi phí di chuyển | Ví dụ 01.4 |
-| Ví dụ 01.5 | Hai cách mã hóa kết quả ván | mới (Ví dụ 01.5 cũ bỏ) |
-| Ví dụ 01.6 | Hai việc trên thế cờ $q$ | Ví dụ 01.6 (đổi thế cờ) |
-| Ví dụ 01.7 | Giá trị của $q$ dưới hai chính sách | Ví dụ 01.7 (đổi thế cờ, phần thưởng) |
-| Ví dụ 01.8 | Phân tích một bước ở $p$ | Ví dụ 01.10 |
-| Ví dụ 01.9 | Mô hình sai của đối thủ | mới (thay Ví dụ 01.8 cũ) |
-| Ví dụ 01.10 | Cập nhật sau ván thua | mới |
-| Ví dụ 01.11 | Chạy tay ván thứ hai | mới |
-| Ví dụ 01.12 | Bảng $V$ sau hai ván và giới hạn của nước luôn tham lam | mới |
-| Ví dụ 01.13 | Một nước ε-tham lam ở $p$ và ván thăm dò | mới |
-| Ví dụ 01.14 | Đánh giá chính sách chọn đều của robot (Đọc thêm) | Tình huống 01.1 |
-| Ví dụ 01.15 | Hai chế độ hút (Đọc thêm) | Ví dụ 01.9 |
-
-Ví dụ 01.2 cũ (đổi thứ tự mẫu) và Ví dụ 01.8 cũ (mô hình M1, M2) bỏ; Ví dụ 01.5 cũ (bình hoa) còn một câu trong Nhận xét 01.10.
-
-### 6.3 Tình huống và Bài tập
-
-| Số mới | Nội dung | Số cũ |
-|---|---|---|
-| Tình huống 01.1 | TD-Gammon: bảng thay bằng mạng nơ-ron | mới |
-| Tình huống 01.2 | Giá trị theo quan sát khi quan sát không đủ (giả thiết bị vi phạm thật) | Tình huống 01.2 (giữ số, Bài 02 dẫn) |
-| Bài tập 01.1 | Trạng thái và quan sát của robot | 01.1 |
-| Bài tập 01.2 | Nhận diện tín hiệu học | 01.2 |
-| Bài tập 01.3 | Lợi tức khi có ghế | 01.3 |
-| Bài tập 01.4 | Lợi tức tích lũy và chi phí | 01.4 |
-| Bài tập 01.5 | Giá trị dưới chính sách ngẫu nhiên | 01.5 |
-| Bài tập 01.6 | Thế cờ $u$ với ô 2, 6, 8 trống (đổi phần thưởng thua thành $0$) | 01.7 |
-| Bài tập 01.7 | Nước tham lam theo một chính sách khác, trên $p$ | 01.8 (làm lại) |
-| Bài tập 01.8 | Ván thứ ba và lan ngược giá trị | mới |
-| Bài tập 01.9 | Nước thăm dò và các cặp được cập nhật | mới |
-| Bài tập 01.10 | Ba thành phần của AlphaGo (củng cố) | 01.9 |
-| Bài tập 01.11 | Lợi tức từ hai góc nhìn (củng cố; mã hóa $1,0,0$) | 01.10 |
-| Bài tập 01.12 | Tay robot xoay khối Rubik (củng cố; sửa mô tả theo trang nguồn 13) | 01.11 |
-| `exercises.md` 01.13–01.19 | mục 7 | 01.12–01.16 |
-
-Bài tập 01.6 cũ (chọn chế độ hút) bỏ; dữ liệu của nó còn trong Ví dụ 01.15 (Đọc thêm).
-
-### 6.4 Các chỗ ở bài khác dẫn số hiệu Bài 01 (sửa ở G6)
-
-Tìm bằng `grep -rnE "(Định nghĩa|Mệnh đề|Nhận xét|Ví dụ|Bài tập|Tình huống)s? 01\.[0-9]+"` trên `materials/`, `lecture-*.html` (kể cả `.ipynb`; không có kết quả trong sổ thực hành) ngày 2026-12-23. Tổng 50 chỗ ở 5 tệp; Bài 03–10, 12, 13 không dẫn số hiệu Bài 01.
-
-| Tệp | Dòng | Số cũ → số mới |
-|---|---|---|
-| `materials/lec-02/lecture-note.md` | 22 | Đ 01.1 → Đ 01.2 |
-| | 23 | Đ 01.2 → Đ 01.3; NX 01.3 → NX 01.4 |
-| | 24 | Đ 01.5, NX 01.6 giữ |
-| | 25 | Đ 01.7, 01.8, MĐ 01.9, NX 01.10 giữ |
-| | 26 | Đ 01.11 → 01.12; Đ 01.12 → 01.13; NX 01.19 → 01.14 (hai chỗ) |
-| | 27 | Đ 01.14 → 01.18; NX 01.15 → 01.19 |
-| | 73 | Đ 01.11 → 01.12; Đ 01.12 → 01.13 |
-| | 106, 125, 1130, 1258 | Đ 01.1 → Đ 01.2 |
-| | 133 | Đ 01.7 giữ |
-| | 139 | Đ 01.5 giữ |
-| | 153, 757 | NX 01.10 giữ |
-| | 187, 221, 272, 320 | Đ 01.2 → Đ 01.3 |
-| | 268 | Đ 01.2 → 01.3; Đ 01.7 giữ |
-| | 460 | Đ 01.2 → 01.3; Đ 01.11 → 01.12 |
-| | 682 | Đ 01.8 giữ |
-| | 736 | MĐ 01.9 giữ |
-| | 792 | Đ 01.12 → 01.13 |
-| | 794 | NX 01.19 → 01.14 |
-| | 852 | Đ 01.14 → 01.18 |
-| | 1174 | Tình huống 01.2 giữ |
-| `materials/lec-02/exercises.md` | 64, 75 | Đ 01.1 → Đ 01.2 |
-| `lecture-02-giao-dien-tac-tu-moi-truong.html` | 30, 86 | Đ 01.1 → Đ 01.2 |
-| | 129 | Đ 01.5 giữ |
-| | 138, 145 | NX 01.10 giữ |
-| | 168 | Đ 01.2 → Đ 01.3 |
-| `materials/lec-11/lecture-note.md` | 20 | Đ 01.14 → 01.18; Đ 01.16 → 01.21 |
-| | 489 | Đ 01.14 → 01.18 |
-| | 771 | Đ 01.16 → 01.21 (nghĩa "bài toán chọn lặp lại một bước" được giữ trong Định nghĩa 01.21) |
-| `lecture-11-lap-ke-hoach-dua-tren-mo-hinh.html` | 77 | Đ 01.14 → 01.18 |
-| | 454 | Đ 01.16 → 01.21 |
-
-Ngoài số hiệu, G6 kiểm thêm: Bài 02 dùng ví dụ robot dọn dãy bốn ô và Tình huống 01.2 của Bài 01 (còn trong ghi chú mới); deck Bài 02 nhắc "(Bài 01)" 22 lần, ghi chú Bài 02 bảy lần, theo nội dung không theo số, nên chỉ cần đọc lại; Tic-tac-toe chỉ được nhắc ở ghi chú Bài 02 dòng 26 và 794 (ba điều kiện của Nhận xét 01.19 cũ, không dùng phần thưởng $-1$), các bài khác không nhắc; `exercises.md` Bài 01 (bảng mạch, liên kết `#/N/1`, số bài tập, dẫn Định nghĩa 01.16, 01.18, Nhận xét 01.17, 01.19, 01.22, Ví dụ 01.9, 01.10, "Mục 4.4") được làm lại ở G5, không phải G6. Số dòng trên là của ngày 2026-12-23; người sửa ở G6 tìm lại bằng lệnh trên vì dòng có thể đã dịch.
-
-## 7. Bài tập từ giáo trình chuẩn cho `exercises.md` và trang "Bài tập: …" (BT-RL-1)
-
-Nguồn: Sutton và Barto (2018), số trang in (trang PDF trừ 22). Các bài 3.1, 3.2 (tr. in 51) chưa bài nào dùng nhưng cần khái niệm quá trình quyết định Markov, nên để cho Bài 02 (mục 8). Bài 2.4, 2.7–2.9 của Chương 2 đã thuộc Bài 06–07; không dùng lại.
-
-| Số mới | Bài giáo trình | Trang in | Mạch | Giữ hay đổi so với `exercises.md` hiện có | Trang "Bài tập: …" |
-|---|---|---:|---|---|---|
-| 01.13 | Bài tập 2.1 (xác suất chọn hành động tham lam khi $\varepsilon=0{,}5$, hai hành động) | 28 | 6 | giữ (01.12 cũ) | không |
-| 01.14 | Bài tập 2.2 (nhận ra bước thăm dò trong một dãy lựa chọn, bốn hành động) | 30 | 6 | giữ (01.13 cũ) | không |
-| 01.15 | Bài tập 1.1 (tự chơi) | 12 | 5 | giữ (01.14 cũ); câu (a) về tác tử và môi trường của mỗi bên phục vụ mục tiêu 1 | cuối mạch 5 |
-| 01.16 | Bài tập 1.2 (đối xứng) | 12 | 5 | giữ (01.15 cũ); áp đề nghị chờ của tác giả: bỏ câu "$w$ xảy ra được với xác suất dương" | không |
-| 01.17 | Bài tập 1.3 (người chơi luôn tham lam) | 12–13 | 6 | giữ (01.16 cũ); lời giải dẫn về Ví dụ 01.12 (bảng sau hai ván) | cuối mạch 6 |
-| 01.18 | Bài tập 1.4 (học cả từ nước thăm dò: hai bộ xác suất) | 13 | 6 | thêm (báo cáo nguồn mục 5); lời giải: không cập nhật sau nước thăm dò cho xác suất thắng khi X chơi tối ưu từ đó; cập nhật cả sau nước thăm dò cho xác suất thắng khi X tiếp tục chơi ε-tham lam; trên thế cờ $p$ minh họa bằng $V(\tilde s_4)$ | không |
-| 01.19 | Bài tập 1.5 (các cách cải tiến khác) | 13 | 7 | thêm, mức vận dụng, lời giải mở có ít nhất ba hướng đã có trong bài (đối xứng, mô hình đối thủ, bước học giảm dần) | không |
-
-Sửa chung ở G5: viết lại "Hướng dẫn và ký hiệu" theo quy ước Hình 1.1 (cặp hai thế cờ liên tiếp ngay sau nước của X; nước thăm dò không tạo cập nhật cho thế cờ trước nó), thay câu "sau mỗi nước tham lam từ $s$ tới $s'$" (lệch Hình 1.1, báo cáo nguồn mục 5); giữ định nghĩa bài toán chọn lặp lại một bước và nước ε-tham lam chọn đều trên mọi hành động (khớp Định nghĩa 01.21, Thuật toán 01.23); đổi bảng `Mạch | Mở phần | Bài tập` theo bảy mạch mới với tên mạch 1 "Mở đầu" và mạch 7 "Tổng kết" (GC-RL-14, GC-RL-15), liên kết `#/N/1` theo deck mới; câu mở đổi "mười một bài tập" thành "mười hai bài tập" và "năm bài" thành "bảy bài".
-
-Trang "Bài tập: …" (NT-RL-14 bước 10, chỉ cho mạch thuật toán): mạch 5 nêu đề `exercises.md` 01.15, mạch 6 nêu đề `exercises.md` 01.17, lời giải ở `exercises.md`, không trên mặt trang; bài tập tổng hợp của mạch 6 có "Lời giải:" trên mặt trang (TB32). Mạch khái niệm 2–4 chỉ có trang "Câu hỏi:" (TB22), không có trang "Bài tập: …". Trang "Bài tập về nhà" ở mạch 7 xếp mỗi bài vào mạch cung cấp kiến thức cuối cùng nó cần: mạch 5: 01.15, 01.16; mạch 6: 01.13, 01.14, 01.17, 01.18; mạch 7: 01.19.
-
-## 8. Rủi ro và quyết định cần điều phối viên chốt
-
-Mỗi mục một khuyến nghị (KN).
-
-1. **Hai đối tượng ví dụ (TB25).** Deck và mạch chính dùng một đối tượng là ván Tic-tac-toe từ $p$. Ghi chú giữ robot dọn dãy bốn ô cho hai ý Tic-tac-toe không cho: quan sát khác trạng thái (Bài 02 và Tình huống 01.2 dựa vào) và lợi tức có chi phí theo bước. Cách nối: robot xuất hiện ngay trong mục của khái niệm tương ứng (§2.2, §3.2) với một câu "ở Tic-tac-toe X thấy cả bàn cờ; robot chỉ thấy ô đang đứng", và trên deck chỉ là một dòng kết quả ở hai trang. Báo cáo nguồn đề xuất robot mở bài; phương án đó làm đối tượng của mạch 1 khác đối tượng của thuật toán. **KN:** Tic-tac-toe là ví dụ chung duy nhất của deck; robot chỉ ở ghi chú như trên; không dùng phương án bốc que.
-2. **Quy ước phần thưởng.** Ghi chú cũ dùng $+1/-1$ (deck nguồn tr. 29), `exercises.md` và Sutton và Barto dùng xác suất thắng ($1$ thắng, $0$ hòa hoặc thua). Thuật toán chính khởi tạo $0{,}5$ và cập nhật về $0$ hay $1$, chỉ có nghĩa xác suất với quy ước $1,0,0$. **KN:** dùng $1,0,0$ trong toàn bài; $+1/0/-1$ chỉ xuất hiện ở Ví dụ 01.5 để minh họa giả thuyết phần thưởng.
-3. **Cặp được cập nhật và cập nhật khi ván kết thúc sau nước của O.** Sutton và Barto (Hình 1.1, tr. in 10) cập nhật giữa hai trạng thái sau nước đi liên tiếp, nhưng câu chữ trên tr. in 9 nói "state before the greedy move" và không nói gì về ván kết thúc sau nước của O. **KN:** theo Hình 1.1 (thế cờ ngay sau nước của X); khi O kết thúc ván, mục tiêu là giá trị của trạng thái kết thúc ($0$); ghi rõ là quy ước của học phần, không gán cho nguồn.
-4. **Biến thể ε-tham lam.** §1.5 chọn nước thăm dò ngẫu nhiên trong các nước còn lại; §2.2 và Bài 06 chọn đều trên mọi hành động. **KN:** chọn đều trên mọi hành động (khớp Bài 06 và `exercises.md` 01.13); một câu trong ghi chú nêu biến thể của §1.5 với các xác suất tương ứng.
-5. **Thuật ngữ trạng thái sau nước đi.** Bài 06 đã dùng "trạng thái sau nước đi (afterstate)". **KN:** dùng đúng tên đó lần đầu ở §5.1, sau đó "thế cờ sau nước đi" trong Tic-tac-toe; ký hiệu $\tilde s$.
-6. **GC-RL-14 khi đổi bố cục.** Quy định viết cho bố cục cũ (mục "Ví dụ: Tic-tac-toe", "Định nghĩa 01.18 (Bài toán Tic-tac-toe)"). Bố cục mới đặt ví dụ lên §1.1 và định nghĩa thành Định nghĩa 01.11 ở §3.4. **KN:** giữ đúng tên "Ví dụ: Tic-tac-toe" cho §1.1 và tên khối "Bài toán Tic-tac-toe", ghi ở `review-log.md` rằng số đổi theo bố cục mới; ghi chú bổ sung vào GC-RL-14 ở `NGUYEN-TAC-HOC-PHAN.md` mục 6 nếu điều phối viên thấy cần.
-7. **Định nghĩa trên lịch sử ở phần chính.** Bài 02 dẫn Định nghĩa 01.12, 01.13 (cũ 01.11, 01.12) và tổng quát hóa Nhận xét 01.19 cũ; chuyển chúng vào Đọc thêm sẽ vi phạm GC-RL-21 cho Bài 02. **KN:** giữ phát biểu trên lịch sử ở phần chính (ngắn), chỉ chuyển chứng minh và ví dụ bỏ điều kiện vào Đọc thêm.
-8. **Định nghĩa 01.16 cũ được Bài 11 dẫn theo nghĩa bài toán chọn lặp lại một bước.** **KN:** giữ mệnh đề đó trong Định nghĩa 01.21 ở phần chính (khoảng 100 từ), ví dụ hai chế độ hút sang Đọc thêm.
-9. **Lỗi mô tả tay robot (Bài tập 01.11 cũ).** Ghi chú cũ nói "ba ngón"; trang nguồn 13 là bàn tay năm ngón xoay khối Rubik, và hệ thống này không kiểm được nguồn ngoài (báo cáo nguồn mục 3). **KN:** viết lại bài tập theo đúng hình trang nguồn 13, không nêu số liệu hiệu năng hay tên hệ thống; nếu người viết không mô tả được mà không cần nguồn ngoài, thay bằng bài tập về DQN trên Atari (đã kiểm, §16.5).
-10. **Ba đề nghị chờ của tác giả** (2026-11-13: định nghĩa cây trò chơi; Nhận xét 01.22 cũ "hoặc khi mọi lượt kết thúc"; bỏ câu "$w$ xảy ra được với xác suất dương" ở `exercises.md` 01.15 cũ). Lượt dựng lại tự động hoàn toàn (quyết định của tác giả 2026-12-23). **KN:** áp cả ba, ghi ở `review-log.md` là đã áp theo quyết định tự động.
-11. **Bốn hay ba thành phần.** Deck nguồn tr. 26 nêu ba (chính sách, giá trị, mô hình); Sutton và Barto §1.3 tr. in 6 nêu bốn (thêm tín hiệu phần thưởng). **KN:** ghi chú nêu bốn theo Sutton và Barto, deck giữ hình ba thành phần cộng phần thưởng ở vòng tương tác, ghi lệch trong `review-log.md`.
-12. **AlphaGo không chỉ là Học tăng cường.** AlphaGo dùng cả học có giám sát từ ván của người và mô phỏng (rollout). **KN:** dòng ứng dụng nói "kết hợp học có giám sát, Học tăng cường và tìm kiếm cây"; AlphaGo Zero một dòng cho tự chơi.
-13. **Số đếm $255\,168$ và $5\,478$.** Đếm từ bàn trống với X đi trước; thế cờ $p$ lại có O đi trước. **KN:** vai số liệu đếm cả hai trường hợp; trang và ghi chú nêu số theo đúng quy ước được dùng, kèm câu "tính bằng liệt kê"; không nêu nếu hai con số không ổn định qua hai cách đếm độc lập.
-14. **Từ khóa "minimax" chưa có trong VP-RL-11.** **KN:** dùng một lần ở §1.2 với giải thích một câu; đề nghị thêm "minimax" vào danh sách giữ tiếng Anh của VP-RL-11 (ghi vào `NGUYEN-TAC-HOC-PHAN.md` mục 7 nếu điều phối viên đồng ý).
-15. **Bài tập 3.1, 3.2 của Sutton và Barto.** Hai bài chưa ai dùng nhưng cần quá trình quyết định Markov. **KN:** để cho Bài 02, không đưa vào Bài 01.
-16. **Ngân sách trang và từ.** Deck 65 trang (≤ 72), ghi chú phần chính ≈ 12 470 từ, Đọc thêm ≈ 3 200. Rủi ro: phần mới §5–§6 vượt dự kiến khi viết đủ listing, chạy tay và lời giải. **KN:** nếu bản nháp vượt 13 000, cắt theo thứ tự ở cuối mục 4; không thêm trang deck vượt 66 nếu không có lý do sư phạm ghi trong storyboard.
-17. **Cắt sửa ở bài khác.** 50 chỗ dẫn số hiệu ở Bài 02 và Bài 11 (mục 6.4). Rủi ro: G6 sửa nhầm số giữ nguyên (01.5–01.10) hoặc dùng số dòng đã dịch. **KN:** G6 dùng bảng 6.1 như ánh xạ duy nhất và tìm lại bằng lệnh grep; sửa Bài 02 và Bài 11 trong hai commit riêng, sau khi Bài 01 đã được đẩy lên.
+1. **Trần trang.** 70/72 trang cho tám cụm. Mỗi trang thêm ở G5 phải bớt một trang trong cùng mạch. KN: dự phòng 2 trang; thứ tự bớt là E03 gộp vào E02 (hai hệ thống phi trò chơi trên một trang), rồi B13 gộp vào B12.
+2. **Mật độ trang cụm** (NT17, NT-RL-19). Trang định nghĩa và trang ví dụ–phi ví dụ dễ vượt 40. KN: phi ví dụ vẽ thành hình nhỏ cùng khung với ví dụ, thuộc tính bị vi phạm được tô; chữ giải thích sang ghi chú diễn giả.
+3. **Một khối định nghĩa cho tác tử và môi trường.** Định nghĩa 01.2 giữ một khối, vì Bài 02 dẫn số này cho cả hai khái niệm. GC-RL-23 đòi mỗi khái niệm đầy đủ có khối `definition`. KN: giữ một khối có hai đoạn đậm **Tác tử**, **Môi trường**; trang B02 và B06 mỗi trang trích đoạn của mình. Ghi trong `review-log.md`.
+4. **Nguồn của oẳn tù tì.** Ví dụ chính sách ngẫu nhiên tốt hơn mọi chính sách tất định chưa có trong `phan-tich-nguon.md`. KN: người phân tích nguồn kiểm ở G2 một nguồn có trang (lý thuyết trò chơi, cân bằng hỗn hợp). Không kiểm được thì bỏ dòng đó.
+5. **Nguồn chưa mở toàn văn.** Gồm: câu chữ blog OpenAI 2016 (bản tóm tắt của công cụ); "Reward is enough" (chỉ qua trích dẫn); số trang kỷ yếu của Ouyang và cộng sự; tập, số bài của Vamplew và cộng sự. KN: câu trích chỉ đặt trong ngoặc kép sau khi chép từ trang gốc; các số thư mục chưa mở ghi như `phan-tich-nguon.md`.
+6. **Liên hệ thực tế ngoài danh sách đã kiểm.** Khung khái niệm gợi ý AlphaZero, MuZero, mê cung của Silver (2015). Các nguồn này không có trong `phan-tich-nguon.md`. KN: không dùng; liên hệ thực tế lấy từ năm ứng dụng đã kiểm và Sutton và Barto.
+7. **Bài tập 1.1–1.5 nói về người chơi có học.** KN: tả người chơi bằng lời trong `exercises.md`, không có công thức; lời giải không cần sai phân thời gian. Người rà bài tập kiểm lời giải không lấn sang Bài 05–06.
+8. **Sửa Bài 02 đã công bố** (mục 7.2). KN: làm ở G6 như một lượt sửa nhỏ có ghi nhật ký, kiểm viewer Bài 02, chạy lại `count_note_words.py` cho Bài 02.
+9. **Thang chấm của người chấm độc lập.** KN: với mạch 2–6, `--ask` theo quyết định G1. Hai tiêu chí "hiểu trực quan thuật toán" và "từ lý thuyết đến thuật toán" chấm theo "hiểu trực quan khái niệm" và "từ khái niệm đến bài toán con". Mạch 1 giữ miễn trừ của khung mở đầu.
+10. **Trùng nội dung giữa cụm phần thưởng và mạch 6.** Ví dụ "phần thưởng nói điều cần đạt, không nói cách đạt" có ở cả C04 và F07. KN: C04 chỉ một dòng tính chất; ví dụ cờ vua ăn quân chỉ ở F07 và Ví dụ 01.13.
+11. **Độ dài ghi chú** 14 850 trên trần 16 000. KN: vượt dải nhắm, có lý do (mục 6); nếu bản viết vượt 15 500 thì cắt theo thứ tự ở mục 6.
+12. **Câu chỉ tới bài sau** (VP20). Bảng bảy phần là nội dung của mạch 6. KN: ngoài bảng đó, ghi chú và deck không có câu "sẽ học ở…". Trang "Tài liệu tham khảo" giữ một dòng nối Bài 02 theo CLAUDE.md của học phần.

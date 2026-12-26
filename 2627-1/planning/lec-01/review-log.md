@@ -2446,3 +2446,35 @@ Kiểm máy đạt. Kết luận: **chấp nhận**. Còn mở chờ vòng 3 c�
   - `footer_check`: 0. `formula_overflow`: rỗng.
   - Playwright, không hiệu ứng chuyển trang: 72 trang ở 1600×900 và 72 trang ở 390×844; 0 lỗi trang hoặc console, 0 yêu cầu hỏng, 0 `.katex-error`. Điều phối viên đã xem bảng ảnh: mọi trang nằm gọn trong khung.
 - Kết luận: **chấp nhận** deck bản cuối, cùng storyboard đã đồng bộ, `exercises.md` (dòng "Trùng trang chiếu") và thẻ trong `index.html`.
+
+## Dựng lại theo GC-RL-22 (2026-12-26, tác giả đang bay, chạy tự động)
+
+| Giờ | Vai | Loại | Mô hình | Effort | Đầu ra |
+|---|---|---|---|---|---|
+| 16:40 | người lập kế hoạch (kế hoạch, rồi `outline.md`) | general-purpose | opus | mặc định của Agent (high) | `scratchpad/lec01/ke-hoach-bai01.md`, `outline.md` |
+| 16:43 | người nghiên cứu khung trình bày khái niệm | general-purpose | opus | high | `khung-khai-niem.md` → GC-RL-23, NT-RL-19 (commit 1214a67) |
+| 16:52 | người phân tích nguồn | general-purpose | opus | high | `scratchpad/lec01/phan-tich-nguon.md` |
+| 16:53 | vai số liệu | general-purpose | opus | high | `scratchpad/lec01/so-lieu.py`, `so-lieu.md` |
+| 17:10 | vai độ chính xác, tính lại số liệu G1 | general-purpose (tiếp tục tác tử cũ) | opus | high | `ra-g1-so-lieu.md` |
+| 17:10 | người viết ghi chú (G2) | general-purpose (tiếp tục tác tử cũ) | opus | high | `materials/lec-01/lecture-note.md` |
+| 17:10 | người vẽ hình (G2b) | general-purpose (tiếp tục tác tử cũ) | opus | high | `img/lec-01/` |
+
+Quyết định của điều phối viên: `scratchpad/lec01/quyet-dinh-g1.md`. Chép tóm tắt:
+- Bìa không có luận điểm.
+- Cả tám khái niệm ở tầng đầy đủ.
+- Giữ Tic-tac-toe.
+- Không có chiết khấu.
+- $v_\pi$ định nghĩa bằng kỳ vọng trên lượt hữu hạn.
+- S&B 3.1–3.3 để ở Bài 02.
+- Bài toán chọn lặp lại một bước giữ ở Bài 01.
+- Miễn `order_check`.
+- Chấm điểm kèm `--ask` theo tiêu chí khái niệm.
+
+Vai số liệu sửa hai chỗ sai trong kế hoạch:
+- Ví dụ đổi mã hóa phải dùng thế cờ $p'$.
+- Tic-tac-toe không có lý do "đối thủ khai thác" để cần chính sách ngẫu nhiên.
+
+**Cổng G1** (17:11):
+- Vai độ chính xác liệt kê lại cây trò chơi bằng script riêng. Mọi số ở mục 2, 4, 5 của outline khớp `so-lieu.md`.
+- Có hai điểm nhẹ, đã chuyển cho người viết ghi chú: chính sách tất định tốt nhất không phải $\pi_d$; phát biểu đủ $\pi_w$.
+- Chấp nhận outline. Commit G1.
