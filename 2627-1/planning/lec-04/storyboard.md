@@ -18,6 +18,8 @@ Vòng 1 deck (2026-12-24): hộp ở `L04-1-09` và `L04-6-01` ghi gọn một d
 
 ### 1.2 Luận điểm bìa
 
+**Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** bìa không có dòng luận điểm; các phương án dưới đây chỉ còn là lịch sử. Ý của câu cũ nằm ở ghi chú diễn giả của bìa.
+
 "Lặp lại phép nhìn trước một bước đưa mọi bảng giá trị về nghiệm Bellman." (16 âm tiết, phương án 1 đã chốt ở G1, rủi ro 17.)
 
 Vòng 1 deck (2026-12-24), theo nhận xét mạch 1: bìa ghi "Lặp phép nhìn trước một bước thay cho giải hệ và liệt kê." (13 âm tiết), để luận điểm nói rõ phép lặp thay cho hai con đường của Bài 03 (giải hệ cho đánh giá, liệt kê cho điều khiển).
@@ -125,7 +127,7 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 
 ### 1.11 Sơ đồ neo (TB2)
 
-- Năm khối của `anchor-chain-deck.svg`: "Hai bài toán" → "Đánh giá chính sách lặp" → "Tại chỗ, thứ tự quét" → "Lặp chính sách" → "Lặp giá trị và các biến thể" (nhãn khối 5 của hình cần sửa, mục "Hình cần vẽ"); thẻ vai trò "bài toán", "thuật toán", "cải tiến"; dòng mạch dưới khối. Đặt ở `L04-1-04`.
+- Năm khối của `anchor-chain-deck.svg`: "Hai bài toán" → "Đánh giá chính sách lặp" → "Tại chỗ, thứ tự quét" → "Lặp chính sách" → "Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ" (nhãn khối 5 của hình cần sửa, mục "Hình cần vẽ"); thẻ vai trò "bài toán", "thuật toán", "cải tiến"; dòng mạch dưới khối. Đặt ở `L04-1-04`.
 - `anchor-chain-summary.svg` (năm khối, mỗi khối một thẻ bảo đảm và một thẻ giới hạn nét đứt mở khối kế) ở `L04-6-01`; câu trả lời bằng chữ ở `L04-6-02`.
 - Trang tiêu đề mạch không có bản thu nhỏ: NT-RL-18 chỉ cho `h2` và `p.strand-keys`, như Bài 02, Bài 03. Bốn dải `anchor-chain-l2…l5.svg` không dùng (mục 8, điểm 1).
 
@@ -137,7 +139,7 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 | 2. Đánh giá chính sách lặp | `chinh`, bài toán 1 | `L04-2-00` (`#/2`) | $v_\pi$ là điểm bất động của $T_\pi$; $T_\pi$ co; ĐÁNH-GIÁ-LẶP đủ vòng | phương trình Bellman kỳ vọng, $\lVert\cdot\rVert_\infty$ | $V_k\to v_\pi$, ngưỡng $\eta=(1-\gamma)\varepsilon$, chi phí $O(n^2m)$ mỗi lượt | phép lặp thứ nhất: $V\leftarrow T_\pi V$ | 13 | 26 |
 | 3. Cập nhật tại chỗ và thứ tự quét | `cai-tien`, bài toán 1 | `L04-3-00` (`#/3`) | một bảng, ghi đè; thứ tự quét đổi tốc độ, không đổi giới hạn | lượt đồng bộ bỏ phí giá trị mới | ĐÁNH-GIÁ-TẠI-CHỖ, cùng điểm bất động, cùng hệ số $\gamma$ | phép lặp đánh giá rẻ bộ nhớ hơn, cùng bảo đảm | 8 | 13 |
 | 4. Lặp chính sách | `chinh`, bài toán 2 | `L04-4-00` (`#/4`) | giá trị nhìn trước, định lý cải thiện, LẶP-CHÍNH-SÁCH đủ vòng, dừng hữu hạn, ổn định là tối ưu | $v_\pi$ đánh giá được; Định lý 03.17 | chính sách tối ưu sau hữu hạn vòng; sự tồn tại nghiệm của phương trình tối ưu | phép lặp thứ hai: đánh giá ↔ cải thiện | 16 | 29 |
-| 5. Lặp giá trị và các biến thể | `cai-tien`, bài toán 2 | `L04-5-00` (`#/5`) | $T_*$ co; LẶP-GIÁ-TRỊ; khung GPI; lịch bất đồng bộ; bài tổng hợp | mỗi vòng lặp chính sách đánh giá tới hội tụ | $V_k\to v_*$ với chặn $\Delta_*/(1-\gamma)$; lặp chính sách tổng quát nối hai thuật toán; điều kiện "mọi trạng thái vô hạn lần" | phép lặp thứ ba: $V\leftarrow T_*V$, và lịch cập nhật | 15 | 28 |
+| 5. Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ | `cai-tien`, bài toán 2 | `L04-5-00` (`#/5`) | $T_*$ co; LẶP-GIÁ-TRỊ; khung GPI; lịch bất đồng bộ; bài tổng hợp | mỗi vòng lặp chính sách đánh giá tới hội tụ | $V_k\to v_*$ với chặn $\Delta_*/(1-\gamma)$; lặp chính sách tổng quát nối hai thuật toán; điều kiện "mọi trạng thái vô hạn lần" | phép lặp thứ ba: $V\leftarrow T_*V$, và lịch cập nhật | 15 | 28 |
 | 6. Tổng kết | `tong-ket` | `L04-6-00` (`#/6`) | sơ đồ neo có bảo đảm và giới hạn, câu trả lời có điều kiện, kết quả, bảng phương pháp (bảo đảm, giới hạn), câu hỏi tự kiểm tra, bài tập, tài liệu | mạch 1–5 | câu trả lời của bài; nối Bài 05 | trả lời câu hỏi trung tâm kèm giả thiết | 9 | 12 |
 | **Tổng** | | | | | | | **70** | **120** |
 
@@ -166,13 +168,13 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 - **Mặt trang:**
   - "Học tăng cường · Bài 04"
   - "Giải MDP bằng quy hoạch động"
-  - "**Lặp phép nhìn trước một bước thay cho giải hệ và liệt kê.**"
   - "Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội"
   - "Năm học 2026–2027, học kỳ 1"
-- **Số đếm:** không tính (bìa). Luận điểm 16 âm tiết (`THESIS22`).
-- **Ghi chú diễn giả:** Quy hoạch động (dynamic programming) ở đây là các phép lặp dùng hàm động lực $p$ của một MDP hữu hạn. Phép lặp thay cho giải hệ ở bài toán đánh giá và thay cho liệt kê ở bài toán điều khiển. Luận điểm đúng khi $0\le\gamma\lt 1$: lặp toán tử đánh giá đưa mọi bảng về $v_\pi$, lặp toán tử tối ưu đưa mọi bảng về $v_*$; lịch cập nhật từng trạng thái cũng hội tụ khi mọi trạng thái được cập nhật vô hạn lần. Lặp chính sách dùng cùng phép nhìn trước để đổi chính sách. **Nguồn:** ghi chú bài giảng Bài 04, phần mở chương. (≈ 108 âm tiết)
+- **Số đếm:** không tính (bìa).
+- **Ghi chú diễn giả:** Quy hoạch động (dynamic programming) ở đây là các phép lặp dùng hàm động lực $p$ của một MDP hữu hạn. Phép lặp thay cho giải hệ ở bài toán đánh giá và thay cho liệt kê ở bài toán điều khiển. Khi $0\le\gamma\lt 1$, lặp toán tử đánh giá đưa mọi bảng về $v_\pi$, lặp toán tử tối ưu đưa mọi bảng về $v_*$; lịch cập nhật từng trạng thái cũng hội tụ khi mọi trạng thái được cập nhật vô hạn lần. Lặp chính sách dùng cùng phép nhìn trước để đổi chính sách. **Nguồn:** ghi chú bài giảng Bài 04, phần mở chương. (≈ 108 âm tiết)
 - **Lý do:** khung NT11, NT-RL-8. **Mục tiêu:** khung. **Liên kết:** → tiên quyết.
 - **Quyết định:** sửa `L04-A01` cũ (luận điểm mới, rủi ro 17). Nguồn: deck nguồn tr. 1. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`.
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** bỏ `p.thesis` khỏi mặt trang; ghi chú diễn giả giữ ý của câu cũ, viết thành câu thường.
 
 #### `L04-1-02` Tiên quyết: phương trình Bellman kỳ vọng và tối ưu
 - **Dữ liệu:** `data-buoc="tien-quyet"`.
@@ -216,12 +218,13 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
       - "Cập nhật tại chỗ và thứ tự quét"
     - danh sách đánh số:
       - "Lặp chính sách"
-      - "Lặp giá trị và các biến thể"
+      - "Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ"
       - "Tổng kết"
 - **Số đếm:** xem mục 4; trần 60. Tên mạch 2, 3, 4 trùng tiêu đề `##` của ghi chú (`NOTECOPY` theo luật, NT28); tên mạch 1, 5, 6 đặt theo khung của deck (mạch 5 rút gọn, mục 8, điểm 7). Sáu nhãn mới trên hình đều ≤ 5 âm tiết, không tính.
 - **Ghi chú diễn giả:** Năm khối xếp theo thứ tự phụ thuộc. Khối 1 nêu hai bài toán. Khối 2 lặp toán tử đánh giá; khối 3 giữ một bảng và chọn thứ tự quét. Khối 4 xen kẽ đánh giá và cải thiện; khối 5 gộp cải thiện vào từng lượt quét, rồi bỏ yêu cầu quét đủ. Nhãn trên mỗi mũi tên là giới hạn của khối trước; dòng dưới cùng ghi khối nào thuộc mạch nào. **Nguồn:** ghi chú bài giảng Bài 04, §1, hình năm khối. (≈ 86 âm tiết)
 - **Lý do:** TB2 (sơ đồ neo ở mở đầu). **Mục tiêu:** khung. **Liên kết:** ← mục tiêu; → bài toán.
 - **Quyết định:** sửa `L04-A02b` cũ (sáu mạch mới, sơ đồ neo năm khối). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): cập nhật alt theo nhãn mới của hình neo.
+- **Sửa 2026-12-26 (NT-RL-18):** tên mạch 5 theo tiêu đề `##` của ghi chú; tên dài xuống hai dòng, nên `anchor-chain-deck.svg` thu từ 900 xuống 800 px (chữ nhỏ nhất 15,3 px) để danh sách không chạm chân trang.
 
 #### `L04-1-05` Bài toán: hai bài toán của quy hoạch động (dynamic programming)
 - **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`.
@@ -303,11 +306,12 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 
 #### `L04-2-00` Đánh giá chính sách lặp (điểm vào mạch 2)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-2"`.
-- **Mặt trang:** `span.strand-number` "2."; h2 "Đánh giá chính sách lặp"; `p.strand-keys` "toán tử Bellman đánh giá · ánh xạ co · phần dư Bellman · ngưỡng dừng · lượt quét đồng bộ".
+- **Mặt trang:** `span.strand-number` "2."; h2 "Đánh giá chính sách lặp"; `p.strand-keys` "phương trình Bellman kỳ vọng như điểm bất động của toán tử · tính đơn điệu và tính co của toán tử đánh giá · chặn sai số theo phần dư Bellman · ngưỡng dừng theo sai số cho phép · số lượt quét theo hệ số chiết khấu".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: giá trị của một chính sách là điểm bất động của một ánh xạ co, nên lặp ánh xạ đó từ bảng nào cũng hội tụ, không cần giải hệ. Thừa hưởng: phương trình Bellman kỳ vọng và chuẩn cực đại của Bài 03. Đầu ra: thuật toán đánh giá lặp với ngưỡng dừng bảo đảm sai số, và chi phí mỗi lượt. (≈ 85 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← vấn đề trung tâm; → toán tử đánh giá.
 - **Quyết định:** sửa `L04-B00` cũ (tên mạch mới, không dòng dẫn).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "toán tử Bellman đánh giá · ánh xạ co · phần dư Bellman · ngưỡng dừng · lượt quét đồng bộ".
 
 #### `L04-2-01` Tính $v_\pi$ không giải hệ: $v_\pi$ là điểm bất động
 - **Dữ liệu:** `data-buoc="tinh-chat"`.
@@ -522,11 +526,12 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 
 #### `L04-3-00` Cập nhật tại chỗ và thứ tự quét (điểm vào mạch 3)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-3"`.
-- **Mặt trang:** `span.strand-number` "3."; h2 "Cập nhật tại chỗ và thứ tự quét"; `p.strand-keys` "cập nhật tại chỗ · thứ tự quét · cùng điểm bất động · cùng hệ số co · quét ngược hướng chuyển".
+- **Mặt trang:** `span.strand-number` "3."; h2 "Cập nhật tại chỗ và thứ tự quét"; `p.strand-keys` "lượt quét tại chỗ dùng ngay giá trị vừa tính · điểm bất động chung với lượt quét đồng bộ · hệ số co như lượt quét đồng bộ · tốc độ hội tụ theo thứ tự quét · quét ngược hướng chuyển".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: ghi đè ngay vào một bảng vẫn hội tụ về cùng giá trị với cùng hệ số co, và thường nhanh hơn. Thừa hưởng: thuật toán đánh giá lặp, tính co của toán tử đánh giá, chặn phần dư. Đầu ra: thuật toán đánh giá tại chỗ và tác động của thứ tự quét. (≈ 75 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← bài tập mạch 2; → giới hạn của lượt đồng bộ.
 - **Quyết định:** thêm (deck cũ đặt cập nhật tại chỗ ở `L04-F02`, trong mạch lịch cập nhật).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "cập nhật tại chỗ · thứ tự quét · cùng điểm bất động · cùng hệ số co · quét ngược hướng chuyển".
 
 #### `L04-3-01` Ý tưởng: dùng ngay giá trị vừa tính
 - **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="danh-gia-tai-cho"`.
@@ -665,11 +670,12 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 
 #### `L04-4-00` Lặp chính sách (điểm vào mạch 4)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-4"`.
-- **Mặt trang:** `span.strand-number` "4."; h2 "Lặp chính sách"; `p.strand-keys` "giá trị nhìn trước một bước · định lý cải thiện chính sách · chính sách ổn định · dừng sau hữu hạn vòng · tồn tại chính sách tối ưu".
+- **Mặt trang:** `span.strand-number` "4."; h2 "Lặp chính sách"; `p.strand-keys` "định lý cải thiện chính sách qua giá trị nhìn trước · chính sách tham lam với quy tắc phá hòa giữ hành động cũ · số vòng hữu hạn của lặp chính sách · tính tối ưu của chính sách ổn định · sự tồn tại của chính sách tối ưu".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: chọn tham lam theo giá trị của chính sách hiện có không làm giá trị giảm, và lặp lại việc đó dừng ở một chính sách tối ưu. Thừa hưởng: cách tính $v_\pi$ (giải hệ hay lặp) và định lý chứng nhận tối ưu của Bài 03. Đầu ra: thuật toán lặp chính sách, bảo đảm dừng và tối ưu, sự tồn tại nghiệm của phương trình tối ưu. (≈ 95 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← bài tập mạch 3; → bài toán điều khiển.
 - **Quyết định:** sửa `L04-C00`, `L04-D00` cũ (gộp hai mạch cải thiện và lặp chính sách thành một).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "giá trị nhìn trước một bước · định lý cải thiện chính sách · chính sách ổn định · dừng sau hữu hạn vòng · tồn tại chính sách tối ưu".
 
 #### `L04-4-01` Bài toán: tìm chính sách tối ưu không cần liệt kê
 - **Dữ liệu:** `data-buoc="bai-toan"`.
@@ -921,7 +927,7 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 
 **Thời lượng mạch 4:** tiêu đề 0,5; bài toán 1,5; ví dụ 1,5; ứng dụng 1,5; định lý 2,5; ý tưởng chứng minh 2,5; ý tưởng 2,5; listing 2,5; chạy tay 3; cài đặt 1,5; dừng hữu hạn 2; ổn định là tối ưu 2; tồn tại 2; CartPole 1,5; câu hỏi 1,5; bài tập 0,5 → 29 phút.
 
-### Mạch 5. Lặp giá trị và các biến thể
+### Mạch 5. Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ
 
 `#/5`, `data-mach="cai-tien"`, `data-bai-toan="2"`, 15 trang, 28 phút. Ghi chú `## 5.` và Bài tập 04.5, 04.6. Cải tiến của bài toán 2, vòng rút gọn (`data-thuat-toan="lap-gia-tri"`), có chạy tay ba lượt vì Bài 05 và Bài 11 dùng lại.
 
@@ -931,13 +937,14 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 
 **Thứ tự trên deck:** `L04-5-00` → … → `L04-5-14` (mã giữ nguyên ở vòng 1).
 
-#### `L04-5-00` Lặp giá trị và các biến thể (điểm vào mạch 5)
+#### `L04-5-00` Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ (điểm vào mạch 5)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-5"`.
-- **Mặt trang:** `span.strand-number` "5."; h2 "Lặp giá trị và các biến thể"; `p.strand-keys` "toán tử Bellman tối ưu · tính co của $T_*$ · lặp chính sách tổng quát · quy hoạch động bất đồng bộ · lịch cập nhật".
+- **Mặt trang:** `span.strand-number` "5."; h2 "Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ"; `p.strand-keys` "tính co của toán tử Bellman tối ưu · hội tụ của lặp giá trị và ngưỡng dừng theo phần dư · đánh giá một phần xen kẽ cải thiện · lịch cập nhật qua mỗi trạng thái vô hạn lần · chi phí của lặp chính sách so với lặp giá trị".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: cải thiện sau mỗi lượt quét, hay sau mỗi trạng thái, vẫn hội tụ về giá trị tối ưu, vì toán tử Bellman tối ưu cũng co. Thừa hưởng: lặp chính sách, sự tồn tại nghiệm của phương trình tối ưu, chặn phần dư. Đầu ra: lặp giá trị với ngưỡng dừng, khung lặp chính sách tổng quát, điều kiện hội tụ của lịch cập nhật. (≈ 95 âm tiết)
-- **Lý do:** NT-RL-18. Tên "Lặp giá trị và các biến thể" (điều phối viên chốt) dùng đúng như nhau ở h2, nhãn khối 5 của sơ đồ neo, `p.strand-keys` và "Nội dung". **Mục tiêu:** khung. **Liên kết:** ← bài tập mạch 4; → giới hạn của lặp chính sách.
+- **Lý do:** NT-RL-18. Tên "Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ" (điều phối viên chốt) dùng đúng như nhau ở h2, nhãn khối 5 của sơ đồ neo, `p.strand-keys` và "Nội dung". **Mục tiêu:** khung. **Liên kết:** ← bài tập mạch 4; → giới hạn của lặp chính sách.
 - **Quyết định:** sửa `L04-E00` cũ.
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "toán tử Bellman tối ưu · tính co của $T_*$ · lặp chính sách tổng quát · quy hoạch động bất đồng bộ · lịch cập nhật".
 
 #### `L04-5-01` Ý tưởng: cải thiện ngay trong lượt quét
 - **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="lap-gia-tri"`.
@@ -1183,11 +1190,12 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
 
 #### `L04-6-00` Tổng kết (điểm vào mạch 6)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `section.strand-title`, `id="mach-6"`.
-- **Mặt trang:** `span.strand-number` "6."; h2 "Tổng kết"; `p.strand-keys` "điểm bất động · tính co · phần dư · cải thiện chính sách · lịch cập nhật".
+- **Mặt trang:** `span.strand-number` "6."; h2 "Tổng kết"; `p.strand-keys` "điểm bất động của toán tử Bellman · tính co và chặn sai số theo phần dư · định lý cải thiện chính sách và sự tồn tại của chính sách tối ưu · lặp giá trị và lặp chính sách tổng quát · điều kiện hội tụ của quy hoạch động bất đồng bộ".
 - **Số đếm:** không tính.
 - **Ghi chú diễn giả:** ý chính của mạch: bốn phép lặp của bài trả lời câu hỏi trung tâm, mỗi câu trả lời kèm một giả thiết không được bỏ. Thừa hưởng: tính co của hai toán tử Bellman, định lý cải thiện, bốn thuật toán và bài tổng hợp. Việc của mạch: gom kết quả, bảo đảm và giới hạn của từng phương pháp. (≈ 80 âm tiết)
 - **Lý do:** NT15, NT-RL-18. **Mục tiêu:** khung. **Liên kết:** ← lời giải bài tổng hợp `L04-5-14`; → vấn đề trung tâm.
 - **Quyết định:** sửa `L04-G00` cũ.
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "điểm bất động · tính co · phần dư · cải thiện chính sách · lịch cập nhật".
 
 #### `L04-6-01` Tổng kết: vấn đề trung tâm
 - **Dữ liệu:** `data-buoc="tong-ket"`.
@@ -1201,7 +1209,7 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
     - hình: `anchor-chain-summary-l3.svg` (rộng 830 px) (hiện dần)
     - hình: `anchor-chain-summary-l4.svg` (rộng 830 px) (hiện dần)
 - **Số đếm:** xem mục 4; trần 60 (tiêu đề "Tổng kết: …"). `NOTECOPY` ở câu hỏi trung tâm theo luật (NT11, NT28). Mọi thẻ ≤ 5 âm tiết, định tính (TB32). Câu trả lời bằng chữ chuyển sang trang sau.
-- **Ghi chú diễn giả:** Sơ đồ neo của mở đầu trở lại, mỗi khối kèm điều nó bảo đảm và giới hạn mở khối kế. Giải hệ và liệt kê của Bài 03 mở đánh giá lặp. Đánh giá lặp hội tụ về $v_\pi$ nhưng đọc giá trị cũ, nên có cập nhật tại chỗ. Tại chỗ chỉ cho $v_\pi$, nên có lặp chính sách. Lặp chính sách cho chính sách tối ưu nhưng đánh giá tới hội tụ ở mỗi vòng, nên có lặp giá trị và các biến thể. Mọi khối đọc hàm động lực ở mỗi phép cập nhật; đó là giới hạn của cả bài. **Nguồn:** ghi chú bài giảng Bài 04, Tóm tắt chương; sơ đồ mở đầu §1. (≈ 120 âm tiết)
+- **Ghi chú diễn giả:** Sơ đồ neo của mở đầu trở lại, mỗi khối kèm điều nó bảo đảm và giới hạn mở khối kế. Giải hệ và liệt kê của Bài 03 mở đánh giá lặp. Đánh giá lặp hội tụ về $v_\pi$ nhưng đọc giá trị cũ, nên có cập nhật tại chỗ. Tại chỗ chỉ cho $v_\pi$, nên có lặp chính sách. Lặp chính sách cho chính sách tối ưu nhưng đánh giá tới hội tụ ở mỗi vòng, nên có lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ. Mọi khối đọc hàm động lực ở mỗi phép cập nhật; đó là giới hạn của cả bài. **Nguồn:** ghi chú bài giảng Bài 04, Tóm tắt chương; sơ đồ mở đầu §1. (≈ 120 âm tiết)
 - **Lý do:** NT11, TB32 (sơ đồ neo cuối có bảo đảm và giới hạn, mỗi giới hạn mở khối kế; mục 7, lệch 10). **Mục tiêu:** khung. **Liên kết:** ← tiêu đề mạch; → câu trả lời.
 - **Quyết định:** gộp `L04-G01`, `L04-G06` cũ. Vòng 1: danh sách câu trả lời chuyển sang `L04-6-02`; hình đặc tả lại theo mạch 6 góp ý 6-01. Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): cập nhật alt hình neo tổng kết theo nhãn mới.
 
@@ -1260,7 +1268,7 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
     - | Tổng quát | tham lam, rồi $T_\pi^\ell$: rẻ hơn $T_*$ $m$ lần | $p,\tB\gamma,\ell$ | $\ell=1$: lặp giá trị; $\ell\to\infty$: lặp chính sách | quét mọi trạng thái | (hiện dần)
     - | Bất đồng bộ | ô $\sigma_t$ do lịch chọn: $\tD V(\sigma_t)\leftarrow(T\tD V)(\sigma_t)$ | $p,\tB\gamma$, lịch | vô hạn lần: hội tụ | mỗi bước đọc $p$ | (hiện dần)
 - **Số đếm:** xem mục 4; trần 60.
-- **Ghi chú diễn giả:** Ba phương pháp của mạch lặp giá trị và các biến thể. Lặp giá trị dùng chặn phần dư với $T_*$; số lượt tăng như $\tfrac1{1-\gamma}$. Lặp giá trị chỉ có một lượng đánh giá cố định mỗi vòng; lặp chính sách tổng quát cho chọn $\ell$, nằm giữa lặp giá trị và lặp chính sách; hai đầu đã có bảo đảm. Bỏ "vô hạn lần" thì lịch chỉ chọn Mát cho $\tfrac83$ thay cho $\tfrac72$. Mọi bảo đảm thuộc MDP đã cho; trên CartPole rời rạc hóa, đó là mô hình 324 ô ước lượng từ mẫu. Hàng cuối nêu giới hạn của cả bài: mọi phép cập nhật đọc hàm động lực. **Nguồn:** ghi chú bài giảng Bài 04, Hệ quả 04.23, Định nghĩa 04.25, Định lý 04.27. (≈ 130 âm tiết)
+- **Ghi chú diễn giả:** Ba phương pháp của mạch 5: lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ. Lặp giá trị dùng chặn phần dư với $T_*$; số lượt tăng như $\tfrac1{1-\gamma}$. Lặp giá trị chỉ có một lượng đánh giá cố định mỗi vòng; lặp chính sách tổng quát cho chọn $\ell$, nằm giữa lặp giá trị và lặp chính sách; hai đầu đã có bảo đảm. Bỏ "vô hạn lần" thì lịch chỉ chọn Mát cho $\tfrac83$ thay cho $\tfrac72$. Mọi bảo đảm thuộc MDP đã cho; trên CartPole rời rạc hóa, đó là mô hình 324 ô ước lượng từ mẫu. Hàng cuối nêu giới hạn của cả bài: mọi phép cập nhật đọc hàm động lực. **Nguồn:** ghi chú bài giảng Bài 04, Hệ quả 04.23, Định nghĩa 04.25, Định lý 04.27. (≈ 130 âm tiết)
 - **Lý do:** phần sau của bảng phương pháp (tách vì trần 60). **Mục tiêu:** 4, 5. **Liên kết:** ← ba phương pháp đầu; → câu hỏi tự kiểm tra.
 - **Quyết định:** thêm (vòng 1, tách từ bảng sáu hàng). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`. Vòng 2 deck (2026-12-24): $T_*$ bằng lời ("cực đại nhìn trước"), chi phí $O(n^2m)$; "ô $\sigma_t$ do lịch chọn". Vòng 3 deck (2026-12-25): Bảo đảm bằng phép kéo theo; giới hạn lặp giá trị "mỗi lượt cực đại, $O(n^2m)$"; tổng quát "rẻ hơn $T_*$ $m$ lần".
 
@@ -1287,13 +1295,14 @@ Mỗi câu hỏi có đúng một phương án đúng (rủi ro 20); lời giả
     - | 2. Đánh giá chính sách lặp | 04.7, **04.8(c)**, 04.10 | 04.1, 04.2 |
     - | 3. Cập nhật tại chỗ |  | 04.3 |
     - | 4. Lặp chính sách | **04.11(b)**, 04.12, 04.13 | 04.4 |
-    - | 5. Lặp giá trị, biến thể | **04.9(c)**, 04.14, 04.15 | 04.5, 04.6 |
+    - | 5. Lặp giá trị, tổng quát, bất đồng bộ | **04.9(c)**, 04.14, 04.15 | 04.5, 04.6 |
   - "Bài in đậm nên làm trước."
   - "Ghi chú bài giảng · Bài tập"
 - **Số đếm:** xem mục 4; trần 60.
 - **Ghi chú diễn giả:** Mỗi bài nằm ở mạch cung cấp kiến thức cuối cùng nó cần. Ba câu in đậm nên làm trước: 04.8(c) chạy đánh giá lặp cho giá trị hành động của $\pi_1$ từ bảng 0; 04.11(b) chạy giả mã gốc với chi phí $\tfrac{25}2$ và chứng tỏ nó không dừng; 04.9(c) chạy hai lượt lặp giá trị cho giá trị hành động. Bài 04.15 là bài lập trình trên bài toán người đánh bạc. Các bài ở cột "Ghi chú bài giảng" có lời giải trong ghi chú. **Nguồn:** tệp bài tập Bài 04; ghi chú bài giảng Bài 04, Bài tập củng cố. (≈ 104 âm tiết)
 - **Lý do:** NT15, rl-plan/CLAUDE.md (`Mục | Bài tập`, liên kết trình xem). Ba câu được nêu thay cho ba trang riêng (bản giao việc: chỉ thêm trang khi còn ngân sách; mạch 6 đã có 9 trang). **Mục tiêu:** 1–5. **Liên kết:** ← câu hỏi tự kiểm tra; → tài liệu.
 - **Quyết định:** sửa `L04-G05` cũ (theo bảng mạch của tệp bài tập). Vòng 1 deck (2026-12-24): sửa theo các nhận xét `nhan-xet-claude-mach*-2026-12-24-vong1.md`.
+- **Sửa 2026-12-26 (NT-RL-18):** ô mạch 5 ghi "5. Lặp giá trị, tổng quát, bất đồng bộ" theo tên mạch mới.
 
 #### `L04-6-08` Tài liệu tham khảo
 - **Dữ liệu:** `data-buoc="tai-lieu"`.
@@ -1693,7 +1702,7 @@ Hình trong lưới hai cột hiển thị bằng 95 % thuộc tính `width`, n�
 | 2. Đánh giá chính sách lặp | 13 | 26 | 12 | 4 |
 | 3. Cập nhật tại chỗ và thứ tự quét | 8 | 13 | 7 | 2 |
 | 4. Lặp chính sách | 16 | 29 | 15 | 4 |
-| 5. Lặp giá trị và các biến thể | 15 | 28 | 14 | 6 |
+| 5. Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ | 15 | 28 | 14 | 6 |
 | 6. Tổng kết | 9 | 12 | 8 | 1 |
 | **Tổng** | **70** | **120** | **64** | **21** |
 
@@ -1760,7 +1769,7 @@ Hình trong lưới hai cột hiển thị bằng 95 % thuộc tính `width`, n�
 4. **`L04-4-06` đứng trước định lý:** vòng 1 đổi theo quyết định điều phối: định lý, ý tưởng chứng minh, rồi ý tưởng tham lam (mục 7, lệch 5).
 5. **Nguồn của `L04-4-03`:** chấp nhận ghi chú và notebook.
 6. **Chiều cao trang có hình 800 px dưới chữ** (`L04-2-02`, `L04-2-09`, `L04-2-10`, `L04-4-10`, `L04-5-03`, `L04-5-10`) và `racing-mdp-deck.svg` ở `L04-1-06`: người viết deck kiểm khi dựng; nếu tràn khung, thu hình về 720–760 px, không bớt chữ.
-7. **Tên mạch 5:** "Lặp giá trị và các biến thể" ở h2 của `L04-5-00` và "Nội dung" `L04-1-04`; nhãn khối 5 của `anchor-chain-deck.svg`, `anchor-chain-summary.svg` (hình đã vẽ, giới hạn 5 âm tiết) và bảng `L04-6-07` (ô ≤ 6 chữ) ghi "Lặp giá trị, biến thể"; `p.strand-keys` thay cụm trùng tên mạch bằng "tính co của $T_*$" (vòng 2). `materials/lec-04/exercises.md` (bảng mạch, dòng 17) còn tên cũ; tệp đó ngoài phạm vi ghi của storyboard.
+7. **Tên mạch 5:** "Lặp giá trị, lặp chính sách tổng quát và quy hoạch động bất đồng bộ" ở h2 của `L04-5-00` và "Nội dung" `L04-1-04`; nhãn khối 5 của `anchor-chain-deck.svg`, `anchor-chain-summary.svg` (hình đã vẽ, giới hạn 5 âm tiết) và bảng `L04-6-07` (ô ≤ 6 chữ) ghi "Lặp giá trị, biến thể"; `p.strand-keys` thay cụm trùng tên mạch bằng "tính co của $T_*$" (vòng 2). `materials/lec-04/exercises.md` (bảng mạch, dòng 17) còn tên cũ; tệp đó ngoài phạm vi ghi của storyboard.
 8. **Ba bài 04.8(c), 04.9(c), 04.11(b):** chấp nhận, nằm trong bảng `L04-6-07`.
 
 ## Hình cần vẽ
