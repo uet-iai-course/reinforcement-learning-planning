@@ -2543,3 +2543,19 @@ G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy son
 - Sửa thành v2. Vai độ chính xác kiểm lại: không còn phát hiện nghiêm trọng; còn 2 phát hiện trung bình, đã sửa.
 - Trình xem: không có lỗi KaTeX.
 - Chấp nhận. Bảng xử lý: `scratchpad/lec01/g3r/xu-ly.md`.
+
+**Storyboard v1 đã bàn giao** (18:51):
+- 72 trang, 120 phút. Số trang theo mạch: 7/14/11/16/4/14/6.
+- Bắt đầu song song ba việc:
+  - cổng NT: tác tử mới, general-purpose, opus, high;
+  - chấm toàn bài vòng 1: `run_review.sh`, engine auto, `ask.txt` mới ánh xạ tiêu chí thuật toán sang tiêu chí khái niệm;
+  - người vẽ hình vẽ các hình bổ sung.
+
+**Storyboard vòng 1** (18:58):
+- Cổng NT: 0 chặn, 3 nghiêm trọng, 12 trung bình, 15 nhẹ.
+- Codex chấm toàn bài vòng 1 (engine codex): 8 / 8 / 7,5 / 8 / 8 / 7,5 / 7,5.
+- Phân loại ở `g4/xu-ly-sb-v1.md`: chấp nhận mọi mục.
+- N2 khiến phải sửa `exercises.md`: bỏ luật cập nhật dạng sai phân thời gian, chỉ mô tả định tính (GC-RL-22). Giao người viết bài tập sửa.
+- Người viết storyboard sửa.
+
+**exercises.md, sửa theo N2** (19:01): bỏ luật cập nhật dạng sai phân thời gian, chỉ mô tả định tính. Điều phối viên đọc diff và grep; chuỗi kẹt ở 01.14 vẫn đúng chỉ với các tính chất định tính. Chấp nhận.
