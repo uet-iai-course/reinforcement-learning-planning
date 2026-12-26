@@ -14,7 +14,7 @@ Tệp này thay toàn bộ storyboard cũ (70 trang, đợt 2026-10-12 và 2026-
 
 **Câu hỏi trung tâm (trang `L01-1-10`):** Không biết đối thủ, thắng thua chỉ biết ở cuối ván, X học chọn nước tốt thế nào? (ghi chú: "Người chơi học chọn nước đi tốt thế nào khi thắng thua chỉ biết ở cuối ván?"; deck thêm "không biết đối thủ" theo mạch 1, G5, và gọi người chơi là X để dòng ≤ 20 âm tiết)
 
-**Luận điểm bìa (NT11, ≤ 22 âm tiết):** "Học chọn nước đi tốt từ kết quả của các ván đã chơi." (13 âm tiết, một câu, không `<br>`, chỉ dùng từ sinh viên đã có.)
+**Bìa (Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88)):** không có dòng luận điểm. Câu cũ "Học chọn nước đi tốt từ kết quả của các ván đã chơi." bỏ khỏi mặt trang; ý của nó nằm ở ghi chú diễn giả của bìa.
 
 **Mục tiêu học tập (NT-RL-13 của học phần thắng NT11: giữ năm dòng; trang `L01-1-03`):** mở bằng "Sau bài này, sinh viên có thể:"
 
@@ -136,12 +136,12 @@ Liên kết giữa các mạch (NT13):
 - **Dữ liệu:** `data-buoc="bia"`.
 - **Mặt trang:**
   - `h3` "Học tăng cường · Bài 01"; `h1` "Giới thiệu Học tăng cường"
-  - "**Học chọn nước đi tốt từ kết quả của các ván đã chơi.**" (`p.thesis`, 13 âm tiết, THESIS22)
   - "Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội"
   - "Năm học 2026–2027, học kỳ 1"
 - **Số đếm:** không tính (trang tiêu đề mạch hoặc bìa).
 - **Ghi chú diễn giả (ý chính):** Bài dùng trò chơi Tic-tac-toe để đặt các khái niệm đầu tiên của Học tăng cường. Không ai chỉ cho người chơi nước đúng; người chơi chỉ biết thắng hay thua khi ván kết thúc. **Nguồn:** ghi chú bài giảng Bài 01, phần mở chương.
 - **Mục tiêu học tập:** khung.
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** bỏ `p.thesis` khỏi mặt trang; ghi chú diễn giả giữ ý của câu cũ, viết thành câu thường.
 
 #### `L01-1-02` Tiên quyết và quy ước
 - **Dữ liệu:** `data-buoc="tien-quyet"`.
