@@ -18,7 +18,7 @@ Tệp này thay toàn bộ storyboard cũ (deck 66 trang, mê cung $8\times8$, �
 
 **Câu hỏi trung tâm (trang `L02-1-09`, đúng câu của ghi chú):** Một tương tác cần được mô tả thế nào để mỗi cách hành động có một giá trị xác định?
 
-**Luận điểm bìa (NT11, NT-RL-8, ≤ 22 âm tiết; dàn ý rủi ro 9, phương án 1):** "Trạng thái đủ để dự báo và lợi tức hữu hạn cho mỗi chính sách một giá trị." (18 âm tiết, một câu, không `<br>`; bản 4: "đủ để dự báo" thay "đủ thông tin", cùng chữ với bảng `L02-1-05` và sơ đồ; mọi từ đã có sau Bài 01). Điều kiện "phần thưởng đúng ý người thiết kế" ở ghi chú diễn giả của bìa và ở `L02-7-02`.
+**Bìa (Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88)):** không có dòng luận điểm. Câu cũ "Trạng thái đủ để dự báo và lợi tức hữu hạn cho mỗi chính sách một giá trị." bỏ khỏi mặt trang; ý của nó nằm ở ghi chú diễn giả của bìa.
 
 **Mục tiêu học tập (trang `L02-1-03`, NT-RL-13):** mở bằng "Sau bài này, sinh viên có thể:"; năm dòng, mỗi mạch nội dung một dòng (TB19, luật cố định "3–5 dòng"); dòng 2 gộp mục tiêu 2 và 3 của ghi chú (cùng mạch 3). Lệch dàn ý (sáu dòng): mục 7.
 
@@ -190,10 +190,10 @@ Mỗi mục ghi mặt trang đúng như deck bản cuối, rút gọn: thuộc t
 - **Mặt trang:**
   - h3 "Học tăng cường · Bài 02"
   - h1 "Giao diện tác tử–môi trường"
-  - luận điểm: "**Trạng thái đủ để dự báo và lợi tức hữu hạn cho mỗi chính sách một giá trị.**"
   - "Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội"
   - "Năm học 2026–2027, học kỳ 1"
 - **Số đếm:** không tính (bìa hoặc trang tiêu đề mạch).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** bỏ `p.thesis` khỏi mặt trang; ghi chú diễn giả giữ ý của câu cũ, viết thành câu thường.
 
 #### `L02-1-02` Tiên quyết và quy ước
 - **Dữ liệu:** `data-buoc="tien-quyet"`.
@@ -292,8 +292,9 @@ Mỗi mục ghi mặt trang đúng như deck bản cuối, rút gọn: thuộc t
 #### `L02-2-00` Mẫu chuyển và ranh giới tác tử–môi trường (trang tiêu đề mạch)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `class="strand-title"`.
 - **Mặt trang:**
-  - khóa: "ranh giới · mẫu chuyển · quỹ đạo · theo lượt và tiếp diễn · kết thúc và cắt lượt"
+  - khóa: "mẫu chuyển từ bước hiện tại sang bước kế · ranh giới quanh phần tác tử thay đổi tùy ý được · quỹ đạo và thời điểm kết thúc · cắt lượt ở trạng thái không kết thúc · nhiệm vụ theo lượt và nhiệm vụ tiếp diễn"
 - **Số đếm:** không tính (bìa hoặc trang tiêu đề mạch).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "ranh giới · mẫu chuyển · quỹ đạo · theo lượt và tiếp diễn · kết thúc và cắt lượt".
 
 #### `L02-2-01` Một bước tương tác của xe đua
 - **Dữ liệu:** `data-buoc="vi-du"`.
@@ -376,8 +377,9 @@ Mỗi mục ghi mặt trang đúng như deck bản cuối, rút gọn: thuộc t
 #### `L02-3-00` Tính Markov và quá trình quyết định Markov hữu hạn (trang tiêu đề mạch)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `class="strand-title"`.
 - **Mặt trang:**
-  - khóa: "tính Markov · biểu diễn · lịch sử · hàm động lực · MDP hữu hạn"
+  - khóa: "tính Markov của biểu diễn tính từ lịch sử · tính Markov của lịch sử và của quan sát đầy đủ · quan sát một phần và cửa sổ quan sát · hàm động lực của MDP hữu hạn · xác suất chuyển và phần thưởng kỳ vọng suy từ hàm động lực"
 - **Số đếm:** không tính (bìa hoặc trang tiêu đề mạch).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "tính Markov · biểu diễn · lịch sử · hàm động lực · MDP hữu hạn".
 
 #### `L02-3-01` Ví dụ: đèn báo không đủ để dự báo
 - **Dữ liệu:** `data-buoc="vi-du"`.
@@ -509,8 +511,9 @@ Mỗi mục ghi mặt trang đúng như deck bản cuối, rút gọn: thuộc t
 #### `L02-4-00` Lợi tức chiết khấu (trang tiêu đề mạch)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `class="strand-title"`.
 - **Mặt trang:**
-  - khóa: "hệ số chiết khấu · lợi tức chiết khấu · hệ thức truy hồi · trạng thái hấp thụ"
+  - khóa: "hệ thức truy hồi của lợi tức · chặn của lợi tức khi phần thưởng bị chặn · trạng thái hấp thụ thay trạng thái kết thúc · tác tử cận thị và tác tử nhìn xa · hệ số chiết khấu như xác suất không dừng mỗi bước"
 - **Số đếm:** không tính (bìa hoặc trang tiêu đề mạch).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "hệ số chiết khấu · lợi tức chiết khấu · hệ thức truy hồi · trạng thái hấp thụ".
 
 #### `L02-4-01` Luôn chậm: tổng phần thưởng không hữu hạn
 - **Dữ liệu:** `data-buoc="khac"`.
@@ -621,8 +624,9 @@ Mỗi mục ghi mặt trang đúng như deck bản cuối, rút gọn: thuộc t
 #### `L02-5-00` Chính sách, giá trị trạng thái và giá trị hành động (trang tiêu đề mạch)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `class="strand-title"`.
 - **Mặt trang:**
-  - khóa: "chính sách trên trạng thái · giá trị trạng thái · giá trị hành động · dự đoán và điều khiển"
+  - khóa: "chính sách như phân phối hành động theo trạng thái · chính sách tất định như trường hợp riêng · giá trị trạng thái như kỳ vọng của lợi tức · giá trị hành động với hành động đầu cố định · bài toán dự đoán và bài toán điều khiển"
 - **Số đếm:** không tính (bìa hoặc trang tiêu đề mạch).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "chính sách trên trạng thái · giá trị trạng thái · giá trị hành động · dự đoán và điều khiển".
 
 #### `L02-5-01` Một cách lái, nhiều lợi tức
 - **Dữ liệu:** `data-buoc="khac"`.
@@ -746,8 +750,9 @@ Mỗi mục ghi mặt trang đúng như deck bản cuối, rút gọn: thuộc t
 #### `L02-6-00` Thiết kế phần thưởng (trang tiêu đề mạch)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `class="strand-title"`.
 - **Mặt trang:**
-  - khóa: "phần thưởng là đặc tả · cộng hằng số · thưởng mục tiêu phụ · định hình theo thế năng"
+  - khóa: "phần thưởng cho điều cần đạt, không cho cách đạt · độ dịch giá trị khi cộng hằng số · vòng thưởng dương từ thưởng mục tiêu phụ · phép định hình theo thế năng giữ thứ tự chính sách"
 - **Số đếm:** không tính (bìa hoặc trang tiêu đề mạch).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "phần thưởng là đặc tả · cộng hằng số · thưởng mục tiêu phụ · định hình theo thế năng".
 
 #### `L02-6-01` Ứng dụng: thuyền đua CoastRunners
 - **Dữ liệu:** `data-buoc="ung-dung"`.
@@ -900,8 +905,9 @@ Mỗi mục ghi mặt trang đúng như deck bản cuối, rút gọn: thuộc t
 #### `L02-7-00` Tổng kết (trang tiêu đề mạch)
 - **Dữ liệu:** `data-buoc="tieu-de-mach"`, `class="strand-title"`.
 - **Mặt trang:**
-  - khóa: "mẫu chuyển · tính Markov · lợi tức chiết khấu · hàm giá trị · thiết kế phần thưởng"
+  - khóa: "tính Markov của biểu diễn · hàm động lực của MDP hữu hạn · hệ thức truy hồi và chặn của lợi tức · giá trị trạng thái và giá trị hành động · cách sửa phần thưởng giữ nguyên bài toán"
 - **Số đếm:** không tính (bìa hoặc trang tiêu đề mạch).
+- **Sửa 2026-12-26 (NT-RL-8, NT-RL-18, nhật ký hàng 88):** dòng từ khóa viết lại theo kiến thức thu được sau mạch; cũ: "mẫu chuyển · tính Markov · lợi tức chiết khấu · hàm giá trị · thiết kế phần thưởng".
 
 #### `L02-7-01` Tổng kết: sơ đồ của bài
 - **Dữ liệu:** `data-buoc="tong-ket"`.
