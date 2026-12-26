@@ -2478,3 +2478,60 @@ Vai số liệu sửa hai chỗ sai trong kế hoạch:
 - Vai độ chính xác liệt kê lại cây trò chơi bằng script riêng. Mọi số ở mục 2, 4, 5 của outline khớp `so-lieu.md`.
 - Có hai điểm nhẹ, đã chuyển cho người viết ghi chú: chính sách tất định tốt nhất không phải $\pi_d$; phát biểu đủ $\pi_w$.
 - Chấp nhận outline. Commit G1.
+
+**G2.**
+- Người viết ghi chú đã bàn giao lúc 17:33. Phần chính 15 960 `prose`, đọc thêm 1 005. `note_checks` đạt 6/6.
+- Người vẽ hình đã bàn giao 11 hình. Điều phối viên xem contact sheet: nhận hết.
+- Đóng băng ghi chú thành `scratchpad/lec01/g2/lecture-note-v1.md` (1 296 dòng).
+
+| Giờ | Vai | Loại | Mô hình | Effort |
+|---|---|---|---|---|
+| 17:33 | sinh-vien | general-purpose | opus | mặc định của Agent (high) |
+| 17:33 | chuyen-gia | general-purpose | opus | high |
+| 17:33 | do-chinh-xac | general-purpose | opus | high |
+| 17:33 | phe-binh (no-ai-slop Detect) | general-purpose | opus | high |
+| 17:33 | mach-lien-ket | general-purpose | opus | high |
+
+**Kết quả rà ghi chú v1** (bản đóng băng `g2/lecture-note-v1.md`)
+
+| Vai | Chặn | Nghiêm trọng | Trung bình | Nhẹ |
+|---|---:|---:|---:|---:|
+| sinh-vien | 0 | 3 | 11 | 18 |
+| chuyen-gia | 0 | 3 | 8 | 5 |
+| do-chinh-xac | 0 | 1 | 6 | 12 |
+| phe-binh | 0 | 4 | 14 | 15 |
+| mach-lien-ket | 0 | 2 | 9 | 11 |
+
+- Không có số sai: ba vai đã tính lại độc lập.
+- Phân loại của điều phối viên ở `scratchpad/lec01/g2/xu-ly-v1.md`, gồm Q1–Q8 cho các phát hiện nghiêm trọng:
+  - Q1: Định nghĩa 01.19 có ví dụ tự soạn, còn Tình huống 01.5 dùng làm phi ví dụ.
+  - Q2: bảng §6.3 viết theo các tiên đề của Bowling 2023, hàng ràng buộc lấy theo Hình 2.
+  - Q3: phần thưởng học từ sở thích là cách chữa loại thứ nhất.
+  - Q4: viết lại các hệ quả H1–H7; H7 nới theo hai hướng.
+  - Q5: trạng thái của robot.
+  - Q6: trạng thái kết thúc.
+  - Q7: câu khung lặp.
+  - Q8: đoạn dẫn.
+- Bác bỏ một đề xuất của vai mạch liên kết: dùng nước đầu ở $p$ làm ví dụ cho bài toán một bước. Ván cờ còn tiếp sau nước đầu, nên đó không phải bài toán một bước.
+- Các phát hiện trung bình và nhẹ: mặc định chấp nhận.
+- Người biên tập (tác tử viết ghi chú, cùng tác tử, opus, high) bắt đầu lúc 17:44.
+
+**Biên tập v1 → v2** (18:05)
+- Đã sửa đủ Q1–Q8. Không số nào đổi; `g2/kiem_q5.py` xác nhận.
+- Phần chính 15 284 chữ, đọc thêm 1 130. `note_checks` không còn cờ chặn. Trình xem không có lỗi KaTeX.
+- Bảng xử lý: `g2/xu-ly-bien-tap-v1.md`. Đóng băng bản `g2/lecture-note-v2.md`.
+
+Kiểm lại v2, mỗi vai tiếp tục từ tác tử cũ (general-purpose, opus, high):
+- chuyen-gia;
+- do-chinh-xac;
+- mach-lien-ket.
+
+G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy song song vì ghi tệp riêng.
+
+**Đóng G2** (18:12):
+- Vòng 2 đã sửa hết các phát hiện trung bình và nhẹ. Phần chính 15 389 chữ, đọc thêm 1 111.
+- Điều phối viên kiểm trình xem ở 1280 và 390: không có lỗi KaTeX, không có `:::` thô, không hỏng ảnh, không tràn ngang.
+- Chấp nhận ghi chú và 11 hình.
+- Giao cho người viết storyboard ở G4: đồng bộ `outline.md` (mục tiêu M9; Bài tập 01.4(b), 01.8(b), 01.11(c) đã bỏ hay gộp; robot $L=4$).
+- Đưa vào danh sách việc G6: Bài 02 dòng 218 và 858 còn ghi $L=5$.
+- Deck cũ vẫn dùng `delayed-reward.svg` và `learning-signals.svg` (đã sửa) cho tới khi deck mới thay.
