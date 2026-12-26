@@ -2535,3 +2535,11 @@ G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy son
 - Giao cho người viết storyboard ở G4: đồng bộ `outline.md` (mục tiêu M9; Bài tập 01.4(b), 01.8(b), 01.11(c) đã bỏ hay gộp; robot $L=4$).
 - Đưa vào danh sách việc G6: Bài 02 dòng 218 và 858 còn ghi $L=5$.
 - Deck cũ vẫn dùng `delayed-reward.svg` và `learning-signals.svg` (đã sửa) cho tới khi deck mới thay.
+
+**G4 storyboard** (18:13): người viết là tác tử lập kế hoạch của G1 (general-purpose, opus, high), làm tiếp. Bản giao việc: `scratchpad/lec01/g4/brief-storyboard.md`.
+
+**G3 bài tập** (18:35):
+- Vai sinh viên và vai độ chính xác rà bản v1: 1 phát hiện nghiêm trọng (01.14 khẳng định chắc chắn X kẹt ở ô 1), cùng các phát hiện trung bình và nhẹ.
+- Sửa thành v2. Vai độ chính xác kiểm lại: không còn phát hiện nghiêm trọng; còn 2 phát hiện trung bình, đã sửa.
+- Trình xem: không có lỗi KaTeX.
+- Chấp nhận. Bảng xử lý: `scratchpad/lec01/g3r/xu-ly.md`.
