@@ -2738,3 +2738,27 @@ G3, viết bài tập: tác tử mới (general-purpose, opus, high), chạy son
 - Thẻ Bài 1 trong `index.html`: bỏ sai phân thời gian và ε-tham lam, viết theo bảy mạch.
 - Đề xuất cho tác giả: `de-xuat-tac-gia-2026-12-27.md`, gồm 6 đề xuất cấu trúc, 5 sửa ghi chú, 4 câu hỏi ký hiệu và luật, cùng các sửa hình còn lại.
 - Bài 01 xong. Dừng ở đây theo yêu cầu cũ của tác giả: chưa làm Bài 05.
+
+## 2026-12-27 — Sửa trang theo góp ý của tác giả: hình 1-06, mã nội bộ, câu cụt nghĩa (NT-RL-20)
+
+Yêu cầu của tác giả: nhật ký yêu cầu thay đổi, hàng 90–94. Quy tắc mới NT-RL-20 (commit 032f1a3, trần nới d10484a).
+
+| vai | loại tác tử | mô hình | effort | việc |
+|---|---|---|---|---|
+| rà mã nội bộ và câu cụt | general-purpose | opus | high | báo cáo g6/ma-noi-bo.md: 39 dòng mã/tên/nhãn (loại 1–5), 81 dòng câu cụt trên 53 trang |
+| người vẽ | general-purpose | opus | high | 1-06 hình mới `the-co-p-tuan-tu-deck-base/-l1…l4`, bỏ huy hiệu ở 1-07, 5-01, huy hiệu ③ trùng ở 7-01; bỏ H1–H7 ở 6-07/6-09, cột "tình huống → hệ quả: việc cần làm"; nhãn p′/p″, q, R₁ = 0, CoastRunners, "(biến thể)", nhãn cụt loại 5 |
+| người biên tập | general-purpose | opus | high | 55 trang chữ và alt; 4-01 bảng tên + công thức ba chính sách; 6-06 bỏ cột "Cách vượt"; 6-10 dạng bảng |
+| độ chính xác | general-purpose | opus | high | v11: 1 trung bình (cột "khó khăn" sai), 5 nhẹ; v12: 3 nhẹ; trang 1-06/4-01/6-10: 1 trung bình (thuật ngữ "phần thưởng đặt sai") |
+
+Phân loại của điều phối:
+- chấp nhận: mọi dòng loại 1–5 và loại 6 của báo cáo rà, trừ đề xuất bỏ hai đặc điểm ở 1-06 (bác bỏ: ba đặc điểm là định nghĩa trong ghi chú) và câu "Gọi … là thế cờ $p$" (bác bỏ: hình đã có nhãn "thế cờ $p$").
+- chấp nhận: các lỗi độ chính xác v11, v12 và lỗi thuật ngữ 6-10; đều đã sửa và kiểm lại.
+- yêu cầu sửa (điều phối, từ ảnh chụp): v12 lại rút câu cụt ở 1-06 ("gán nhãn ảnh, mỗi ảnh một lần chọn"), 6-10 ("xếp loại, giải thích"), 4-01 ($s$, $\pi$ chưa định nghĩa); nhãn "cận cần L hữu hạn" ở 6-07/6-09 đổi thành "lượt có thể vô hạn". Đã sửa.
+- tác giả chọn (AskUserQuestion): 1-06 phi ví dụ thành hình nhỏ; 4-01 "dùng tên “đều” rồi viết công thức"; 6-06 bỏ cột "Cách vượt"; 6-10 đổi thành bảng; mật độ "Nới trần cho rl-plan".
+- 3-09: hàng DQN đổi thành "trò Atari, khi đánh giá" (DQN huấn luyện bằng thưởng cắt); DQN có tên đầy đủ ở 4-13. Độ chính xác xác nhận.
+
+Kiểm máy (điều phối chạy): `deck_lint` 0 chặn bàn giao, 0 nghiêm trọng, 7 trung bình (LINE20, CELL6, STRUCT cũ), trung vị 35 = trần mới; `footer_check` 0; `formula_overflow` []; trình duyệt 1600/390 trên các trang đổi không lỗi console, không yêu cầu hỏng, không `.katex-error`; điều phối xem ảnh 1-06, 1-07, 4-01, 6-06, 6-07, 6-10. Chữ hình ≥ 15 px (check.py). 72 trang, `data-slide-id` giữ nguyên. `no-ai-slop` Edit mode cho người biên tập.
+
+Ngoài deck: `tools/deck/deck_lint.py` đọc trần theo học phần từ `courses.json` ("caps" của rl-plan: hình 40, chữ 40, nhóm 60 → 80, trung vị 35); kết quả trên ds-foundation và math-4-AI không đổi.
+
+Còn lại: ghi chú bài giảng vẫn dùng mã H1–H7 trong bảng hệ quả (đề xuất cho tác giả, chưa sửa ghi chú).
