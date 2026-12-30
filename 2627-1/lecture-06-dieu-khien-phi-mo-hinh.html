@@ -17,10 +17,10 @@
 
 <section data-slide-id="L06-1-02" data-buoc="tien-quyet" class="compact">
 <h2>Tiên quyết và quy ước</h2>
-<p><strong>Nhắc lại:</strong> đánh giá chính sách không cần hàm động lực $p$:</p>
-<div>$$\begin{aligned}\tD{V(s)}&amp;\leftarrow\tD{V(s)}+\alpha\bigl[\tC Y-\tD{V(s)}\bigr]\\ \tC Y&amp;=\tC{G_t}\ \ (\text{Monte Carlo}),\qquad \tC Y=\tA{R_{t+1}}+\tB\gamma\,\tD{V(S_{t+1})}\ \ (\text{TD(0)})\end{aligned}$$</div>
-<p><strong>Nhắc lại:</strong> cải thiện tham lam theo $\tD V$ cần $p$:</p>
-<div>$$\begin{aligned}\tD{Q_V(s,a)}&amp;=\tA{r(s,a)}+\tB\gamma\sum_{s'}p(s'\mid s,a)\,\tD{V(s')}\\ \pi'(s)&amp;\in\arg\max_a \tD{Q_{v_\pi}(s,a)}\ \Rightarrow\ \tD{v_{\pi'}}\ge\tD{v_\pi}\end{aligned}$$</div>
+<p>Đánh giá chính sách không cần $p$; dòng cuối: TD(0), bước đầu của lượt 1:</p>
+<div>$$\begin{aligned}\tD{V(s)}&amp;\leftarrow\tD{V(s)}+\alpha\bigl[\tC Y-\tD{V(s)}\bigr]\\ \tC Y&amp;=\tC{G_t}\ \ (\text{Monte Carlo}),\qquad \tC Y=\tA{R_{t+1}}+\tB\gamma\,\tD{V(S_{t+1})}\ \ (\text{TD(0)})\\ \tD{V(\mathrm M)}&amp;\leftarrow0+\tfrac12\bigl[\tA2+\tB{\tfrac12}\cdot0-0\bigr]=1\end{aligned}$$</div>
+<p>Cải thiện tham lam theo $\tD V$ cần $p$:</p>
+<div>$$\begin{aligned}\tD{Q_V(s,a)}&amp;=\tA{r(s,a)}+\tB\gamma\sum_{s'}p(s'\mid s,a)\,\tD{V(s')}\\ \pi'(s)&amp;\in\arg\max_a \tD{Q_V(s,a)};\qquad \tD V=\tD{v_\pi}\ \Rightarrow\ \tD{v_{\pi'}}\ge\tD{v_\pi}\end{aligned}$$</div>
 <p><strong>Ký hiệu:</strong> mục tiêu $\tC Y$, bước học $\alpha$, số hành động $m(s)$, giá trị tối ưu $\tD{v_*}$.</p>
 <aside class="notes"><p>Dòng đầu là quy tắc chung của Bài 05 cho một chính sách cố định: Monte Carlo lấy mục tiêu là lợi tức, TD(0) lấy phần thưởng một bước cộng giá trị chiết khấu của trạng thái kế. Bài này cần đổi chính sách. Dòng hai là Định nghĩa 04.13 và Định lý 04.14: chính sách tham lam theo giá trị nhìn trước một bước không kém chính sách cũ, và phép tính đó cần xác suất chuyển. Trung bình mẫu là trường hợp bước học $1/n$. Định lý 05.23 cho TD(0) hội tụ khi mọi trạng thái được cập nhật vô hạn lần và bước học thỏa điều kiện Robbins–Monro; mạch 3 đặt lại điều kiện này trên từng cặp.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, Kiến thức tiên quyết.</p></aside>
 </section>
@@ -29,10 +29,10 @@
 <h2>Mục tiêu học tập</h2>
 <p>Sau bài này, sinh viên có thể:</p>
 <ol>
-<li class="fragment">Giải thích vì sao bảng giá trị trạng thái chưa đủ.</li>
-<li class="fragment">Tính xác suất chọn khi thử đều với xác suất ε.</li>
-<li class="fragment">Chạy tay Monte Carlo, Sarsa và Q-learning.</li>
-<li class="fragment">Phân biệt dữ liệu tự sinh và dữ liệu cũ.</li>
+<li class="fragment">Giải thích vì sao thiếu $p$, bảng $V$ không đủ.</li>
+<li class="fragment">Tính xác suất chọn của chính sách ε-tham lam.</li>
+<li class="fragment">Chạy tay điều khiển Monte Carlo, Sarsa, Q-learning.</li>
+<li class="fragment">Phân biệt chính sách sinh dữ liệu và chính sách được học.</li>
 <li class="fragment">Kiểm giả thiết hội tụ của từng thuật toán.</li>
 </ol>
 <aside class="notes"><p>Dòng một: giải thích vì sao bảng giá trị trạng thái không chọn được hành động khi không có mô hình. Dòng hai: tính phân phối của chính sách ε-tham lam (ε-greedy) theo một bảng: chọn ô lớn nhất, nhưng với xác suất ε chọn đều, kể cả khi đồng hạng, và kiểm một chính sách có thuộc lớp ε-mềm không. Dòng ba: chạy tay điều khiển Monte Carlo, Sarsa và Q-learning trên hai lượt cho trước. Dòng bốn: học theo chính sách (on-policy) khi dữ liệu do chính chính sách được học sinh ra, học khác chính sách (off-policy) khi không; nói chính sách nào sinh dữ liệu và chính sách nào được đánh giá. Dòng năm: với mỗi thuật toán, nêu giả thiết nào của định lý hội tụ đúng hay sai trên một lịch thăm dò và một lịch bước học cụ thể.</p></aside>
@@ -75,9 +75,10 @@
 <div class="grid2 fig-left">
 <div class="r-stack"><img src="img/lec-06/racing-hidden-slide.svg" width="632" alt="Xe đua khi hàm động lực bị che. Ba nút Mát (M), Nóng (N) và Quá nhiệt (Q, kết thúc, giá trị 0). Nhãn cạnh: hành động · ? · thưởng, dấu hỏi thay cho xác suất bị che. Từ Mát: chậm, +1, về Mát; nhanh, +2, ở lại Mát hay sang Nóng. Từ Nóng: chậm, +1, về Mát hay ở lại Nóng; nhanh, −10, vào Quá nhiệt. Chậm nét liền, nhanh nét đứt."/></div>
 <div>
-<p>Hai lượt của Bài 05 từ Mát, ${\tB\gamma=\tfrac12}$; ch: chậm, nh: nhanh.</p>
+<p>Hai lượt của Bài 05 từ Mát, ${\tB\gamma=\tfrac12}$.</p>
+<p><strong>Ký hiệu:</strong> ch là chậm, nh là nhanh.</p>
 <div class="fragment">$$\begin{aligned}\tC{G_0}&amp;=\tA2+\tB{\tfrac12}\cdot\tA1+\tB{\tfrac14}\cdot\tA2\\ &amp;\quad+\tB{\tfrac18}\cdot(\tA{-10})=\tfrac74\end{aligned}$$</div>
-<p><strong>Lưu ý:</strong> tác tử không biết $\pi_*=\pi_1$: nhanh ở Mát, chậm ở Nóng; $\tD{v_*(\mathrm M)}=\tfrac72$.</p>
+<p><strong>Lưu ý:</strong> tác tử không biết ${\pi_*=\pi_1}$: nhanh ở Mát, chậm ở Nóng; ${\tD{v_*(\mathrm M)}=\tfrac72}$.</p>
 </div>
 </div>
 <table class="calc">
@@ -106,13 +107,14 @@
 <img class="figure short-l fragment" data-fragment-index="1" src="img/lec-06/v-needs-p-slide-l1.svg" alt="Lớp 1, xác suất thật: hai vòng trên nhánh nhanh ghi ½ và ½; nhánh chậm vẽ đậm, tô vàng, ghi chọn."/>
 <img class="figure short-l fragment" data-fragment-index="2" src="img/lec-06/v-needs-p-slide-l2.svg" alt="Lớp 2, môi trường khác: hai vòng ghi 1 (sang Mát) và 0 (sang Nóng); lá Nóng mờ; nhánh nhanh vẽ đậm, tô vàng, ghi chọn; nhánh chậm trở lại nét thường."/>
 </figure>
-<div class="fragment" data-fragment-index="1">$$\begin{aligned}\tD{Q_V(\mathrm M,\mathrm{ch})}&amp;=\tA1+\tB{\tfrac12}\cdot\tfrac{93}{128}\approx1{,}36\\ \tD{Q_V(\mathrm M,\mathrm{nh})}&amp;=\tA2+\tB{\tfrac12}\bigl(\tfrac12\cdot\tfrac{93}{128}-\tfrac12\cdot\tfrac{117}{16}\bigr)\approx0{,}35\quad(p=\tfrac12)\end{aligned}$$</div>
-<div class="fragment" data-fragment-index="2">$$\tD{Q_V(\mathrm M,\mathrm{nh})}=\tA2+\tB{\tfrac12}\cdot1\cdot\tfrac{93}{128}\approx2{,}36\quad(p=1)$$</div>
+<div class="fragment" data-fragment-index="1">$$\begin{aligned}\tD{Q_V(\mathrm M,\mathrm{ch})}&amp;=\tA1+\tB{\tfrac12}\cdot\tfrac{93}{128}\approx1{,}36\\ \tD{Q_V(\mathrm M,\mathrm{nh})}&amp;=\tA2+\tB{\tfrac12}\bigl(\tfrac12\cdot\tfrac{93}{128}-\tfrac12\cdot\tfrac{117}{16}\bigr)\approx0{,}35\end{aligned}$$</div>
+<div class="fragment" data-fragment-index="2">$$\tD{Q_V(\mathrm M,\mathrm{nh})}=\tA2+\tB{\tfrac12}\cdot1\cdot\tfrac{93}{128}\approx2{,}36$$</div>
 </div>
 <div>
-<p><strong>Nhắc lại:</strong> lá ghi $\tD V$ của TD(0), $\alpha=\tfrac12$, sau hai lượt.</p>
-<p class="fragment" data-fragment-index="1">$p$ thật: chọn chậm, khác $\pi_1$; $\tD V$ mới học hai lượt.</p>
-<p class="fragment" data-fragment-index="3"><strong>Kết luận:</strong> cùng $\tD V$, đổi $p$ thì đổi lựa chọn; thiếu $p$, cần số cho từng cặp.</p>
+<p>Lá ghi $\tD V$ của TD(0) sau hai lượt.</p>
+<p class="fragment" data-fragment-index="1">${p(\mathrm M\mid\mathrm M,\mathrm{nh})=\tfrac12}$ thật: vẫn chậm, khác $\pi_1$; $\tD V$ mới học hai lượt.</p>
+<p class="fragment" data-fragment-index="2">Môi trường khác, ${p(\mathrm M\mid\mathrm M,\mathrm{nh})=1}$: chọn nhanh.</p>
+<p class="fragment" data-fragment-index="3"><strong>Kết luận:</strong> thiếu $p$, cùng $\tD V$ không chọn được; cần số cho từng cặp.</p>
 </div>
 </div>
 <aside class="notes"><p>Đây là Ví dụ 06.2. Bảng $V$ là ước lượng của Ví dụ 05.10: TD(0) với bước học một nửa, bảng đầu bằng 0, trên hai lượt của Ví dụ 06.1; sau lượt 1 bảng là $(\tfrac{27}{16};-\tfrac{37}8)$, lượt 2 đưa nó về $(\tfrac{93}{128};-\tfrac{117}{16})$. Giá trị nhìn trước một bước của lái nhanh ở Mát là 2 cộng một nửa của tổng hai tích, mỗi tích là xác suất sang một trạng thái nhân giá trị ở lá. Công thức với $p=1$ xét một môi trường khác, trong đó lái nhanh ở Mát luôn giữ xe ở Mát; môi trường này không sinh được hai lượt đã thấy, và chỉ dùng để cho thấy cùng bảng cho lựa chọn ngược lại. Khi biết $p$, như ở Bài 04, phép chọn làm được; đó là điều khiển có mô hình.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, Ví dụ 06.2.</p></aside>
@@ -124,8 +126,8 @@
 <thead><tr><th></th><th>chậm</th><th>nhanh</th></tr></thead>
 <tbody><tr><td>Mát</td><td>$0$</td><td>$0$</td></tr></tbody>
 </table>
-<p>Ô: thưởng trung bình của cặp.</p>
-<div class="box"><p><strong>Câu hỏi:</strong> chọn ô lớn nhất; lần đầu được chậm. Khi nào lái nhanh?</p></div>
+<p>Ô ghi thưởng một bước trung bình.</p>
+<div class="box"><p><strong>Câu hỏi:</strong> chọn ô lớn nhất; lần đầu đồng hạng, rút được chậm. Khi nào lái nhanh?</p></div>
 <ol type="a">
 <li>Ô chậm âm.</li>
 <li>Hết lượt.</li>
@@ -363,7 +365,7 @@
 </tbody>
 </table>
 <img class="figure short-l fragment" data-fragment-index="4" src="img/lec-06/center-shift-deck.svg" width="760" alt="Hàng Mát của bảng Q, cột chậm và nhanh. Sau lượt 1: chậm 0, nhanh 7/4, ô nhanh tô vàng viền đậm ghi tâm. Mũi tên xuống: cột chậm G = −1/2, N = 1; cột nhanh G = −3, N = 2, trung bình 7/4 và −3. Sau lượt 2: chậm −1/2, tô vàng ghi tâm; nhanh −5/8. Hàng mờ, nét đứt: q*(Mát, ·) = 11/4 và 7/2, ô nhanh ghi lớn hơn."/>
-<p class="fragment" data-fragment-index="4">Tâm lùi về chậm vì $\tD Q$ là trung bình của một, hai lợi tức, chưa phải $\tD{q_\pi}$.</p>
+<p class="fragment" data-fragment-index="4">Tâm lùi về chậm vì $\tD Q$ chỉ là trung bình một, hai lợi tức; theo $\tD{q_*}$, nhanh vẫn lớn hơn.</p>
 <aside class="notes"><p>Đây là nửa sau của Ví dụ 06.8; lượt 2 sinh theo chính sách ε-tham lam của bảng sau lượt 1. So với $\pi_1$, lượt 2 có hai bước thăm dò: lái chậm ở Mát, rồi lái nhanh ở Nóng, và bước sau nhận trừ 10. Hàng $t=1$ là dòng thay số của quy tắc cập nhật: bộ đếm lên 2, bước học một nửa, ô đi từ bảy phần tư về trừ năm phần tám. Trung bình của hai lợi tức bảy phần tư và trừ 3 kéo ô lái nhanh xuống dưới ô lái chậm, dù giá trị tối ưu của lái nhanh ở Mát lớn hơn. Hai lượt chưa đủ để trung bình ổn định: ô là trung bình của một hay hai lợi tức, chưa phải $q_\pi$, nên mệnh đề cải thiện chưa áp dụng.</p></aside>
 </section>
 
@@ -381,7 +383,7 @@
 <h2>GLIE: tham lam trong giới hạn với thăm dò vô hạn</h2>
 <div class="box"><p><strong>Định nghĩa.</strong> Dãy $(\pi_t)$ theo bảng $\tD{Q_t}$ là GLIE (greedy in the limit with infinite exploration) khi, hầu chắc chắn:</p>
 <ul>
-<li>mọi cặp được chọn vô hạn lần;</li>
+<li>mọi cặp chọn vô hạn lần;</li>
 <li>ở lần chọn thứ $t$, $\pi_t(\mathcal G_{Q_t}(s)\mid s)\to1$ ở mọi $s$.</li>
 </ul></div>
 <aside class="notes"><p>Đây là Định nghĩa 06.11. Giữ $\varepsilon$ cố định phải trả giá của thăm dò, như ở trang lặp chính sách ε-mềm. Muốn tới chính sách tối ưu, thăm dò phải giảm về 0, nhưng đủ chậm. Định nghĩa tách hai yêu cầu. Yêu cầu thứ nhất: mỗi cặp được thử mãi, hầu chắc chắn. Tham lam trong giới hạn: ở mỗi trạng thái, xác suất chọn một hành động tham lam theo bảng hiện tại tiến về 1. Hai yêu cầu kéo ngược nhau. Với $\varepsilon$ một nửa cố định, lặp chính sách ε-mềm dừng ở một trăm bốn mươi phần sáu mươi bảy, kém ba rưỡi khoảng 1,41. Dòng lịch trong MC-ĐIỀU-KHIỂN là chỗ đặt một lịch như vậy.</p></aside>
@@ -390,18 +392,19 @@
 <section data-slide-id="L06-2-17" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="mc-dieu-khien" class="compact">
 <h2>So sánh ba lịch thăm dò theo số lần ghé</h2>
 <p><strong>Giả thiết:</strong> mỗi trạng thái được ghé vô hạn lần; lịch đếm theo $n=N(s)$; $m=2$.</p>
-<p>Lịch $1/n$, xác suất không thử lại hành động kia: $\prod_{n\ge n_0}\bigl(1-\tfrac1{2n}\bigr)=0$.</p>
-<img class="figure" src="img/lec-06/eps-schedules-deck.svg" width="760" alt="Đồ thị ε theo lần ghé n từ 1 đến 10 cho ba lịch: ε = ½ nằm ngang (nét đứt xám), 1/n giảm chậm (nét liền đậm), 1/n² giảm nhanh (nét chấm). Bên phải ba thẻ. ε = ½: số lần thử kia ∞, ε về 0: không. ε = 1/n, tô vàng, nhãn GLIE: số lần thử kia ∞, ε về 0: có. ε = 1/n²: kỳ vọng ≤ π²/12, ε về 0: có; kỳ vọng số lần chọn hành động không tham lam không vượt tổng ε/2 qua các lần ghé, Σ 1/(2n²) = π²/12."/>
+<p>Lịch $1/n$: hành động kia có xác suất $\tfrac{\varepsilon_n}2=\tfrac1{2n}$; không thử lại: $\prod_{n\ge n_0}\bigl(1-\tfrac1{2n}\bigr)=0$.</p>
+<p>Lịch $1/n^2$: kỳ vọng số lần thử không vượt $\sum_n\tfrac1{2n^2}=\tfrac{\pi^2}{12}$, hữu hạn.</p>
+<img class="figure short-l" src="img/lec-06/eps-schedules-deck.svg" width="760" alt="Đồ thị ε theo lần ghé n từ 1 đến 10 cho ba lịch: ε = ½ nằm ngang (nét đứt xám), 1/n giảm chậm (nét liền đậm), 1/n² giảm nhanh (nét chấm). Bên phải ba thẻ. ε = ½: số lần thử kia ∞, ε về 0: không. ε = 1/n, tô vàng, nhãn GLIE: số lần thử kia ∞, ε về 0: có. ε = 1/n²: kỳ vọng ≤ π²/12, ε về 0: có; kỳ vọng số lần chọn hành động không tham lam không vượt tổng ε/2 qua các lần ghé, Σ 1/(2n²) = π²/12."/>
 <p>Chỉ $1/n$ là GLIE: thử vô hạn lần mà ε vẫn về 0.</p>
 <aside class="notes"><p>Đây là Ví dụ 06.9. Ở lần ghé thứ $n$ với lịch một trên $n$, mỗi hành động có xác suất ít nhất một trên $2n$; tích các xác suất bỏ qua bằng 0 vì chuỗi điều hòa phân kỳ, nên mọi hành động được thử vô hạn lần. Với lịch một trên $n^2$, tổng các xác suất chọn hành động không tham lam hữu hạn, nên theo bổ đề Borel–Cantelli thứ nhất chỉ có hữu hạn lần chọn; trên xe đua, lái nhanh ở Nóng nhận trừ 10 ở mỗi lần thử, không trở lại thành tham lam, và sau một thời điểm không được chọn nữa. Lịch đếm theo lần ghé trạng thái, không theo số lượt.</p></aside>
 </section>
 
 <section data-slide-id="L06-2-18" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="mc-dieu-khien" class="compact">
 <h2>Hội tụ: điều khiển Monte Carlo</h2>
-<p><strong>Nhận xét.</strong> ε cố định, bảng $\tD Q$ ổn định: ε-mềm tốt nhất, khác $\pi_*$.</p>
+<p><strong>Nhận xét.</strong> ε cố định, bảng ổn định: ε-mềm tốt nhất, khác $\pi_*$.</p>
 <img class="figure" src="img/lec-06/eps-soft-best-deck.svg" width="760" alt="Một hình elip là lớp ε-mềm với ε = ½. Trong lớp ba điểm nối bằng mũi tên cải thiện: π đều, v(Mát) = 24/17; tâm chậm, 116/57; tâm π1, 140/67, tô vàng, ghi tốt nhất. Ngoài lớp, điểm π* với v*(Mát) = 7/2; π* ghi tất định, ngoài lớp; đường đứt từ tâm π1 tới π* ghi thiếu 189/134. Các số là giá trị ở Mát, γ = ½."/>
 <p><strong>Ý tưởng chứng minh.</strong> Gộp phần chọn đều vào môi trường; $\pi$ tối ưu ở môi trường mới.</p>
-<p>Với GLIE, học phần không nêu định lý.</p>
+<p>Với GLIE, Sutton và Barto không nêu định lý.</p>
 <aside class="notes"><p>Đây là Nhận xét 06.12: nếu bảng ổn định, bước cải thiện cho lại chính sách cũ, nên chính sách là chính sách ε-mềm tốt nhất. Các số trên hình là giá trị ở Mát với $\varepsilon$ một nửa, theo Ví dụ 06.6 và Nhận xét 06.8. Với GLIE, Sutton và Barto gọi hội tụ của Monte Carlo với khởi đầu thăm dò là câu hỏi mở, và không nêu định lý hội tụ cho dạng có GLIE. Lý do: các lợi tức gộp trong một ô sinh ra dưới nhiều chính sách khác nhau, nên mệnh đề cải thiện, vốn cần $q_\pi$ đúng, không áp được. Trên xe đua, sau lượt 2 chính sách tham lam đã đổi từ $\pi_1$ sang chính sách luôn chậm.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú Bài 06, Nhận xét 06.12; Sutton và Barto (2018), tr. 99.</p></aside>
 </section>
 
@@ -584,7 +587,7 @@
 <tr><td>Tác dụng</td><td>quên giá trị đầu</td><td>nhiễu tắt dần</td></tr>
 <tr><td>$1/N(s,a)$</td><td>có: $\sum_n\tfrac1n=\infty$</td><td>có: $\sum_n\tfrac1{n^2}\lt\infty$</td></tr>
 <tr><td>$\tfrac12$ hằng, chạy tay</td><td>có</td><td><strong>không</strong>: $\sum_n\tfrac14=\infty$</td></tr>
-<tr><td>$1/(t+1)$, cặp ở $t=2^n$</td><td><strong>không</strong></td><td>có</td></tr>
+<tr><td>$1/(t+1)$, cặp ở $t=2^n$</td><td><strong>không</strong>: $\sum_n\tfrac1{2^n+1}\lt\infty$</td><td>có</td></tr>
 <tr><td>$\max(0{,}05;\,n^{-0{,}6})$, thực hành</td><td>có</td><td><strong>không</strong></td></tr>
 </tbody>
 </table>
@@ -594,8 +597,8 @@
 <section data-slide-id="L06-3-08" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="sarsa" class="compact">
 <h2>Hội tụ: Sarsa dạng bảng</h2>
 <div class="box"><p><strong>Định lý.</strong> MDP hữu hạn, $\gamma&lt;1$; $(\pi_t)$ GLIE; Robbins–Monro theo cặp: $\tD{Q_t}\to\tD{q_*}$ hầu chắc chắn.</p></div>
-<img class="figure" src="img/lec-06/sarsa-convergence-chain-deck.svg" width="760" alt="Bốn khối xếp dọc nối bằng ba mũi tên, mỗi mũi tên ghi một giả thiết. Khối 1, mục tiêu Sarsa: Y = R + γ·Q(S′, A′). Mũi tên: tham lam trong giới hạn; xe đua: 1 − 1/(2n) → 1. Khối 2, mục tiêu tối ưu: Y → R + γ·max Q(S′, ·). Mũi tên: Robbins–Monro; nhiễu tắt dần. Khối 3, điểm bất động: Q = T*Q. Mũi tên: thăm dò vô hạn; mọi ô có dữ liệu. Khối 4, tô vàng, mọi cặp: Q_t → q*."/>
-<p><strong>Ý tưởng chứng minh.</strong> Mục tiêu Sarsa dần thành mục tiêu Q-learning.</p>
+<img class="figure short-l" src="img/lec-06/sarsa-convergence-chain-deck.svg" width="760" alt="Bốn khối xếp dọc nối bằng ba mũi tên, mỗi mũi tên ghi một giả thiết. Khối 1, mục tiêu Sarsa: Y = R + γ·Q(S′, A′). Mũi tên: tham lam trong giới hạn; xe đua: 1 − 1/(2n) → 1. Khối 2, mục tiêu tối ưu: Y → R + γ·max Q(S′, ·). Mũi tên: Robbins–Monro; nhiễu tắt dần. Khối 3, điểm bất động: Q = T*Q. Mũi tên: thăm dò vô hạn; mọi ô có dữ liệu. Khối 4, tô vàng, mọi cặp: Q_t → q*."/>
+<p><strong>Ý tưởng chứng minh.</strong> Lịch $1/n$: ô tham lam được đọc với xác suất $1-\tfrac{\varepsilon_n}2=1-\tfrac1{2n}\to1$; mục tiêu Sarsa dần thành mục tiêu tối ưu.</p>
 <aside class="notes"><p>Đây là Định lý 06.18 (Singh, Jaakkola, Littman và Szepesvári 2000; Szepesvári 2010, tr. 67). Giả thiết nền gồm MDP hữu hạn, phần thưởng bị chặn, $\gamma&lt;1$, bảng đầu hữu hạn, mẫu kế tiếp có phân phối $p$ bất kể lịch sử, và bước học được chọn trước mẫu; $\pi_t$ lập từ bảng $Q_t$. Thăm dò vô hạn giữ cho mọi ô tiếp tục nhận dữ liệu. Trên xe đua, với lịch một trên $n$ ở Nóng, mục tiêu của cặp Mát, nhanh đọc ô tham lam ở Nóng với xác suất $1-\tfrac1{2n}$. Tham lam trong giới hạn đưa trung bình theo chính sách của mục tiêu về cực đại của hàng kế tiếp, tức về toán tử Bellman tối ưu $T_*^{Q}$. Robbins–Monro làm nhiễu tắt dần. Từ một thời điểm ngẫu nhiên không biết trước, chính sách tham lam theo bảng là tối ưu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, Định lý 06.18.</p></aside>
 </section>
 
@@ -630,7 +633,7 @@
 <tr><td>Cập nhật lúc nào</td><td>sau khi lượt kết thúc</td><td>sau mỗi chuyển</td></tr>
 <tr><td>Chệch so với $\tD{q_\pi}$</td><td>không: $\pi$ cố định, giữ mọi lượt</td><td>có thể, khi $\tD Q\ne\tD{q_\pi}$</td></tr>
 <tr><td>Hội tụ về $\tD{q_*}$</td><td>học phần không nêu định lý</td><td>có, với GLIE và Robbins–Monro</td></tr>
-<tr><td>Mục tiêu của (Mát, nhanh)</td><td>$\tfrac74$; $-3$</td><td>$2$; $2$; $-\tfrac12$</td></tr>
+<tr><td>Mục tiêu của (Mát, nhanh)</td><td>$\tfrac74$; $-3$</td><td>$2$; $2$ ở lượt 1</td></tr>
 <tr><td>Chi phí mỗi chuyển</td><td>$O(m)$, thêm $O(T)$ bộ nhớ</td><td>$O(m)$</td></tr>
 </tbody>
 </table>
@@ -641,11 +644,11 @@
 <h2>Câu hỏi: một bước Sarsa ở lượt 2</h2>
 <div class="grid2">
 <div>
-<div class="box"><p><strong>Câu hỏi:</strong> Ở lượt 2, Sarsa nhận chuyển $(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{nh})$, $\alpha=\tfrac12$. Ô (Mát, nhanh) của bảng thành bao nhiêu?</p></div>
+<div class="box"><p><strong>Câu hỏi:</strong> Ở lượt 2, Sarsa nhận chuyển $(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{nh})$, $\alpha=\tfrac12$. Ô (Mát, nhanh) thành bao nhiêu?</p></div>
 <table class="calc">
 <thead><tr><th>$\tD Q$</th><th>chậm</th><th>nhanh</th></tr></thead>
 <tbody>
-<tr><td>Mát</td><td>$\tD{\tfrac78}$</td><td>$\tD{\tfrac32}$</td></tr>
+<tr><td>Mát</td><td>$\tD{\tfrac78}=\tfrac12\bigl(1+\tfrac12\cdot\tfrac32\bigr)$</td><td>$\tD{\tfrac32}$</td></tr>
 <tr><td>Nóng</td><td>$\tD{\tfrac34}$</td><td>$\tD{-5}$ <span class="fragment" data-fragment-index="1"><strong>đã chọn</strong></span></td></tr>
 </tbody>
 </table>
@@ -699,9 +702,9 @@
 
 <section data-slide-id="L06-4-01" data-buoc="cai-tien" data-bai-toan="1" data-thuat-toan="q-learning" class="compact">
 <h2>Sarsa học giá trị của chính sách đang thăm dò</h2>
-<p>$\varepsilon=\tfrac23$ cố định: điểm dừng của Sarsa chọn chậm ở Mát.</p>
+<p>$\varepsilon=\tfrac23$ cố định, học Sarsa rồi tắt thăm dò: chọn chậm ở Mát, thu $2$, dưới $\tD{v_*(\mathrm M)}=\tfrac72$.</p>
 <img src="img/lec-06/sarsa-vs-qstar-bars-deck.svg" width="760" alt="Hai khung, mỗi khung hai thanh giá trị hành động ở Mát, chậm và nhanh, cùng thang. Khung trái: Sarsa với ε = ⅔ cố định, q(Mát, ·) tại điểm dừng: chậm 33/17, nhanh 30/17; thanh chậm cao hơn, tô đậm trên nền vàng; kết luận chọn chậm. Khung phải: giá trị tối ưu q*(Mát, ·): chậm 11/4, nhanh 7/2; thanh nhanh cao hơn, tô đậm; kết luận chọn nhanh."/>
-<p>Học $\tD{q_*}$ khi ε cố định, hay từ chuyển cũ, cần mục tiêu đánh giá chính sách tham lam.</p>
+<p>Học $\tD{q_*}$ khi ε cố định, hay từ chuyển chính sách khác sinh, cần mục tiêu tham lam.</p>
 <aside class="notes"><p>Khi học, tác tử vẫn phải thăm dò; sau khi học, chính sách được dùng là chính sách tham lam. Chuyển cũ là các chuyển đã lưu, do một chính sách khác sinh. Sarsa đánh giá chính sách đang thăm dò, nên với $\varepsilon$ hai phần ba nó tính cả rủi ro lái nhanh ở Nóng vào giá trị của lái nhanh ở Mát, và chọn chậm. Trên hai lượt, Sarsa cũng đã chọn chậm ở Mát: ở chuyển $t=1$ của lượt 2, mục tiêu đọc ô trừ 5 của bước thăm dò ở Nóng. Sarsa với GLIE cũng về $q_*$, nhưng phải giảm thăm dò về 0 và chỉ dùng dữ liệu của chính nó; Q-learning giữ được ε cố định khi học, và DQN học được từ các chuyển cũ đã lưu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, §4 (đoạn mở), Ví dụ 06.12.</p></aside>
 </section>
 
@@ -750,10 +753,11 @@
 <div class="box">
 <p><strong>Định nghĩa.</strong></p>
 <div>$$\tC{Y_t}=\underbrace{\tA{R_{t+1}}}_{(1)}+\underbrace{\tB\gamma\max_{a'\in\mathcal A(S_{t+1})}\tD{Q(S_{t+1},a')}}_{(2)}$$</div>
-<p class="formula-legend"><span class="legend-item">(1) thưởng một bước</span> · <span class="legend-item">(2) giá trị kế tiếp theo tham lam</span></p>
+<p class="formula-legend"><span class="legend-item">(1) thưởng</span> · <span class="legend-item">(2) kế tiếp, tham lam</span></p>
 </div>
 <div>$$\begin{aligned}\tC{Y_2}&=\tA2+\tB{\tfrac12}\max\bigl(\tfrac34;0\bigr)=\tfrac{19}8\\\tD{Q(\mathrm M,\mathrm{nh})}&\leftarrow\underbrace{1}_{\tD{Q(\mathrm M,\mathrm{nh})}}+\underbrace{\tfrac12}_{\alpha}\bigl(\tfrac{19}8-1\bigr)=\tfrac{27}{16}\end{aligned}$$</div>
-<p><strong>Trực quan.</strong> Mục tiêu không chứa hành động do $b$ chọn, nên khi $\tD Q=\tD{q_*}$, kỳ vọng mục tiêu là $\tD{q_*}$.</p>
+<p><strong>Trực quan.</strong> $b$ chỉ chọn cặp được sửa, không chọn $A_{t+1}$ của mục tiêu.</p>
+<p>$\tD Q=\tD{q_*}$ cho kỳ vọng mục tiêu $\tD{q_*}$, bất kể $b$; độ phủ cần cho hội tụ.</p>
 <aside class="notes"><p>Có hai phép thay thế. Môi trường cho một mẫu chuyển, thay kỳ vọng theo phần thưởng và trạng thái kế. Bảng hiện tại ước lượng giá trị tốt nhất ở trạng thái kế, thay $q_*$. Số hạng hai là giá trị của trạng thái kế khi từ đó đi theo chính sách tham lam theo bảng; đó là chính sách đích. Mục tiêu không dùng hành động kế tiếp, nên chỉ cần bộ bốn. Ở chuyển lượt 1, $t=2$, mục tiêu là mười chín phần tám, ô Mát, nhanh thành hai mươi bảy phần mười sáu, còn Sarsa cho ba phần hai. Khi bảng đã đúng, kỳ vọng của mục tiêu bằng giá trị tối ưu của cặp, bất kể hành vi.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, Định nghĩa 06.21, Ví dụ 06.13.</p></aside>
 </section>
 
@@ -791,14 +795,14 @@
 <section data-slide-id="L06-4-07" data-buoc="chay-tay" data-bai-toan="1" data-thuat-toan="q-learning" class="compact">
 <h2>Chạy tay Q-learning cạnh Sarsa trên hai lượt</h2>
 <table class="trace calc">
-<thead><tr><th>Lượt, $t$</th><th>Bộ bốn</th><th>$\tC{Y_t}$ Sarsa</th><th>$\tC{Y_t}$ Q-learning</th><th>$\tD{Q(S_t,A_t)}$ Q-learning</th></tr></thead>
+<thead><tr><th>Lượt, $t$</th><th>Bộ bốn; $A_{t+1}$</th><th>$\tC{Y_t}$ Sarsa</th><th>$\tC{Y_t}$ Q-learning</th><th>$\tD Q$ Q-learning</th></tr></thead>
 <tbody>
-<tr class="trace-step fragment" data-fragment-index="1"><td>$1,\ 0$</td><td>$(\mathrm M,\mathrm{nh},\tA2,\mathrm N)$</td><td>$2+\tfrac12\cdot0=2$</td><td>$2+\tfrac12\max(0;0)=2$</td><td>$\tD{1}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="2"><td>$1,\ 1$</td><td>$(\mathrm N,\mathrm{ch},\tA1,\mathrm M)$</td><td>$1+\tfrac12\cdot1=\tfrac32$</td><td>$1+\tfrac12\max(0;1)=\tfrac32$</td><td>$\tD{\tfrac34}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="3"><td>$1,\ 2$</td><td>$(\mathrm M,\mathrm{nh},\tA2,\mathrm N)$</td><td class="trace-cell-changed">$2+\tfrac12\cdot0=2$</td><td class="trace-cell-changed">$2+\tfrac12\max(\tfrac34;0)=\tfrac{19}8$</td><td>$\tD{\tfrac{27}{16}}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="1"><td>$1,\ 0$</td><td>$(\mathrm M,\mathrm{nh},\tA2,\mathrm N);\ \mathrm{ch}$</td><td>$2+\tfrac12\cdot0=2$</td><td>$2+\tfrac12\max(0;0)=2$</td><td>$\tD{1}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="2"><td>$1,\ 1$</td><td>$(\mathrm N,\mathrm{ch},\tA1,\mathrm M);\ \mathrm{nh}$</td><td>$1+\tfrac12\cdot1=\tfrac32$</td><td>$1+\tfrac12\max(0;1)=\tfrac32$</td><td>$\tD{\tfrac34}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td>$1,\ 2$</td><td>$(\mathrm M,\mathrm{nh},\tA2,\mathrm N);\ \mathrm{nh}$</td><td class="trace-cell-changed">$2+\tfrac12\cdot0=2$</td><td class="trace-cell-changed">$2+\tfrac12\max(\tfrac34;0)=\tfrac{19}8$</td><td>$\tD{\tfrac{27}{16}}$</td></tr>
 <tr class="trace-step fragment" data-fragment-index="4"><td>$1,\ 3$</td><td>$(\mathrm N,\mathrm{nh},\tA{-10},\mathrm Q)$</td><td>$-10$</td><td>$-10$</td><td>$\tD{-5}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="5"><td>$2,\ 0$</td><td>$(\mathrm M,\mathrm{ch},\tA1,\mathrm M)$</td><td>$\boxed{1+\tfrac12\cdot\tfrac32=\tfrac74}$</td><td>$\boxed{1+\tfrac12\max(0;\tfrac{27}{16})=\tfrac{59}{32}}$</td><td>$\tD{\tfrac{59}{64}}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="6"><td>$2,\ 1$</td><td>$(\mathrm M,\mathrm{nh},\tA2,\mathrm N)$</td><td class="trace-cell-changed">$2+\tfrac12\cdot(-5)=-\tfrac12$</td><td class="trace-cell-changed">$2+\tfrac12\max(\tfrac34;-5)=\tfrac{19}8$</td><td>$\tD{\tfrac{65}{32}}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="5"><td>$2,\ 0$</td><td>$(\mathrm M,\mathrm{ch},\tA1,\mathrm M);\ \mathrm{nh}$</td><td>$\boxed{1+\tfrac12\cdot\tfrac32=\tfrac74}$</td><td>$\boxed{1+\tfrac12\max(0;\tfrac{27}{16})=\tfrac{59}{32}}$</td><td>$\tD{\tfrac{59}{64}}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="6"><td>$2,\ 1$</td><td>$(\mathrm M,\mathrm{nh},\tA2,\mathrm N);\ \mathrm{nh}$</td><td class="trace-cell-changed">$2+\tfrac12\cdot(-5)=-\tfrac12$</td><td class="trace-cell-changed">$2+\tfrac12\max(\tfrac34;-5)=\tfrac{19}8$</td><td>$\tD{\tfrac{65}{32}}$</td></tr>
 <tr class="trace-step fragment" data-fragment-index="7"><td>$2,\ 2$</td><td>$(\mathrm N,\mathrm{nh},\tA{-10},\mathrm Q)$</td><td>$-10$</td><td>$-10$</td><td>$\tD{-\tfrac{15}2}$</td></tr>
 </tbody>
 </table>
@@ -820,8 +824,9 @@
 </table>
 </div>
 <div>
-<p class="caption">α, γ, ε bằng ½; vàng: hai mục tiêu khác; khung: bảng đã khác.</p>
-<p class="fragment" data-fragment-index="8">Ở Mát: Q-learning chọn nhanh; Sarsa chậm, chưa ở điểm dừng.</p>
+<p class="caption">α = γ = ½; không ô dùng ε: lượt sẵn dùng được.</p>
+<p class="caption">Vàng: mục tiêu khác; khung: bảng khác.</p>
+<p class="fragment" data-fragment-index="8">Ở Mát, Q-learning chọn nhanh; Sarsa chậm, chưa tới điểm dừng (ε = ½: nhanh).</p>
 </div>
 </div>
 <aside class="notes"><p>Mỗi hàng là một lần chạy dòng 2.2–2.3. Hai mục tiêu khác nhau lần đầu ở $t=2$ của lượt 1, chuyển của trang ý tưởng. Ở $t=1$ của lượt 2, khoảng cách lớn hơn: Sarsa đọc trừ 5, Q-learning vẫn đọc ba phần tư. Ở $t=0$ của lượt 2, hai mục tiêu cùng đọc ô Mát, nhanh, nhưng bảng Sarsa có ba phần hai, bảng Q-learning có hai mươi bảy phần mười sáu. Sau hai lượt, Q-learning chọn nhanh ở Mát như chính sách tối ưu; Sarsa chọn chậm. Ở điểm dừng với $\varepsilon$ một nửa, Sarsa cũng chọn nhanh ở Mát. Đây là kết quả hữu hạn với bước học hằng một nửa, không thỏa Robbins–Monro: hai bảng chưa là điểm dừng, cũng chưa là giới hạn của định lý.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, Ví dụ 06.14.</p></aside>
@@ -831,7 +836,12 @@
 <h2>Cài đặt Q-learning</h2>
 <p>Khác SARSA:</p>
 <ul>
-<li>ở điểm cắt, mục tiêu đọc $\max_{a'}\tD{Q(S_L,a')}$, không rút hành động nào;</li>
+<li>ở điểm cắt $t=L$:</li>
+</ul>
+<table class="calc"><thead><tr><th></th><th>Sarsa</th><th>Q-learning</th></tr></thead>
+<tbody><tr><td>rút hành động</td><td>$A_L\sim\pi_\varepsilon$</td><td>không</td></tr>
+<tr><td>mục tiêu đọc</td><td>$\tD{Q(S_L,A_L)}$</td><td>$\max_{a'}\tD{Q(S_L,a')}$</td></tr></tbody></table>
+<ul>
 <li>hành động được chọn sau cập nhật, theo bảng mới;</li>
 <li>sau khi học: tham lam theo $\tD Q$, tắt thăm dò.</li>
 </ul>
@@ -840,26 +850,19 @@
 
 <section data-slide-id="L06-4-09" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="q-learning" class="compact">
 <h2>Hội tụ: Q-learning dạng bảng</h2>
-<div class="box">
-<p><strong>Định lý.</strong> <strong>Giả thiết:</strong></p>
-<ul>
-<li>MDP hữu hạn, $\gamma&lt;1$;</li>
-<li>độ phủ, cả ε cố định: mọi cặp cập nhật vô hạn lần;</li>
-<li>Robbins–Monro theo cặp.</li>
-</ul>
-<p><strong>Kết luận:</strong> $\tD{Q_t}\to\tD{q_*}$ hầu chắc chắn.</p>
-</div>
-<p><strong>Ý tưởng chứng minh.</strong> Mục tiêu lấy mẫu $T$ của Bellman tối ưu; $T$ co, điểm bất động $\tD{q_*}$:</p>
-<div>$$\mathbb E\bigl[\tC{Y_t}\mid\mathrm M,\mathrm{nh}\bigr]_{\tD Q=\tD{q_*}}=\tA2+\tB{\tfrac12}\bigl(\tfrac12\cdot\tfrac72+\tfrac12\cdot\tfrac52\bigr)=\tfrac72=\tD{q_*(\mathrm M,\mathrm{nh})}$$</div>
+<div class="box"><p><strong>Định lý.</strong> MDP hữu hạn, $\gamma&lt;1$; độ phủ: mọi cặp sửa vô hạn lần, cả ε cố định; Robbins–Monro theo cặp. $\tD{Q_t}\to\tD{q_*}$ hầu chắc chắn.</p></div>
+<p><strong>Ý tưởng chứng minh.</strong> Mục tiêu lấy mẫu $T_*^{Q}Q$; $T_*^{Q}$ co: khoảng cách lớn nhất nhân với không quá $\gamma$, chỉ $\tD{q_*}$ đứng yên:</p>
+<div>$$\begin{aligned}\text{Q-learning: }&amp;\mathbb E\bigl[\tC{Y_t}\mid\mathrm M,\mathrm{nh}\bigr]_{\tD{q_*}}=\tA2+\tB{\tfrac12}\bigl(\underbrace{\tfrac12}_{p}\cdot\underbrace{\tfrac72}_{v_*(\mathrm M)}+\underbrace{\tfrac12}_{p}\cdot\underbrace{\tfrac52}_{v_*(\mathrm N)}\bigr)=\tfrac72\\\text{Sarsa, }\varepsilon=\tfrac23\text{: }&amp;\tA2+\tB{\tfrac12}\bigl(\tfrac12\cdot\underbrace{\tfrac{13}4}_{\frac13\cdot\frac{11}4+\frac23\cdot\frac72}+\tfrac12\cdot\underbrace{\bigl(-\tfrac53\bigr)}_{\frac23\cdot\frac52+\frac13\cdot(-10)}\bigr)=\tfrac{115}{48}\ne\tfrac72\end{aligned}$$</div>
 <aside class="notes"><p>Định lý 06.24, theo Watkins và Dayan (1992); Jaakkola, Jordan và Singh (1994); Tsitsiklis (1994); phát biểu ở Sutton và Barto (2018, tr. 131) và Szepesvári (2010, tr. 56–57). Định lý không cần GLIE: hành vi giữ $\varepsilon$ cố định vẫn có độ phủ. Bước học hằng một nửa của hai lượt chạy tay không thỏa Robbins–Monro. Mục tiêu là một mẫu của toán tử Bellman tối ưu $T_*^{Q}$; toán tử này co theo chuẩn cực đại trên cặp, như Mệnh đề 04.21, nên trong cập nhật kỳ vọng sai số cực đại giảm. Bỏ độ phủ, ô lái nhanh ở Mát của chỗ kẹt giữ 0; bỏ Robbins–Monro, ô dao động mãi quanh kỳ vọng của mục tiêu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, Định lý 06.24.</p></aside>
 </section>
 
 <section data-slide-id="L06-4-10" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="q-learning" class="compact">
 <h2>Thành tích khi học và sau khi học</h2>
-<p>Với $\varepsilon=\tfrac23$, hành vi Sarsa là ε-mềm tốt nhất, thu hơn hành vi Q-learning.</p>
-<p>Hành vi Q-learning: ε-tham lam tâm $\pi_1$, thu $\tfrac{34}{19}$ ở Mát.</p>
-<p>Với $\varepsilon=\tfrac12$, hai hành vi cùng tâm $\pi_1$.</p>
-<img class="figure" src="img/lec-06/behavior-risk-deck.svg" width="820" alt="Hai cột. Cột Sarsa, hành vi tâm chậm; cột Q-learning, hành vi tâm nhanh. Mỗi cột: Mát, cạnh lái nhanh tô vàng xuống Nóng, ghi chọn nhanh: 1/3 ở cột Sarsa (nét vừa), chọn nhanh: 2/3 ở cột Q-learning (nét dày gấp đôi); từ Nóng, cạnh đỏ có gạch xuống Quá nhiệt, ghi nhanh, ⅓, −10, như nhau ở hai cột. Dưới mỗi cột hai ô giá trị ở Mát: Sarsa khi học 32/17 (tô vàng), tắt thăm dò 2; Q-learning khi học 34/19 (tô vàng), tắt thăm dò 7/2."/>
+<p>$\varepsilon=\tfrac23$: hành vi Sarsa ε-mềm tốt nhất.</p>
+<p>Hành vi $b$ của Q-learning, tâm $\pi_1$, cũng ε-mềm nên thu không hơn: $\tfrac{34}{19}&lt;\tfrac{32}{17}$.</p>
+<div>$$\begin{aligned}v_b(\mathrm M)&amp;=\tfrac13\bigl(\tA1+\tB{\tfrac12}v_b(\mathrm M)\bigr)+\tfrac23\bigl(\tA2+\tB{\tfrac14}(v_b(\mathrm M)+v_b(\mathrm N))\bigr)\\ v_b(\mathrm N)&amp;=\tfrac23\bigl(\tA1+\tB{\tfrac14}(v_b(\mathrm M)+v_b(\mathrm N))\bigr)+\tfrac13\cdot(\tA{-10})\ \Rightarrow\ v_b(\mathrm M)=\tfrac{34}{19}\end{aligned}$$</div>
+<p>Với $\varepsilon=\tfrac12$, hai hành vi cùng tâm $\pi_1$, cùng thu $\tfrac{140}{67}$.</p>
+<img class="figure short" src="img/lec-06/behavior-risk-deck.svg" width="820" alt="Hai cột. Cột Sarsa, hành vi tâm chậm; cột Q-learning, hành vi tâm nhanh. Mỗi cột: Mát, cạnh lái nhanh tô vàng xuống Nóng, ghi chọn nhanh: 1/3 ở cột Sarsa (nét vừa), chọn nhanh: 2/3 ở cột Q-learning (nét dày gấp đôi); từ Nóng, cạnh đỏ có gạch xuống Quá nhiệt, ghi nhanh, ⅓, −10, như nhau ở hai cột. Dưới mỗi cột hai ô giá trị ở Mát: Sarsa khi học 32/17 (tô vàng), tắt thăm dò 2; Q-learning khi học 34/19 (tô vàng), tắt thăm dò 7/2."/>
 <aside class="notes"><p>Nhận xét 06.25: điểm dừng của Q-learning không phụ thuộc hành vi, nhưng lợi tức thu được trong khi học là lợi tức của hành vi. Với $\varepsilon$ cố định, hành vi của Sarsa là chính sách ε-mềm tốt nhất, nên thu không ít hơn hành vi của Q-learning. Các số ở Mát là của Ví dụ 06.15, tính bằng phương trình Bellman như ở trang điểm dừng của Sarsa. Trên hình, hành vi của Q-learning lái nhanh ở Mát với xác suất hai phần ba, nên tới Nóng thường hơn, nơi bước thăm dò lái nhanh và nhận trừ 10. Sau khi tắt thăm dò, thứ tự đảo. Với $\varepsilon=\tfrac12$, cả hai cùng chọn nhanh ở Mát, nên khác biệt này chỉ có khi ε đủ lớn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, Nhận xét 06.25, Ví dụ 06.15; Sutton và Barto (2018), Ví dụ 6.6.</p></aside>
 </section>
 
@@ -867,7 +870,7 @@
 <h2>Ba cách đọc hàng giá trị kế tiếp</h2>
 <p>Thay ô $A_{t+1}$ rút ngẫu nhiên bằng trung bình theo $\pi$: cùng kỳ vọng, ít nhiễu.</p>
 <div>$$\tC{Y_t}=\tA{R_{t+1}}+\tB\gamma\sum_{a'}\pi(a'\mid S_{t+1})\,\tD{Q(S_{t+1},a')}$$</div>
-<p class="formula-legend"><span class="legend-item">$\pi$: ε-tham lam ở Sarsa kỳ vọng (Expected Sarsa)</span> · <span class="legend-item">dòng 2 của MỤC-TIÊU-Q-LEARNING: max thành tổng</span></p>
+<p class="formula-legend"><span class="legend-item">$\pi$: ε-tham lam ở Sarsa kỳ vọng (Expected Sarsa), $\varepsilon=0$ ở Q-learning</span> · <span class="legend-item">dòng 2 của MỤC-TIÊU-Q-LEARNING: max thành tổng</span></p>
 <p>Sarsa kỳ vọng: $\tD{Q(\mathrm M,\mathrm{nh})}\leftarrow1+\tfrac12\bigl(\tfrac{73}{32}-1\bigr)=\tfrac{105}{64}$.</p>
 <img class="figure short" src="img/lec-06/expected-sarsa-weights-deck.svg" width="820" alt="Ba khung, mỗi khung có hàng Nóng hai ô giá trị chậm 3/4, nhanh 0 và một hàng trọng số phía trên, đường nối tô vàng khi trọng số khác 0. Sarsa, một mẫu: nhanh: trọng số 0 và 1, Y = 2 + ½·0 = 2. Sarsa kỳ vọng, ε-tham lam, ε = ½: trọng số 3/4 và 1/4, Y = 2 + ½·9/16 = 73/32. Q-learning, tham lam: trọng số 1 và 0, Y = 2 + ½·¾ = 19/8. Chú giải: viên tròn là trọng số, ô lục là hàng Nóng. Dòng cuối: kỳ vọng của Sarsa: ¾·19/8 + ¼·2 = 73/32."/>
 <aside class="notes"><p>Với $\varepsilon$ một nửa, chính sách ε-tham lam ở Nóng là ba phần tư chậm, một phần tư nhanh. Hai số ba phần tư trên hình khác nghĩa: một là xác suất, một là giá trị. Lấy trung bình theo chính sách được bảy mươi ba phần ba mươi hai; Sarsa đọc ô nhanh bằng 0 và được 2, Q-learning đọc cực đại và được mười chín phần tám. Sarsa là bản lấy mẫu một hành động của Sarsa kỳ vọng: hai mục tiêu có cùng kỳ vọng khi biết trạng thái kế, và Sarsa kỳ vọng không mang nhiễu của phép rút. Phép cực đại trên các ước lượng có nhiễu cho giá trị chệch lên, gọi là thiên lệch cực đại (maximization bias).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, Nhận xét 06.26, Ví dụ 06.16; Sutton và Barto (2018), §6.7.</p></aside>
@@ -882,7 +885,7 @@
 <tr><td>Dữ liệu dùng</td><td>cả lượt ($T$ chuyển)</td><td>bộ năm</td><td>bộ bốn</td></tr>
 <tr><td>Chính sách<br>được đánh giá</td><td>ε-tham lam<br>đang dùng</td><td>ε-tham lam<br>đang dùng</td><td>tham lam theo $\tD Q$</td></tr>
 <tr><td>Theo hay khác<br>chính sách</td><td>theo</td><td>theo</td><td>khác: dùng được chuyển cũ</td></tr>
-<tr><td>Điểm dừng,<br>ε cố định</td><td>ε-mềm tốt nhất</td><td>ε-mềm tốt nhất</td><td>$\tD{q_*}$</td></tr>
+<tr><td>Điểm dừng,<br>ε cố định</td><td>$\tD q$ của ε-mềm tốt nhất</td><td>$\tD q$ của ε-mềm tốt nhất</td><td>$\tD{q_*}$</td></tr>
 <tr><td>Hội tụ về $\tD{q_*}$</td><td>với GLIE:<br>không nêu định lý</td><td>GLIE, Robbins–Monro<br>theo cặp</td><td>độ phủ, Robbins–Monro<br>theo cặp</td></tr>
 </tbody>
 </table>
@@ -1033,7 +1036,7 @@
 <ul>
 <li class="fragment">Học giá trị cặp, không cần $p$; tham lam bị kẹt; ε-tham lam theo $\tD{q_\pi}$ đúng không giảm giá trị.</li>
 <li class="fragment">Tới $\tD{q_*}$, cùng Robbins–Monro theo cặp: Sarsa cần GLIE; Q-learning chỉ cần độ phủ.</li>
-<li class="fragment">ε cố định: với $\tfrac23$, hành vi Sarsa thu hơn Q-learning; với $\tfrac12$, như nhau.</li>
+<li class="fragment">ε cố định, tại điểm dừng: hành vi Sarsa thu hơn với $\tfrac23$, bằng với $\tfrac12$.</li>
 <li class="fragment">Bảng đã về $\tD{q_*}$, tắt thăm dò: Q-learning cho $\pi_*$.</li>
 </ul>
 <aside class="notes"><p>Câu trả lời có điều kiện cho cả bài, trong phạm vi giả thiết nền. Bảng giá trị hành động bỏ được hàm động lực khỏi bước cải thiện, và chính sách tham lam theo giá trị tối ưu là chính sách tối ưu; chính sách ε-tham lam giữ cho mọi cặp còn nhận dữ liệu. Giới hạn chung: một ô không học được từ dữ liệu của ô khác; trên Lunar Lander rời rạc hóa, sau ba nghìn lượt Sarsa mới cập nhật 4 784 trong 8 748 cặp. Học phần không nêu định lý cho điều khiển Monte Carlo với GLIE. Nguồn của các định lý: Singh và cộng sự (2000); Watkins và Dayan (1992).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, phần mở chương, Tóm tắt chương, §4.4.</p></aside>
@@ -1044,9 +1047,9 @@
 <div class="box">
 <p><strong>Câu hỏi:</strong> trả lời và nêu kết quả đã dùng.</p>
 <ol>
-<li class="fragment">Sarsa, ε dương cố định, bước học $1/N(s,a)$: bảng có chắc về $\tD{q_*}$ không? Nếu ổn định, bảng đánh giá chính sách nào?</li>
-<li class="fragment">Lối sát vách đá ngắn nhất, lối xa vách dài hơn; rơi xuống bị phạt nặng; ε = 0,1 cố định. Sarsa và Q-learning học lối nào?</li>
-<li class="fragment">Có chuyển cũ do chính sách khác sinh: thuật toán nào dùng được mà không sửa mục tiêu?</li>
+<li class="fragment">Sarsa, ε dương cố định, bước học $1/N(s,a)$: bảng có chắc về $\tD{q_*}$? Nếu ổn định, bảng đánh giá chính sách nào?</li>
+<li class="fragment">Vách đá: lối sát vách ngắn nhất; mỗi bước trừ như nhau, rơi bị trừ nặng; ε = 0,1 cố định. Tham lam theo bảng Sarsa, bảng Q-learning đi lối nào?</li>
+<li class="fragment">Có chuyển do chính sách khác sinh: thuật toán nào dùng được, không sửa mục tiêu?</li>
 </ol>
 </div>
 <aside class="notes"><p>Câu 1: không, vì $\varepsilon$ cố định vi phạm tham lam trong giới hạn; nếu ổn định, bảng là giá trị của chính sách ε-tham lam theo chính nó, chính sách ε-mềm tốt nhất. Câu 2: Sarsa học đường an toàn xa vách và thu nhiều hơn khi học, phù hợp Nhận xét 06.25: hành vi của nó ở điểm dừng là chính sách ε-mềm tốt nhất; Q-learning học đường ngắn nhất sát vách, tối ưu khi tắt thăm dò (Sutton và Barto 2018, Ví dụ 6.6). Câu 3: Q-learning, vì mục tiêu không dùng hành động của hành vi ở trạng thái kế; dữ liệu cũ còn phải đủ độ phủ thì định lý mới áp dụng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 06, câu hỏi ôn cuối chương.</p></aside>
