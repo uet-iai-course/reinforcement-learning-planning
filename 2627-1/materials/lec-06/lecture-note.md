@@ -1163,22 +1163,28 @@ Dùng $1-x\le e^{-x}$ và $\sum_n1/n=\infty$; với $1/n^2$, cộng các xác su
 ::: exercise Bài tập 06.6 (Sarsa và Q-learning khi ε cố định)
 Xét xe đua với $\varepsilon=\tfrac23$ cố định và bước học thỏa Định nghĩa 06.17.
 
-- (a) Tính $q$ của chính sách ε-tham lam tâm $\pi_{\mathrm{ch}}$, và chứng tỏ đó là một điểm dừng của Sarsa.
+- (a) Chứng tỏ $q=(\tfrac{33}{17};\tfrac{30}{17};\tfrac{13}{17};-10)$ của chính sách ε-tham lam tâm $\pi_{\mathrm{ch}}$, như ở Ví dụ 06.12, là một điểm dừng của Sarsa.
 - (b) Tính $q$ của chính sách ε-tham lam tâm $\pi_1$, và chứng tỏ đó không là điểm dừng của Sarsa.
-- (c) Bảng Q-learning hội tụ về đâu? Chính sách tham lam theo bảng đó là gì?
+- (c) Q-learning ở đây thỏa những giả thiết nào của Định lý 06.24? Từ đó bảng Q-learning hội tụ về đâu, và chính sách tham lam theo bảng đó là gì?
 - (d) So thành tích ở Mát của hành vi khi học và của chính sách tham lam sau khi tắt thăm dò, cho hai thuật toán.
 :::
 
 ::: hint
-Một điểm dừng của Sarsa là $q$ của chính sách ε-tham lam theo chính nó: tính $q$, rồi kiểm tham lam theo $q$ có cho lại tâm đã giả sử không. Với $\varepsilon=\tfrac23$, hành động tham lam có xác suất $\tfrac23$, hành động kia $\tfrac13$.
+Một điểm dừng của Sarsa là $q$ của chính sách ε-tham lam theo chính nó: ở (a) và (b), kiểm tham lam theo $q$ có cho lại tâm đã giả sử không; ở (b), tính $q$ trước. Ở (c), đối chiếu từng giả thiết của Định lý 06.24 với hành vi và bước học đã cho. Với $\varepsilon=\tfrac23$, hành động tham lam có xác suất $\tfrac23$, hành động kia $\tfrac13$.
 :::
 
 ::: solution
-**Câu (a).** Như Ví dụ 06.12: $v=(\tfrac{32}{17};-\tfrac{48}{17})$, $q=(\tfrac{33}{17};\tfrac{30}{17};\tfrac{13}{17};-10)$. Tham lam theo $q$ chọn chậm ở Mát ($\tfrac{33}{17}>\tfrac{30}{17}$) và ở Nóng ($\tfrac{13}{17}>-10$), đúng tâm $\pi_{\mathrm{ch}}$, nên mục tiêu kỳ vọng ở mọi cặp bằng $q$: đây là điểm dừng.
+**Câu (a).** Theo Ví dụ 06.12, $q$ là giá trị hành động của chính sách ε-tham lam tâm $\pi_{\mathrm{ch}}$, với $v=(\tfrac{32}{17};-\tfrac{48}{17})$. Tham lam theo $q$ chọn chậm ở Mát ($\tfrac{33}{17}>\tfrac{30}{17}$) và ở Nóng ($\tfrac{13}{17}>-10$), đúng tâm $\pi_{\mathrm{ch}}$. Vậy chính sách ε-tham lam theo $q$ chính là chính sách có giá trị $q$, nên mục tiêu Sarsa kỳ vọng ở mọi cặp bằng $q$: đây là điểm dừng.
 
 **Câu (b).** Chính sách chọn nhanh ở Mát với xác suất $\tfrac23$, chậm ở Nóng với xác suất $\tfrac23$. Phương trình Bellman kỳ vọng cho $v=(\tfrac{34}{19};-\tfrac{54}{19})$ và $q=(\tfrac{36}{19};\tfrac{33}{19};\tfrac{14}{19};-10)$. Tham lam theo $q$ chọn chậm ở Mát, vì $\tfrac{36}{19}>\tfrac{33}{19}$, khác tâm $\pi_1$, nên bảng này không là điểm dừng.
 
-**Câu (c).** Theo Định lý 06.24, về $q_*=(\tfrac{11}4;\tfrac72;\tfrac52;-10)$: hành vi ε-tham lam với $\varepsilon=\tfrac23$ giữ mọi cặp được chọn. Chính sách tham lam là $\pi_1$.
+**Câu (c).** Từng giả thiết của Định lý 06.24:
+
+- **giả thiết nền** (Nhận xét 06.16): xe đua là MDP hữu hạn, phần thưởng bị chặn, $\gamma=\tfrac12<1$;
+- **độ phủ:** với $\varepsilon=\tfrac23$ cố định, mỗi hành động có xác suất ít nhất $\tfrac\varepsilon2=\tfrac13$ ở mọi lần ghé. Mát được ghé ở đầu mỗi lượt, và mỗi lượt sang Nóng với xác suất ít nhất $\tfrac13\cdot\tfrac12=\tfrac16$, nên cả hai trạng thái được ghé vô hạn lần và mọi cặp được cập nhật vô hạn lần, hầu chắc chắn;
+- **bước học:** thỏa Định nghĩa 06.17 theo đề.
+
+Định lý không cần GLIE, nên $\varepsilon$ cố định không vi phạm giả thiết nào. Bảng hội tụ hầu chắc chắn về $q_*=(\tfrac{11}4;\tfrac72;\tfrac52;-10)$. Tham lam theo $q_*$ chọn nhanh ở Mát ($\tfrac72>\tfrac{11}4$) và chậm ở Nóng ($\tfrac52>-10$), tức $\pi_1$.
 
 **Câu (d).** Hành vi của Sarsa là chính sách của (a), thu $v(\mathrm M)=\tfrac{32}{17}\approx1{,}88$; hành vi của Q-learning là chính sách của (b), thu $\tfrac{34}{19}\approx1{,}79$. Sau khi tắt thăm dò, Sarsa dùng $\pi_{\mathrm{ch}}$, thu $2$; Q-learning dùng $\pi_1$, thu $\tfrac72$. Sarsa thu nhiều hơn khi học, Q-learning thu nhiều hơn sau khi học.
 :::
