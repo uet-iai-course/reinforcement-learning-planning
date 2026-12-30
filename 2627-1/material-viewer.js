@@ -62,7 +62,7 @@
       console.error(detail);
     }
     layoutElement.hidden = true;
-    document.title = "Không thể mở tài liệu · Học tăng cường";
+    document.title = "Không thể mở tài liệu · Học tăng cường và lập kế hoạch";
   }
 
   function readRequest() {
@@ -596,7 +596,7 @@
 
       const title = firstHeading.textContent.trim();
       titleElement.textContent = title;
-      document.title = `${title} · Học tăng cường`;
+      document.title = `${title} · Học tăng cường và lập kế hoạch`;
       firstHeading.remove();
 
       const warnings = [];
