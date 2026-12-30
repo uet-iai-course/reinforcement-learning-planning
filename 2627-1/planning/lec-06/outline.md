@@ -438,7 +438,7 @@ Số đo bản hiện tại (`count_note_words.py 06`): raw 25 662, **prose 21 7
 | tham lam trong giới hạn với thăm dò vô hạn | greedy in the limit with infinite exploration (GLIE) | Định nghĩa 06.11 | giữ "GLIE" sau lần đầu |
 | Sarsa | Sarsa (state–action–reward–state–action) | Thuật toán 06.14 | giữ tên riêng; một câu giải thích tên theo bộ năm |
 | mục tiêu Sarsa; sai số TD | Sarsa target; TD error | Định nghĩa 06.13 | "sai số TD" thay "sai lệch Sarsa" của bản cũ |
-| học cùng chính sách; học khác chính sách | on-policy learning; off-policy learning | Định nghĩa 06.20 | |
+| học theo chính sách; học khác chính sách | on-policy learning; off-policy learning | Định nghĩa 06.20 | |
 | chính sách hành vi; chính sách đích | behavior policy; target policy | Định nghĩa 06.20 | GC-RL-23 gọi "chính sách mục tiêu"; bản này giữ "chính sách đích" của ghi chú cũ và Bài 07, 08 (Định nghĩa 06.14 cũ được Bài 07, 08 dẫn với tên này), tránh trùng với "mục tiêu cập nhật" (mục 8, rủi ro 11) |
 | Q-learning; mục tiêu Q-learning | Q-learning; Q-learning target | Định nghĩa 06.21 | giữ tên riêng |
 | mục tiêu cực đại | max target | §4.2 | |

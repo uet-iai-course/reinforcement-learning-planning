@@ -1849,3 +1849,10 @@ Bắt đầu G1 17:55; ngân sách tới 05:55 ngày 31/12. Báo cáo 15 phút: 
 | G2(c) người viết mã | general-purpose | opus | high | scratchpad lec06/code/ |
 | G2(b) người vẽ hình | general-purpose | opus | high | img/lec-06/*.svg |
 | Cổng G1 | điều phối viên | — | — | outline sửa 9 mục sau kiểm độ chính xác (mục 8 "Sửa sau cổng G1"); quyết định ký hiệu: toán tử Bellman tối ưu trên bảng $Q$ viết $T_*^{Q}$ (giữ $T_*$ của Bài 04 cho $V$, không thêm chữ $\mathcal T$). Commit outline. |
+| G2(a) người viết ghi chú | general-purpose | opus | high | materials/lec-06/lecture-note.md |
+| G2(c) người viết mã: bàn giao | — | — | — | 11 hàm + 3 tệp kiểm trong scratchpad lec06/code; điều phối viên chạy lại 15 tệp: mọi assert qua; ghi nhận: ε=1/N(s) làm lượt MC rất dài trên xe đua (90/100 chạm 10 000 bước) → rủi ro 21 của outline, ghi chú nêu một câu |
+| G2(b) người vẽ hình: bàn giao | — | — | — | 17 SVG (16 mới, behavior-target vẽ lại); điều phối viên xem ba bảng ảnh: không chồng chữ; tính lại ba-mục-tiêu (Sarsa 2 → 3/2, Sarsa kỳ vọng 73/32 → 105/64, Q-learning 19/8 → 27/16), cập nhật Sarsa lượt 1 (1; 3/4; 3/2; −5), ngưỡng 6/11 (4/67 tại ½, −3/17 tại ⅔): đúng. Chấp nhận. |
+| G2(a) người viết ghi chú: bàn giao | — | — | — | v1 phần chính 13 555, Đọc thêm 1 917, mã 994; note_checks sạch cờ chặn; đóng băng scratchpad lec06/frozen/lecture-note-v1.md. Chấp nhận độ dài (dưới trần 16 000; các vai đề xuất cắt). |
+| G2 năm vai rà (sinh-vien, chuyen-gia, do-chinh-xac, phe-binh, mach-lien-ket) | general-purpose ×5 | opus | high | scratchpad lec06/ra/*.md |
+| Năm vai rà ghi chú v1 | — | — | — | sinh-vien 0/2/17/12; chuyen-gia 0/2/6/7; do-chinh-xac 0/2/3/8; phe-binh 0/6/22/19; mach-lien-ket 0/2/10/11 (chặn/nghiêm trọng/trung bình/nhẹ). Phân loại: scratchpad lec06/xu-ly-ra-v1.md (21 quyết định; on-policy = "theo chính sách" theo VP-RL-3; π_deu như Bài 05). |
+| Ghi chú v2 + sửa vòng 2 | — | — | — | do-chinh-xac v2: 0 lỗi số mới, nghiêm trọng đã sửa; 4 trung bình + 5 nhẹ còn lại → biên tập viên sửa; điều phối viên tính lại số mới 189/134 = 7/2 − (¾·141/67 + ¼·137/67): đúng. Phần chính 13 258, viewer 0 lỗi. Commit ghi chú + 17 SVG. |
