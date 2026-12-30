@@ -2301,3 +2301,16 @@ Chấm storyboard: toàn bài vòng 3 8,0–8,5; mạch vòng 2: 1 8,0–8,5, 2 
 Storyboard v4 (13:38, lượt đổi chiến lược): 72 trang, trung vị 35; khuôn đường tính ở 1-08, 2-07, 3-03, 4-03; chuỗi ý tưởng chứng minh ở 2-14, 3-12, 3-13, 4-07, 4-08, 4-11; 4-12 ghi rõ mục tiêu TD (phương án C cũng đúng với mục tiêu MC). H27 giao người vẽ. Chấm vòng cuối: toàn bài vòng 4, mạch vòng 3.
 Vòng chấm cuối storyboard: toàn bài vòng 4 8,0–8,5 (Claude CLI); mạch vòng 3: 1 8,0–8,5; 2 8,0–8,5; 3 8,0–8,5; 4 8,0–8,5 (Claude); 5 7,5–9,0 (Claude). Script: PLATEAU yes ở cả sáu phần → đứng điểm lần 2, dừng chấm storyboard (quy trình mục 4). Lượt sửa cuối chỉ lỗi tính đúng; điểm thiếu ghi vào đề xuất tác giả.
 Storyboard v5 (14:15): 13 sửa tính đúng (1-08, 2-03, 2-14, 4-12, 5-04…); 22 đề xuất trình bày còn lại trong bảng mục 7 → đề xuất tác giả. Điều phối viên chấp nhận storyboard làm bản cuối G4.
+
+G4 commit 3e20451 (storyboard v5, 26 báo cáo chấm, hình H1–H27). G5 bắt đầu 14:20; ba người viết song song, mỗi người một tệp (scratchpad lec05/brief-deck-chia.md):
+| G5 người viết deck A (phần đầu, mạch 1–2, chân trang) | general-purpose | opus | high | lecture-05-du-doan-phi-mo-hinh.html |
+| G5 người viết deck B (mạch 3) | general-purpose | opus | high | _lec05-phan-m3.html (tệp thử) |
+| G5 người viết deck C (mạch 4–5) | general-purpose | opus | high | _lec05-phan-m45.html (tệp thử) |
+Đính chính giờ: storyboard v5 xong khoảng 14:00, G5 bắt đầu khoảng 14:02 (không phải 14:15/14:20 như ghi ở trên).
+
+Deck v1 (14:30): điều phối viên ghép ba phần (cắt giữa dấu BEGIN/END MACH; tệp thử chuyển ra scratchpad). 72 trang, 8 trang tiêu đề mạch… (5 mạch). order_check 12/12 đạt. deck_lint: trung vị 37 > 35 (DECKMED); SYLL40 ở 2-05 (50), 2-14 (50), 3-13 (48), 4-11 (48): ngoại lệ trần 50 của storyboard; OBJ12 ở 2-09, 3-03, 3-04, 3-05 là báo nhầm (dòng mở bằng "Mục tiêu …" bị coi là mục tiêu học tập); NOTECOPY 1-04 là tên mạch; STRUCT: 6 style="" ở phần A. Quy ước chung: phương án trắc nghiệm `ol type="a"` (chữ thường, như deck 04). Đóng băng lec05/frozen/deck-v1.html.
+| G5 rà độ chính xác deck v1 | general-purpose | opus | high | scratchpad lec05/ra-deck/do-chinh-xac-v1.md (song song với chấm năm mạch vòng 1) |
+Người viết C gửi bản vá quy ước cho mạch 4–5 (c-tools/m45-quyuoc.diff: 4-02 r-stack, 4-12 ol type=a, 4-07 grid2 tránh chạm đáy 864>863): giữ lại, áp trong lượt biên tập (deck v1 đang đóng băng để rà và chấm).
+Phân loại deck v1 (độ chính xác + chấm năm mạch vòng 1): scratchpad lec05/xu-ly-deck-v1.md. Biên tập viên: người viết A (SendMessage).
+Điều phối viên xem ảnh 4-12 (ed1): số đúng (lượt quét 1: 0+½·7=3,5); còn hai điểm cho lượt sau: câu hỏi 'Giá trị Mát làm gì?' và phương án cụt nghĩa (NT-RL-20); hình quỹ đạo hiện cùng câu hỏi nên lộ đáp án → hình thành fragment sau phương án.
+Deck v2 + sửa ngắn (2-19 lý do a/c, 4-11 αn(s)≤1, 4-12 câu hỏi đủ nghĩa, ba phương án): do-chinh-xac kiểm lại 12/12 đạt; điều phối viên xem ảnh 2-19 và 4-12 ở 1600 (tính lại E[V2(M)]=18/17; 0 katex-error ở 1600/390). Commit cuối chu kỳ vòng 1.
