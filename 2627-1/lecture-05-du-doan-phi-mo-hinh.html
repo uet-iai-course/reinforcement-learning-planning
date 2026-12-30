@@ -52,7 +52,7 @@
 <li><a href="#/5">Tổng kết</a></li>
 </ol>
 </div>
-<aside class="notes"><p>Khối đầu là bài toán: dự đoán khi chỉ có các lượt. Ba khối sau là ba phương pháp, xếp theo giới hạn mà phương pháp trước để lại. Mô hình đếm từ hai lượt lệch xa xác suất thật, nên Monte Carlo dùng thẳng lợi tức. Monte Carlo chờ hết lượt, nên TD(0) cập nhật sau mỗi chuyển. TD(0) phụ thuộc thứ tự các lượt, nên cập nhật theo lô quét lại cả tập lượt với bảng giữ cố định trong mỗi lượt quét. Mạch Tổng kết dùng lại sơ đồ này, thêm bảo đảm và giới hạn của từng khối.</p></aside>
+<aside class="notes"><p>Khối đầu là bài toán: dự đoán khi chỉ có các lượt. Ba khối sau là ba phương pháp, xếp theo giới hạn mà phương pháp trước để lại. Mô hình đếm sai $2{,}18$ ở Mát và vẫn phải dựng rồi giải một mô hình; vì $v_\pi$ là kỳ vọng của lợi tức, Monte Carlo lấy thẳng trung bình các lợi tức quan sát được. Monte Carlo chờ hết lượt, nên TD(0) cập nhật sau mỗi chuyển. TD(0) phụ thuộc thứ tự các lượt, nên cập nhật theo lô quét lại cả tập lượt với bảng giữ cố định trong mỗi lượt quét. Mạch Tổng kết dùng lại sơ đồ này, thêm bảo đảm và giới hạn của từng khối.</p></aside>
 </section>
 
 <section data-slide-id="L05-1-05" data-buoc="bai-toan" data-bai-toan="1">
@@ -92,7 +92,7 @@
 </section>
 
 <section data-slide-id="L05-1-08" data-buoc="vi-du" data-bai-toan="1" class="compact">
-<h2>Mốc so sánh: đếm tần suất rồi giải hệ</h2>
+<h2>Mốc so sánh: dựng mô hình đếm rồi giải hệ</h2>
 <div class="grid2 fig-left">
 <div class="r-stack"><img src="img/lec-05/count-model-deck.svg" width="800" alt="Đếm chuyển từ hai lượt. Từ Mát bốn chuyển, phần thưởng +2, +2, +1, +2: một về Mát, ba sang Nóng; tần suất sang Nóng 3/4, xác suất thật 1/4; thưởng trung bình 7/4. Từ Nóng ba chuyển: một về Mát, hai vào Quá nhiệt; thưởng trung bình −19/3. Cột giá trị: nghiệm mô hình đếm (−10/13; −84/13) cạnh v_π (24/17; −84/17)."/></div>
 <div>
@@ -101,7 +101,7 @@
 </div>
 </div>
 <div class="fragment">$$\begin{aligned}\hat{\tD V}(\mathrm M)&=\tA{\tfrac74}+\tB{\tfrac12}\bigl[\tfrac14\hat{\tD V}(\mathrm M)+\tfrac34\hat{\tD V}(\mathrm N)\bigr]\\\hat{\tD V}(\mathrm N)&=\tA{-\tfrac{19}3}+\tB{\tfrac12}\cdot\tfrac13\hat{\tD V}(\mathrm M)\quad\Longrightarrow\quad\hat{\tD V}=\bigl(-\tfrac{10}{13};-\tfrac{84}{13}\bigr)\end{aligned}$$</div>
-<p class="fragment">Mốc cho các phương pháp sau: tần suất $\tfrac34$ quá cao, nghiệm Mát sai $2{,}18$.</p>
+<p class="fragment">Mốc cho các phương pháp sau: nghiệm Mát sai $2{,}18$, vì tần suất $\tfrac34$ quá cao.</p>
 <aside class="notes"><p>Đây là Định nghĩa 05.2 và Ví dụ 05.2. Từ Mát: $\hat p(\mathrm M\mid\mathrm M)=\tfrac14$, $\hat p(\mathrm N\mid\mathrm M)=\tfrac34$, $\hat r(\mathrm M)=\tfrac74$. Từ Nóng: $\hat p(\mathrm M\mid\mathrm N)=\tfrac13$, vào Quá nhiệt $\tfrac23$, $\hat r(\mathrm N)=-\tfrac{19}3$. Câu hỏi của trang trước có lời giải trên hình: bốn chuyển rời Mát, ba đến Nóng. Hàng Nóng có ba chuyển, một về Mát, hai vào Quá nhiệt với $V=0$. Giải hệ được $(-\tfrac{10}{13};-\tfrac{84}{13})$, sai $\lvert-\tfrac{10}{13}-\tfrac{24}{17}\rvert\approx2{,}18$ ở Mát và $1{,}52$ ở Nóng. Các thuật toán của bài được so với mốc này trên cùng hai lượt; khi số lượt tăng, tần suất và thưởng trung bình tiến về giá trị thật. Dưới chọn đều, xác suất thật từ Mát sang Nóng là $\tfrac12\cdot\tfrac12=\tfrac14$; mô hình tin tần suất $\tfrac34$ nên đánh giá Mát thấp. Hàng Mát gộp chuyển chậm và chuyển nhanh, vì $\hat p$ đếm theo trạng thái dưới chính sách đang xét. Cách này là có mô hình: tác tử dựng $(\hat p,\hat r)$ trước khi tính giá trị.</p></aside>
 </section>
 
@@ -132,7 +132,7 @@
 
 <section data-slide-id="L05-2-01" data-buoc="tinh-chat" data-bai-toan="1" class="compact">
 <h2>Giá trị là kỳ vọng của lợi tức</h2>
-<p>Mô hình đếm sai $2{,}18$ ở Mát vì tần suất sai; lợi tức không cần tần suất.</p>
+<p>Mô hình đếm sai $2{,}18$ ở Mát; lợi tức quan sát được dùng thẳng, không dựng mô hình.</p>
 <div class="r-stack"><img src="img/lec-05/returns-backward-deck.svg" width="820" alt="Lượt 1 trên trục thời gian: Mát, Nóng, Mát, Nóng, Quá nhiệt ở t = 0 đến 4, phần thưởng 2, 1, 2, −10. Mũi tên cong tính ngược từ phải sang trái: G3 = −10, G2 = −3, G1 = −1/2, G0 = 7/4."/></div>
 <div>$$\mathbb E_\pi[G_t\mid S_t=s]=\tD{v_\pi(s)}$$</div>
 <p>Khi xe ở $s$ tại bước cố định $t$, $G_t$ là một mẫu có kỳ vọng $\tD{v_\pi(s)}$.</p>
@@ -208,9 +208,17 @@
 <aside class="notes"><p>Đây là Định nghĩa 05.7, quy tắc (2.1). Bước học $\alpha$ thuộc $(0,1]$ và có thể đổi theo lần cập nhật, viết $\alpha_n(s)$ ở lần cập nhật thứ $n$ của $s$. Quy tắc sửa một ô $V(s)$ của bảng; mọi ô khác giữ nguyên. Mục tiêu $Y$ là một số tính từ dữ liệu. Vì $\alpha\le1$, giá trị mới $(1-\alpha)V(s)+\alpha Y$ nằm giữa ước lượng cũ và mục tiêu. Dòng thay số: ước lượng cũ $\tfrac74$, bước học $\tfrac12$, mục tiêu $-\tfrac12$, sai lệch $-\tfrac94$; kết quả $\tfrac58$ là trung bình mẫu của trang trước. Mọi phương pháp của bài dùng dạng này, chỉ khác ở mục tiêu và bước học.</p></aside>
 </section>
 
+<section data-slide-id="L05-2-09" data-buoc="y-tuong" data-thuat-toan="mc-lan-ghe-dau" class="compact">
+<h2>Mục tiêu Monte Carlo: ví dụ và phi ví dụ</h2>
+<p>Mục tiêu Monte Carlo $\tC Y=G_t$ là lợi tức từ lần ghé $s$ tới hết lượt, không đọc bảng.</p>
+<div class="r-stack"><img src="img/lec-05/mc-target-pair-base.svg" width="820" alt="Hai khung trên lượt 1. Khung trái, mục tiêu Monte Carlo: lợi tức gom bốn phần thưởng 2, 1, 2, −10; G0 = 7/4 theo lần ghé đầu, G2 = −3 theo mọi lần ghé. Khung phải, chỉ phần thưởng đầu: chỉ lấy R1 = 2, kỳ vọng 3/2 khác 24/17."/></div>
+<p>Phần thưởng $\tA{R_1}=2$ không là mục tiêu Monte Carlo, vì nó bỏ mọi phần thưởng sau bước đầu.</p>
+<aside class="notes"><p>Mục tiêu Monte Carlo gom mọi phần thưởng từ bước $t$ đến hết lượt và không đọc bảng $V$. Ở lượt 1, quy tắc lần ghé đầu tiên dùng mục tiêu $G_0=\tfrac74$ tại Mát; quy tắc mọi lần ghé dùng thêm $G_2=-3$. Phần thưởng $R_1$ có kỳ vọng $r_\pi(\mathrm M)=\tfrac32$, khác $v_\pi(\mathrm M)=\tfrac{24}{17}$, nên quy tắc dùng nó ước lượng phần thưởng một bước chứ không ước lượng giá trị. Ở bài toán khác, chẳng hạn ước lượng phần thưởng trung bình, $R_1$ là một mục tiêu cập nhật hợp lệ.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú Bài 05, Định nghĩa 05.7.</p></aside>
+</section>
+
 <section data-slide-id="L05-2-08" data-buoc="y-tuong" data-thuat-toan="mc-lan-ghe-dau" class="compact">
 <h2>Trung bình mẫu là trường hợp $\alpha_n=1/n$</h2>
-<p>Với $g_n(s)$ là mẫu thứ $n$, $V_n(s)$ là trung bình $n$ mẫu đầu:</p>
+<p>Mẫu thứ $n$ là mục tiêu Monte Carlo $g_n(s)$; bước $\tfrac1n$ cho trung bình mẫu $V_n(s)$:</p>
 <div>$$\begin{aligned}V_n(s)&=\frac{(n-1)V_{n-1}(s)+g_n(s)}{n}\\&=V_{n-1}(s)+\tfrac1n\bigl[g_n(s)-V_{n-1}(s)\bigr]\end{aligned}$$</div>
 <table class="calc">
 <thead><tr><th>Sau lượt</th><th>$\tD V$ với $\alpha_n=\tfrac1n$</th><th>$\tD V$ với $\alpha=\tfrac12$</th></tr></thead>
@@ -221,14 +229,6 @@
 </table>
 <p>Bước học 2 nằm ngoài $(0,1]$: nó đưa Mát từ 0 tới $\tfrac72$, vượt mục tiêu $\tfrac74$.</p>
 <aside class="notes"><p>Đẳng thức là Mệnh đề 05.6, trường hợp mục tiêu $g_n(s)$ và bước học $\tfrac1n$ của quy tắc cập nhật: tổng của $n-1$ mẫu đầu bằng $(n-1)V_{n-1}(s)$, nên không cần giữ mọi mẫu. Bảng là lần ghé đầu tiên từ bảng $0$; cột trái là trung bình mẫu, cột phải là bước hằng $\tfrac12$. Tại Mát, hàng hai: $\tfrac74+\tfrac12(-\tfrac12-\tfrac74)=\tfrac58$ và $\tfrac78+\tfrac12(-\tfrac12-\tfrac78)=\tfrac3{16}$. Với bước $\tfrac1n$, mẫu đầu tiên xóa hẳn giá trị khởi tạo; với bước hằng, giá trị khởi tạo còn một phần. Bước học 2 vi phạm điều kiện $\alpha\le1$: giá trị mới không còn nằm giữa ước lượng cũ và mục tiêu.</p></aside>
-</section>
-
-<section data-slide-id="L05-2-09" data-buoc="y-tuong" data-thuat-toan="mc-lan-ghe-dau" class="compact">
-<h2>Mục tiêu Monte Carlo: ví dụ và phi ví dụ</h2>
-<p>Mục tiêu Monte Carlo là lợi tức từ lần ghé $s$ tới hết lượt, không đọc bảng.</p>
-<div class="r-stack"><img src="img/lec-05/mc-target-pair-base.svg" width="820" alt="Hai khung trên lượt 1. Khung trái, mục tiêu Monte Carlo: lợi tức gom bốn phần thưởng 2, 1, 2, −10; G0 = 7/4 theo lần ghé đầu, G2 = −3 theo mọi lần ghé. Khung phải, chỉ phần thưởng đầu: chỉ lấy R1 = 2, kỳ vọng 3/2 khác 24/17."/></div>
-<p>Phần thưởng $\tA{R_1}=2$ không là mục tiêu Monte Carlo, vì nó bỏ mọi phần thưởng sau bước đầu.</p>
-<aside class="notes"><p>Mục tiêu Monte Carlo gom mọi phần thưởng từ bước $t$ đến hết lượt và không đọc bảng $V$. Ở lượt 1, quy tắc lần ghé đầu tiên dùng mục tiêu $G_0=\tfrac74$ tại Mát; quy tắc mọi lần ghé dùng thêm $G_2=-3$. Phần thưởng $R_1$ có kỳ vọng $r_\pi(\mathrm M)=\tfrac32$, khác $v_\pi(\mathrm M)=\tfrac{24}{17}$, nên quy tắc dùng nó ước lượng phần thưởng một bước chứ không ước lượng giá trị. Ở bài toán khác, chẳng hạn ước lượng phần thưởng trung bình, $R_1$ là một mục tiêu cập nhật hợp lệ.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú Bài 05, Định nghĩa 05.7.</p></aside>
 </section>
 
 <section data-slide-id="L05-2-10" data-buoc="thuat-toan" data-thuat-toan="mc-lan-ghe-dau" data-vai="chinh" class="listing compact">
@@ -316,21 +316,22 @@
 <aside class="notes"><p>Đây là Định lý 05.12; xác suất ghé dương đúng ở Mát và Nóng. Ước lượng không chệch nghĩa là kỳ vọng bằng số cần ước lượng; hội tụ hầu chắc chắn nghĩa là dãy ước lượng tiến về số đó với xác suất $1$ (Định nghĩa 05.11). Ước lượng chỉ giữ mẫu đầu $g_1(s)$ có kỳ vọng $v_\pi(s)$ ở mọi $n$ nhưng không đổi khi thêm lượt: nó không chệch mà không hội tụ. Lộ trình: mỗi lượt có ghé $s$ góp đúng một mẫu, nên các mẫu độc lập cùng phân phối; Mệnh đề 05.4 cho kỳ vọng; lợi tức bị chặn bởi $R_{\max}/(1-\gamma)$ nên phương sai hữu hạn; luật mạnh số lớn cho hội tụ, áp dụng cho số mẫu rồi cho trung bình.</p></aside>
 </section>
 
-<section data-slide-id="L05-2-15" data-buoc="danh-gia" data-thuat-toan="mc-lan-ghe-dau" class="compact">
-<h2>Phương sai và số lượt trên xe đua</h2>
-<p>Mọi lượt bắt đầu ở Mát, nên số lượt bằng số mẫu; $\sigma^2$ tính từ mô hình thật.</p>
-<div>$$\begin{aligned}\operatorname{Var}\bigl(V_n(s)\bigr)&=\frac{\sigma^2(s)}{n}\\\sigma^2(\mathrm M)&=\mathbb E[G_0^2]-\tD{v_\pi(\mathrm M)^2}=\tfrac{9688}{1649}-\tfrac{576}{289}\approx3{,}882\\\frac{\sigma(\mathrm M)}{\sqrt n}\le0{,}1&\iff n\ge\frac{3{,}882}{0{,}01}\approx388{,}2\end{aligned}$$</div>
-<p>Cần ít nhất $389$ lượt để độ lệch chuẩn không vượt $0{,}1$.</p>
-<aside class="notes"><p>Đây là Ví dụ 05.7 và kết luận phương sai của Định lý 05.12, với $\sigma^2(s)$ là phương sai của một mẫu. Mômen bậc hai $m(s)=\mathbb E[G_t^2\mid S_t=s]$ thỏa một hệ tuyến tính cùng dạng phương trình Bellman, $m=c+\gamma^2P_\pi m$, với $c(s)=\mathbb E[R_{t+1}^2\mid s]+2\gamma\,\mathbb E[R_{t+1}v(S_{t+1})\mid s]$; giải được $m(\mathrm M)=\tfrac{9688}{1649}\approx5{,}875$. Ở Nóng, phương sai của lợi tức là khoảng $28{,}9$, lớn khoảng $7{,}4$ lần. Với độ lệch chuẩn $0{,}2$, cần $98$ lượt.</p></aside>
-</section>
-
 <section data-slide-id="L05-2-16" data-buoc="danh-gia" data-thuat-toan="mc-lan-ghe-dau" class="compact">
 <h2>Hội tụ: Monte Carlo mọi lần ghé</h2>
 <p><strong>Định lý.</strong> Thêm giả thiết: số lần ghé có kỳ vọng hữu hạn.</p>
-<p>Ước lượng mọi lần ghé hội tụ hầu chắc chắn về $\tD{v_\pi(s)}$.</p>
+<p>Mọi lần ghé cũng hội tụ hầu chắc chắn về $\tD{v_\pi(s)}$.</p>
 <div class="r-stack"><img src="img/lec-05/shared-tail-deck.svg" width="820" alt="Dải lượt 1 với phần thưởng 2, 1, 2, −10. Ngoặc lợi tức G0 = 7/4 từ Mát ở bước 0 và ngoặc lợi tức G2 = −3 từ Mát ở bước 2; hai chuyển cuối nền vàng ghi phần chung; ô ghi không độc lập."/></div>
 <p>Luật mạnh số lớn áp cho tổng lợi tức và tổng số lần ghé.</p>
 <aside class="notes"><p>Đây là Định lý 05.13: như Định lý 05.12, thêm $\mathbb E[N_e(s)]\lt\infty$. Trên lượt 1, lợi tức từ Mát ở bước 0 gom bốn phần thưởng $2,1,2,-10$, lợi tức từ bước 2 gom hai phần thưởng cuối $2,-10$; hai mẫu $\tfrac74$ và $-3$ dùng chung hai chuyển cuối. Ước lượng mọi lần ghé là tổng các lợi tức chia tổng số lần ghé; mỗi tổng cộng theo các lượt độc lập. Ở số lượt hữu hạn, ước lượng có thể chệch, vì kỳ vọng của một tỉ số khác tỉ số hai kỳ vọng khi mẫu số ngẫu nhiên (Nhận xét 05.14).</p></aside>
+</section>
+
+<section data-slide-id="L05-2-15" data-buoc="danh-gia" data-thuat-toan="mc-lan-ghe-dau" class="compact">
+<h2>Phương sai và số lượt trên xe đua</h2>
+<p>Tốc độ hội tụ của lần ghé đầu đo bằng phương sai.</p>
+<p>$\sigma^2$ tính từ mô hình thật, chỉ để đánh giá.</p>
+<div>$$\begin{aligned}\operatorname{Var}\bigl(V_n(s)\bigr)&=\frac{\sigma^2(s)}{n}\\\sigma^2(\mathrm M)&=\mathbb E[G_0^2]-\tD{v_\pi(\mathrm M)^2}=\tfrac{9688}{1649}-\tfrac{576}{289}\approx3{,}882\\\frac{\sigma(\mathrm M)}{\sqrt n}\le0{,}1&\iff n\ge\frac{3{,}882}{0{,}01}\approx388{,}2\end{aligned}$$</div>
+<p>Cần ít nhất $389$ lượt để độ lệch chuẩn không vượt $0{,}1$.</p>
+<aside class="notes"><p>Đây là Ví dụ 05.7 và kết luận phương sai của Định lý 05.12, với $\sigma^2(s)$ là phương sai của một mẫu. Mọi lượt bắt đầu ở Mát, nên số lượt bằng số mẫu tại Mát. Mômen bậc hai $m(s)=\mathbb E[G_t^2\mid S_t=s]$ thỏa một hệ tuyến tính cùng dạng phương trình Bellman, $m=c+\gamma^2P_\pi m$, với $c(s)=\mathbb E[R_{t+1}^2\mid s]+2\gamma\,\mathbb E[R_{t+1}v(S_{t+1})\mid s]$; giải được $m(\mathrm M)=\tfrac{9688}{1649}\approx5{,}875$. Ở Nóng, phương sai của lợi tức là khoảng $28{,}9$, lớn khoảng $7{,}4$ lần. Với độ lệch chuẩn $0{,}2$, cần $98$ lượt.</p></aside>
 </section>
 
 <section data-slide-id="L05-2-17" data-buoc="danh-gia" data-thuat-toan="mc-lan-ghe-dau" class="compact">
@@ -454,20 +455,6 @@
 <aside class="notes"><p>Đây là Ví dụ 05.9. Ở $t=1$, mục tiêu đọc ô $V(\mathrm M)=1$ vừa học ở chuyển trước, nên mang theo ước lượng còn sai của Mát. Ở $t=3$, ô của Quá nhiệt cố định bằng $0$ và không được học, nên mục tiêu chỉ chứa phần thưởng quan sát được và trùng lợi tức $G_3$. Thuộc tính mà khung phải vi phạm là "trạng thái kế không kết thúc". TD-Gammon dùng mục tiêu bootstrap cùng loại: giá trị ước lượng của thế cờ kế tiếp.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Ví dụ 05.9, §1.3.</p></aside>
 </section>
 
-<section data-slide-id="L05-3-06" data-buoc="y-tuong" data-thuat-toan="td0" class="compact">
-<h2>Sai số Monte Carlo là tổng chiết khấu các sai số TD khi bảng cố định</h2>
-<p><strong>Mệnh đề 05.17.</strong> Bảng $\tD V$ cố định trong lượt, bằng 0 ở trạng thái kết thúc:</p>
-<div>$$G_t-\tD{V(S_t)}=\sum\nolimits_{k=t}^{T-1}\tB\gamma^{k-t}\delta_k,\qquad t\lt T$$</div>
-<div class="grid2 fig-left">
-<div><img src="img/lec-05/td-telescoping-deck.svg" width="845" alt="Với bảng cố định (1; −5), bốn sai số TD chiết khấu là −3/2, 13/4, −3/8, −5/8; các dự báo ở giữa triệt tiêu từng cặp, tổng 3/4 bằng sai số Monte Carlo 7/4 − 1. Hàng trên: lượt 1, Mát, Nóng, Mát, Nóng, Quá nhiệt, phần thưởng +2, +1, +2, −10; dưới mỗi nút giá trị bảng 1, −5, 1, −5, 0. Dưới mỗi chuyển một ô ba số hạng: dự báo hiện tại trừ đi, phần thưởng chiết khấu, dự báo kế tiếp chiết khấu: −1, 2, −5/2; +5/2, +1/2, +1/4; −1/4, +1/2, −5/8; +5/8, −5/4, +0. Nét cong đứt nối ba cặp triệt tiêu: −5/2 với +5/2, +1/4 với −1/4, −5/8 với +5/8. Dòng dưới: tổng mỗi cột −3/2, 13/4, −3/8, −5/8. Ô tô nền vàng: tổng 3/4 = 7/4 − 1; các phần thưởng chiết khấu cộng lại bằng lợi tức G0 = 7/4."/></div>
-<div>
-<p>Hai chuyển liên tiếp đọc cùng bảng, nên dự báo ở giữa triệt tiêu.</p>
-<p>Sai số TD $\delta_0=-\tfrac32$ chỉ nhìn một bước.</p>
-</div>
-</div>
-<aside class="notes"><p>Đây là Mệnh đề 05.17. Chứng minh một dòng: $G_t-V(S_t)=\delta_t+\gamma[G_{t+1}-V(S_{t+1})]$, lặp tới $T-1$ và dùng $G_T-V(S_T)=0$. Thế số: $\delta_0=2-\tfrac52-1$, $\delta_1=1+\tfrac12+5$, $\delta_2=2-\tfrac52-1$, $\delta_3=-10+5$. Sai lệch $\tfrac34$ dùng cả phần lượt còn lại; sai số TD ở $t=0$ chỉ là $-\tfrac32$. Khi bảng đổi trong lượt, như ở TD(0) trên hai trang chạy tay, đẳng thức chỉ còn gần đúng (Bài tập 05.12).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Mệnh đề 05.17.</p></aside>
-</section>
-
 <section data-slide-id="L05-3-07" data-buoc="thuat-toan" data-thuat-toan="td0" data-vai="cai-tien" class="listing compact">
 <h2>Thuật toán TD(0)</h2>
 <p><strong>Thuật toán.</strong> TD(0) ghi bảng sau mỗi chuyển, kể cả ở trạng thái đã ghé.</p>
@@ -554,6 +541,20 @@
 <aside class="notes"><p>Đây là Nhận xét 05.19 và hai hàm <code>td0_update</code>, <code>td0_prediction</code> của ghi chú. Biến <code>terminal</code> chỉ đúng khi $S_{t+1}$ kết thúc thật; đặt mục tiêu bằng $0$ ở điểm cắt là coi điểm cắt như trạng thái kết thúc, đổi bài toán (Tình huống 05.2). Dưới $\pi_1$, $50$ lượt bị cắt ở bước $200$ với $\alpha=0{,}05$ cho bảng cách $(\tfrac72;\tfrac52)$ không quá $0{,}3$ trong một lần mô phỏng của ghi chú.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Nhận xét 05.19, §3.2.</p></aside>
 </section>
 
+<section data-slide-id="L05-3-06" data-buoc="danh-gia" data-thuat-toan="td0" class="compact">
+<h2>Sai số Monte Carlo khi bảng cố định</h2>
+<p>Ở TD(0), bảng đổi sau mỗi chuyển.</p>
+<p><strong>Mệnh đề 05.17.</strong> Nếu bảng $\tD V$ cố định trong lượt, bằng 0 ở trạng thái kết thúc:</p>
+<div>$$G_t-\tD{V(S_t)}=\sum\nolimits_{k=t}^{T-1}\tB\gamma^{k-t}\delta_k,\qquad t\lt T$$</div>
+<div class="grid2 fig-left">
+<div><img src="img/lec-05/td-telescoping-deck.svg" width="845" alt="Với bảng cố định (1; −5), bốn sai số TD chiết khấu là −3/2, 13/4, −3/8, −5/8; các dự báo ở giữa triệt tiêu từng cặp, tổng 3/4 bằng sai số Monte Carlo 7/4 − 1. Hàng trên: lượt 1, Mát, Nóng, Mát, Nóng, Quá nhiệt, phần thưởng +2, +1, +2, −10; dưới mỗi nút giá trị bảng 1, −5, 1, −5, 0. Dưới mỗi chuyển một ô ba số hạng: dự báo hiện tại trừ đi, phần thưởng chiết khấu, dự báo kế tiếp chiết khấu: −1, 2, −5/2; +5/2, +1/2, +1/4; −1/4, +1/2, −5/8; +5/8, −5/4, +0. Nét cong đứt nối ba cặp triệt tiêu: −5/2 với +5/2, +1/4 với −1/4, −5/8 với +5/8. Dòng dưới: tổng mỗi cột −3/2, 13/4, −3/8, −5/8. Ô tô nền vàng: tổng 3/4 = 7/4 − 1; các phần thưởng chiết khấu cộng lại bằng lợi tức G0 = 7/4."/></div>
+<div>
+<p>Hai chuyển liên tiếp đọc cùng bảng, nên dự báo ở giữa triệt tiêu.</p>
+</div>
+</div>
+<aside class="notes"><p>Đây là Mệnh đề 05.17. Chứng minh một dòng: $G_t-V(S_t)=\delta_t+\gamma[G_{t+1}-V(S_{t+1})]$, lặp tới $T-1$ và dùng $G_T-V(S_T)=0$. Thế số: $\delta_0=2-\tfrac52-1$, $\delta_1=1+\tfrac12+5$, $\delta_2=2-\tfrac52-1$, $\delta_3=-10+5$. Sai lệch $\tfrac34$ dùng cả phần lượt còn lại; sai số TD ở $t=0$ chỉ là $-\tfrac32$. Khi bảng đổi trong lượt, như ở hai lượt chạy tay TD(0), đẳng thức chỉ còn gần đúng (Bài tập 05.12).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Mệnh đề 05.17.</p></aside>
+</section>
+
 <section data-slide-id="L05-3-11" data-buoc="danh-gia" data-thuat-toan="td0" class="compact">
 <h2>Độ chệch của mục tiêu TD</h2>
 <p>Sai số của bảng ở trạng thái kế tiếp có thể làm mục tiêu hiện tại chệch:</p>
@@ -584,6 +585,27 @@
 <aside class="notes"><p>Đây là Định lý 05.21, giả thiết như Mệnh đề 05.20. $Y^*_t$ là kỳ vọng có điều kiện của $G_t$ khi biết bước đầu; luật phương sai toàn phần tách phương sai của $G_t$ thành phần của bước đầu và phần của tương lai, nên phương sai của $Y^*_t$ không lớn hơn. Khoảng chênh trên hình là phần tương lai mà mục tiêu một bước bỏ đi: $2{,}53$ ở Mát, $2{,}05$ ở Nóng. Mục tiêu TD thật dùng bảng $V$ đang học; định lý chỉ nói về $Y^*_t$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Định lý 05.21, Ví dụ 05.12.</p></aside>
 </section>
 
+<section data-slide-id="L05-3-15" data-buoc="cau-hoi" data-thuat-toan="td0" class="compact">
+<h2>Câu hỏi: phương sai của mục tiêu TD khi bảng sai</h2>
+<div class="grid2 fig-left">
+<div class="r-stack">
+<div><img src="img/lec-05/td-target-branches-deck.svg" width="674" alt="Ba nhánh từ Mát với xác suất 1/2, 1/4, 1/4 và bảng V = (0; −20); ô mục tiêu ở đầu mỗi nhánh để trống. Nhánh 1: chậm, ở lại Mát, thưởng 1, xác suất ½. Nhánh 2: nhanh, ở lại Mát, thưởng 2, xác suất ¼. Nhánh 3: nhanh, sang Nóng, thưởng 2, xác suất ¼. Bảng V: Mát 0, Nóng −20."/></div>
+<div class="fragment" data-fragment-index="1"><img src="img/lec-05/td-target-branches-l1.svg" width="674" alt="Lớp lời giải: ba ô mục tiêu ghi 1, 2, −8 theo thứ tự ba nhánh."/></div>
+</div>
+<div>
+<div class="box"><p><strong>Câu hỏi:</strong> Với bảng sai trên hình, phương sai của mục tiêu TD tại Mát bằng bao nhiêu?</p></div>
+<ol type="a">
+<li>$0{,}25$</li>
+<li>$1{,}35$</li>
+<li>$16{,}5$</li>
+</ol>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">$$\begin{aligned}\mathbb E[\tC Y\mid\mathrm M]&=-1,\qquad\mathbb E[\tC Y^2\mid\mathrm M]=17{,}5\\\operatorname{Var}(\tC Y\mid\mathrm M)&=17{,}5-(-1)^2=16{,}5\end{aligned}$$</div>
+<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> c; phương sai $16{,}5$ lớn hơn $3{,}88$ của lợi tức.</p>
+<aside class="notes"><p>Đây là Nhận xét 05.22. Ở Mát: chậm cho $1+\tfrac12\cdot0$; nhanh ở lại Mát cho $2+\tfrac12\cdot0$; nhanh sang Nóng cho $2+\tfrac12\cdot(-20)=-8$. Kỳ vọng $\tfrac12+\tfrac12-2=-1$, mômen bậc hai $\tfrac12+1+16=17{,}5$, phương sai $16{,}5$. Phương sai của lợi tức tại Mát là $3{,}88$. Phương án a, "nhỏ hơn vì mục tiêu chỉ chứa một bước", là phương sai khi bảng bằng $0$ và là khẳng định "TD có phương sai nhỏ hơn" bỏ mất điều kiện; phương án b dùng $v_\pi$ thay cho bảng đang học. Định lý 05.21 chỉ nói về mục tiêu lý tưởng; mục tiêu thật mang thêm sai số của bảng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Nhận xét 05.22.</p></aside>
+</section>
+
 <section data-slide-id="L05-3-13" data-buoc="danh-gia" data-thuat-toan="td0" class="compact">
 <h2>Hội tụ: TD(0) dạng bảng</h2>
 <p><strong>Định lý.</strong> <strong>Giả thiết:</strong> lượt theo chính sách; mọi ô không kết thúc cập nhật vô hạn lần, xác suất 1; bước học:</p>
@@ -611,29 +633,8 @@
 <tr><td>Bước hằng $\alpha$</td><td>kỳ vọng về $\tD{v_\pi}$</td><td>trực tuyến có thể lệch</td></tr>
 </tbody>
 </table>
-<p>Bước $\tfrac1n$ thỏa cả hai điều kiện Robbins–Monro; bước hằng không thỏa điều kiện thứ hai.</p>
-<aside class="notes"><p>Hàng bước hằng: Monte Carlo lần ghé đầu với các mẫu độc lập cùng phân phối có kỳ vọng về $v_\pi$; TD(0) cập nhật trực tuyến có kỳ vọng dừng ở một bảng lệch khỏi $v_\pi$, lệch ít hơn khi $\alpha$ nhỏ; nếu cộng dồn số gia tới cuối lượt và $\alpha$ đủ nhỏ, kỳ vọng của bảng TD về $v_\pi$ (Nhận xét 05.24). Hàng phương sai: khi $V=v_\pi$, phương sai của mục tiêu TD không lớn hơn của $G_t$; khi bảng còn sai, không có thứ tự chung (Nhận xét 05.22). Không phương pháp nào luôn hội tụ nhanh hơn: có chuỗi Markov trên đó TD(0) nhanh hơn và chuỗi trên đó Monte Carlo nhanh hơn (Szepesvári 2010, §3.1.2).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, bảng so sánh cuối §3.4.</p></aside>
-</section>
-
-<section data-slide-id="L05-3-15" data-buoc="cau-hoi" data-thuat-toan="td0" class="compact">
-<h2>Câu hỏi: phương sai của mục tiêu TD khi bảng sai</h2>
-<div class="grid2 fig-left">
-<div class="r-stack">
-<div><img src="img/lec-05/td-target-branches-deck.svg" width="674" alt="Ba nhánh từ Mát với xác suất 1/2, 1/4, 1/4 và bảng V = (0; −20); ô mục tiêu ở đầu mỗi nhánh để trống. Nhánh 1: chậm, ở lại Mát, thưởng 1, xác suất ½. Nhánh 2: nhanh, ở lại Mát, thưởng 2, xác suất ¼. Nhánh 3: nhanh, sang Nóng, thưởng 2, xác suất ¼. Bảng V: Mát 0, Nóng −20."/></div>
-<div class="fragment" data-fragment-index="1"><img src="img/lec-05/td-target-branches-l1.svg" width="674" alt="Lớp lời giải: ba ô mục tiêu ghi 1, 2, −8 theo thứ tự ba nhánh."/></div>
-</div>
-<div>
-<div class="box"><p><strong>Câu hỏi:</strong> Với bảng trên, phương sai của mục tiêu TD tại Mát bằng bao nhiêu?</p></div>
-<ol type="a">
-<li>$0{,}25$</li>
-<li>$1{,}35$</li>
-<li>$16{,}5$</li>
-</ol>
-</div>
-</div>
-<div class="fragment" data-fragment-index="1">$$\begin{aligned}\mathbb E[\tC Y\mid\mathrm M]&=-1,\qquad\mathbb E[\tC Y^2\mid\mathrm M]=17{,}5\\\operatorname{Var}(\tC Y\mid\mathrm M)&=17{,}5-(-1)^2=16{,}5\end{aligned}$$</div>
-<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> phương án c; bảng sai có thể cho phương sai $16{,}5$, lớn hơn $3{,}88$ của lợi tức.</p>
-<aside class="notes"><p>Đây là Nhận xét 05.22. Ở Mát: chậm cho $1+\tfrac12\cdot0$; nhanh ở lại Mát cho $2+\tfrac12\cdot0$; nhanh sang Nóng cho $2+\tfrac12\cdot(-20)=-8$. Kỳ vọng $\tfrac12+\tfrac12-2=-1$, mômen bậc hai $\tfrac12+1+16=17{,}5$, phương sai $16{,}5$. Phương sai của lợi tức tại Mát là $3{,}88$. Phương án a, "nhỏ hơn vì mục tiêu chỉ chứa một bước", là phương sai khi bảng bằng $0$ và là khẳng định "TD có phương sai nhỏ hơn" bỏ mất điều kiện; phương án b dùng $v_\pi$ thay cho bảng đang học. Định lý 05.21 chỉ nói về mục tiêu lý tưởng; mục tiêu thật mang thêm sai số của bảng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Nhận xét 05.22.</p></aside>
+<p>Sau hai lượt, mỗi chuyển dùng một lần, bảng TD(0) còn cách $\tD{v_\pi}$ $2{,}37$ ở Nóng.</p>
+<aside class="notes"><p>Hàng bước hằng: Monte Carlo lần ghé đầu với các mẫu độc lập cùng phân phối có kỳ vọng về $v_\pi$; TD(0) cập nhật trực tuyến có kỳ vọng dừng ở một bảng lệch khỏi $v_\pi$, lệch ít hơn khi $\alpha$ nhỏ; nếu cộng dồn số gia tới cuối lượt và $\alpha$ đủ nhỏ, kỳ vọng của bảng TD về $v_\pi$ (Nhận xét 05.24). Hàng phương sai: khi $V=v_\pi$, phương sai của mục tiêu TD không lớn hơn của $G_t$; khi bảng còn sai, không có thứ tự chung (Nhận xét 05.22). Không phương pháp nào luôn hội tụ nhanh hơn: có chuỗi Markov trên đó TD(0) nhanh hơn và chuỗi trên đó Monte Carlo nhanh hơn (Szepesvári 2010, §3.1.2). Dòng cuối: bảng TD(0) sau hai lượt là $(\tfrac{93}{128};-\tfrac{117}{16})$, Nóng cách $-\tfrac{84}{17}$ khoảng $2{,}37$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, bảng so sánh cuối §3.4.</p></aside>
 </section>
 
 <section data-slide-id="L05-3-16" data-buoc="bai-tap" data-thuat-toan="td0" class="compact">
@@ -704,7 +705,7 @@
 
 <section data-slide-id="L05-4-04" data-buoc="thuat-toan" data-thuat-toan="cap-nhat-theo-lo" data-vai="cai-tien" class="listing compact">
 <h2>Thuật toán CẬP-NHẬT-THEO-LÔ</h2>
-<p><strong>Thuật toán.</strong> Mỗi lượt quét đọc mỗi mẫu một lần, rồi ghi bảng.</p>
+<p><strong>Thuật toán.</strong> Mỗi lượt quét đọc mỗi mẫu một lần, tốn $O(\lvert\mathcal D\rvert)$, rồi ghi bảng.</p>
 <p><strong>Đầu vào:</strong> mẫu chuyển cho mục tiêu TD; lợi tức lần ghé đầu của lượt kết thúc cho Monte Carlo.</p>
 <div class="algo-listing-cols">
 <pre class="algo-listing"><code class="hljs nohighlight" data-noescape data-trim>
@@ -756,13 +757,13 @@
 
 <section data-slide-id="L05-4-06" data-buoc="chay-tay" data-thuat-toan="cap-nhat-theo-lo" class="compact">
 <h2>Chạy tay hai lượt quét, mục tiêu Monte Carlo</h2>
-<p>Từ cùng bảng 0 và bước học $\tfrac18$, Monte Carlo dùng bốn lợi tức lần ghé đầu:</p>
+<p>Cùng bảng 0, bước $\tfrac18$; Monte Carlo dùng bốn lợi tức lần ghé đầu:</p>
 <div class="grid2 fig-left">
 <div class="r-stack">
 <img src="img/lec-05/batch-samples-deck.svg" width="760" alt="Hai dải lượt có phần thưởng. Lượt 1: Mát +2 Nóng +1 Mát +2 Nóng −10 Quá nhiệt. Lượt 2: Mát +1 Mát +2 Nóng −10 Quá nhiệt. Bên cạnh là hộp bảng đầu lượt quét."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-05/batch-samples-mc.svg" width="760" alt="Lớp mục tiêu Monte Carlo: bốn lần ghé đầu tô nền vàng với lợi tức Mát 7/4, Nóng −1/2 ở lượt 1, Mát −1/2, Nóng −10 ở lượt 2; ba lần ghé sau nét đứt với lợi tức −3, −10, −3, không dùng. Nhãn mục tiêu không đọc bảng; mũi tên từ hộp bảng tới nhãn trừ dự báo."/>
 </div>
-<p class="fragment" data-fragment-index="3">Sau hai lượt quét, Mát là $0{,}92$ với TD và $0{,}27$ với Monte Carlo.</p>
+<p class="fragment" data-fragment-index="3">Sau hai lượt quét, Mát là $0{,}92$ với TD, $0{,}27$ với Monte Carlo; bảng còn đổi.</p>
 </div>
 <table class="trace calc">
 <thead><tr><th>Mục tiêu, lượt quét</th><th>$\Delta(\mathrm M)$</th><th>$\Delta(\mathrm N)$</th><th>$\tD V$ mới</th></tr></thead>
@@ -776,7 +777,7 @@
 
 <section data-slide-id="L05-4-07" data-buoc="danh-gia" data-thuat-toan="cap-nhat-theo-lo" class="compact">
 <h2>Nghiệm Monte Carlo theo lô</h2>
-<p>Lợi tức Monte Carlo giữ nguyên qua mọi lượt quét; $\bar g(s)$ là trung bình của $n(s)$ lợi tức tại $s$:</p>
+<p>Lợi tức không đọc bảng; với $\alpha n(s)\in(0,2)$, bảng tiến về trung bình $\bar g(s)$ của $n(s)$ lợi tức tại $s$:</p>
 <div>$$\begin{aligned}\Delta_k(s)&=n(s)\bigl[\bar g(s)-\tD{V_k(s)}\bigr]\\\tD{V_{k+1}(s)}-\bar g(s)&=\bigl[1-\alpha n(s)\bigr]\bigl[\tD{V_k(s)}-\bar g(s)\bigr]\end{aligned}$$</div>
 <div class="grid2 fig-left">
 <img src="img/lec-05/mc-batch-contract-deck.svg" width="580" alt="Đoạn thẳng của Mát với ba chấm: dự báo cũ 0, dự báo mới 5/32 sau một lượt quét, trung bình mẫu 5/8. Ngoặc dưới ghi khoảng cách ban đầu từ 0 tới 5/8; ngoặc trên từ 5/32 tới 5/8 ghi còn 3/4 khoảng cách."/>
@@ -802,9 +803,9 @@
 
 <section data-slide-id="L05-4-09" data-buoc="danh-gia" data-thuat-toan="cap-nhat-theo-lo" class="compact">
 <h2>So sánh ba nghiệm theo lô với $v_\pi$</h2>
-<p>Quét lại đưa bảng tới nghiệm của hai lượt, không tới $\tD{v_\pi}$:</p>
+<p>Với $\alpha$ đủ nhỏ, quét lại đưa bảng tới nghiệm của hai lượt, không tới $\tD{v_\pi}$:</p>
 <table class="calc">
-<thead><tr><th>Nghiệm theo lô</th><th>$\tD{V(\mathrm M)}$</th><th>$\tD{V(\mathrm N)}$</th><th>Sai số tuyệt đối, Mát</th><th>Sai số tuyệt đối, Nóng</th></tr></thead>
+<thead><tr><th>Nghiệm theo lô</th><th>$\tD{V(\mathrm M)}$</th><th>$\tD{V(\mathrm N)}$</th><th>Sai số, Mát</th><th>Sai số, Nóng</th></tr></thead>
 <tbody>
 <tr><td>giá trị đúng $\tD{v_\pi}$</td><td>$1{,}412$</td><td>$-4{,}941$</td><td></td><td></td></tr>
 <tr><td>Monte Carlo lần ghé đầu</td><td>$0{,}625$</td><td>$-5{,}250$</td><td class="trace-cell-changed">$0{,}787$</td><td class="trace-cell-changed">$0{,}309$</td></tr>
@@ -821,14 +822,15 @@
 <section data-slide-id="L05-4-10" data-buoc="danh-gia" data-thuat-toan="cap-nhat-theo-lo" class="compact">
 <h2>Khi TD tận dụng được nhiều mẫu hơn: hai trạng thái A, B</h2>
 <img src="img/lec-05/ab-batch-deck.svg" width="820" alt="Trái, tám lượt với γ = 1, mỗi lượt dài nhiều nhất hai bước: một lượt A sang B rồi kết thúc, thưởng 0 trên cả hai cạnh; sáu lượt B kết thúc với thưởng 1; một lượt B kết thúc với thưởng 0. Ngoặc gom tám lần ghé B, sáu lần thưởng 1. Phải: Monte Carlo theo lô cho V(A) = 0 từ một lượt qua A; TD theo lô dùng mô hình đếm, A luôn sang B, cho V(A) = 3/4 = V(B)."/>
-<p>Nếu A luôn sang B, thưởng 0, và quá trình Markov thì $v(\mathrm A)=v(\mathrm B)$.</p>
-<p>TD ước lượng A từ cả tám lượt, nên được kỳ vọng sai số nhỏ hơn.</p>
+<p>Với $\tB\gamma=1$: nếu A luôn sang B, thưởng 0, và quá trình Markov thì $v(\mathrm A)=v(\mathrm B)$.</p>
+<p>TD ước lượng A từ cả tám lượt, nên được kỳ vọng sai ít hơn trên dữ liệu mới.</p>
 <aside class="notes"><p>Đây là Ví dụ 05.16 (Sutton và Barto 2018, Ví dụ 6.4, tr. 127–128). Hai trạng thái A, B là dữ liệu riêng của ví dụ này, không phải xe đua. Tại B, tám mẫu cho $\tfrac68=\tfrac34$ với cả hai mục tiêu. Tại A, Monte Carlo theo lô lấy lợi tức duy nhất $0$; mô hình đếm có A luôn sang B với phần thưởng $0$, nên TD theo lô cho $\tfrac34$. Với các điều kiện trên mặt trang, nghiệm TD được kỳ vọng sai ít hơn trên dữ liệu mới; ví dụ không có giá trị đúng để so. Với $\gamma=1$, nghiệm TD vẫn duy nhất vì mọi lượt kết thúc sau nhiều nhất hai bước.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Ví dụ 05.16; Sutton và Barto (2018), Ví dụ 6.4.</p></aside>
 </section>
 
 <section data-slide-id="L05-4-11" data-buoc="danh-gia" data-thuat-toan="cap-nhat-theo-lo" class="compact">
 <h2>Hội tụ: cập nhật theo lô</h2>
-<p>Với TD và $\alpha n(s)\le1$, ô mới là trung bình có trọng số của ô cũ và $(\hat T\tD{V_k})(s)$:</p>
+<p>Lượt quét chỉ hội tụ về hai nghiệm khi bước học đủ nhỏ.</p>
+<p>Với TD và $\alpha n(s)\le1$, ô mới trộn ô cũ với $(\hat T\tD{V_k})(s)$:</p>
 <div>$$\tD{V_{k+1}(s)}=\bigl[1-\alpha n(s)\bigr]\tD{V_k(s)}+\alpha n(s)\,(\hat T\tD{V_k})(s)$$</div>
 <table class="calc">
 <thead><tr><th>Mục tiêu</th><th>Điều kiện đủ</th><th>Trên hai lượt</th></tr></thead>
@@ -838,7 +840,7 @@
 </tbody>
 </table>
 <div>$$c=\max_s\bigl[1-\alpha n(s)(1-\tB\gamma)\bigr]=\max\bigl\{1-\tfrac48\cdot\tfrac12,\ 1-\tfrac38\cdot\tfrac12\bigr\}=\tfrac{13}{16}$$</div>
-<p><strong>Bảo đảm:</strong> khi đó, mỗi lượt quét nhân khoảng cách tới $\tD{\hat V}$ với nhiều nhất $c$; Monte Carlo có hệ số $\lvert1-\alpha n(s)\rvert$.</p>
+<p><strong>Bảo đảm:</strong> mỗi lượt quét nhân khoảng cách tới $\tD{\hat V}$ với nhiều nhất $c$.</p>
 <aside class="notes"><p>Đây là Mệnh đề 05.26, 05.27(b) và Nhận xét 05.28. Dòng hệ số co dùng $\alpha=\tfrac18$: $\alpha n=(\tfrac12;\tfrac38)$, hệ số $1-\tfrac38\cdot\tfrac12=\tfrac{13}{16}$. Hệ số $c$ chỉ cho mục tiêu TD: phần $1-\alpha n(s)$ giữ sai số cũ, phần $\alpha n(s)$ đi qua $\hat T$ và co theo $\gamma$; khoảng cách là sai số lớn nhất tới $\hat V$, không tới $v_\pi$. Monte Carlo có hệ số riêng $\lvert1-\alpha n(s)\rvert$ (Mệnh đề 05.26). Cả hai điều kiện là điều kiện đủ, cần mỗi trạng thái có ít nhất một mẫu; khi $\alpha n(s)$ quá lớn, bảng có thể phân kỳ. Tính thẳng ước lượng tương đương chắc chắn cần bộ nhớ $O(\lvert\mathcal S\rvert^2)$ cho $\hat p$ và khoảng $O(\lvert\mathcal S\rvert^3)$ phép tính; lượt quét tốn $O(\lvert\mathcal D\rvert)$ và không lưu mô hình (Sutton và Barto 2018, §6.3, tr. 128).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Mệnh đề 05.26, 05.27(b), Nhận xét 05.28, Tình huống 05.1.</p></aside>
 </section>
 
@@ -932,6 +934,21 @@
 <aside class="notes"><p>Khối đầu là bài toán: ước lượng $v_\pi$ khi chỉ có các lượt; cách thô nhất, dựng mô hình đếm từ ít lượt, cho tần suất lệch xa xác suất thật. Mỗi lượt bấm thêm bảo đảm và giới hạn của một phương pháp, và giới hạn của khối trước là lý do của khối sau: chờ hết lượt dẫn tới TD(0), phụ thuộc thứ tự dẫn tới cập nhật theo lô. Khối cuối dùng được cả hai mục tiêu; với mục tiêu TD nó quay lại mô hình đếm của mạch 1, lần này là điểm dừng của TD theo lô.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Tóm tắt chương; sơ đồ mở đầu §1.</p></aside>
 </section>
 
+<section data-slide-id="L05-5-03" data-buoc="tong-ket" class="compact">
+<h2>Tổng kết: ba phương pháp</h2>
+<p>Ở (2), mọi mẫu đọc cùng bảng $\tD{V_k}$:</p>
+<div>$$\begin{aligned}&(1)\quad\tD{V(s)}\leftarrow\tD{V(s)}+\alpha\bigl[\tC Y-\tD{V(s)}\bigr]\\&(2)\quad\tD{V_{k+1}(s)}=\tD{V_k(s)}+\alpha\,\Delta_k(s),\qquad\Delta_k(s)=\textstyle\sum_{i:\,s_i=s}\bigl[\tC{Y_i}-\tD{V_k(s)}\bigr]\end{aligned}$$</div>
+<table class="calc">
+<thead><tr><th>Phương pháp</th><th>Quy tắc cập nhật</th><th>Dữ liệu,<br>điều kiện dừng</th><th>Bảo đảm</th><th>Giới hạn</th></tr></thead>
+<tbody>
+<tr class="fragment" data-fragment-index="1"><td>Monte Carlo<br>lần ghé đầu</td><td>(1), $\tC Y=G_t$,<br>$\alpha_n=\tfrac1n$</td><td>lượt kết thúc;<br>đủ lượt</td><td>không chệch</td><td>chờ hết lượt</td></tr>
+<tr class="fragment" data-fragment-index="2"><td>TD(0)</td><td>(1), $\tC Y=\tA R+\tB\gamma\,\tD{V(s')}$</td><td>từng chuyển;<br>đủ lượt</td><td>hội tụ,<br>Robbins–Monro</td><td>phụ thuộc<br>thứ tự</td></tr>
+<tr class="fragment" data-fragment-index="3"><td>Cập nhật theo lô</td><td>(2), ghi một lần,<br>bước nhỏ</td><td>tập cố định;<br>bảng đổi ít</td><td>không phụ thuộc<br>thứ tự</td><td>lưu dữ liệu;<br>nghiệm của<br>dữ liệu</td></tr>
+</tbody>
+</table>
+<aside class="notes"><p>Quy tắc (1) sửa một sai lệch ngay khi có mẫu; quy tắc (2) trừ dự báo đầu lượt quét ở từng mẫu, cộng các sai lệch rồi ghi mọi ô một lần. Với bước hằng, Monte Carlo giữ trọng số của giá trị khởi tạo. Bảo đảm của TD(0) cần mỗi trạng thái được cập nhật vô hạn lần; với bước hằng và cập nhật trực tuyến, kỳ vọng của bảng có thể lệch (Nhận xét 05.24). Theo lô, mục tiêu Monte Carlo cho trung bình mẫu khi $0\lt\alpha n(s)\lt2$, mục tiêu TD cho giá trị của mô hình đếm khi $0\lt\alpha n(s)\le1$, đều là điều kiện đủ. Điều kiện dừng theo lô (gia số nhỏ hoặc hết $K$ lượt quét) nói bảng đã gần ngừng thay đổi, không nói bảng đã gần $v_\pi$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Thuật toán 05.9, 05.18, 05.25; Mệnh đề 05.26, 05.27; Nhận xét 05.24, 05.28.</p></aside>
+</section>
+
 <section data-slide-id="L05-5-02" data-buoc="tong-ket" class="compact">
 <h2>Tổng kết: kết quả chính và điều kiện hội tụ</h2>
 <p><strong>Giả thiết:</strong> MDP hữu hạn, Markov, chính sách cố định, $\tB\gamma\lt1$.</p>
@@ -939,39 +956,24 @@
 <thead><tr><th>Kết quả</th><th>Giả thiết không được bỏ</th><th>Kết luận</th></tr></thead>
 <tbody class="fragment" data-fragment-index="1">
 <tr><td>Lợi tức sau lần ghé</td><td>xác suất ghé dương</td><td>kỳ vọng $\tD{v_\pi(s)}$</td></tr>
-<tr><td>Lần ghé đầu, $\alpha_n=1/n$, lượt kết thúc</td><td>lượt độc lập, cùng phân phối</td><td>không chệch, $\operatorname{Var}=\sigma^2/n$</td></tr>
+<tr><td>Lần ghé đầu, $\alpha_n=1/n$</td><td>lượt kết thúc,<br>độc lập, cùng phân phối</td><td>không chệch, hội tụ,<br>$\operatorname{Var}=\sigma^2/n$</td></tr>
 </tbody>
 <tbody class="fragment" data-fragment-index="2">
 <tr><td>Kỳ vọng mục tiêu TD</td><td>bảng cố định</td><td>$(T_\pi\tD V)(s)$</td></tr>
-<tr><td>Phương sai mục tiêu TD</td><td>bảng đúng</td><td>không lớn hơn của lợi tức</td></tr>
-<tr><td>TD(0), Robbins–Monro</td><td>được ghé vô hạn lần</td><td>hội tụ về $\tD{v_\pi}$</td></tr>
+<tr><td>Phương sai mục tiêu TD</td><td>bảng đúng</td><td>không lớn hơn lợi tức</td></tr>
+<tr><td>TD(0), Robbins–Monro</td><td>mọi ô cập nhật vô hạn lần</td><td>hội tụ về $\tD{v_\pi}$</td></tr>
 </tbody>
 </table>
 <aside class="notes"><p>Nhóm đầu là Monte Carlo: Mệnh đề 05.4, với biến cố có lần ghé thứ $k$ mang xác suất dương; Định lý 05.12, thêm cùng phân phối trạng thái đầu, $n$ là số mẫu tại $s$. Nhóm sau là TD(0): Mệnh đề 05.20 với bảng cố định, bằng 0 ở trạng thái kết thúc; Định lý 05.21, chỉ cho mục tiêu lý tưởng; Định lý 05.23, mỗi trạng thái được cập nhật vô hạn lần với xác suất 1. Dòng "Giả thiết:" là giả thiết chung, cùng dữ liệu theo chính sách. Hai nghiệm theo lô (Mệnh đề 05.26, 05.27) nằm ở bảng phương pháp.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Mệnh đề 05.4, Định lý 05.12, Mệnh đề 05.20, Định lý 05.21, Định lý 05.23, Nhận xét 05.24.</p></aside>
 </section>
 
-<section data-slide-id="L05-5-03" data-buoc="tong-ket" class="compact">
-<h2>Tổng kết: ba phương pháp</h2>
-<p>Mỗi lần ghi, bảng sửa một sai lệch hoặc tổng sai lệch:</p>
-<div>$$\begin{aligned}&(1)\quad\tD{V(s)}\leftarrow\tD{V(s)}+\alpha\bigl[\tC Y-\tD{V(s)}\bigr]\\&(2)\quad\tD{V(s)}\leftarrow\tD{V(s)}+\alpha\,\Delta(s),\qquad\Delta(s)=\textstyle\sum_{i:\,s_i=s}\bigl[\tC{Y_i}-\tD{V(s)}\bigr]\end{aligned}$$</div>
-<table class="calc">
-<thead><tr><th>Phương pháp</th><th>Quy tắc cập nhật</th><th>Dữ liệu,<br>điều kiện dừng</th><th>Bảo đảm</th><th>Giới hạn</th></tr></thead>
-<tbody>
-<tr class="fragment" data-fragment-index="1"><td>Monte Carlo<br>lần ghé đầu</td><td>(1), $\tC Y=G_t$,<br>$\alpha_n=\tfrac1n$</td><td>lượt kết thúc;<br>đủ lượt</td><td>không chệch</td><td>chờ hết lượt</td></tr>
-<tr class="fragment" data-fragment-index="2"><td>TD(0)</td><td>(1), $\tC Y=\tA R+\tB\gamma\,\tD{V(s')}$</td><td>từng chuyển;<br>đủ lượt</td><td>hội tụ,<br>Robbins–Monro</td><td>thứ tự;<br>bước hằng</td></tr>
-<tr class="fragment" data-fragment-index="3"><td>Cập nhật theo lô</td><td>(2), ghi một lần</td><td>tập cố định;<br>bảng đổi ít</td><td>hai nghiệm,<br>theo mục tiêu</td><td>lưu dữ liệu;<br>cần $\alpha n(s)$ nhỏ</td></tr>
-</tbody>
-</table>
-<aside class="notes"><p>Quy tắc (1) sửa một sai lệch ngay khi có mẫu; quy tắc (2) trừ dự báo đầu lượt quét ở từng mẫu, cộng các sai lệch rồi ghi mọi ô một lần. Với bước hằng, Monte Carlo giữ trọng số của giá trị khởi tạo. Bảo đảm của TD(0) cần mỗi trạng thái được cập nhật vô hạn lần; với bước hằng và cập nhật trực tuyến, kỳ vọng của bảng có thể lệch (Nhận xét 05.24). Theo lô, mục tiêu Monte Carlo cho trung bình mẫu khi $0\lt\alpha n(s)\lt2$, mục tiêu TD cho giá trị của mô hình đếm khi $0\lt\alpha n(s)\le1$, đều là điều kiện đủ. Điều kiện dừng theo lô (gia số nhỏ hoặc hết $K$ lượt quét) nói bảng đã gần ngừng thay đổi, không nói bảng đã gần $v_\pi$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Thuật toán 05.9, 05.18, 05.25; Mệnh đề 05.26, 05.27; Nhận xét 05.24, 05.28.</p></aside>
-</section>
-
 <section data-slide-id="L05-5-04" data-buoc="tong-ket" class="compact">
 <h2>Tổng kết: vấn đề trung tâm</h2>
-<div class="box"><p>Tác tử chỉ có các lượt sinh theo một chính sách cố định.</p><p><strong>Câu hỏi:</strong> ước lượng giá trị của chính sách thế nào?</p></div>
+<div class="box"><p>Không biết $p$, chỉ có các lượt theo chính sách cố định.</p><p><strong>Câu hỏi:</strong> ước lượng giá trị của chính sách thế nào?</p></div>
 <ul>
 <li class="fragment">Lượt kết thúc, độc lập, cùng phân phối: trung bình lợi tức lần ghé đầu không chệch.</li>
-<li class="fragment">Lượt bị cắt hay cần ghi ngay: TD(0) hội tụ khi trạng thái Markov, ghé vô hạn lần, bước Robbins–Monro.</li>
-<li class="fragment">Tập lượt cố định, quét theo lô: Monte Carlo cho trung bình mẫu, TD cho nghiệm mô hình đếm.</li>
+<li class="fragment">Lượt bị cắt, cần ghi ngay: TD(0) hội tụ khi Markov, mọi ô cập nhật vô hạn lần, bước Robbins–Monro.</li>
+<li class="fragment">Tập lượt cố định, theo lô, bước nhỏ: Monte Carlo cho trung bình mẫu, TD cho nghiệm mô hình đếm.</li>
 </ul>
 <aside class="notes"><p>Vế đầu của mỗi câu là điều kiện chọn cách làm; vế sau là bảo đảm, giả thiết đầy đủ ở bảng kết quả. Monte Carlo không chệch nhưng phương sai chứa cả phần lượt còn lại; TD(0) chệch khi bảng còn sai, đổi lại mục tiêu chỉ chứa một bước. Trên dữ liệu cố định, nghiệm nào gần $v_\pi$ hơn phụ thuộc dữ liệu: trên hai lượt xe đua là Monte Carlo; trên dữ liệu A, B, nếu quá trình là Markov và A luôn sang B với thưởng 0, nghiệm TD được kỳ vọng có sai số nhỏ hơn (Sutton và Barto 2018, Ví dụ 6.4). Cả ba mới đánh giá một chính sách cố định, chưa cho cách chọn hành động.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 05, Tóm tắt chương, Ví dụ 05.15, 05.16.</p></aside>
 </section>
