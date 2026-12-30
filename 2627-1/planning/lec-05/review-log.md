@@ -2256,3 +2256,22 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 | G1 kiểm số liệu độc lập | general-purpose | opus | high | scratchpad lec05/g1c/kiem-so-lieu.md: 0 lệch |
 
 G1 (08:38–09:35): outline 5 mạch, 59 trang, ví dụ chung xe đua dưới $\pi_{\mathrm{deu}}$; điều phối viên chốt 8 rủi ro (outline, mục "Chốt của điều phối viên"). Phân tích nguồn: hai lỗi deck nguồn (trang 20, 31), số ghi chú cũ đúng.
+| G2 người viết ghi chú | general-purpose | opus | high | materials/lec-05/lecture-note.md |
+| G2 người vẽ hình | general-purpose | opus | high | img/lec-05/*.svg |
+| G2 người viết mã | general-purpose | opus | high | scratchpad lec05/code/*.py |
+
+G2 bản nháp v1 (≈ 09:30): main 13 923, Đọc thêm 1 076, mã 858; `note_checks.py` không cờ chặn; người viết mã: 10 tệp, mọi `assert` qua (điều phối viên chạy lại); người vẽ: 24 SVG (điều phối viên xem 8 hình). Đính chính: G1 kết thúc khoảng 09:00, không phải 09:35 như ghi ở trên.
+
+| G2 rà sinh-vien | general-purpose | opus | high | scratchpad lec05/ra/sinh-vien.md |
+| G2 rà chuyen-gia | general-purpose | opus | high | scratchpad lec05/ra/chuyen-gia.md |
+| G2 rà do-chinh-xac | general-purpose | opus | high | scratchpad lec05/ra/do-chinh-xac.md |
+| G2 rà phe-binh | general-purpose | opus | high | scratchpad lec05/ra/phe-binh.md |
+| G2 rà mach-lien-ket | general-purpose | opus | high | scratchpad lec05/ra/mach-lien-ket.md |
+
+Năm báo cáo rà ghi chú v1 (09:30–09:45): chặn bàn giao 0; nghiêm trọng 5 (chuyên gia 3: TD bước hằng thiếu "α đủ nhỏ", Tình huống 05.2 "cách xử lý đúng", ứng dụng §1.3 coi TD-Gammon/AlphaGo Zero là đánh giá chính sách cố định; phê bình 1: lập luận ô 3426; mạch liên kết 1: Mệnh đề 05.20 đánh số (1)–(4)); trung bình 41; nhẹ 92. Điều phối viên đối chiếu ba lỗi nghiêm trọng của vai chuyên gia với bản đóng băng (dòng 160, 851, 1118): xác nhận. Phân loại: scratchpad lec05/xu-ly-ra-v1.md (chấp nhận mọi nghiêm trọng và trung bình trừ mục bác bỏ; 15 chốt riêng; bác bỏ: đổi phi ví dụ α=2, bỏ giả thiết E[N_e]<∞). Biên tập viên: chính người viết ghi chú (SendMessage), bảng xử lý lec05/xu-ly-bien-tap-v1.md.
+| G3 người viết bài tập | general-purpose | opus | high | materials/lec-05/exercises.md (chạy song song với biên tập ghi chú: khác tệp; số hiệu đã chốt ở outline) |
+
+Kiểm lại ghi chú v2 (vai độ chính xác, vai chuyên gia, cùng tác tử SendMessage): mọi lỗi nghiêm trọng và trung bình đã sửa đúng; còn 5 + 4 điểm nhẹ, giao biên tập viên sửa lượt cuối (dẫn Bertsekas–Tsitsiklis §4.2 không kiểm được: bỏ hoặc thay nguồn đã kiểm). Viewer: hình 900 px trong khung 808 px là quy tắc có sẵn `material-viewer-course.css` (min-width 900px, Bài 04 cũng vậy), ghi vào đề xuất tác giả.
+G3 bài tập v1 (05.7–05.15) xong; hai vai rà:
+| G3 rà bài tập do-chinh-xac | general-purpose | opus | high | scratchpad lec05/ra-bt/do-chinh-xac.md |
+| G3 rà bài tập sinh-vien | general-purpose | opus | high | scratchpad lec05/ra-bt/sinh-vien.md |
