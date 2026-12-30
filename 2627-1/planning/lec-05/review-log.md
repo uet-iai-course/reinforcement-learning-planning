@@ -2278,3 +2278,6 @@ G3 bài tập v1 (05.7–05.15) xong; hai vai rà:
 
 Ghi chú v3 (biên tập lượt cuối, 9 điểm nhẹ; dẫn B–T §4.2 thay bằng Sutton–Barto §2.5): main 13 299; note_checks đạt; viewer 1280/390: 0 katex-error, 16/16 ảnh. Bốn ảnh PNG chụp màn hình do tác tử để lại trong materials/lec-05/ chuyển ra scratchpad (không commit). Điều phối viên chấp nhận; commit d855302. Kèm 2432636: viewer dùng tên học phần đầy đủ "Học tăng cường và lập kế hoạch" (yêu cầu tác giả 2026-12-26, title và phụ đề viewer còn tên ngắn).
 | G4 người viết storyboard | general-purpose | opus | high | planning/lec-05/storyboard.md (song song với hai vai rà bài tập: khác tệp) |
+
+Rà bài tập v1: sinh-vien 0/9/4, do-chinh-xac 1/4/9 (nghiêm trọng: 05.15(b) quy đoạn tăng lại chỉ cho phương sai; TD(0) trực tuyến bước hằng có kỳ vọng lệch v_π). Điều phối viên mô phỏng độc lập (đi dạo 5 trạng thái, α=0,15, 20 000 lần chạy): trực tuyến lệch ±0,04, cộng dồn cuối lượt ≈ 0 → xác nhận; Nhận xét 05.24 và tóm tắt của ghi chú sai cùng cách → sửa ghi chú. Phân loại: scratchpad lec05/xu-ly-ra-bt-v1.md (chấp nhận mọi nghiêm trọng và trung bình). Người viết bài tập sửa (SendMessage); người viết ghi chú sửa Nhận xét 05.24 (SendMessage).
+Sửa Nhận xét 05.24 và tóm tắt (TD(0) bước hằng: kỳ vọng hội tụ về v_π khi cộng dồn cuối lượt; trực tuyến để lại độ lệch giảm theo α); điều phối viên đọc diff, chấp nhận.

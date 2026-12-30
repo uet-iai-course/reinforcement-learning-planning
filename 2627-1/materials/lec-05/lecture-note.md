@@ -867,7 +867,7 @@ Lịch $\alpha_n=1/n$ thỏa cả hai điều kiện, vì $\sum1/n=\infty$ và $
 ::: remark Nhận xét 05.24 (Vai trò của giả thiết và chi phí)
 - **Tính Markov và bảng.** Chứng minh dùng $T_\pi$ của một MDP trên $\mathcal S$. Trên ô gộp không Markov, giới hạn của TD(0) nếu có không nhất thiết là trung bình lợi tức tại ô.
 - **Cập nhật vô hạn lần.** Một trạng thái chỉ được cập nhật hữu hạn lần giữ một giá trị cố định khác $v_\pi$ nói chung, và giá trị đó đi vào mục tiêu của các trạng thái đứng trước nó.
-- **Bước hằng.** Với $\alpha$ hằng đủ nhỏ, bảng hội tụ theo kỳ vọng về $v_\pi$ nhưng dao động quanh $v_\pi$ với phương sai tỉ lệ $\alpha$, như Monte Carlo ở Nhận xét 05.14 (Sutton và Barto 2018, §6.2, tr. 124; Szepesvári 2010, §3.1.1, tr. 20).
+- **Bước hằng.** Khi số gia được cộng dồn tới cuối lượt rồi mới ghi và $\alpha$ đủ nhỏ, kỳ vọng của bảng hội tụ về $v_\pi$. Với cập nhật trực tuyến của Thuật toán 05.18, trạng thái được cập nhật và bảng đang học tương quan với nhau trong cùng lượt, nên kỳ vọng dừng ở một bảng lệch khỏi $v_\pi$, mức lệch giảm khi $\alpha$ giảm. Ở cả hai cách, bảng dao động với phương sai tỉ lệ $\alpha$ (Sutton và Barto 2018, §6.2, tr. 124; Szepesvári 2010, §3.1.1, tr. 20).
 :::
 
 Bảng sau so sánh hai phương pháp.
@@ -1149,7 +1149,7 @@ Trung bình $G_0$ trên $500$ lượt kiểm tra là $56{,}04\pm2{,}70$ (khoản
 - Trung bình $n$ mẫu lần ghé đầu tiên không chệch, có phương sai $\sigma^2(s)/n$ và hội tụ hầu chắc chắn; ở Mát cần $389$ lượt cho độ lệch chuẩn $0{,}1$ (Định lý 05.12, Ví dụ 05.7).
 - TD(0) dùng mục tiêu bootstrap $R_{t+1}+\gamma V(S_{t+1})$ và cập nhật sau mỗi chuyển, kể cả khi lượt bị cắt; trên lượt 1 với $\alpha=\tfrac12$, $V=(\tfrac{27}{16};-\tfrac{37}8)$ (Định nghĩa 05.16, Thuật toán 05.18).
 - Mục tiêu TD có kỳ vọng $(T_\pi V)(s)$, nên chệch khi $V\ne v_\pi$; mục tiêu một bước lý tưởng có phương sai $1{,}35$ so với $3{,}88$ của lợi tức ở Mát (Mệnh đề 05.20, Định lý 05.21).
-- TD(0) dạng bảng hội tụ hầu chắc chắn về $v_\pi$ khi mọi trạng thái được cập nhật vô hạn lần và $\sum\alpha_n=\infty$, $\sum\alpha_n^2<\infty$; bước hằng đủ nhỏ chỉ hội tụ theo kỳ vọng (Định lý 05.23).
+- TD(0) dạng bảng hội tụ hầu chắc chắn về $v_\pi$ khi mọi trạng thái được cập nhật vô hạn lần và $\sum\alpha_n=\infty$, $\sum\alpha_n^2<\infty$; với bước hằng đủ nhỏ, kỳ vọng hội tụ về $v_\pi$ khi số gia được cộng dồn tới cuối lượt, còn cập nhật trực tuyến để lại một độ lệch giảm theo $\alpha$ (Định lý 05.23, Nhận xét 05.24).
 - Trên một tập lượt cố định, cập nhật theo lô hội tụ về trung bình lợi tức với mục tiêu Monte Carlo và về nghiệm của $\hat V=\hat r+\gamma\hat p\hat V$ với mục tiêu TD; trên hai lượt, sai số ở Mát là $0{,}79$ và $2{,}18$ (Mệnh đề 05.26, 05.27).
 
 Bài 06 cải thiện chính sách từ dữ liệu; để chọn hành động khi không có $p$, nó cần giá trị hành động $q_\pi(s,a)$ thay cho $v_\pi(s)$.
