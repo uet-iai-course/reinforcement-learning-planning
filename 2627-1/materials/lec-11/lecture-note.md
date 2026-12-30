@@ -22,7 +22,7 @@ Số hiệu `01.k`, …, `10.k` chỉ khối trong ghi chú Bài 01–10; `11.k`
 - **Toán tử Bellman và ánh xạ co** (Định nghĩa 04.1, 04.2, 04.20; Mệnh đề 04.3(b), 04.21; Định lý 04.4, 04.29; Hệ quả 03.18, 04.23). $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$ trên tập chỉ số hữu hạn. Ánh xạ co hệ số $\beta<1$ theo chuẩn vô cùng có điểm bất động duy nhất $\bar V$ và $\lVert V_k-\bar V\rVert_\infty\le\beta^k\lVert V_0-\bar V\rVert_\infty$. Toán tử Bellman tối ưu là $(T_*V)(s)=\max_a\sum_{s',r}p(s',r\mid s,a)[r+\gamma V(s')]$, một ánh xạ co hệ số $\gamma$; $v_*$ là điểm bất động duy nhất của nó, $v_*(s)=\max_aq_*(s,a)$ và $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma\max_{a'}q_*(s',a')]$; chính sách tham lam theo $v_*$ tối ưu trên mọi chính sách, kể cả phụ thuộc lịch sử.
 - **Cải thiện chính sách** (Định lý 04.14). Nếu $\pi$ là chính sách trên trạng thái có giá trị chính xác và $\pi'$ là chính sách tất định trên trạng thái thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$, thì $v_{\pi'}\ge v_\pi$, nghiêm ngặt tại $s$ khi điều kiện nghiêm ngặt tại $s$.
 - **Lặp giá trị** (Thuật toán 04.22, 04.26; Định lý 04.27). Lặp giá trị cần mô hình phân phối đã biết; bản bất đồng bộ hội tụ về $v_*$ với lịch tùy ý khi mỗi trạng thái được cập nhật vô hạn lần.
-- **Trung bình mẫu, mô hình thực nghiệm** (Định nghĩa 05.8; Mệnh đề 05.9, 05.34). $V_n=V_{n-1}+(g_n-V_{n-1})/n$; nghiệm TD theo lô là nghiệm của MDP thực nghiệm có $\hat r$, $\hat P$ là tần suất tính từ dữ liệu.
+- **Trung bình mẫu, mô hình đếm** (Định nghĩa 05.2, 05.5; Mệnh đề 05.6, 05.27). $V_n=V_{n-1}+(g_n-V_{n-1})/n$; mô hình đếm $(\hat p,\hat r)$ gồm tần suất chuyển và phần thưởng trung bình tính từ dữ liệu, và nghiệm TD theo lô là nghiệm phương trình Bellman của mô hình đó.
 - **Q-learning và hội tụ** (Định nghĩa 06.3, 06.15, 06.19; Thuật toán 06.16; Nhận xét 06.20; Định lý 06.21). Chính sách $\varepsilon$-tham lam theo $Q$ chọn đều ngẫu nhiên một hành động với xác suất $\varepsilon$, còn lại chọn một hành động cực đại $Q(s,\cdot)$. Mục tiêu Q-learning là $R+\gamma\max_{a'}Q(S',a')$, bằng $R$ khi $S'$ kết thúc. Dưới các giả thiết nền (MDP hữu hạn, động lực dừng, phần thưởng bị chặn, $0\le\gamma<1$, mẫu có điều kiện theo lịch sử và cặp đang cập nhật có phân phối $p(\cdot,\cdot\mid s,a)$), khi mọi cặp được cập nhật vô hạn lần với chính sách hành vi tùy ý và bước học thỏa Robbins–Monro theo cặp, $Q_t\to q_*$ hầu chắc chắn.
 - **Bất đẳng thức Hoeffding** (Mệnh đề 06.26; Hoeffding, 1963). Nếu $X_1,\dots,X_n$ độc lập và $X_i\in[a_i,b_i]$ hầu chắc chắn thì với mọi $t>0$
   $$\begin{aligned}&\Pr\Bigl\{\textstyle\sum_iX_i-\mathbb E\sum_iX_i\ge t\Bigr\}\\&\quad\le\exp\Bigl(-\frac{2t^2}{\sum_i(b_i-a_i)^2}\Bigr),\end{aligned}$$
@@ -162,7 +162,7 @@ $$\begin{aligned}\hat p(s'\mid s,a)&=\frac{C(s,a,s')}{C(s,a)},\\\hat r(s,a)&=\fr
 trong đó $C(s,a)$ là số lần thử $(s,a)$, $C(s,a,s')$ là số lần trong đó trạng thái kế là $s'\in\mathcal S^+$, và $R^{(1)}(s,a),\dots$ là các phần thưởng đã nhận. Với cặp có $C(s,a)=0$, mô hình chưa xác định.
 :::
 
-Mô hình đếm thay xác suất chuyển bằng tần suất, như Sutton và Barto (2018, §8.4, tr. 170) dùng cho môi trường ngẫu nhiên. Đó là phép tính của MDP thực nghiệm ở Mệnh đề 05.34, đếm theo cặp thay vì theo trạng thái.
+Mô hình đếm thay xác suất chuyển bằng tần suất, như Sutton và Barto (2018, §8.4, tr. 170) dùng cho môi trường ngẫu nhiên. Đó là phép tính của Định nghĩa 05.2, đếm theo cặp thay vì theo trạng thái.
 
 <!-- note-topic-id: lec-11-topic-04 -->
 ### 2.2 Mô hình mẫu và Q-planning
@@ -533,7 +533,7 @@ $$\sqrt{\mathbb E(Q_k-\bar y)^2}=\sqrt{\frac{b-1}{bk}}.\tag{2.5}$$
 :::
 
 ::: proof
-**Bước 1 (trung bình).** Với $\alpha_1=1$, $Q_1=y_{S'_1}$; theo Mệnh đề 05.9, bước học $1/j$ cho $Q_k=\frac1k\sum_{j=1}^ky_{S'_j}$.
+**Bước 1 (trung bình).** Với $\alpha_1=1$, $Q_1=y_{S'_1}$; theo Mệnh đề 05.6, bước học $1/j$ cho $Q_k=\frac1k\sum_{j=1}^ky_{S'_j}$.
 
 **Bước 2 (phần (a)).** Với các $y_{s'}$ cố định, các $y_{S'_j}$ độc lập, cùng phân phối, kỳ vọng $\bar y$, phương sai $\sigma^2$, nên trung bình của chúng có kỳ vọng $\bar y$ và phương sai $\sigma^2/k$.
 
