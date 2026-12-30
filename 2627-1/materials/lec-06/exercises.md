@@ -143,7 +143,7 @@ Q^{(n)}&=Q^{(n-1)}\\
 \end{aligned}
 $$
 
-Theo quy nạp, $Q^{(n)}$ bằng trung bình số học của $n$ lợi tức với mọi $n\ge1$, tức đúng $\operatorname{average}(\mathit{Returns}(s,a))$ của mã giả gốc (Mệnh đề 05.9).
+Theo quy nạp, $Q^{(n)}$ bằng trung bình số học của $n$ lợi tức với mọi $n\ge1$, tức đúng $\operatorname{average}(\mathit{Returns}(s,a))$ của mã giả gốc (Mệnh đề 05.6).
 
 **Câu (c).** Mã giả gốc giữ $n$ số cho cặp và tốn $n-1$ phép cộng và một phép chia để tính lại trung bình sau lợi tức thứ $n$; bộ nhớ của mọi cặp tăng theo tổng số lợi tức đã nhận. Bản sửa giữ hai số cho mỗi cặp, $Q(s,a)$ và $N(s,a)$, và mỗi cập nhật tốn một số phép tính cố định, không phụ thuộc $n$.
 

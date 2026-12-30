@@ -23,9 +23,9 @@ Số hiệu `02.k`, `03.k`, `04.k`, `05.k` chỉ ghi chú Bài 02, Bài 03, Bài
 - **Toán tử Bellman của một chính sách** (Định nghĩa 04.1, 04.2; Mệnh đề 04.3; Hệ quả 04.5). Toán tử Bellman đánh giá (Bellman operator) $T_\pi$ biến bảng $u$ thành $(T_\pi u)(s)=\sum_a\pi(a\mid s)\big[r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)u(s')\big]$; nó đơn điệu, và khi $0\le\gamma<1$ là ánh xạ co (contraction) hệ số $\gamma$ theo chuẩn vô cùng $\lVert\cdot\rVert_\infty$ (còn gọi là chuẩn cực đại; max norm) với điểm bất động duy nhất $v_\pi$.
 - **Định lý cải thiện chính sách** (Định nghĩa 03.16, Định lý 04.14). Trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, với $\pi$ là chính sách dừng: nếu $\pi'$ là chính sách dừng xác định với $q_\pi(s,\pi'(s))\ge v_\pi(s)$ tại mọi $s$, chẳng hạn chính sách tham lam (greedy policy) theo $q_\pi$, thì $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s$; đó là bước cải thiện chính sách (policy improvement).
 - **Giá trị tối ưu** (Định nghĩa 03.14, 04.20; Hệ quả 03.18; Mệnh đề 04.21; Định lý 04.18, 04.29). Trong MDP hữu hạn có phần thưởng bị chặn và $0\le\gamma<1$, giá trị tối ưu (optimal value) $v_*(s)$ là cận trên đúng (supremum) của $v_\pi(s)$ trên mọi chính sách dừng, và chính sách phụ thuộc lịch sử không vượt được cận này; $q_*(s,a)=\sum_{s',r}p(s',r\mid s,a)[r+\gamma v_*(s')]$. Toán tử Bellman tối ưu (Bellman optimality operator) $T_*$ là ánh xạ co, nhờ bất đẳng thức $\lvert\max_ax_a-\max_ay_a\rvert\le\max_a\lvert x_a-y_a\rvert$; tồn tại một chính sách dừng xác định tối ưu, và $v_*(s)=\max_aq_*(s,a)$.
-- **Monte Carlo dự đoán và trung bình gia tăng** (Định nghĩa 05.6, 05.8; Mệnh đề 05.9; Thuật toán 05.13). Monte Carlo (MC) dự đoán ước lượng $v_\pi(s)$ bằng trung bình các lợi tức sau các lần ghé $s$; lần ghé đầu tiên (first-visit) chỉ dùng lần ghé có chỉ số thời gian nhỏ nhất trong lượt, mọi lần ghé (every-visit) dùng tất cả. Trung bình của $n$ lợi tức $g_1,\dots,g_n$ tính được bằng truy hồi trung bình gia tăng (incremental mean) $V_n=V_{n-1}+(g_n-V_{n-1})/n$, với bộ đếm tăng trước khi dùng.
-- **Sai phân thời gian TD(0) và khung cập nhật** (Định nghĩa 05.10, 05.20; Thuật toán 05.21). Sai phân thời gian (temporal difference, TD) một bước, TD(0), cập nhật $V(S_t)\leftarrow V(S_t)+\alpha\big[R_{t+1}+\gamma V(S_{t+1})-V(S_t)\big]$, với $V=0$ tại trạng thái kết thúc. Cả hai có dạng $V\leftarrow V+\alpha[\text{mục tiêu}-V]$; mục tiêu bootstrap (bootstrap target) là mục tiêu chứa một giá trị ước lượng.
-- **Hội tụ của TD(0) và điều kiện Robbins–Monro theo trạng thái** (Định lý 05.30; Bài tập 05.11). Với tập trạng thái hữu hạn, chính sách $\pi$ cố định, dữ liệu sinh theo $\pi$, phần thưởng bị chặn, $\gamma<1$ (hoặc $\gamma=1$ khi mọi lượt dưới $\pi$ kết thúc với xác suất $1$), mỗi trạng thái được cập nhật vô hạn lần và bước học (step size, learning rate) $\alpha_n(s)\in[0,1]$ ở lần cập nhật thứ $n$ của $s$ thỏa $\sum_n\alpha_n(s)=\infty$, $\sum_n\alpha_n(s)^2<\infty$, TD(0) hội tụ hầu chắc chắn (almost surely) tới $v_\pi$. Lịch $\alpha_n=1/n$ thỏa hai tổng, bước hằng không thỏa tổng thứ hai, và theo Bài tập 05.11, $\alpha_n=n^{-p}$ thỏa khi và chỉ khi $1/2<p\le1$.
+- **Monte Carlo dự đoán và trung bình gia tăng** (Định nghĩa 05.3, 05.5; Mệnh đề 05.6; Thuật toán 05.9). Monte Carlo (MC) dự đoán ước lượng $v_\pi(s)$ bằng trung bình các lợi tức sau các lần ghé $s$; lần ghé đầu tiên (first-visit) chỉ dùng lần ghé có chỉ số thời gian nhỏ nhất trong lượt, mọi lần ghé (every-visit) dùng tất cả. Trung bình của $n$ lợi tức $g_1,\dots,g_n$ tính được bằng truy hồi trung bình gia tăng (incremental mean) $V_n=V_{n-1}+(g_n-V_{n-1})/n$, với bộ đếm tăng trước khi dùng.
+- **Sai phân thời gian TD(0) và khung cập nhật** (Định nghĩa 05.7, 05.16; Thuật toán 05.18). Sai phân thời gian (temporal difference, TD) một bước, TD(0), cập nhật $V(S_t)\leftarrow V(S_t)+\alpha\big[R_{t+1}+\gamma V(S_{t+1})-V(S_t)\big]$, với $V=0$ tại trạng thái kết thúc. Cả hai có dạng $V\leftarrow V+\alpha[\text{mục tiêu}-V]$; mục tiêu bootstrap (bootstrap target) là mục tiêu chứa một giá trị ước lượng.
+- **Hội tụ của TD(0) và điều kiện Robbins–Monro theo trạng thái** (Định lý 05.23; Bài tập 05.4). Với tập trạng thái hữu hạn, chính sách $\pi$ cố định, dữ liệu sinh theo $\pi$, phần thưởng bị chặn, $0\le\gamma<1$, mỗi trạng thái được cập nhật vô hạn lần và bước học (step size, learning rate) $\alpha_n(s)\in[0,1]$ ở lần cập nhật thứ $n$ của $s$ thỏa $\sum_n\alpha_n(s)=\infty$, $\sum_n\alpha_n(s)^2<\infty$, TD(0) hội tụ hầu chắc chắn (almost surely) tới $v_\pi$. Lịch $\alpha_n=1/n$ thỏa hai tổng, bước hằng không thỏa tổng thứ hai, và $\alpha_n=n^{-p}$ thỏa khi và chỉ khi $1/2<p\le1$ (Bài tập 05.4).
 - **Xác suất và chuỗi số.** Kỳ vọng có điều kiện và luật kỳ vọng lặp (law of iterated expectations); hội tụ hầu chắc chắn là hội tụ trên một biến cố có xác suất $1$. Chuỗi $\sum_n n^{-p}$ hội tụ khi và chỉ khi $p>1$.
 
 ## Bảng ký hiệu
@@ -83,7 +83,7 @@ Tương ứng với giáo trình *Học máy thống kê*: $v_\pi$, $q_\pi$ là 
 <!-- note-topic-id: lec-06-topic-01 -->
 ## 1. Giá trị hành động và thăm dò
 
-Trong Bài 05, chúng ta đã ước lượng $v_\pi$ của một chính sách cố định chỉ từ các lượt tương tác, bằng Monte Carlo hoặc TD(0) (Thuật toán 05.13, 05.21). Trong Bài 04, chúng ta đã cải thiện một chính sách bằng cách chọn hành động có $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ lớn nhất (Định lý 04.14). Hai công cụ này chưa ghép được: bước cải thiện cần $p(s'\mid s,a)$ và $r(s,a)$, đúng những đại lượng bài toán phi mô hình không cho.
+Trong Bài 05, chúng ta đã ước lượng $v_\pi$ của một chính sách cố định chỉ từ các lượt tương tác, bằng Monte Carlo hoặc TD(0) (Thuật toán 05.9, 05.18). Trong Bài 04, chúng ta đã cải thiện một chính sách bằng cách chọn hành động có $q_\pi(s,a)=r(s,a)+\gamma\sum_{s'}p(s'\mid s,a)v_\pi(s')$ lớn nhất (Định lý 04.14). Hai công cụ này chưa ghép được: bước cải thiện cần $p(s'\mid s,a)$ và $r(s,a)$, đúng những đại lượng bài toán phi mô hình không cho.
 
 Bài toán sau làm rõ chỗ thiếu. Trên một dãy năm ô A–B–C–D–E, mỗi lượt bắt đầu tại ô D và tác tử (agent) chọn đi trái hoặc đi phải. Đi phải từ D kết thúc lượt ngay tại E với phần thưởng $10$; đi trái ba lần qua C, B tới A cho các phần thưởng $-1$, $-1$, $1000$, tổng cộng $998$. Tác tử không biết các con số này; nó chỉ thấy những mẫu chuyển (transition sample) đã xảy ra. Một ước lượng $V(\mathrm D)$ theo kiểu Bài 05 gộp kết quả của cả hai hành động thành một số, còn tách hai hướng bằng $r+\gamma V(s')$ lại cần biết mỗi hành động dẫn tới đâu.
 
@@ -453,7 +453,7 @@ Trên dãy năm ô, với lượt D→E, tác tử quan sát được lợi tứ
 
 ### 2.1 Lợi tức của cặp trạng thái–hành động
 
-Monte Carlo dự đoán (Thuật toán 05.13) ước lượng $v_\pi(s)$ bằng trung bình các lợi tức sau các lần ghé $s$. Để ước lượng $q_\pi(s,a)$, chúng ta làm tương tự với cặp: chỉ những lợi tức đứng sau một lần thực hiện $a$ tại $s$ mới được tính cho ô $(s,a)$.
+Monte Carlo dự đoán (Thuật toán 05.9) ước lượng $v_\pi(s)$ bằng trung bình các lợi tức sau các lần ghé $s$. Để ước lượng $q_\pi(s,a)$, chúng ta làm tương tự với cặp: chỉ những lợi tức đứng sau một lần thực hiện $a$ tại $s$ mới được tính cho ô $(s,a)$.
 
 Một cách trực quan, điều khiển Monte Carlo lặp lại ba việc:
 
@@ -484,7 +484,7 @@ Năm ô còn lại giữ nguyên.
 **Kiểm tra lại.** Sau một lợi tức, trung bình của các lợi tức đã dùng cho $(\mathrm D,1)$ là $10$, trùng giá trị mới. Giá trị khởi tạo $1$ không phải một quan sát; nếu lấy $(1+10)/2=5{,}5$ là đã thêm một quan sát không có trong dữ liệu.
 :::
 
-Ví dụ 06.6 dùng hai quy ước: lợi tức gắn với cặp xảy ra ở thời điểm đó, và bộ đếm không tính giá trị khởi tạo. Nhắc lại từ Định nghĩa 05.6: lần ghé đầu tiên của trạng thái $s$ trong một lượt là thời điểm nhỏ nhất $t$ có $S_t=s$.
+Ví dụ 06.6 dùng hai quy ước: lợi tức gắn với cặp xảy ra ở thời điểm đó, và bộ đếm không tính giá trị khởi tạo. Nhắc lại từ Định nghĩa 05.3: lần ghé đầu tiên của trạng thái $s$ trong một lượt là thời điểm nhỏ nhất $t$ có $S_t=s$.
 
 ::: definition Định nghĩa 06.8 (Lần ghé đầu tiên của cặp và bộ đếm Monte Carlo)
 Cho một lượt $S_0,A_0,R_1,S_1,A_1,\dots,R_T,S_T$ với $S_T$ là trạng thái kết thúc. Một lần ghé cặp $(s,a)$ là một thời điểm $t<T$ có $(S_t,A_t)=(s,a)$. Lần ghé đầu tiên của cặp $(s,a)$ trong lượt là
@@ -496,9 +496,9 @@ $$
 xác định khi cặp xuất hiện trong lượt. Monte Carlo lần ghé đầu tiên theo cặp chỉ gắn lợi tức $G_{f(s,a)}$ với $(s,a)$. Bộ đếm $N(s,a)$ là số lợi tức đã được gắn với $(s,a)$ qua mọi lượt; nó bắt đầu từ $N(s,a)=0$ và không tính giá trị khởi tạo.
 :::
 
-Định nghĩa 06.8 khác Định nghĩa 05.6 ở một điểm: hai lần ghé cùng trạng thái nhưng với hai hành động khác nhau thuộc về hai cặp khác nhau. Nếu một lượt đi D (trái), C (phải), D (trái), C (trái), thì $(\mathrm C,1)$ có lần ghé đầu tiên tại $t=1$ và $(\mathrm C,0)$ có lần ghé đầu tiên tại $t=3$, dù cả hai lần đều ở ô C.
+Định nghĩa 06.8 khác Định nghĩa 05.3 ở một điểm: hai lần ghé cùng trạng thái nhưng với hai hành động khác nhau thuộc về hai cặp khác nhau. Nếu một lượt đi D (trái), C (phải), D (trái), C (trái), thì $(\mathrm C,1)$ có lần ghé đầu tiên tại $t=1$ và $(\mathrm C,0)$ có lần ghé đầu tiên tại $t=3$, dù cả hai lần đều ở ô C.
 
-Việc cập nhật dùng lại trung bình gia tăng (Mệnh đề 05.9): nếu bộ đếm bắt đầu từ $0$ và được tăng trước khi chia, quy tắc $Q\leftarrow Q+(G-Q)/N$ cho đúng trung bình số học của các lợi tức đã gắn với ô, và giá trị khởi tạo bị thay hẳn ở lợi tức thứ nhất. Chỉ số của bộ đếm là số lợi tức của cặp đang xét, không phải số lượt toàn cục.
+Việc cập nhật dùng lại trung bình gia tăng (Mệnh đề 05.6): nếu bộ đếm bắt đầu từ $0$ và được tăng trước khi chia, quy tắc $Q\leftarrow Q+(G-Q)/N$ cho đúng trung bình số học của các lợi tức đã gắn với ô, và giá trị khởi tạo bị thay hẳn ở lợi tức thứ nhất. Chỉ số của bộ đếm là số lợi tức của cặp đang xét, không phải số lượt toàn cục.
 
 ### 2.2 Một lượt có thăm dò
 
@@ -582,7 +582,7 @@ Thuật toán sau ghép các thao tác của Ví dụ 06.6 và 06.8 thành một
 
 Thuật toán 06.9 có thể lần theo đúng Ví dụ 06.8: với $k=1$ và lịch có $\varepsilon_1=1/4$, $Q^{[1]}$ là bảng nghiêng trái, $\pi_1$ là chính sách $1/4$-tham lam, bước 2 sinh lượt D→C→B→A bằng dãy số của Ví dụ 06.7, bước 3 cho $(998,999,1000)$, bước 4 cho bảng của Ví dụ 06.8. Bước 4 là đánh giá bằng mẫu, bước 1 của lượt sau là bước cải thiện $\varepsilon$-tham lam có dạng của Mệnh đề 06.6, áp dụng cho bảng ước lượng (Nhận xét 06.7).
 
-So với Monte Carlo dự đoán (Thuật toán 05.13), mục tiêu vẫn là lợi tức hoàn chỉnh $G_t$, nhưng thuật toán:
+So với Monte Carlo dự đoán (Thuật toán 05.9), mục tiêu vẫn là lợi tức hoàn chỉnh $G_t$, nhưng thuật toán:
 
 - gắn lợi tức với cặp thay cho trạng thái;
 - lập lại chính sách sau mỗi lượt;
@@ -601,7 +601,7 @@ Trên dãy năm ô ($\gamma=1$), cho lượt D→C→D→C→B→A với dãy h�
 
 1. Tính các lợi tức $G_0,\dots,G_4$.
 2. Tính $Q(\mathrm D,0)$ và $N(\mathrm D,0)$ sau Monte Carlo lần ghé đầu tiên theo cặp (Định nghĩa 06.8).
-3. Tính lại nếu dùng mọi lần ghé: nhắc lại rằng Monte Carlo mọi lần ghé (Định nghĩa 05.6) gắn với cặp lợi tức sau mỗi lần ghé, không chỉ lần đầu.
+3. Tính lại nếu dùng mọi lần ghé: nhắc lại rằng Monte Carlo mọi lần ghé (Định nghĩa 05.3) gắn với cặp lợi tức sau mỗi lần ghé, không chỉ lần đầu.
 4. Xác định các cặp tại ô C và số lợi tức mỗi cặp nhận.
 :::
 
@@ -626,7 +626,7 @@ Trên dãy năm ô ($\gamma=1$), cho lượt D→C→D→C→B→A với dãy h�
 <!-- note-topic-id: lec-06-topic-04 -->
 ## 3. Sarsa và mục tiêu một bước
 
-Sau chuyển D→C của một lượt mới, tác tử đã nhận phần thưởng $-1$ và đang đứng ở C, một trạng thái chưa kết thúc, nên chưa có $G_0$ để cập nhật ô $(\mathrm D,0)$. Trong Bài 05, TD(0) đã giải quyết khó khăn tương tự bằng cách thay phần lợi tức chưa quan sát bằng $\gamma V(S_{t+1})$ (Định nghĩa 05.20). Với bảng $Q$, chúng ta cần xác định ô nào đóng vai $V(S_{t+1})$.
+Sau chuyển D→C của một lượt mới, tác tử đã nhận phần thưởng $-1$ và đang đứng ở C, một trạng thái chưa kết thúc, nên chưa có $G_0$ để cập nhật ô $(\mathrm D,0)$. Trong Bài 05, TD(0) đã giải quyết khó khăn tương tự bằng cách thay phần lợi tức chưa quan sát bằng $\gamma V(S_{t+1})$ (Định nghĩa 05.16). Với bảng $Q$, chúng ta cần xác định ô nào đóng vai $V(S_{t+1})$.
 
 ### 3.1 Mục tiêu một bước cho giá trị hành động
 
@@ -696,7 +696,7 @@ $$
 
 Mục tiêu $Y_t$ gồm phần thưởng vừa quan sát và $\gamma$ nhân ước lượng hiện có của phần tiếp nối bắt đầu bằng hành động $A_{t+1}$ sẽ được thực hiện. Sai lệch $\delta_t$ không phải sai số so với $q_\pi$ hay $q_*$, vì chính $Y_t$ chứa một ước lượng. Nhánh kết thúc dùng quy ước $Q(\text{kết thúc},\cdot)=0$ của Định nghĩa 06.1: phần thưởng khi vào A hoặc E đã nằm trong $R_{t+1}$. Tên Sarsa lấy từ bộ năm $(S_t,A_t,R_{t+1},S_{t+1},A_{t+1})$.
 
-Mục tiêu Sarsa là mục tiêu TD(0) (Định nghĩa 05.20) trên cặp: $V(S_{t+1})$ thành $Q(S_{t+1},A_{t+1})$. Dưới một chính sách cố định, dãy cặp $(S_t,A_t)$ tạo một quá trình phần thưởng Markov (Markov reward process) trên tập cặp, có dạng của Định nghĩa 03.8. Áp dụng Định lý 05.30 cho quá trình này, Sarsa với chính sách cố định hội tụ hầu chắc chắn tới $q_\pi$ khi mọi cặp được cập nhật vô hạn lần và bước học thỏa Robbins–Monro theo cặp (Sutton và Barto, 2018, §6.4).
+Mục tiêu Sarsa là mục tiêu TD(0) (Định nghĩa 05.16) trên cặp: $V(S_{t+1})$ thành $Q(S_{t+1},A_{t+1})$. Dưới một chính sách cố định, dãy cặp $(S_t,A_t)$ tạo một quá trình phần thưởng Markov (Markov reward process) trên tập cặp, có dạng của Định nghĩa 03.8. Áp dụng Định lý 05.23 cho quá trình này, Sarsa với chính sách cố định hội tụ hầu chắc chắn tới $q_\pi$ khi mọi cặp được cập nhật vô hạn lần và bước học thỏa Robbins–Monro theo cặp (Sutton và Barto, 2018, §6.4).
 
 Hai cách hiểu sai thường gặp liên quan tới $A_{t+1}$. Cách thứ nhất là chọn lại hành động từ bảng mới sau cập nhật; hành động được thực hiện khi đó có thể khác hành động đã dùng trong mục tiêu. Cách thứ hai là thay $Q_t(S_{t+1},A_{t+1})$ bằng ô lớn nhất của hàng $S_{t+1}$, tức mục tiêu Q-learning (Định nghĩa 06.15).
 
@@ -1030,7 +1030,7 @@ Như vậy, Q-learning (Thuật toán 06.16) tách chính sách hành vi khỏi 
 
 Xét dãy năm ô với $\gamma=0{,}9$: $q_*(\mathrm D,1)=10$ còn đi trái ba lần cho $q_*(\mathrm D,0)=-1+0{,}9\cdot(-1)+0{,}81\cdot1000=808{,}1$. Nếu hành vi là chính sách tham lam theo bảng khởi tạo nghiêng phải, mọi lượt đều là D→E: ô $(\mathrm D,1)$ tiến về $10$, ô $(\mathrm D,0)$ giữ mãi giá trị $0$, và bảng không bao giờ tới $q_*$.
 
-Muốn bảng tiến tới $q_*$, chúng ta cần giả thiết về môi trường, về cách thăm dò và về bước học; các giả thiết này mở rộng điều kiện hội tụ của TD(0) (Định lý 05.30) từ trạng thái sang cặp trạng thái–hành động.
+Muốn bảng tiến tới $q_*$, chúng ta cần giả thiết về môi trường, về cách thăm dò và về bước học; các giả thiết này mở rộng điều kiện hội tụ của TD(0) (Định lý 05.23) từ trạng thái sang cặp trạng thái–hành động.
 
 ### 5.1 Từ cập nhật mẫu tới hội tụ
 
@@ -1099,7 +1099,7 @@ Singh và cộng sự (2000) dùng lịch theo trạng thái $\varepsilon_t(s)=c
 
 ### 5.3 Điều kiện Robbins–Monro theo cặp
 
-Nhắc lại điều kiện của Định lý 05.30: bước học dùng ở lần cập nhật thứ $n$ của trạng thái $s$ thỏa $\sum_n\alpha_n(s)=\infty$ và $\sum_n\alpha_n(s)^2<\infty$. Trong điều khiển, đơn vị được cập nhật là cặp, và một cặp có thể được cập nhật rất thưa. Ví dụ sau cho thấy một lịch viết theo thời gian toàn cục có thể thỏa điều kiện trên toàn bộ quá trình nhưng không thỏa cho từng cặp.
+Nhắc lại điều kiện của Định lý 05.23: bước học dùng ở lần cập nhật thứ $n$ của trạng thái $s$ thỏa $\sum_n\alpha_n(s)=\infty$ và $\sum_n\alpha_n(s)^2<\infty$. Trong điều khiển, đơn vị được cập nhật là cặp, và một cặp có thể được cập nhật rất thưa. Ví dụ sau cho thấy một lịch viết theo thời gian toàn cục có thể thỏa điều kiện trên toàn bộ quá trình nhưng không thỏa cho từng cặp.
 
 ::: example Ví dụ 06.15 (Lịch bước học toàn cục và một cặp được cập nhật thưa)
 **Dữ kiện.** Một cặp $(s,a)$ chỉ được cập nhật tại các bước toàn cục $t_n=2^n$, $n=1,2,\dots$; lịch bước học viết theo thời gian toàn cục là $\alpha_t=1/t$.
@@ -1130,7 +1130,7 @@ $$
 
 Tổng thứ nhất vô hạn bảo đảm ảnh hưởng của giá trị khởi tạo bị quên dần: nếu tổng hữu hạn như ở Ví dụ 06.15, bảng có thể dừng ở một giá trị còn mang dấu vết của khởi tạo. Tổng thứ hai hữu hạn bảo đảm nhiễu tích lũy của các mục tiêu bị khống chế; với bước hằng, nhiễu không bao giờ triệt tiêu. Hai tổng là giả thiết của định lý hội tụ; sau hữu hạn bước, không thể dùng hai tổng này để kiểm bảng đã hội tụ hay chưa.
 
-Định nghĩa 06.19 mở rộng điều kiện theo trạng thái của Định lý 05.30 bằng cách đánh số theo lần cập nhật riêng của từng cặp; khi mỗi trạng thái chỉ có một hành động, hai điều kiện trùng nhau. Điều kiện mang tên Robbins và Monro (1951); Sutton và Barto (2018, §2.5, công thức 2.7) phát biểu nó cho dãy bước học của phép cập nhật gia tăng.
+Định nghĩa 06.19 mở rộng điều kiện theo trạng thái của Định lý 05.23 bằng cách đánh số theo lần cập nhật riêng của từng cặp; khi mỗi trạng thái chỉ có một hành động, hai điều kiện trùng nhau. Điều kiện mang tên Robbins và Monro (1951); Sutton và Barto (2018, §2.5, công thức 2.7) phát biểu nó cho dãy bước học của phép cập nhật gia tăng.
 
 ### 5.4 Hội tụ của Q-learning và Sarsa
 
@@ -1204,7 +1204,7 @@ Kiểm riêng điều kiện bước học (Định nghĩa 06.19) và điều ki
 :::
 
 ::: solution
-**Trường hợp a.** Áp dụng được Định lý 06.21. Lịch $1/n$ thỏa hai tổng (Bài tập 05.11); Q-learning chỉ cần độ phủ, đã có theo giả thiết, và không cần hành vi trở nên tham lam.
+**Trường hợp a.** Áp dụng được Định lý 06.21. Lịch $1/n$ thỏa hai tổng (Bài tập 05.4); Q-learning chỉ cần độ phủ, đã có theo giả thiết, và không cần hành vi trở nên tham lam.
 
 **Trường hợp b.** Không áp dụng được Định lý 06.22: thiếu điều kiện tham lam trong giới hạn. Tại trạng thái có cực đại duy nhất, khối xác suất trên cực đại là $1-0{,}25+0{,}25/2=0{,}875=7/8$, không tiến tới $1$.
 
@@ -1526,7 +1526,7 @@ Dùng Ví dụ 06.2, 06.3, 06.5 và mẫu 1 của Ví dụ 06.9.
 ### Mức tính toán hoặc chứng minh
 
 ::: exercise Bài tập 06.9 (Lịch bước học có sàn của bài thực hành)
-Bài thực hành dùng lịch bước học theo cặp $\alpha_n=\max(0{,}05,\ n^{-0{,}6})$, $n=1,2,\dots$ Nhắc lại từ Bài tập 05.11 rằng $\alpha_n=n^{-p}$ thỏa điều kiện Robbins–Monro khi và chỉ khi $1/2<p\le1$.
+Bài thực hành dùng lịch bước học theo cặp $\alpha_n=\max(0{,}05,\ n^{-0{,}6})$, $n=1,2,\dots$ Theo Bài tập 05.4, $\alpha_n=n^{-p}$ thỏa điều kiện Robbins–Monro khi và chỉ khi $1/2<p\le1$.
 
 1. Xác định số $n_0$ nhỏ nhất sao cho $\alpha_n=0{,}05$ với mọi $n\ge n_0$.
 2. Chứng minh lịch không thỏa Định nghĩa 06.19, dù phần $n^{-0{,}6}$ thỏa.
