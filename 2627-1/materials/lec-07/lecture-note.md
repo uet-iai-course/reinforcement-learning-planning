@@ -24,8 +24,8 @@ Số hiệu `02.k`, `03.k`, `04.k`, `05.k`, `06.k` chỉ ghi chú Bài 02, Bài 
 - **Phương trình Bellman dạng ma trận** (Định nghĩa 03.8, Mệnh đề 03.9, Định lý 03.10; Định nghĩa 04.1, 04.2, Mệnh đề 04.3, Hệ quả 04.5). Với $\mathcal S$ hữu hạn, ma trận chuyển $P_\pi$ và phần thưởng kỳ vọng một bước $r_\pi$, toán tử $T_\pi v=r_\pi+\gamma P_\pi v$ với $\gamma<1$ là ánh xạ co (contraction) theo chuẩn vô cùng $\lVert\cdot\rVert_\infty$ (còn gọi là chuẩn cực đại; max norm) và có điểm cố định duy nhất $v_\pi$.
 - **Chuỗi Markov cảm sinh** (Định nghĩa 03.8). Với $\pi$ cố định, chuỗi trạng thái dưới $\pi$ là chuỗi Markov với ma trận chuyển $P_\pi$.
 - **Phân phối dừng** (Sutton và Barto, 2018, §9.2, §10.3). Chuỗi là tối giản (irreducible) khi từ mọi trạng thái có thể tới mọi trạng thái khác, và không tuần hoàn (aperiodic) khi việc quay lại một trạng thái không bị giới hạn vào bội của một chu kỳ lớn hơn $1$. Khi $\mathcal S$ hữu hạn, chuỗi tối giản có phân phối dừng (stationary distribution) duy nhất $d_\pi$, với $d_\pi^\top P_\pi=d_\pi^\top$ và $d_\pi>0$.
-- **Monte Carlo và TD(0) dạng bảng** (Định nghĩa 05.6, 05.10, 05.20; Thuật toán 05.13, 05.21). Monte Carlo cập nhật $V(S_t)\leftarrow V(S_t)+\alpha[G_t-V(S_t)]$ sau khi lượt kết thúc; TD(0), phương pháp sai phân thời gian (temporal difference, TD) một bước, cập nhật $V(S_t)\leftarrow V(S_t)+\alpha[R_{t+1}+\gamma V(S_{t+1})-V(S_t)]$ ngay sau chuyển, với $V=0$ tại trạng thái kết thúc (terminal state). Mục tiêu chứa ước lượng hiện tại gọi là mục tiêu bootstrap (bootstrap target).
-- **Điều kiện Robbins–Monro** (Định lý 05.30, Nhận xét 05.19; Định nghĩa 06.19). Dãy bước học (step size) dương thỏa $\sum_n\alpha_n=\infty$ và $\sum_n\alpha_n^2<\infty$; $\alpha_n=1/(n+1)$ thỏa, bước hằng không thỏa điều kiện thứ hai.
+- **Monte Carlo và TD(0) dạng bảng** (Định nghĩa 05.3, 05.7, 05.16; Thuật toán 05.9, 05.18). Monte Carlo cập nhật $V(S_t)\leftarrow V(S_t)+\alpha[G_t-V(S_t)]$ sau khi lượt kết thúc; TD(0), phương pháp sai phân thời gian (temporal difference, TD) một bước, cập nhật $V(S_t)\leftarrow V(S_t)+\alpha[R_{t+1}+\gamma V(S_{t+1})-V(S_t)]$ ngay sau chuyển, với $V=0$ tại trạng thái kết thúc (terminal state). Mục tiêu chứa ước lượng hiện tại gọi là mục tiêu bootstrap (bootstrap target).
+- **Điều kiện Robbins–Monro** (Định lý 05.23, Nhận xét 05.14; Định nghĩa 06.19). Dãy bước học (step size) dương thỏa $\sum_n\alpha_n=\infty$ và $\sum_n\alpha_n^2<\infty$; $\alpha_n=1/(n+1)$ thỏa, bước hằng không thỏa điều kiện thứ hai.
 - **ε-tham lam, chính sách hành vi và chính sách đích** (Định nghĩa 06.3, 06.11, 06.14, 06.15). Chính sách $\varepsilon$-tham lam ($\varepsilon$-greedy) theo $Q$ với $m$ hành động là $\pi_\varepsilon(a\mid s)=\frac{\varepsilon}{m}+(1-\varepsilon)\frac{\mathbf 1\{a\in\mathcal G_Q(s)\}}{\lvert\mathcal G_Q(s)\rvert}$, với $\mathcal G_Q(s)=\arg\max_aQ(s,a)$; khi hành động tham lam duy nhất, nó được chọn với xác suất $1-\varepsilon+\varepsilon/m$, mỗi hành động khác với xác suất $\varepsilon/m$. Chính sách hành vi (behavior policy) $\pi_b$ sinh dữ liệu. Chính sách đích (target policy) là chính sách mà giá trị đang được học. Sarsa, với mục tiêu $R_{t+1}+\gamma Q(S_{t+1},A_{t+1})$, học theo chính sách (on-policy); Q-learning, với mục tiêu $R_{t+1}+\gamma\max_{a'}Q(S_{t+1},a')$, học khác chính sách (off-policy).
 - **Lấy mẫu quan trọng (importance sampling)** (Định nghĩa 06.24). Khi dữ liệu do chính sách hành vi $\pi_b$ sinh mà cần kỳ vọng theo chính sách đích $\pi$, mỗi hành động được nhân tỉ số $\rho_t=\pi(A_t\mid S_t)/\pi_b(A_t\mid S_t)$, với điều kiện hỗ trợ $\pi(a\mid s)>0\Rightarrow\pi_b(a\mid s)>0$.
 - **Hội tụ dạng bảng** (Định nghĩa 06.18, 06.19; Định lý 06.21, 06.22). Với MDP hữu hạn, phần thưởng bị chặn, $\gamma<1$, Q-learning dạng bảng hội tụ tới $q_*$ hầu chắc chắn (almost surely) khi mọi cặp được cập nhật vô hạn lần với bước học Robbins–Monro theo cặp; Sarsa cần thêm điều kiện tham lam trong giới hạn với thăm dò vô hạn (greedy in the limit with infinite exploration, GLIE).
@@ -608,9 +608,9 @@ Một mục tiêu có kỳ vọng khác $v_\pi(S_t)$ sẽ cho hướng trung bì
 **Chi phí mỗi bước.** Tỉ lệ số thành phần khác $0$ của $x(S_t)$; bộ nhớ $d$ tham số và phần thưởng của lượt.
 :::
 
-Bước 3 với dữ kiện của Ví dụ 07.8 cho đúng $w=(1{,}8;-0{,}6)$. Các cập nhật trong một lượt diễn ra tuần tự; biến thể lần ghé đầu tiên (first-visit) chỉ cập nhật tại lần ghé đầu tiên của trạng thái trong lượt (Định nghĩa 05.6).
+Bước 3 với dữ kiện của Ví dụ 07.8 cho đúng $w=(1{,}8;-0{,}6)$. Các cập nhật trong một lượt diễn ra tuần tự; biến thể lần ghé đầu tiên (first-visit) chỉ cập nhật tại lần ghé đầu tiên của trạng thái trong lượt (Định nghĩa 05.3).
 
-Monte Carlo theo lô (batch Monte Carlo) giải bài toán hồi quy bình phương tối thiểu với nhãn $G_t$ trên toàn bộ dữ liệu. Với đặc trưng chỉ thị (Hệ quả 07.3), nghiệm này là trung bình lợi tức $\bar g(s)$ của từng trạng thái có trong dữ liệu, tức nghiệm Monte Carlo theo lô dạng bảng (Mệnh đề 05.33). Sutton và Barto (2018, §9.3) gọi Thuật toán 07.15 là Gradient Monte Carlo.
+Monte Carlo theo lô (batch Monte Carlo) giải bài toán hồi quy bình phương tối thiểu với nhãn $G_t$ trên toàn bộ dữ liệu. Với đặc trưng chỉ thị (Hệ quả 07.3), nghiệm này là trung bình lợi tức $\bar g(s)$ của từng trạng thái có trong dữ liệu, tức nghiệm Monte Carlo theo lô dạng bảng (Mệnh đề 05.26). Sutton và Barto (2018, §9.3) gọi Thuật toán 07.15 là Gradient Monte Carlo.
 
 **Trong thực hành.** Trong notebook Lunar Lander (mục 6), bước học là hằng $\alpha=\kappa/\mathbb E\lVert x(S)\rVert^2$, giữ mức dịch của dự đoán ở cỡ $\kappa$ lần sai lệch bất kể số chiều (Sutton và Barto, 2018, §9.6). Bước 1 bỏ $42$ lượt bị cắt ngắn. Một lượt qua dữ liệu với Fourier bậc 3 cho $J_{\mathrm{kt}}=2\,190{,}1$.
 
@@ -675,7 +675,7 @@ Mỗi giả thiết có vai trò riêng, và bỏ một giả thiết thì kết
 - Bỏ $\sum_n\alpha_n^2<\infty$: với bước hằng, $w_n$ dao động quanh $w_{\mathrm{MC}}$.
 - Bỏ $\sum_n\alpha_n=\infty$: với $\alpha_n=1/(n+1)^2$, tổng các bước hữu hạn, nên $w_n$ có thể dừng trước $w_{\mathrm{MC}}$.
 
-Với Ví dụ 07.3 ($d=1$, $x\equiv1$), $\Sigma_\mu=1$ và $w_{\mathrm{MC}}=\mu_1\cdot0+\mu_2\cdot2=2\mu_2$, đúng nghiệm $c$ đã tính. So với hội tụ dạng bảng của Monte Carlo (Định lý 05.16, 05.17), định lý đổi đích: bảng tiến tới $v_\pi$ ở mỗi ô, hàm tuyến tính tiến tới hình chiếu của $v_\pi$.
+Với Ví dụ 07.3 ($d=1$, $x\equiv1$), $\Sigma_\mu=1$ và $w_{\mathrm{MC}}=\mu_1\cdot0+\mu_2\cdot2=2\mu_2$, đúng nghiệm $c$ đã tính. So với hội tụ dạng bảng của Monte Carlo (Định lý 05.12, 05.13), định lý đổi đích: bảng tiến tới $v_\pi$ ở mỗi ô, hàm tuyến tính tiến tới hình chiếu của $v_\pi$.
 
 ::: remark Nhận xét 07.18 (Điều kiện Robbins–Monro với tham số dùng chung)
 Với tham số dùng chung, nhiễu $\xi_n\in\mathbb R^d$ tác động lên dự đoán ở mọi trạng thái và có phương sai có thể tăng theo $\lVert w_n\rVert^2$; vì vậy, ngoài bước Robbins–Monro, lập luận còn cần cận $C(1+\lVert w_n\rVert^2)$ như ở Bước 3 của chứng minh Định lý 07.17.
@@ -731,7 +731,7 @@ Với mục tiêu $G_t$, cập nhật (2.1) là bước hạ gradient ngẫu nhi
 
 ## 3. TD(0) bán gradient và điểm cố định Bellman chiếu
 
-TD(0) dạng bảng (Định nghĩa 05.20) cập nhật ngay bằng $R_{t+1}+\gamma V(S_{t+1})$; với hàm tuyến tính, mục tiêu đó chứa $w$ (Ví dụ 07.7), nên Định lý 07.17 không còn áp dụng, và chúng ta cần biết cập nhật mới hướng tới đâu.
+TD(0) dạng bảng (Định nghĩa 05.16) cập nhật ngay bằng $R_{t+1}+\gamma V(S_{t+1})$; với hàm tuyến tính, mục tiêu đó chứa $w$ (Ví dụ 07.7), nên Định lý 07.17 không còn áp dụng, và chúng ta cần biết cập nhật mới hướng tới đâu.
 
 <!-- note-topic-id: lec-07-topic-07 -->
 ### 3.1 Mục tiêu TD và cập nhật bán gradient
@@ -788,7 +788,7 @@ Mục tiêu (3.1) là mục tiêu bootstrap; với đặc trưng chỉ thị (H�
 Phương trình Bellman kỳ vọng (Định lý 03.5) cho $v_\pi(s)=\mathbb E_\pi[R_{t+1}+\gamma v_\pi(S_{t+1})\mid S_t=s]$. Trừ đẳng thức này khỏi kỳ vọng của (3.1), số hạng $R_{t+1}$ triệt tiêu. $\square$
 :::
 
-Mệnh đề 07.20 là Mệnh đề 05.25 với bảng $V$ thay bằng $\hat v(\cdot,w)$; với đặc trưng chỉ thị (Hệ quả 07.3), hai mệnh đề trùng nhau. Đổi lại độ chệch, mục tiêu TD cho cập nhật ngay sau chuyển và chỉ phụ thuộc một chuyển ngẫu nhiên $(R_{t+1},S_{t+1})$, nên không mang nhiễu của các phần thưởng $R_{t+2},\dots,R_T$ mà lợi tức mang.
+Mệnh đề 07.20 là Mệnh đề 05.20(b) với bảng $V$ thay bằng $\hat v(\cdot,w)$; với đặc trưng chỉ thị (Hệ quả 07.3), hai kết quả trùng nhau. Đổi lại độ chệch, mục tiêu TD cho cập nhật ngay sau chuyển và chỉ phụ thuộc một chuyển ngẫu nhiên $(R_{t+1},S_{t+1})$, nên không mang nhiễu của các phần thưởng $R_{t+2},\dots,R_T$ mà lợi tức mang.
 
 ::: definition Định nghĩa 07.21 (Cập nhật bán gradient)
 Khi $y_t$ phụ thuộc $w$ qua ước lượng hiện tại, cập nhật (2.1) với $y_t$ tính bằng $w_n$ và giữ cố định khi lấy đạo hàm gọi là cập nhật bán gradient. Với TD(0) tuyến tính,
@@ -1077,7 +1077,7 @@ Monte Carlo và TD(0) với hàm tuyến tính khác nhau theo sáu tiêu chí s
 | Loại cập nhật | gradient đầy đủ | bán gradient |
 | Điểm đích | $\Pi_Dv_\pi$ khi $\mu=d_\pi$ | điểm cố định Bellman chiếu |
 
-Với ước lượng dạng bảng $V\ne v_\pi$, hai mục tiêu không có thứ tự phương sai chung (Nhận xét 05.29). Với bài toán không kết thúc, dữ liệu theo chính sách và $\overline{\mathrm{VE}}$ lấy trọng số $d_\pi$, $\overline{\mathrm{VE}}(w_{\mathrm{TD}})\le\frac1{1-\gamma}\min_w\overline{\mathrm{VE}}(w)$ (Sutton và Barto, 2018, §9.4, công thức (9.14), tr. 207); khi $\gamma=0{,}99$, hệ số bằng $100$.
+Với ước lượng dạng bảng $V\ne v_\pi$, hai mục tiêu không có thứ tự phương sai chung (Nhận xét 05.22). Với bài toán không kết thúc, dữ liệu theo chính sách và $\overline{\mathrm{VE}}$ lấy trọng số $d_\pi$, $\overline{\mathrm{VE}}(w_{\mathrm{TD}})\le\frac1{1-\gamma}\min_w\overline{\mathrm{VE}}(w)$ (Sutton và Barto, 2018, §9.4, công thức (9.14), tr. 207); khi $\gamma=0{,}99$, hệ số bằng $100$.
 :::
 
 ::: exercise Bài tập 07.9 (So sánh hai phương pháp dự đoán)
