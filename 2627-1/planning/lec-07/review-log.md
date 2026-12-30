@@ -1989,3 +1989,12 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 **Đề nghị sửa ghi chú (chờ người dùng quyết định; không sửa `materials/` trong đợt này).** Ghi chú 07 (Ví dụ 07.1: $1\,958$ lượt kết thúc thật ghé $1\,896$ ô) và ghi chú 08 (Ví dụ 08.1: $1\,935$ ô trên $2\,000$ lượt, dẫn Ví dụ 07.1) cần thống nhất số liệu và nguồn; Nhận xét 07.40, ô giả thiết của hàng Sarsa: "thiếu: $\pi$ cố định ($\pi_w$ đổi theo $w$)".
 
 **Quyết định của điều phối viên:** **chấp nhận** deck và các tệp kế hoạch; mọi phát hiện `nghiêm trọng` và `trung bình` của bảng 2026-11-13 và của lượt kiểm lại đã xử lý; phát hiện không sửa có lý do ghi ở bảng xử lý.
+
+## Dựng lại 2026-12-31 (NT-RL-17)
+
+| Giai đoạn / vai | Loại tác tử | Mô hình | Effort | Kết quả / quyết định |
+|---|---|---|---|---|
+| G1 người lập kế hoạch (aa1c…) | general-purpose | opus | high | outline.md (đang chạy, 01:37) |
+| G1 người phân tích nguồn (a8e8…) | general-purpose | opus | high | scratchpad lec07/phan-tich-nguon.md (đang chạy) |
+| G1 phân tích nguồn (a8e8…) | — | — | — | xong 9 mục; điều phối viên tính lại ví dụ xe đua dưới π_deu: v=(24/17;−84/17), μ=(3/4;1/4), w_MC=−96/119, w_TD=−36/35 — đúng. KN: hành vi $b$ (như Bài 06), vectơ hệ TD đổi tên $\mathbf c$; VE không hệ số ½; MC lần ghé đầu; phản ví dụ w→2w (S–B tr. 260). Gửi người lập kế hoạch. |
+| G1 người lập kế hoạch (aa1c…) | — | — | — | outline 8 mục: 6 mạch 10+16+14+11+12+7 = 70 trang; ví dụ xe đua π_deu, x=(1;2), α=¼; cắt 16 804 → ≈12 800, Đọc thêm ≈2 350. Điều phối viên chấp nhận MC gradient mọi lần ghé (lần ghé đầu hội tụ về −144/85 do trọng số (½;½), điều phối viên tính lại), bỏ cận 1/(1−γ²) tự suy, chỉ trích (9.14). Commit G1; kiểm số độc lập đang chạy song song G2. |
