@@ -415,6 +415,17 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Lý do:** NT31 (công thức trung tâm của mạch, bốn số hạng có nhãn, dòng thay số, "Trực quan."); NT32 (`\tC` cho mục tiêu, `\tD` cho giá trị). **Mục tiêu:** 2. **Liên kết:** ← ý tưởng; → trường hợp $\alpha_n=1/n$.
 - **Quyết định:** giữ `B06` của dàn ý. Vòng 2: chú giải (3) nói mục tiêu là số tính từ lượt, khớp mục "Số đếm" (Codex toàn bài 4.2); hình trục số cho thấy phép trừ và phép nhân của dòng thay số (Codex mạch 2, 4.5). Trang có hình, trần 40; đo lại ở mục 4.  Vòng 3 (khuôn đường tính): dòng thay số tách sai lệch rồi bước; kết quả $\tfrac58$ khớp trung bình mẫu của trang trước (điều phối viên vòng 3, mục 1).
 
+#### `L05-2-09` Mục tiêu Monte Carlo: ví dụ và phi ví dụ
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="mc-lan-ghe-dau"`. Mã dàn ý B08.
+- **Mặt trang:**
+  - câu nối: "Mục tiêu Monte Carlo là lợi tức từ lần ghé $s$ tới hết lượt, không đọc bảng."
+  - hình: `mc-target-pair-base.svg` (rộng 820 px; bản deck, tiêu đề khung "mục tiêu Monte Carlo" và "chỉ phần thưởng đầu"; trái: lợi tức gom bốn phần thưởng của lượt 1, $G_0=\tfrac74$ theo lần ghé đầu, $G_2=-3$ theo mọi lần ghé; phải: chỉ $R_1=2$, kỳ vọng $\tfrac32\ne\tfrac{24}{17}$)
+  - "Phần thưởng $R_1=2$ không là mục tiêu Monte Carlo, vì nó bỏ mọi phần thưởng sau bước đầu."
+- **Số đếm:** đo 35; trần 40. Câu nối là phần cuối của Định nghĩa 05.7. Phi ví dụ là câu đủ, không nhãn; phần kể lại hình không có trên chữ (Codex 6.2, 6.3).
+- **Ghi chú diễn giả:** Mục tiêu Monte Carlo gom mọi phần thưởng từ bước $t$ đến hết lượt và không đọc bảng $V$. Ở lượt 1, quy tắc lần ghé đầu tiên dùng mục tiêu $G_0=\tfrac74$ tại Mát; quy tắc mọi lần ghé dùng thêm $G_2=-3$. Phần thưởng $R_1$ có kỳ vọng $r_\pi(\mathrm M)=\tfrac32$, khác $v_\pi(\mathrm M)=\tfrac{24}{17}$, nên quy tắc dùng nó ước lượng phần thưởng một bước chứ không ước lượng giá trị. Ở bài toán khác, chẳng hạn ước lượng phần thưởng trung bình, $R_1$ là một mục tiêu cập nhật hợp lệ. (≈ 125 âm tiết)
+- **Lý do:** NT-RL-19 (mục tiêu cập nhật, tầng đầy đủ: ví dụ và phi ví dụ cùng lượt, có số); NT-RL-20 (phi ví dụ nêu đối tượng, thuộc tính, lý do). **Mục tiêu:** 1, 2. **Liên kết:** ← trung bình mẫu; → thuật toán.
+- **Quyết định:** giữ `B08` của dàn ý. Vòng 2: câu nối thêm "tới hết lượt" và "không đọc bảng đang học", chỗ mạch 3 đổi (Codex mạch 2, 4.7; Định nghĩa 05.16). Số $\tfrac32$ trên hình giữ: ghi chú tính nó ở phi ví dụ của §2.2.
+
 #### `L05-2-08` Trung bình mẫu là trường hợp $\alpha_n=1/n$
 - **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="mc-lan-ghe-dau"`. Mã dàn ý B07.
 - **Mặt trang:**
@@ -430,17 +441,6 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Ghi chú diễn giả:** Đẳng thức là Mệnh đề 05.6, trường hợp mục tiêu $g_n(s)$ và bước học $\tfrac1n$ của quy tắc cập nhật: tổng của $n-1$ mẫu đầu bằng $(n-1)V_{n-1}(s)$, nên không cần giữ mọi mẫu. Cột trái là trung bình mẫu, cột phải là bước hằng $\tfrac12$. Tại Mát, hàng hai: $\tfrac74+\tfrac12(-\tfrac12-\tfrac74)=\tfrac58$ và $\tfrac78+\tfrac12(-\tfrac12-\tfrac78)=\tfrac3{16}$. Với bước $\tfrac1n$, mẫu đầu tiên xóa hẳn giá trị khởi tạo; với bước hằng, giá trị khởi tạo còn một phần. Phi ví dụ vi phạm điều kiện $\alpha\le1$ của định nghĩa: giá trị mới không còn nằm giữa ước lượng cũ và mục tiêu. (≈ 125 âm tiết)
 - **Lý do:** yêu cầu tác giả 2026-12-27 (quan hệ chung–riêng nói rõ: trung bình mẫu là $\alpha_n=1/n$); NT-RL-19 (bước học tầng gọn: ví dụ hai cột, phi ví dụ có số). **Mục tiêu:** 2. **Liên kết:** ← quy tắc cập nhật; → mục tiêu Monte Carlo.
 - **Quyết định:** sửa `B07` của dàn ý (trọng số của bước hằng, Mệnh đề 05.8, chuyển sang `L05-2-17`; phi ví dụ $\alpha=2$ theo ghi chú thay $\alpha_n=1/n^2$ của bảng khái niệm dàn ý; mục 7, lệch 6). Vòng 2: dòng một của công thức cho thấy vì sao bước $\tfrac1n$ cho trung bình mẫu (Codex mạch 2, 4.6; Mệnh đề 05.6). Bảng vẫn là lần ghé đầu tiên từ bảng $0$, nói ở ghi chú diễn giả.
-
-#### `L05-2-09` Mục tiêu Monte Carlo: ví dụ và phi ví dụ
-- **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="mc-lan-ghe-dau"`. Mã dàn ý B08.
-- **Mặt trang:**
-  - câu nối: "Mục tiêu Monte Carlo là lợi tức từ lần ghé $s$ tới hết lượt, không đọc bảng."
-  - hình: `mc-target-pair-base.svg` (rộng 820 px; bản deck, tiêu đề khung "mục tiêu Monte Carlo" và "chỉ phần thưởng đầu"; trái: lợi tức gom bốn phần thưởng của lượt 1, $G_0=\tfrac74$ theo lần ghé đầu, $G_2=-3$ theo mọi lần ghé; phải: chỉ $R_1=2$, kỳ vọng $\tfrac32\ne\tfrac{24}{17}$)
-  - "Phần thưởng $R_1=2$ không là mục tiêu Monte Carlo, vì nó bỏ mọi phần thưởng sau bước đầu."
-- **Số đếm:** đo 35; trần 40. Câu nối là phần cuối của Định nghĩa 05.7. Phi ví dụ là câu đủ, không nhãn; phần kể lại hình không có trên chữ (Codex 6.2, 6.3).
-- **Ghi chú diễn giả:** Mục tiêu Monte Carlo gom mọi phần thưởng từ bước $t$ đến hết lượt và không đọc bảng $V$. Ở lượt 1, quy tắc lần ghé đầu tiên dùng mục tiêu $G_0=\tfrac74$ tại Mát; quy tắc mọi lần ghé dùng thêm $G_2=-3$. Phần thưởng $R_1$ có kỳ vọng $r_\pi(\mathrm M)=\tfrac32$, khác $v_\pi(\mathrm M)=\tfrac{24}{17}$, nên quy tắc dùng nó ước lượng phần thưởng một bước chứ không ước lượng giá trị. Ở bài toán khác, chẳng hạn ước lượng phần thưởng trung bình, $R_1$ là một mục tiêu cập nhật hợp lệ. (≈ 125 âm tiết)
-- **Lý do:** NT-RL-19 (mục tiêu cập nhật, tầng đầy đủ: ví dụ và phi ví dụ cùng lượt, có số); NT-RL-20 (phi ví dụ nêu đối tượng, thuộc tính, lý do). **Mục tiêu:** 1, 2. **Liên kết:** ← trung bình mẫu; → thuật toán.
-- **Quyết định:** giữ `B08` của dàn ý. Vòng 2: câu nối thêm "tới hết lượt" và "không đọc bảng đang học", chỗ mạch 3 đổi (Codex mạch 2, 4.7; Định nghĩa 05.16). Số $\tfrac32$ trên hình giữ: ghi chú tính nó ở phi ví dụ của §2.2.
 
 #### `L05-2-10` Thuật toán Monte Carlo lần ghé đầu tiên (MC-LẦN-GHÉ-ĐẦU)
 - **Dữ liệu:** `data-buoc="thuat-toan"`, `data-thuat-toan="mc-lan-ghe-dau"`, `data-vai="chinh"`. Mã dàn ý B09.
@@ -539,17 +539,6 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Lý do:** NT-RL-14 bước 8 (điểm bất động và điều kiện hội tụ, nêu giả thiết quyết định trên mặt trang); NT31 (chú giải từng vế). **Mục tiêu:** 4. **Liên kết:** ← cài đặt; → phương sai trên xe đua.
 - **Quyết định:** tách `B12` của dàn ý (phát biểu ở trang này; số lượt cần thiết ở trang kế; bốn cấu hình ở `L05-2-16`, `L05-2-17`). Vòng 2: thêm "cùng phân phối đầu" (Định lý 05.12; Codex toàn bài 4.2); ba kết luận có nhãn, $\sigma^2(s)$ gọi tên ở lần xuất hiện đầu (Codex toàn bài 7.3); một dòng lý do nối giả thiết với hội tụ (Codex toàn bài 4.2, 8; Codex mạch 2, 4.9). Câu phản ví dụ "chỉ giữ mẫu đầu" sang ghi chú diễn giả theo đề nghị của Codex toàn bài 4.2, vì trang ở trần 50.  Vòng 3 (khuôn mắt xích): dòng ý tưởng chứng minh nêu hai lần dùng luật mạnh số lớn của Định lý 05.12, xác suất ghé dương cho số mẫu tăng vô hạn, rồi trung bình mẫu hội tụ (Codex toàn bài vòng 3, mục 4.2); kết luận (b) về phương sai chuyển sang `L05-2-15`, nơi nó được dùng.  Vòng cuối (ký hiệu): bỏ $V^{(M)}$ chưa định nghĩa, (2) viết theo $V_n$; tiêu đề nêu trung bình mẫu, tức bước $1/n$ (Claude mạch 2 vòng 3, mục 1).
 
-#### `L05-2-15` Phương sai và số lượt trên xe đua
-- **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="mc-lan-ghe-dau"`. Mã dàn ý B12.
-- **Mặt trang:**
-  - câu nối: "Mọi lượt bắt đầu ở Mát, nên số lượt bằng số mẫu; $\sigma^2$ tính từ mô hình thật."
-  - hiển thị (`aligned`, ba dòng; dòng một là kết luận (b) của Định lý 05.12): $$\begin{aligned}\operatorname{Var}\bigl(V_n(s)\bigr)&=\frac{\sigma^2(s)}{n}\\\sigma^2(\mathrm M)&=\mathbb E[G_0^2]-\tD{v_\pi(\mathrm M)}^2=\tfrac{9688}{1649}-\tfrac{576}{289}\approx3{,}882\\\frac{\sigma(\mathrm M)}{\sqrt n}\le0{,}1&\iff n\ge\frac{3{,}882}{0{,}01}\approx388{,}2\end{aligned}$$
-  - "Cần ít nhất $389$ lượt để độ lệch chuẩn không vượt $0{,}1$."
-- **Số đếm:** đo 30; trần 40. Không hình: trang là dòng thay số của công thức phương sai (NT31). Câu nối nói rõ $3{,}882$ là số phân tích tính từ mô hình thật, không là dữ liệu tác tử có (Codex 3.2), và tại Mát số mẫu bằng số lượt.
-- **Ghi chú diễn giả:** Đây là Ví dụ 05.7. Mômen bậc hai $m(s)=\mathbb E[G_t^2\mid S_t=s]$ thỏa một hệ tuyến tính cùng dạng phương trình Bellman, $m=c+\gamma^2P_\pi m$, với $c(s)=\mathbb E[R_{t+1}^2\mid s]+2\gamma\,\mathbb E[R_{t+1}v(S_{t+1})\mid s]$; giải được $m(\mathrm M)=\tfrac{9688}{1649}\approx5{,}875$. Ở Nóng, phương sai của lợi tức là khoảng $28{,}9$, lớn gần bảy lần. Với độ lệch chuẩn $0{,}2$, cần $98$ lượt. (≈ 100 âm tiết)
-- **Lý do:** NT-RL-14 bước 8 (độ chệch và phương sai; số tính lại trên ví dụ). **Mục tiêu:** 4. **Liên kết:** ← định lý; → bốn cấu hình.
-- **Quyết định:** tách (như trang trước). Vòng 2: câu nối nói $\tfrac{9688}{1649}$ là kết quả của hệ mômen bậc hai trong Ví dụ 05.7 (Codex toàn bài 4.2); câu kết nói độ lệch chuẩn của ước lượng, không hứa sai số thực nhỏ hơn $0{,}1$ (Codex mạch 2, 4.9).  Vòng 3: kết luận phương sai của Định lý 05.12 đứng ở dòng một của công thức, có đường tính tới $389$ lượt; câu nối nói vì sao số lượt bằng số mẫu (Codex toàn bài vòng 3, mục 4.2); câu "gấp bốn số lượt" sang ghi chú diễn giả.  Vòng cuối: câu nối nói $\sigma^2$ tính từ mô hình thật, vì tác tử không biết $p$ (Claude toàn bài vòng 4, mục 8.3); nghĩa "phương sai một mẫu" ở dòng một của công thức.
-
 #### `L05-2-16` Hội tụ: Monte Carlo mọi lần ghé
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="mc-lan-ghe-dau"`. Mã dàn ý B12 (dòng mọi lần ghé).
 - **Mặt trang:**
@@ -561,6 +550,17 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Ghi chú diễn giả:** Đây là Định lý 05.13: như Định lý 05.12, thêm $\mathbb E[N_e(s)]<\infty$. Trên lượt 1, lợi tức từ Mát ở bước 0 gom bốn phần thưởng $2,1,2,-10$, lợi tức từ bước 2 gom hai phần thưởng cuối $2,-10$; hai mẫu $\tfrac74$ và $-3$ cùng chứa phần thưởng $-10$. Ước lượng mọi lần ghé là tổng các lợi tức chia tổng số lần ghé; mỗi tổng cộng theo các lượt độc lập. Ở số lượt hữu hạn, ước lượng có thể chệch, vì kỳ vọng của một tỉ số khác tỉ số hai kỳ vọng khi mẫu số ngẫu nhiên (Nhận xét 05.14). (≈ 140 âm tiết)
 - **Lý do:** NT-RL-14 bước 8; NT30 (phần đuôi chung vẽ thành hai ngoặc). **Mục tiêu:** 4. **Liên kết:** ← số lượt; → bước học hằng.
 - **Quyết định:** tách (vòng 2: v1 `L05-2-17` thành hai trang; mục 7, lệch 16).
+
+#### `L05-2-15` Phương sai và số lượt trên xe đua
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="mc-lan-ghe-dau"`. Mã dàn ý B12.
+- **Mặt trang:**
+  - câu nối: "Mọi lượt bắt đầu ở Mát, nên số lượt bằng số mẫu; $\sigma^2$ tính từ mô hình thật."
+  - hiển thị (`aligned`, ba dòng; dòng một là kết luận (b) của Định lý 05.12): $$\begin{aligned}\operatorname{Var}\bigl(V_n(s)\bigr)&=\frac{\sigma^2(s)}{n}\\\sigma^2(\mathrm M)&=\mathbb E[G_0^2]-\tD{v_\pi(\mathrm M)}^2=\tfrac{9688}{1649}-\tfrac{576}{289}\approx3{,}882\\\frac{\sigma(\mathrm M)}{\sqrt n}\le0{,}1&\iff n\ge\frac{3{,}882}{0{,}01}\approx388{,}2\end{aligned}$$
+  - "Cần ít nhất $389$ lượt để độ lệch chuẩn không vượt $0{,}1$."
+- **Số đếm:** đo 30; trần 40. Không hình: trang là dòng thay số của công thức phương sai (NT31). Câu nối nói rõ $3{,}882$ là số phân tích tính từ mô hình thật, không là dữ liệu tác tử có (Codex 3.2), và tại Mát số mẫu bằng số lượt.
+- **Ghi chú diễn giả:** Đây là Ví dụ 05.7. Mômen bậc hai $m(s)=\mathbb E[G_t^2\mid S_t=s]$ thỏa một hệ tuyến tính cùng dạng phương trình Bellman, $m=c+\gamma^2P_\pi m$, với $c(s)=\mathbb E[R_{t+1}^2\mid s]+2\gamma\,\mathbb E[R_{t+1}v(S_{t+1})\mid s]$; giải được $m(\mathrm M)=\tfrac{9688}{1649}\approx5{,}875$. Ở Nóng, phương sai của lợi tức là khoảng $28{,}9$, lớn gần bảy lần. Với độ lệch chuẩn $0{,}2$, cần $98$ lượt. (≈ 100 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (độ chệch và phương sai; số tính lại trên ví dụ). **Mục tiêu:** 4. **Liên kết:** ← định lý; → bốn cấu hình.
+- **Quyết định:** tách (như trang trước). Vòng 2: câu nối nói $\tfrac{9688}{1649}$ là kết quả của hệ mômen bậc hai trong Ví dụ 05.7 (Codex toàn bài 4.2); câu kết nói độ lệch chuẩn của ước lượng, không hứa sai số thực nhỏ hơn $0{,}1$ (Codex mạch 2, 4.9).  Vòng 3: kết luận phương sai của Định lý 05.12 đứng ở dòng một của công thức, có đường tính tới $389$ lượt; câu nối nói vì sao số lượt bằng số mẫu (Codex toàn bài vòng 3, mục 4.2); câu "gấp bốn số lượt" sang ghi chú diễn giả.  Vòng cuối: câu nối nói $\sigma^2$ tính từ mô hình thật, vì tác tử không biết $p$ (Claude toàn bài vòng 4, mục 8.3); nghĩa "phương sai một mẫu" ở dòng một của công thức.
 
 #### `L05-2-17` Bước học hằng: trọng số của các mẫu
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="mc-lan-ghe-dau"`. Mã dàn ý B07 (bước hằng).
@@ -705,19 +705,6 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Lý do:** NT-RL-19, NT-RL-20 (ví dụ và phi ví dụ cùng công thức, cùng lượt; phi ví dụ nêu đối tượng, thuộc tính, lý do). **Mục tiêu:** 3. **Liên kết:** ← định nghĩa; → quan hệ với sai số Monte Carlo.
 - **Quyết định:** giữ `C04` của dàn ý. Vòng 2: nhãn "như TD-Gammon" của hình thành một câu nói điểm giống nhau, chỉ ở cơ chế bootstrap (Codex mạch 3, 5.1; ghi chú §1.3: TD-Gammon dùng TD($\lambda$), nên câu không đồng nhất nó với TD(0) dạng bảng).
 
-#### `L05-3-06` Sai số Monte Carlo là tổng chiết khấu các sai số TD khi bảng cố định
-- **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="td0"`. Mã dàn ý C05.
-- **Mặt trang:**
-  - "**Mệnh đề 05.17.** Bảng $\tD V$ cố định trong lượt, bằng 0 ở trạng thái kết thúc:"
-  - hiển thị: $$G_t-\tD{V(S_t)}=\sum_{k=t}^{T-1}\tB\gamma^{k-t}\delta_k,\qquad t<T$$
-  - hình: `td-telescoping-deck.svg` (rộng 820 px; H14 ở mục "Hình cần vẽ": bốn chuyển của lượt 1 trên một hàng, trên ghi bảng cố định $(1;-5)$, dưới mỗi chuyển phần đóng góp sau chiết khấu $-\tfrac32$, $\tfrac{13}4$, $-\tfrac38$, $-\tfrac58$; giữa hai chuyển đầu cặp $-\tfrac52$ và $+\tfrac52$ nối bằng một nét, các cặp sau cùng kiểu nét; cuối hàng "tổng $\tfrac34=\tfrac74-1$")
-  - "Hai chuyển liên tiếp đọc cùng bảng, nên các dự báo ở giữa triệt tiêu."
-  - "Sai số TD $\delta_0=-\tfrac32$ chỉ nhìn một bước."
-- **Số đếm:** đo 39; trần 40. Điều kiện "bảng giữ cố định" ở tiêu đề và dòng mệnh đề, để trang không lẫn với chạy tay TD(0) ngay sau, nơi bảng đổi sau mỗi chuyển (Codex 3.3; điều phối viên mục 5: giữ chỗ, nêu rõ điều kiện, không dời trang). Dòng cuối là phi ví dụ có số của sai số TD (cổng NT; mục 9). Dòng "Trực quan." bỏ: trang không có công thức trung tâm (mục 1.7). Số hiệu "Mệnh đề 05.17" lên mặt trang một lần ở đây, để đề bài `L05-3-16` nhắc được.
-- **Ghi chú diễn giả:** Đây là Mệnh đề 05.17. Chứng minh một dòng: $G_t-V(S_t)=\delta_t+\gamma[G_{t+1}-V(S_{t+1})]$, lặp tới $T-1$ và dùng $G_T-V(S_T)=0$. Thế số: $\delta_0=2-\tfrac52-1$, $\delta_1=1+\tfrac12+5$, $\delta_2=2-\tfrac52-1$, $\delta_3=-10+5$. Sai lệch $\tfrac34$ dùng cả phần lượt còn lại; sai số TD ở $t=0$ chỉ là $-\tfrac32$. Khi bảng đổi trong lượt, như ở TD(0) trên hai trang chạy tay, đẳng thức chỉ còn gần đúng (Bài tập 05.12). Sai số Monte Carlo cộng dồn mọi bất ngờ một bước dọc phần lượt còn lại. (≈ 135 âm tiết)
-- **Lý do:** NT-RL-14 (quan hệ giữa cải tiến và thuật toán chính, khẳng định có số); NT-RL-19 (tính chất của khái niệm bootstrap). **Mục tiêu:** 3. **Liên kết:** ← ví dụ và phi ví dụ; → thuật toán.
-- **Quyết định:** sửa `C05` của dàn ý. Vòng 1: điều kiện bảng cố định lên tiêu đề, thêm phi ví dụ của sai số TD. Vòng 2: hình bốn chuyển thay dòng liệt kê bốn sai số và cho thấy cơ chế triệt tiêu; tiêu đề ghi "tổng chiết khấu"; điều kiện "bằng 0 ở trạng thái kết thúc" lên dòng mệnh đề (Codex mạch 3, 4.3; Codex toàn bài: gạch các cặp triệt tiêu). Trang có hình, trần 40.
-
 #### `L05-3-07` Thuật toán TD(0)
 - **Dữ liệu:** `data-buoc="thuat-toan"`, `data-thuat-toan="td0"`, `data-vai="cai-tien"`. Mã dàn ý C06.
 - **Mặt trang:**
@@ -797,6 +784,19 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Lý do:** NT-RL-14 bước 7. **Mục tiêu:** 3. **Liên kết:** ← chạy tay; → độ chệch.
 - **Quyết định:** sửa `C08` của dàn ý. Vòng 2: ba lưu ý thành ba hàng hình cùng khuôn, mỗi hàng giữ một câu đủ; vạch cắt dùng lại hình của `L05-3-01` (Codex mạch 3, 4.2 và 5.3).
 
+#### `L05-3-06` Sai số Monte Carlo là tổng chiết khấu các sai số TD khi bảng cố định
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="td0"`. Mã dàn ý C05.
+- **Mặt trang:**
+  - "**Mệnh đề 05.17.** Bảng $\tD V$ cố định trong lượt, bằng 0 ở trạng thái kết thúc:"
+  - hiển thị: $$G_t-\tD{V(S_t)}=\sum_{k=t}^{T-1}\tB\gamma^{k-t}\delta_k,\qquad t<T$$
+  - hình: `td-telescoping-deck.svg` (rộng 820 px; H14 ở mục "Hình cần vẽ": bốn chuyển của lượt 1 trên một hàng, trên ghi bảng cố định $(1;-5)$, dưới mỗi chuyển phần đóng góp sau chiết khấu $-\tfrac32$, $\tfrac{13}4$, $-\tfrac38$, $-\tfrac58$; giữa hai chuyển đầu cặp $-\tfrac52$ và $+\tfrac52$ nối bằng một nét, các cặp sau cùng kiểu nét; cuối hàng "tổng $\tfrac34=\tfrac74-1$")
+  - "Hai chuyển liên tiếp đọc cùng bảng, nên các dự báo ở giữa triệt tiêu."
+  - "Sai số TD $\delta_0=-\tfrac32$ chỉ nhìn một bước."
+- **Số đếm:** đo 39; trần 40. Điều kiện "bảng giữ cố định" ở tiêu đề và dòng mệnh đề, để trang không lẫn với chạy tay TD(0) ngay sau, nơi bảng đổi sau mỗi chuyển (Codex 3.3; điều phối viên mục 5: giữ chỗ, nêu rõ điều kiện, không dời trang). Dòng cuối là phi ví dụ có số của sai số TD (cổng NT; mục 9). Dòng "Trực quan." bỏ: trang không có công thức trung tâm (mục 1.7). Số hiệu "Mệnh đề 05.17" lên mặt trang một lần ở đây, để đề bài `L05-3-16` nhắc được.
+- **Ghi chú diễn giả:** Đây là Mệnh đề 05.17. Chứng minh một dòng: $G_t-V(S_t)=\delta_t+\gamma[G_{t+1}-V(S_{t+1})]$, lặp tới $T-1$ và dùng $G_T-V(S_T)=0$. Thế số: $\delta_0=2-\tfrac52-1$, $\delta_1=1+\tfrac12+5$, $\delta_2=2-\tfrac52-1$, $\delta_3=-10+5$. Sai lệch $\tfrac34$ dùng cả phần lượt còn lại; sai số TD ở $t=0$ chỉ là $-\tfrac32$. Khi bảng đổi trong lượt, như ở TD(0) trên hai trang chạy tay, đẳng thức chỉ còn gần đúng (Bài tập 05.12). Sai số Monte Carlo cộng dồn mọi bất ngờ một bước dọc phần lượt còn lại. (≈ 135 âm tiết)
+- **Lý do:** NT-RL-14 (quan hệ giữa cải tiến và thuật toán chính, khẳng định có số); NT-RL-19 (tính chất của khái niệm bootstrap). **Mục tiêu:** 3. **Liên kết:** ← ví dụ và phi ví dụ; → thuật toán.
+- **Quyết định:** sửa `C05` của dàn ý. Vòng 1: điều kiện bảng cố định lên tiêu đề, thêm phi ví dụ của sai số TD. Vòng 2: hình bốn chuyển thay dòng liệt kê bốn sai số và cho thấy cơ chế triệt tiêu; tiêu đề ghi "tổng chiết khấu"; điều kiện "bằng 0 ở trạng thái kết thúc" lên dòng mệnh đề (Codex mạch 3, 4.3; Codex toàn bài: gạch các cặp triệt tiêu). Trang có hình, trần 40.
+
 #### `L05-3-11` Độ chệch của mục tiêu TD
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="td0"`. Mã dàn ý C09.
 - **Mặt trang:**
@@ -824,6 +824,19 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Ghi chú diễn giả:** Đây là Định lý 05.21, giả thiết như Mệnh đề 05.20. $Y^*_t$ là kỳ vọng có điều kiện của $G_t$ khi biết bước đầu; luật phương sai toàn phần tách phương sai của $G_t$ thành phần của bước đầu và phần của tương lai, nên phương sai của $Y^*_t$ không lớn hơn. Khoảng chênh trên hình là phần tương lai mà mục tiêu một bước bỏ đi: $2{,}53$ ở Mát, $2{,}05$ ở Nóng. Mục tiêu TD thật dùng bảng $V$ đang học; định lý chỉ nói về $Y^*_t$. (≈ 120 âm tiết)
 - **Lý do:** NT-RL-14 bước 8; NT30 (so sánh hai phương sai trên hai trạng thái là hình). **Mục tiêu:** 4. **Liên kết:** ← độ chệch; → hội tụ.
 - **Quyết định:** sửa `C10` của dàn ý (hình mới). Vòng 2: câu nối nói rõ đối tượng của định lý là bảng đúng, báo hiệu đổi từ bảng đang học sang bảng đúng (Codex mạch 3, 3 và 4.5; Codex toàn bài); thanh phân đoạn vẽ phần phương sai bị loại, dòng thay số lấy từ Ví dụ 05.12 của ghi chú; câu cuối giới hạn bảo đảm (Codex mạch 3, 4.5). Hai công thức hiển thị (TB12).  Vòng 3 (khuôn mắt xích): dòng ý tưởng chứng minh theo lộ trình chứng minh Định lý 05.21 của ghi chú thay câu nối; dấu "≤" ở cuối công thức; câu phạm vi sang ghi chú diễn giả, vì dòng định lý đã nói "lý tưởng" (Claude mạch 3 vòng 2, P3).
+
+#### `L05-3-15` Câu hỏi: phương sai của mục tiêu TD khi bảng sai
+- **Dữ liệu:** `data-buoc="cau-hoi"`, `data-thuat-toan="td0"`. Mã dàn ý C13.
+- **Mặt trang:**
+  - hình: `td-target-branches-deck.svg` (rộng 640 px; H18 ở mục "Hình cần vẽ": ba nhánh từ Mát, "chậm, ở lại Mát, thưởng $1$, xác suất $\tfrac12$", "nhanh, ở lại Mát, thưởng $2$, xác suất $\tfrac14$", "nhanh, sang Nóng, thưởng $2$, xác suất $\tfrac14$"; bảng $\tD V=(0;-20)$ cạnh cây; ô mục tiêu ở đầu nhánh để trống, hiện cùng lời giải)
+  - "**Câu hỏi:** Với bảng trên, phương sai của mục tiêu TD tại Mát bằng bao nhiêu?"
+  - danh sách lựa chọn A, B, C (`ol type="A"`): "$0{,}25$" · "$1{,}35$" · "$16{,}5$"
+  - hiển thị (hiện dần): $$\begin{aligned}\mathbb E[\tC Y\mid\mathrm M]&=-1,\qquad\mathbb E[\tC Y^2\mid\mathrm M]=17{,}5\\\operatorname{Var}(\tC Y\mid\mathrm M)&=17{,}5-(-1)^2=16{,}5\end{aligned}$$
+  - "**Lời giải:** C. Bảng sai có thể cho phương sai $16{,}5$, lớn hơn $3{,}88$ của lợi tức." (hiện dần)
+- **Số đếm:** đo 37; trần 40.
+- **Ghi chú diễn giả:** Đây là Nhận xét 05.22. Kỳ vọng $\tfrac12+\tfrac12-2=-1$, mômen bậc hai $\tfrac12+1+16=17{,}5$. Ở Mát: chậm cho $1+\tfrac12\cdot0$; nhanh ở lại Mát cho $2+\tfrac12\cdot0$; nhanh sang Nóng cho $2+\tfrac12\cdot(-20)=-8$. Phương sai $17{,}5-1=16{,}5$. Phương sai của lợi tức tại Mát là $3{,}88$. Phương án A, "nhỏ hơn vì mục tiêu chỉ chứa một bước", là khẳng định "TD có phương sai nhỏ hơn" của deck nguồn (tr. 26–27) bỏ mất điều kiện; phương án B dùng $v_\pi$ thay cho bảng đang học. Định lý 05.21 chỉ nói về mục tiêu lý tưởng; mục tiêu thật mang thêm sai số của bảng. Với $V=(0;0)$, phương sai lại là $\tfrac14$, nhỏ hơn $3{,}88$. (≈ 135 âm tiết)
+- **Lý do:** NT33 (trắc nghiệm dựng trên hiểu nhầm có nguồn: deck nguồn tr. 26–27; lời giải trên mặt trang); dàn ý chốt 5. **Mục tiêu:** 4. **Liên kết:** ← bảng so sánh; → bài tập.
+- **Quyết định:** sửa `C13` của dàn ý (câu hỏi "một bước TD(0)" hỏi lại $V(\mathrm N)=\tfrac34$ đã in ở dòng thay số `L05-3-03`, trái NT33; thay bằng câu hỏi của mục 1.9; mục 7, lệch 8). Vòng 2: cây ba nhánh cho đủ dữ kiện trước khi chọn; ba lựa chọn là ba số tách biệt: A là bảng $0$ của Nhận xét 05.22, B là mục tiêu lý tưởng; lời giải có hai dòng tính (Codex mạch 3, 5.4; Codex toàn bài: $\mathbb E[Y]=-1$, $\operatorname{Var}=16{,}5$). Trang có hình, trần 40.
 
 #### `L05-3-13` Hội tụ: TD(0) dạng bảng
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="td0"`. Mã dàn ý C11.
@@ -857,19 +870,6 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Ghi chú diễn giả:** Bảng là bảng so sánh cuối §3.4 của ghi chú, bỏ hàng tính Markov, thêm hàng bước hằng. Hàng đó: Monte Carlo lần ghé đầu với các mẫu độc lập cùng phân phối có kỳ vọng về $v_\pi$ (công thức trọng số của mạch 2); TD(0) cập nhật trực tuyến có kỳ vọng dừng ở một bảng lệch khỏi $v_\pi$, lệch ít hơn khi $\alpha$ nhỏ; nếu cộng dồn số gia tới cuối lượt và $\alpha$ đủ nhỏ, kỳ vọng của bảng TD về $v_\pi$; cả hai dao động với phương sai tỉ lệ $\alpha$ (Nhận xét 05.24). Hàng phương sai: khi $V=v_\pi$, phương sai của mục tiêu TD không lớn hơn của $G_t$ (Định lý 05.21); khi bảng còn sai, không có thứ tự chung (Nhận xét 05.22). Không phương pháp nào luôn hội tụ nhanh hơn: có chuỗi Markov trên đó TD(0) nhanh hơn và chuỗi trên đó Monte Carlo nhanh hơn (Szepesvári 2010, §3.1.2, tr. 22–23). (≈ 110 âm tiết)
 - **Lý do:** NT30 (so sánh hai phương pháp theo cùng tiêu chí là bảng); NT-RL-14 bước 8. **Mục tiêu:** 4. **Liên kết:** ← hội tụ; → câu hỏi.
 - **Quyết định:** sửa `C12` của dàn ý. Vòng 2: hàng thời gian theo Nhận xét 05.15 và bảng của ghi chú §3.4; ô phương sai của TD ghi phạm vi lý tưởng (Định lý 05.21); ô bước hằng "có thể lệch" (Nhận xét 05.24); câu dưới bảng nối điều kiện hội tụ với lựa chọn bước học trong listing, là cặp ví dụ và phi ví dụ của điều kiện (Codex mạch 3, 4.6 và 5.3; Codex toàn bài).
-
-#### `L05-3-15` Câu hỏi: phương sai của mục tiêu TD khi bảng sai
-- **Dữ liệu:** `data-buoc="cau-hoi"`, `data-thuat-toan="td0"`. Mã dàn ý C13.
-- **Mặt trang:**
-  - hình: `td-target-branches-deck.svg` (rộng 640 px; H18 ở mục "Hình cần vẽ": ba nhánh từ Mát, "chậm, ở lại Mát, thưởng $1$, xác suất $\tfrac12$", "nhanh, ở lại Mát, thưởng $2$, xác suất $\tfrac14$", "nhanh, sang Nóng, thưởng $2$, xác suất $\tfrac14$"; bảng $\tD V=(0;-20)$ cạnh cây; ô mục tiêu ở đầu nhánh để trống, hiện cùng lời giải)
-  - "**Câu hỏi:** Với bảng trên, phương sai của mục tiêu TD tại Mát bằng bao nhiêu?"
-  - danh sách lựa chọn A, B, C (`ol type="A"`): "$0{,}25$" · "$1{,}35$" · "$16{,}5$"
-  - hiển thị (hiện dần): $$\begin{aligned}\mathbb E[\tC Y\mid\mathrm M]&=-1,\qquad\mathbb E[\tC Y^2\mid\mathrm M]=17{,}5\\\operatorname{Var}(\tC Y\mid\mathrm M)&=17{,}5-(-1)^2=16{,}5\end{aligned}$$
-  - "**Lời giải:** C. Bảng sai có thể cho phương sai $16{,}5$, lớn hơn $3{,}88$ của lợi tức." (hiện dần)
-- **Số đếm:** đo 37; trần 40.
-- **Ghi chú diễn giả:** Đây là Nhận xét 05.22. Kỳ vọng $\tfrac12+\tfrac12-2=-1$, mômen bậc hai $\tfrac12+1+16=17{,}5$. Ở Mát: chậm cho $1+\tfrac12\cdot0$; nhanh ở lại Mát cho $2+\tfrac12\cdot0$; nhanh sang Nóng cho $2+\tfrac12\cdot(-20)=-8$. Phương sai $17{,}5-1=16{,}5$. Phương sai của lợi tức tại Mát là $3{,}88$. Phương án A, "nhỏ hơn vì mục tiêu chỉ chứa một bước", là khẳng định "TD có phương sai nhỏ hơn" của deck nguồn (tr. 26–27) bỏ mất điều kiện; phương án B dùng $v_\pi$ thay cho bảng đang học. Định lý 05.21 chỉ nói về mục tiêu lý tưởng; mục tiêu thật mang thêm sai số của bảng. Với $V=(0;0)$, phương sai lại là $\tfrac14$, nhỏ hơn $3{,}88$. (≈ 135 âm tiết)
-- **Lý do:** NT33 (trắc nghiệm dựng trên hiểu nhầm có nguồn: deck nguồn tr. 26–27; lời giải trên mặt trang); dàn ý chốt 5. **Mục tiêu:** 4. **Liên kết:** ← bảng so sánh; → bài tập.
-- **Quyết định:** sửa `C13` của dàn ý (câu hỏi "một bước TD(0)" hỏi lại $V(\mathrm N)=\tfrac34$ đã in ở dòng thay số `L05-3-03`, trái NT33; thay bằng câu hỏi của mục 1.9; mục 7, lệch 8). Vòng 2: cây ba nhánh cho đủ dữ kiện trước khi chọn; ba lựa chọn là ba số tách biệt: A là bảng $0$ của Nhận xét 05.22, B là mục tiêu lý tưởng; lời giải có hai dòng tính (Codex mạch 3, 5.4; Codex toàn bài: $\mathbb E[Y]=-1$, $\operatorname{Var}=16{,}5$). Trang có hình, trần 40.
 
 #### `L05-3-16` Bài tập: lái xe về nhà
 - **Dữ liệu:** `data-buoc="bai-tap"`, `data-thuat-toan="td0"`. Mã dàn ý C14.
@@ -1191,6 +1191,22 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Lý do:** NT15, TB2 (sơ đồ neo trở lại ở tổng kết); NT30. **Mục tiêu:** cả năm. **Liên kết:** ← tiêu đề mạch; → kết quả và điều kiện hội tụ.
 - **Quyết định:** tách `E00` của dàn ý (sơ đồ neo đủ bốn khối rời trang tiêu đề mạch sang trang riêng, NT-RL-18; mục 7, lệch 10). Vòng 2: câu nối ngắn; bảo đảm của Monte Carlo gắn với lần ghé đầu và bước $1/n$; "TD cho mô hình đếm" thành "giá trị mô hình đếm", vì TD theo lô không dựng mô hình; giới hạn đặt trên mũi tên dẫn tới cải tiến (Codex mạch 5, 3.2; H25).
 
+#### `L05-5-03` Tổng kết: ba phương pháp
+- **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý E02.
+- **Mặt trang:**
+  - câu nối: "Mỗi lần ghi, bảng sửa một sai lệch hoặc tổng sai lệch:"
+  - hiển thị (`aligned`, hai dòng): $$\begin{aligned}&(1)\quad\tD{V(s)}\leftarrow\tD{V(s)}+\alpha\bigl[\tC Y-\tD{V(s)}\bigr]\\&(2)\quad\tD{V(s)}\leftarrow\tD{V(s)}+\alpha\,\Delta(s),\qquad\Delta(s)=\textstyle\sum_{i:\,s_i=s}\bigl[\tC{Y_i}-\tD{V(s)}\bigr]\end{aligned}$$
+  - bảng:
+    | Phương pháp | Quy tắc cập nhật | Dữ liệu, điều kiện dừng | Bảo đảm | Giới hạn |
+    |---|---|---|---|---|
+    | Monte Carlo lần ghé đầu | (1), $\tC Y=G_t$, $\alpha_n=\tfrac1n$ | lượt kết thúc; đủ lượt | không chệch | chờ hết lượt |
+    | TD(0) | (1), $\tC Y=\tA R+\tB\gamma\,\tD{V(s')}$ | từng chuyển; đủ lượt | hội tụ, Robbins–Monro | thứ tự; bước hằng |
+    | Cập nhật theo lô | (2), ghi một lần | tập cố định; bảng đổi ít | hai nghiệm, theo mục tiêu | lưu dữ liệu; cần $\alpha n(s)$ nhỏ |
+- **Số đếm:** đo 77; trần 80. Bản vòng 1: ô mục tiêu của cập nhật theo lô thêm "cộng dồn" (vòng 2 thay bằng dòng quy tắc (2)): phương pháp cộng mọi sai lệch rồi mới ghi, không ghi sau từng mẫu như câu nối (Codex 3.5). Bản vòng 1: cột bảo đảm nằm ở bảng trước (vòng 2 trả cột về bảng này).
+- **Ghi chú diễn giả:** Quy tắc (1) sửa một sai lệch ngay khi có mẫu; quy tắc (2) trừ dự báo đầu lượt quét ở từng mẫu, cộng các sai lệch rồi ghi mọi ô một lần. Bảo đảm của Monte Carlo là cho trung bình mẫu với bước $\tfrac1n$; với bước hằng, giá trị khởi tạo còn trọng số. Bảo đảm của TD(0) cần mỗi trạng thái được cập nhật vô hạn lần; với bước hằng và cập nhật trực tuyến, kỳ vọng của bảng có thể lệch (Nhận xét 05.24). Hai nghiệm theo lô: mục tiêu Monte Carlo cho trung bình mẫu khi $0<\alpha n(s)<2$, mục tiêu TD cho giá trị của mô hình đếm khi $0<\alpha n(s)\le1$, điều kiện đủ. TD(0) dừng một lượt khi gặp trạng thái kết thúc hoặc ở bước $L$, nên dùng được cả lượt bị cắt. Cập nhật theo lô dừng khi gia số nhỏ hoặc hết $K$ lượt quét; điều kiện dừng đó nói bảng đã gần ngừng thay đổi, không nói bảng đã gần $v_\pi$. (≈ 110 âm tiết)
+- **Lý do:** NT15 (bảng `Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Điều kiện dừng` cho bài nhiều thuật toán; cột quy tắc thành cột mục tiêu, quy tắc chung ở câu nối). **Mục tiêu:** 2, 3, 5. **Liên kết:** ← kết quả và điều kiện hội tụ; → vấn đề trung tâm.
+- **Quyết định:** sửa `E02` của dàn ý (tách khỏi bảng kết quả). Vòng 2: cột "Bảo đảm" trở lại bảng phương pháp; "Dữ liệu dùng" và "Điều kiện dừng" gộp một cột để giữ năm cột (Codex mạch 5, 3.4; Codex toàn bài); hai dòng quy tắc cho thấy cập nhật theo lô trừ dự báo ở từng mẫu rồi mới cộng (Thuật toán 05.25); điều kiện dừng theo lô có cả ngân sách $K$ lượt quét. Ô "bước hằng" ở cột giới hạn nhắc hàng bước hằng của `L05-3-14`.  Vòng 3: tổng sai lệch ghi chỉ số $i:\,s_i=s$ như `L05-4-03`; hàng Monte Carlo ghi bước $1/n$ mà bảo đảm không chệch cần; hàng TD ghi mục tiêu một bước; "$M$ lượt", "$K$" thành chữ (Codex toàn bài vòng 3, ưu tiên 1.3; Claude mạch 5 vòng 2, 3.4).
+
 #### `L05-5-02` Tổng kết: kết quả chính và điều kiện hội tụ
 - **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý E01, E03.
 - **Mặt trang:**
@@ -1207,22 +1223,6 @@ Số trang: mục 6 (72 ≤ 72). Mười ba trang nhiều hơn bản đếm củ
 - **Ghi chú diễn giả:** Hàng một là Mệnh đề 05.4, với biến cố có lần ghé thứ $k$ mang xác suất dương; hàng hai Định lý 05.12, thêm cùng phân phối trạng thái đầu và xác suất ghé $s$ dương, $n$ là số mẫu tại $s$; hàng ba Mệnh đề 05.20 với bảng cố định, bằng 0 ở trạng thái kết thúc: trung bình các mục tiêu TD là một cập nhật Bellman $(T_\pi V)(s)$; hàng bốn Định lý 05.21, chỉ cho mục tiêu lý tưởng; hàng năm Định lý 05.23, mỗi trạng thái được cập nhật vô hạn lần với xác suất 1. Cột giữa chỉ ghi giả thiết quyết định; dòng "Giả thiết:" là giả thiết chung, cùng dữ liệu theo chính sách. Hai nghiệm theo lô (Mệnh đề 05.26, 05.27) ở bảng phương pháp: Monte Carlo cần $0<\alpha n(s)<2$, TD đủ với $0<\alpha n(s)\le1$, với $n(s)$ là số mẫu cho mục tiêu đang dùng. Với TD(0) bước hằng, nếu số gia được cộng dồn tới cuối lượt rồi mới ghi và $\alpha$ đủ nhỏ, kỳ vọng của bảng hội tụ về $v_\pi$; cả hai cách đều dao động với phương sai tỉ lệ $\alpha$. Mọi lần ghé hội tụ hầu chắc chắn khi số lần ghé có kỳ vọng hữu hạn, nhưng có thể chệch ở số lượt hữu hạn. (≈ 150 âm tiết)
 - **Lý do:** NT15 (bảng `Kết quả | Giả thiết không được bỏ | …` và bảng `Phương pháp | Giả thiết không được bỏ | Kết luận`, gộp làm một). **Mục tiêu:** 1–5. **Liên kết:** ← sơ đồ; → ba phương pháp.
 - **Quyết định:** gộp `E01` và `E03` của dàn ý (vòng 1, điều phối viên mục 13; mục 7, lệch 15). Vòng 2: một dòng "Giả thiết:" chung, ô bảng chỉ nêu điều kiện riêng (Codex mạch 5, 3.3); điều kiện xác suất dương của lần ghé ("có lần ghé thứ $k$", "ghé được": xác suất ghé dương, nói ở ghi chú diễn giả) (Codex toàn bài; Định lý 05.12, Mệnh đề 05.4); thêm hàng phương sai mục tiêu TD với điều kiện "bảng đúng" của Định lý 05.21 (Codex mạch 5, 3.3; chốt 3); hàng bước hằng sang cột giới hạn của `L05-5-03`; công thức nội dòng thay bằng lời, $n(s)$ là số mẫu cho mục tiêu đang dùng (ghi chú diễn giả). Ba nhóm hiện dần.  Vòng 3: hàng một nêu điều kiện xác suất ghé dương của Mệnh đề 05.4, bớt hai ký hiệu $k$; hàng hai thêm "cùng phân phối" của Định lý 05.12 (Codex toàn bài vòng 3, ưu tiên 1.2; Claude mạch 5 vòng 2, 3.3).
-
-#### `L05-5-03` Tổng kết: ba phương pháp
-- **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý E02.
-- **Mặt trang:**
-  - câu nối: "Mỗi lần ghi, bảng sửa một sai lệch hoặc tổng sai lệch:"
-  - hiển thị (`aligned`, hai dòng): $$\begin{aligned}&(1)\quad\tD{V(s)}\leftarrow\tD{V(s)}+\alpha\bigl[\tC Y-\tD{V(s)}\bigr]\\&(2)\quad\tD{V(s)}\leftarrow\tD{V(s)}+\alpha\,\Delta(s),\qquad\Delta(s)=\textstyle\sum_{i:\,s_i=s}\bigl[\tC{Y_i}-\tD{V(s)}\bigr]\end{aligned}$$
-  - bảng:
-    | Phương pháp | Quy tắc cập nhật | Dữ liệu, điều kiện dừng | Bảo đảm | Giới hạn |
-    |---|---|---|---|---|
-    | Monte Carlo lần ghé đầu | (1), $\tC Y=G_t$, $\alpha_n=\tfrac1n$ | lượt kết thúc; đủ lượt | không chệch | chờ hết lượt |
-    | TD(0) | (1), $\tC Y=\tA R+\tB\gamma\,\tD{V(s')}$ | từng chuyển; đủ lượt | hội tụ, Robbins–Monro | thứ tự; bước hằng |
-    | Cập nhật theo lô | (2), ghi một lần | tập cố định; bảng đổi ít | hai nghiệm, theo mục tiêu | lưu dữ liệu; cần $\alpha n(s)$ nhỏ |
-- **Số đếm:** đo 77; trần 80. Bản vòng 1: ô mục tiêu của cập nhật theo lô thêm "cộng dồn" (vòng 2 thay bằng dòng quy tắc (2)): phương pháp cộng mọi sai lệch rồi mới ghi, không ghi sau từng mẫu như câu nối (Codex 3.5). Bản vòng 1: cột bảo đảm nằm ở bảng trước (vòng 2 trả cột về bảng này).
-- **Ghi chú diễn giả:** Quy tắc (1) sửa một sai lệch ngay khi có mẫu; quy tắc (2) trừ dự báo đầu lượt quét ở từng mẫu, cộng các sai lệch rồi ghi mọi ô một lần. Bảo đảm của Monte Carlo là cho trung bình mẫu với bước $\tfrac1n$; với bước hằng, giá trị khởi tạo còn trọng số. Bảo đảm của TD(0) cần mỗi trạng thái được cập nhật vô hạn lần; với bước hằng và cập nhật trực tuyến, kỳ vọng của bảng có thể lệch (Nhận xét 05.24). Hai nghiệm theo lô: mục tiêu Monte Carlo cho trung bình mẫu khi $0<\alpha n(s)<2$, mục tiêu TD cho giá trị của mô hình đếm khi $0<\alpha n(s)\le1$, điều kiện đủ. TD(0) dừng một lượt khi gặp trạng thái kết thúc hoặc ở bước $L$, nên dùng được cả lượt bị cắt. Cập nhật theo lô dừng khi gia số nhỏ hoặc hết $K$ lượt quét; điều kiện dừng đó nói bảng đã gần ngừng thay đổi, không nói bảng đã gần $v_\pi$. (≈ 110 âm tiết)
-- **Lý do:** NT15 (bảng `Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Điều kiện dừng` cho bài nhiều thuật toán; cột quy tắc thành cột mục tiêu, quy tắc chung ở câu nối). **Mục tiêu:** 2, 3, 5. **Liên kết:** ← kết quả và điều kiện hội tụ; → vấn đề trung tâm.
-- **Quyết định:** sửa `E02` của dàn ý (tách khỏi bảng kết quả). Vòng 2: cột "Bảo đảm" trở lại bảng phương pháp; "Dữ liệu dùng" và "Điều kiện dừng" gộp một cột để giữ năm cột (Codex mạch 5, 3.4; Codex toàn bài); hai dòng quy tắc cho thấy cập nhật theo lô trừ dự báo ở từng mẫu rồi mới cộng (Thuật toán 05.25); điều kiện dừng theo lô có cả ngân sách $K$ lượt quét. Ô "bước hằng" ở cột giới hạn nhắc hàng bước hằng của `L05-3-14`.  Vòng 3: tổng sai lệch ghi chỉ số $i:\,s_i=s$ như `L05-4-03`; hàng Monte Carlo ghi bước $1/n$ mà bảo đảm không chệch cần; hàng TD ghi mục tiêu một bước; "$M$ lượt", "$K$" thành chữ (Codex toàn bài vòng 3, ưu tiên 1.3; Claude mạch 5 vòng 2, 3.4).
 
 #### `L05-5-04` Tổng kết: vấn đề trung tâm
 - **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý E04.
@@ -1369,6 +1369,8 @@ Hình có sẵn trong `img/lec-05/` có viewBox rộng 1100, trừ `racing-hidde
 Cộng phút theo dòng "Thời lượng mạch k" của mục 3: $12+34+34+27+13=120$.
 
 ## 7. Lệch so với dàn ý
+
+Đồng bộ với deck 2026-12-30: thứ tự mục trang ở §3 theo deck đã commit `122b273` (mạch 2: `L05-2-09` trước `L05-2-08`, rồi `L05-2-14`, `L05-2-16`, `L05-2-15`; mạch 3: `L05-3-06` sau `L05-3-10`, `L05-3-15` sau `L05-3-12`; mạch 5: `L05-5-03` trước `L05-5-02`); nội dung trang không đổi.
 
 1. **Vấn đề trung tâm cuối mạch 1** (`L05-1-10`, dàn ý `A05` ở vị trí 5): `order_check.py` đòi bài toán → ví dụ → ứng dụng trước mọi tính chất, và câu hỏi trung tâm đọc rõ hơn sau khi hai lượt và mốc đếm đã cho thấy vấn đề. Bài toán `L05-1-05` đứng trước ví dụ xe đua `L05-1-06` (dàn ý: `A06` trước `A07`).
 2. **Bỏ trang "Khung chung"** (`A09`): khung nằm ở "Nhắc lại:", "Ký hiệu:", "Giả thiết:" của `L05-1-02`, "Đầu vào:" của `L05-1-05` và quy tắc cập nhật chung `L05-2-07`; một trang khung riêng lặp lại các chỗ đó và vượt 72 trang.

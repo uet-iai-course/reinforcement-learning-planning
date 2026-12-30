@@ -226,7 +226,7 @@ Trên lượt 1 của hình, Mát có $N_e(\mathrm M)=2$ lần ghé, $t_1=0$ và
 **Không là lần ghé đầu tiên.** Bước $t=2$ của lượt 1 là một lần ghé Mát nhưng không là lần ghé đầu tiên, vì Mát đã được ghé ở $t=0$. Bước $t=4$ của lượt 1 không là lần ghé nào, vì $t=T$: sau bước đó không còn phần thưởng, và $S_4=\mathrm Q$ là trạng thái kết thúc.
 :::
 
-![Hai khung. Trái, ví dụ trên lượt 2: Mát ở t bằng 0 và 1 qua tự chuyển; Mát ở t bằng 0 tô vàng, ghi lần ghé đầu. Phải, phi ví dụ trên lượt 1: Mát ở t bằng 2 viền đứt, ghi không là lần đầu, mũi tên về t bằng 0 ghi đã ghé Mát.](img/lec-05/first-visit-pair-deck.svg)
+![Hai khung. Trái, lượt 2: Mát ở t bằng 0 và 1, nối bằng một chuyển giữ xe ở Mát; Mát ở t bằng 0 tô vàng là lần ghé đầu, Mát ở t bằng 1 là lần ghé thứ hai. Phải, lượt 1: Mát ở t bằng 2 viền đứt không là lần ghé đầu; mũi tên từ đó chỉ về lần ghé Mát trước, ở t bằng 0.](img/lec-05/first-visit-pair-deck.svg)
 
 Hai lần ghé Mát liền nhau ở khung trái và cách nhau hai bước ở khung phải; khoảng cách đó không thuộc Định nghĩa 05.3. Thuộc tính khung phải vi phạm là "sớm nhất".
 
@@ -351,7 +351,7 @@ Hàng thứ hai, tại Mát: $\tfrac74+\tfrac12\bigl(-\tfrac12-\tfrac74\bigr)=\t
 Với bước $\tfrac1n$, mẫu đầu tiên xóa hẳn giá trị khởi tạo $0$; với bước $\tfrac12$, giá trị khởi tạo còn trọng số $\tfrac14$ sau hai mẫu: $\tfrac3{16}=\tfrac14\cdot0+\tfrac14\cdot\tfrac74+\tfrac12\cdot(-\tfrac12)$.
 :::
 
-![Hai khung cạnh nhau trên lượt 1, các bước 0 đến 4 với phần thưởng 2, 1, 2, âm 10. Khung trái, ví dụ: mục tiêu lợi tức gom mọi phần thưởng từ bước 0. Khung phải, phi ví dụ: chỉ giữ phần thưởng đầu R1, các phần thưởng sau bị bỏ.](img/lec-05/mc-target-pair-deck.svg)
+![Hai khung cạnh nhau trên lượt 1, các bước 0 đến 4 với phần thưởng 2, 1, 2, âm 10. Khung trái: lợi tức từ bước 0 gom cả bốn phần thưởng đến hết lượt. Khung phải: chỉ giữ phần thưởng đầu R1, ba phần thưởng sau bị bỏ.](img/lec-05/mc-target-pair-deck.svg)
 
 Khung trái của hình gom cả bốn phần thưởng của lượt 1 vào $G_0=\tfrac74$, khung phải giữ một, $R_1=2$; thuộc tính bị vi phạm ở khung phải là "gom mọi phần thưởng đến hết lượt". Bước học cũng có phi ví dụ: $\alpha=2$ không thuộc $(0,1]$, và từ $V(\mathrm M)=0$ với mục tiêu $\tfrac74$ nó cho $\tfrac72$, vượt qua mục tiêu.
 
@@ -647,7 +647,7 @@ Khi $\gamma>0$, mục tiêu TD là mục tiêu bootstrap ở mọi chuyển tớ
 **Trường hợp riêng $\gamma=0$.** Mục tiêu TD và mục tiêu Monte Carlo đều bằng $R_{t+1}$, nên không mục tiêu nào bootstrap.
 :::
 
-![Hai khung trên lượt 1. Trái, ví dụ ở t bằng 1: Nóng sang Mát, phần thưởng 1, đọc V của Mát bằng 1 vừa học; Y bằng ba phần hai. Phải, phi ví dụ ở t bằng 3: Nóng sang Quá nhiệt, phần thưởng âm 10, V của Quá nhiệt cố định bằng 0, không đọc ước lượng; Y bằng âm 10, bằng G3.](img/lec-05/bootstrap-pair-deck.svg)
+![Hai khung trên lượt 1. Trái, ở t bằng 1: Nóng sang Mát, phần thưởng 1; mục tiêu đọc V của Mát bằng 1 vừa học ở t bằng 0, nên Y bằng ba phần hai. Phải, ở t bằng 3: Nóng sang Quá nhiệt, phần thưởng âm 10; Quá nhiệt là trạng thái kết thúc với V cố định bằng 0, mục tiêu không đọc ước lượng nào, nên Y bằng âm 10, bằng G3.](img/lec-05/bootstrap-pair-deck.svg)
 
 Hai khung của hình dùng cùng công thức $Y_t=R_{t+1}+\tfrac12V(S_{t+1})$ và chỉ khác ở trạng thái kế: thuộc tính khung phải vi phạm là "trạng thái kế không kết thúc".
 Hai mục tiêu được nối bằng một đẳng thức: sai lệch Monte Carlo là tổng chiết khấu của các sai số TD dọc phần lượt còn lại.
