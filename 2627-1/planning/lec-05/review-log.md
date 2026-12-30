@@ -2275,3 +2275,6 @@ Kiểm lại ghi chú v2 (vai độ chính xác, vai chuyên gia, cùng tác t�
 G3 bài tập v1 (05.7–05.15) xong; hai vai rà:
 | G3 rà bài tập do-chinh-xac | general-purpose | opus | high | scratchpad lec05/ra-bt/do-chinh-xac.md |
 | G3 rà bài tập sinh-vien | general-purpose | opus | high | scratchpad lec05/ra-bt/sinh-vien.md |
+
+Ghi chú v3 (biên tập lượt cuối, 9 điểm nhẹ; dẫn B–T §4.2 thay bằng Sutton–Barto §2.5): main 13 299; note_checks đạt; viewer 1280/390: 0 katex-error, 16/16 ảnh. Bốn ảnh PNG chụp màn hình do tác tử để lại trong materials/lec-05/ chuyển ra scratchpad (không commit). Điều phối viên chấp nhận; commit d855302. Kèm 2432636: viewer dùng tên học phần đầy đủ "Học tăng cường và lập kế hoạch" (yêu cầu tác giả 2026-12-26, title và phụ đề viewer còn tên ngắn).
+| G4 người viết storyboard | general-purpose | opus | high | planning/lec-05/storyboard.md (song song với hai vai rà bài tập: khác tệp) |
