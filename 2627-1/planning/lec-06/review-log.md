@@ -1836,3 +1836,16 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 **Đề nghị sửa ghi chú (chờ người dùng quyết định; không sửa `materials/` trong đợt này).** Ghi chú 06 gọi $\delta_t$ là "sai lệch", ghi chú 05 và deck gọi "sai số TD": thống nhất "sai số TD $\delta_t$" (bảng ký hiệu, Định nghĩa 06.11, 06.15); `img/lec-06/chapter-structure.svg`: "Nét đứt: Định lý 06.21–06.22 không áp dụng cho điều khiển Monte Carlo (Nhận xét 06.23)."; nếu muốn nối sang bán gradient ở Bài 07, thêm một câu vào ghi chú §3.1.
 
 **Quyết định của điều phối viên:** **chấp nhận** deck và các tệp kế hoạch; mọi phát hiện `nghiêm trọng` và `trung bình` của bảng 2026-11-13 và của lượt kiểm lại đã xử lý; phát hiện không sửa có lý do ghi ở bảng xử lý.
+
+## Dựng lại 2026-12-30 (NT-RL-17), yêu cầu thầy hàng 96: "Tiếp tục làm lần lượt từ bài 06 trở đi, mỗi bài có budget 12 giờ"
+
+Bắt đầu G1 17:55; ngân sách tới 05:55 ngày 31/12. Báo cáo 15 phút: cron a2b3f895.
+
+| Vai | Kiểu | Mô hình | Mức | Đầu ra |
+|---|---|---|---|---|
+| G1(a) người lập kế hoạch | general-purpose | opus | high | planning/lec-06/outline.md |
+| G1(b) người phân tích nguồn | general-purpose | opus | high | scratchpad lec06/phan-tich-nguon.md |
+| G1 vai độ chính xác (kiểm số liệu outline, script độc lập) | general-purpose | opus | high | scratchpad lec06/kiem-g1/bao-cao.md: 0 chặn, 1 nghiêm trọng (chỉ số ε của GLIE), 2 trung bình, 6 nhẹ → chấp nhận cả, gửi người lập kế hoạch sửa |
+| G2(c) người viết mã | general-purpose | opus | high | scratchpad lec06/code/ |
+| G2(b) người vẽ hình | general-purpose | opus | high | img/lec-06/*.svg |
+| Cổng G1 | điều phối viên | — | — | outline sửa 9 mục sau kiểm độ chính xác (mục 8 "Sửa sau cổng G1"); quyết định ký hiệu: toán tử Bellman tối ưu trên bảng $Q$ viết $T_*^{Q}$ (giữ $T_*$ của Bài 04 cho $V$, không thêm chữ $\mathcal T$). Commit outline. |
