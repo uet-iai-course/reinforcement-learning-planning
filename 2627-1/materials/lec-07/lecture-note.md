@@ -25,10 +25,10 @@ Số hiệu `02.k`, `03.k`, `04.k`, `05.k`, `06.k` chỉ ghi chú Bài 02, Bài 
 - **Chuỗi Markov cảm sinh** (Định nghĩa 03.8). Với $\pi$ cố định, chuỗi trạng thái dưới $\pi$ là chuỗi Markov với ma trận chuyển $P_\pi$.
 - **Phân phối dừng** (Sutton và Barto, 2018, §9.2, §10.3). Chuỗi là tối giản (irreducible) khi từ mọi trạng thái có thể tới mọi trạng thái khác, và không tuần hoàn (aperiodic) khi việc quay lại một trạng thái không bị giới hạn vào bội của một chu kỳ lớn hơn $1$. Khi $\mathcal S$ hữu hạn, chuỗi tối giản có phân phối dừng (stationary distribution) duy nhất $d_\pi$, với $d_\pi^\top P_\pi=d_\pi^\top$ và $d_\pi>0$.
 - **Monte Carlo và TD(0) dạng bảng** (Định nghĩa 05.3, 05.7, 05.16; Thuật toán 05.9, 05.18). Monte Carlo cập nhật $V(S_t)\leftarrow V(S_t)+\alpha[G_t-V(S_t)]$ sau khi lượt kết thúc; TD(0), phương pháp sai phân thời gian (temporal difference, TD) một bước, cập nhật $V(S_t)\leftarrow V(S_t)+\alpha[R_{t+1}+\gamma V(S_{t+1})-V(S_t)]$ ngay sau chuyển, với $V=0$ tại trạng thái kết thúc (terminal state). Mục tiêu chứa ước lượng hiện tại gọi là mục tiêu bootstrap (bootstrap target).
-- **Điều kiện Robbins–Monro** (Định lý 05.23, Nhận xét 05.14; Định nghĩa 06.19). Dãy bước học (step size) dương thỏa $\sum_n\alpha_n=\infty$ và $\sum_n\alpha_n^2<\infty$; $\alpha_n=1/(n+1)$ thỏa, bước hằng không thỏa điều kiện thứ hai.
-- **ε-tham lam, chính sách hành vi và chính sách đích** (Định nghĩa 06.3, 06.11, 06.14, 06.15). Chính sách $\varepsilon$-tham lam ($\varepsilon$-greedy) theo $Q$ với $m$ hành động là $\pi_\varepsilon(a\mid s)=\frac{\varepsilon}{m}+(1-\varepsilon)\frac{\mathbf 1\{a\in\mathcal G_Q(s)\}}{\lvert\mathcal G_Q(s)\rvert}$, với $\mathcal G_Q(s)=\arg\max_aQ(s,a)$; khi hành động tham lam duy nhất, nó được chọn với xác suất $1-\varepsilon+\varepsilon/m$, mỗi hành động khác với xác suất $\varepsilon/m$. Chính sách hành vi (behavior policy) $\pi_b$ sinh dữ liệu. Chính sách đích (target policy) là chính sách mà giá trị đang được học. Sarsa, với mục tiêu $R_{t+1}+\gamma Q(S_{t+1},A_{t+1})$, học theo chính sách (on-policy); Q-learning, với mục tiêu $R_{t+1}+\gamma\max_{a'}Q(S_{t+1},a')$, học khác chính sách (off-policy).
-- **Lấy mẫu quan trọng (importance sampling)** (Định nghĩa 06.24). Khi dữ liệu do chính sách hành vi $\pi_b$ sinh mà cần kỳ vọng theo chính sách đích $\pi$, mỗi hành động được nhân tỉ số $\rho_t=\pi(A_t\mid S_t)/\pi_b(A_t\mid S_t)$, với điều kiện hỗ trợ $\pi(a\mid s)>0\Rightarrow\pi_b(a\mid s)>0$.
-- **Hội tụ dạng bảng** (Định nghĩa 06.18, 06.19; Định lý 06.21, 06.22). Với MDP hữu hạn, phần thưởng bị chặn, $\gamma<1$, Q-learning dạng bảng hội tụ tới $q_*$ hầu chắc chắn (almost surely) khi mọi cặp được cập nhật vô hạn lần với bước học Robbins–Monro theo cặp; Sarsa cần thêm điều kiện tham lam trong giới hạn với thăm dò vô hạn (greedy in the limit with infinite exploration, GLIE).
+- **Điều kiện Robbins–Monro** (Định lý 05.23, Nhận xét 05.14; Định nghĩa 06.17). Dãy bước học (step size) dương thỏa $\sum_n\alpha_n=\infty$ và $\sum_n\alpha_n^2<\infty$; $\alpha_n=1/(n+1)$ thỏa, bước hằng không thỏa điều kiện thứ hai.
+- **ε-tham lam, chính sách hành vi và chính sách đích** (Định nghĩa 06.5, 06.13, 06.20, 06.21). Chính sách $\varepsilon$-tham lam ($\varepsilon$-greedy) theo $Q$ với $m$ hành động là $\pi_\varepsilon(a\mid s)=\frac{\varepsilon}{m}+(1-\varepsilon)\frac{\mathbf 1\{a\in\mathcal G_Q(s)\}}{\lvert\mathcal G_Q(s)\rvert}$, với $\mathcal G_Q(s)=\arg\max_aQ(s,a)$; khi hành động tham lam duy nhất, nó được chọn với xác suất $1-\varepsilon+\varepsilon/m$, mỗi hành động khác với xác suất $\varepsilon/m$. Chính sách hành vi (behavior policy) $\pi_b$ sinh dữ liệu. Chính sách đích (target policy) là chính sách mà giá trị đang được học. Sarsa, với mục tiêu $R_{t+1}+\gamma Q(S_{t+1},A_{t+1})$, học theo chính sách (on-policy); Q-learning, với mục tiêu $R_{t+1}+\gamma\max_{a'}Q(S_{t+1},a')$, học khác chính sách (off-policy).
+- **Lấy mẫu quan trọng (importance sampling)** (Định nghĩa 06.27). Khi dữ liệu do chính sách hành vi $\pi_b$ sinh mà cần kỳ vọng theo chính sách đích $\pi$, mỗi hành động được nhân tỉ số $\rho_t=\pi(A_t\mid S_t)/\pi_b(A_t\mid S_t)$, với điều kiện hỗ trợ $\pi(a\mid s)>0\Rightarrow\pi_b(a\mid s)>0$.
+- **Hội tụ dạng bảng** (Định nghĩa 06.11, 06.17; Định lý 06.18, 06.24). Với MDP hữu hạn, phần thưởng bị chặn, $\gamma<1$, Q-learning dạng bảng hội tụ tới $q_*$ hầu chắc chắn (almost surely) khi mọi cặp được cập nhật vô hạn lần với bước học Robbins–Monro theo cặp; Sarsa cần thêm điều kiện tham lam trong giới hạn với thăm dò vô hạn (greedy in the limit with infinite exploration, GLIE).
 - **Đại số tuyến tính.** Với $D$ chéo dương, $\langle u,v\rangle_D=u^\top Dv$ là tích vô hướng, $\lVert v\rVert_D=\sqrt{v^\top Dv}$, và $\lvert\langle u,v\rangle_D\rvert\le\lVert u\rVert_D\lVert v\rVert_D$ (Cauchy–Schwarz). Ma trận $M$ với $z^\top Mz>0$ khi $z\ne0$ thì khả nghịch.
 - **Xác suất.** $\mathbb E[\mathbb E[X\mid Y]]=\mathbb E[X]$; $\mathbb E[(X-c)^2\mid Y]=\mathrm{Var}(X\mid Y)+(\mathbb E[X\mid Y]-c)^2$ với mọi hằng $c$; Jensen: $(\sum_ip_iy_i)^2\le\sum_ip_iy_i^2$ khi $p_i\ge0$, $\sum_ip_i=1$.
 
@@ -87,7 +87,7 @@ $d_\pi$ và $d_{\text{trái}}$ là hai ký hiệu riêng, khác số chiều $d$
 
 ## 1. Hàm giá trị tuyến tính theo đặc trưng
 
-Theo Định lý 06.21, Q-learning dạng bảng hội tụ tới $q_*$ khi mọi cặp trạng thái–hành động được cập nhật vô hạn lần với bước học Robbins–Monro theo cặp; mỗi cặp có một ô riêng, chỉ đổi khi cặp đó xuất hiện trong dữ liệu. Khi sáu biến liên tục của Lunar Lander và số chân đang chạm đất ($3$ mức) được chia thành $9\,216$ ô như thực hành Bài 05, các lượt huấn luyện kết thúc thật chỉ ghé $1\,896$ ô. Flappy Bird có $12$ biến liên tục; chia mỗi biến thành $10$ khoảng sẽ cho $10^{12}$ ô.
+Theo Định lý 06.24, Q-learning dạng bảng hội tụ tới $q_*$ khi mọi cặp trạng thái–hành động được cập nhật vô hạn lần với bước học Robbins–Monro theo cặp; mỗi cặp có một ô riêng, chỉ đổi khi cặp đó xuất hiện trong dữ liệu. Khi sáu biến liên tục của Lunar Lander và số chân đang chạm đất ($3$ mức) được chia thành $9\,216$ ô như thực hành Bài 05, các lượt huấn luyện kết thúc thật chỉ ghé $1\,896$ ô. Flappy Bird có $12$ biến liên tục; chia mỗi biến thành $10$ khoảng sẽ cho $10^{12}$ ô.
 
 Để học giá trị khi không thể dành một ô cho mỗi trạng thái, chúng ta cần một biểu diễn trong đó một mẫu thay đổi ước lượng ở các trạng thái tương tự. Chúng ta dùng $\hat v(s,w)=x(s)^\top w$ với $w$ dùng chung, xác định điểm đích của từng quy tắc cập nhật và phát biểu điều kiện hội tụ; với bài toán điều khiển (control), chúng ta chỉ ra giả thiết bị mất, và với dữ liệu khác chính sách, dựng một ví dụ phân kỳ.
 
@@ -1102,7 +1102,7 @@ Dưới giả thiết theo chính sách, TD(0) bán gradient hội tụ tới đ
 
 ## 4. Sarsa bán gradient cho điều khiển
 
-Xét chuỗi năm trạng thái $\mathrm A$–$\mathrm E$, xuất phát ở $\mathrm D$, với $\mathrm A$, $\mathrm E$ kết thúc; vào $\mathrm A$ nhận $1\,000$, vào $\mathrm E$ nhận $10$, chuyển khác nhận $-1$ (Ví dụ 07.12). Tác tử ở $\mathrm D$ phải chọn đi trái hay đi phải mà không biết mô hình. Hàm $\hat v$ của Mục 2–3 chỉ cho giá trị trạng thái; chọn hành động tham lam theo nó đòi hỏi $\sum_{s',r}p(s',r\mid s,a)[r+\gamma\hat v(s',w)]$, tức phải biết $p$. Như ở Bài 06 (Định nghĩa 06.1), cách tránh mô hình là học giá trị hành động.
+Xét chuỗi năm trạng thái $\mathrm A$–$\mathrm E$, xuất phát ở $\mathrm D$, với $\mathrm A$, $\mathrm E$ kết thúc; vào $\mathrm A$ nhận $1\,000$, vào $\mathrm E$ nhận $10$, chuyển khác nhận $-1$ (Ví dụ 07.12). Tác tử ở $\mathrm D$ phải chọn đi trái hay đi phải mà không biết mô hình. Hàm $\hat v$ của Mục 2–3 chỉ cho giá trị trạng thái; chọn hành động tham lam theo nó đòi hỏi $\sum_{s',r}p(s',r\mid s,a)[r+\gamma\hat v(s',w)]$, tức phải biết $p$. Như ở Bài 06 (Nhận xét 06.3, Định nghĩa 06.4), cách tránh mô hình là học giá trị hành động.
 
 <!-- note-topic-id: lec-07-topic-10 -->
 ### 4.1 Giá trị hành động và vòng điều khiển
@@ -1140,7 +1140,7 @@ với $d_{\text{trái}}$ là khoảng cách tới tường trái và $u(a)$ là 
 Đặc trưng của Ví dụ 07.12 được thiết kế trực tiếp cho cặp $(s,a)$, không có khối Kronecker.
 
 ::: definition Định nghĩa 07.31 (Chính sách ε-tham lam theo giá trị hành động tuyến tính)
-Cho $\hat q(s,a,w)=x(s,a)^\top w$ với $m$ hành động và $\varepsilon\in[0,1]$. Chính sách $\pi_w$ là chính sách $\varepsilon$-tham lam của Định nghĩa 06.3 với bảng $Q$ thay bằng $\hat q(\cdot,\cdot,w)$: mỗi hành động nhận $\varepsilon/m$, phần $1-\varepsilon$ chia đều cho các hành động đạt cực đại của $\hat q(s,\cdot,w)$; $\varepsilon=0$ cho chính sách tham lam.
+Cho $\hat q(s,a,w)=x(s,a)^\top w$ với $m$ hành động và $\varepsilon\in[0,1]$. Chính sách $\pi_w$ là chính sách $\varepsilon$-tham lam của Định nghĩa 06.5 với bảng $Q$ thay bằng $\hat q(\cdot,\cdot,w)$: mỗi hành động nhận $\varepsilon/m$, phần $1-\varepsilon$ chia đều cho các hành động đạt cực đại của $\hat q(s,\cdot,w)$; $\varepsilon=0$ cho chính sách tham lam.
 :::
 
 Khác Bài 06, mỗi cập nhật $w$ có thể đổi hành động tham lam ở nhiều trạng thái cùng lúc (Mệnh đề 07.2).
@@ -1163,7 +1163,7 @@ Mệnh đề 07.32 là trường hợp riêng của Mệnh đề 07.8(b): đặc
 
 ### 4.2 Sarsa bán gradient
 
-Như Sarsa dạng bảng (Định nghĩa 06.11), mục tiêu dùng giá trị của cặp kế tiếp mà chính sách đang chạy thực sự chọn.
+Như Sarsa dạng bảng (Định nghĩa 06.13), mục tiêu dùng giá trị của cặp kế tiếp mà chính sách đang chạy thực sự chọn.
 
 ::: example Ví dụ 07.13 (Một cập nhật Sarsa trên chuỗi năm trạng thái)
 **Dữ kiện.** Trên chuỗi năm trạng thái $\mathrm A,\dots,\mathrm E$ ($\mathrm A$, $\mathrm E$ kết thúc; hành động $0$ đi trái, $1$ đi phải; vào $\mathrm A$ nhận $1\,000$, vào $\mathrm E$ nhận $10$, chuyển khác nhận $-1$) với $x(s,a)=(d_{\text{trái}}(s);u(a);1)$, $d_{\text{trái}}(\mathrm B,\mathrm C,\mathrm D)=(1,2,3)$, $u(0)=1$, $u(1)=-1$; $w_0=(1;1;-1)$, $\alpha=0{,}2$, $\gamma=1$; mẫu $(S,A,R,S',A')=(\mathrm D,0,-1,\mathrm C,0)$, với $A'$ do chính sách $\varepsilon$-tham lam đang chạy chọn.
@@ -1223,7 +1223,7 @@ với $y_t=R_{t+1}$ khi $S_{t+1}$ kết thúc. Công thức (4.1) là (3.2) vớ
 Bước 3 và 4 với mẫu của Ví dụ 07.13 cho đúng $y=1$, $\delta=-2$, $w_1$. So với Thuật toán 07.22, chính sách sinh dữ liệu là $\pi_w$, đổi theo $w$; vì $A'$ do $\pi_w$ chọn, kể cả khi thăm dò, Sarsa học theo chính sách (Sutton và Barto, 2018, §10.1).
 
 ::: remark Nhận xét 07.34 (Phạm vi bảo đảm của Sarsa với hàm tuyến tính)
-Theo Sutton và Barto (2018, §10.1, tr. 244), với chính sách giữ cố định, Sarsa hội tụ như TD(0), dưới các giả thiết của Định lý 07.29 áp cho chuỗi cặp trạng thái–hành động. Thuật toán 07.33 không giữ chính sách cố định, nên giả thiết 1 của Định lý 07.29 và bảo đảm dạng bảng của Định lý 06.22 đều không áp dụng. Các phân tích hữu hạn mẫu cho Sarsa với xấp xỉ hàm, như của Zou, Xu và Liang (2019), cần giả thiết riêng về thăm dò, bước học và cách chính sách phụ thuộc $w$.
+Theo Sutton và Barto (2018, §10.1, tr. 244), với chính sách giữ cố định, Sarsa hội tụ như TD(0), dưới các giả thiết của Định lý 07.29 áp cho chuỗi cặp trạng thái–hành động. Thuật toán 07.33 không giữ chính sách cố định, nên giả thiết 1 của Định lý 07.29 và bảo đảm dạng bảng của Định lý 06.18 đều không áp dụng. Các phân tích hữu hạn mẫu cho Sarsa với xấp xỉ hàm, như của Zou, Xu và Liang (2019), cần giả thiết riêng về thăm dò, bước học và cách chính sách phụ thuộc $w$.
 :::
 
 **Trong thực hành.** Hai notebook dùng Thuật toán 07.33 với bốn khối trên Fourier bậc 3 và bước hằng, rồi đánh giá chính sách tham lam trên $100$ lượt kiểm tra.
@@ -1316,7 +1316,7 @@ Sarsa bán gradient (Thuật toán 07.33) không có bảo đảm hội tụ chu
 
 ## 5. Q-learning bán gradient và bộ ba bất ổn
 
-Trong Bài tập 07.11, mẫu thứ hai $(\mathrm C,1,-1,\mathrm D,1)$ có hành động kế tiếp $A'=1$ tại $\mathrm D$, trong khi theo $w_1$ hành động tham lam tại $\mathrm D$ là $0$, vì $\hat q(\mathrm D,0,w_1)=-1{,}4>\hat q(\mathrm D,1,w_1)=-2{,}6$. Mục tiêu Sarsa dùng đúng hành động thăm dò này. Q-learning dạng bảng học $q_*$ nhờ phép cực đại (Định nghĩa 06.15, Định lý 06.21); chúng ta cần biết điều gì xảy ra khi đưa phép cực đại vào hàm tuyến tính.
+Trong Bài tập 07.11, mẫu thứ hai $(\mathrm C,1,-1,\mathrm D,1)$ có hành động kế tiếp $A'=1$ tại $\mathrm D$, trong khi theo $w_1$ hành động tham lam tại $\mathrm D$ là $0$, vì $\hat q(\mathrm D,0,w_1)=-1{,}4>\hat q(\mathrm D,1,w_1)=-2{,}6$. Mục tiêu Sarsa dùng đúng hành động thăm dò này. Q-learning dạng bảng học $q_*$ nhờ phép cực đại (Định nghĩa 06.21, Định lý 06.24); chúng ta cần biết điều gì xảy ra khi đưa phép cực đại vào hàm tuyến tính.
 
 <!-- note-topic-id: lec-07-topic-11 -->
 ### 5.1 Mục tiêu Q-learning với hàm xấp xỉ
@@ -1381,7 +1381,7 @@ Mục tiêu (5.1) là mục tiêu Q-learning dạng bảng với $Q$ thay bằng
 **Chi phí mỗi bước.** Bước 2 và 3 mỗi bước $m$ tích vô hướng; bước 4 tỉ lệ với số thành phần khác $0$ của $x(S,A)$.
 :::
 
-Bước 3 và 4 với Ví dụ 07.14 cho $w_2=w_1=(-0{,}2;0{,}6;-1{,}4)$. So với Thuật toán 07.33, Q-learning đổi hai chỗ: mục tiêu dùng $\max_{a'}$, và hành động tại $S'$ được chọn sau cập nhật bằng $w$ mới, trong khi Sarsa chọn $A'$ trước cập nhật. Khác Định lý 06.21 cho dạng bảng, với $\hat q$ tuyến tính không có kết quả chung bảo đảm $\hat q$ hội tụ tới $q_*$.
+Bước 3 và 4 với Ví dụ 07.14 cho $w_2=w_1=(-0{,}2;0{,}6;-1{,}4)$. So với Thuật toán 07.33, Q-learning đổi hai chỗ: mục tiêu dùng $\max_{a'}$, và hành động tại $S'$ được chọn sau cập nhật bằng $w$ mới, trong khi Sarsa chọn $A'$ trước cập nhật. Khác Định lý 06.24 cho dạng bảng, với $\hat q$ tuyến tính không có kết quả chung bảo đảm $\hat q$ hội tụ tới $q_*$.
 
 **Trong thực hành.** Hai notebook dùng Thuật toán 07.36 với cùng đặc trưng và cách chọn bước học như Sarsa. Trên Lunar Lander, Q-learning đạt tổng phần thưởng $205{,}3\pm8{,}4$; bảng tinh chỉnh của Bài 06 cho $235{,}5$; hai bên khác cả biểu diễn lẫn bước học. Trên Flappy Bird, Q-learning qua $28{,}86\pm1{,}98$ ống, thấp hơn Sarsa với hiệu ghép cặp $-9{,}18\pm4{,}50$. Với cùng cấu hình, bảng thử nghiệm sơ bộ trong notebook cho Q-learning $36{,}3\pm1{,}4$ và Sarsa $35{,}0\pm3{,}6$ ống (độ lệch chuẩn qua ba hạt giống), nên một lần chạy chưa đủ để xếp thứ tự.
 
@@ -1455,7 +1455,7 @@ Một phương pháp học giá trị có bộ ba bất ổn (deadly triad) khi 
 - **học khác chính sách:** phân phối các chuyển dùng để cập nhật khác phân phối do chính sách đích sinh ra.
 :::
 
-Yếu tố thứ ba là học khác chính sách của Định nghĩa 06.14, và phân phối cập nhật chính là trọng số trong hướng trung bình (3.3).
+Yếu tố thứ ba là học khác chính sách của Định nghĩa 06.20, và phân phối cập nhật chính là trọng số trong hướng trung bình (3.3).
 
 ![Tam giác có ba đỉnh: xấp xỉ hàm ở trên, bootstrap ở dưới bên trái, học khác chính sách ở dưới bên phải; ở giữa tam giác ghi "có thể phân kỳ", nghĩa là khi cả ba cùng có mặt, cập nhật TD có thể phân kỳ.](img/lec-07/deadly-triad.svg)
 
@@ -1464,7 +1464,7 @@ Khi đủ ba yếu tố, TD và Q-learning có thể phân kỳ; khi chỉ có h
 Bỏ một yếu tố cho các trường hợp đã biết:
 
 - Bỏ "khác chính sách": TD(0) tuyến tính theo chính sách hội tụ (Định lý 07.29).
-- Bỏ "xấp xỉ hàm": Q-learning dạng bảng hội tụ tới $q_*$ khi mọi cặp được cập nhật vô hạn lần với bước Robbins–Monro theo cặp (Định lý 06.21).
+- Bỏ "xấp xỉ hàm": Q-learning dạng bảng hội tụ tới $q_*$ khi mọi cặp được cập nhật vô hạn lần với bước Robbins–Monro theo cặp (Định lý 06.24).
 - Bỏ "bootstrap": Monte Carlo với dữ liệu khác chính sách dùng lấy mẫu quan trọng, đổi lại phương sai lớn.
 
 ::: remark Nhận xét 07.39 (Đọc đúng khẳng định về bộ ba bất ổn)
@@ -1497,7 +1497,7 @@ Ba câu kiểm: tham số có dùng chung; mục tiêu có chứa ước lượn
 - **(a)** Xấp xỉ hàm, bootstrap; theo chính sách. Có bảo đảm theo Định lý 07.29 khi các giả thiết còn lại thỏa.
 - **(b)** Xấp xỉ hàm, bootstrap; theo chính sách. Chưa đủ ba, nhưng $\pi_w$ đổi theo $w$ nên giả thiết 1 của Định lý 07.29 không thỏa; không có bảo đảm chung (Nhận xét 07.34).
 - **(c)** Đủ ba; không có bảo đảm chung. Mệnh đề 07.37 là ví dụ phân kỳ của TD(0) khác chính sách cùng ba yếu tố; Q-learning có phản ví dụ phân kỳ tương tự (Sutton và Barto, 2018, §11.2).
-- **(d)** Xấp xỉ hàm, khác chính sách; không bootstrap. Không đủ ba. Định lý 07.17 không áp dụng nguyên văn, vì giả thiết 2 đòi lợi tức sinh theo $\pi$; lấy mẫu quan trọng (Định nghĩa 06.24) là công cụ để sửa kỳ vọng trong trường hợp này.
+- **(d)** Xấp xỉ hàm, khác chính sách; không bootstrap. Không đủ ba. Định lý 07.17 không áp dụng nguyên văn, vì giả thiết 2 đòi lợi tức sinh theo $\pi$; lấy mẫu quan trọng (Định nghĩa 06.27) là công cụ để sửa kỳ vọng trong trường hợp này.
 
 **Kiểm tra lại.** Chỉ (c) đủ ba yếu tố; (b) thiếu yếu tố thứ ba nhưng vẫn không có bảo đảm vì chính sách đổi theo $w$.
 :::
