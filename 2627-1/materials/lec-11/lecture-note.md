@@ -23,10 +23,10 @@ Số hiệu `01.k`, …, `10.k` chỉ khối trong ghi chú Bài 01–10; `11.k`
 - **Cải thiện chính sách** (Định lý 04.14). Nếu $\pi$ là chính sách trên trạng thái có giá trị chính xác và $\pi'$ là chính sách tất định trên trạng thái thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$, thì $v_{\pi'}\ge v_\pi$, nghiêm ngặt tại $s$ khi điều kiện nghiêm ngặt tại $s$.
 - **Lặp giá trị** (Thuật toán 04.22, 04.26; Định lý 04.27). Lặp giá trị cần mô hình phân phối đã biết; bản bất đồng bộ hội tụ về $v_*$ với lịch tùy ý khi mỗi trạng thái được cập nhật vô hạn lần.
 - **Trung bình mẫu, mô hình đếm** (Định nghĩa 05.2, 05.5; Mệnh đề 05.6, 05.27). $V_n=V_{n-1}+(g_n-V_{n-1})/n$; mô hình đếm $(\hat p,\hat r)$ gồm tần suất chuyển và phần thưởng trung bình tính từ dữ liệu, và nghiệm TD theo lô là nghiệm phương trình Bellman của mô hình đó.
-- **Q-learning và hội tụ** (Định nghĩa 06.3, 06.15, 06.19; Thuật toán 06.16; Nhận xét 06.20; Định lý 06.21). Chính sách $\varepsilon$-tham lam theo $Q$ chọn đều ngẫu nhiên một hành động với xác suất $\varepsilon$, còn lại chọn một hành động cực đại $Q(s,\cdot)$. Mục tiêu Q-learning là $R+\gamma\max_{a'}Q(S',a')$, bằng $R$ khi $S'$ kết thúc. Dưới các giả thiết nền (MDP hữu hạn, động lực dừng, phần thưởng bị chặn, $0\le\gamma<1$, mẫu có điều kiện theo lịch sử và cặp đang cập nhật có phân phối $p(\cdot,\cdot\mid s,a)$), khi mọi cặp được cập nhật vô hạn lần với chính sách hành vi tùy ý và bước học thỏa Robbins–Monro theo cặp, $Q_t\to q_*$ hầu chắc chắn.
-- **Bất đẳng thức Hoeffding** (Mệnh đề 06.26; Hoeffding, 1963). Nếu $X_1,\dots,X_n$ độc lập và $X_i\in[a_i,b_i]$ hầu chắc chắn thì với mọi $t>0$
+- **Q-learning và hội tụ** (Định nghĩa 06.5, 06.17, 06.21; Thuật toán 06.22; Nhận xét 06.16; Định lý 06.24). Chính sách $\varepsilon$-tham lam theo $Q$ chọn đều ngẫu nhiên một hành động với xác suất $\varepsilon$, còn lại chọn một hành động cực đại $Q(s,\cdot)$. Mục tiêu Q-learning là $R+\gamma\max_{a'}Q(S',a')$, bằng $R$ khi $S'$ kết thúc. Dưới các giả thiết nền (MDP hữu hạn, động lực dừng, phần thưởng bị chặn, $0\le\gamma<1$, mẫu có điều kiện theo lịch sử và cặp đang cập nhật có phân phối $p(\cdot,\cdot\mid s,a)$), khi mọi cặp được cập nhật vô hạn lần với chính sách hành vi tùy ý và bước học thỏa Robbins–Monro theo cặp, $Q_t\to q_*$ hầu chắc chắn.
+- **Bất đẳng thức Hoeffding** (Mệnh đề 06.29; Hoeffding, 1963). Nếu $X_1,\dots,X_n$ độc lập và $X_i\in[a_i,b_i]$ hầu chắc chắn thì với mọi $t>0$
   $$\begin{aligned}&\Pr\Bigl\{\textstyle\sum_iX_i-\mathbb E\sum_iX_i\ge t\Bigr\}\\&\quad\le\exp\Bigl(-\frac{2t^2}{\sum_i(b_i-a_i)^2}\Bigr),\end{aligned}$$
-  và cùng chặn cho biến cố $\le-t$; Mệnh đề 06.26 là dạng hai phía cho lợi tức cùng phân phối.
+  và cùng chặn cho biến cố $\le-t$; Mệnh đề 06.29 là dạng hai phía cho lợi tức cùng phân phối.
 - **Bộ nhớ phát lại, hạ gradient** (Định nghĩa 08.7, 08.15, 08.16). Bộ nhớ phát lại giữ $N$ mẫu chuyển gần nhất và rút đều; hạ gradient với tốc độ học $\eta>0$ cập nhật $\theta\leftarrow\theta-\eta g$.
 - **Đoạn thu, lợi tức $n$ bước** (Định nghĩa 10.11; Bài 10, Mục 3.3). Đoạn thu (rollout) của Bài 10 là một đoạn dữ liệu nhiều bước thu bằng chính sách hiện hành; lợi tức $n$ bước dùng $n$ phần thưởng thật rồi bootstrap.
 - **Giải tích và xác suất.** Quy tắc dây chuyền; phương sai của trung bình các biến độc lập; bất đẳng thức hợp (union bound) $\Pr(\bigcup_iE_i)\le\sum_i\Pr(E_i)$; chuỗi hình học $\sum_{j\ge1}x^{j-1}=1/(1-x)$ với $\lvert x\rvert<1$.
@@ -78,7 +78,7 @@ Quy ước đọc bảng gồm các điểm sau.
 <!-- note-topic-id: lec-11-topic-02 -->
 ### 1.1 Kết quả kế thừa và bài toán trung tâm
 
-Q-learning dạng bảng hội tụ hầu chắc chắn tới $q_*$ khi mọi cặp được cập nhật vô hạn lần và bước học thỏa Định nghĩa 06.19, dưới các giả thiết nền của Nhận xét 06.20 (Định lý 06.21). Mỗi mẫu chuyển thật đi vào đúng một cập nhật rồi bị bỏ. Lặp giá trị bất đồng bộ thì không cần bước thật nào: khi biết mô hình và mỗi trạng thái được cập nhật vô hạn lần, nó hội tụ tới $v_*$ với lịch tùy ý (Định lý 04.27). Ví dụ sau là môi trường xuyên suốt của chương.
+Q-learning dạng bảng hội tụ hầu chắc chắn tới $q_*$ khi mọi cặp được cập nhật vô hạn lần và bước học thỏa Định nghĩa 06.17, dưới các giả thiết nền của Nhận xét 06.16 (Định lý 06.24). Mỗi mẫu chuyển thật đi vào đúng một cập nhật rồi bị bỏ. Lặp giá trị bất đồng bộ thì không cần bước thật nào: khi biết mô hình và mỗi trạng thái được cập nhật vô hạn lần, nó hội tụ tới $v_*$ với lịch tùy ý (Định lý 04.27). Ví dụ sau là môi trường xuyên suốt của chương.
 
 ::: example Ví dụ 11.1 (Mê cung hai phòng)
 **Bố cục.** Tám ô xếp hai hàng: hàng trên $\mathrm A$, $\mathrm B$, $\mathrm C$, $\mathrm D$; hàng dưới $\mathrm E$, $\mathrm F$, $\mathrm K$, $\mathrm Z$. Tường ngăn $\mathrm B$ với $\mathrm C$; cạnh $\mathrm F$–$\mathrm K$ là cửa giữa phòng trái $\{\mathrm A,\mathrm B,\mathrm E,\mathrm F\}$ và phòng phải $\{\mathrm C,\mathrm D,\mathrm K\}$ cùng ô đích $\mathrm Z$, là trạng thái kết thúc. Lượt bắt đầu ở $\mathrm A$.
@@ -133,7 +133,7 @@ Về mặt ý tưởng, Dyna-Q, tìm kiếm theo cây và lập kế hoạch v�
 
 Hình đọc từ trái sang phải theo dòng "mô hình → kinh nghiệm mô phỏng → cập nhật → giá trị → chính sách". Vòng phía trên lấy ý từ sơ đồ ở Sutton và Barto (2018, tr. 162): kinh nghiệm thật vừa cập nhật giá trị, vừa cải thiện mô hình. Bốn khối phía dưới thể hiện ba cách dùng mô hình; cách tìm kiếm lúc ra quyết định chiếm hai khối bên trái, chia theo loại hành động. Khối hành động liên tục nối thẳng từ kinh nghiệm mô phỏng, vì tối ưu kế hoạch không đi qua bảng giá trị.
 
-Như vậy, Q-learning bỏ phí bốn trong năm mẫu chuyển của lượt thứ nhất, và Định lý 06.21 chỉ bảo đảm hội tụ khi số bước thật tiến ra vô hạn. Muốn dùng lại các mẫu đã có, chúng ta cần ghi chúng thành một mô hình, cập nhật bảng giá trị trên mẫu lấy từ mô hình đó, và biết mô hình sai đến đâu sau hữu hạn lần thử.
+Như vậy, Q-learning bỏ phí bốn trong năm mẫu chuyển của lượt thứ nhất, và Định lý 06.24 chỉ bảo đảm hội tụ khi số bước thật tiến ra vô hạn. Muốn dùng lại các mẫu đã có, chúng ta cần ghi chúng thành một mô hình, cập nhật bảng giá trị trên mẫu lấy từ mô hình đó, và biết mô hình sai đến đâu sau hữu hạn lần thử.
 
 ---
 
@@ -217,7 +217,7 @@ Mô hình đếm cho một mô hình mẫu: rút một mẫu theo nó là rút �
 Thuật toán 11.3 là hộp Q-planning của Sutton và Barto (2018, §8.1, tr. 161). Ví dụ 11.3 là một lần chạy bước 1–3 tại một cặp đã có mẫu; trên cặp chưa thử, mô hình đếm chưa xác định, nên Thuật toán 11.3 cần mô hình cho sẵn ở mọi cặp. Gọi MDP có động lực $\hat p$ là MDP của mô hình, và $\hat q_*$ là giá trị hành động tối ưu của nó.
 
 ::: proposition Mệnh đề 11.4 (Hội tụ của Q-planning)
-**Giả thiết.** Mô hình mẫu cố định, xác định ở mọi cặp hợp lệ, với phân phối $\hat p(\cdot,\cdot\mid s,a)$ có phần thưởng bị chặn; $0\le\gamma<1$; mỗi cặp hợp lệ được chọn ở bước 1 vô hạn lần, hầu chắc chắn; bước học của mỗi cặp thỏa điều kiện Robbins–Monro theo cặp (Định nghĩa 06.19).
+**Giả thiết.** Mô hình mẫu cố định, xác định ở mọi cặp hợp lệ, với phân phối $\hat p(\cdot,\cdot\mid s,a)$ có phần thưởng bị chặn; $0\le\gamma<1$; mỗi cặp hợp lệ được chọn ở bước 1 vô hạn lần, hầu chắc chắn; bước học của mỗi cặp thỏa điều kiện Robbins–Monro theo cặp (Định nghĩa 06.17).
 
 **Kết luận.** Với mọi cặp hợp lệ, $Q(s,a)\to\hat q_*(s,a)$ hầu chắc chắn, trong đó $\hat q_*$ là giá trị hành động tối ưu của MDP của mô hình.
 
@@ -227,14 +227,14 @@ Thuật toán 11.3 là hộp Q-planning của Sutton và Barto (2018, §8.1, tr.
 :::
 
 ::: proof
-**Bước 1 (giả thiết nền).** MDP của mô hình là MDP hữu hạn, có động lực dừng vì mô hình cố định, phần thưởng bị chặn và $0\le\gamma<1$: đó là giả thiết nền của Nhận xét 06.20.
+**Bước 1 (giả thiết nền).** MDP của mô hình là MDP hữu hạn, có động lực dừng vì mô hình cố định, phần thưởng bị chặn và $0\le\gamma<1$: đó là giả thiết nền của Nhận xét 06.16.
 
 **Bước 2 (phân phối của mẫu).** Mô hình mẫu trả $(R,S')$ theo $\hat p(\cdot,\cdot\mid S,A)$, độc lập với các lần gọi trước, nên có điều kiện theo lịch sử và cặp đang cập nhật, mẫu có phân phối $\hat p(\cdot,\cdot\mid S,A)$.
 
-**Bước 3 (Định lý 06.21).** Bước 3 của thuật toán là quy tắc của Thuật toán 06.16. Định lý 06.21 phát biểu cho cập nhật dọc quỹ đạo với chính sách hành vi tùy ý, còn ở đây cặp được rút ngẫu nhiên. Giả thiết nền về mẫu của Nhận xét 06.20 chỉ đòi phân phối của mẫu khi biết lịch sử và cặp đang cập nhật, và chứng minh của Định lý 06.21 (Bertsekas và Tsitsiklis, 1996, §5.6) không dùng việc các cặp nối thành quỹ đạo. Vì vậy kết luận giữ nguyên khi cặp được chọn ngẫu nhiên, độc lập với các mẫu, miễn mọi cặp được cập nhật vô hạn lần và bước học thỏa Định nghĩa 06.19. Theo Bước 1, 2 và giả thiết, $Q\to\hat q_*$ hầu chắc chắn. $\square$
+**Bước 3 (Định lý 06.24).** Bước 3 của thuật toán là quy tắc của Thuật toán 06.22. Định lý 06.24 phát biểu cho cập nhật dọc quỹ đạo với chính sách hành vi tùy ý, còn ở đây cặp được rút ngẫu nhiên. Giả thiết nền về mẫu của Nhận xét 06.16 chỉ đòi phân phối của mẫu khi biết lịch sử và cặp đang cập nhật, và chứng minh của Định lý 06.24 (Bertsekas và Tsitsiklis, 1996, §5.6) không dùng việc các cặp nối thành quỹ đạo. Vì vậy kết luận giữ nguyên khi cặp được chọn ngẫu nhiên, độc lập với các mẫu, miễn mọi cặp được cập nhật vô hạn lần và bước học thỏa Định nghĩa 06.17. Theo Bước 1, 2 và giả thiết, $Q\to\hat q_*$ hầu chắc chắn. $\square$
 :::
 
-Mệnh đề là Định lý 06.21 áp cho MDP của mô hình; Sutton và Barto (2018, tr. 161) nêu cùng nhận định bằng lời. Hai giả thiết về mô hình có vai trò riêng, và mỗi giả thiết bị bỏ đều có phản ví dụ:
+Mệnh đề là Định lý 06.24 áp cho MDP của mô hình; Sutton và Barto (2018, tr. 161) nêu cùng nhận định bằng lời. Hai giả thiết về mô hình có vai trò riêng, và mỗi giả thiết bị bỏ đều có phản ví dụ:
 
 - Bỏ "mô hình xác định ở mọi cặp": nếu mô hình chưa xác định tại $(\mathrm C,\cdot)$, $Q(\mathrm C,\cdot)$ giữ giá trị khởi tạo.
 - Bỏ "mô hình cố định": nếu $\hat p$ đổi sau mỗi bước thật, không có một $\hat q_*$ duy nhất để hội tụ tới.
@@ -1542,7 +1542,7 @@ $$\begin{aligned}&Q(s,\omega)\leftarrow Q(s,\omega)\\&\ +\alpha\Bigl[\sum_{j=1}^
 **Chi phí mỗi bước.** $O(\lvert\Omega(S_k)\rvert)$ mỗi lần chạy tùy chọn.
 :::
 
-Thuật toán 11.48 là Q-learning bán-MDP (SMDP Q-learning). Mục tiêu của (5.3) là một mẫu của số hạng trong ngoặc của (5.2), với cực đại thay trung bình: tổng chiết khấu trên đường là mẫu không chệch của $r(s,\omega)$, còn $\gamma^k\mathbb 1\{S_k=s'\}$, với $S_k$ là trạng thái nơi tùy chọn dừng, là mẫu không chệch của $p(s'\mid s,\omega)$. Khi mọi tùy chọn là hành động một bước, $k=1$ và (5.3) là quy tắc của Thuật toán 06.16; thành phần đổi là tổng chiết khấu trên đường và thừa số $\gamma^k$ thay $\gamma$. Sutton, Precup và Singh (1999, §3.2, tr. 195–196) trình bày thuật toán này, do Bradtke và Duff (1995) đề xuất, và nêu rằng ước lượng hội tụ dưới các điều kiện tương tự Q-learning thông thường, dẫn theo tài liệu [52] của bài báo.
+Thuật toán 11.48 là Q-learning bán-MDP (SMDP Q-learning). Mục tiêu của (5.3) là một mẫu của số hạng trong ngoặc của (5.2), với cực đại thay trung bình: tổng chiết khấu trên đường là mẫu không chệch của $r(s,\omega)$, còn $\gamma^k\mathbb 1\{S_k=s'\}$, với $S_k$ là trạng thái nơi tùy chọn dừng, là mẫu không chệch của $p(s'\mid s,\omega)$. Khi mọi tùy chọn là hành động một bước, $k=1$ và (5.3) là quy tắc của Thuật toán 06.22; thành phần đổi là tổng chiết khấu trên đường và thừa số $\gamma^k$ thay $\gamma$. Sutton, Precup và Singh (1999, §3.2, tr. 195–196) trình bày thuật toán này, do Bradtke và Duff (1995) đề xuất, và nêu rằng ước lượng hội tụ dưới các điều kiện tương tự Q-learning thông thường, dẫn theo tài liệu [52] của bài báo.
 
 **Trong thực hành.** Tùy chọn thường do người thiết kế viết, như "đi tới cửa", hoặc được học. Tùy chọn viết cho một mục tiêu cũ có thể cho $v_\Omega<v_*$. Mô hình tùy chọn cũng phải học hoặc tính. Khi mô hình tùy chọn sai, chứng minh của Định lý 11.46(a), (b) chỉ cho hội tụ tới điểm bất động của $T_\Omega$ trên mô hình sai, miễn mô hình đó có hệ số không âm với tổng không vượt $\gamma$.
 
@@ -1773,7 +1773,7 @@ Ghi mục tiêu, sai lệch, giá trị mới cho từng cập nhật, theo th�
 
 **Tại $(\mathrm B,\downarrow)$.** Mục tiêu $0{,}9\cdot0{,}45=0{,}405$; sai lệch $0{,}405$; giá trị mới $0{,}2025$.
 
-**Câu (b).** Theo Mệnh đề 11.4, mô hình phải cố định, xác định ở mọi cặp, mọi cặp được chọn vô hạn lần và bước học thỏa Robbins–Monro. Ở đây mô hình chỉ xác định ở bốn cặp đã thử và đổi sau mỗi bước thật (Nhận xét 11.10); bước học hằng $\alpha=0{,}5$ không thỏa Định nghĩa 06.19.
+**Câu (b).** Theo Mệnh đề 11.4, mô hình phải cố định, xác định ở mọi cặp, mọi cặp được chọn vô hạn lần và bước học thỏa Robbins–Monro. Ở đây mô hình chỉ xác định ở bốn cặp đã thử và đổi sau mỗi bước thật (Nhận xét 11.10); bước học hằng $\alpha=0{,}5$ không thỏa Định nghĩa 06.17.
 
 **Kiểm tra lại.** Đảo thứ tự hai cặp: $(\mathrm B,\downarrow)$ trước có mục tiêu $0{,}9\cdot0{,}225=0{,}2025$ và giá trị mới $0{,}10125$. Vậy thứ tự đổi kết quả.
 :::
