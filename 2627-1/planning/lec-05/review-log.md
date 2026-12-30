@@ -2246,3 +2246,13 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 **Đề nghị sửa ghi chú (chờ người dùng quyết định; không sửa `materials/` trong đợt này).** Ghi chú dòng 868: chuyển đầu $\mathrm S\to\mathrm X$ thuộc $e_2$, không phải $e_1$ (Ví dụ 05.8 dùng bảng sau $e_1$).
 
 **Quyết định của điều phối viên:** **chấp nhận** deck và các tệp kế hoạch; mọi phát hiện `nghiêm trọng` và `trung bình` của bảng 2026-11-13 và của lượt kiểm lại đã xử lý; phát hiện không sửa có lý do ghi ở bảng xử lý.
+
+## 2026-12-30 08:38 — Dựng lại Bài 05 theo quy trình NT-RL-17 (yêu cầu tác giả, nhật ký hàng 95)
+
+| vai | loại tác tử | mô hình | effort | đầu ra |
+|---|---|---|---|---|
+| G1 người lập kế hoạch | general-purpose | opus | high | planning/lec-05/outline.md |
+| G1 người phân tích nguồn | general-purpose | opus | high | scratchpad lec05/phan-tich-nguon.md |
+| G1 kiểm số liệu độc lập | general-purpose | opus | high | scratchpad lec05/g1c/kiem-so-lieu.md: 0 lệch |
+
+G1 (08:38–09:35): outline 5 mạch, 59 trang, ví dụ chung xe đua dưới $\pi_{\mathrm{deu}}$; điều phối viên chốt 8 rủi ro (outline, mục "Chốt của điều phối viên"). Phân tích nguồn: hai lỗi deck nguồn (trang 20, 31), số ghi chú cũ đúng.
