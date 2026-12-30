@@ -1293,7 +1293,7 @@ Dữ liệu theo chính sách và các cột của $\Phi$ độc lập (hạng $
 - Các cột của mã hóa bốn khối không độc lập, nên điểm cố định TD không duy nhất (Nhận xét 07.33).
 - Bước học hằng; với Sarsa, chính sách đổi theo $w$, nên Định lý 07.19 không áp dụng.
 
-**Kết quả** (notebook Flappy Bird). Trong bảng thử nghiệm sơ bộ với họ đa thức bậc $2$, $k=15$, $d=48$, $\lVert w\rVert$ lớn nhất qua ba hạt giống là $1\,895{,}1$ với Q-learning và $15{,}1$ với Sarsa, và cả hai qua $0$ ống. Với Fourier bậc $3$, lần chạy chính cho $\lVert w\rVert$ cuối $6{,}86$ với Q-learning và $5{,}08$ với Sarsa. Trên $100$ lượt kiểm tra, chính sách tham lam cuối qua trung bình $38{,}04$ ống với Sarsa và $28{,}86$ với Q-learning, so với $34{,}30$ của một luật viết tay và $0{,}03$ của chính sách ngẫu nhiên.
+**Kết quả** (notebook Flappy Bird). Trong thử nghiệm sơ bộ với họ đa thức bậc tổng không quá $2$ của bốn đại lượng đó, $k=15$, $d=3\cdot15+3=48$, $\lVert w\rVert$ lớn nhất qua ba hạt giống là $1\,895{,}1$ với Q-learning và $15{,}1$ với Sarsa; cả hai qua $0$ ống. Lần chạy chính cho $\lVert w\rVert$ cuối $6{,}86$ với Q-learning và $5{,}08$ với Sarsa. Trên $100$ lượt kiểm tra, chính sách tham lam cuối qua trung bình $38{,}04$ ống với Sarsa và $28{,}86$ với Q-learning, so với $34{,}30$ của luật viết tay và $0{,}03$ của chính sách ngẫu nhiên.
 
 **Giới hạn.** Muốn kết luận về ổn định, phải theo dõi $\lVert w\rVert$ theo lượt trên nhiều hạt giống; $6{,}86$ và $5{,}08$ là giá trị cuối của một lần chạy, và số ống cũng đến từ một lần huấn luyện.
 :::
@@ -1574,7 +1574,7 @@ Số hạng phương sai không phụ thuộc $w$, nên cực tiểu sai số l�
 
 Với trạng thái là vector $s=(s_1;\dots;s_k)$ đã chuẩn hóa về $[0,1]^k$, các họ đặc trưng thường dùng là (Sutton và Barto 2018, §9.5):
 
-- **đa thức:** mỗi đặc trưng là một tích $\prod_js_j^{c_j}$ với các số mũ nguyên $0\le c_j\le n$;
+- **đa thức:** mỗi đặc trưng là một tích $\prod_js_j^{c_j}$ với các số mũ nguyên $0\le c_j\le n$, nên có $(n+1)^k$ đặc trưng, $3^k$ khi $n=2$; họ đa thức của notebook Flappy Bird giữ các tích có tổng số mũ $\sum_jc_j\le2$, với $k=4$ là $\binom62=15$ tích;
 - **Fourier:** mỗi đặc trưng là $\cos(\pi\,c^\top s)$ với $c\in\{0,\dots,n\}^k$; notebook Lunar Lander giữ các $c$ có tối đa hai thành phần khác $0$ để số đặc trưng tăng theo bình phương của $k$ thay vì theo lũy thừa;
 - **mã hóa ô xếp:** chia không gian bằng nhiều lưới lệch nhau, mỗi lưới góp một đặc trưng nhị phân bằng $1$ ở ô chứa $s$; với $n$ lưới, $\lVert x(s)\rVert^2=n$ ở mọi $s$, nên bước học $\alpha=c/n$ theo Nhận xét 07.11; bộ điều khiển bộ nhớ của Mục 1.3 dùng $32$ lưới;
 - **gộp trạng thái:** mã hóa ô xếp với một lưới, như Ví dụ 07.3 và Ví dụ 9.1 của Sutton và Barto.
