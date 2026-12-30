@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="420" viewBox="0 0 528 420" role="img" aria-labelledby="t d" font-family="Noto Sans, Arial, sans-serif">
+<title id="t">Thế giới lưới có gió: 7 hàng, 10 cột, ô đầu S và ô đích G</title>
+<desc id="d">Lưới 7 hàng đánh số 1 đến 7 từ trên xuống, 10 cột đánh số 1 đến 10 từ trái sang. Ô đầu S ở hàng 4, cột 1; ô đích G ở hàng 4, cột 8. Dưới mỗi cột ghi sức gió, số ô bị đẩy lên: cột 1 đến 3 bằng 0, cột 4 đến 6 bằng 1, cột 7 và 8 bằng 2, cột 9 bằng 1, cột 10 bằng 0. Cột có gió 1 tô xanh nhạt, cột có gió 2 tô xanh đậm hơn.</desc>
+<rect x="60" y="40" width="46" height="322" fill="#FFFFFF"/>
+<rect x="106" y="40" width="46" height="322" fill="#FFFFFF"/>
+<rect x="152" y="40" width="46" height="322" fill="#FFFFFF"/>
+<rect x="198" y="40" width="46" height="322" fill="#DCE8F7"/>
+<rect x="244" y="40" width="46" height="322" fill="#DCE8F7"/>
+<rect x="290" y="40" width="46" height="322" fill="#DCE8F7"/>
+<rect x="336" y="40" width="46" height="322" fill="#B4CDEE"/>
+<rect x="382" y="40" width="46" height="322" fill="#B4CDEE"/>
+<rect x="428" y="40" width="46" height="322" fill="#DCE8F7"/>
+<rect x="474" y="40" width="46" height="322" fill="#FFFFFF"/>
+<rect x="60" y="178" width="46" height="46" fill="#CDEBC8"/>
+<text x="83.0" y="211.0" font-size="30" font-weight="700" text-anchor="middle" fill="#111">S</text>
+<rect x="382" y="178" width="46" height="46" fill="#F8D3A8"/>
+<text x="405.0" y="211.0" font-size="30" font-weight="700" text-anchor="middle" fill="#111">G</text>
+<line x1="60" y1="40" x2="60" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="106" y1="40" x2="106" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="152" y1="40" x2="152" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="198" y1="40" x2="198" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="244" y1="40" x2="244" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="290" y1="40" x2="290" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="336" y1="40" x2="336" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="382" y1="40" x2="382" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="428" y1="40" x2="428" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="474" y1="40" x2="474" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="520" y1="40" x2="520" y2="362" stroke="#555" stroke-width="1.5"/>
+<line x1="60" y1="40" x2="520" y2="40" stroke="#555" stroke-width="1.5"/>
+<line x1="60" y1="86" x2="520" y2="86" stroke="#555" stroke-width="1.5"/>
+<line x1="60" y1="132" x2="520" y2="132" stroke="#555" stroke-width="1.5"/>
+<line x1="60" y1="178" x2="520" y2="178" stroke="#555" stroke-width="1.5"/>
+<line x1="60" y1="224" x2="520" y2="224" stroke="#555" stroke-width="1.5"/>
+<line x1="60" y1="270" x2="520" y2="270" stroke="#555" stroke-width="1.5"/>
+<line x1="60" y1="316" x2="520" y2="316" stroke="#555" stroke-width="1.5"/>
+<line x1="60" y1="362" x2="520" y2="362" stroke="#555" stroke-width="1.5"/>
+<text x="83.0" y="28" font-size="27" text-anchor="middle" fill="#333">1</text>
+<text x="129.0" y="28" font-size="27" text-anchor="middle" fill="#333">2</text>
+<text x="175.0" y="28" font-size="27" text-anchor="middle" fill="#333">3</text>
+<text x="221.0" y="28" font-size="27" text-anchor="middle" fill="#333">4</text>
+<text x="267.0" y="28" font-size="27" text-anchor="middle" fill="#333">5</text>
+<text x="313.0" y="28" font-size="27" text-anchor="middle" fill="#333">6</text>
+<text x="359.0" y="28" font-size="27" text-anchor="middle" fill="#333">7</text>
+<text x="405.0" y="28" font-size="27" text-anchor="middle" fill="#333">8</text>
+<text x="451.0" y="28" font-size="27" text-anchor="middle" fill="#333">9</text>
+<text x="497.0" y="28" font-size="27" text-anchor="middle" fill="#333">10</text>
+<text x="48" y="71.0" font-size="27" text-anchor="end" fill="#333">1</text>
+<text x="48" y="117.0" font-size="27" text-anchor="end" fill="#333">2</text>
+<text x="48" y="163.0" font-size="27" text-anchor="end" fill="#333">3</text>
+<text x="48" y="209.0" font-size="27" text-anchor="end" fill="#333">4</text>
+<text x="48" y="255.0" font-size="27" text-anchor="end" fill="#333">5</text>
+<text x="48" y="301.0" font-size="27" text-anchor="end" fill="#333">6</text>
+<text x="48" y="347.0" font-size="27" text-anchor="end" fill="#333">7</text>
+<text x="48" y="398" font-size="27" text-anchor="end" fill="#1F4E8C" font-weight="700">Gió</text>
+<text x="83.0" y="398" font-size="27" text-anchor="middle" fill="#333">0</text>
+<text x="129.0" y="398" font-size="27" text-anchor="middle" fill="#333">0</text>
+<text x="175.0" y="398" font-size="27" text-anchor="middle" fill="#333">0</text>
+<text x="221.0" y="398" font-size="27" text-anchor="middle" fill="#1F4E8C" font-weight="700">↑1</text>
+<text x="267.0" y="398" font-size="27" text-anchor="middle" fill="#1F4E8C" font-weight="700">↑1</text>
+<text x="313.0" y="398" font-size="27" text-anchor="middle" fill="#1F4E8C" font-weight="700">↑1</text>
+<text x="359.0" y="398" font-size="27" text-anchor="middle" fill="#1F4E8C" font-weight="700">↑2</text>
+<text x="405.0" y="398" font-size="27" text-anchor="middle" fill="#1F4E8C" font-weight="700">↑2</text>
+<text x="451.0" y="398" font-size="27" text-anchor="middle" fill="#1F4E8C" font-weight="700">↑1</text>
+<text x="497.0" y="398" font-size="27" text-anchor="middle" fill="#333">0</text>
+</svg>
