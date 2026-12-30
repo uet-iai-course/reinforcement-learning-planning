@@ -51,7 +51,7 @@ Ví dụ của sách: tác tử ở ô ngay bên phải G (hàng $4$, cột $9$)
 
 ### Bài tập 06.7. Sơ đồ cập nhật của Monte Carlo cho giá trị hành động
 
-**Mức độ:** nhận biết. Mục tiêu học tập 1 và 4 của ghi chú bài giảng; mạch 2.
+**Mức độ:** nhận biết. Mục tiêu học tập 1 và 4 của ghi chú bài giảng; mạch 2. Trùng trang chiếu [Bài tập: sơ đồ cập nhật của Monte Carlo cho giá trị hành động](lecture-06-dieu-khien-phi-mo-hinh.html#/2/22).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 5.3, §5.2, tr. 97; quy ước sơ đồ cập nhật, §3.5, tr. 59, và §5.1, tr. 94–95.
 
@@ -199,7 +199,7 @@ Theo quy nạp, $Q^{(n)}$ bằng trung bình số học của $n$ lợi tức v�
 
 ### Bài tập 06.10. Sai số Monte Carlo của giá trị hành động là tổng các sai số TD
 
-**Mức độ:** chứng minh. Mục tiêu học tập 5 của ghi chú bài giảng; mạch 3.
+**Mức độ:** chứng minh. Mục tiêu học tập 5 của ghi chú bài giảng; mạch 3. Trùng trang chiếu [Bài tập: sai số Monte Carlo là tổng các sai số TD](lecture-06-dieu-khien-phi-mo-hinh.html#/3/13).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 6.8, §6.4, tr. 129; đẳng thức (6.6), §6.1, tr. 121. Câu (b) do học phần thêm, theo hướng Bài tập 6.1, tr. 121.
 
@@ -284,7 +284,7 @@ Tổng chiết khấu từ $t=0$ là $\tfrac78+\tfrac12-\tfrac12-\tfrac58=\tfrac
 
 ### Bài tập 06.11. Q-learning và Sarsa khi chọn hành động tham lam
 
-**Mức độ:** tính toán. Mục tiêu học tập 5 và 6 của ghi chú bài giảng; mạch 4.
+**Mức độ:** tính toán. Mục tiêu học tập 5 và 6 của ghi chú bài giảng; mạch 4. Trùng trang chiếu [Bài tập: Q-learning và Sarsa khi chọn hành động tham lam](lecture-06-dieu-khien-phi-mo-hinh.html#/4/15).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 6.12, §6.5, tr. 132; thuật toán Sarsa, tr. 130, và Q-learning, tr. 131.
 
