@@ -30,8 +30,8 @@ Số hiệu `06.k` và `07.k` chỉ ghi chú Bài 06 và Bài 07.
   các ô khác giữ nguyên, và $Q(s,\cdot)=0$ khi $s$ là trạng thái kết thúc. Ở đây $\alpha_t\in(0,1]$ là bước học của cặp $(S_t,A_t)$ tại lần cập nhật này và $\gamma\in[0,1)$ là hệ số chiết khấu. $\delta_t$ là sai số sai phân thời gian (temporal-difference error, TD error), gọi tắt là sai số TD, và $R_{t+1}+\gamma\max_{a'}Q_t(S_{t+1},a')$ là mục tiêu cập nhật; mục tiêu này chứa ước lượng hiện tại $Q_t$ nên là mục tiêu bootstrap (bootstrap target).
 - **Chính sách hành vi, chính sách đích và học khác chính sách** (Định nghĩa 06.5, 06.20, Nhận xét 06.23, 06.26). Chính sách $\varepsilon$-tham lam ($\varepsilon$-greedy) theo $Q$ với $m$ hành động chọn hành động tham lam với xác suất $1-\varepsilon+\varepsilon/m$ và mỗi hành động khác với xác suất $\varepsilon/m$. Trong Q-learning, chính sách hành vi (behavior policy) $\varepsilon$-tham lam sinh dữ liệu, còn chính sách đích (target policy) là chính sách tham lam theo $Q$; hai chính sách khác nhau nên Q-learning học khác chính sách (off-policy). Với chính sách đích tham lam $\pi$, $\max_{a'}Q(S_{t+1},a')=\sum_{a'}\pi(a'\mid S_{t+1})Q(S_{t+1},a')$, tức phép cực đại chính là kỳ vọng theo chính sách đích.
 - **Hội tụ của Q-learning dạng bảng** (Định nghĩa 06.17, Định lý 06.24). Giả sử MDP hữu hạn với động lực không đổi theo thời gian, phần thưởng bị chặn, $0\le\gamma<1$, $Q_0$ hữu hạn, mẫu sinh từ chính MDP, mọi cặp $(s,a)$ được cập nhật vô hạn lần, và với mỗi cặp, dãy bước học thỏa điều kiện Robbins–Monro $\sum_n\alpha_n(s,a)=\infty$, $\sum_n\alpha_n(s,a)^2<\infty$. Khi đó $Q_t(s,a)\to q_*(s,a)$ hầu chắc chắn với mọi cặp.
-- **Xấp xỉ tuyến tính và Q-learning bán gradient** (Định nghĩa 07.35). Bảng được thay bằng $\hat q(s,a,w)=x(s,a)^\top w$, với $x(s,a)\in\mathbb R^d$ là vector đặc trưng chọn trước và $w\in\mathbb R^d$ dùng chung cho mọi cặp. Với mục tiêu $y_t=R_{t+1}+\gamma\max_{a'}\hat q(S_{t+1},a',w_n)$, hoặc $y_t=R_{t+1}$ khi $S_{t+1}$ kết thúc, cập nhật bán gradient (semi-gradient) là $w_{n+1}=w_n+\alpha_n\bigl(y_t-\hat q(S_t,A_t,w_n)\bigr)x(S_t,A_t)$: mục tiêu được coi là hằng khi lấy gradient, dù nó phụ thuộc $w_n$.
-- **Bộ ba bất ổn** (Mệnh đề 07.37, Định nghĩa 07.38). Một phương pháp học giá trị có bộ ba bất ổn (deadly triad) khi có đồng thời xấp xỉ hàm, bootstrap và học khác chính sách. Q-learning bán gradient có cả ba, nên không có bảo đảm hội tụ chung. Mệnh đề 07.37 cho một ví dụ phân kỳ của TD(0) khác chính sách cùng ba yếu tố, với hàm giá trị tuyến tính $\hat v(s,w)=x(s)^\top w$: với $x(s_1)=1$, $x(s_2)=2$, chỉ cập nhật chuyển $s_1\to s_2$ có phần thưởng $0$, $\gamma\in(\tfrac12,1)$ và $\alpha>0$, tham số thỏa $w_n=\bigl(1+\alpha(2\gamma-1)\bigr)^nw_0$, nên $\lvert w_n\rvert\to\infty$ khi $w_0\ne0$.
+- **Xấp xỉ tuyến tính và Q-learning bán gradient** (Định nghĩa 07.21, 07.26). Bảng được thay bằng $\hat q(s,a,w)=x(s,a)^\top w$, với $x(s,a)\in\mathbb R^d$ là vector đặc trưng chọn trước và $w\in\mathbb R^d$ dùng chung cho mọi cặp. Với mục tiêu $y_t=R_{t+1}+\gamma\max_{a'}\hat q(S_{t+1},a',w_n)$, hoặc $y_t=R_{t+1}$ khi $S_{t+1}$ kết thúc, cập nhật bán gradient (semi-gradient) là $w_{n+1}=w_n+\alpha_n\bigl(y_t-\hat q(S_t,A_t,w_n)\bigr)x(S_t,A_t)$: mục tiêu được coi là hằng khi lấy gradient, dù nó phụ thuộc $w_n$.
+- **Bộ ba bất ổn** (Mệnh đề 07.28, Định nghĩa 07.29). Một phương pháp học giá trị có bộ ba bất ổn (deadly triad) khi có đồng thời xấp xỉ hàm, bootstrap và học khác chính sách. Q-learning bán gradient có cả ba, nên không có bảo đảm hội tụ chung. Mệnh đề 07.28 cho một ví dụ phân kỳ của TD(0) khác chính sách cùng ba yếu tố, với hàm giá trị tuyến tính $\hat v(s,w)=x(s)^\top w$: với $x(s_1)=1$, $x(s_2)=2$, chỉ cập nhật chuyển $s_1\to s_2$ có phần thưởng $0$, $\gamma\in(\tfrac12,1)$ và $\alpha>0$, tham số thỏa $w_n=\bigl(1+\alpha(2\gamma-1)\bigr)^nw_0$, nên $\lvert w_n\rvert\to\infty$ khi $w_0\ne0$.
 - **Mạng nơ-ron và lan truyền ngược** (kiến thức học máy tiên quyết, không thuộc ghi chú Bài 01–07; Goodfellow, Bengio và Courville, 2016, Chương 6 và 9). Mạng nhiều tầng (multilayer perceptron, MLP) là hợp của các ánh xạ affine và hàm kích hoạt phi tuyến; mạng tích chập (convolutional neural network, CNN) dùng các tầng tích chập có trọng số dùng chung trên mọi vị trí của ảnh. Cả hai là hàm khả vi theo vector tham số $\theta$, và lan truyền ngược (backpropagation) tính gradient của một hàm mất mát vô hướng theo $\theta$ bằng quy tắc dây chuyền. Chúng ta chỉ dùng mạng như một hàm khả vi theo $\theta$.
 
 ## Bảng ký hiệu
@@ -69,7 +69,7 @@ Số hiệu `06.k` và `07.k` chỉ ghi chú Bài 06 và Bài 07.
 
 Quy ước đọc. $R_{t+1}$ gắn với chuyển từ bước $t$ sang bước $t+1$. Khi tương tác với môi trường, mẫu chuyển viết theo thời gian $(O_t,A_t,R_{t+1},O_{t+1},Z_{t+1},U_{t+1})$; sau khi lấy mini-batch, chỉ số $i$ không mang thứ tự thời gian nên mẫu viết $(O_i,A_i,R_i,O'_i,Z_i,U_i)$, không dùng $R_{i+1}$ hay $O_{i+1}$. Hai bộ đếm $t$ và $k_{\mathrm{opt}}$ tăng theo hai nhịp khác nhau: $t$ sau mỗi bước môi trường, $k_{\mathrm{opt}}$ sau mỗi lần cập nhật $\theta$. Kỳ vọng trên mini-batch lấy theo phép lấy mẫu đều từ $\mathcal D$ hiện tại. Các chữ $i$, $i'$, $k$, $\ell$, $m$, $n$ còn dùng làm chỉ số chạy trong một ví dụ hoặc một tổng; nghĩa của chúng được nêu tại chỗ.
 
-Một số chữ trùng với bài trước nhưng mang nghĩa khác. $\epsilon_{\mathrm{exp}}$ là $\varepsilon$ của Bài 06–07; chỉ số dưới tách nó khỏi $\epsilon_{\mathrm{opt}}$. $q_i$ là dự đoán của mạng trên mẫu $i$, khác giá trị thật $q_*$. $m_j$, $v_j$, $\hat v_j$ là trung bình trượt của gradient và bản hiệu chỉnh lệch, khác hàm giá trị $v_\pi$ và hàm giá trị tuyến tính $\hat v(s,w)$ của Mệnh đề 07.37; $\rho$ là hệ số suy giảm của RMSprop, khác tỉ số lấy mẫu quan trọng (importance sampling ratio) $\rho_t$ của Bài 06–07. Bài 06–07 viết $m$ cho số hành động; ở đây ta viết $\lvert\mathcal A\rvert$. Tham số $\theta$ đóng vai của $w$ ở Bài 07, và $Q_\theta(o,a)$ thay $\hat q(s,a,w)$. Ví dụ một tham số ở phần 2 dùng bước học $\alpha$ của Bài 07; từ phần 4, tốc độ học của bộ tối ưu viết $\eta$.
+Một số chữ trùng với bài trước nhưng mang nghĩa khác. $\epsilon_{\mathrm{exp}}$ là $\varepsilon$ của Bài 06–07; chỉ số dưới tách nó khỏi $\epsilon_{\mathrm{opt}}$. $q_i$ là dự đoán của mạng trên mẫu $i$, khác giá trị thật $q_*$. $m_j$, $v_j$, $\hat v_j$ là trung bình trượt của gradient và bản hiệu chỉnh lệch, khác hàm giá trị $v_\pi$ và hàm giá trị tuyến tính $\hat v(s,w)$ của Định nghĩa 07.3; $\rho$ là hệ số suy giảm của RMSprop, khác tỉ số lấy mẫu quan trọng (importance sampling ratio) $\rho_t$ của Bài 06–07. Bài 06–07 viết $m$ cho số hành động; ở đây ta viết $\lvert\mathcal A\rvert$. Tham số $\theta$ đóng vai của $w$ ở Bài 07, và $Q_\theta(o,a)$ thay $\hat q(s,a,w)$. Ví dụ một tham số ở phần 2 dùng bước học $\alpha$ của Bài 07; từ phần 4, tốc độ học của bộ tối ưu viết $\eta$.
 
 Ứng với giáo trình *Học máy thống kê*: $q_*$ là $Q^*$, và $q_\pi$ là $Q^\pi$.
 
@@ -80,7 +80,7 @@ Một số chữ trùng với bài trước nhưng mang nghĩa khác. $\epsilon_
 <!-- note-topic-id: lec-08-topic-17 -->
 ### Bài toán trung tâm của chương
 
-Bài 06 học $q_*$ bằng một bảng có một ô cho mỗi cặp trạng thái–hành động (Thuật toán 06.22), và Bài 07 thay bảng bằng hàm tuyến tính $\hat q(s,a,w)=x(s,a)^\top w$ theo đặc trưng chọn trước (Định nghĩa 07.35). Bài toán của chương này là học $q_*$ khi quan sát là vector liên tục hoặc ảnh, tập hành động hữu hạn và mô hình của môi trường không được cho. Với quan sát như vậy, bảng hoặc quá lớn, hoặc phần lớn ô không có mẫu, và với ảnh cũng không có sẵn bộ đặc trưng chọn tay. Với Lunar Lander, lưới thô đã có $9\,216$ ô trạng thái, và sau $2\,000$ lượt chỉ $1\,935$ ô có mẫu (Ví dụ 08.1). Chúng ta dùng một mạng nơ-ron trả về giá trị của mọi hành động và học tham số của mạng từ các mẫu chuyển. Bài giảng gốc (trang 12) nêu bốn khó khăn của bước thay này:
+Bài 06 học $q_*$ bằng một bảng có một ô cho mỗi cặp trạng thái–hành động (Thuật toán 06.22), và Bài 07 thay bảng bằng hàm tuyến tính $\hat q(s,a,w)=x(s,a)^\top w$ theo đặc trưng chọn trước (Định nghĩa 07.21). Bài toán của chương này là học $q_*$ khi quan sát là vector liên tục hoặc ảnh, tập hành động hữu hạn và mô hình của môi trường không được cho. Với quan sát như vậy, bảng hoặc quá lớn, hoặc phần lớn ô không có mẫu, và với ảnh cũng không có sẵn bộ đặc trưng chọn tay. Với Lunar Lander, lưới thô đã có $9\,216$ ô trạng thái, và sau $2\,000$ lượt chỉ $1\,935$ ô có mẫu (Ví dụ 08.1). Chúng ta dùng một mạng nơ-ron trả về giá trị của mọi hành động và học tham số của mạng từ các mẫu chuyển. Bài giảng gốc (trang 12) nêu bốn khó khăn của bước thay này:
 
 - hàm mất mát không lồi theo tham số, nên không có bảo đảm hội tụ toàn cục;
 - mục tiêu bootstrap phụ thuộc chính mạng đang học;
@@ -106,7 +106,7 @@ Bài giảng gốc (trang 11) nêu ba giả thiết mà các bảo đảm cho x�
 **Vấn đề.** Q-learning dạng bảng giữ một ô cho mỗi cặp trạng thái–hành động, và một ô chỉ đổi khi chính cặp đó xuất hiện trong dữ liệu. Bảng có $\lvert\mathcal S\rvert\lvert\mathcal A\rvert$ ô, nên chỉ dùng được khi số trạng thái nhỏ và mỗi cặp được thăm đủ nhiều lần. Ví dụ sau đo hai điều kiện này trên một bài toán điều khiển đã gặp ở Bài 05–07.
 
 ::: example Ví dụ 08.1 (Lunar Lander rời rạc hóa thành bảng)
-**Dữ kiện.** Thực hành Bài 05 chia sáu biến liên tục của tàu đổ bộ thành $3\cdot4^5=3\,072$ ô và ghép với số chân đang chạm đất ($0$, $1$ hoặc $2$), được $9\,216$ ô trạng thái. Trên $2\,000$ lượt của một chính sách cố định, $1\,935$ ô được ghé ít nhất một lần (notebook Lunar Lander của Bài 05, phần 5; ghi chú Bài 07, Ví dụ 07.1). Tàu có bốn hành động.
+**Dữ kiện.** Thực hành Bài 05 chia sáu biến liên tục của tàu đổ bộ thành $3\cdot4^5=3\,072$ ô và ghép với số chân đang chạm đất ($0$, $1$ hoặc $2$), được $9\,216$ ô trạng thái. Trên $2\,000$ lượt của một chính sách cố định, $1\,935$ ô được ghé ít nhất một lần (notebook Lunar Lander của Bài 05, phần 5). Tàu có bốn hành động.
 
 **Tính.** Tỉ lệ ô có mẫu là $1\,935/9\,216\approx0{,}210$; $9\,216-1\,935=7\,281$ ô, tức khoảng $79\%$, chỉ giữ giá trị khởi tạo. Bảng giá trị hành động trên cùng lưới có $9\,216\cdot4=36\,864$ ô.
 
@@ -115,7 +115,7 @@ Bài giảng gốc (trang 11) nêu ba giả thiết mà các bảo đảm cho x�
 
 Khi quan sát là ảnh, số quan sát khác nhau có thể gặp quá lớn để liệt kê, và gần như mọi quan sát mới là một ô chưa có mẫu. Bảng vì thế không dùng được, cả về bộ nhớ lẫn về dữ liệu.
 
-**Trực quan.** Thay bảng bằng một hàm có tham số dùng chung $\theta$, chẳng hạn một mạng nơ-ron $Q_\theta(o,a)$ nhận quan sát $o$. Hàm cho giá trị ở cả quan sát chưa gặp, và một cập nhật theo $\theta$ đổi giá trị ở nhiều quan sát cùng lúc. Đây là cơ chế tổng quát hóa của Bài 07 (mức lan của một cập nhật, Mệnh đề 07.2), với mạng thay cho hàm tuyến tính theo đặc trưng chọn trước.
+**Trực quan.** Thay bảng bằng một hàm có tham số dùng chung $\theta$, chẳng hạn một mạng nơ-ron $Q_\theta(o,a)$ nhận quan sát $o$. Hàm cho giá trị ở cả quan sát chưa gặp, và một cập nhật theo $\theta$ đổi giá trị ở nhiều quan sát cùng lúc. Đây là cơ chế tổng quát hóa của Bài 07 (mức lan của một cập nhật, Mệnh đề 07.5), với mạng thay cho hàm tuyến tính theo đặc trưng chọn trước.
 
 ![Bên trái: bảng minh họa 4 hàng, 5 cột, 4 trong 20 ô có mẫu (đánh dấu chấm), 16 ô chưa có mẫu; mỗi ô lưu độc lập. Bên phải: quan sát o vào mạng Q theta, mạng trả về Q theta của o với các hành động a1 đến a4; tham số theta dùng chung.](img/lec-08/table-vs-dqn.svg)
 
@@ -155,7 +155,7 @@ Hình đọc từ trái sang phải. Tiền xử lý tác động lên từng kh
 
 Chúng ta cần một định nghĩa dùng được cho mọi tập quan sát và mọi tập hành động hữu hạn, để các mục sau viết mục tiêu, hàm mất mát và chính sách hành vi trên cùng một đối tượng.
 
-Nhắc lại Định nghĩa 07.1: xấp xỉ tuyến tính $\hat q(s,a,w)=x(s,a)^\top w$ dùng vector đặc trưng $x(s,a)\in\mathbb R^d$ chọn trước, không đổi khi học. Mạng giá trị hành động đổi hai chỗ. Thứ nhất, đặc trưng không còn chọn tay: các tầng của mạng biến quan sát thô thành biểu diễn, và các tầng này cũng có tham số được học. Thứ hai, hành động không còn là đối số đầu vào: mạng trả về một giá trị cho mỗi hành động cùng lúc. Tham số $\theta$ đóng vai của $w$.
+Nhắc lại Định nghĩa 07.21: xấp xỉ tuyến tính $\hat q(s,a,w)=x(s,a)^\top w$ dùng vector đặc trưng $x(s,a)\in\mathbb R^d$ chọn trước, không đổi khi học. Mạng giá trị hành động đổi hai chỗ. Thứ nhất, đặc trưng không còn chọn tay: các tầng của mạng biến quan sát thô thành biểu diễn, và các tầng này cũng có tham số được học. Thứ hai, hành động không còn là đối số đầu vào: mạng trả về một giá trị cho mỗi hành động cùng lúc. Tham số $\theta$ đóng vai của $w$.
 
 ::: definition Định nghĩa 08.1 (Mạng giá trị hành động)
 Cho tập quan sát $\mathcal O$, tập hành động hữu hạn $\mathcal A=\{a_1,\dots,a_{\lvert\mathcal A\rvert}\}$ và số nguyên dương $d$. Mạng giá trị hành động là một ánh xạ $\mathbf q_\theta:\mathcal O\to\mathbb R^{\lvert\mathcal A\rvert}$ phụ thuộc tham số $\theta\in\mathbb R^d$. Giá trị hành động do mạng tính là thành phần của vector đầu ra ứng với hành động đó:
@@ -232,7 +232,7 @@ Khi đó hai tình huống có cùng $O_t$ có thể có tương lai khác nhau,
 Trong Q-learning dạng bảng, cập nhật ô $(S_t,A_t)$ không đổi ô ở $S_{t+1}$ khi $S_{t+1}\ne S_t$, nên mục tiêu của mẫu chuyển giữ nguyên sau bước cập nhật. Với mạng giá trị hành động, dự đoán $Q_\theta(O_t,A_t)$ và phần bootstrap $\max_{a'}Q_\theta(O_{t+1},a')$ dùng chung $\theta$, nên một bước theo $\theta$ đổi cả hai. Ví dụ sau đo sự thay đổi này trong trường hợp nhỏ nhất: một tham số duy nhất.
 
 ::: example Ví dụ 08.5 (Một tham số tạo cả dự đoán lẫn mục tiêu)
-**Dữ kiện.** Mạng có một tham số và cho cùng một giá trị ở mọi cặp: $Q_\theta(o,a)=\theta$ với mọi $o\in\mathcal O$, $a\in\mathcal A$. Một mẫu chuyển có $R_{t+1}=1$, $O_{t+1}$ chưa kết thúc; $\gamma=0{,}9$, $\theta_0=0$, bước học $\alpha=0{,}5$. Cập nhật bán gradient (Định nghĩa 07.21) với $q=Q_\theta(O_t,A_t)$ và $y=R_{t+1}+\gamma\max_{a'}Q_\theta(O_{t+1},a')$ là $\theta\leftarrow\theta+\alpha(y-q)\nabla_\theta Q_\theta(O_t,A_t)$, ở đây $\nabla_\theta Q_\theta(O_t,A_t)=1$.
+**Dữ kiện.** Mạng có một tham số và cho cùng một giá trị ở mọi cặp: $Q_\theta(o,a)=\theta$ với mọi $o\in\mathcal O$, $a\in\mathcal A$. Một mẫu chuyển có $R_{t+1}=1$, $O_{t+1}$ chưa kết thúc; $\gamma=0{,}9$, $\theta_0=0$, bước học $\alpha=0{,}5$. Cập nhật bán gradient (Định nghĩa 07.14) với $q=Q_\theta(O_t,A_t)$ và $y=R_{t+1}+\gamma\max_{a'}Q_\theta(O_{t+1},a')$ là $\theta\leftarrow\theta+\alpha(y-q)\nabla_\theta Q_\theta(O_t,A_t)$, ở đây $\nabla_\theta Q_\theta(O_t,A_t)=1$.
 
 **Tính.** Tại $\theta_0=0$: $q=0$ và $y=1+0{,}9\cdot0=1$. Bước cập nhật cho $\theta_1=0+0{,}5\,(1-0)=0{,}5$. Tính lại trên cùng mẫu chuyển: $q=0{,}5$ và $y=1+0{,}9\cdot0{,}5=1{,}45$.
 
@@ -243,7 +243,7 @@ Trong Q-learning dạng bảng, cập nhật ô $(S_t,A_t)$ không đổi ô ở
 
 Hai mũi tên nét đứt cùng hướng lên: bước cập nhật kéo $q$ về phía $y$, đồng thời đẩy $y$ đi xa thêm.
 
-Lặp lại cập nhật trên cùng mẫu chuyển cho $\theta_{n+1}=\theta_n+0{,}5\,(1+0{,}9\,\theta_n-\theta_n)=0{,}95\,\theta_n+0{,}5$. Dãy này hội tụ về nghiệm của $\theta=1+0{,}9\,\theta$, tức $\theta=10$, vì $\theta_{n+1}-10=0{,}95\,(\theta_n-10)$; mỗi bước chỉ rút khoảng cách tới $10$ đi $5\%$. Với mục tiêu giữ cố định ở một giá trị $c$, cùng bước học cho $\theta_{n+1}-c=0{,}5\,(\theta_n-c)$: $\theta$ tiến về $c$, chưa phải về $10$. Khi nhiều trạng thái dùng chung tham số, hệ số tương ứng có thể lớn hơn $1$: Mệnh đề 07.37 cho một ví dụ tuyến tính hai trạng thái mà tham số tăng không chặn. Bài giảng gốc (trang 31) tóm tắt hiện tượng: khi mạng thay đổi, mục tiêu cũng thay đổi, và sự thay đổi đồng thời đó có thể dẫn tới dao động hoặc phân kỳ.
+Lặp lại cập nhật trên cùng mẫu chuyển cho $\theta_{n+1}=\theta_n+0{,}5\,(1+0{,}9\,\theta_n-\theta_n)=0{,}95\,\theta_n+0{,}5$. Dãy này hội tụ về nghiệm của $\theta=1+0{,}9\,\theta$, tức $\theta=10$, vì $\theta_{n+1}-10=0{,}95\,(\theta_n-10)$; mỗi bước chỉ rút khoảng cách tới $10$ đi $5\%$. Với mục tiêu giữ cố định ở một giá trị $c$, cùng bước học cho $\theta_{n+1}-c=0{,}5\,(\theta_n-c)$: $\theta$ tiến về $c$, chưa phải về $10$. Khi nhiều trạng thái dùng chung tham số, hệ số tương ứng có thể lớn hơn $1$: Mệnh đề 07.28 cho một ví dụ tuyến tính hai trạng thái mà tham số tăng không chặn. Bài giảng gốc (trang 31) tóm tắt hiện tượng: khi mạng thay đổi, mục tiêu cũng thay đổi, và sự thay đổi đồng thời đó có thể dẫn tới dao động hoặc phân kỳ.
 
 ### Mạng mục tiêu
 
@@ -624,7 +624,7 @@ Tại $\theta=(0,0)$, gradient bằng $0$ nhưng $L=1$, trong khi $L=0$ trên đ
 
 Định nghĩa 08.10 cho hàm mất mát $L_B$ với mục tiêu $y_i$ là hằng theo $\theta$. Một chương trình tính $L_B$ phải làm thêm hai việc mà công thức không nói ra. Thứ nhất, mạng trực tuyến trả về cả vector $\mathbf q_\theta(O_i)$ gồm $\lvert\mathcal A\rvert$ giá trị, trong khi $L_B$ chỉ dùng giá trị của hành động $A_i$ đã lưu trong mẫu. Thứ hai, thư viện vi phân tự động lần ngược mọi phép tính dẫn tới $L_B$; nếu mục tiêu được tính từ một mạng dùng chung tham số với mạng trực tuyến, gradient sẽ đi qua cả mục tiêu.
 
-Phép dừng gradient là cách viết vào đồ thị tính quy ước của cập nhật bán gradient ở Bài 07 (Định nghĩa 07.35): mục tiêu chứa $w_n$ nhưng được coi là hằng khi lấy đạo hàm (Sutton và Barto, 2018, §9.3).
+Phép dừng gradient là cách viết vào đồ thị tính quy ước của cập nhật bán gradient ở Bài 07 (Định nghĩa 07.14): mục tiêu chứa $w_n$ nhưng được coi là hằng khi lấy đạo hàm (Sutton và Barto, 2018, §9.3).
 
 ::: definition Định nghĩa 08.12 (Phép chọn theo hành động và dừng gradient)
 Cho mini-batch $B$ của Định nghĩa 08.10 và mảng $M\in\mathbb R^{b\times\lvert\mathcal A\rvert}$ có hàng thứ $i$ là $\mathbf q_\theta(O_i)$.
@@ -989,7 +989,7 @@ Xét Q-learning với mạng giá trị hành động $Q_\theta$, học từ cá
 
 Hai nguồn nằm ở hai chỗ khác nhau của bước cập nhật. Nguồn thứ nhất nằm ở dữ liệu đưa vào hàm mất mát: hạ gradient ngẫu nhiên giảm phương sai theo cỡ mini-batch chỉ khi các gradient mẫu gần độc lập. Vấn đề này có cả khi mục tiêu là nhãn cố định, như hồi quy có giám sát trên một chuỗi thời gian. Nguồn thứ hai nằm ở chính nhãn: mục tiêu $y=R+\gamma\max_{a'}Q_\theta(O',a')$ chứa tham số đang cập nhật, nên mỗi bước kéo dự đoán về phía $y$ cũng dời chính $y$.
 
-Tương quan giữa các mẫu không phải một yếu tố của bộ ba bất ổn (Định nghĩa 07.38). Bộ ba bất ổn gồm xấp xỉ hàm, bootstrap và học khác chính sách; nó nói về khả năng phân kỳ của chính quy tắc cập nhật TD, kể cả khi không có nhiễu lấy mẫu. Mệnh đề 07.37 là một phản ví dụ: mỗi bước dùng cùng một mẫu chuyển, nên cập nhật tất định và trùng cập nhật kỳ vọng theo phân phối cập nhật. Không có nhiễu lấy mẫu để bộ nhớ phát lại giảm; một bộ nhớ chỉ chứa mẫu chuyển này cho đúng dãy đó, và tham số vẫn phân kỳ. Ngược lại, tương quan làm tăng phương sai ngay cả trong hồi quy có giám sát, nơi không có bootstrap và không có chính sách nào. Nguồn thứ hai thì gắn với yếu tố bootstrap của bộ ba: mục tiêu di động là cách bootstrap biểu hiện khi mục tiêu và dự đoán dùng chung tham số.
+Tương quan giữa các mẫu không phải một yếu tố của bộ ba bất ổn (Định nghĩa 07.29). Bộ ba bất ổn gồm xấp xỉ hàm, bootstrap và học khác chính sách; nó nói về khả năng phân kỳ của chính quy tắc cập nhật TD, kể cả khi không có nhiễu lấy mẫu. Mệnh đề 07.28 là một phản ví dụ: mỗi bước dùng cùng một mẫu chuyển, nên cập nhật tất định và trùng cập nhật kỳ vọng theo phân phối cập nhật. Không có nhiễu lấy mẫu để bộ nhớ phát lại giảm; một bộ nhớ chỉ chứa mẫu chuyển này cho đúng dãy đó, và tham số vẫn phân kỳ. Ngược lại, tương quan làm tăng phương sai ngay cả trong hồi quy có giám sát, nơi không có bootstrap và không có chính sách nào. Nguồn thứ hai thì gắn với yếu tố bootstrap của bộ ba: mục tiêu di động là cách bootstrap biểu hiện khi mục tiêu và dự đoán dùng chung tham số.
 
 Mỗi cơ chế chỉ tác động lên nguồn của nó. Mạng mục tiêu không đổi cách chọn mẫu, nên không giảm tương quan trong mini-batch. Bộ nhớ phát lại không đổi công thức mục tiêu, nên không làm $y$ đứng yên. Bỏ bộ nhớ phát lại, mỗi bước tối ưu dùng các mẫu vừa thu theo thứ tự thời gian, như Ví dụ 08.9. Bỏ mạng mục tiêu, tức đặt $C=1$, mục tiêu được tính lại bằng $\theta$ mới sau mỗi bước, như Ví dụ 08.5. Cả hai cơ chế đều giữ nguyên ba yếu tố xấp xỉ hàm, bootstrap và dữ liệu khác chính sách: mạng mục tiêu vẫn bootstrap, chỉ bằng một bản sao trễ của mạng, và bộ nhớ phát lại còn thêm một nguồn dữ liệu khác chính sách (Mệnh đề 08.8).
 
@@ -1035,7 +1035,7 @@ Mục tiêu trong DQN dễ bị coi là nhãn cố định như trong học có 
 
 Bộ nhớ phát lại giảm tương quan giữa các mẫu, mạng mục tiêu làm mục tiêu đổi theo từng đợt. Cả hai giữ nguyên cách DQN biểu diễn giá trị, cách tính mục tiêu và nguồn của dữ liệu. Bài 07 đã chỉ ra rằng ba thành phần này, khi cùng có mặt, đủ để một phương pháp học giá trị mất bảo đảm hội tụ. Chúng ta nhắc lại định nghĩa đó và kiểm từng yếu tố trong DQN.
 
-::: definition Định nghĩa 07.38 (Bộ ba bất ổn, nhắc lại từ Bài 07)
+::: definition Định nghĩa 07.29 (Bộ ba bất ổn, nhắc lại từ Bài 07)
 Một phương pháp học giá trị có bộ ba bất ổn (deadly triad) khi có đồng thời:
 
 - **xấp xỉ hàm:** tham số dùng chung, một cập nhật đổi nhiều dự đoán;
@@ -1043,7 +1043,7 @@ Một phương pháp học giá trị có bộ ba bất ổn (deadly triad) khi 
 - **học khác chính sách:** phân phối các mẫu chuyển dùng để cập nhật khác phân phối do chính sách đích sinh ra.
 :::
 
-Phản ví dụ của Mệnh đề 07.37 có đủ ba yếu tố: một tham số cho hai trạng thái, mục tiêu chứa $\hat v(s_2,w)$, và phân phối cập nhật chỉ gồm một chuyển, khác phân phối theo chính sách.
+Phản ví dụ của Mệnh đề 07.28 có đủ ba yếu tố: một tham số cho hai trạng thái, mục tiêu chứa $\hat v(s_2,w)$, và phân phối cập nhật chỉ gồm một chuyển, khác phân phối theo chính sách.
 
 Ba yếu tố có mặt trong DQN như sau.
 
@@ -1056,24 +1056,24 @@ Ba yếu tố có mặt trong DQN như sau.
 ::: remark Nhận xét 08.21 (Phạm vi bảo đảm của DQN)
 **Giả thiết.** Thuật toán 08.13 với mạng giá trị hành động $Q_\theta$ có tham số dùng chung, mục tiêu $y_i$ tính bằng mạng mục tiêu $Q_{\theta^-}$, và mini-batch rút đều từ bộ nhớ phát lại $\mathcal D$ do hành vi $\epsilon_{\mathrm{exp}}$-tham lam ghi.
 
-**Kết luận.** Thuật toán có đủ ba yếu tố của Định nghĩa 07.38, nên không có bảo đảm hội tụ tổng quát: lớp phương pháp có đủ ba yếu tố có ví dụ phân kỳ (Mệnh đề 07.37 cho TD(0) tuyến tính; Sutton và Barto, 2018, §11.2 cho ví dụ của Baird).
+**Kết luận.** Thuật toán có đủ ba yếu tố của Định nghĩa 07.29, nên không có bảo đảm hội tụ tổng quát: lớp phương pháp có đủ ba yếu tố có ví dụ phân kỳ (Mệnh đề 07.28 cho TD(0) tuyến tính; Sutton và Barto, 2018, §11.2 cho ví dụ của Baird).
 
 **Điều kiện áp dụng.** Kết luận nói về bảo đảm cho mọi bài toán, mọi kiến trúc và mọi siêu tham số; nó không nói một lần chạy cụ thể sẽ phân kỳ.
 
-**Phạm vi.** Các bảo đảm đã biết cho học giá trị với xấp xỉ hàm hoặc bỏ một yếu tố (Định lý 07.29 cho TD(0) tuyến tính theo chính sách), hoặc thêm giả thiết mạnh hơn tính biểu diễn được. Riêng $q_*$ thuộc lớp hàm và dữ liệu bao phủ mọi trạng thái thì chưa đủ: trong ví dụ của Baird, hàm giá trị đúng bằng $0$ biểu diễn được với $w=0$, mọi trạng thái được cập nhật đều, vậy mà tham số tăng không chặn (Sutton và Barto, 2018, §11.2). Bài giảng gốc (trang 11) nêu thêm giả thiết độ ổn định của cập nhật. DQN tổng quát không có các giả thiết đó ở dạng kiểm chứng được.
+**Phạm vi.** Các bảo đảm đã biết cho học giá trị với xấp xỉ hàm hoặc bỏ một yếu tố (Định lý 07.19 cho TD(0) tuyến tính theo chính sách), hoặc thêm giả thiết mạnh hơn tính biểu diễn được. Riêng $q_*$ thuộc lớp hàm và dữ liệu bao phủ mọi trạng thái thì chưa đủ: trong ví dụ của Baird, hàm giá trị đúng bằng $0$ biểu diễn được với $w=0$, mọi trạng thái được cập nhật đều, vậy mà tham số tăng không chặn (Sutton và Barto, 2018, §11.2). Bài giảng gốc (trang 11) nêu thêm giả thiết độ ổn định của cập nhật. DQN tổng quát không có các giả thiết đó ở dạng kiểm chứng được.
 :::
 
 Bỏ một yếu tố cho các trường hợp Bài 07 đã biết:
 
 - bỏ xấp xỉ hàm được Q-learning dạng bảng, hội tụ dưới các giả thiết của Bài 06;
-- bỏ học khác chính sách được TD(0) tuyến tính theo chính sách, hội tụ theo Định lý 07.29;
+- bỏ học khác chính sách được TD(0) tuyến tính theo chính sách, hội tụ theo Định lý 07.19;
 - bỏ bootstrap được Monte Carlo, với dữ liệu khác chính sách phải dùng lấy mẫu quan trọng và chịu phương sai lớn.
 
 DQN không bỏ yếu tố nào trong ba.
 
-Một nhầm lẫn thường gặp là đọc "không có bảo đảm hội tụ" thành "DQN phân kỳ". Nhận xét 07.39 của Bài 07 phân biệt hai điều: "có thể phân kỳ" nói về một lớp phương pháp, có ví dụ phân kỳ; nó không dự báo kết quả của một lần chạy. Nhầm lẫn ngược lại là coi bộ nhớ phát lại và mạng mục tiêu là lời giải của bộ ba bất ổn; chúng giảm hai nguồn bất ổn của Nhận xét 08.19, còn ba yếu tố vẫn nguyên.
+Một nhầm lẫn thường gặp là đọc "không có bảo đảm hội tụ" thành "DQN phân kỳ". Nhận xét 07.30 của Bài 07 phân biệt hai điều: "có thể phân kỳ" nói về một lớp phương pháp, có ví dụ phân kỳ; nó không dự báo kết quả của một lần chạy. Nhầm lẫn ngược lại là coi bộ nhớ phát lại và mạng mục tiêu là lời giải của bộ ba bất ổn; chúng giảm hai nguồn bất ổn của Nhận xét 08.19, còn ba yếu tố vẫn nguyên.
 
-**Trong thực hành.** Dấu hiệu của phân kỳ là giá trị dự đoán $Q_\theta$ hoặc chuẩn $\lVert\theta\rVert$ tăng không chặn qua các lần đánh giá; một chính sách kém trong khi giá trị và tham số vẫn bị chặn là hiện tượng khác (Nhận xét 07.39). Trong thí nghiệm, chúng ta theo dõi cả lợi tức đánh giá lẫn độ lớn của giá trị dự đoán trên một tập quan sát cố định, và chạy nhiều hạt giống ngẫu nhiên.
+**Trong thực hành.** Dấu hiệu của phân kỳ là giá trị dự đoán $Q_\theta$ hoặc chuẩn $\lVert\theta\rVert$ tăng không chặn qua các lần đánh giá; một chính sách kém trong khi giá trị và tham số vẫn bị chặn là hiện tượng khác (Nhận xét 07.25). Trong thí nghiệm, chúng ta theo dõi cả lợi tức đánh giá lẫn độ lớn của giá trị dự đoán trên một tập quan sát cố định, và chạy nhiều hạt giống ngẫu nhiên.
 
 **Kiểm tra nhanh.** Bộ nhớ phát lại có bỏ yếu tố học khác chính sách không? Không; mẫu cũ trong $\mathcal D$ do các phiên bản $\theta$ trước sinh ra, nên bộ nhớ còn thêm một nguồn khác chính sách bên cạnh phép thăm dò $\epsilon_{\mathrm{exp}}$-tham lam.
 
@@ -1112,7 +1112,7 @@ Sau chu kỳ, đồng bộ $w^-\leftarrow w_C$; mỗi chu kỳ nhân tham số v
 
 Hình vẽ dữ kiện của Ví dụ 08.24: mũi tên $s_1\to s_2$ là chuyển duy nhất được cập nhật, và hai giá trị $w$, $2w$ cùng phụ thuộc một tham số.
 
-Cơ chế phân kỳ nằm ở chỗ mục tiêu $1{,}8\,w^-$ có độ lớn gấp $1{,}8$ lần $w^-$. Mạng mục tiêu giữ mục tiêu đứng yên trong $C$ bước, nên trong mỗi chu kỳ $w$ hội tụ về $1{,}8\,w^-$ với hệ số $0{,}9$ mỗi bước; nhưng sau đồng bộ, mục tiêu mới là $1{,}8\,w_C$, lại gấp $1{,}8$ lần tham số hiện hành. Bỏ yếu tố khác chính sách, tức cập nhật mọi chuyển theo phân phối dừng của một chính sách, đưa bài toán về trường hợp của Định lý 07.29: TD(0) tuyến tính theo chính sách hội tụ khi các giả thiết của định lý thỏa.
+Cơ chế phân kỳ nằm ở chỗ mục tiêu $1{,}8\,w^-$ có độ lớn gấp $1{,}8$ lần $w^-$. Mạng mục tiêu giữ mục tiêu đứng yên trong $C$ bước, nên trong mỗi chu kỳ $w$ hội tụ về $1{,}8\,w^-$ với hệ số $0{,}9$ mỗi bước; nhưng sau đồng bộ, mục tiêu mới là $1{,}8\,w_C$, lại gấp $1{,}8$ lần tham số hiện hành. Bỏ yếu tố khác chính sách, tức cập nhật các chuyển theo phân phối do chính sách được đánh giá sinh ra, đưa bài toán về trường hợp của Định lý 07.19: TD(0) tuyến tính theo chính sách hội tụ khi các giả thiết của định lý thỏa.
 
 So hệ số mỗi chu kỳ $1{,}521$ với hệ số mỗi bước $1{,}08$ có thể dẫn tới kết luận sai rằng mạng mục tiêu làm bất ổn nặng hơn. Hai hệ số phải được so trên cùng số bước: sau $10$ bước, có mạng mục tiêu nhân $1{,}521$, không có nhân $2{,}159$; tính theo mỗi bước là $1{,}043$ so với $1{,}08$.
 
@@ -1149,7 +1149,7 @@ Bốn lỗi cài đặt sau vi phạm giả thiết ở cột giả thiết củ
 
 ### So sánh Q-learning bảng, tuyến tính và DQN
 
-Đến đây chúng ta có ba phương pháp học $q_*$ từ mẫu chuyển: Q-learning dạng bảng (Thuật toán 06.22), Q-learning bán gradient tuyến tính (Định nghĩa 07.35, Thuật toán 07.36) và DQN (Thuật toán 08.13). Cả ba dùng mục tiêu một bước có phép cực đại và thu dữ liệu bằng hành vi $\epsilon_{\mathrm{exp}}$-tham lam, tức hành vi $\varepsilon$-tham lam của Bài 06–07. Muốn biết DQN đổi những gì so với hai phương pháp trước, và vì sao các thay đổi đó không đem theo định lý hội tụ của dạng bảng, chúng ta đặt ba phương pháp cạnh nhau trên cùng các tiêu chí.
+Đến đây chúng ta có ba phương pháp học $q_*$ từ mẫu chuyển: Q-learning dạng bảng (Thuật toán 06.22), Q-learning bán gradient tuyến tính (Định nghĩa 07.26, Thuật toán 07.27) và DQN (Thuật toán 08.13). Cả ba dùng mục tiêu một bước có phép cực đại và thu dữ liệu bằng hành vi $\epsilon_{\mathrm{exp}}$-tham lam, tức hành vi $\varepsilon$-tham lam của Bài 06–07. Muốn biết DQN đổi những gì so với hai phương pháp trước, và vì sao các thay đổi đó không đem theo định lý hội tụ của dạng bảng, chúng ta đặt ba phương pháp cạnh nhau trên cùng các tiêu chí.
 
 Với mẫu chuyển $(O,A,R,O',Z)$, cả ba phương pháp dùng mục tiêu
 
@@ -1162,7 +1162,7 @@ trong đó $\hat Q$ lần lượt là bảng $Q$ trước cập nhật, hàm tuy
 | Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Điều kiện dừng |
 |---|---|---|---|
 | Q-learning dạng bảng (Thuật toán 06.22) | $Q(S,A)\leftarrow Q(S,A)+\alpha_n(S,A)\bigl(y-Q(S,A)\bigr)$; chỉ ô $(S,A)$ đổi | mẫu chuyển vừa thu, dùng cho đúng một cập nhật | sau số cập nhật định trước |
-| Q-learning bán gradient tuyến tính (Thuật toán 07.36) | $w\leftarrow w+\alpha_n\bigl(y-x(S,A)^\top w\bigr)\,x(S,A)$; đổi các thành phần của $w$ ứng với thành phần khác $0$ của $x(S,A)$ | mẫu chuyển vừa thu, dùng cho đúng một cập nhật | sau số lượt định trước |
+| Q-learning bán gradient tuyến tính (Thuật toán 07.27) | $w\leftarrow w+\alpha_n\bigl(y-x(S,A)^\top w\bigr)\,x(S,A)$; đổi các thành phần của $w$ ứng với thành phần khác $0$ của $x(S,A)$ | mẫu chuyển vừa thu, dùng cho đúng một cập nhật | sau số lượt định trước |
 | DQN (Thuật toán 08.13) | $\theta\leftarrow\operatorname{Update}(\theta,\nabla_\theta L_B)$, $L_B=\tfrac1b\sum_i(y_i-q_i)^2$ với $y_i$ trong $\operatorname{sg}$; $\theta^-\leftarrow\theta$ khi $k_{\mathrm{opt}}\bmod C=0$ | khi $\lvert\mathcal D\rvert\ge N_{\mathrm{start}}$, mỗi $F$ bước môi trường rút đều $b$ mẫu từ $\mathcal D$, nơi giữ tối đa $N$ mẫu gần nhất | sau $T$ bước môi trường (Thuật toán 08.13); trong thực hành có thể dừng sớm khi lợi tức đánh giá đạt ngưỡng chọn trước |
 
 Trước hết, ba phương pháp khác nhau ở phạm vi của một cập nhật. Với bảng, một mẫu chỉ đổi ô của chính nó. Với hàm tuyến tính, một mẫu đổi $w$ dùng chung, nên đổi giá trị của mọi cặp có đặc trưng chung với $(S,A)$. Với DQN, gradient đi qua mọi tầng của mạng, nên một mini-batch nói chung đổi giá trị tại mọi quan sát.
@@ -1176,12 +1176,12 @@ Cả ba điều kiện dừng đều là ngân sách hoặc số đo hữu hạn
 | Phương pháp | Giả thiết không được bỏ | Kết luận |
 |---|---|---|
 | Q-learning dạng bảng (Định lý 06.24) | MDP hữu hạn với động lực dừng, phần thưởng bị chặn, $0\le\gamma<1$, $Q_0$ hữu hạn, mẫu sinh từ chính MDP; số cập nhật không giới hạn; mọi cặp được cập nhật vô hạn lần, hầu chắc chắn; bước học thỏa điều kiện Robbins–Monro theo cặp (Định nghĩa 06.17) | $Q_t(s,a)\to q_*(s,a)$ hầu chắc chắn với mọi cặp; không cho tốc độ |
-| Q-learning bán gradient tuyến tính (Định nghĩa 07.38, Mệnh đề 07.37) | có đồng thời xấp xỉ hàm, bootstrap và học khác chính sách | không có bảo đảm hội tụ chung; có thể phân kỳ |
+| Q-learning bán gradient tuyến tính (Định nghĩa 07.29, Mệnh đề 07.28) | có đồng thời xấp xỉ hàm, bootstrap và học khác chính sách | không có bảo đảm hội tụ chung; có thể phân kỳ |
 | DQN (Nhận xét 08.21) | có cả ba yếu tố trên; bộ nhớ phát lại và mạng mục tiêu giảm hai nguồn bất ổn nhưng không bỏ yếu tố nào | không có bảo đảm hội tụ tổng quát; tác dụng của từng cơ chế được đánh giá bằng thí nghiệm qua nhiều lần chạy |
 
 Trong bảng thứ hai, giả thiết ở hàng đầu và ở hai hàng sau có vai trò khác nhau. Ở hàng đầu, đó là các điều kiện để định lý áp dụng, và mỗi điều kiện có vai trò riêng. Bỏ điều kiện mọi cặp được cập nhật vô hạn lần: một cặp không bao giờ được thử giữ mãi giá trị khởi tạo. Bỏ điều kiện $\sum_n\alpha_n^2<\infty$, chẳng hạn dùng bước học hằng: khi phần thưởng hoặc chuyển trạng thái ngẫu nhiên, mỗi cập nhật vẫn kéo ô theo nhiễu của mẫu mới nhất, nên ô không hội tụ hầu chắc chắn (Sutton và Barto, 2018, §2.5). Bỏ biểu diễn bảng thì được Q-learning bán gradient tuyến tính, không còn bảo đảm hội tụ chung.
 
-Ở hai hàng sau, đó là điều kiện làm mất bảo đảm. Kết luận "không có bảo đảm hội tụ chung" yếu hơn khẳng định thuật toán phân kỳ, và bằng chứng cho nó là một phản ví dụ. Ví dụ 08.24, trường hợp riêng của Mệnh đề 07.37 với $\gamma=0{,}9$, $\alpha=0{,}1$, là một phản ví dụ như vậy: với $w_0\ne0$, không có mạng mục tiêu $w$ nhân $1{,}08$ mỗi bước; với $C=10$, hệ số tương đương là $1{,}043$ mỗi bước, và $\lvert w\rvert$ vẫn không bị chặn. Khi mỗi trạng thái chỉ có một hành động, phép cực đại trong mục tiêu chỉ chọn hành động duy nhất, nên Q-learning bán gradient trên dữ liệu chỉ gồm chuyển $s_1\to s_2$ cho đúng dãy này.
+Ở hai hàng sau, đó là điều kiện làm mất bảo đảm. Kết luận "không có bảo đảm hội tụ chung" yếu hơn khẳng định thuật toán phân kỳ, và bằng chứng cho nó là một phản ví dụ. Ví dụ 08.24, trường hợp riêng của Mệnh đề 07.28 với $\gamma=0{,}9$, $\alpha=0{,}1$, là một phản ví dụ như vậy: với $w_0\ne0$, không có mạng mục tiêu $w$ nhân $1{,}08$ mỗi bước; với $C=10$, hệ số tương đương là $1{,}043$ mỗi bước, và $\lvert w\rvert$ vẫn không bị chặn. Khi mỗi trạng thái chỉ có một hành động, phép cực đại trong mục tiêu chỉ chọn hành động duy nhất, nên Q-learning bán gradient trên dữ liệu chỉ gồm chuyển $s_1\to s_2$ cho đúng dãy này.
 
 **Trong thực hành.** Hai trường hợp riêng nối ba hàng của bảng thứ nhất và cho một phép kiểm cài đặt. Với đặc trưng chỉ thị (one-hot), $x(s,a)$ là vector đơn vị của cặp $(s,a)$, nên $x(s,a)^\top w$ là một thành phần của $w$ và cập nhật tuyến tính trùng cập nhật bảng với cùng bước học. Với $N=b=F=C=1$ (khi đó $N_{\mathrm{start}}=1$), bộ tối ưu SGD có tốc độ học $\eta$ và mạng tuyến tính $Q_\theta(o,a)=x(o,a)^\top\theta$, mỗi bước tối ưu của DQN dùng đúng mẫu vừa thu, $\theta^-$ bằng $\theta$ hiện tại, và $\nabla_\theta(y-q)^2=-2(y-q)\,x(O,A)$ khi $y$ trong $\operatorname{sg}$; vậy quy tắc cập nhật của DQN trùng Q-learning bán gradient với bước hằng $\alpha=2\eta$. Ghép hai trường hợp, một bản cài đặt DQN với cấu hình đó và đặc trưng chỉ thị trên một MDP nhỏ phải cho đúng dãy bảng của Q-learning dạng bảng với $\alpha=2\eta$, nên có thể so từng cập nhật với phép tính tay.
 
@@ -1600,7 +1600,7 @@ Với $b=2$, $\partial L_B/\partial q_i=\tfrac2b(q_i-y_i)=q_i-y_i$, nên $\parti
 - Hausknecht, M. và Stone, P. (2015). Deep Recurrent Q-Learning for Partially Observable MDPs. *AAAI Fall Symposium*: mạng hồi quy khi quan sát không đủ Markov.
 - Lillicrap, T. P. và cộng sự (2016). Continuous control with deep reinforcement learning. *ICLR*: cập nhật mềm của mạng mục tiêu.
 - Farama Foundation. Tài liệu môi trường `CartPole-v1` của thư viện Gymnasium: phần thưởng, điều kiện kết thúc, giới hạn $500$ bước (Bài tập 08.4).
-- Ghi chú bài giảng Bài 06: Định nghĩa 06.5, 06.17, 06.20, 06.21, Thuật toán 06.22, Nhận xét 06.23, 06.26, Định lý 06.24. Ghi chú bài giảng Bài 07: Định nghĩa 07.1, 07.21, 07.35, 07.38, Mệnh đề 07.2, 07.37, Định lý 07.29, Thuật toán 07.36, Nhận xét 07.39, Ví dụ 07.1.
+- Ghi chú bài giảng Bài 06: Định nghĩa 06.5, 06.17, 06.20, 06.21, Thuật toán 06.22, Nhận xét 06.23, 06.26, Định lý 06.24. Ghi chú bài giảng Bài 07: Định nghĩa 07.3, 07.14, 07.21, 07.26, 07.29, Mệnh đề 07.5, 07.28, Định lý 07.19, Thuật toán 07.27, Nhận xét 07.25, 07.30.
 - Notebook thực hành Bài 04 (`thuc-hanh-cartpole-quy-hoach-dong.ipynb`, phần 2): mô tả CartPole-v1 dùng ở Bài tập 08.4. Notebook Lunar Lander của Bài 05 (phần 4–5): số liệu của Ví dụ 08.1.
 - Notebook thực hành Bài 08 (`thuc-hanh-dqn-cartpole-lunarlander-flappybird.ipynb`, mục 3, 7, 10 và 11): số liệu DQN trên CartPole-v1 của Tình huống 08.1, từ bảng tổng hợp nhiều hạt giống đã nhúng và một lần chạy một hạt giống.
 - Giáo trình *Học máy thống kê*: giọng kể, thuật ngữ và tương ứng ký hiệu ($q_*$ là $Q^*$).
