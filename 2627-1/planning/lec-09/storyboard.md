@@ -1,696 +1,1616 @@
-# Storyboard Bài 09
+# Storyboard Bài 09: DQN kép và gradient chính sách
 
-## Đợt sửa 2026-10-28: bản đồ bảy mạch
+- **Deck:** `2627-1/lecture-09-double-dqn-va-gradient-chinh-sach.html` (dựng lại toàn bộ theo NT-RL-14; tên tệp giữ theo chốt dàn ý mục 8; `data-slide-id` cũ bỏ theo NT-RL-15(g)). Storyboard này thay storyboard 2026-10-28 (bảy mạch, 62 trang); bản cũ còn trong lịch sử git.
+- **Nguồn nội dung duy nhất:** ghi chú `materials/lec-09/lecture-note.md` (commit `5b56f2c`) (NT3, P1). Số liệu: bảng mục 3 của dàn ý (kiểm độc lập ở `scratchpad/lec09/g1c/kiem-so.md`), số mới của ghi chú (`scratchpad/lec09/so-moi.md`). Số mới của storyboard (không có trong ghi chú) ghi ở mục 8, chờ vai độ chính xác kiểm. Bài tập: 09.1–09.11 ở "Bài tập củng cố" của ghi chú; 09.12–09.16 ở `exercises.md` (số hiệu theo chốt của điều phối viên 2026-12-31: 09.12 = Sutton và Barto 6.13, 09.13 = 13.3, 09.14 = 13.2, 09.15 = 13.1 hành lang ngắn, 09.16 = 13.5). Trang chiếu nêu đề 09.12 (`L09-2-20`), 09.13 (`L09-3-15`), 09.16 (`L09-4-11`) và bài tổng hợp 09.10 có lời giải trên mặt trang (`L09-4-12`, `L09-4-13`).
+- **Quy tắc:** NT1–NT34, P1–P11, NT-RL-7–20, TB1–TB33 của `NGUYEN-TAC-HOC-PHAN.md`; `CLAUDE.md` của học phần, mục "Deck structure and content"; yêu cầu chung của tác giả 2026-12-26/27 (bìa không luận điểm, khóa mạch là kiến thức thu được, khung khái niệm NT-RL-19, câu đủ nghĩa NT-RL-20, không mã nội bộ, không huy hiệu số, mọi tên được giải thích ở lần dùng đầu trên mặt trang, nói rõ "trường hợp riêng"). Chữ mặt trang và ghi chú diễn giả viết theo `no-ai-slop`, chế độ Edit.
+- **Dàn ý:** `planning/lec-09/outline.md` (G1, commit `63219c5`), với các chốt của điều phối viên (dàn ý mục 8) và các chốt sau rà ghi chú (`scratchpad/lec09/ra/tong-hop-v1.md`). Chỗ lệch dàn ý ở mục 7, bảng mã ở mục 7.1.
+- **Phiên bản:** v3, 2026-12-31, sau vòng chấm 2 (báo cáo độ chính xác `scratchpad/lec09/ra-sb/do-chinh-xac-v2.md`, sáu báo cáo `nhan-xet-claude-storyboard-*-2026-12-31-vong2.md`, phân loại `scratchpad/lec09/xu-ly-sb-v2.md`); v2 sau vòng chấm 1 (cổng NT `scratchpad/lec09/ra-sb/cong-nt-v1.md`, sáu báo cáo `…-vong1.md`, phân loại `scratchpad/lec09/xu-ly-sb-v1.md`). Thay đổi so với v1 ở mục "Thay đổi sau vòng 1", so với v2 ở mục cuối "Thay đổi sau vòng 2".
+- **Số đếm:** cách đếm của `deck_lint.py` (âm tiết ngoài KaTeX, cộng 1 mỗi công thức nội dòng, cộng mọi âm tiết của nhãn hình dài hơn 5 âm tiết; tiêu đề, công thức hiển thị, chữ trong `<pre>`, số trong ô bảng, ghi chú diễn giả không tính). Số "đo" ở từng mục trang lấy từ `scratchpad/lec09/sb/dem_mat_do_l09.py` (bản của `lec08/ra-sb/dem_mat_do_l08.py` cho mã `L09-…`), tính cả nhãn của hình. Deck dùng bản `-slide.svg` đã vẽ lại trong `img/lec-09/` (nhãn đều ≤ 5 âm tiết) và `j-policies-line.svg`; hai hình của mục "Hình cần vẽ (v2)", `double-q-cross-slide.svg` và `reinforce-loop-slide.svg`, đã có tệp, không nhãn dài; v3 không cần hình mới. Người viết deck đo lại bằng `deck_lint.py` (bài học Bài 05–06: ước lượng bằng mắt thấp hơn 40–55 %). Trần theo NT-RL-20: trang chữ và trang có hình trần 40 (nhắm 30, trang có hình nhắm 20–30); trang "Tính đúng: …", "Ý tưởng chứng minh: …" không hình trần 50; trang mục tiêu, nội dung, "So sánh …", tổng kết, tài liệu và trang "Bài tập: …" không lời giải trần 80; trung vị deck ≤ 34 (chốt C9, chặt hơn mức 35 của NT-RL-20).
+- **Quy ước viết mục "Mặt trang":** chuỗi trong ngoặc kép lên mặt trang đúng chữ; ngoặc kép bên trong chuỗi viết “…”. Dòng đầu mỗi trang nội dung là câu nối ≤ 12 chữ (kết quả thừa hưởng, nhu cầu mới), tính vào mật độ. `hộp:` một hộp nhấn; `hiển thị:` công thức hiển thị; `chú giải:` dòng `.formula-legend`; `bảng:` một bảng; `hình:` một tệp SVG trong `img/lec-09/` (hay thư mục ghi rõ) với độ rộng đặt trên trang; `listing:` khối `pre.algo-listing` (thụt một TAB mỗi mức); "(hiện dần k)" là `fragment` với `data-fragment-index="k"`.
+- **Số hiệu khối:** theo ghi chú (Định nghĩa 09.1 … Nhận xét 09.25; Ví dụ 09.1 … 09.14; Tình huống 09.1, 09.2). "(Định nghĩa 09.k)" hay "(Mệnh đề 09.k)" tối đa một lần mỗi trang. Số của bài trước chỉ ở dòng "Nhắc lại:", câu "trường hợp riêng" và ghi chú diễn giả.
+- **Ví dụ trong một mạch:** NT-RL-14 bước 5–6 đòi mỗi thuật toán một cập nhật tính tay trước listing và một lượt chạy tay sau listing, và NT-RL-19 đòi ví dụ cho mỗi khái niệm; hai quy định này của học phần thắng câu "mỗi mạch đúng một ví dụ" của NT23. Mỗi trang ví dụ vẫn theo NT23: một phép tính mỗi dòng hay mỗi hàng, mọi đại lượng trung gian có trên trang.
+- **Nhãn và ô bảng:** "Phi ví dụ:" dùng như trên mặt trang deck 08 (chốt C2); "Câu hỏi:" cho cả hai trang vấn đề trung tâm (C3). Ở trang bảng ("So sánh …", `L09-5-01`, `L09-5-02`), câu đủ nghĩa của NT-RL-20 thắng `CELL6` (ô ≤ 6 âm tiết), trần ký hiệu nội dòng TB11 không áp cho ô bảng, trần chữ 80 (C6).
+- **Bước tiến:** mỗi trang nội dung có trường "Bước tiến:" một dòng, nói trang đưa câu hỏi của mạch (mục 2) tiến thêm điều gì (NT29).
 
-Căn cứ: kế hoạch sửa của điều phối viên ngày 2026-10-28 (D1–D7) và ba báo cáo rà soát chỉ đọc (cấu trúc–mạch, sinh viên–mật độ–trực quan, RL–toán), xem `review-log.md`, mục "Đợt sửa 2026-10-28". Bản đồ này thay bản đồ sáu mạch cũ ở cuối tệp.
+## 1. Câu hỏi, bìa, mục tiêu, khung chung
 
-**Vấn đề trung tâm.** Ước lượng không chệch từ mẫu hai đại lượng dùng để cập nhật: giá trị của hành động được chọn trong mục tiêu bootstrap, và gradient của $J(\theta)=\mathbb E_{\pi_\theta}[G_0]$ theo tham số chính sách. Khung lý thuyết chung (đối tượng, giả thiết, chuỗi định nghĩa → kết quả → phương pháp, giới hạn) ghi trong `outline.md`, mục "Khung lý thuyết chung".
+### 1.1 Câu hỏi trung tâm
 
-| mạch | loại | chức năng | đầu vào | đầu ra | đóng góp cho vấn đề trung tâm | trang tiêu đề mạch | thời lượng |
-|---|---|---|---|---|---|---|---:|
-| 1. Mở đầu | mở bài | Nêu ký hiệu, nhắc lại mục tiêu DQN, chính sách, lợi tức, Jensen; mục tiêu, nội dung, vấn đề trung tâm | Bài 03: $\pi$, $G_t$, $q_\pi$; Bài 08: $y_i$, $\operatorname{sg}$, $\theta^-$, $Z$, $U$ | Hai đại lượng cần ước lượng không chệch; câu trả lời có điều kiện của mạch 2–6 | Phát biểu bài toán | không có (bìa là trang tiêu đề của mạch mở đầu) | 8 |
-| 2. Độ chệch của phép cực đại | khái niệm, kết quả | Chỉ ra phép cực đại trong mục tiêu DQN vừa chọn vừa đánh giá; ví dụ hai hành động nhiễu $\pm1$; bất đẳng thức kỳ vọng | Mục tiêu DQN (`L09-01c`); Jensen (`L09-01d`) | $\mathbb E[\max_a\widehat Q_a]\ge\max_a\mathbb E[\widehat Q_a]$; nguyên nhân là cùng ước lượng chọn và đánh giá | Giá trị trong mục tiêu bootstrap chệch lên | `L09-M2T`, `id="mach-2"` | 15 |
-| 3. Tách chọn và đánh giá | thuật toán | Ví dụ hai bản ước lượng độc lập; mục tiêu và thuật toán Double DQN; phạm vi; Double Q-learning; so sánh | Nguyên nhân độ chệch (mạch 2) | Hai thuật toán, bảng so sánh, phạm vi; giới hạn chung: chính sách tham lam theo $Q$ tất định, cần $\max$ trên $\mathcal A$ hữu hạn | Chọn và đánh giá độc lập thì không chệch lên; Double DQN chỉ giảm | `L09-M3T`, `id="mach-3"` | 30 |
-| 4. Chính sách tham số hóa | khái niệm | Lưới gộp trạng thái của nguồn; hành động liên tục; phân phối phân loại, softmax, Gaussian | Giới hạn của chính sách tham lam theo $Q$ (mạch 3) | $\pi_\theta(\cdot\mid s)$ rời rạc hoặc liên tục, chuẩn hóa | Khi nào cần học trực tiếp $\pi_\theta$ | `L09-M4T`, `id="mach-4"` | 15 |
-| 5. Hàm mục tiêu và hàm điểm | khái niệm | $J(\theta)$, bước tăng gradient, sai phân hữu hạn (vấn đề), hàm điểm softmax và Gaussian | $\pi_\theta$ (mạch 4) | $\psi_\theta$ cho hai họ; $\mathbb E_{A\sim\pi}[\psi]=0$ | $\nabla\pi=\pi\psi$ khi $\pi>0$, khả vi | `L09-M5T`, `id="mach-5"` | 22 |
-| 6. Gradient chính sách và REINFORCE | kết quả, thuật toán | Tỉ số xác suất, xác suất quỹ đạo, lợi tức từ thời điểm $t$, định lý gradient chính sách, REINFORCE | $\psi_\theta$ (mạch 5) | $\nabla J=\mathbb E[\sum_t\gamma^tG_t\psi_t]$; một cập nhật REINFORCE kiểm được | Gradient ước lượng không chệch từ lượt dưới giả thiết nêu rõ | `L09-M6T`, `id="mach-6"` | 20 |
-| 7. Tổng kết và chuyển tiếp | kết bài | Bảng kết quả–giả thiết, bảng phương pháp, bài tổng hợp, trả lời vấn đề trung tâm, câu hỏi tự kiểm tra, bài tập về nhà và tài liệu đọc | Kết quả mạch 2–6 | Câu trả lời có điều kiện; nối Bài 10 | Tổng hợp; không thêm khái niệm mới | `L09-M7T`, `id="mach-7"` | 10 |
+"Làm thế nào để học khi phép cực đại trên giá trị ước lượng làm mục tiêu chệch lên và làm chính sách đổi hành động đột ngột?" (đoạn mở của ghi chú; dàn ý 1.1). Hộp "Câu hỏi:" ở `L09-1-13`, sau hai hiện tượng mở bài, hai ứng dụng và trang hai bài toán (TB33: trang "Vấn đề trung tâm" đứng sau hiện tượng mở bài, như deck 04–08); nhắc lại ở `L09-5-03` cùng các câu trả lời có điều kiện. Câu trả lời từng mạch chỉ ở ghi chú diễn giả của `L09-1-13` (NT11).
 
-Tổng: $8+15+30+15+22+20+10=120$ phút trên lớp; 30 phút chữa bài ngoài 120 phút. Mã trang tiêu đề mạch dạng `L09-MNT` theo tiền lệ `L08-MNT`, vì mã trang của bài không có tiền tố mạch bằng chữ cái.
+### 1.2 Bìa (NT-RL-8, sửa 2026-12-26)
 
-### Danh sách trang theo mạch (mục tiêu của đợt sửa)
+Bìa không có dòng luận điểm: `h3` "Học tăng cường và lập kế hoạch · Bài 09", `h1` "DQN kép và gradient chính sách: tách chọn khỏi đánh giá, học trực tiếp chính sách" (dàn ý A01; VP-RL-11), tên trường, năm học (khuôn bìa deck 05–08). Ý trung tâm ở trang "Vấn đề trung tâm" và ở ghi chú diễn giả của bìa.
 
-Cột "C0": vị trí `h.v` (đánh số từ 1) sau bước C0, khi chỉ di chuyển trang. "chưa có" là trang sẽ thêm ở bước của mạch tương ứng. Cột "bước": vị trí sau bước mạch 1.
+### 1.3 Mục tiêu học tập (NT-RL-13, NT34)
 
-| mạch | mã | tiêu đề dự kiến | quyết định | lý do | C0 | bước mạch 1 |
-|---|---|---|---|---|---|---|
-| 1 | `L09-01` | Double DQN và gradient chính sách (bìa) | sửa | Câu luận đề một câu thay phụ đề "…, rồi …"; thêm đơn vị, năm học | 1.1 | 1.1 (S1) |
-| 1 | `L09-01b` | Tiên quyết và quy ước (Ký hiệu) | thêm | Dòng "Ký hiệu:" và bảng: MDP quan sát đầy đủ, $\mathcal A$, $m$, $R_{t+1}$, $T$, $\rho_0$, $P$, $Z$, $U$, mẫu chuyển của mini-batch | chưa có | 1.2 (S2) |
-| 1 | `L09-01c` | Tiên quyết và quy ước (Nhắc lại Bài 08) | thêm | "Nhắc lại:" mục tiêu DQN dạng mặt nạ, $L_B$ với $\operatorname{sg}$, đồng bộ $\theta^-$, cắt ngắn vẫn bootstrap | chưa có | 1.3 (S3) |
-| 1 | `L09-01d` | Tiên quyết và quy ước (Nhắc lại Bài 03, Jensen) | thêm | "Nhắc lại:" chính sách, $\mathbb E_\pi$, $G_t$, $q_\pi$, bất đẳng thức Jensen | chưa có | 1.4 (S3) |
-| 1 | `L09-02` | Mục tiêu học tập | sửa | Năm mục ứng mạch 2–6 thay bốn thẻ | 1.2 | 1.5 (S4) |
-| 1 | `L09-02b` | Nội dung | thêm | Bảy mục khớp tên trang tiêu đề mạch và `#/N`; dòng đọc trước | chưa có | 1.6 (S5) |
-| 1 | `L09-02c` | Vấn đề trung tâm | thêm | Hộp bài toán và năm câu trả lời có điều kiện | chưa có | 1.7 (S6) |
-| 2 | `L09-M2T` | 2. Độ chệch của phép cực đại | thêm | Trang tiêu đề mạch, điểm vào mạch 2 | chưa có | chưa có |
-| 2 | `L09-03` | Phép cực đại trong mục tiêu DQN | sửa | Trang vấn đề "Nhu cầu:"; ví dụ dẫn nhập CartPole ($108{,}5>100$) với hình trục số; quy ước $O=S$ đã sang `L09-01b` | 2.1 | 2.2 (S8) |
-| 2 | `L09-04` | Độ chệch của phép cực đại (trực quan) | sửa | Hình hai hành động nhiễu chuyển xuống `L09-05`; đọc $q_a$ và $\widehat Q_a$ thành lời | 2.2 | 2.2 |
-| 2 | `L09-05` | Ví dụ: hai hành động có nhiễu ±1 | sửa | Tiêu đề dạng "Ví dụ: …"; đặt hình; "Diễn giải:" | 2.3 | 2.3 |
-| 2 | `L09-06` | Độ chệch của phép cực đại không âm | sửa | "Mệnh đề." với giả thiết khả tích; "Chứng minh." một dòng; dòng nối nguyên nhân | 2.4 | 2.4 |
-| 3 | `L09-M3T` | 3. Tách chọn và đánh giá | thêm | Trang tiêu đề mạch, điểm vào mạch 3 | chưa có | chưa có |
-| 3 | `L09-06b` | Ví dụ: hai bản ước lượng độc lập | thêm | Bước trực giác–ví dụ còn thiếu cho việc tách (nguồn tr. 14) | chưa có | 3.2 (S13) |
-| 3 | `L09-07` | Mục tiêu Double DQN | sửa | Dòng giới hạn của DQN; dạng mặt nạ như Bài 08 | 3.1 | 3.1 |
-| 3 | `L09-08` | Ví dụ: một mẫu chuyển, hai mục tiêu | sửa | Đặt hình có số; "Diễn giải:"; giữ bộ số đã kiểm bằng `assert` ở bài thực hành Bài 08 | 3.2 | 3.2 |
-| 3 | `L09-09` | Thuật toán. Double DQN | sửa, chuyển lên trước `X01` | Bước hình thức của thuật toán đứng trước bài tập | 3.3 | 3.3 |
-| 3 | `X01` | Bài tập: tách chọn và đánh giá | sửa | "Câu hỏi:", "Lời giải:", dữ kiện nêu lại | 3.4 | 3.4 |
-| 3 | `L09-10` | Phạm vi của Double DQN | sửa | Bỏ câu chung, giữ hai luận điểm có điều kiện | 3.5 | 3.5 |
-| 3 | `L09-11` | Double Q-learning dạng bảng | sửa | Dòng giới hạn dẫn tới hai bảng | 3.6 | 3.6 |
-| 3 | `L09-13` | Ví dụ: một cập nhật Double Q-learning | sửa, chuyển lên trước `L09-12` | Ví dụ tính tay trước công thức; dùng lại số của `L09-08` | 3.7 | 3.7 |
-| 3 | `L09-12` | Quy trình Double Q-learning | sửa | Thuật toán đủ đầu vào, khởi tạo, hành vi, dừng | 3.8 | 3.8 |
-| 3 | `L09-14` | So sánh Double Q-learning và Double DQN | sửa | Thêm tiêu chí quan hệ giữa hai ước lượng | 3.9 | 3.9 |
-| 3 | `L09-15` | Bài tập: Double DQN và Double Q-learning | sửa | "Lời giải" thay "Đáp án" | 3.10 | 3.10 |
-| 4 | `L09-M4T` | 4. Chính sách tham số hóa | thêm | Trang tiêu đề mạch, điểm vào mạch 4 | chưa có | chưa có |
-| 4 | `L09-16` | Giới hạn của chính sách tham lam theo $Q$ | tách, sửa | Lưới gộp trạng thái theo nguồn tr. 23–25; hai mệnh đề có điều kiện; hết tràn | 4.1 | 4.1 |
-| 4 | `L09-16b` | Ví dụ: lưới gộp trạng thái, chính sách ngẫu nhiên | thêm | Tách từ `L09-16`; $h_2=h_4=4$ | chưa có | 4.3 (S26) |
-| 4 | `L09-17`, `L09-18`, `L09-19` | Phân phối hành động có tham số; Ví dụ: phân phối hành động; Chính sách softmax và chính sách Gaussian | sửa | Số liệu nguồn tr. 27–28; hết tràn `L09-19` | 4.2–4.4 | 4.4–4.6 |
-| 5 | `L09-M5T` | 5. Hàm mục tiêu và hàm điểm | thêm | Trang tiêu đề mạch, điểm vào mạch 5 | chưa có | chưa có |
-| 5 | `L09-20`, `L09-21` | Hàm mục tiêu của một chính sách; bước tăng gradient | sửa | Vấn đề và ví dụ trước định nghĩa; $\tau$, $p_\theta$ định nghĩa trước khi dùng | 5.1–5.2 | 5.1–5.2 |
-| 5 | `L09-30A` | Ước lượng gradient bằng sai phân hữu hạn | sửa, chuyển về | Trang vấn đề của hàm điểm theo nguồn tr. 33 | 5.3 | 5.3 |
-| 5 | `L09-23`–`L09-27`, `X02` | Hàm điểm; softmax; ví dụ; Gaussian; ví dụ; bài tập | sửa; `X02` chuyển xuống sau `L09-27` | Bài tập không dùng công thức chưa dạy | 5.4–5.9 | 5.4–5.9 |
-| 5 | `L09-25b` | Kỳ vọng của hàm điểm | thêm (bước mạch 5) | Mệnh đề $\mathbb E_{A\sim\pi_\theta}[\psi_\theta]=0$ có giả thiết, sau ví dụ softmax | chưa có | 5.8 (S37) |
-| 6 | `L09-M6T` | 6. Gradient chính sách và REINFORCE | thêm | Trang tiêu đề mạch, điểm vào mạch 6 | chưa có | chưa có |
-| 6 | `L09-28`, `L09-22`, `L09-28A`, `L09-29` | Gradient của $J$ theo tỉ số xác suất; giả thiết; xác suất quỹ đạo; lợi tức từ thời điểm $t$ | sửa; `L09-22` chuyển về cạnh `L09-28` | Giả thiết đặt cạnh chỗ dùng | 6.1–6.4 | 6.1–6.4 |
-| 6 | `L09-29b` | Ví dụ: lượt hai bước | thêm | Ví dụ cho bước bỏ phần thưởng quá khứ | chưa có | chưa có |
-| 6 | `X03b` | Bài tập: cập nhật REINFORCE (lời giải) | thêm (bước mạch 6) | Lời giải từng bước trên trang sau vì câu hỏi có thẻ dữ kiện | chưa có | 6.11 (S51) |
-| 6 | `L09-30` | Định lý gradient chính sách | sửa, chuyển lên trước REINFORCE | Kết quả chính của nguồn tr. 39 | 6.5 | 6.5 |
-| 6 | `L09-32`, `L09-31`, `X03` | Ví dụ: một cập nhật REINFORCE; Thuật toán. REINFORCE; bài tập | sửa; `L09-32` trước `L09-31` | Ví dụ tính tay trước thuật toán | 6.6–6.8 | 6.6–6.8 |
-| 7 | `L09-M7T`, `L09-K1`–`L09-K7` | Tổng kết và chuyển tiếp | thêm | Bảng kết quả, bảng phương pháp, bài tổng hợp, trả lời vấn đề trung tâm, câu hỏi tự kiểm tra, bài tập về nhà, dòng nối Bài 10 | chưa có | chưa có |
-| 7 | `L09-33` | (nội dung vào `L09-K1`) | bỏ (đã bỏ ở bước mạch 7) | Tổng kết dạng thẻ "hợp đồng", vượt trần 80 | 7.1 (tạm) | 7.1 (tạm) |
-| 7 | `L09-K1b`, `L09-K2b` | Kết quả và giả thiết của bài (tiếp); So sánh bốn phương pháp (tiếp) | thêm (bước mạch 7) | Tách bảng như `L08-34`/`L08-34b`, `L08-K1`/`L08-K1b` để giữ trần 80 và đáy dưới 702 px | chưa có | 7.3, 7.5 (S54, S56) |
+Trang `L09-1-03`: "Sau bài này, sinh viên có thể:" rồi năm dòng (NT-RL-13: 3–5 dòng; mỗi dòng một năng lực định tính, động từ đầu, ≤ 12 âm tiết, không phép tính hay con số; trang đo 64, trần 80 của trang mục tiêu). Ghi chú giữ bảy mục tiêu; dòng 1 gộp mục tiêu 1–2 của ghi chú, dòng 2 là mục tiêu 3 (phần phạm vi bảo đảm của DQN kép trong mục tiêu 7 phục vụ ở `L09-2-14`, `L09-2-18`), dòng 3 là mục tiêu 4, dòng 4 là mục tiêu 5, dòng 5 gộp mục tiêu 6 và phần REINFORCE của mục tiêu 7 (mục 7, lệch 1). Tính âm tiết: "DQN" 3, "Q-learning" 3, "softmax" 2, "gradient" 3, "REINFORCE" 3.
 
-### Lệch khỏi trật tự nguồn (đợt sửa 2026-10-28)
+| # | Dòng trên trang | Âm tiết | Trang phục vụ | Bài tập của ghi chú | Bài tập của exercises.md |
+|---|---|---:|---|---|---|
+| 1 | Giải thích vì sao phép cực đại trên ước lượng chệch lên. | 12 | `L09-1-05`, `L09-1-06`, `L09-2-01`–`L09-2-06` | 09.1, 09.2 | — |
+| 2 | Thực hiện DQN kép và Q-learning kép. | 11 | `L09-2-07`–`L09-2-20` | 09.3, 09.4 | 09.12 (Sarsa kỳ vọng kép) |
+| 3 | Giải thích chính sách softmax, hàm mục tiêu và hàm điểm. | 12 | `L09-1-08`–`L09-1-11`, `L09-3-01`–`L09-3-08`, `L09-3-14`, `L09-3-15` | 09.5, 09.6, 09.7 | 09.13 (hàm điểm softmax), 09.15 (hành lang ngắn) |
+| 4 | Phát biểu và kiểm tra định lý gradient chính sách. | 12 | `L09-3-09`–`L09-3-13` | 09.8 | 09.14 (định lý có chiết khấu) |
+| 5 | Thực hiện REINFORCE, đánh giá độ chệch và phương sai. | 12 | `L09-4-01`–`L09-4-13` | 09.9, 09.10, 09.11 | 09.14(c), 09.16 (Bernoulli–logistic) |
 
-1. Nguồn tr. 3–10 (ôn DQN) gộp vào `L09-01c` dạng "Nhắc lại:"; tr. 11 (ba câu hỏi thảo luận về DQN) không đưa lên mặt trang, như bản trước.
-2. Ở bước C0, `L09-09` và `X01` đổi chỗ, `L09-13` lên trước `L09-12`, `L09-30A` về mạch 5 trước `L09-23`, `L09-22` về mạch 6 sau `L09-28`, `L09-30` lên trước `L09-32`, `L09-32` lên trước `L09-31`, `X02` xuống sau `L09-27`. Lý do: đặt ví dụ trước công thức, bài tập sau phần đã dạy, và khôi phục thứ tự nguồn tr. 33 → 34 → 39 → 40.
-3. Các lệch còn lại được ghi khi sửa trang tương ứng.
+- Mỗi dòng có trang sinh viên làm đúng việc của động từ: dòng 1 ở `L09-2-02` (bốn cặp nhiễu ở Mát), `L09-2-04` (chứng minh $\beta\ge0$), `L09-2-05` (ước lượng kép ở Mát); dòng 2 ở `L09-2-07` (một mục tiêu trên $\tau_0$), bảng chạy tay `L09-2-11`, `L09-2-17` và "Câu hỏi:" `L09-2-19`; dòng 3 ở "Câu hỏi:" `L09-1-11` (giải hệ Bellman), `L09-3-02`, `L09-3-04`, `L09-3-07` và "Câu hỏi:" `L09-3-14`; dòng 4 ở `L09-3-10`, `L09-3-11`, bảng ba cách tính `L09-3-13`; dòng 5 ở `L09-4-02`, bảng chạy tay `L09-4-04`, `L09-4-06`–`L09-4-08` (không chệch, ba lượt, bỏ $\gamma^t$), "Câu hỏi:" `L09-4-10` và bài tổng hợp `L09-4-13`.
+- Trang khung (bìa, tiên quyết, mục tiêu, nội dung, vấn đề trung tâm, tiêu đề mạch, mạch "Tổng kết") phục vụ cả bài.
 
-### Ngoại lệ mật độ
+### 1.4 Khung lý thuyết chung
 
-`L09-01` (bìa): sau R1 65 âm tiết (trước R1 58), trong đó câu luận đề một câu 46 âm tiết trong hộp, hiển thị trên ba dòng, mỗi dòng dưới 20 âm tiết; R1 thêm hai điều kiện vào luận đề (ước lượng không chệch có nhiễu; giả thiết của định lý gradient chính sách); cùng khuôn và lý do với `L08-01` (luận đề phải là một câu). `L09-02b` (Nội dung): 8 dòng > 6 vì phải liệt kê đủ bảy mạch cùng dòng đọc trước, như `L08-02b`; 39 âm tiết. `L09-02c` (Vấn đề trung tâm): sau R1 83 âm tiết > 60 (1,38 lần trần, dưới 1,5 lần; trước R1 71); hộp bài toán 21 âm tiết trên hai dòng hiển thị và năm dòng trả lời có điều kiện 7, 23, 16, 7, 9. Dòng 3 (23 âm tiết, câu do điều phối viên chốt ở R1) hiển thị trên hai dòng, ngắt trước "Double DQN chỉ gần thỏa" bằng dấu cách không ngắt, mỗi dòng dưới 20; dòng 6 hiển thị trên hai dòng vì công thức giữ nguyên khối. R1 thêm giả thiết quyết định vào dòng 3 (bản đánh giá không chệch, độc lập) và dòng 6 (đổi được đạo hàm và tích phân), nên số âm tiết tăng; đáy 630 px. Cùng khuôn và lý do với `L08-02c` (88 âm tiết): trang phải có dòng bài toán và một dòng trả lời cho mỗi mạch 2–6; rút thêm sẽ bỏ điều kiện của câu trả lời.
+- **Bài toán 1** (giữ khung DQN; ghi chú §1.3): đầu vào là các mẫu chuyển $(O_i,A_i,R_i,O'_i,Z_i)$ trong bộ nhớ phát lại cùng mạng trực tuyến $\theta$ và mạng mục tiêu $\theta^-$; đầu ra là một mục tiêu bootstrap không chệch lên khi các giá trị ước lượng có sai số; tác tử không biết $q_*$ và không quan sát được sai số.
+- **Bài toán 2** (bỏ hàm giá trị khỏi bước chọn hành động): đầu vào là các lượt do chính $\pi_\theta$ sinh, không có mô hình $p$; đầu ra là $\theta$ cực đại hóa $J(\theta)=\mathbb E_{\pi_\theta}[G_0]$ trong một lớp chính sách khả vi.
+- **Đối tượng:** $q_a$, $\widehat Q_a=q_a+\xi_a$, $\beta$; $\widehat Q^A$, $\widehat Q^B$, $a^*$; $\theta$, $\theta^-$, $\mathbf q_\theta(o)$, $y_i$, $q_i$, $\delta_i$, $k_{\mathrm{opt}}$, $C$; $Q_1$, $Q_2$; $\pi_\theta(a\mid s)$, $h(s,a,\theta)$, $x(s,a)$, $\Delta$, $p_{\mathrm M}$, $p_{\mathrm N}$, $\Lambda$; $J(\theta)$, $\psi_\theta(s,a)$, $\zeta$, $p_\theta(\zeta)$, $G_t$, $H_t$, $\nu^\pi_\gamma$; $\widehat g$, $M$.
+- **Giả thiết:** (G1)–(G4) của ghi chú §3.4 cho định lý; cận độ dài lượt trong (G3) thay được bằng MDP hữu hạn với $\gamma<1$ (ghi chú sau Định lý 09.20; Sutton và cộng sự 2000), trường hợp của xe đua; Mệnh đề 09.2 cần ước lượng không chệch, Mệnh đề 09.4 cần hai bản độc lập và bản đánh giá không chệch; REINFORCE cần lượt do $\pi_\theta$ hiện tại sinh.
+- **Chuỗi định nghĩa → kết quả → phương pháp:** độ chệch của phép cực đại (Định nghĩa 09.1) → $\beta\ge0$ (Mệnh đề 09.2) → ước lượng kép (Định nghĩa 09.3) không chệch lên (Mệnh đề 09.4) → mục tiêu DQN kép (Định nghĩa 09.5), DQN kép (Thuật toán 09.6), mục tiêu DQN là trường hợp riêng khi $\theta^-=\theta$ (Hệ quả 09.7) → Q-learning kép (Thuật toán 09.10) ‖ chính sách tham số hóa (Định nghĩa 09.11), softmax và Gaussian (Định nghĩa 09.12) → $J$ (Định nghĩa 09.13) → hàm điểm (Định nghĩa 09.14, Mệnh đề 09.15, 09.16) → quỹ đạo (Định nghĩa 09.17, Bổ đề 09.18, 09.19) → định lý gradient chính sách (Định lý 09.20, Hệ quả 09.21) → REINFORCE (Thuật toán 09.22) không chệch (Hệ quả 09.23).
+- **Giới hạn:** DQN kép không bảo đảm hết chệch lên vì $\theta^-$ là bản sao trễ của $\theta$; bộ ba bất ổn vẫn còn; REINFORCE có phương sai lớn và không dùng lại lượt cũ (dòng nối ở `L09-5-06` nêu giới hạn phương sai và gọi tên "đường cơ sở", không ghi số hiệu bài sau; chốt C4).
 
-### Hành trình khái niệm (đợt sửa 2026-10-28)
+### 1.5 Ánh xạ NT-RL-14 (hai bài toán)
 
-Mạch 1 không mở khái niệm cốt lõi nào: các trang nhắc lại kết quả đã học (Bài 03, Bài 08, bất đẳng thức Jensen) và nêu bài toán; sáu bước vấn đề → trực giác → ví dụ → hình thức → ứng dụng → kiểm tra ghi `không áp dụng`. Ví dụ dẫn nhập CartPole của bài toán trung tâm nằm ở ghi chú bài giảng (Mục 1) và ở `L09-03` (mạch 2, bước vấn đề của độ chệch của phép cực đại). Bảng hành trình của mạch 2–7 thêm khi sửa xong mạch tương ứng.
-
-### Mục từng trang (đợt sửa 2026-10-28)
-
-#### `L09-01` Bìa: Double DQN và gradient chính sách (bước S1)
-
-- **Trang muốn nói gì:** tên bài và câu luận đề: phép cực đại trên ước lượng có nhiễu cho giá trị chệch lên; tách chọn khỏi đánh giá làm giảm độ chệch này; hàm điểm cho ước lượng không chệch của gradient chính sách.
-- **Phục vụ mạch nào và thế nào:** trang tiêu đề của mạch 1. Câu luận đề nêu trước khung "ước lượng từ mẫu và độ chệch" của `L09-02c` cho cả hai nửa bài, thay phụ đề nối hai nửa bằng "rồi".
-- **Vấn đề còn lại trước sửa:** phụ đề kể tiến trình, không phải câu luận đề; thiếu đơn vị, năm học; ghi chú diễn giả lấy bài học làm chủ ngữ (CT P01; SV mục 2).
-- **Quyết định:** sửa theo khuôn `L08-01`: `h1` tên bài, `h3` "Bài 09 · Học tăng cường", câu luận đề trong `.box`, đơn vị, năm học. Thuật ngữ "hàm điểm (score function)" có tên tiếng Anh ở lần dùng đầu là trang này.
-- **Liên kết:** điểm vào bài; trang sau `L09-01b`. Ghi chú diễn giả: mục tiêu DQN của Bài 08 vừa chọn vừa đánh giá → Double DQN, Double Q-learning → chính sách học trực tiếp, hàm điểm, REINFORCE → câu hỏi chung về độ chệch. Mục tiêu hỗ trợ: định hướng cho cả năm mục tiêu.
-- **Mật độ:** trước sửa 20 âm tiết, 2 dòng, ghi chú 49 âm tiết. Sau S1 58 âm tiết; sau R1 65 âm tiết (không tính `h1`), 4 dòng nội dung, 0 công thức hiển thị, 1 hộp chữ 1 câu (46 âm tiết, ba dòng hiển thị), ghi chú khoảng 133 âm tiết.
-- **Ghi chú bài giảng:** đoạn mở đầu (một đoạn, bốn câu) thay các dòng giảng viên, học kỳ, thời lượng, nguồn; khớp câu luận đề.
-
-#### `L09-01b` Tiên quyết và quy ước, phần Ký hiệu (bước S2)
-
-- **Trang muốn nói gì:** quy ước của bài: MDP quan sát đầy đủ ($S_t$ là quan sát $O_t$ của Bài 08), $\gamma\in[0,1)$, $\mathcal A$ và $m$, $R_{t+1}$ sau $A_t$, $T$, $\rho_0$, $P$, hai cờ $Z_i$, $U_i$, mẫu chuyển của mini-batch.
-- **Phục vụ mạch nào và thế nào:** mạch 1; cố định ký hiệu cho công thức nhắc lại ở `L09-01c` (dùng $S$, $Z$, $U$) và cho mạch 5–6 ($\rho_0$, $P$ không phụ thuộc $\theta$).
-- **Vấn đề còn lại trước sửa:** không có trang Tiên quyết; quy ước $O=S$ nằm ở `L09-03` với câu "Bài này giả sử…"; $\rho_0$, $P$ dùng ở `L09-20`, `L09-22` mà không định nghĩa; $U$ của Bài 08 không xuất hiện (CT G02, G09, P03; TH "cờ cắt ngắn"; SV mục 2).
-- **Quyết định:** thêm. Trang Ký hiệu đặt trước trang Nhắc lại (deck 08 đặt sau) vì công thức nhắc lại viết bằng $S_i$, $Z_i$, $U_i$; đặt ký hiệu trước tránh dùng ký hiệu trước khi nêu. Bảng hai cột như `L08-01c`, năm hàng. Quy ước kỳ vọng $\mathbb E_\pi$ đặt ở `L09-01d`, cạnh chính sách $\pi$.
-- **Liên kết:** trước là bìa; sau là `L09-01c`. Mục tiêu hỗ trợ: mục tiêu 2 (cờ trong mục tiêu), mục tiêu 5 ($\rho_0$, $P$ trong giả thiết của định lý).
-- **Mật độ:** trang mới. Sau R1 60 âm tiết, bằng trần (dòng Ký hiệu 19, tiêu đề cột 2, năm hàng 9, 8, 8, 8, 6), 6 dòng nội dung, 0 công thức hiển thị, 0 hộp chữ, ghi chú khoảng 131 âm tiết (thêm tương ứng $\mu$, $p$ của Bài 03).
-- **Ghi chú bài giảng:** mục "Bảng ký hiệu" (27 hàng, ba cột), đoạn "Quy ước đọc", đoạn về hai vai của $\theta$, tương ứng với giáo trình *Học máy thống kê* và Bài 03; thay mục "Ký hiệu và quy ước" cũ.
-
-#### `L09-01c`, `L09-01d` Tiên quyết và quy ước, phần Nhắc lại (bước S3)
-
-- **Trang muốn nói gì:** `L09-01c`: mục tiêu DQN dạng mặt nạ, hàm mất mát với $\operatorname{sg}$, đồng bộ $\theta^-\leftarrow\theta$ sau mỗi $C$ bước tối ưu, mẫu cắt ngắn vẫn bootstrap (Bài 08). `L09-01d`: chính sách là phân phối, $\mathbb E_\pi$ theo $\rho_0$, $\pi$, $P$, lợi tức $G_t$, $q_\pi$ (Bài 03); bất đẳng thức Jensen.
-- **Phục vụ mạch nào và thế nào:** mạch 1; cho mạch 2 đối tượng (phép cực đại trong $y_i$) và công cụ (Jensen); cho mạch 3 công thức để sửa thành mục tiêu Double DQN; cho mạch 4–6 chính sách, lợi tức và $q_\pi$.
-- **Vấn đề còn lại trước sửa:** mục tiêu DQN không được nhắc lại trên mặt trang nào (SV nghiêm trọng); Jensen dùng ở `L09-06` mà không nhắc lại; $q_\pi$ chỉ xuất hiện ở `L09-30` (CT G09; TH).
-- **Quyết định:** thêm hai trang cùng tiêu đề. Một trang không đủ chỗ: bản gộp đầu tiên có đáy 808 px và tràn phải 1 395 px ở 1280×720 (đo bằng `check.py`), nên tách theo nguồn kết quả (Bài 08 | Bài 03 và Jensen). Kế hoạch cho phép thêm `L09-01c` khi cần; trang thứ ba `L09-01d` là lệch nhỏ khỏi chữ của kế hoạch, cùng cách deck 08 dùng ba trang (`L08-01b`, `L08-01b2`, `L08-01c`). Ký hiệu giá trị hành động đúng là $q_\pi$ như Bài 03–08, không phải $Q^\pi$ (xem `outline.md`, mục Ký hiệu).
-- **Liên kết:** `L09-01b` → `L09-01c` → `L09-01d` → `L09-02`. Mục tiêu hỗ trợ: mục tiêu 1 (Jensen), 2 (mục tiêu DQN), 5 ($G_t$).
-- **Mật độ:** trang mới. Sau R1: `L09-01c` 40 âm tiết (thêm tên tiếng Anh, dòng gọi tên mạng trực tuyến và mạng mục tiêu), 5 dòng (hai công thức hiển thị), 0 hộp chữ, đáy 651 px, ghi chú khoảng 95 âm tiết. `L09-01d` 35 âm tiết ($q_\pi$ viết theo $G_0\mid S_0$ như Định nghĩa 03.16; Jensen cho vector), 4 dòng, 0 hộp chữ, ghi chú khoảng 96 âm tiết.
-- **Ghi chú bài giảng:** mục "Kiến thức tiên quyết" tám nhóm in đậm có số hiệu và phát biểu lại: mục tiêu DQN và mạng mục tiêu; hàm mất mát và dừng gradient; kết thúc và cắt ngắn; phạm vi bảo đảm của DQN; hạ gradient; chính sách, lợi tức và giá trị hành động; bất đẳng thức Jensen; kỳ vọng có điều kiện. Bỏ phần ôn DQN dạng "Hai công cụ đã học ở Bài 08" khỏi phần mở đầu (phần này vẫn còn ở mục con của topic-01, viết lại ở bước `L09-03`).
-
-#### `L09-02` Mục tiêu học tập (bước S4)
-
-- **Trang muốn nói gì:** năm việc người học làm được sau bài, mỗi việc ứng một mạch 2–6 và có sản phẩm kiểm được.
-- **Phục vụ mạch nào và thế nào:** mạch 1; báo trước sản phẩm của từng mạch để trang Nội dung, trang tiêu đề mạch và bảng tổng kết đối chiếu được.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Kết quả học tập" lệch deck 08; bốn thẻ lệch sáu mục tiêu của `outline.md` và không ứng mạch; thẻ "Chính sách: Đọc chính sách như một phân phối…" không kiểm được; ghi chú có câu siêu văn bản (CT P02; SV mục 2).
-- **Quyết định:** sửa. Danh sách đánh số năm mục, động từ học tập (Tính, Chọn, Thực hiện), theo đề xuất CT §3.1; mục 2 viết "mục tiêu … Double Q-learning trên cùng mẫu chuyển" để một dòng; mục 4 dùng "hàm mục tiêu $J(\theta)$" để tách khỏi "mục tiêu" $y_i$. Ghi chú diễn giả nêu sản phẩm của từng mục.
-- **Liên kết:** trước là `L09-01d`; sau là `L09-02b`.
-- **Mật độ:** trước sửa 52 âm tiết, 4 thẻ (8 dòng tính cả tiêu đề thẻ), ghi chú 37 âm tiết. Sau S4 69 âm tiết; sau R1 71 âm tiết (trần 80 của trang mục tiêu; thêm "(maximization bias)" ở lần dùng đầu), 5 dòng (15, 13, 16, 12, 15), 0 công thức hiển thị, 0 hộp chữ, ghi chú khoảng 135 âm tiết (bỏ câu cuối).
-- **Ghi chú bài giảng:** mục "Mục tiêu học tập" năm mục cùng thứ tự với trang, mỗi mục có sản phẩm; thay "Mục tiêu quan sát được" bốn mục.
-
-#### `L09-02b` Nội dung (bước S5)
-
-- **Trang muốn nói gì:** bảy phần của bài, mỗi tên trùng tên trang tiêu đề mạch và trỏ tới `#/N`; tài liệu đọc trước.
-- **Phục vụ mạch nào và thế nào:** mạch 1; bản đồ bài cho người học và số mạch để đối chiếu với `#/N`.
-- **Vấn đề còn lại trước sửa:** không có trang Nội dung (CT G02; SV).
-- **Quyết định:** thêm. Bảy mục, mỗi mục là liên kết `#/N` (đã thử bấm cả bảy: mở `L09-01`, `L09-03`, `L09-07`, `L09-16`, `L09-20`, `L09-28`, `L09-33`, là trang đầu mỗi section ngoài; từ bước mạch 2, trang đầu sẽ là trang tiêu đề mạch). Tên mạch theo kế hoạch D1, trừ mạch 5 "Hàm mục tiêu và hàm điểm" (xem `outline.md`). Dòng "Đọc trước:" thêm §13.7 (chính sách Gaussian cho hành động liên tục, dùng ở mạch 4–5) vào danh sách §6.7, §13.1–13.3 của kế hoạch.
-- **Liên kết:** trước là `L09-02`; sau là `L09-02c`.
-- **Mật độ và ngoại lệ:** 39 âm tiết, 8 dòng (ngoại lệ số dòng như `L08-02b`), 0 công thức, 0 hộp chữ, ghi chú khoảng 118 âm tiết.
-- **Ghi chú bài giảng:** "Bảy phần của chương" (mỗi phần kèm `note-topic-id`) và dòng "Đọc trước:" thay bảng "Bảy mạch — 120 phút"; bỏ thời lượng.
-
-#### `L09-02c` Vấn đề trung tâm (bước S6)
-
-- **Trang muốn nói gì:** bài toán của bài (ước lượng không chệch từ mẫu giá trị hành động trong mục tiêu bootstrap và gradient của $J(\theta)$) và câu trả lời có điều kiện của mỗi mạch 2–6.
-- **Phục vụ mạch nào và thế nào:** mạch 1; nêu trước kết luận của từng mạch để trang tiêu đề mạch và trang trả lời vấn đề trung tâm `L09-K5` đối chiếu được. Định nghĩa tại chỗ $J(\theta)$, $\widehat Q_a$, $\psi_\theta$.
-- **Vấn đề còn lại trước sửa:** không có trang Vấn đề trung tâm và không có khung chung; hai nửa bài nối bằng "rồi" (CT G02, G04).
-- **Quyết định:** thêm theo CT §2.3, khuôn `L08-02c` (hộp bài toán, danh sách đánh số từ 2). Dòng 3 viết "Khi chọn và đánh giá độc lập: không chệch lên; Double DQN chỉ giảm độ chệch" để giữ cả kết luận độc lập lẫn giới hạn của Double DQN trong một dòng. Dòng 6 nêu điều kiện đủ đơn giản theo kế hoạch D4 ($\rho_0$, $P$ không phụ thuộc $\theta$; $R$, $\psi_\theta$, $T$ bị chặn); công thức để trong nhóm KaTeX để không ngắt sau dấu bằng. Không đặt hình trên trang (đã đủ sáu dòng); hình `central-problem.svg` nằm trong ghi chú bài giảng.
-- **Liên kết:** trước là `L09-02b`; sau là `L09-03` (từ bước mạch 2 là `L09-M2T`).
-- **Mật độ và ngoại lệ:** sau R1 83 âm tiết (ngoại lệ, xem mục Ngoại lệ mật độ), 6 dòng, 0 công thức hiển thị, 1 hộp chữ 1 câu, ghi chú khoảng 133 âm tiết (bỏ câu số trang nguồn; thêm lý do không đòi hàm điểm bị chặn và việc $\theta$ đổi vai).
-- **Ghi chú bài giảng:** `## 1. Mở đầu` với "Bài toán trung tâm của chương": kết quả kế thừa (Thuật toán 08.13, Nhận xét 08.19), bài toán có số liệu (CartPole: cận $100$, $\max_aQ_\theta(O_0,a)=108{,}5$, $G_0=99{,}3$, bài thực hành Bài 08 mục 7), giới hạn dẫn tới nửa sau (hành động liên tục, lưới gộp trạng thái nguồn tr. 23–25), hình `central-problem.svg` có đoạn đọc hình, năm câu trả lời có điều kiện, đoạn kết nối sang Mục 2.
-
-#### `L09-M2T` Trang tiêu đề mạch 2 (bước S7), điểm vào mạch 2
-
-- **Trang muốn nói gì:** mạch 2 "Độ chệch của phép cực đại" đo độ lệch của phép cực đại trong mục tiêu bootstrap khi ước lượng có nhiễu.
-- **Phục vụ mạch nào và thế nào:** điểm vào mạch 2; số "2." khớp mục 2 của `L09-02b` và `#/2` (đã thử: `#/2` và liên kết mục 2 cùng mở `L09-M2T`). Dòng dẫn nêu nhu cầu chung của mạch, trùng nhu cầu của `L09-03`, nên trang là bước `vấn đề` chung của cụm (ghi trong bảng hành trình).
-- **Vấn đề còn lại trước sửa:** không có trang tiêu đề mạch (CT G01; SV).
-- **Quyết định:** thêm theo khuôn `L08-M2T`; `id="mach-2"`; tên khác tiêu đề `L09-03`; bốn từ khóa là khái niệm của mạch; `data-note-topic-id` là `lec-09-topic-01` (chủ đề của trang nội dung đầu mạch).
-- **Liên kết:** kế thừa mục tiêu DQN (`L09-01c`) và Jensen (`L09-01d`); giao cho mạch 3 nguyên nhân của độ chệch.
-- **Mật độ:** dòng dẫn 20 âm tiết (trần 25), từ khóa 17 âm tiết, 4 cụm; ghi chú diễn giả khoảng 91 âm tiết.
-
-#### `L09-03` Phép cực đại trong mục tiêu DQN (bước S8)
-
-- **Trang muốn nói gì:** phép cực đại trong $y_i$ có thể làm mục tiêu lệch lên; số đo CartPole cho giá trị ước lượng vượt cận trên của mọi lợi tức.
-- **Phục vụ mạch nào và thế nào:** bước vấn đề và ví dụ dẫn nhập của cụm độ chệch; công thức $y_i$ nhắc lại tại chỗ.
-- **Vấn đề còn lại trước sửa:** tiêu đề là câu đối lập; hai luận điểm khác loại; "Bài này giả sử…", quy ước $O=S$ lặp; "Replay", "đích"; không "Muốn…/Nhu cầu:", không ví dụ số; SVG `dqn-stability.svg` có câu khẩu hiệu và nhãn tràn (CT P03; SV; R1).
-- **Quyết định:** sửa. "Nhu cầu:" với công thức $y_i$ trong dòng; "Ví dụ." CartPole với cận $1/(1-\gamma)=100$; hình mới `cartpole-overestimate.svg` (trục số 90–110: cận 100, $G_0=99{,}3$, $\max_aQ_\theta(S_0,a)=108{,}5$, vượt cận $8{,}5$) thay `dqn-stability.svg`; "Lưu ý:" con số gộp nhiều nguồn sai số. Bỏ quy ước $O=S$ (đã ở `L09-01b`). `dqn-stability.svg` không còn dùng trong deck; tệp đã xóa ở R2.
-- **Liên kết:** trước `L09-M2T`; sau `L09-04`. Mục tiêu hỗ trợ: 1.
-- **Mật độ:** trước 45 âm tiết, 4 dòng, ghi chú 62; sau S8 43; sau R2 48 âm tiết (cận 100 cho cả lợi tức và giá trị đúng; "chệch" thay "lệch"), 4 dòng chữ và 1 hình, 0 công thức hiển thị, 0 hộp chữ, đáy 650 px, ghi chú khoảng 142.
-
-#### `L09-04` Nhiễu của hành động được chọn (bước S9; tiêu đề đổi ở R2)
-
-- **Trang muốn nói gì:** với $\widehat Q_a=q_a+\varepsilon_a$ không chệch, phép cực đại chọn nhiễu dương lớn và báo nó; đại lượng cần đo là $\mathbb E[\max_a\widehat Q_a]-\max_aq_a$.
-- **Phục vụ:** bước trực quan; đặt tên đại lượng cho ví dụ ở trang sau.
-- **Vấn đề còn lại trước sửa:** tiêu đề câu kèm tiếng Anh; hình đứng trước khi ví dụ được đặt; $Q_a$ cho giá trị đúng; "sai lệch" (CT P04; SV; TH; R1).
-- **Quyết định:** sửa. Chuyển hình xuống `L09-05`; dùng $q_a$ cho giá trị đúng; nhãn "Trực quan."; tên tiếng Anh đã ở `L09-02`.
-- **Liên kết:** trước `L09-03`; sau `L09-05`.
-- **Mật độ:** trước 13 âm tiết, 2 dòng, 1 hình; sau S9 43; sau R2 46 âm tiết (tiêu đề "Nhiễu của hành động được chọn", nhãn "Định nghĩa."), 5 dòng (một công thức hiển thị), đáy 457 px, ghi chú khoảng 83.
-
-#### `L09-05` Ví dụ: hai hành động có nhiễu ±1 (bước S10)
-
-- **Trang muốn nói gì:** $q_1=q_2=0$, nhiễu $\pm1$ độc lập: từng ước lượng không chệch, $\mathbb E[\max]=\tfrac12$, độ chệch $\tfrac12$.
-- **Phục vụ:** bước ví dụ, tính tay.
-- **Vấn đề còn lại trước sửa:** tiêu đề không theo dạng "Ví dụ: …"; hai thẻ; thiếu "Diễn giải:" (CT P05; SV).
-- **Quyết định:** sửa theo khuôn trang ví dụ: dữ kiện, yêu cầu "Tính", hình bốn cặp (`maximization-bias.svg` vẽ lại: dấu trừ chuẩn, phông không chân, bỏ chấm màu không chú giải và câu khẩu hiệu, ba cặp có cực đại dương viền đậm), một dòng tính, "Diễn giải:".
-- **Mật độ:** trước 24 âm tiết, 4 dòng (6 tính tiêu đề thẻ); sau S10 28; sau R2 34 âm tiết (thêm dòng ứng dụng $q=(0{,}5;\,0)$ và $q=(3;\,0)$; hình có nhãn cặp $(\widehat Q_1;\widehat Q_2)$, bỏ dòng xác suất lặp trong từng khung), 5 dòng chữ và 1 hình, đáy 691 px, ghi chú khoảng 102.
-
-#### `L09-06` Độ chệch của phép cực đại không âm (bước S11)
-
-- **Trang muốn nói gì:** Mệnh đề (Mệnh đề 09.2 của ghi chú): $\mathbb E[\max_a\widehat Q_a]\ge\max_a\mathbb E[\widehat Q_a]$ với $\mathcal A$ hữu hạn, $\widehat Q_a$ khả tích; không chệch thì độ chệch $\ge0$; điều kiện dấu bằng.
-- **Phục vụ:** bước hình thức; Câu hỏi và Lời giải là bước kiểm tra của cụm.
-- **Vấn đề còn lại trước sửa:** không nhãn, không giả thiết; "Đây là Jensen vì…"; "có thể bằng nhau"; ghi chú có chỉ dẫn giảng viên (CT P06; SV; TH).
-- **Quyết định:** sửa. "Mệnh đề." với giả thiết; "Chứng minh." một dòng, phát biểu lại Jensen tại chỗ; "Ý nghĩa:" điều kiện dấu bằng khi và chỉ khi; "Câu hỏi:" và "Lời giải:" (fragment) kiểm điều kiện dấu bằng. Câu nối nguyên nhân sang mạch 3 đặt trong ghi chú diễn giả (trang đã đủ sáu dòng).
-- **Mật độ:** trước 35 âm tiết, 4 dòng, ghi chú 28; sau S11 57; sau R2 50 âm tiết ("Ý nghĩa:" viết bằng $b^*\in\arg\max_aq_a$), 5 khối (7 dòng hiển thị), 0 công thức hiển thị, đáy 585 px, ghi chú khoảng 131 (thêm câu ứng dụng vào DQN).
-
-#### Hành trình khái niệm, mạch 2, cụm "Độ chệch của phép cực đại" (15 phút)
-
-| bước | mã trang | dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L09-M2T`, `L09-03` | Mục tiêu DQN (`L09-01c`); CartPole: cận 100, $108{,}5$ | Thấy giá trị ước lượng vượt cận; biết con số gộp nhiều nguồn | Ví dụ dẫn nhập đặt cùng vấn đề |
-| Trực giác | `L09-04` | $\widehat Q_a=q_a+\varepsilon_a$ | Phép cực đại chọn nhiễu dương; đại lượng cần đo | Không gộp |
-| Ví dụ | `L09-05` | $q=(0;\,0)$, nhiễu $\pm1$ | Độ chệch $\tfrac12$ | Không gộp |
-| Hình thức | `L09-06` | Jensen (`L09-01d`); lượng vượt $\tfrac12$ của `L09-05` | Định nghĩa độ chệch $\beta$ (từ 2026-11-13, sau ví dụ như ghi chú: Ví dụ 09.2 trước Định nghĩa 09.1); mệnh đề có giả thiết, điều kiện dấu bằng | Không gộp |
-| Ứng dụng | ghi chú diễn giả `L09-05` (dòng $q=(0{,}5;0)$, $q=(3;0)$ chuyển khỏi mặt trang ngày 2026-11-13), ghi chú diễn giả `L09-06`; ghi chú bài giảng Ví dụ 09.3 | Khoảng cách giá trị đúng $0{,}5$ và $3$; $\widehat Q_a=Q_{\theta^-}(S'_i,a)$ | Độ chệch $0{,}375$ và $0$; độ chệch lớn khi giá trị đúng gần nhau | Gộp với ví dụ trên cùng trang (trang `L09-06` đã đủ dòng) |
-| Kiểm tra | `L09-06` (Câu hỏi, Lời giải) | $\widehat Q_1>\widehat Q_2$ hầu chắc chắn | Độ chệch $0$ | Gộp với bước hình thức |
-
-Thời lượng: `L09-M2T` 1, `L09-03` 4, `L09-04` 3, `L09-05` 3, `L09-06` 4 phút. Dữ kiện truyền: nguyên nhân "cùng ước lượng chọn và đánh giá" là đầu vào của `L09-M3T`.
-
-#### Mạch 3 "Tách chọn và đánh giá" (bước S12–S23)
-
-| bước | trang | tiêu đề trước → sau | quyết định và lý do | âm tiết trước → sau | dòng, đáy | ghi chú diễn giả |
-|---|---|---|---|---|---|---|
-| S12 | `L09-M3T` | — → "3. Tách chọn và đánh giá" | thêm; điểm vào mạch 3, `id="mach-3"`; dòng dẫn nêu nhu cầu chung của mạch; `data-note-topic-id` `lec-09-topic-17` | — → dẫn 23, khóa 18 | 2; 364 px | khoảng 106 |
-| S13 | `L09-06b` | — → "Ví dụ: hai bản ước lượng độc lập" | thêm; bước trực quan và ví dụ còn thiếu cho việc tách (nguồn tr. 14); hình mới `double-estimator.svg` | — → 37 | 4 + hình; 685 px | khoảng 105 |
-| S14 | `L09-07` | "Double DQN tách chọn và đánh giá" → "Mục tiêu Double DQN" | sửa; mở bằng "Nhu cầu:" (giới hạn của mục tiêu DQN), không bằng tên; dạng mặt nạ $(1-Z_i)$ với $\operatorname{sg}$; "Lưu ý:" dạng từng trường hợp cho cùng giá trị; `dqn-vs-ddqn.svg` vẽ lại (hai hàng, "mạng trực tuyến", "mạng mục tiêu", không tràn); bỏ kiểu nội dòng `max-height` | 16 → 27 | 3 + hình; 750 → 608 px | khoảng 91 |
-| S15 | `L09-08` | "Hai đích có thể khác nhau" → "Ví dụ: một mẫu chuyển, hai mục tiêu" | sửa; bảng chữ thay bằng hình có số `ddqn-example.svg` (hàng chọn, hàng đánh giá); hai dòng tính; "Diễn giải:" $y^{\mathrm{DDQN}}\le y^{\mathrm{DQN}}$ | 12 + bảng → 24 | 4 + hình; 640 px | khoảng 88 |
-| S16 | `L09-09` | "Miền, kích thước và đường gradient" → "Thuật toán Double DQN" | sửa, đứng trước `X01`; "Thuật toán." như Thuật toán 08.13 với năm bước, chỉ bước 3 khác; kích thước mảng | 16 → 44 | 7 (giả mã, ngoại lệ); 606 px | khoảng 91 |
-| S17 | `X01` | "Bài tập: sai lệch và hai đích" → "Bài tập: mục tiêu DQN và Double DQN" | sửa; "Câu hỏi:" tự đủ dữ kiện $(2;7)/(4;1)$, $\gamma=0{,}8$, (a) $Z=0$, (b) $Z=1$; bỏ câu bốn cặp; "Lời giải:" từng bước trong fragment | 23 → 29 | 4; 412 px | khoảng 63 |
-| S18 | `L09-10` | "Hai mạng vẫn có tương quan" → "Phạm vi của Double DQN" | sửa; bỏ hộp câu chung; bốn dòng có điều kiện, thêm ví dụ chệch âm $-0{,}125$; số đo Lunar Lander trong ghi chú diễn giả | 58 → 60 | 4; 344 px | khoảng 94 |
-| S19 | `L09-11` | "Double Q-learning dùng hai bảng riêng" → "Double Q-learning dạng bảng" | sửa; mở bằng "Nhu cầu:"; `double-q-cross-update.svg` vẽ lại (nhãn "chọn ngẫu nhiên, mỗi nhánh 1/2", mũi tên đủ đầu, không tràn) | 27 → 36 | 3 + hình; 560 px | khoảng 82 |
-| S20 | `L09-13` | "Áp dụng cập nhật chéo" → "Ví dụ: một cập nhật Double Q-learning" | sửa, chuyển trước `L09-12`; số của ví dụ A $(3;6)/(5;4)$, $Q_1(S,A)=4$ → $4{,}06$; hình `double-q-example.svg`; so với Double DQN trên cùng số | 3 + công thức → 25 | 4 + hình; 694 px | khoảng 73 |
-| S21 | `L09-12` | "Cập nhật chéo theo trạng thái kết thúc" → "Thuật toán Double Q-learning" | sửa; đầu vào, khởi tạo, hành vi $Q_1+Q_2$, đồng xu $1/2$, cập nhật có mặt nạ, dừng lượt; ghi chú: độc lập chỉ lý tưởng | 16 → 34 | 7 hiển thị (giả mã, một công thức hiển thị, ngoại lệ); 613 px | khoảng 99 |
-| S22 | `L09-14` | "Hai cách tách không đồng nhất" → "So sánh DQN, Double DQN và Double Q-learning" | sửa; ba phương pháp, năm tiêu chí, thêm "quan hệ hai ước lượng" và "chệch lên" | 26 → 55 (trần 80) | bảng 5 hàng; 559 px | khoảng 94 |
-| S23 | `L09-15` | "Kiểm tra phần học giá trị" → "Bài tập: Double DQN và Double Q-learning" | sửa; "Câu hỏi:" bốn câu, "Lời giải:" fragment, bỏ "Đáp án"; dòng "Giới hạn chung:" là đầu ra cho mạch 4 | 38 → 57 | 4; 440 px | khoảng 72 |
-
-Ngoại lệ mật độ mạch 3: `L09-09` 7 dòng (một dòng mở, năm bước giả mã, một dòng kích thước) và `L09-12` 7 dòng hiển thị (giả mã có một công thức hiển thị): `CLAUDE.md` cho phép giả mã tới tám dòng trên một trang; tách sẽ cắt rời thứ tự bước. `L09-14` 55 âm tiết theo trần 80 của bảng so sánh.
-
-##### Hành trình khái niệm, mạch 3, cụm "Ước lượng kép và Double DQN" (khoảng 17 phút)
-
-| bước | mã trang | dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L09-M3T`, `L09-06b` ("Nhu cầu:"), `L09-07` ("Nhu cầu:") | Nguyên nhân độ chệch (mạch 2) | Biết cần tách chọn khỏi đánh giá | Dòng dẫn của trang tiêu đề là vấn đề chung |
-| Trực quan + ví dụ | `L09-06b` | $q=(0;\,0)$, hai bản nhiễu $\pm1$ | Giá trị báo cáo kỳ vọng $0$ | Trực quan nằm trong ghi chú diễn giả và ghi chú bài giảng |
-| Hình thức | `L09-06c` (mệnh đề, thêm ở R3), `L09-07` (mục tiêu), `L09-09` (thuật toán) | Thuật toán 08.13 | Mệnh đề ước lượng kép; mục tiêu dạng mặt nạ; năm bước, chỉ bước 3 khác | Mệnh đề 09.4 của ghi chú bài giảng ánh xạ `L09-06c` |
-| Ứng dụng | `L09-08` | $(5;4)/(3;6)$ | $5{,}5$ và $4{,}6$ | Ví dụ số đặt sau trang mục tiêu, trước trang thuật toán |
-| Kiểm tra | `X01`, `L09-10` | $(2;7)/(4;1)$; ví dụ $(0{,}5;0)$ | $6{,}6$ và $2{,}6$; chệch âm $-0{,}125$ | Phạm vi gộp vào kiểm tra |
-
-##### Hành trình khái niệm, mạch 3, cụm "Double Q-learning" (khoảng 13 phút)
-
-| bước | mã trang | dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L09-11` ("Nhu cầu:") | Mạng mục tiêu là bản sao trễ | Cần hai ước lượng học trên mẫu khác nhau | Không gộp |
-| Trực quan | `L09-11` (hình cập nhật chéo) | Hai bảng, đồng xu | Mỗi mẫu một bảng | Gộp với vấn đề |
-| Ví dụ | `L09-13` | $(3;6)/(5;4)$, $Q_1(S,A)=4$ | $a^*=2$, $y_1=4{,}6$, $4{,}06$ | Đặt trước thuật toán |
-| Hình thức | `L09-12` | Q-learning (Bài 06) | Thuật toán đầy đủ | Không gộp |
-| Ứng dụng | `L09-14` | Ba phương pháp | So sánh theo năm tiêu chí | Không gộp |
-| Kiểm tra | `L09-15` | Bốn phân biệt | Lời giải; giới hạn chung cho mạch 4 | Không gộp |
-
-Thời lượng mạch 3: `L09-M3T` 1, `L09-06b` 3, `L09-07` 3, `L09-08` 3, `L09-09` 3, `X01` 2, `L09-10` 2, `L09-11` 2, `L09-13` 3, `L09-12` 3, `L09-14` 2, `L09-15` 3 phút; tổng 30. Dữ kiện truyền: số của ví dụ A dùng lại ở `L09-13` với vai đổi tên ($Q_1$ vai $Q_\theta$, $Q_2$ vai $Q_{\theta^-}$); dòng "Giới hạn chung:" của `L09-15` là đầu vào của `L09-M4T`.
-
-
-##### Rà lại mạch 3 (bước R3): thay đổi trang và mật độ
-
-| trang | thay đổi ở R3 | âm tiết sau R3 | đáy |
-|---|---|---|---|
-| `L09-M3T` | ghi chú diễn giả rút còn khoảng 91 (trần 100 của trang tiêu đề mạch) | dẫn 23, khóa 18 | 364 px |
-| `L09-06b` | dữ kiện một dòng (xác suất $1/2$); "Diễn giải:" nêu hai giả thiết; nhãn hình là kỳ vọng có điều kiện; hình thấp hơn | 40 | 654 px |
-| `L09-06c` (mới) | "Ước lượng kép không chệch lên": "Mệnh đề." (giả thiết độc lập, bản đánh giá không chệch, $a^*$ là hàm của bản A), "Chứng minh." một dòng, "Ý nghĩa:" chệch âm với $q=(0{,}5;\,0)$; ánh xạ Mệnh đề 09.4 của ghi chú bài giảng. Lý do thêm: kết quả chính của mạch (dòng 3 của `L09-02c`) chưa có trang kết quả | 45 | 447 px |
-| `L09-09` | ngân sách $t_{\mathrm{end}}$ ($T$ dành cho bước kết thúc lượt); gọi tên $\mathcal D$, $\epsilon_{\mathrm{exp}}$, $N_{\mathrm{start}}$, $F$ tại chỗ | 58 | 614 px |
-| `L09-10` | bỏ dòng chệch âm (đã ở `L09-06c`); "việc thiếu bảo đảm hội tụ" | 52 | 316 px |
-| `L09-13` | nhãn hàng trên của hình "bảng chọn" | 25 | 694 px |
-| `L09-14` | hàng "độ chệch của mục tiêu": $\ge0$ (Mệnh đề 09.2) / không bảo đảm hết chệch lên; phải đo / $\le0$ nếu bản đánh giá không chệch, độc lập (chỉ lý tưởng) | 73 (trần 80) | 654 px |
-| `L09-15` | "Giới hạn chung:" phân biệt xác suất hành động được học với $\epsilon_{\mathrm{exp}}$-tham lam (ghi chú diễn giả); Lời giải (4) "một ô của một bảng" | 58 | 446 px |
-
-Hành trình khái niệm cụm "Ước lượng kép và Double DQN", sau R3: bước "Hình thức" gồm `L09-06c` (mệnh đề ước lượng kép), `L09-07` (mục tiêu), `L09-09` (thuật toán); bước "Kiểm tra" gồm `X01` và `L09-10`; dòng "Ý nghĩa:" của `L09-06c` thay dòng chệch âm cũ ở `L09-10`. Thời lượng mạch 3 sau R3: `L09-06c` 2 phút; `L09-10` 1 và `L09-11` 1 (mỗi trang bớt 1 phút); tổng vẫn 30.
-
-#### Mạch 4 "Chính sách tham số hóa" (bước S24–S29)
-
-| bước | trang | tiêu đề trước → sau | quyết định và lý do | âm tiết trước → sau | dòng, đáy | ghi chú diễn giả |
-|---|---|---|---|---|---|---|
-| S24 | `L09-M4T` | — → "4. Chính sách tham số hóa" | thêm; `id="mach-4"`; dòng dẫn nhận giới hạn chung của mạch 3 (xác suất hành động không được học, cần $\max$ trên $\mathcal A$); `data-note-topic-id` `lec-09-topic-06` | — → dẫn 18, khóa 13 | 2; 328 px | khoảng 94 |
-| S25 | `L09-16` | "Chính sách trực tiếp là một lựa chọn biểu diễn" → "Giới hạn của chính sách tham lam theo $Q$" | tách, sửa; mở bằng "Nhắc lại:" giới hạn vừa nêu ở `L09-15`; ví dụ lưới gộp trạng thái vẽ lại đúng nguồn tr. 23 (`aliased-grid-policy.svg`: năm ô, hai ô xám $x=1$, X, \$, chính sách Đông ở hai ô xám, kẹt ô 4 ↔ ô 5); bỏ kết luận ngược nguồn và hai thẻ; hết tràn | 75 → 47 | 3 + hình; 846 → 634 px | khoảng 103 |
-| S26 | `L09-16b` (mới) | — → "Ví dụ: lưới gộp trạng thái, chính sách ngẫu nhiên" | thêm (tách từ `L09-16`); nguồn tr. 25: Đông/Tây xác suất $\tfrac12$; $h_2=\tfrac12\cdot2+\tfrac12(2+h_2)=4$; "Diễn giải:" so với chính sách tất định (kẹt) và chính sách theo ô ($h_2=2$); "Lưu ý:" Định lý 04.25 có điều kiện; hình mới `aliased-grid-stochastic.svg` | — → 56 | 4 + hình; 680 px | khoảng 102 |
-| S27 | `L09-17` | "Chính sách cho xác suất hành động" → "Chính sách tham số hóa" | sửa; "Nhu cầu:" nêu hai lý do (học xác suất; hành động thực như góc lái); "Định nghĩa." có tên tiếng Anh (lần dùng đầu trên mặt trang mạch 4); điều khiển, học; "lợi tức" thay "return"; bỏ "kernel", "sigma-đại số" trong ghi chú | 40 → 51 | 4; 410 px | khoảng 87 |
-| S28 | `L09-18` | "Hai họ phân phối theo miền hành động" → "Ví dụ: phân phối hành động" | sửa; số liệu nguồn tr. 27–28 (đều $\tfrac14$; phân loại $(0{,}1;0{,}2;0{,}2;0{,}5)$); `policy-distributions.svg` vẽ lại (cột có số, Gaussian có $a_{\min}$, $a_{\max}$ và đuôi ngoài miền); bỏ hai thẻ | 25 → 27 | 2 + hình; 546 px | khoảng 88 |
-| S29 | `L09-19` | "Hai giao diện chính sách" → "Chính sách softmax và chính sách Gaussian" | sửa; bảng ba hàng (miền, công thức $\pi_\theta$, chuẩn hóa); "Câu hỏi:"/"Lời giải:" có lý do; dòng cuối là đầu ra cho mạch 5 ($J(\theta)$); bỏ "Đáp án"; hết tràn | 30 → 49 | bảng 3 hàng + 3 dòng; 792 → 596 px | khoảng 85 |
-
-##### Hành trình khái niệm, mạch 4, cụm "Chính sách tham số hóa" (15 phút)
-
-| bước | mã trang | dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L09-M4T`, `L09-16` | Giới hạn chung của mạch 3; lưới năm ô | Mọi chính sách tất định theo đặc trưng có ô kẹt | Ví dụ dẫn nhập đặt cùng vấn đề |
-| Trực quan | `L09-16b` (ghi chú diễn giả), ghi chú bài giảng | Ngẫu nhiên tránh kẹt, không biết ô | — | Gộp với ví dụ |
-| Ví dụ | `L09-16b` | Đông/Tây $\tfrac12$ | $h_2=h_4=4$; theo ô $h_2=2$ | Không gộp |
-| Hình thức | `L09-17` (Định nghĩa), `L09-19` (hai họ) | Chính sách Markov dừng (Bài 03) | $\pi_\theta$ khả vi; softmax, Gaussian | Không gộp |
-| Ứng dụng | `L09-18` | Bốn hành động; góc lái | Phân phối phân loại, Gaussian, miền bị chặn | Ví dụ số của nguồn đặt trước bảng hình thức của hai họ |
-| Kiểm tra | `L09-19` (Câu hỏi, Lời giải) | Góc lái trong một khoảng | Chọn Gaussian, cắt hoặc biến đổi | Gộp với hình thức |
-
-Thời lượng mạch 4: `L09-M4T` 1, `L09-16` 3, `L09-16b` 3, `L09-17` 3, `L09-18` 2, `L09-19` 3 phút; tổng 15. Dữ kiện truyền: dòng cuối `L09-19` ("Còn thiếu: $J(\theta)$") là đầu vào của `L09-M5T`; ví dụ softmax hai hành động $\theta=(\ln2;0)$ của ghi chú bài giảng là bài toán một bước dùng ở mạch 5–6.
-
-Lệch khỏi nguồn (mạch 4): nguồn tr. 22 (học tăng cường dựa trên giá trị, tham số hóa tuyến tính, $\epsilon$-tham lam) gộp vào "Nhắc lại:" của `L09-16`; tr. 24 (câu hỏi "chuyện gì xảy ra nếu có hai hành động tốt gần nhau?") chuyển thành phép tính tất định của `L09-16`; tr. 29 (softmax theo khoảng cách tới vật cản) chỉ nêu trong ghi chú bài giảng; tr. 31 (leo đồi, giải thuật di truyền) để cho mạch 5.
-
-
-##### Rà lại mạch 4 (bước R4): thay đổi trang và mật độ
-
-| trang | thay đổi ở R4 | âm tiết sau R4 | đáy |
-|---|---|---|---|
-| `L09-16` | đặc trưng $x(s)$ phân biệt ô 1, 3, 5, gộp ô 2 và ô 4 ($x=\mathrm g$); mô hình chuyển trong chú thích hình (đi một ô, tường đứng yên, X là ô kẹt); ghi chú diễn giả: hai trong năm ô, Bắc/Nam, sai khác có chủ ý | 47 | 678 px |
-| `L09-16b` | dữ kiện nêu ô 1 Đông, ô 3 Nam, ô 5 Tây; "Diễn giải:" tiêu chí trung bình trên năm ô ($3{,}8$ bước); "Lưu ý:" đủ điều kiện (chính sách theo ô); nguồn ghi phép tính bổ sung | 51 | 637 px |
-| `L09-17` | tiêu đề "Phân phối hành động có tham số" (khác tên mạch) | 51 | 410 px |
-| `L09-19` | dòng cuối dùng nhãn "Lưu ý:" | 51 | 598 px |
-
-Sai khác có chủ ý so với nguồn (mạch 4): nguồn tr. 23 viết $x(s,a)=1$ ở ô xám, $0$ nơi khác; đặc trưng đó gộp cả ba ô trắng nên lớp chính sách tất định theo đặc trưng còn hẹp hơn, và chính sách ô trắng dùng trong ví dụ không thuộc lớp. Bài dùng đặc trưng chỉ gộp hai ô xám để giữ đúng kết luận tr. 24–25. Mô hình chuyển (đi một ô, tường đứng yên, X là ô kẹt) và mọi số bước, giá trị là phần bổ sung; nguồn chỉ cho xác suất $0{,}5$.
-
-#### Mạch 5 "Hàm mục tiêu và hàm điểm" (bước S30–S40)
-
-| bước | trang | tiêu đề trước → sau | quyết định và lý do | âm tiết trước → sau | dòng, đáy | ghi chú diễn giả |
-|---|---|---|---|---|---|---|
-| S30 | `L09-M5T` | — → "5. Hàm mục tiêu và hàm điểm" | thêm; `id="mach-5"`; dòng dẫn theo `outline.md` nhận đầu ra của `L09-19` ($J(\theta)$ còn thiếu); khóa kết thúc bằng "Hàm điểm Gaussian" (khoảng trắng không ngắt); `data-note-topic-id` `lec-09-topic-07` | — → dẫn 19, khóa 16 | 2; 371 px | khoảng 95 |
-| S31 | `L09-20` | "Mục tiêu episodic và chỉ số quỹ đạo" → "Hàm mục tiêu của chính sách" | sửa; mở bằng "Nhu cầu:" nối từ `L09-19`; ví dụ dẫn nhập trên hình thẻ dữ kiện mới `one-step-card.svg` ($J=2$) trước "Định nghĩa."; bỏ $\tau$, $p_\theta$ (định nghĩa ở mạch 6), viết $\mathbb E_{\pi_\theta}$; "hầu chắc chắn" thay "gần như chắc chắn"; quy ước hấp thụ thành "Giả thiết:"; bỏ câu chỉ đường "$\gamma^t$ sẽ trở lại"; tên tiếng Anh "objective function" | 31 → 42 | 4 + hình; 598 → 649 px | khoảng 74 |
-| S32 | `L09-21` | "Tối ưu trực tiếp tham số chính sách" → "Bước tăng gradient" | sửa; "Nhắc lại:" hạ gradient của DQN (dấu trừ) đối chiếu dấu cộng; bỏ hai thẻ (thẻ "Ước lượng" nêu lời giải trước vấn đề); ví dụ $\nabla_\theta J=(\tfrac23;\,-\tfrac23)$ khi biết $r$; "Lưu ý:" chỉ đo được $J$ qua lượt mẫu (dẫn vào `L09-30A`); ghi chú bỏ câu quy trình "Sai phân hữu hạn không còn trong tuyến bài", thêm câu hỏi nguồn tr. 30 và cách không dùng gradient tr. 31 | 24 → 40 | 6; 564 → 597 px | khoảng 112 |
-| S33 | `L09-30A` | "Đọc thêm: sai phân hữu hạn" → "Ước lượng gradient bằng sai phân hữu hạn" | sửa, đã chuyển về ở C0; trang vấn đề của hàm điểm theo nguồn tr. 33; định nghĩa $u_k$ trên mặt trang; thẻ dữ kiện cạnh công thức; ví dụ $0{,}655$ so với $\tfrac23$; "Lưu ý:" $d+1$ giá trị $J$, mỗi giá trị từ nhiều lượt; bỏ hai thẻ và câu phân tuyến trong ghi chú | 19 → 42 | 5 + hình; 587 → 608 px | khoảng 116 |
-| S34 | `L09-23` | "Hàm điểm (score function) cần xác suất dương trên mẫu" → "Hàm điểm" | sửa; thứ tự trực quan → ví dụ → định nghĩa (trước đây mở bằng định nghĩa); ví dụ tính tay $\nabla_\theta\log\pi_\theta(1\mid s)=(\tfrac13;\,-\tfrac13)$ nêu lại dữ kiện tại chỗ; "Lưu ý:" miền hỗ trợ cố định; ghi chú: $\log$ là logarit tự nhiên, phản ví dụ miền hỗ trợ đổi theo $\theta$ | 26 → 50 | 5; 545 → 622 px | khoảng 97 |
-| S35 | `L09-24` | giữ "Hàm điểm của chính sách softmax" | sửa; "Mệnh đề." + "Chứng minh." một dòng; `softmax-score.svg` vẽ lại thành hình học (ba đặc trưng, trọng tâm theo $\pi_\theta$, ba mũi tên $\psi_\theta$, xác suất $0{,}5$; $0{,}3$; $0{,}2$), bỏ câu sai "Tổng kỳ vọng…"; hết tràn | 12 → 24 | 3 + hình; 787 → 655 px, tràn phải 1310 → 1256 | khoảng 86 |
-| S36 | `L09-25` | "Ví dụ softmax hai hành động" → "Ví dụ: hàm điểm softmax hai hành động" | sửa; thẻ dữ kiện thay câu dữ kiện; tính cả $\psi_\theta(s,2)$; trung bình $(0;\,0)$ thay "$0\in\mathbb R^d$"; "Diễn giải:"; bỏ câu hỏi trùng `X02` | 20 → 21 | 5 + hình; 561 → 666 px | khoảng 81 |
-| S37 | `L09-25b` (mới) | — → "Kỳ vọng của hàm điểm" | thêm; "Mệnh đề." với ba giả thiết (khả vi, miền hỗ trợ cố định, đổi $\nabla$ với tổng hoặc tích phân); "Chứng minh." hai dòng; "Ý nghĩa:" hệ số không phụ thuộc $A$; trước đây kết quả chỉ nằm trong ghi chú diễn giả `L09-24` và câu hình | — → 34 | 3 + 2 công thức; 617 px | khoảng 121 |
-| S38 | `L09-26` | "Hàm điểm Gaussian, phương sai cố định" → "Hàm điểm của chính sách Gaussian" | sửa; "Nhắc lại:" chính sách Gaussian (cách tám trang); "Mệnh đề." + "Chứng minh." một dòng; "Ý nghĩa:" hướng dời $\mu$ và vai trò $\sigma$; ghi chú trả lời câu hỏi nguồn tr. 38 | 24 → 25 | 5; 589 → 573 px | khoảng 99 |
-| S39 | `L09-27` | "Ví dụ hàm điểm Gaussian" → "Ví dụ: hàm điểm Gaussian tại $a=1{,}5$" | sửa; $(1{,}5;\,3)$ dấu chấm phẩy; câu hỏi dùng hệ số $c$ thay "hệ số return"; "Lời giải:" hai dòng với số: $\Delta\mu=-0{,}75$, ra xa $a$ (kế hoạch D4) | 33 → 18 | 5; 572 → 449 px | khoảng 78 |
-| S40 | `X02` | "Bài tập: hai hàm điểm" → "Bài tập: hàm điểm softmax và Gaussian" | sửa, đã chuyển xuống sau `L09-27` ở C0; dữ kiện tự đủ bằng hình `score-exercise-card.svg`; bộ số softmax mới $\theta=(0;\,\log3)$, $\pi=(\tfrac14;\,\tfrac34)$ (không trùng `L09-25`); "Lời giải:" ba dòng; dòng cuối "Lưu ý:" là đầu ra cho mạch 6; `data-note-topic-id` đổi sang `lec-09-topic-09` | 20 → 45 | 5 + hình; 492 → 655 px | khoảng 106 |
-
-Ngoại lệ mật độ mạch 5: không có; trang nhiều nhất `L09-23` 50 âm tiết, 5 dòng, 1 công thức hiển thị.
-
-##### Hành trình khái niệm, mạch 5, cụm "Hàm mục tiêu" (5 phút)
-
-| bước | mã trang | dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L09-M5T`, `L09-20` ("Nhu cầu:") | Dòng "Lưu ý:" cuối `L09-19` | Cần một số đo của $\pi_\theta$ | Không gộp |
-| Trực quan | ghi chú diễn giả `L09-20`; ghi chú bài giảng | Lợi tức kỳ vọng từ trạng thái đầu (nguồn tr. 30) | — | Gộp với vấn đề |
-| Ví dụ | `L09-20` | Thẻ dữ kiện | $J=2$ | Không gộp |
-| Hình thức | `L09-20` ("Định nghĩa.", "Giả thiết:") | $G_0$, $\rho_0$, $\mathbb E_{\pi_\theta}$ | $J(\theta)=\mathbb E_{\pi_\theta}[G_0]$ | Không gộp |
-| Ứng dụng | `L09-21` | Hạ gradient của Bài 08 | $\theta\leftarrow\theta+\alpha\nabla_\theta J$; $\nabla_\theta J=(\tfrac23;\,-\tfrac23)$ | Không gộp |
-| Kiểm tra | `L09-21` ("Lưu ý:"), Bài tập 09.5 của ghi chú | — | $J$ chỉ đo được qua lượt | Kiểm tra trên lớp gộp với trang vấn đề của hàm điểm `L09-30A` |
-
-##### Hành trình khái niệm, mạch 5, cụm "Hàm điểm" (17 phút)
-
-| bước | mã trang | dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L09-30A` | Thẻ dữ kiện; $J$ chỉ đo qua lượt | Sai phân $0{,}655$ so với $\tfrac23$; cần $d+1$ giá trị $J$ có nhiễu | Không gộp (trang vấn đề theo nguồn tr. 33) |
-| Trực quan | `L09-23` ("Trực quan.") | $\nabla\pi=\pi\nabla\log\pi$ | Tổng có trọng số $\pi$ thành kỳ vọng ước lượng được bằng mẫu | Cùng trang với ví dụ và định nghĩa |
-| Ví dụ | `L09-23` ("Ví dụ.") | Hai hành động, $\theta=(\log2;\,0)$ nêu lại tại chỗ | $\nabla_\theta\log\pi_\theta(1\mid s)=(\tfrac13;\,-\tfrac13)$ | Đặt trước định nghĩa trên cùng trang |
-| Hình thức | `L09-23` ("Định nghĩa."), `L09-24` (Mệnh đề softmax), `L09-25b` (Mệnh đề kỳ vọng), `L09-26` (Mệnh đề Gaussian) | $\pi_\theta>0$, miền hỗ trợ cố định | $\psi_\theta$; hai công thức đóng; $\mathbb E[\psi_\theta]=0$ | Không gộp |
-| Ứng dụng | `L09-25`, `L09-27` | Thẻ dữ kiện; Gaussian $\phi(s)=(1;\,2)$, $a=1{,}5$ | $\psi_\theta(s,1)=(\tfrac13;\,-\tfrac13)$, $\psi_\theta(s,2)=(-\tfrac23;\,\tfrac23)$, trung bình $(0;\,0)$; $(1{,}5;\,3)$, $\Delta\mu=-0{,}75$ | Ví dụ softmax đứng trước mệnh đề kỳ vọng mà nó minh họa |
-| Kiểm tra | `L09-27` ("Câu hỏi:"/"Lời giải:"), `X02` | Hình `score-exercise-card.svg` | $(\tfrac34;\,-\tfrac34)$, $(-\tfrac14;\,\tfrac14)$, $(-1;\,-2)$ | Không gộp |
-
-Thời lượng mạch 5: `L09-M5T` 1, `L09-20` 2, `L09-21` 2, `L09-30A` 2, `L09-23` 3, `L09-24` 2, `L09-25` 2, `L09-25b` 2, `L09-26` 2, `L09-27` 2, `X02` 2 phút; tổng 22. Dữ kiện truyền: thẻ dữ kiện bài toán một bước (`one-step-card.svg`) ở `L09-20`, `L09-30A`, `L09-25`, dùng lại ở mạch 6 (`L09-28`, `L09-32`, `X03`); $\nabla_\theta J=(\tfrac23;\,-\tfrac23)$ của `L09-21` là số để mạch 6 kiểm $\sum_ar(a)\pi_\theta(a\mid s)\psi_\theta(s,a)$; hệ quả của `L09-25b` ($\mathbb E[c\,\psi_\theta]=0$) là bước bỏ phần thưởng quá khứ ở `L09-29`; dòng "Lưu ý:" cuối `X02` (hàm điểm của một bước, còn thiếu gradient theo cả lượt) là đầu vào của `L09-M6T`.
-
-Lệch khỏi nguồn (mạch 5): nguồn tr. 30–32 (hàm mục tiêu, tối ưu chính sách, gradient chính sách) gộp vào `L09-20`, `L09-21`; nguồn viết $J=V^{\pi}(s_1)$ với trạng thái đầu cố định, bài dùng $S_0\sim\rho_0$ (trường hợp riêng ghi trong ghi chú diễn giả); câu hỏi tr. 30 và cách không dùng gradient tr. 31 (leo đồi, giải thuật di truyền) đưa vào ghi chú diễn giả `L09-21` và ghi chú bài giảng; tr. 33 giữ vị trí nguồn trước hàm điểm (C0 đã chuyển về); tr. 35 và 37 là hai câu hỏi "Quiz" về hàm điểm, trả lời bằng "Mệnh đề." ở `L09-24`, `L09-26`; tr. 38 câu hỏi về vấn đề của Gaussian trả lời trong ghi chú diễn giả `L09-26`. Thêm so với nguồn: `L09-25b` (mệnh đề kỳ vọng của hàm điểm, có trong Sutton và Barto 2018, §13.4, dùng ở mạch 6), các ví dụ số trên bài toán một bước, phần phương sai của sai phân hữu hạn trong ghi chú bài giảng. Ký hiệu: $\log$ là logarit tự nhiên; $\theta=(\log2;\,0)$ (ghi chú bài giảng đổi các chỗ $\ln$ cũ).
-
-##### Rà lại mạch 5 (bước R5): thay đổi trang và mật độ
-
-| trang | thay đổi ở R5 | âm tiết sau R5 | đáy |
-|---|---|---|---|
-| `L09-21` | "Ví dụ." nêu softmax, $\phi$ đơn vị, $r=(3;\,0)$ đã biết và đạo hàm $\nabla_\theta\pi_\theta(1\mid s)$; dòng sau "Tính trực tiếp" cho $(\tfrac23;\,-\tfrac23)$; ghi chú diễn giả có đạo hàm softmax. Thẻ dữ kiện không đặt vì không đủ chỗ (dữ kiện nêu tại chỗ) | 49 | 597 px |
-| `L09-20`, `L09-30A`, `L09-25` | thẻ `one-step-card.svg` ghi "chính sách softmax"; `alt` theo | 42; 42; 21 | 649; 608; 666 px |
-| `X02` | (b) viết "Với $a=-1$: $\psi_\theta(s,a)$", "bước nhỏ" | 49 | 655 px |
-| `L09-30A`, `L09-26`, `L09-25b` | chỉ ghi chú diễn giả: $0{,}011$; câu Gaussian bị chặn khớp Mục 4 (cắt: hàm điểm của mẫu trước khi cắt; $\tanh$: mật độ sau đổi biến); điều kiện đổi đạo hàm–tích phân chặn $\lVert\nabla_\theta\pi_{\theta'}\rVert$ đều trong lân cận | — | — |
-
-#### Mạch 6 "Gradient chính sách và REINFORCE" (bước S41–S51)
-
-Thứ tự sau bước (cập nhật 2026-10-28: thêm `L09-29a`, `L09-29c`, `L09-29d`): `L09-M6T`, `L09-28`, `L09-28A`, `L09-29`, `L09-29a`, `L09-29b`, `L09-29c`, `L09-29d`, `L09-22`, `L09-30`, `L09-32`, `L09-31`, `X03`, `X03b`. `L09-22` đặt ngay trước định lý (kế hoạch D1 cho phép đặt trước hoặc gộp); đặt sau `L09-28A`, `L09-29` vì giả thiết gom các điều kiện mà ba trang đó dùng.
-
-| bước | trang | tiêu đề trước → sau | quyết định và lý do | âm tiết trước → sau | dòng, đáy | ghi chú diễn giả |
-|---|---|---|---|---|---|---|
-| S41 | `L09-M6T` | — → "6. Gradient chính sách và REINFORCE" | thêm; `id="mach-6"`; dòng dẫn theo `outline.md` nhận đầu ra của `X02`; `data-note-topic-id` `lec-09-topic-10` | — → dẫn 19, khóa 18 | 2; 450 px | khoảng 94 |
-| S42 | `L09-28` | "Tỷ số xác suất biến return thành gradient (likelihood ratio)" → "Gradient của $J$ theo tỉ số xác suất" | sửa; "Nhu cầu:" nối `X02`; ví dụ một bước với thẻ dữ kiện: $\sum_ar(a)\pi\psi=(\tfrac23;\,-\tfrac23)$ khớp tính trực tiếp; "Ký hiệu:" định nghĩa $\tau$, $p_\theta(\tau)$ trước khi dùng; "tỉ", "lợi tức"; ghi chú: $G_0(\tau)$ không phụ thuộc $\theta$, khớp sai phân $0{,}655$ | 0 → 27 | 4 + hình + 1 công thức; 563 → 670 px | khoảng 82 |
-| S43 | `L09-28A` | "Phân tích xác suất quỹ đạo" → "Xác suất của quỹ đạo" | sửa; tích $p_\theta(\tau)$ với chữ hoa; "$\rho_0$, $P$ không phụ thuộc $\theta$"; định nghĩa $\psi_t$ tại chỗ; "Ý nghĩa:" không cần $P$; bỏ câu "luận điểm trung tâm", "Trang sau dùng…" | 8 → 29 | 3 + 2 công thức; 572 → 681 px | khoảng 80 |
-| S44 | `L09-29` | "Điều kiện theo lịch sử loại phần thưởng quá khứ" → "Phần thưởng quá khứ và hàm điểm" | sửa; thứ tự lập luận: tách $G_0=G_{<t}+\gamma^tG_t$ → $\mathbb E[G_{<t}\psi_t]=0$ (Mệnh đề 09.17) → kết luận; $\psi_t$ đã định nghĩa ở `L09-28A` | 20 → 16 | 3 + 2 công thức; 683 → 606 px | khoảng 87 |
-| S45 | `L09-29b` (mới) | — → "Ví dụ: lượt hai bước" | thêm; $G_0=2{,}8$, $G_1=2$; $5{,}6\psi$ và $4{,}6\psi$ chênh $R_1\psi_1$ (kỳ vọng $0$); bỏ $\gamma^t$: $4{,}8\psi$, lệch; ghi chú dẫn Nota và Thomas (2020) | — → 31 | 6; 557 px | khoảng 94 |
-| S46 | `L09-22` | "Hợp đồng cho đạo hàm theo chính sách" → "Giả thiết cho gradient của $J$" | sửa, chuyển xuống ngay trước định lý; bốn giả thiết đánh số (G1)–(G4), điều kiện đủ cụ thể ($|R|\le R_{\max}$, $T\le T_{\max}$, đặc trưng bị chặn) bao softmax và Gaussian; "Ý nghĩa:"; bỏ "hợp đồng", câu "sai phân hữu hạn đã bị lược", câu phóng đại; `data-note-topic-id` sang `lec-09-topic-11` | 47 → 51 | 6; 510 → 507 px | khoảng 114 |
-| S47 | `L09-30` | "Mở rộng: phân bố chiếm dụng (occupancy measure)" → "Định lý gradient chính sách" | sửa, chuyển lên trước REINFORCE (cốt lõi, nguồn tr. 39); "Định lý." dạng quỹ đạo dưới (G1)–(G4); "Chứng minh." một dòng; "Dạng khác:" $\tfrac1{1-\gamma}\mathbb E_{\nu^\pi_\gamma}[q_\pi\psi]$ với $\nu^\pi_\gamma$ chuẩn hóa; "Ý nghĩa:" một lượt cho mẫu không chệch; $q_\pi$ thay $Q^\pi$; bỏ "Trực giác:", gạch ngang dài, câu "có thể lược"; hết tràn phải (1282 → 1256) | 32 → 26 | 4 + 1 công thức; 638 → 607 px | khoảng 102 |
-| S48 | `L09-32` | "Áp dụng REINFORCE cho softmax" → "Ví dụ: một cập nhật REINFORCE" | sửa, đứng trước thuật toán; thẻ dữ kiện thay "Dùng lại…"; $(1;\,-1)$, $0{,}710$; "Kiểm tra lại:" $\mathbb E[\widehat g]=\nabla J$; dấu chấm phẩy trong vector | 13 → 5 | 5 + hình; 551 → 557 px | khoảng 90 |
-| S49 | `L09-31` | "REINFORCE: thu rồi cập nhật" → "Thuật toán REINFORCE" | sửa; "Thuật toán." đủ đầu vào, khởi tạo, bốn bước, dừng; $\mathbb E[\widehat g]=\nabla J(\theta_{\mathrm{old}})$ dưới (G1)–(G4); "Lưu ý:" theo chính sách, bộ nhớ phát lại phải hiệu chỉnh; bỏ hình (chuyển sang ghi chú bài giảng, vẽ lại); ghi chú sửa lý do bỏ $\gamma^t$, biến thể cập nhật theo từng $t$, lượt bị cắt ngắn; hết tràn (748 → 565 px) | 11 → 37 | 7 (giả mã, ngoại lệ); 565 px | khoảng 115 |
-| S50 | `X03` | "Bài tập: kiểm cập nhật chính sách" → "Bài tập: cập nhật REINFORCE" | sửa; thẻ dữ kiện; (a) "phần thưởng của hành động 1 đổi thành $-3$"; (b) lượt hai bước mới $A_0=1$, $A_1=2$ (không lặp `L09-29b`); câu hỏi tham số cố định chuyển vào ghi chú | 36 → 28 | 3 + hình; 566 → 626 px | khoảng 68 |
-| S51 | `X03b` (mới) | — → "Bài tập: cập nhật REINFORCE" (lời giải) | thêm; "Lời giải:" từng bước; "Lưu ý:" phương sai $\tfrac49$, cộng $1$ vào mọi phần thưởng thành $\tfrac{16}9$, là đầu ra cho mạch 7 | — → 31 | 6; 545 px | khoảng 97 |
-
-Ngoại lệ mật độ mạch 6: `L09-31` 7 dòng (một dòng mở, bốn bước giả mã, một dòng dừng và kết luận không chệch, một dòng "Lưu ý:"), cùng lý do với `L09-09`, `L09-12`: giả mã một thuật toán trên một trang, dưới tám dòng; 37 âm tiết. Các trang khác ≤ 6 dòng, ≤ 51 âm tiết.
-
-##### Hành trình khái niệm, mạch 6, cụm "Định lý gradient chính sách" (13 phút)
-
-| bước | mã trang | dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L09-M6T`, `L09-28` ("Nhu cầu:") | Dòng "Lưu ý:" cuối `X02` | Hàm điểm của một bước chưa đủ cho cả lượt | Không gộp |
-| Trực quan | `L09-28` (ví dụ một bước, $\nabla\pi=\pi\psi$), ghi chú diễn giả `L09-29` | Thẻ dữ kiện | Thay một hành động bằng cả quỹ đạo; phần thưởng trước $A_t$ không do $A_t$ gây ra | Gộp với ví dụ |
-| Ví dụ | `L09-28`, `L09-29b` | Thẻ dữ kiện; lượt hai bước | $(\tfrac23;\,-\tfrac23)$; $5{,}6\psi$ và $4{,}6\psi$ cùng kỳ vọng | Ví dụ hai bước đặt sau phép suy diễn mà nó minh họa, trước định lý |
-| Hình thức | `L09-28` (tỉ số xác suất), `L09-28A`, `L09-29`, `L09-22`, `L09-30` | $\tau$, $p_\theta$, $H_t$ | Định lý dạng quỹ đạo và dạng phân bố chiếm dụng | Ba bước suy diễn trước định lý |
-| Ứng dụng | `L09-32` | Thẻ dữ kiện | Một mẫu $\widehat g=(1;\,-1)$, kỳ vọng bằng $\nabla J$ | Gộp với ví dụ của REINFORCE |
-| Kiểm tra | `L09-30` ("Ý nghĩa:"), `X03`, `X03b` | — | Mẫu không chệch; cập nhật kiểm được | Không gộp |
-
-##### Hành trình khái niệm, mạch 6, cụm "REINFORCE" (7 phút)
-
-| bước | mã trang | dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L09-30` ("Ý nghĩa:") | Định lý | Lấy mẫu kỳ vọng bằng một lượt | Gộp với kết quả định lý |
-| Trực quan | ghi chú diễn giả `L09-32` | Lợi tức dương tăng xác suất hành động đã chọn | — | Gộp với ví dụ |
-| Ví dụ | `L09-32` | Thẻ dữ kiện, $G_0=3$, $\alpha=0{,}1$ | $\pi(1\mid s)$: $\tfrac23\to0{,}710$; $\mathbb E[\widehat g]=\nabla J$ | Ví dụ tính tay trước thuật toán |
-| Hình thức | `L09-31` | Định lý | Thuật toán đủ đầu vào, khởi tạo, thứ tự, dừng; không chệch | Không gộp |
-| Ứng dụng | `X03` (b) | Lượt hai bước hai hành động | $\widehat g=(-0{,}267;\,0{,}267)$ | Gộp với kiểm tra |
-| Kiểm tra | `X03`, `X03b` | Thẻ dữ kiện; phần thưởng $-3$ | $0{,}621$; phương sai $\tfrac49$ | Không gộp |
-
-Thời lượng mạch 6 (cập nhật 2026-10-28): `L09-M6T` 1, `L09-28` 2, `L09-28A` 1,5, `L09-29` 1,5, `L09-29a` 1,5, `L09-29b` 2, `L09-29c` 2, `L09-29d` 1,5, `L09-22` 1, `L09-30` 2, `L09-32` 1,5, `L09-31` 1, `X03` 1, `X03b` 0,5 phút; tổng 20 (bản trước: `L09-28` 3, `L09-28A` 2, `L09-29` 2, `L09-30` 3, `L09-32` 2, `L09-31` 2, `X03b` 1). Dữ kiện truyền: thẻ dữ kiện bài toán một bước ở `L09-28`, `L09-32`, `X03`; lượt hai bước ($R_1=1$, $R_2=2$, $\gamma=0{,}9$) của `L09-29b` và `X03`; dòng "Lưu ý:" cuối `X03b` (không chệch, phương sai $\tfrac49\to\tfrac{16}9$ khi cộng hằng) là đầu vào của mạch 7 và dòng nối Bài 10.
-
-Lệch khỏi nguồn (mạch 6): nguồn tr. 39 (định lý gradient chính sách) tách thành `L09-28`, `L09-28A`, `L09-29`, `L09-22`, `L09-30`, giữ thứ tự nguồn định lý trước REINFORCE (tr. 40); thêm `L09-29b`, `X03b`; nguồn tr. 40 viết REINFORCE không có $\gamma^t$ và cập nhật theo từng bước: bài giữ $\gamma^t$ (nhất quán với $J=\mathbb E[G_0]$, Nota và Thomas 2020) và cập nhật một lần mỗi lượt (sai khác có chủ ý, ghi trong ghi chú diễn giả `L09-31`). Hình `reinforce-trajectory.svg` vẽ lại (bỏ "return", "episode"; phông chữ theo deck) và chuyển sang ghi chú bài giảng.
-
-##### Rà lại mạch 6 (bước R6): thay đổi trang và mật độ
-
-| trang | thay đổi ở R6 | âm tiết sau R6 | đáy |
-|---|---|---|---|
-| `L09-30` | "Định lý." nêu bốn giả thiết tại chỗ (G1)–(G4); "Dạng khác" thêm điều kiện lượt kết thúc do MDP, viết $q_{\pi_\theta}$; dòng "Chứng minh." chuyển vào ghi chú diễn giả (ba bước đã làm ở `L09-28`, `L09-28A`, `L09-29`) để giữ đáy | 44 | 639 px |
-| `L09-28` | "Ký hiệu:" thêm "đổi $\nabla$ với $\int$ cần giả thiết (G1)–(G4)"; bỏ "khớp tính trực tiếp" khỏi mặt trang (còn trong ghi chú diễn giả) | 28 | 670 px |
-| `L09-28A` | bỏ dòng mở "Quỹ đạo sinh bởi…" (tiêu đề và công thức đã nêu) | 24 | 681 → 596 px |
-| `L09-29` | số hiệu mệnh đề theo sau phát biểu bằng lời; nêu "$A_t\sim\pi_\theta(\cdot\mid S_t)$ khi biết $H_t$" | 23 | 649 px |
-| `L09-29b` | "nói chung có kỳ vọng khác $0$" | 31 | 557 px |
-| `L09-22` | (G4) viết "$\pi_\theta$ là softmax, hoặc Gaussian với $\sigma$ cố định; đặc trưng bị chặn"; ghi chú diễn giả bỏ câu $\mathbb E[T]$ hữu hạn | 52 | 507 px |
-| `L09-31` | "Lưu ý:" nêu trọng số $p_{\theta_{\mathrm{old}}}(\tau)/p_{\theta'}(\tau)$ | 37 | 626 px |
-| `X03`, `X03b` | (b) "Bỏ điều kiện dừng sau $A_0$"; lý do nghiêng về hành động 2 so đóng góp $1{,}2$ với $0{,}933$ | 33; 31 | 626; 545 px |
-
-#### Mạch 7 "Tổng kết và chuyển tiếp" (bước S52–S61)
-
-Khuôn theo mạch tổng kết của deck 08 (`L08-M7T`, `L08-34`/`L08-34b`, `L08-K1`/`L08-K1b`, `L08-K2`–`L08-K5`, `L08-33`). Không khái niệm mới; hành trình sáu bước `không áp dụng` cho mạch này (mọi khái niệm đã có hành trình ở mạch 2–6). `L09-33` bỏ, nội dung vào `L09-K1`, `L09-K1b`, `L09-K2b`.
-
-| bước | trang | tiêu đề | lý do tồn tại; nối trước → sau | âm tiết | dòng, đáy | ghi chú diễn giả |
-|---|---|---|---|---|---|---|
-| S52 | `L09-M7T` | 7. Tổng kết và chuyển tiếp | điểm vào mạch 7; nhận dòng "Lưu ý:" cuối `X03b` (không chệch, phương sai) → `L09-K1` | dẫn 17, khóa 14 | 2; 321 px | khoảng 89 |
-| S53 | `L09-K1` | Kết quả và giả thiết của bài | bảng `Kết quả \| Giả thiết không được bỏ \| Công thức hoặc thuật toán`, ba hàng của mạch 2–3 (phép cực đại, ước lượng kép, mục tiêu Double DQN) → `L09-K1b` | 48 | bảng 3 hàng; 501 px | khoảng 83 |
-| S54 | `L09-K1b` | Kết quả và giả thiết của bài | bốn hàng: Double Q-learning, kỳ vọng hàm điểm, định lý gradient chính sách, REINFORCE → `L09-K2` | 46 | bảng 4 hàng; 584 px | khoảng 125 |
-| S55 | `L09-K2` | So sánh bốn phương pháp | bảng `Phương pháp \| Quy tắc cập nhật \| Dữ liệu dùng \| Điều kiện dừng` cho DQN, Double DQN, Double Q-learning, REINFORCE; dòng "không điều kiện dừng nào là tiêu chuẩn hội tụ" → `L09-K2b` | 63 | bảng 4 hàng + 1 dòng; 666 px | khoảng 97 |
-| S56 | `L09-K2b` | So sánh bốn phương pháp | bảng `Phương pháp \| Giả thiết không được bỏ \| Kết luận` cho kết luận về độ chệch (không viết "hội tụ") → `L09-K3` | 70 | bảng 4 hàng; 540 px | khoảng 101 |
-| S57 | `L09-K3` | Bài tập: tổng hợp trên bài toán một bước | một bài nối hai nhóm trên thẻ dữ kiện: (a) $J$, $\nabla J$; (b) $\widehat g$ từng hành động, $\mathbb E[\widehat g]=\nabla J$; (c) $\mathbb E[\max_a\widehat r_a]$ với nhiễu $\pm1$, rồi với $r(2)=2{,}5$ → `L09-K4` | 31 | 4 + hình; 500 px | khoảng 71 |
-| S58 | `L09-K4` | Bài tập: tổng hợp trên bài toán một bước | "Lời giải:" từng câu, "Kết luận:" ($J=2$; $(\tfrac23;-\tfrac23)$; $3$ không chệch; $3{,}375$ chệch $+0{,}375$) → `L09-K5` | 31 | 5; 475 px | khoảng 100 |
-| S59 | `L09-K5` | Trả lời vấn đề trung tâm | hộp bài toán giống `L09-02c`; năm dòng có điều kiện cho mạch 2–6 kèm số; dòng "Nguồn:" → `L09-K6` | 72 | hộp + 5 dòng + nguồn; 647 px | khoảng 130 |
-| S60 | `L09-K6` | Câu hỏi tự kiểm tra | "Câu hỏi: trả lời và nêu kết quả đã dùng." và bốn câu (CT §3.2); lời giải trong ghi chú diễn giả → `L09-K7` | 52 | 5; 462 px | khoảng 100 |
-| S61 | `L09-K7` | Bài tập về nhà và tài liệu đọc | bảng `Mạch \| Bài tập` trỏ Bài tập 09.1–09.10 của ghi chú bài giảng (số sau R7) (chưa có `exercises.md`, không liên kết "Bài tập"); "Tài liệu đọc:"; liên kết "Ghi chú bài giảng"; dòng nối Bài 10 có liên kết `lecture-10-trpo-va-ppo.html` | 52 | bảng 6 hàng + 4 dòng; 586 px | khoảng 100 |
-
-Ngoại lệ mật độ mạch 7: không có; `L09-K2`, `L09-K2b`, `L09-K5` là trang so sánh, tổng kết (trần 80 âm tiết).
-
-Thời lượng mạch 7: `L09-M7T` 1, `L09-K1` 1, `L09-K1b` 1, `L09-K2` 1, `L09-K2b` 1, `L09-K3` 1, `L09-K4` 1,5, `L09-K5` 1, `L09-K6` 1, `L09-K7` 0,5 phút; tổng 10. Tổng toàn bài: $8+15+30+15+22+20+10=120$ phút.
-
-Lệch khỏi nguồn (mạch 7): nguồn không có mạch tổng kết; trang tổng kết cũ `L09-33` bỏ. Câu hỏi thảo luận của nguồn tr. 11 và 21 không đưa lên mặt trang; ghi chú bài giảng nhắc lại ở mục Câu hỏi tự kiểm tra.
-
-Rà toàn deck ở bước mạch 7: `L09-02b` liệt kê bảy tên khớp bảy tên trang tiêu đề mạch (mạch 1 là bìa); liên kết `#/1`…`#/7` mở `L09-01`, `L09-M2T`, …, `L09-M7T` (đã bấm thử); năm mục tiêu của `L09-02` ứng mạch 2–6; năm dòng của `L09-K5` ứng năm dòng của `L09-02c`; mọi `data-note-topic-id` có trong ghi chú bài giảng và ngược lại (17 mã).
-
-##### Rà lại mạch 7 (bước R7): thay đổi trang và mật độ
-
-| trang | thay đổi ở R7 | âm tiết sau R7 | đáy |
-|---|---|---|---|
-| `L09-K1` | thêm hàng "Chính sách ngẫu nhiên khi gộp trạng thái" (mục tiêu 3 của `L09-02`); bốn hàng | 75 | 635 px |
-| `L09-K1b` | hàng "Kỳ vọng của hàm điểm" thay bằng hàng "Hàm điểm" (công thức softmax, Gaussian, kỳ vọng $0$; mục tiêu 4); hàng định lý nêu đủ (G2); "Double Q&#8209;learning" không ngắt | 50 | 633 px |
-| `L09-K2` | ô dữ liệu REINFORCE bỏ `<br>`; "Double Q&#8209;learning" không ngắt | 64 | 625 px |
-| `L09-K2b` | ô Double DQN: "không bảo đảm hết chệch lên; mức giảm phải đo" | 71 | 502 px |
-| `L09-K5` | năm dòng khớp `L09-02c`: "chệch lên hoặc bằng" với điều kiện của số $\tfrac12$; "bản đánh giá không chệch, độc lập", "Double DQN chỉ gần thỏa" (bỏ $5{,}5\to4{,}6$); hành động liên tục và tiêu chí của $3{,}8$; dòng nguồn rút gọn | 76 | 644 px |
-| `L09-K6` | ghi chú diễn giả (2) có điều kiện | 52 | 462 px |
-| `L09-K7` | bảng `Mạch \| Bài tập` theo số mới (09.1–09.10; 09.1 mức nhận biết); dòng Bài 10 nêu "TRPO và PPO" | 60 | 630 px |
-| `L09-16` | ghi chú diễn giả bỏ câu về $\epsilon_{\mathrm{exp}}$-tham lam (đã có ở `L09-M4T`): 166 → 143 | 47 | 678 px |
-
-Không thêm `L09-K1c`: hai trang bảng kết quả đều dưới trần 80 âm tiết và đáy 702 px. Thời lượng mạch 7 giữ 10 phút.
-
-#### Rà cuối từ góc nhìn sinh viên (bước F): thay đổi trang và mật độ
-
-| trang | thay đổi ở F | âm tiết sau F | đáy |
-|---|---|---|---|
-| `L09-01` | luận đề: "tách việc chọn hành động khỏi việc đánh giá nó" | 70 (ngoại lệ bìa, xem mục ngoại lệ) | 499 px |
-| `L09-02c` | dòng 2–6 viết bằng lời cho người đọc lần đầu (công thức để lại cho `L09-K5`); bỏ chữ "Khi" ở đầu dòng | 79 → 94 (ngoại lệ: thay ba công thức bằng lời, mỗi dòng ≤ 2 dòng hiển thị) | 673 px |
-| `L09-03` | nguồn của $108{,}5$ (một lần chạy DQN, thực hành Bài 08) trên mặt trang; γ trong `cartpole-overestimate.svg` đặt phông có chân | 56 | 650 px |
-| `L09-06b` | "Diễn giải:" nêu lại $\mathbb E[\max_a\widehat Q^A_a]=\tfrac12$ thay cụm "một bản cho cả hai việc" | 39 | 654 px |
-| `L09-06c` | phép tính $\tfrac34\cdot0{,}5=0{,}375$, chệch $-0{,}125$ | 45 | 497 px |
-| `L09-07` | "Lưu ý:" mặt nạ cho $y_i=R_i$, $a_i^*$ không ảnh hưởng | 27 | 612 px |
-| `L09-13` | `double-q-example.svg` đảo hàng cho khớp `L09-08` (hàng trên đánh giá, mũi tên đi lên); "Diễn giải:" nêu vai tại chỗ | 21 | 694 px |
-| `L09-14` | bỏ số hiệu ghi chú trong ô bảng | 76 | 654 px |
-| `L09-15` | "Giới hạn chung:" đổi thành "Lưu ý:" | 57 | 446 px |
-| `L09-16` | "đặc trưng $x(s)$"; "tất định (Bài 04: xác định)" ở lần dùng đầu; ghi chú bỏ câu quy trình về nguồn | 52 | 678 px |
-| `L09-16b` | định nghĩa $h_i$ trên mặt trang; `aliased-grid-stochastic.svg` thêm hàng $h_i=5,4,1,4,5$; "Diễn giải:" $(5+4+1+4+5)/5=3{,}8$; ghi chú rút còn 108 | 48 | 638 px |
-| `L09-17` | "(từ đây $\theta$ là tham số của chính sách)" | 59 | 410 px |
-| `L09-19` | "Ký hiệu:" $\phi(s,a)$, $\phi(s)$ là vector đặc trưng cố định | 58 | 669 px |
-| `L09-20` | "Định nghĩa." nêu hàm mục tiêu khác mục tiêu $y_i$ của DQN | 47 | 649 px |
-| `L09-21` | "Ví dụ." nêu $\phi(s,1)$, $\phi(s,2)$ tại chỗ; ghi chú bỏ "Nguồn hỏi…" | 44 | 597 px |
-| `L09-22` | danh sách không đánh số kép | 52 | 507 px |
-| `L09-23` | "Trực quan." nêu tổng $\sum_ar(a)\nabla\pi_\theta$ thiếu trọng số $\pi_\theta$ | 43 | 630 px |
-| `L09-26` | "Chứng minh." đưa "hằng số" ra ngoài KaTeX; ghi chú bỏ "Nguồn hỏi…" | 32 | 625 px |
-| `L09-27` | nghĩa của hệ số $c$ | 25 | 501 px |
-| `L09-28` | thay "(G1)–(G4)" bằng giả thiết tại chỗ: đổi được $\nabla_\theta$ với tích phân, điều kiện đủ nêu cùng định lý | 36 | 676 px |
-| `L09-29` | bỏ số hiệu ghi chú | 21 | 606 px |
-| `L09-29b` | nhãn (i), (ii), (iii) cho ba ước lượng; hai hiệu (i) − (ii), (iii) − (ii) | 38 | 609 px |
-| `L09-30` | "Dạng khác" nêu tên và nghĩa của $\nu^\pi_\gamma$ (tần suất thăm, lượt muộn tính nhẹ hơn) | 56 | 647 px |
-| `L09-30A` | "thương sai phân" | 44 | 608 px |
-| `L09-K1` | hàng gộp trạng thái phát biểu đủ ($3{,}8$ bước, tất định có ô không tới đích); rút cột giả thiết | 72 | 676 px |
-| `L09-K1b` | giả thiết Double Q-learning là độc lập và không chệch | 53 | 633 px |
-| `L09-K2b` | thứ tự hàng DQN, Double DQN, Double Q-learning, REINFORCE như `L09-K2`; tên "DQN" | 69 | 502 px |
-| `L09-K5` | dòng 4, 6 phát biểu lại dữ kiện; ghi chú bỏ câu mở siêu văn bản | 80 | 645 px |
-| `L09-K7` | "Bài tập: mục Bài tập củng cố của ghi chú bài giảng." | 53 | 630 px |
-
-Ngoại lệ mật độ ở F: `L09-01` (bìa) 70 âm tiết; `L09-02c` 94 âm tiết, gỡ ở F2 (xem dưới).
-
-#### Bước F2: thay đổi trang và mật độ
-
-| trang | thay đổi ở F2 | âm tiết sau F2 | đáy |
-|---|---|---|---|
-| `L09-01` | luận đề có điều kiện: "đánh giá bằng một ước lượng không chệch, độc lập với ước lượng chọn bỏ được phần chệch lên này" (vẫn một câu) | 75 (ngoại lệ bìa: luận đề một câu, như `L08-01`; trước đợt sửa 58, sau R1 65) | 499 px |
-| `L09-02c` | hộp rút gọn; dòng 3 "Ước lượng đánh giá không chệch, độc lập với ước lượng chọn: …"; dòng 4 "Hành động thực, …"; dòng 6 đủ giả thiết "$R$, $T$, $\phi$ bị chặn"; mỗi dòng ≤ 19 âm tiết | 94 → 78 (gỡ ngoại lệ) | 673 px |
-| `L09-K5` | hộp và dòng 3 cùng câu với `L09-02c`; dòng "Nguồn:" rút gọn (nguồn đầy đủ trong ghi chú diễn giả) | 78 | 649 px |
-| `L09-14` | ô dữ liệu của Double DQN: "như DQN" | 72 | 654 px |
-| `L09-16b` | dòng đầu nêu chính sách ở hai ô xám bằng chữ; `alt` có hàng $h_i$ | 55 | 690 px |
-| `L09-23` | "Trực quan." mở bằng "Bài toán một bước:" | 47 | 630 px |
-| `L09-28` | câu giả thiết tách sang dòng "Giả thiết:" | 36 | 696 px |
-| `L09-30` | $\nu^\pi_\gamma$: "lần thăm ở bước muộn tính nhẹ hơn" | 59 | 647 px |
-
-Sau F2, mọi trang so sánh, tổng kết ≤ 80 âm tiết; mọi trang nội dung khác ≤ 60, trừ ngoại lệ bìa `L09-01`.
-
-#### Sửa theo phản hồi người dùng (2026-10-28): `L09-23`
-
-Phản hồi: trang "Hàm điểm" không cho thấy từ $J=\mathbb E[G_0]$ làm sao có $\nabla J=\dots$.
-
-| trang | tiêu đề | lý do tồn tại; nối trước → sau | âm tiết | dòng, đáy | ghi chú diễn giả |
+| Bước | Bài toán 1: tính chất (chệch của phép cực đại) | DQN kép (mạch 2, vòng đủ) | Q-learning kép (mạch 2, vòng rút gọn) | Bài toán 2: tính chất (chính sách tham số hóa, hàm điểm, định lý) | REINFORCE (mạch 4, vòng đủ) |
 |---|---|---|---|---|---|
-| `L09-23` | "Hàm điểm" → "Gradient của $J$ trên bài toán một bước" | dẫn xuất từng bước: $G_0=r(A_0)$, $J=\sum_a\pi_\theta r$; $\nabla_\theta r=0$; nhân, chia $\pi_\theta>0$; thành kỳ vọng theo hành động lấy mẫu; "Ý nghĩa:" một hành động cho một mẫu, không cần $r$ của mọi hành động, không cần sai phân (nhận nhu cầu của `L09-30A`) → `L09-23b`. Bỏ dòng ví dụ số trùng `L09-25` | 32 | 3 + 1 công thức `aligned` bốn dòng; 609 px | khoảng 107 |
-| `L09-23b` (mới) | "Hàm điểm" | "Định nghĩa." hàm điểm, $\nabla\pi=\pi\psi$, dạng $\nabla J=\mathbb E[r(A)\psi_\theta(s,A)]$ trên bài toán một bước, "Lưu ý:" miền hỗ trợ cố định → `L09-24` (công thức softmax), `L09-25` (số trên thẻ dữ kiện), `L09-25b` (kỳ vọng bằng $0$) | 23 | 4; 455 px | khoảng 94 |
+| 1 bài toán | `L09-1-05` (mục tiêu DQN lấy giá trị của nhanh ở Nóng), `L09-1-12` (hai bài toán) | — | — | `L09-1-08` (tham lam chỉ là luôn chậm, luôn nhanh), `L09-1-12` | — |
+| 2 ví dụ | `L09-1-06` (CartPole: $108{,}5>100$) | — | — | `L09-1-09` (hành động tham lam ở Nóng: đồng hạng → nhanh → chậm) | — |
+| 3 ứng dụng có nguồn | `L09-1-07` (Atari, notebook) | — | — | `L09-1-10` (AlphaGo, notebook) | — |
+| 4 tính chất | `L09-2-01`–`L09-2-06` (độ chệch, $\tfrac5{16}$ và $0$, phi ví dụ, Mệnh đề 09.2, ước lượng kép $\tfrac{53}{16}$, Mệnh đề 09.4) | — | — | `L09-3-01`–`L09-3-13` (chính sách tham số hóa, $J$, sai phân hữu hạn, hàm điểm, quỹ đạo, Định lý 09.20, kiểm số) | — |
+| 5a giới hạn có số của công cụ trước (bước 9 của công cụ trước, mở ý tưởng của công cụ mới) | — | `L09-1-05`: mục tiêu DQN của $\tau_0$ lấy $\tfrac{15}{16}$ của nhanh | `L09-2-15`: Q-learning một bảng ở bước 1 dùng chính $Q(\mathrm M,\mathrm{nh})=\tfrac12$ vừa ghi, $y=\tfrac54$ | `L09-3-05`: sai phân hữu hạn cần $d+1$ giá trị $J$, mỗi giá trị nhiều lượt | `L09-3-05` (cùng giới hạn) |
+| 5 ý tưởng + cập nhật tính tay | — | `L09-2-07` (một mục tiêu $\tfrac{19}8$), `L09-2-08` (Định nghĩa 09.5), `L09-2-09` (Hệ quả 09.7) | `L09-2-15` (hai bảng, đồng xu) | — | `L09-4-01` (ý tưởng, công thức), `L09-4-02` (lượt 2: $\widehat g=(3;-3)$) |
+| 6 listing + chạy tay | — | `L09-2-10`; `L09-2-11` (bước $t=5$, mục tiêu trên lô $\{\tau_2,\tau'_0\}$), `L09-2-12` (cập nhật, hàng DQN cạnh bên) | `L09-2-16` (dòng đổi tô); `L09-2-17` (lượt 1, cột Q-learning một bảng) | — | `L09-4-03`; `L09-4-04` (lượt 1) |
+| 7 cài đặt | — | `L09-2-13` | ghi chú diễn giả `L09-2-16` | — | `L09-4-05` |
+| 8 đánh giá | — | `L09-2-14` (chi phí, Atari, bản sao trễ), `L09-2-18` (phạm vi, CartPole) | `L09-2-18` (hội tụ, bộ nhớ, chệch xuống) | — | `L09-4-06`–`L09-4-09` (không chệch, phương sai, bỏ $\gamma^t$ và lượt cũ, hội tụ và chi phí) |
+| 10 câu hỏi, bài tập | — | `L09-2-19`, `L09-2-20` (Bài tập 09.12) | (chung mạch 2) | `L09-3-14`, `L09-3-15` (Bài tập 09.13) | `L09-4-10`, `L09-4-11` (Bài tập 09.16); tổng hợp `L09-4-12`, `L09-4-13` (Bài tập 09.10) |
 
-Sau rà lại: `L09-23` thêm "Ví dụ." có số trên bài toán một bước ($\nabla_\theta\log\pi_\theta(1\mid s)=(\tfrac13;-\tfrac13)$, vế phải $(\tfrac23;-\tfrac23)$), dòng chữ nêu lý do hai bước, $s$ cố định và $A=A_0$; 35 âm tiết, khối `aligned` ba dòng, đáy 659 px. `L09-23b` thêm "Ý nghĩa:"; 37 âm tiết, đáy 578 px. `L09-28` thay ví dụ một bước bằng dòng "Nhắc lại:" $\nabla_\theta J=\mathbb E[r(A)\psi_\theta(s,A)]=(\tfrac23;-\tfrac23)$; 37 âm tiết, đáy 688 px.
+- **Vòng đủ** (DQN kép, REINFORCE): ý tưởng với câu "tương tự … nhưng khác ở …" và một cập nhật tính tay → listing thân chính và hàm con trên một trang hai cột → chạy tay hiện dần ngay sau → "Cài đặt" (không khối mã; tên hàm của ghi chú ở dạng `code`) → đánh giá có nguồn và có số.
+- **Vòng rút gọn** (Q-learning kép): giới hạn có số của Q-learning một bảng → ý tưởng → listing chỉ tô dòng đổi → chạy tay trên lượt 1, cột Q-learning một bảng cạnh bên → đánh giá chung với phạm vi của DQN kép.
+- **Câu nối giữa hai nửa** (đầu mạch 3, câu nối của `L09-3-01`, và câu cuối ghi chú diễn giả `L09-2-20`): "DQN kép sửa mục tiêu, nhưng hành động vẫn chọn bằng phép cực đại." Trên mặt trang `L09-3-01`, dạng ngắn: "Tham lam nhảy khi $\Delta$ đổi dấu."; dạng đủ "Tham lam theo $Q$ đổi hành động đột ngột khi $\Delta$ đổi dấu." ở ghi chú diễn giả của trang đó (trần 40).
+- **Quan hệ tổng quát–riêng nói rõ trên mặt trang** (mỗi câu viết "… là trường hợp riêng …"):
+  - phép cực đại là trường hợp riêng của ước lượng kép khi bản $B$ trùng bản $A$: `L09-2-06`;
+  - mục tiêu DQN là trường hợp riêng của mục tiêu DQN kép khi $\theta^-=\theta$ (Hệ quả 09.7): `L09-2-09` (dòng cuối: bước $t=4$ vừa đồng bộ của Ví dụ 09.6, một trường hợp riêng, không phải phi ví dụ); câu hỏi `L09-2-19` (với $C=1$, hai thuật toán trùng nhau ở mọi bước);
+  - softmax với sở thích tuyến tính là trường hợp riêng của chính sách tham số hóa: `L09-3-02`;
+  - lượt một bước là trường hợp riêng của định lý gradient chính sách: mặt trang `L09-3-13`.
 
-Hành trình khái niệm cụm "Hàm điểm" sau sửa: Vấn đề `L09-30A`; Trực quan và Ví dụ gộp ở `L09-23` (dẫn xuất trên bài toán một bước, có số); Hình thức `L09-23b` (Định nghĩa), `L09-24`, `L09-25b`, `L09-26`; Ứng dụng `L09-25`, `L09-27`; Kiểm tra `L09-27`, `X02`. Thời lượng mạch 5 giữ 22 phút: `L09-23` 2, `L09-23b` 1 (thay 3 phút của `L09-23` cũ).
+### 1.6 Màu (NT32)
 
-#### Sửa theo phản hồi người dùng (2026-10-28): `L09-29`
-
-Phản hồi: "chứng minh quá tắt". Trang cũ dồn tách lợi tức, $\mathbb E[\psi_t\mid H_t]=0$, tính chất tháp và phép cộng theo $t$ vào hai dòng, không có bước trực quan.
-
-| trang | tiêu đề | lý do tồn tại; nối trước → sau | âm tiết | dòng, đáy | ghi chú diễn giả |
-|---|---|---|---|---|---|
-| `L09-29` | "Phần thưởng quá khứ và hàm điểm" | sửa: "Nhu cầu:" nhắc lại $\nabla_\theta J=\mathbb E[G_0\sum_t\psi_t]$ của `L09-28`, `L09-28A` (mỗi $\psi_t$ nhân cả phần thưởng trước $A_t$); "Trực quan." $A_t$ chọn sau $R_1,\dots,R_t$; hình `past-reward-timeline.svg` (ngoặc $H_t$, $G_{<t}$ nét đứt, $\gamma^tG_t$ nét liền đậm, $A_t$ hình thoi); dòng tách $G_0=G_{<t}+\gamma^tG_t$ → `L09-29a` | 32 | 4 và hình; 570 px | khoảng 83 |
-| `L09-29a` (mới) | "Phần thưởng quá khứ và hàm điểm" | thêm: "Nhắc lại:" mệnh đề kỳ vọng hàm điểm (`L09-25b`); "Bổ đề." giả thiết nêu bằng lời (chính sách Markov khi biết $H_t$, khả vi, miền hỗ trợ cố định, $G_0$ bị chặn, $\psi_t$ khả tích), kết luận $\mathbb E[G_{<t}\psi_t]=0$ và đẳng thức hai dạng; "Ý nghĩa:" → `L09-29b` minh họa | 50 | 5 và một công thức; 610 px | khoảng 93 |
-| `L09-29b` | "Ví dụ: lượt hai bước" | giữ nguyên số; nay đứng sau phát biểu, trước chứng minh: (i) − (ii) $=R_1\psi_1$ là hạng $G_{<1}\psi_1$ của bổ đề → `L09-29c` | 38 | 609 px | không đổi |
-| `L09-29c` (mới) | "Chứng minh: phần thưởng quá khứ và hàm điểm" | thêm: Bước 1 tách lợi tức; Bước 2 $\mathbb E[\psi_t\mid H_t]=0$, `aligned` bốn dòng, dòng chữ nêu lý do từng dòng → `L09-29d` | 36 | 4 và một công thức; 629 px | khoảng 103 |
-| `L09-29d` (mới) | "Chứng minh: phần thưởng quá khứ và hàm điểm" | thêm: Bước 3 tính chất tháp, `aligned` ba dòng; Bước 4 cộng theo $t$, kết thúc $\square$ → `L09-22` (giả thiết của định lý gom các điều kiện vừa dùng) | 28 | 3 và hai công thức; 691 px | khoảng 91 |
-
-Hành trình khái niệm "bỏ phần thưởng quá khứ": Vấn đề `L09-29` ("Nhu cầu:"); Trực quan `L09-29` (hình dòng thời gian); Hình thức `L09-29a` (Bổ đề); Ví dụ `L09-29b` (đặt sau phát biểu để minh họa đúng hạng mà bổ đề loại, trước chứng minh); Chứng minh `L09-29c`, `L09-29d`; Ứng dụng `L09-30` (Bước 5 của định lý), `L09-32`; Kiểm tra `X03`. Lệch quy tắc hành trình có chủ ý (ghi sau rà lại R-L0929): ví dụ `L09-29b` đặt sau phát biểu `L09-29a`, trước chứng minh `L09-29c`, `L09-29d`, thay vì trước hình thức. Lý do: phép kiểm "(i) − (ii) $=R_1\psi_1$ có kỳ vọng $0$" dùng kết luận của bổ đề với $t=1$, nên ví dụ minh họa đúng hạng mà bổ đề loại trước khi chứng minh giải thích vì sao; bước ví dụ dẫn nhập của cụm là ví dụ một bước ở `L09-28` (thẻ dữ kiện), và trực quan `L09-29` vẫn đi trước hình thức. Ghi chú bài giảng đặt Ví dụ 09.18 sau chứng minh của Bổ đề 09.22; khác thứ tự này được chấp nhận vì ghi chú đọc liền một mạch, còn trên trang chiếu chứng minh chiếm hai trang. Sau rà lại: `L09-29a` giả thiết thay "$G_0$ bị chặn" bằng $|R_{t+1}|\le R_{\max}$, $T\le T_{\max}$, thêm quy ước $\psi_t=0$ khi $t\ge T$ và "(tích phân nếu hành động liên tục)", 57 âm tiết, đáy 653 px; `L09-29d` dòng lý do của Bước 3 chuyển lên câu mở, Bước 4 nêu lý do hai dòng, 32 âm tiết, đáy 655 px. Ghi chú bài giảng: Bổ đề 09.22 mới (các kết quả sau đánh số lại 09.23–09.27).
-
-#### Giai đoạn III: bài tập `exercises.md` (2026-10-28): `L09-K7`
-
-| trang | thay đổi | âm tiết | đáy |
+| Macro | Lớp | Đại lượng | Màu |
 |---|---|---|---|
-| `L09-K7` | bảng `Mạch \| Bài tập` thêm Bài tập 09.11–09.20 của `materials/lec-09/exercises.md` theo mạch (2: 09.11, 09.18; 3: 09.11, 09.13, 09.18; 4: 09.12, 09.14, 09.16; 5: 09.15, 09.16, 09.20; 6: 09.16, 09.17, 09.19, 09.20); dòng "Bài tập 09.1–09.10: … ; 09.11–09.20: tệp bài tập, theo Sutton và Barto (2018)." thay dòng chỉ dẫn tới mục củng cố; liên kết viewer "Ghi chú bài giảng · Bài tập"; ghi chú diễn giả bỏ ý "chưa có tệp bài tập riêng", nêu nội dung tệp bài tập | 53 → 61 (trần 80 của trang bảng tổng kết) | 630 → 674 px |
+| `\tA` | `term-a` | phần thưởng $R$, $R_i$, $R_{t+1}$, $r$; lợi tức $G_t$ (tổng phần thưởng) | #B15A2B |
+| `\tB` | `term-b` | $\gamma$ | #1565C0 |
+| `\tC` | `term-c` | mục tiêu $y$, $y_i$; tham số mạng mục tiêu $\theta^-$ khi viết riêng; chỉ số $B$ của bản đánh giá, $\widehat Q^{\tC B}$ (vai của $\theta^-$ trong DQN kép) | #7B5EA7 |
+| `\tD` | `term-d` | giá trị $Q_\theta$, $\mathbf q_\theta$, dự đoán $q$, $q_i$, $q_*$, $q_\pi$, ước lượng $\widehat Q_a$ | #00796B |
 
-Dòng trên ghi số bài của đợt 2026-10-28, nay đã cũ: `exercises.md` làm lại ngày 2026-11-12 chỉ còn sáu bài 09.12–09.17. Bảng hiện hành của `L09-K7` ghi ở mục "Sửa deck theo bảng phát hiện (2026-11-13)" dưới đây.
+- Màu khớp Bài 08 và bộ hình (`scratchpad/lec09/hinh/danh-sach.md`: phần thưởng và $G_t$ nâu #B15A2B, $\gamma$ xanh #1565C0, mạng mục tiêu tím #7B5EA7, giá trị #00796B, nền ô đổi #FFE9A8).
+- $\theta$, $\alpha$, $\beta$, $\delta_i$, $\psi$, $\pi_\theta$, $J$, $\Delta$, $\widehat g$ không tô; chúng được đánh dấu bằng `\underbrace` và dòng chú giải. Hàng "hàm điểm" của `trajectory-factors-slide.svg` tô xám đậm #455A64, màu trung tính ngoài bốn màu `\tA`–`\tD` (chốt C10). Trong `double-estimator-mat-slide.svg` và `ddqn-example-slide.svg`, tím #7B5EA7 đánh dấu bản đánh giá (bản $B$, mạng mục tiêu $\theta^-$); công thức viết $\tD{\widehat Q^{\tC B}}$ và $\tD{Q_{\tC{\theta^-}}}$: giá trị lục lam, chỉ số của bản đánh giá tím. Màu không bao giờ là kênh duy nhất (hình có thêm nhãn "bản B", "mạng mục tiêu").
+- Trong mục tiêu, $\tfrac12$ là $\gamma$ (xanh); trong quy tắc cập nhật, $\tfrac14$ là $\alpha$ (đen), $\tfrac18=\alpha/\lvert B\rvert$ (đen).
+- KaTeX: không `\tag`, không chữ Việt trong `\text{}` (NT26); trạng thái và hành động chữ đứng: $\mathrm M$, $\mathrm N$, $\mathrm Q$, $\mathrm{ch}$, $\mathrm{nh}$, $\theta_{\mathrm{ch}}$, $\theta_{\mathrm{nh}}$, $k_{\mathrm{opt}}$, $p_{\mathrm M}$, $p_{\mathrm N}$. Chỉ số "kép" của $y$ viết trên mặt trang bằng chữ ngoài công thức ("mục tiêu DQN kép $y$"), không viết $y^{\text{kép}}$.
 
-#### Sửa deck theo bảng phát hiện (2026-11-13)
+### 1.7 Công thức trung tâm mỗi mạch (NT31, NT32)
 
-Theo bảng phát hiện 2026-11-13 trong `review-log.md` và quyết định G1–G11, D09 của điều phối viên. Không thêm, bỏ, tách hay gộp trang: vẫn 67 trang, 7 mạch; thứ tự trang và mọi `data-slide-id` giữ nguyên, nên các liên kết sâu của `exercises.md` (`#/3/7`, `#/5/12`, `#/6/13`, `#/6/14`, `#/7/6`, `#/7/7`) vẫn trỏ đúng `X01`, `X02`, `X03`, `X03b`, `L09-K3`, `L09-K4`. Số âm tiết đo bằng `deck_check.py`.
-
-| trang | thay đổi | quyết định | âm tiết trước → sau |
-|---|---|---|---|
-| `L09-01` | luận đề viết lại (sau kiểm lại): "Trên ước lượng không chệch có nhiễu, phép cực đại có độ chệch $\ge0$; đánh giá hành động được chọn bằng ước lượng không chệch, độc lập với bản chọn thì giá trị báo cáo không chệch lên; dưới giả thiết …, hàm điểm …" (chủ ngữ rõ ở cả ba vế) | sửa | 75 → 76 (ngoại lệ bìa, xem dưới) |
-| `L09-01c`, `L09-01d`, `L09-02c` | ghi chú diễn giả bỏ chỉ dẫn "ở phần 2", "định nghĩa ở phần 5", "nêu cùng định lý ở phần 6" | sửa | 40, 35, 78 (không đổi) |
-| `L09-02` | mục tiêu theo ghi chú: MT1 "khi nào nó bằng $0$", MT2 "vì sao $\theta^-$ chỉ gần độc lập với $\theta$", MT4 "sai phân hữu hạn (finite difference)"; ghi chú diễn giả nêu sản phẩm của từng mục và ánh xạ tệp bài tập → mục tiêu theo dòng "Mức độ" của `exercises.md` | sửa | 71 → 77 (trần 80) |
-| `L09-03` | dòng ví dụ ≤ 20 âm tiết; ghi chú diễn giả bỏ câu "chỉ là một lần chạy …" | sửa | 46 → 43 |
-| `L09-04` | "thường là chỗ nhiễu dương lớn" → "nên ưu tiên hành động có nhiễu dương lớn"; "Định nghĩa." chuyển sang `L09-06` (D09: Ví dụ 09.2 trước Định nghĩa 09.1) | sửa | 46 → 40 |
-| `L09-05` | yêu cầu "Tính $\mathbb E[\widehat Q_a]$ và $\mathbb E[\max_a\widehat Q_a]$" (thuật ngữ độ chệch chưa định nghĩa); một dòng kết "Diễn giải:"; dòng $q=(0{,}5;0)$, $q=(3;0)$ vào ghi chú diễn giả; bỏ "ví dụ sư phạm minh họa" | sửa | 34 → 30 |
-| `L09-06` | thêm "Định nghĩa." $\beta$ ở đầu trang, mệnh đề kết luận $\beta\ge0$; 6 dòng | sửa | 50 → 58 |
-| `L09-06c` | giả thiết thêm "$\widehat Q^B_a$ khả tích"; "Ý nghĩa:" không còn ví dụ số (chuyển vào ghi chú diễn giả) | sửa | 45 → 44 |
-| `L09-09` | bước 1 thêm "đặt lại môi trường khi $Z_{t+1}\lor U_{t+1}=1$"; "bộ nhớ phát lại (replay buffer)"; bước 2 viết $\lvert\mathcal D\rvert\ge N_{\mathrm{start}}$ | sửa | 58 → 60; 7 dòng (ngoại lệ giả mã đã có) |
-| `L09-12` | đầu vào thêm "số lượt $N$"; bước 4 thêm "Đầu ra:" | sửa | 34 → 46; 6 dòng |
-| `L09-16` | "gộp trạng thái (state aliasing)"; bỏ "(Bài 04: xác định)" khỏi mặt trang (vào ghi chú diễn giả); ghi chú diễn giả "có ít nhất hai trong năm ô" | sửa | 52 → 51 |
-| `L09-16b` | tách dữ kiện và yêu cầu "Tính $h_i$"; một dòng kết "Diễn giải: … tất định: ít nhất hai ô không tới đích"; dòng "Lưu ý:" Định lý 04.25 vào ghi chú diễn giả | sửa | 55 → 42 |
-| `L09-17` | định nghĩa viết "… là xác suất hoặc mật độ …"; bỏ ngoặc "từ đây $\theta$ …" (đã có trong ghi chú diễn giả) | sửa | 59 → 52 |
-| `L09-18` | yêu cầu "Xác định phân phối nào có tham số"; dòng "Diễn giải:" | sửa | 27 → 52 |
-| `L09-20` | "Giả thiết:" thêm $\lvert R_{t+1}\rvert\le R_{\max}$ (Định nghĩa 09.14) | sửa | 47 → 47 |
-| `L09-21` | "tăng gradient (gradient ascent)" | sửa | 44 → 45 |
-| `L09-23b` | "miền hỗ trợ (support)" | sửa | 37 → 38 |
-| `L09-25b` | mệnh đề viết lại, dòng ≤ 20 âm tiết | sửa | 34 → 33 |
-| `L09-27` | bỏ "(ở phần 6, $c$ là lợi tức)" khỏi mặt trang | sửa | 25 → 20 |
-| `L09-28` | "quỹ đạo (trajectory)"; "Giả thiết: … khi đó, theo tỉ số xác suất (likelihood ratio):" thay chỉ dẫn "điều kiện đủ nêu cùng định lý" | sửa | 37 → 40 |
-| `L09-30` | "Định lý. Dưới (G1)–(G4), với lượt sinh bởi $\pi_\theta$:" (giả thiết đầy đủ ở `L09-22` ngay trước, như Định lý 09.23 của ghi chú); "Dạng khác:" nêu giả thiết của Hệ quả 09.24 (MDP hữu hạn, lượt kết thúc do MDP), tên tiếng Anh của phân bố chiếm dụng chiết khấu, công thức thành công thức hiển thị; câu đọc nghĩa của $\nu^\pi_\gamma$ vào ghi chú diễn giả | sửa | 59 → 38; 2 công thức hiển thị |
-| `L09-32` | "Kiểm tra lại:" → "Diễn giải:" | sửa | không đổi |
-| `X03b` | dòng "Lưu ý:" ≤ 20 âm tiết | sửa | 31 → 24 |
-| `L09-K1`, `L09-K1b` | đồng bộ bảng kết quả của ghi chú (Mục 7): `L09-K1` bốn hàng về mục tiêu bootstrap (thêm Double Q-learning, bỏ hàng gộp trạng thái vốn không có trong bảng của ghi chú; số $3{,}8$ còn ở `L09-K5`); `L09-K1b` bốn hàng về gradient (thêm "Chính sách tham số hóa", hàng định lý có dạng phân bố chiếm dụng) ; sau kiểm lại: cột giả thiết có đủ "mục tiêu trong $\operatorname{sg}$" (Double DQN) và "hành vi theo $Q_1+Q_2$" (Double Q-learning) như note:1182–1183; để vừa khung, cột công thức bỏ chữ "dấu" và "mục tiêu" (viết $y=\dots$) | sửa | 72 → 72 (sau kiểm lại); 53 → 67 (trần 80) |
-| `L09-K7` | bảng `Mạch \| Bài tập` chép đúng bảng mạch của `exercises.md`: 2 ghi chú 09.1, 09.2; 3 09.12, ghi chú 09.3, 09.11; 4 09.13, 09.16, ghi chú 09.4; 5 09.14, 09.16, 09.17, ghi chú 09.5–09.7; 6 09.15, 09.17, ghi chú 09.8, 09.9; 7 ghi chú 09.10; chú thích "Bài tập 09.12–09.17 thuộc tệp bài tập"; dòng Bài 10 ≤ 20 âm tiết | sửa | 63 → 61 (trần 80) |
-
-Chỉ sửa ghi chú diễn giả (mặt trang giữ nguyên): `L09-08`, `X01`, `L09-13`, `L09-12`, `L09-14` (trả lời "bốn hay tám ước lượng" theo ghi chú), `L09-25`, `X02` (độ dài hàm điểm theo khoảng cách tới đặc trưng trung bình, $\sqrt2(1-\pi)$ khi hai hành động), `L09-26` (đổi biến $\tanh$), `L09-29`, `L09-29b`, `L09-29c`, `L09-29d`, `L09-22`, `L09-31`, `X03`, `L09-K2b` (nêu kết quả hội tụ thật thay câu tự nói trạng thái), `L09-K3`, `L09-K4`, `L09-K6` (câu 4 dẫn Bổ đề 09.21, Hệ quả 09.26). Dòng nguồn thay "ví dụ sư phạm", "ví dụ tính bổ sung", "bổ sung" bằng khối của ghi chú bài giảng.
-
-**Ngoại lệ mật độ hiện hành (2026-11-13).** `L09-01` (bìa) 76 âm tiết: luận đề một câu trong hộp, cùng lý do với ngoại lệ trước (75). `L09-02c` (Vấn đề trung tâm) 78 âm tiết > 60: dòng bài toán và một dòng trả lời có điều kiện cho mỗi mạch 2–6, như `L08-02c`; số này thay ghi chép "94 → 78 (gỡ ngoại lệ)" ở bước F2, vì 78 vẫn vượt trần 60 của trang nội dung. `L09-K5` 78 (trang trả lời vấn đề trung tâm thuộc mạch tổng kết, trần 80). Ngoại lệ số dòng của `L09-02b` (Nội dung, bảy mạch) và hai trang giả mã `L09-09`, `L09-31` giữ như trước. Mọi trang khác ≤ 60 âm tiết (mục tiêu, bảng so sánh, tổng kết ≤ 80); mọi dòng nội dung ≤ 20 âm tiết (dòng dẫn của trang tiêu đề mạch ≤ 25).
-
-## Bản trước đợt sửa 2026-10-28
-
-Các mục dưới đây mô tả bản trước đợt sửa (sáu section ngoài, 38 trang).
-
-
-### Hành trình khái niệm
-
-| cụm | chu trình | trang | đầu vào → sản phẩm | cốt lõi | linh hoạt |
-|---|---|---|---|---:|---:|
-| Cầu nối và sai lệch cực đại | vấn đề → trực giác → ví dụ → hình thức → ứng dụng → kiểm tra | `L09-01`–`L09-10`, `X01` | DQN → nhận dạng, tính và giảm liên hệ chọn–đánh giá | 32 phút | 0 |
-| Hai ước lượng dạng bảng | chu trình rút gọn: trực giác → thuật toán → ứng dụng → so sánh → kiểm tra | `L09-11`–`L09-15` | Double DQN → Double Q-learning và cập nhật chéo | 11 phút | 5 phút |
-| Chính sách trực tiếp | vấn đề → trực giác → ví dụ → hình thức → kiểm tra | `L09-16`–`L09-19` | giới hạn của aliasing và argmax liên tục → phân phối hành động | 14 phút | 0 |
-| Mục tiêu và hàm điểm | vấn đề → trực giác → hình thức → ví dụ → ứng dụng → kiểm tra | `L09-20`–`L09-27`, `X02` | mục tiêu episodic → hàm điểm softmax và Gaussian | 27 phút | 5 phút |
-| Gradient chính sách | hình thức → nhân quả → định lý → thuật toán → ứng dụng → kiểm tra | `L09-28`–`L09-33`, `X03` (gồm `L09-28A`, `L09-30A`) | tỷ số xác suất → reward-to-go → phân bố chiếm dụng → REINFORCE | 26 phút | 0 |
-
-### Bản đồ sáu mạch ngoài
-
-| mạch | range | chức năng | kết nối vào | đầu ra |
+| Mạch | Công thức | Số hạng có nhãn | Dòng thay số (ví dụ của mạch) | Trang |
 |---|---|---|---|---|
-| 1 | `L09-01`–`L09-03` | Cầu nối từ DQN; quy ước $O=S$. | Bài 08 về DQN | Vấn đề sai lệch cực đại cho mạch 2. |
-| 2 | `L09-04`–`L09-10`, `X01` | Nhận dạng, tính và giảm sai lệch cực đại. | Cơ chế còn thiếu ở mạch 1 | Nguyên tắc tách chọn–đánh giá cho mạch 3. |
-| 3 | `L09-11`–`L09-15` | Double Q-learning dạng bảng, cập nhật chéo. | Nguyên tắc tách ở mạch 2 | Giới hạn argmax mở đường cho mạch 4. |
-| 4 | `L09-16`–`L09-19` | Chính sách là phân phối; hai giao diện softmax/Gaussian. | Giới hạn argmax ở mạch 3 | Giao diện lấy mẫu khả vi cho mạch 5. |
-| 5 | `L09-20`–`L09-27`, `X02` | Mục tiêu episodic, giả thiết, hàm điểm. | Giao diện chính sách ở mạch 4 | Hàm điểm softmax và Gaussian cho mạch 6. |
-| 6 | `L09-28`–`L09-33` (gồm `L09-28A`, `L09-30A`), `X03` | Tỷ số xác suất, nhân quả, phân bố chiếm dụng, REINFORCE; đọc thêm sai phân hữu hạn. | Hàm điểm ở mạch 5 | Bốn hợp đồng kết bài và cầu nối sang Bài 10. |
+| 1 | $\tC{y}=\tA R+\tB\gamma(1-Z)\max_{a'}\tD{Q_{\tC{\theta^-}}(O',a')}$ ("Nhắc lại:") | (1) phần thưởng; (2) cực đại trên mạng mục tiêu | $\tau_0$: $\tC y=\tA2+\tB{\tfrac12}\max(\tfrac34;\tfrac{15}{16})=\tfrac{79}{32}$ | `L09-1-05` |
+| 2 | $\beta=\underbrace{\mathbb E\bigl[\max_a\tD{\widehat Q_a}\bigr]}_{(1)}-\underbrace{\max_a\tD{q_a}}_{(2)}$ | (1) trung bình của cực đại báo về; (2) cực đại đúng | Mát: $\beta_{\mathrm M}=\tfrac{61}{16}-\tfrac72=\tfrac5{16}$; Nóng: $\beta_{\mathrm N}=0$ (hiển thị ở `L09-2-02`) | `L09-2-01` (dòng "Trực quan."), `L09-2-02` |
+| 2 | $\tC{y_i}=\underbrace{\tA{R_i}}_{(1)}+\tB\gamma\underbrace{(1-Z_i)}_{(2)}\underbrace{\tD{Q_{\tC{\theta^-}}(O'_i,a^*_i)}}_{(3)}$, $a^*_i=\arg\max_{a'}\tD{Q_\theta(O'_i,a')}$ | (1) phần thưởng; (2) mặt nạ kết thúc; (3) mục tiêu đánh giá $a^*_i$ | $\tau_0$: $a^*=\mathrm{ch}$, $\tC y=\tA2+\tB{\tfrac12}\cdot\tfrac34=\tfrac{19}8$ | `L09-2-08` |
+| 3 | $\psi_\theta(s,a)=\underbrace{x(s,a)}_{(1)}-\underbrace{\textstyle\sum_b\pi_\theta(b\mid s)\,x(s,b)}_{(2)}$ | (1) đặc trưng của hành động đã làm; (2) đặc trưng trung bình theo chính sách | Mát, $\theta=0$: $(0;1)-(\tfrac12;\tfrac12)=(-\tfrac12;\tfrac12)$ | `L09-3-07` |
+| 3 | $\nabla J(\theta)=\mathbb E_{\pi_\theta}\Bigl[\sum_t\underbrace{\tB\gamma^t}_{(1)}\underbrace{\tA{G_t}}_{(2)}\underbrace{\psi_\theta(S_t,A_t)}_{(3)}\Bigr]$ | (1) chiết khấu; (2) lợi tức sau $A_t$; (3) hàm điểm | $\tau_0$ của lượt 1: $\tA{G_0}=\tfrac74$, $\tfrac74(-\tfrac12;\tfrac12)=(-\tfrac78;\tfrac78)$ | `L09-3-10` (dòng "Trực quan." ở `L09-3-13`) |
+| 4 | $\theta\leftarrow\theta+\alpha\,\widehat g$, $\widehat g=\sum_t\underbrace{\tB\gamma^t\tA{G_t}}_{(1)}\,\underbrace{\psi_\theta(S_t,A_t)}_{(2)}$ | (1) lợi tức chiết khấu từ bước $t$; (2) hàm điểm, hướng tăng xác suất của $A_t$ | lượt 2: $\widehat g=(3;-3)$, $\theta=\tfrac14(3;-3)=(\tfrac34;-\tfrac34)$ | `L09-4-01`, `L09-4-02` (dòng "Trực quan.") |
 
-Thứ tự vật lý trong mạch 6 là `L09-28`, `L09-28A`, `L09-29`, `L09-31`, `L09-32`, `X03`, `L09-30`, `L09-30A`, `L09-33` (thứ tự `lec-09-topic-10` → `lec-09-topic-12` → `lec-09-topic-11` → `lec-09-topic-14` → `lec-09-topic-13`). Lý do đổi thứ tự: giữ chu trình học tập REINFORCE (định lý → thuật toán → ứng dụng → kiểm tra) liền mạch trước khi vào phần mở rộng có thể lược, rồi chốt bằng trang tổng hợp `L09-33`.
+- Mỗi trang có công thức trung tâm có một dòng "Trực quan." (NT31), trừ `L09-3-10`: dòng "Trực quan." của định lý ở `L09-3-13`, ngay sau trang ý tưởng chứng minh và trang dạng phân bố chiếm dụng, vì trang định lý đã đủ trần với giả thiết (mục 7, lệch 9).
+- Mỗi kết quả chính có dòng "vì" hay trang "Ý tưởng chứng minh"/"Tính đúng" ngay sau: Mệnh đề 09.2 (`L09-2-04`, dòng "vì"), Mệnh đề 09.4 (`L09-2-06`, chuỗi đẳng thức), Hệ quả 09.7 (`L09-2-09`, dòng "vì"), Mệnh đề 09.15 (`L09-3-07`, dòng "vì"), Mệnh đề 09.16 (`L09-3-08`, dòng "vì"), Bổ đề 09.18 (`L09-3-09`, dòng "vì"), Định lý 09.20 (`L09-3-11` "Ý tưởng chứng minh"), Hệ quả 09.23 (`L09-4-06`, dòng "vì").
 
-Lý do thêm `L09-30A`: nội dung sai phân hữu hạn ở nguồn tr. 33 đã bị bỏ khỏi tuyến chính. Bản đồng bộ khôi phục thành trang “Đọc thêm: sai phân hữu hạn” ngoài tuyến chính, có thể lược, gồm một công thức xấp xỉ gradient và hai thẻ ưu điểm/giới hạn, nối từ hai cách viết gradient sang cầu nối Bài 10. Không thêm ảnh.
+### 1.8 Ký hiệu và thuật ngữ
 
-Tổng mã: 35 trang không mang mã X + 3 bài tập = 38 mã.
+- Ký hiệu theo Bảng ký hiệu của ghi chú. Vector viết $(a;b)$. Trên xe đua: $\theta=(\theta_{\mathrm{ch}};\theta_{\mathrm{nh}})$ ở cả hai vai (mạng Q ở mạch 1–2, chính sách ở mạch 3–4; hai vai không cùng công thức), $\Delta=\theta_{\mathrm{nh}}-\theta_{\mathrm{ch}}$, $p_{\mathrm M}=\Lambda(\Delta)$, $p_{\mathrm N}=\Lambda(2\Delta)$; nhiễu $\xi_a$; logistic $\Lambda$; quỹ đạo $\zeta$; chuyển đầu của lượt 2 là $\tau'_0=(\mathrm M,\mathrm{ch},1,\mathrm M)$.
+- Tên được giải thích ở lần dùng đầu trên mặt trang:
+  - Mát (M), Nóng (N), Quá nhiệt (Q), chậm (ch), nhanh (nh), $\gamma$, mức nóng $o$, lượt 1 với $\tau_0,\dots,\tau_3$, lượt 2 với $\tau'_0$, $\theta=(\theta_{\mathrm{ch}};\theta_{\mathrm{nh}})$: `L09-1-02`;
+  - DQN "mạng Q sâu (deep Q-network, DQN)": `L09-1-02`; mạng trực tuyến $\theta$, mạng mục tiêu $\theta^-$ (chép $\theta$ ở lần đồng bộ trước, sau bước 3): hàng bảng `L09-1-05`; $Z$, $O'$: chú giải "Nhắc lại:" `L09-1-05`; giá trị đúng $q_*$: bảng `L09-1-05`; $v_*$: ô bảng `L09-2-07`;
+  - $\Delta$: `L09-1-08`; vector giá trị $\mathbf q_\theta(o)$: đầu cột bảng `L09-1-09`; $J$ "lợi tức kỳ vọng từ Mát": bảng `L09-1-08`; $\pi_*$ "chính sách tối ưu": bảng `L09-1-08`; CartPole: `L09-1-06`;
+  - $q_a$, $\widehat Q_a$, nhiễu $\xi_a$, tập hành động $\mathcal A$, $\beta$: `L09-2-01`; $c$, $d$: ghi chú diễn giả `L09-2-03` (công thức độ lớn ở ghi chú diễn giả, chốt cổng NT); $\widehat Q^A$, $\widehat Q^B$, $a^*$: `L09-2-05`; ba thành phần của bộ ba bất ổn (xấp xỉ hàm, bootstrap, học khác chính sách): ô bảng `L09-2-18`, tên "bộ ba bất ổn" chỉ ở ghi chú diễn giả;
+  - $a^*_i$: `L09-2-08`; $N$, $N_{\mathrm{start}}$, $F$, $C$, $k_{\mathrm{opt}}$, $U$: chú thích `▷` của listing `L09-2-10`; bước học $\alpha$, $\lvert B\rvert$, $N=4$, $C=2$ của ví dụ: dòng "Nhắc lại:" `L09-2-11`; $Q_1$, $Q_2$: `L09-2-15`; $Q_u$, $Q_e$, số lượt $K$, số bước tối đa $L$: `L09-2-16` (Q-learning kép không dùng chữ $M$; $M$ chỉ là số lượt của REINFORCE);
+  - $\pi_\theta$, $\theta$ là tham số của chính sách: `L09-3-01` (đổi vai so với mạch 2); $h$, $x(s,a)$ (hai đặc trưng viết ra, không dùng $e_a$ trên mặt trang), $\Lambda$: `L09-3-02`; $\mu_\theta$, $\sigma$, $\varepsilon$: `L09-3-03`; $J(\theta)$, $G_0$: `L09-3-04`; $\epsilon$, $e_k$, $d$: `L09-3-05`; $\psi_\theta$: `L09-3-06`; $c$ (hệ số không phụ thuộc hành động): `L09-3-08`; $\zeta$, $\mu_0$, $p_\theta(\zeta)$, $\psi_t$: `L09-3-09`; $G_t$: `L09-3-10`; $H_t$, $G_{<t}$: `L09-3-11`; $\nu^\pi_\gamma$, $q_\pi$: `L09-3-12`; "hành lang ngắn": `L09-3-15`;
+  - $\widehat g$: `L09-4-01`; $M$ (số lượt): `L09-4-03`; $\pi_0$ (chính sách tại $\theta=0$), "lượt ngắn": `L09-4-07`; $T$ (số bước của lượt): `L09-4-09`.
+- Thuật ngữ (VP-RL-11): tiếng Việt trước, tiếng Anh trong ngoặc ở lần đầu trên trang nội dung: DQN kép (Double DQN) `L09-1-07`; độ chệch của phép cực đại (maximization bias) `L09-2-01`; ước lượng kép (double estimator) `L09-2-05`; Q-learning kép (Double Q-learning) `L09-2-15`; chính sách tham số hóa (parameterized policy) `L09-3-01`; sở thích hành động (action preference) `L09-3-02`; hàm mục tiêu (objective) `L09-3-04`; sai phân hữu hạn (finite differences) `L09-3-05`; hàm điểm (score function) `L09-3-06`; mẹo tỉ số khả năng (likelihood-ratio trick) `L09-3-11`; phân bố chiếm dụng chiết khấu (discounted state-occupancy distribution) `L09-3-12`; hàm mất mát thay thế (surrogate loss) `L09-4-05`.
+- Tên thủ tục viết hoa theo ghi chú: DQN-KÉP, MỤC-TIÊU-DQN-KÉP, CHỌN-ε-THAM-LAM, LƯU-MẪU, RÚT-LÔ, BƯỚC-GRADIENT, ĐỒNG-BỘ (Thuật toán 09.6); CẬP-NHẬT-KÉP (Thuật toán 09.10); REINFORCE, SINH-LƯỢT, TÍNH-LỢI-TỨC, HÀM-ĐIỂM, CẬP-NHẬT-CHÍNH-SÁCH (Thuật toán 09.22).
+- Tên hàm Python (ghi chú §2.3, §2.5, §4.2, Nhận xét 09.8, 09.24): `double_dqn_target`, `train_double_dqn`, `double_q_update`, `softmax_policy`, `score_softmax`, `compute_returns`, `reinforce_grad`, `sample_action`, `generate_episode`, `policy_update`, `train_reinforce`; notebook: `dqn_loss(..., double=False)`, `reinforce_loss`, `torch.no_grad()`, `argmax`, `gather`.
 
-### Bảng note-topic-id → data-slide-id
+### 1.9 Câu hỏi mỗi mạch và hiểu nhầm (NT33, TB22)
 
-| note-topic-id | data-slide-id |
-|---|---|
-| `lec-09-topic-01` | `L09-01`, `L09-02`, `L09-03` |
-| `lec-09-topic-02` | `L09-04`, `L09-05`, `L09-06` |
-| `lec-09-topic-03` | `L09-07`, `L09-08`, `X01` |
-| `lec-09-topic-04` | `L09-09`, `L09-10` |
-| `lec-09-topic-05` | `L09-11`–`L09-15` |
-| `lec-09-topic-06` | `L09-16`–`L09-19` |
-| `lec-09-topic-07` | `L09-20`–`L09-22` |
-| `lec-09-topic-08` | `L09-23`–`L09-25`, `X02` |
-| `lec-09-topic-09` | `L09-26`, `L09-27` |
-| `lec-09-topic-10` | `L09-28`, `L09-28A`, `L09-29` |
-| `lec-09-topic-11` | `L09-30` |
-| `lec-09-topic-12` | `L09-31`, `L09-32`, `X03` |
-| `lec-09-topic-13` | `L09-33` |
-| `lec-09-topic-14` | `L09-30A` |
+| Mạch | Trang | Câu hỏi | Đáp án đúng | Phương án sai ↔ hiểu nhầm |
+|---|---|---|---|---|
+| 1 | `L09-1-11` | Trên cùng đặc trưng, chính sách chọn nhanh với xác suất $\tfrac14$ ở Mát, $\tfrac1{10}$ ở Nóng: $J$ so với $2$ của luôn chậm? | C. $J>2$: $\tfrac{308}{135}\approx2{,}28$ | A. $J<2$ ↔ nghĩ trộn hai hành động chỉ cho một giá trị nằm giữa hai chính sách tham lam, $-\tfrac23$ và $2$; B. $J=2$ ↔ nghĩ chính sách gần như luôn chậm ($\tfrac34$ ở Mát, $\tfrac9{10}$ ở Nóng) nên có giá trị của luôn chậm. Ghi chú diễn giả thêm hiểu nhầm nền của cả hai: chuyển kết quả "MDP hữu hạn luôn có chính sách tối ưu tất định" sang một lớp bị đặc trưng giới hạn (Sutton và Barto tr. 323 nói ngược lại khi xấp xỉ hàm); phương án "không so được" của dàn ý ở ghi chú diễn giả |
+| 2 | `L09-2-19` | Với $C=1$ (đồng bộ sau mỗi bước tối ưu), DQN kép và DQN có cho cùng $\theta$ sau bước $t=5$ của Ví dụ 09.6? (câu tự kiểm tra 2 của ghi chú §2) | A. có | B. không ↔ đọc "giảm đánh giá cao" thành "luôn hạ mục tiêu" (lời giải trên mặt trang bác B); C. chỉ khi $Z=1$ ↔ nghĩ dấu bằng của Hệ quả 09.7 chỉ xảy ra khi mẫu kết thúc |
+| 3 | `L09-3-14` | Tại $\theta=(0;-\ln3)$, $\psi_\theta(\mathrm M,\mathrm{nh})$ bằng? | B. $(-\tfrac34;\tfrac34)$ | A. $(0;1)$ ↔ quên trừ đặc trưng trung bình; C. $(-\tfrac14;\tfrac14)$ ↔ đổi chỗ hai xác suất: gán $\tfrac14$ cho đặc trưng của chậm, $\tfrac34$ cho đặc trưng của nhanh, $(0;1)-\bigl(\tfrac14(1;0)+\tfrac34(0;1)\bigr)$; D. $(\tfrac34;-\tfrac34)$ ↔ trừ ngược chiều |
+| 4 | `L09-4-10` | $\Delta=-\tfrac32$ đã qua đỉnh ($\Delta\approx-1{,}27$, nêu ở ghi chú diễn giả). Bước REINFORCE trên lượt 2 ($\alpha=\tfrac14$) làm $J$ tăng hay giảm? | B. giảm (bài tổng hợp `L09-4-13` cho $2{,}2792\to2{,}0230$) | A. tăng, vì không chệch ↔ nhầm kỳ vọng với từng lượt (lời giải trên mặt trang bác A); C. không đổi ↔ nghĩ gần điểm dừng thì bước bằng không, trong khi $\widehat g$ của một lượt khác $\nabla J$. Ba phương án, khớp mặt trang (v3 bỏ phương án "tăng, vì $\alpha$ đủ nhỏ" của v2) |
 
-Tổng: 38 `data-slide-id` duy nhất, 38 `data-note-topic-id`, đủ 14 topic và 6 section ngoài.
+- Mỗi câu đứng sau ý chính cuối của mạch (NT33, TB22), trước trang "Bài tập: …". Đáp án đúng không in ở trang trước: `L09-1-11` cần giải hệ Bellman; `L09-2-19` cần áp Hệ quả 09.7 ở mọi bước rồi quy nạp; `L09-3-14` cần tính hàm điểm tại một $\theta$ mới; `L09-4-10` cần suy chiều của bước từ dấu các đóng góp, trước khi bài tổng hợp tính số. Lời giải trên mặt trang (fragment) nêu đáp án và bác phương án nhiễu hấp dẫn nhất; lý do của từng phương án còn lại ở ghi chú diễn giả. Bảng hay hình lời giải là fragment hiện cùng "Lời giải:".
+- Câu hỏi mạch 1 đứng sau hai ví dụ và hai ứng dụng, trước trang hai bài toán: đáp án của nó là lý do của bài toán 2.
+- Cách hỏi trên lớp (giơ tay theo phương án, thời gian chờ) chỉ ghi ở đây, không trong ghi chú diễn giả (VP5, VP8): mỗi câu hỏi khoảng 2 phút, người học chọn trước khi hiện lời giải.
 
-Các cột thời lượng không tính các trang `X`. Tổng thời lượng vẫn 110 phút cốt lõi + 10 phút linh hoạt = 120 phút chính, cộng 30 phút chữa bài nằm ngoài 120 phút chính, không gọi là vượt giờ. Toàn bộ cầu nối tỷ số xác suất, nhân quả và phân bố chiếm dụng là cốt lõi, riêng `L09-30` và `L09-30A` là mở rộng có thể lược. Phần linh hoạt gồm bảng so sánh ở `L09-14` và nhánh Gaussian ở `L09-26`–`L09-27`; sai phân hữu hạn chỉ còn ở trang đọc thêm `L09-30A`.
+### 1.10 Quy ước markup (`order_check.py`)
 
-### Truyền dữ kiện
+- Mạch 1 `data-mach="mo-dau"`; mạch 2 `data-mach="chinh" data-bai-toan="1"`; mạch 3 và mạch 4 `data-mach="chinh" data-bai-toan="2"`; mạch 5 `data-mach="tong-ket"`.
+- Bài toán 1: `bai-toan` `L09-1-05`, `vi-du` `L09-1-06`, `ung-dung` `L09-1-07` (ba trang mang `data-bai-toan="1"`), `tinh-chat` đầu tiên `L09-2-01`. Bài toán 2: `bai-toan` `L09-1-08`, `vi-du` `L09-1-09`, `ung-dung` `L09-1-10` (mang `data-bai-toan="2"`), `tinh-chat` đầu tiên `L09-3-01`. Trang `L09-1-12` (hai bài toán) `data-buoc="bai-toan"` không có `data-bai-toan`. Thứ tự lần đầu bai-toan → vi-du → ung-dung → tinh-chat đúng cho cả hai.
+- `data-thuat-toan` và `data-vai`:
+  - `dqn-kep` (`L09-2-07`–`L09-2-14`), `data-vai="chinh"` ở `L09-2-10`: `y-tuong` `L09-2-07`, `L09-2-08`; `tinh-chat` `L09-2-09`; `chay-tay` `L09-2-11` (có `.fragment`) ngay sau listing; `cai-dat` `L09-2-13`; `danh-gia` `L09-2-14`;
+  - `q-learning-kep` (`L09-2-15`–`L09-2-18`), `data-vai="phu"` ở `L09-2-16`: `y-tuong` `L09-2-15`, `chay-tay` `L09-2-17` ngay sau listing, `danh-gia` `L09-2-18`; bảng `L09-2-18` đánh giá cả DQN kép (ô "Có bảo đảm", "Không có bảo đảm"), nhưng một trang chỉ mang một `data-thuat-toan`, nên `danh-gia` của `dqn-kep` vẫn là `L09-2-14`;
+  - `reinforce` (`L09-4-01`–`L09-4-13`), `data-vai="chinh"` ở `L09-4-03`: `y-tuong` `L09-4-01`, `L09-4-02`; `chay-tay` `L09-4-04` ngay sau listing; `cai-dat` `L09-4-05`; `danh-gia` `L09-4-06`–`L09-4-09`.
+- Mỗi mạch `chinh` có `cau-hoi` và `bai-tap`: `L09-2-19`/`L09-2-20`, `L09-3-14`/`L09-3-15`, `L09-4-10`/`L09-4-11`, `L09-4-12`, `L09-4-13`. Ghi chú diễn giả của `L09-1-07`, `L09-1-10` có năm và "Nguồn".
+- Trang tiêu đề mạch: `section.strand-title`, `data-buoc="tieu-de-mach"`, `id="mach-k"`, `data-slide-id="L09-k-00"`; `h2` gồm `span.strand-number` và tên; `p.strand-keys strand-keys-list` với ≤ 5 `span.key`; không dòng dẫn, không hình (NT-RL-18).
+- Listing: `div.algo-listing-cols code-left`, `pre.algo-listing` > `code.hljs.nohighlight[data-noescape data-trim]`, `span.algo-name`, `span.line-changed`, `span.algo-comment`, một TAB mỗi mức; ≤ 14 dòng mỗi cột, ≤ 20 dòng mỗi thủ tục. Bảng chạy tay: `table.trace.calc`, hàng `tr.trace-step.fragment[data-fragment-index]`, ô đổi `td.trace-cell-changed`.
 
-- Ví dụ Rademacher từ `L09-05` đi vào `X01`; Jensen ở `L09-06` giải thích kết quả.
-- Hai vector $Q_{\theta^-}=(2,7)$ và $Q_\theta=(4,1)$ đi từ bài tập `X01`; bộ số trên trang chiếu `L09-08` là $(5,4)$ và $(3,6)$, hai bộ khác nhau có chủ ý.
-- Giao diện chọn–đánh giá ở `L09-07` được đối chiếu với cập nhật chéo ở `L09-11`–`L09-14`.
-- Trực giác lấy mẫu ở `L09-17` và hai giao diện ở `L09-19` định kiểu cho softmax `L09-24` và Gaussian `L09-26`.
-- Quy ước $(S_t,A_t,R_{t+1})$, $0\le\gamma&lt;1$ và $G_t$ ở `L09-20` được giữ nguyên trong định lý, ước lượng, thuật toán và bài tập.
-- Hàm điểm ở `L09-23` đi qua hai ví dụ rồi thành nhân tử trong xác suất quỹ đạo `L09-28` và ước lượng `L09-31`.
-- Đặc trưng softmax và xác suất $2/3$ đi từ `L09-25` đến cập nhật `L09-32`; `X03` đổi dấu return để kiểm một cập nhật mới, không chép lại đáp án.
+### 1.11 Sơ đồ neo
 
-### Chu trình trọng tâm
+`anchor-max-deck-slide.svg` (1000×650, nhãn ≤ 5 âm tiết; đặt rộng 820 px ở `L09-1-04`, 700 px ở `L09-5-03`): khối chung "cực đại trên ước lượng"; nhánh trái "bài toán 1: mục tiêu chệch lên" → "thuật toán chính: DQN kép, tách chọn, đánh giá"; nhánh phải "bài toán 2: chính sách đổi đột ngột" → "khái niệm: chính sách tham số hóa" → "tính chất: định lý gradient chính sách" → "thuật toán chính: REINFORCE, lấy mẫu lượt"; hai nhánh gặp ở "Tổng kết". Dùng ở `L09-1-04` (Nội dung, cạnh danh sách năm mạch) và `L09-5-03` (Vấn đề trung tâm, nhắc lại, hình định tính TB32). Hình không có khối Q-learning kép: Q-learning kép là vòng rút gọn trong mạch 2, và danh sách mạch ở `L09-1-04` gọi tên mạch 2 đủ. Các bản tô `anchor-max-l2`, `-l3`, `-l4` không dùng: trang tiêu đề mạch theo NT-RL-18 không có hình (như Bài 08; mục 7, lệch 2).
 
-#### Sai lệch cực đại và Double DQN
+## 2. Bản đồ mạch
 
-Vấn đề ở `L09-03`–`L09-04`; trực giác và ví dụ ở `L09-04`–`L09-05`; hình thức ở `L09-06`–`L09-07`; ví dụ số ở `L09-08`; kiểm tra ở `X01`; hợp đồng tensor ở `L09-09`; giới hạn ở `L09-10`, sau khi công thức Double DQN đã xuất hiện và bài tập đã kiểm cơ chế. `X01` kiểm cơ chế; `L09-10` chốt giới hạn rồi chuyển sang hai bảng.
+| Mạch | `data-mach` | Trang tiêu đề | Câu hỏi của mạch (NT13) | Chức năng | Đầu vào | Đầu ra | Đóng góp | Phút |
+|---|---|---|---|---|---|---|---|---:|
+| 1. Mở đầu | `mo-dau` | không (bìa) | Phép cực đại trên giá trị ước lượng gây hại ở đâu trong DQN? | hai hiện tượng của phép cực đại, hai ứng dụng, hai bài toán, câu hỏi trung tâm | DQN và Ví dụ 08.11 (Bài 08); đặc trưng mức nóng (Bài 07) | mục tiêu $\tfrac{79}{32}$ lấy giá trị của nhanh; tham lam chỉ đạt $J\le2$; chính sách ngẫu nhiên đạt $\tfrac{308}{135}$ | đặt hai bài toán | 14 |
+| 2. Chệch dương của phép cực đại và DQN kép | `chinh` (bài toán 1) | `L09-2-00` | Mục tiêu bootstrap nào không chệch lên khi giá trị ước lượng có sai số, và DQN kép đạt điều đó tới đâu? | tính chất có số, DQN kép vòng đủ, Q-learning kép vòng rút gọn | mục tiêu DQN, $\theta$, $\theta^-$ cuối lượt 1 | $\beta\ge0$; ước lượng kép; mục tiêu DQN kép, chạy tay; phạm vi | giải bài toán 1 | 37 |
+| 3. Chính sách tham số hóa và định lý gradient chính sách | `chinh` (bài toán 2) | `L09-3-00` | Viết $\nabla J$ thế nào để ước lượng được từ một lượt, không cần mô hình $p$? | tính chất của bài toán 2 | lớp tham lam bị giới hạn, chính sách $\tfrac{308}{135}$ | softmax, $J$, hàm điểm, $\nabla J=\mathbb E[\sum_t\gamma^tG_t\psi_t]$ | công cụ cho mạch 4 | 32 |
+| 4. Học trực tiếp chính sách: REINFORCE | `chinh` (bài toán 2) | `L09-4-00` | Một lượt cho bước tăng gradient nào, và bước đó chệch, dao động, tốn kém bao nhiêu? | thuật toán chính vòng đủ, bài tổng hợp | định lý gradient chính sách | REINFORCE, không chệch, phương sai lớn; $J\approx2{,}24>2$ sau $1\,000$ lượt | giải bài toán 2 | 27 |
+| 5. Tổng kết | `tong-ket` | `L09-5-00` | Mỗi cách sửa phép cực đại đúng dưới giả thiết nào, và còn giới hạn gì? | kết quả, phương pháp và giới hạn, trả lời câu hỏi trung tâm, bài tập về nhà | cả bài | giới hạn phương sai, tên "đường cơ sở" | đóng bài | 10 |
+| **Tổng** | | | | | | | | **120** |
 
-#### Double Q-learning
+## 3. Từng trang
 
-Đây là chu trình rút gọn vì vấn đề chọn–đánh giá đã được thiết lập ở cụm trước. Trực giác ở `L09-11`; thuật toán ở `L09-12`; ứng dụng số ở `L09-13`; so sánh ở `L09-14`; kiểm tra ở `L09-15`. `L09-13` được đánh dấu rõ là ứng dụng, không chỉ là ví dụ số.
+### Mạch 1. Mở đầu
 
-#### Chính sách trực tiếp và hàm điểm
+- **Dòng dẫn (cho người viết, không lên trang):** phép cực đại trên giá trị ước lượng làm hai việc trong DQN, và mỗi việc gây một hiện tượng có số trên xe đua.
+- **Câu chuyện:** Cuối lượt 1 của Ví dụ 08.11, mục tiêu DQN của $\tau_0$ bằng $\tfrac{79}{32}$ vì mạng mục tiêu báo $\tfrac{15}{16}$ cho nhanh ở Nóng, trong khi $q_*(\mathrm N,\mathrm{nh})=-10$; trên CartPole, giá trị mạng báo vượt cận $100$ của mọi lợi tức. Ở bước chọn hành động, đặc trưng mức nóng chỉ cho hai chính sách tham lam, $J=2$ và $J=-\tfrac23$, và hành động tham lam ở Nóng đổi hẳn khi $\theta$ đổi ít. Một chính sách ngẫu nhiên trên cùng đặc trưng đạt $\tfrac{308}{135}>2$ ("Câu hỏi:"). Hai hiện tượng cho hai bài toán: mục tiêu không chệch lên, và học trực tiếp một chính sách khả vi.
+- **Thứ tự trên deck:** 1-01 → 1-13 (NT-RL-14 bước 1–3 cho cả hai bài toán, rồi câu hỏi, hai bài toán, vấn đề trung tâm).
 
-Vấn đề biểu diễn ở `L09-16`: chính sách tối ưu tất định có thể tồn tại trong MDP quan sát đầy đủ, còn chính sách trực tiếp cung cấp phân phối khả vi, lấy mẫu và hành động liên tục. Trực giác ở `L09-17`; ví dụ hai họ phân phối ở `L09-18`; hình thức và kiểm tra chuẩn hóa ở `L09-19`. Mục tiêu ở `L09-20`–`L09-21`; hợp đồng đạo hàm ở `L09-22`; hình thức hàm điểm ở `L09-23`, `L09-24`, `L09-26`; ví dụ ở `L09-25`, `L09-27`; kiểm tra ở `X02`.
+#### `L09-1-01` DQN kép và gradient chính sách: tách chọn khỏi đánh giá, học trực tiếp chính sách
+- **Dữ liệu:** `data-buoc="bia"`. Mã dàn ý A01.
+- **Mặt trang:** `h3` "Học tăng cường và lập kế hoạch · Bài 09"; `h1` như tiêu đề; tên trường; năm học 2026–2027. Không dòng luận điểm (NT-RL-8).
+- **Số đếm:** không đếm.
+- **Ghi chú diễn giả:** Bài trước dựng DQN: mạng Q học từ bộ nhớ phát lại, mục tiêu tính bằng mạng mục tiêu. Bài này xét phép cực đại trên giá trị ước lượng, có mặt ở hai chỗ của DQN. Ở mục tiêu, nó làm giá trị chệch lên; DQN kép tách việc chọn hành động khỏi việc đánh giá hành động đó. Ở bước chọn hành động, nó làm chính sách nhảy bậc; gradient chính sách học trực tiếp một phân phối hành động khả vi, với thuật toán REINFORCE. (≈ 110 âm tiết)
+- **Lý do:** NT11, NT-RL-8. **Mục tiêu:** khung. **Liên kết:** → tiên quyết.
+- **Quyết định:** sửa (bìa cũ `L09-01` có tên tiếng Anh "Double DQN" đứng trước; VP-RL-11).
 
-#### REINFORCE
+#### `L09-1-02` Tiên quyết và quy ước
+- **Dữ liệu:** `data-buoc="tien-quyet"`, `class="compact"`. Mã dàn ý A02 (gộp phần đối tượng của A11).
+- **Mặt trang:**
+  - hai cột (`grid2 fig-left`):
+    - hình: `../lec-04/racing-mdp-deck.svg` (`img/lec-04/`, 800×470, chữ nhỏ nhất 22 px; rộng 600 px); alt: "Xe đua. Ba nút Mát (M), Nóng (N), Quá nhiệt (kết thúc, v = 0). Nhãn cạnh: hành động · xác suất · phần thưởng. Mát, chậm · 1 · +1 về Mát; Mát, nhanh · ½ · +2 về Mát và · ½ · +2 sang Nóng; Nóng, chậm · ½ · +1 về Mát và · ½ · +1 ở Nóng; Nóng, nhanh · 1 · −10 vào Quá nhiệt."
+    - cột phải:
+      - "**Nhắc lại:** xe đua, nhãn cạnh: hành động · xác suất · phần thưởng; $\tB\gamma=\tfrac12$."
+      - "Hai lượt của chính sách đều, $\pi(a\mid s)=\tfrac12$:"
+      - hiển thị: $$\begin{aligned}&\mathrm M\xrightarrow[\tau_0]{\mathrm{nh},\,\tA{+2}}\mathrm N\xrightarrow[\tau_1]{\mathrm{ch},\,\tA{+1}}\mathrm M\xrightarrow[\tau_2]{\mathrm{nh},\,\tA{+2}}\mathrm N\xrightarrow[\tau_3]{\mathrm{nh},\,\tA{-10}}\mathrm Q\\&\mathrm M\xrightarrow[\tau'_0]{\mathrm{ch},\,\tA{+1}}\mathrm M\xrightarrow{\mathrm{nh},\,\tA{+2}}\mathrm N\xrightarrow{\mathrm{nh},\,\tA{-10}}\mathrm Q\end{aligned}$$
+      - "Mức nóng $o(\mathrm M)=1,\ o(\mathrm N)=2$; mạng Q sâu (deep Q-network, DQN) dùng $\tD{Q_\theta(o,a)}=o\,\theta_a,\ \theta=(\theta_{\mathrm{ch}};\theta_{\mathrm{nh}})$."
+- **Số đếm:** ≈ 31 (đo, `dem_mat_do_l09.py`; hình của Bài 04 không có nhãn dài); trần 40.
+- **Ghi chú diễn giả:** Đây là xe đua của các bài trước, ví dụ của Klein và Abbeel, CS188. Chậm ở Mát cho một điểm và giữ Mát; nhanh ở Mát cho hai điểm và sang Nóng với xác suất một nửa; nhanh ở Nóng cho âm mười và kết thúc. Với $\gamma=\tfrac12$, $q_*=(\tfrac{11}4;\tfrac72;\tfrac52;-10)$, chính sách tối ưu lái nhanh ở Mát, chậm ở Nóng. Hai lượt do chính sách đều sinh; chuyển đầu của lượt 2 viết $\tau'_0$. Ở mạch 3 và 4, cùng chữ $\theta$ là tham số của chính sách; hai vai không bao giờ cùng một công thức. (≈ 140 âm tiết)
+- **Lý do:** NT11; mọi tên của ví dụ chung có nghĩa trên mặt trang trước khi dùng (yêu cầu tác giả 2026-12-27); xác suất chuyển trên hình cần cho hệ Bellman của `L09-1-11` và xác suất quỹ đạo `L09-3-09`. **Mục tiêu:** khung. **Liên kết:** ← bìa; → mục tiêu.
+- **Bước tiến:** Nêu đủ xe đua, hai lượt và mạng Q của Bài 08, mọi trang sau dùng chúng.
+- **Quyết định:** sửa (bốn trang tiên quyết cũ `L09-01b`–`L09-01d` gộp thành một; dòng "Nhắc lại:" của mục tiêu DQN chuyển xuống `L09-1-05`, nơi dùng nó).
 
-Tỷ số xác suất ở `L09-28` viết $J=\int G_0p_\theta d\tau$ rồi likelihood ratio; `L09-28A` tách phân tích quỹ đạo $p_\theta(\tau)=\rho_0\prod\pi_\theta P$ và $\nabla\log p=\sum_t\psi_t$, một luận điểm trung tâm nối sang `L09-29`. Hai trang lân cận quanh `L09-28A` đã rà: `L09-27` kết cụm hàm điểm, `L09-29` mở cầu nối nhân quả; ranh giới section 5→6 nằm giữa `X02` và `L09-28`. `L09-30` là phần mở rộng về phân bố chiếm dụng, có thể lược khi thiếu thời gian; `L09-30A` là trang đọc thêm sai phân hữu hạn, cũng có thể lược. Thuật toán ở `L09-31`; ứng dụng softmax ở `L09-32`; kiểm tra ở `X03`; tổng hợp ở `L09-33`. Thứ tự vật lý trong mạch 6 là `L09-28`, `L09-28A`, `L09-29`, `L09-31`, `L09-32`, `X03`, `L09-30`, `L09-30A`, `L09-33`: chu trình REINFORCE cốt lõi đi liền trước, phần mở rộng có thể lược nằm giữa `X03` và trang tổng hợp.
+#### `L09-1-03` Mục tiêu học tập
+- **Dữ liệu:** `data-buoc="muc-tieu"`. Mã dàn ý A03.
+- **Mặt trang:**
+  - "Sau bài này, sinh viên có thể:"
+  - `ol`, mỗi mục hiện dần: năm dòng của bảng mục 1.3, đúng chữ.
+- **Số đếm:** ≈ 64 (đo); trần 80.
+- **Ghi chú diễn giả:** Dòng một: vì sao trung bình của giá trị lớn nhất trên các ước lượng không chệch vượt giá trị đúng lớn nhất, và khi nào ước lượng kép tránh được điều đó. Dòng hai: mục tiêu DQN kép, một lượt Q-learning kép, và phạm vi bảo đảm của hai thuật toán. Dòng ba: chính sách softmax trên xe đua, lợi tức kỳ vọng của một chính sách, và hàm điểm. Dòng bốn: định lý gradient chính sách cùng giả thiết, và ba cách kiểm nó trên xe đua. Dòng năm: REINFORCE trên một lượt, vì sao ước lượng không chệch, và vì sao nó dao động mạnh. (≈ 125 âm tiết)
+- **Lý do:** NT11, NT-RL-13 (3–5 dòng), NT34 (bảng ở mục 1.3). **Mục tiêu:** cả năm. **Liên kết:** ← tiên quyết; → nội dung.
+- **Bước tiến:** Đặt năm năng lực mà hai câu hỏi của bài phục vụ.
+- **Quyết định:** sửa (bảy mục tiêu của ghi chú gộp thành năm dòng định tính theo NT-RL-13; mục 7, lệch 1).
 
-### Từng trang chiếu
+#### `L09-1-04` Nội dung
+- **Dữ liệu:** `data-buoc="noi-dung"`. Mã dàn ý A04.
+- **Mặt trang:**
+  - "Hai bài toán của bài cùng một nguồn: phép cực đại trên giá trị ước lượng."
+  - hai cột (`grid2`):
+    - cột trái, `ol` năm mục, mỗi mục là liên kết tới trang tiêu đề mạch (`#/1` … `#/5`), chữ trùng tên mạch: "Mở đầu" · "Chệch dương của phép cực đại và DQN kép" · "Chính sách tham số hóa và định lý gradient chính sách" · "Học trực tiếp chính sách: REINFORCE" · "Tổng kết"
+    - cột phải, hình: `anchor-max-deck-slide.svg` (rộng 560 px); alt: "Sơ đồ neo. Khối chung ở trên: cực đại trên ước lượng. Nhánh trái: bài toán 1, mục tiêu chệch lên, dẫn tới thuật toán chính DQN kép, tách chọn và đánh giá. Nhánh phải: bài toán 2, chính sách đổi đột ngột, dẫn tới khái niệm chính sách tham số hóa, tính chất định lý gradient chính sách, rồi thuật toán chính REINFORCE, lấy mẫu lượt. Hai nhánh gặp nhau ở khối Tổng kết."
+- **Số đếm:** ≈ 46 (đo); trần 80.
+- **Ghi chú diễn giả:** Sơ đồ là bản đồ của bài. Nhánh trái giữ phép cực đại khi chọn hành động trong mục tiêu, nhưng đánh giá hành động được chọn bằng một bản ước lượng khác: đó là DQN kép ở mạch 2, cùng Q-learning kép. Nhánh phải bỏ phép cực đại khỏi bước chọn hành động: mạch 3 dựng chính sách tham số hóa và định lý gradient chính sách, mạch 4 dựng REINFORCE. Mạch 5 đặt hai nhánh cạnh nhau. (≈ 100 âm tiết)
+- **Lý do:** NT11 và `CLAUDE.md` học phần, "Opening strand" (danh sách đánh số các mạch khớp trang tiêu đề mạch và `#/N`, như deck 08); NT25 (hình neo). **Mục tiêu:** khung. **Liên kết:** ← mục tiêu; → bài toán 1.
+- **Bước tiến:** Cho thấy hai bài toán cùng một nguồn và năm mạch giải chúng.
+- **Quyết định:** sửa (trang cũ `L09-02b` là danh sách chữ; nay danh sách năm mạch có liên kết cạnh hình neo; v2 thêm danh sách theo B1).
 
-| mã | luận điểm trung tâm | bước | câu nối |
+#### `L09-1-05` Mục tiêu DQN lấy giá trị của nhanh ở Nóng
+- **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`, `class="compact"`. Mã dàn ý A06 (Ví dụ 09.1).
+- **Mặt trang:**
+  - hiển thị: $$\tC y=\tA R+\tB\gamma(1-Z)\max_{a'}\tD{Q_{\tC{\theta^-}}(O',a')}$$
+  - chú giải: "**Nhắc lại:** $Z$: cờ kết thúc · $O'$: quan sát kế"
+  - bảng (ô $\tfrac{15}{16}$ viền đậm):
+
+    | $o(\mathrm N)=2$ | chậm | nhanh |
+    |---|---:|---:|
+    | trực tuyến $\theta=(\tfrac38;-\tfrac{129}{64})$ | $\tfrac34$ | $-\tfrac{129}{32}$ |
+    | mục tiêu, chép sau bước 3: $\tC{\theta^-}=(\tfrac38;\tfrac{15}{32})$ | $\tfrac34$ | $\boldsymbol{\tfrac{15}{16}}$ |
+    | đúng $\tD{q_*(\mathrm N,\cdot)}$ | $\tfrac52$ | $-10$ |
+
+  - hiển thị: $$\tau_0=(\mathrm M,\mathrm{nh},2,\mathrm N):\quad \tC y=\tA2+\tB{\tfrac12}(1-0)\max(\tfrac34;\tfrac{15}{16})=\tfrac{79}{32}\ <\ \tfrac{13}4=\tA2+\tB{\tfrac12}\max_a\tD{q_*(\mathrm N,a)}$$
+  - "Ở đây, cực đại chọn đúng ô có sai số dương lớn nhất."
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** Mục tiêu $y$ là giá trị mà $Q_\theta(O,A)$ được kéo về trong hàm mất mát của Bài 08. Sau bốn bước của lượt 1 trong Ví dụ 08.11, mạng trực tuyến đã học từ $\tau_3$ rằng nhanh ở Nóng có giá trị âm, $-\tfrac{129}{32}$; mạng mục tiêu là bản chép của $\theta$ ở lần đồng bộ trước, sau bước 3, nên chưa học từ $\tau_3$ và vẫn báo $\tfrac{15}{16}$. Giá trị đúng $-10$ của nhanh ở Nóng là giá trị hành động nhỏ nhất của xe đua, vậy mà phép cực đại chọn đúng ô đó: chệch lên nằm ở giá trị của hành động được chọn. Mục tiêu đúng của $\tau_0$ là $\tfrac{13}4$, vẫn cao hơn $\tfrac{79}{32}$, vì mạng mới học bốn bước và cả hai giá trị mạng mục tiêu báo ở Nóng, $\tfrac34$ và $\tfrac{15}{16}$, còn dưới $\max_aq_*(\mathrm N,a)=\tfrac52$: hiệu $\tfrac{13}4-\tfrac{79}{32}=\tfrac{104-79}{32}=\tfrac{25}{32}=\tfrac12\bigl(\tfrac52-\tfrac{15}{16}\bigr)$. Một mẫu chỉ cho thấy phép cực đại chọn hành động có sai số dương lớn nhất; chiều của độ chệch là một phát biểu về kỳ vọng, và mạch 2 tính kỳ vọng đó. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 1 (bài toán 1 bằng hiện tượng có số); câu hỏi ôn 2 của ghi chú. **Mục tiêu:** 1, 2. **Liên kết:** ← nội dung; → CartPole.
+- **Bước tiến:** Cho một mẫu mà phép cực đại chọn đúng ô bị đánh giá cao.
+- **Quyết định:** sửa (trang cũ `L09-03` nêu mục tiêu DQN không có số; nay số của Ví dụ 09.1; dòng "Nhắc lại:" của mục tiêu DQN chuyển từ trang tiên quyết cũ; v3 bỏ câu nối, thông tin đồng bộ sang hàng "mục tiêu, chép sau bước 3" của bảng, dòng kết theo độ chính xác; mục 7, lệch 24).
+
+#### `L09-1-06` Giá trị ước lượng vượt mọi lợi tức trên CartPole
+- **Dữ liệu:** `data-buoc="vi-du"`, `data-bai-toan="1"`. Mã dàn ý A07 (Ví dụ 09.2).
+- **Mặt trang:**
+  - "Trên CartPole, giá trị mạng báo vượt mọi lợi tức."
+  - "CartPole (giữ cột đứng trên xe đẩy): thưởng 1 mỗi bước, $\tB\gamma=0{,}99$."
+  - hiển thị: $$\tA{G_0}<\sum_{k\ge0}0{,}99^k=\frac1{1-0{,}99}=100<108{,}5=\max_a\tD{Q_\theta(O_0,a)}$$
+  - hình: `cartpole-overestimate-slide.svg` (rộng 800 px); alt: "Trục số từ 90 đến 110. Vạch nét đứt tại 100 ghi cận 1 chia (1 trừ gamma). Hình tròn tại 99,3 ghi lợi tức G0. Hình thoi tại 108,5 ghi giá trị ước lượng. Ngoặc từ 100 đến 108,5 ghi vượt cận 8,5."
+  - "Vậy $108{,}5$ không là giá trị đúng của chính sách nào."
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** CartPole giữ một cột đứng trên xe đẩy; mỗi bước giữ được cột cho một điểm. Mọi lợi tức chiết khấu nhỏ hơn tổng cấp số nhân bằng 100; với lượt cắt ở bước 500, lợi tức lớn nhất khoảng 99,3. Một lần chạy notebook của Bài 08 cho giá trị mạng báo 108,5 ở quan sát đầu $O_0$ của một lượt đánh giá. Ở xe đua, một mẫu chưa cho chiều của sai số; ở đây, giá trị báo vượt cả cận của mọi lợi tức. Trong hình, phép cực đại trong mục tiêu là một nguồn của phần vượt 8,5; sai số xấp xỉ của mạng và dữ liệu đổi theo hành vi là các nguồn khác. Đây là một lần chạy; không so DQN với DQN kép trên nó. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 2; NT30 (trục số thay câu so sánh). **Mục tiêu:** 1. **Liên kết:** ← bài toán 1; → ứng dụng.
+- **Bước tiến:** Cho thấy hiện tượng có trên một bài thật: giá trị báo vượt mọi lợi tức.
+- **Quyết định:** sửa (giữ ý của Ví dụ 09.1 cũ, số theo ghi chú; chốt rà ghi chú: không so hai thuật toán trên một lần chạy; v2 thay dòng kết bằng câu của ghi chú, B5).
+
+#### `L09-1-07` Ứng dụng: DQN kép trên trò chơi Atari
+- **Dữ liệu:** `data-buoc="ung-dung"`, `data-bai-toan="1"`. Mã dàn ý A10 (hàng 1).
+- **Mặt trang:**
+  - "Ở Asterix và Wizard of Wor, giá trị DQN báo tăng vọt đúng lúc điểm giảm."
+  - "DQN kép (Double DQN) chỉ đổi dòng tính mục tiêu; thử trên 49 trò Atari."
+- **Số đếm:** ≈ 31 (đo); trần 40.
+- **Ghi chú diễn giả:** Nguồn: van Hasselt, Guez và Silver (2016), "Deep Reinforcement Learning with Double Q-learning", AAAI, Hình 3 cho hai trò Asterix và Wizard of Wor. Ở hai trò này, giá trị DQN ước lượng tăng vọt đúng lúc điểm của chính sách giảm. Nhóm tác giả giữ kiến trúc mạng, bộ nhớ phát lại và mạng mục tiêu của DQN, chỉ đổi cách tính mục tiêu, rồi so trên cùng 49 trò với cùng siêu tham số. Notebook của bài làm cùng việc trên CartPole, Lunar Lander và Flappy Bird bằng tùy chọn `double` của hàm mất mát. Kết quả và điều kiện của các so sánh ở phần đánh giá của mạch 2. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 bước 3 (ứng dụng có nguồn, năm ở ghi chú diễn giả). **Mục tiêu:** 2. **Liên kết:** ← CartPole; → bài toán 2.
+- **Bước tiến:** Cho thấy cách sửa mục tiêu có tác dụng trên Atari.
+- **Quyết định:** thêm (bảng ứng dụng A10 tách hai trang theo hai bài toán, để mỗi bài toán có trang `ung-dung` trước trang tính chất đầu; mục 7, lệch 3; v2 đưa câu Asterix và Wizard of Wor từ `L09-2-14` lên đây để trang ứng dụng nêu tác hại của chệch lên).
+
+#### `L09-1-08` Chính sách tham lam trên đặc trưng mức nóng
+- **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="2"`, `class="compact"`. Mã dàn ý A08 (Ví dụ 09.3, phần lớp chính sách).
+- **Mặt trang:**
+  - "Cực đại còn ở bước chọn hành động."
+  - hiển thị: $$\tD{Q_\theta(s,\mathrm{nh})}-\tD{Q_\theta(s,\mathrm{ch})}=o(s)\,\Delta,\qquad \Delta=\theta_{\mathrm{nh}}-\theta_{\mathrm{ch}}$$
+  - "Vì $o(s)>0$, chính sách tham lam chỉ là “luôn chậm” hay “luôn nhanh”."
+  - bảng:
+
+    | Chính sách | lợi tức kỳ vọng $J$ |
+    |---|---|
+    | luôn chậm | $\tfrac1{1-\gamma}=2$ |
+    | luôn nhanh | $J=\tA2+\tB{\tfrac12}\bigl(\tfrac12J+\tfrac12(\tA{-10})\bigr)\ \Rightarrow\ J=-\tfrac23$ |
+    | tối ưu $\pi_*$ | $\tfrac72$ |
+
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** Mạng không tầng ẩn cho hiệu giá trị của nhanh và chậm bằng mức nóng nhân $\Delta$; mức nóng dương ở cả hai trạng thái, nên hai trạng thái luôn chọn cùng hành động. Chính sách tham lam là chính sách tất định, và trên đặc trưng này chỉ có hai chính sách như vậy. Luôn chậm ở lại Mát và nhận một điểm mỗi bước. Luôn nhanh: $v(\mathrm N)=-10$, và ở Mát nửa xác suất về Mát, nửa sang Nóng, ra âm hai phần ba. Chính sách tối ưu cũng tất định, nhưng cần $\Delta>0$ ở Mát và $2\Delta<0$ ở Nóng cùng lúc, nên không thuộc lớp này: giới hạn đến từ lớp chính sách, không từ tính tất định. (≈ 145 âm tiết)
+- **Lý do:** NT-RL-14 bước 1 (bài toán 2 bằng giới hạn có số); TB25 (cùng ví dụ chung). **Mục tiêu:** 3. **Liên kết:** ← ứng dụng Atari; → hành động đổi đột ngột.
+- **Bước tiến:** Cho thấy lớp tham lam chỉ đạt $J\le2$, dưới $\tfrac72$.
+- **Quyết định:** sửa (trang cũ `L09-16`, `L09-16b` dùng lưới gộp ô; ví dụ đổi sang xe đua theo dàn ý, lưới sang Đọc thêm của ghi chú).
+
+#### `L09-1-09` Hành động tham lam ở Nóng đổi đột ngột
+- **Dữ liệu:** `data-buoc="vi-du"`, `data-bai-toan="2"`, `class="compact"`. Mã dàn ý A08 (Ví dụ 09.3, phần "đổi đột ngột").
+- **Mặt trang:**
+  - "Ba bước DQN cho ba giá trị $\theta$."
+  - bảng (cột cuối tô nền #FFE9A8 ở ô đổi):
+
+    | Bước $t$ | $\theta$ | $\Delta$ | vector giá trị $\tD{\mathbf q_\theta(2)}$ | tham lam |
+    |---:|---|---|---|---|
+    | 2 | $(\tfrac14;\tfrac14)$ | $0$ | $(\tfrac12;\tfrac12)$ | đồng hạng, chọn chậm |
+    | 3 | $(\tfrac38;\tfrac{15}{32})$ | $\tfrac3{32}$ | $(\tfrac34;\tfrac{15}{16})$ | nhanh |
+    | 4 | $(\tfrac38;-\tfrac{129}{64})$ | $-\tfrac{153}{64}$ | $(\tfrac34;-\tfrac{129}{32})$ | chậm |
+
+  - "Xác suất chọn nhanh nhảy giữa 0 và 1 theo dấu của $\Delta$."
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** Các $\theta$ lấy từ bảng chạy tay DQN của Bài 08; vector giá trị ở Nóng bằng hai lần $\theta$. Cột $\Delta$ là $\theta_{\mathrm{nh}}-\theta_{\mathrm{ch}}$: $\tfrac14-\tfrac14=0$; $\tfrac{15}{32}-\tfrac{12}{32}=\tfrac3{32}$; $-\tfrac{129}{64}-\tfrac{24}{64}=-\tfrac{153}{64}$. Từ bước 2 sang bước 3, $\Delta$ chỉ đổi $\tfrac3{32}$, nhưng xác suất chọn nhanh ở Nóng nhảy từ $0$ (hòa thì chọn chậm, hành động đứng trước) lên $1$. Từ bước 3 sang bước 4, mẫu Quá nhiệt kéo $\theta_{\mathrm{nh}}$ xuống nhiều và chậm thắng. Chính sách tham lam biến mỗi lần $\Delta$ đổi dấu thành một bước nhảy cả xác suất. Theo $\Delta$, lợi tức kỳ vọng của chính sách tham lam là hàm bậc thang, $2$ khi $\Delta<0$ và $-\tfrac23$ khi $\Delta>0$, nên không có gradient để đi theo. Ở mạch 3, chính sách softmax trên cùng các $\theta$ cho xác suất chọn nhanh ở Nóng đi $0{,}5$, $0{,}547$, $0{,}008$. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 2 cho bài toán 2 (ví dụ có số trên cùng dữ liệu của Bài 08). **Mục tiêu:** 3. **Liên kết:** ← tham lam bị giới hạn; → ứng dụng AlphaGo.
+- **Bước tiến:** Cho thấy hành động tham lam nhảy khi $\theta$ đổi ít.
+- **Quyết định:** thêm (dàn ý A08 gộp hai ý; tách để mỗi trang dưới trần và để bài toán 2 có trang `vi-du` riêng; mục 7, lệch 3; v2 sửa câu nối sai với bảng và thêm cột $\Delta$, B5).
+
+#### `L09-1-10` Ứng dụng: mạng chính sách của AlphaGo
+- **Dữ liệu:** `data-buoc="ung-dung"`, `data-bai-toan="2"`. Mã dàn ý A10 (hàng 2).
+- **Mặt trang:**
+  - "Mạng chính sách của AlphaGo cho xác suất mỗi nước đi."
+  - "Gradient chính sách chỉnh nó qua tự chơi."
+  - "Nó thắng hơn 80 % số ván trước mạng đã khởi tạo nó."
+- **Số đếm:** ≈ 31 (đo); trần 40.
+- **Ghi chú diễn giả:** Nguồn: Sutton và Barto (2018), §16.6, tr. 444–446, về AlphaGo của Silver và cộng sự (2016). Mạng chính sách học tăng cường được khởi tạo bằng trọng số của một mạng học có giám sát trên nước đi của chuyên gia, rồi cải thiện bằng gradient chính sách qua các ván tự chơi. Mạng khởi tạo là mạng học có giám sát đó, và hơn 80 % là tỉ lệ thắng khi đấu với nó. Ở mỗi thế cờ, mạng cho một phân phối trên các nước đi hợp lệ, đúng dạng chính sách tham số hóa của mạch 3; dữ liệu là các ván do chính mạng chơi. Notebook của bài chạy REINFORCE trên CartPole, Lunar Lander, Flappy Bird và Breakout. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 3 cho bài toán 2 (năm và "Nguồn" ở ghi chú diễn giả); chốt dàn ý mục 8, KN 15 (nguồn §16.6, trang theo ghi chú). **Mục tiêu:** 3. **Liên kết:** ← hành động đổi đột ngột; → câu hỏi.
+- **Bước tiến:** Cho thấy học trực tiếp chính sách có ứng dụng thật.
+- **Quyết định:** thêm (tách từ A10; mục 7, lệch 3).
+
+#### `L09-1-11` Câu hỏi: một chính sách ngẫu nhiên trên cùng đặc trưng
+- **Dữ liệu:** `data-buoc="cau-hoi"`, `class="compact"`. Mã dàn ý A09 (phần "Câu hỏi:"; Ví dụ 09.3, phần "một chính sách ngẫu nhiên").
+- **Mặt trang:**
+  - hộp: "**Câu hỏi:** Chọn nhanh với xác suất $\tfrac14$ ở Mát, $\tfrac1{10}$ ở Nóng. So $J$ với 2."
+  - hiển thị: $$\text{A. }J<2\qquad\text{B. }J=2\qquad\text{C. }J>2$$
+  - (hiện dần 1) hiển thị (hệ Bellman của chính sách này và dạng rút gọn, một khối): $$\begin{aligned}v(\mathrm M)&=\tfrac34\bigl(\tA1+\tB{\tfrac12}v(\mathrm M)\bigr)+\tfrac14\bigl(\tA2+\tB{\tfrac12}(\tfrac12v(\mathrm M)+\tfrac12v(\mathrm N))\bigr)\\ v(\mathrm N)&=\tfrac9{10}\bigl(\tA1+\tB{\tfrac12}(\tfrac12v(\mathrm M)+\tfrac12v(\mathrm N))\bigr)+\tfrac1{10}(\tA{-10})\\ &\Rightarrow\ 9v(\mathrm M)=20+v(\mathrm N),\ 31v(\mathrm N)=9v(\mathrm M)-4,\ v(\mathrm N)=\tfrac8{15},\ J=v(\mathrm M)=\tfrac{308}{135}\approx2{,}28\end{aligned}$$
+  - (hiện dần 1) hình: `j-policies-line.svg` (rộng 760 px); alt: "Trục J. Lớp tham lam gồm luôn nhanh tại âm 2/3 và luôn chậm tại 2. Chính sách ngẫu nhiên xấp xỉ 2,28 (tô). Chính sách tối ưu π sao tại 7/2."
+  - (hiện dần 1) "**Lời giải:** C. Giá trị vượt cả hai chính sách tham lam, kể cả luôn chậm."
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** Hệ Bellman kỳ vọng: ở Mát, ba phần tư chọn chậm, nhận một và ở lại Mát; một phần tư chọn nhanh, nhận hai, rồi nửa về Mát, nửa sang Nóng. Ở Nóng, chín phần mười chọn chậm, nhận một, rồi nửa về Mát, nửa ở Nóng; một phần mười chọn nhanh và rơi vào Quá nhiệt với âm mười. Nhân phương trình đầu với mười sáu và phương trình sau với bốn mươi được hai phương trình rút gọn; thế vào, ba mươi lần $v(\mathrm N)$ bằng mười sáu. Phương án A nghĩ trộn hai hành động chỉ cho giá trị nằm giữa hai chính sách tham lam. Phương án B sai vì $\tfrac{308}{135}-2=\tfrac{38}{135}>0$; nó nghĩ chính sách gần như luôn chậm nên có giá trị của luôn chậm. Cả hai đều chuyển kết quả "MDP hữu hạn có chính sách tối ưu tất định" sang một lớp bị đặc trưng giới hạn, nơi kết quả ấy không áp dụng. (≈ 190 âm tiết)
+- **Lý do:** NT33 (câu hỏi của mạch 1, phương án theo hiểu nhầm có nguồn ở mục 1.9, hình lời giải là fragment). **Mục tiêu:** 3. **Liên kết:** ← AlphaGo; → hai bài toán.
+- **Bước tiến:** Cho thấy chính sách ngẫu nhiên vượt lớp tham lam, lý do của bài toán 2.
+- **Quyết định:** thêm (bản cũ không có câu hỏi ở mạch mở đầu; câu theo dàn ý A09, phương án rút ngắn; hình lời giải mới; v2 thêm hệ Bellman gốc và sửa lời giải theo hiểu nhầm của phương án, B6, B7).
+
+#### `L09-1-12` So sánh hai bài toán của bài
+- **Dữ liệu:** `data-buoc="bai-toan"` (không `data-bai-toan`). Mã dàn ý A09 (phần hai bài toán; ghi chú §1.3).
+- **Mặt trang:**
+  - "Hai hiện tượng trên cho hai bài toán khác nhau."
+  - bảng:
+
+    | | Đầu vào | Đầu ra |
+    |---|---|---|
+    | Bài toán 1 | mẫu chuyển, mạng trực tuyến, mạng mục tiêu | mục tiêu không chệch lên khi giá trị ước lượng có sai số |
+    | Bài toán 2 | lượt do $\pi_\theta$ hiện tại sinh, không có mô hình | $\theta$ làm $J(\theta)=\mathbb E_{\pi_\theta}[\tA{G_0}]$ lớn nhất trong lớp chính sách khả vi |
+
+  - "DQN kép vẫn chọn hành động bằng phép cực đại, nên vẫn chỉ đạt $J\le2$ trên đặc trưng mức nóng."
+- **Số đếm:** ≈ 77 (đo); trần 80 (trang so sánh hai bài toán; người viết deck rút ô bảng nếu `deck_lint.py` đếm công thức trong ô).
+- **Ghi chú diễn giả:** Bài toán 1 giữ khung của DQN. Tác tử không biết $q_*$, và sai số của các giá trị mạng báo không quan sát được, nên mục tiêu phải được sửa mà không đo trực tiếp sai số. Bài toán 2 bỏ hàm giá trị khỏi bước chọn hành động. Tác tử chỉ có các lượt đã chạy, nên phải ước lượng mọi đại lượng từ chúng. Hai bài toán nối nhau qua phép cực đại: giải xong bài toán 1, chính sách học được vẫn là tham lam. (≈ 115 âm tiết)
+- **Lý do:** dàn ý A09; NT-RL-14 bước 1 (phát biểu đầu vào, đầu ra của từng bài toán); câu nối giữa hai nửa ở dòng cuối. **Mục tiêu:** khung, 2, 3. **Liên kết:** ← câu hỏi; → vấn đề trung tâm.
+- **Bước tiến:** Phát biểu đầu vào, đầu ra của hai bài toán.
+- **Quyết định:** thêm (trang cũ không có phát biểu bài toán dạng đầu vào, đầu ra).
+
+#### `L09-1-13` Vấn đề trung tâm
+- **Dữ liệu:** `data-buoc="van-de"`. Mã dàn ý A05.
+- **Mặt trang:**
+  - hộp: "**Câu hỏi:** Làm thế nào để học khi phép cực đại trên giá trị ước lượng làm mục tiêu chệch lên và làm chính sách đổi hành động đột ngột?"
+- **Số đếm:** ≈ 30 (đo); trần 40.
+- **Ghi chú diễn giả:** Câu trả lời của bài có hai phần. Ở mục tiêu, giữ phép cực đại để chọn hành động nhưng đánh giá hành động đó bằng một bản ước lượng khác: mạch 2 chứng minh cách này không chệch lên khi hai bản độc lập, và DQN kép dùng mạng mục tiêu làm bản thứ hai. Ở bước chọn hành động, học trực tiếp một chính sách khả vi: mạch 3 viết gradient của lợi tức kỳ vọng thành kỳ vọng theo lượt, mạch 4 lấy mẫu kỳ vọng đó bằng REINFORCE. (≈ 125 âm tiết)
+- **Lý do:** NT11, TB33 (vấn đề trung tâm sau hiện tượng mở bài). **Mục tiêu:** khung. **Liên kết:** ← hai bài toán; → mạch 2.
+- **Bước tiến:** Gom hai bài toán thành câu hỏi trung tâm.
+- **Quyết định:** sửa (trang cũ `L09-02c` đứng trước mọi hiện tượng; nay đứng sau; v2 bỏ dòng lặp `L09-1-04`, nhãn hộp "Câu hỏi:" theo chốt C3).
+
+### Mạch 2. Chệch dương của phép cực đại và DQN kép
+
+- **Dòng dẫn (cho người viết, không lên trang):** tính kỳ vọng của phép cực đại trên ước lượng có nhiễu, tách chọn khỏi đánh giá, rồi đổi đúng một hàm con của DQN.
+- **Câu chuyện:** Với ước lượng không chệch, trung bình của cực đại không nhỏ hơn giá trị đúng lớn nhất, vì cùng một vector vừa chọn hành động thắng vừa báo giá trị của nó: ở Mát $\beta=\tfrac5{16}$, ở Nóng $\beta=0$. Chọn bằng bản $A$, đánh giá bằng bản $B$ độc lập thì kỳ vọng không vượt giá trị đúng lớn nhất ($\tfrac{53}{16}$ ở Mát). DQN kép giao vai bản $A$ cho mạng trực tuyến và vai bản $B$ cho mạng mục tiêu, nên chỉ đổi hàm tính mục tiêu; ngay sau đồng bộ, nó trùng DQN, và ở bước $t=5$ nó tách ra. Hai mạng là bản sao trễ của nhau, nên độ chệch giảm có hướng nhưng không có bảo đảm số; Q-learning kép dùng cùng nguyên tắc với hai bảng.
+- **Thứ tự trên deck:** 2-00 → 2-20. Cụm khái niệm: độ chệch (đầy đủ, 2-01–2-04), ước lượng kép (gọn, 2-05–2-06), mục tiêu DQN kép (gọn, 2-07–2-09).
+
+#### `L09-2-00` Chệch dương của phép cực đại và DQN kép (điểm vào mạch 2)
+- **Dữ liệu:** `section.strand-title`, `id="mach-2"`, `data-buoc="tieu-de-mach"`, `data-mach="chinh"`, `data-bai-toan="1"`. Mã dàn ý B00.
+- **Mặt trang:** `h2`: `span.strand-number` "2." + "Chệch dương của phép cực đại và DQN kép"; `p.strand-keys strand-keys-list`, năm `span.key`:
+  - "phép cực đại trên ước lượng không chệch cho kỳ vọng không nhỏ hơn giá trị đúng lớn nhất"
+  - "ước lượng kép không chệch lên khi hai bản độc lập và bản đánh giá không chệch"
+  - "mục tiêu DQN kép: mạng trực tuyến chọn, mạng mục tiêu đánh giá"
+  - "mục tiêu DQN là trường hợp riêng khi hai mạng trùng nhau"
+  - "Q-learning kép cập nhật một trong hai bảng ở mỗi bước"
+- **Số đếm:** không đếm.
+- **Ghi chú diễn giả:** Mạch này giải bài toán 1. Kết quả thừa hưởng là mục tiêu DQN và hai mạng cuối lượt 1. Ý cốt lõi: chệch lên đến từ việc một vector vừa chọn vừa đánh giá; tách hai vai thì hết chệch lên khi hai bản độc lập. Kết quả trao đi: DQN kép với chi phí gần như bằng DQN, và câu hỏi còn lại về bước chọn hành động. (≈ 90 âm tiết)
+- **Lý do:** NT-RL-18. **Mục tiêu:** 1, 2. **Liên kết:** ← vấn đề trung tâm; → định nghĩa độ chệch.
+- **Quyết định:** sửa (gộp hai mạch cũ `L09-M2T`, `L09-M3T`; khóa là kiến thức thu được).
+
+#### `L09-2-01` Độ chệch của phép cực đại (maximization bias)
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B01 (Định nghĩa 09.1).
+- **Mặt trang:**
+  - "Mục tiêu DQN chứa cực đại."
+  - "Ước lượng $\tD{\widehat Q_a}=\tD{q_a}+\xi_a$, $a\in\mathcal A$ (tập hành động): giá trị đúng cộng nhiễu, $\mathbb E[\xi_a]=0$ (không chệch)."
+  - hiển thị: $$\beta=\underbrace{\mathbb E\Bigl[\max_{a\in\mathcal A}\tD{\widehat Q_a}\Bigr]}_{(1)}-\underbrace{\max_{a\in\mathcal A}\tD{q_a}}_{(2)}$$
+  - chú giải: "(1) trung bình của cực đại · (2) cực đại đúng"
+  - "**Trực quan.** Cực đại ưu tiên nhiễu dương."
+- **Số đếm:** ≈ 39 (đo); trần 40.
+- **Ghi chú diễn giả:** Xét một trạng thái cố định với tập hành động hữu hạn. Mỗi hành động có giá trị đúng và một ước lượng; ước lượng không chệch khi nhiễu có trung bình không. Độ chệch của phép cực đại so trung bình của giá trị lớn nhất mà ước lượng báo về với giá trị đúng lớn nhất; $\beta$ dương nghĩa là chệch lên. Trong mục tiêu DQN, phép cực đại lấy tại quan sát kế $O'$: ước lượng là giá trị mạng mục tiêu báo ở $O'$, giá trị đúng là $q_*$. Phép cực đại ưu tiên hành động có nhiễu dương, nên trung bình của nó cao hơn giá trị đúng lớn nhất. Bài 06 gọi hiện tượng này là thiên lệch cực đại. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-19 (định nghĩa, nhu cầu ở `L09-1-05`); NT31 (`\underbrace` và chú giải). **Mục tiêu:** 1. **Liên kết:** ← tiêu đề mạch; → Mát và Nóng.
+- **Bước tiến:** Cho đại lượng đo chệch lên: $\beta$.
+- **Quyết định:** sửa (trang cũ `L09-04` gộp định nghĩa với nhiễu của hành động được chọn; ký hiệu nhiễu đổi thành $\xi_a$ theo ghi chú; v2 thêm dòng "Trực quan.", tên "nhiễu" và "tập hành động", B12, B13).
+
+#### `L09-2-02` Độ chệch ở Mát và ở Nóng
+- **Dữ liệu:** `data-buoc="vi-du"`, `data-bai-toan="1"`. Mã dàn ý B02, B03 (Ví dụ 09.4).
+- **Mặt trang:**
+  - "Cùng nhiễu $\pm1$, hai trạng thái cho hai độ chệch."
+  - hình: `max-bias-mat-nong-slide.svg` (rộng 800 px); alt: "Hai khung cùng bố cục. Khung Mát, giá trị đúng chậm 11/4, nhanh 7/2: bốn cặp ước lượng (7/4; 5/2), (7/4; 9/2), (15/4; 5/2), (15/4; 9/2), ô cực đại tô vàng; trung bình cực đại 61/16, cực đại đúng 7/2, độ chệch 5/16. Khung Nóng, giá trị đúng chậm 5/2, nhanh −10: cực đại luôn ở chậm; trung bình 5/2, độ chệch 0. Nhiễu ±1 độc lập; mỗi hàng có xác suất 1/4."
+  - "Mục tiêu của $\tau_1=(\mathrm N,\mathrm{ch},1,\mathrm M)$ chệch $\tB\gamma\beta=\tfrac5{32}$."
+  - "Ở Nóng, hai giá trị đúng cách nhau $\tfrac{25}2$: nhiễu không đổi được hành động thắng."
+- **Số đếm:** ≈ 32 (đo); trần 40.
+- **Ghi chú diễn giả:** Nhiễu cộng trừ một, độc lập giữa hai hành động, đồng xác suất: bốn hàng, mỗi hàng một phần tư. Ở Mát, hai giá trị đúng cách nhau ba phần tư, nhỏ hơn hai, độ lệch lớn nhất mà hai nhiễu tạo ra. Ở cặp thứ ba, chậm thắng với giá trị $\tfrac{15}4$, lớn hơn cả giá trị đúng lớn nhất; ở cặp thứ hai, nhiễu dương của nhanh đi thẳng vào cực đại. Trung bình bốn cực đại là $\tfrac{61}{16}$, vượt $\tfrac72$ một khoảng $\tfrac5{16}$. Mục tiêu của $\tau_1$ là một cộng nửa cực đại ở Mát, nên chệch một nửa của $\tfrac5{16}$. Ở Nóng, ước lượng của chậm không dưới $\tfrac32$, của nhanh không trên âm chín. (≈ 145 âm tiết)
+- **Lý do:** NT23 (ví dụ có số, tính lại được từ hình); NT-RL-19 (ví dụ thứ hai khác ở đặc điểm không thiết yếu: khoảng cách hai giá trị); NT30. **Mục tiêu:** 1. **Liên kết:** ← định nghĩa; → phi ví dụ.
+- **Bước tiến:** Cho $\beta$ bằng số ở hai trạng thái, dương và bằng không.
+- **Quyết định:** sửa (trang cũ `L09-05` dùng hai hành động trừu tượng; nay số xe đua; hai trang B02, B03 gộp nhờ hình hai khung, phần phi ví dụ của B03 sang trang sau).
+
+#### `L09-2-03` So sánh: ước lượng không chệch và ước lượng chệch xuống
+- **Dữ liệu:** `data-buoc="vi-du"`, `data-bai-toan="1"`. Mã dàn ý B03 (đoạn sau Ví dụ 09.4; công thức của Bài tập 09.2).
+- **Mặt trang:**
+  - "Bỏ giả thiết không chệch thì dấu của $\beta$ đổi theo ước lượng."
+  - bảng (hàng 3 tô nền #FFE9A8):
+
+    | Ước lượng ở Mát | $\tD{\widehat Q_a}$ | $\beta$ |
+    |---|---|---|
+    | không chệch, nhiễu $\pm1$ | $\tD{q_a}+\xi_a$ | $\tfrac5{16}$ |
+    | chệch xuống $\tfrac18$, cùng nhiễu | $\tD{q_a}+\xi_a-\tfrac18$ | $\tfrac5{16}-\tfrac18=\tfrac3{16}>0$ |
+    | tất định, chệch xuống $1$ | $\tD{q_a}-1$ | $-1$ |
+
+  - "Phi ví dụ: ước lượng tất định $\tD{\widehat Q_a}=\tD{q_a}-1$. Nó vi phạm giả thiết không chệch, nên phép cực đại cho $\beta=-1<0$."
+  - "Chệch xuống nhỏ kèm nhiễu vẫn cho cực đại chệch lên."
+- **Số đếm:** ≈ 60 (đo); trần 80 (trang so sánh ví dụ và phi ví dụ, NT-RL-19).
+- **Ghi chú diễn giả:** Hàng đầu là ví dụ ở Mát với nhiễu cộng trừ một. Hàng hai trừ một phần tám khỏi cả hai ước lượng: mỗi ước lượng chệch xuống, mọi cực đại giảm đúng một phần tám, nên độ chệch còn ba phần mười sáu, vẫn dương. Hàng ba bỏ nhiễu và trừ một: cực đại giảm đúng một, độ chệch âm một. Vậy chiều của độ chệch phụ thuộc cả giả thiết không chệch lẫn nhiễu. Độ lớn của độ chệch là Bài tập 09.2: hai hành động cách nhau $d$, nhiễu cộng trừ $c$ cho $\beta=\max(0;\tfrac{2c-d}4)$; chỉ cặp nhiễu ngược chiều mới đổi hành động thắng, và chỉ khi khoảng cách nhỏ hơn hai lần nhiễu. Mát có $c=1$, $d=\tfrac34$, cho $\tfrac5{16}$; ở Nóng, $d=\tfrac{25}2$ lớn hơn $2$, nên $\beta=0$. (≈ 170 âm tiết)
+- **Lý do:** NT-RL-19 và NT-RL-20 (phi ví dụ nêu đối tượng, thuộc tính vi phạm, vì sao; trang so sánh ví dụ bên trái, phi ví dụ bên phải dạng bảng); chốt rà ghi chú (chệch xuống nhỏ kèm nhiễu vẫn cho $\beta>0$). **Mục tiêu:** 1. **Liên kết:** ← Mát và Nóng; → Mệnh đề 09.2.
+- **Bước tiến:** Cho thấy dấu của $\beta$ cần giả thiết không chệch.
+- **Quyết định:** thêm (bản cũ có phản ví dụ Cauchy, nay ở Đọc thêm của ghi chú; v2 chuyển công thức độ lớn sang ghi chú diễn giả theo cổng NT).
+
+#### `L09-2-04` Tính đúng: phép cực đại trên ước lượng không chệch chệch lên
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B04 (Mệnh đề 09.2).
+- **Mặt trang:**
+  - "Kết quả $\beta\ge0$ đúng cho mọi ước lượng không chệch."
+  - "**Giả thiết:** $\mathcal A$ hữu hạn; mỗi $\tD{\widehat Q_a}$ khả tích, $\mathbb E[\tD{\widehat Q_a}]=\tD{q_a}$."
+  - "**Kết luận:** $\beta\ge0$; dấu bằng khi và chỉ khi một hành động tốt nhất luôn đạt cực đại của ước lượng. (Mệnh đề 09.2)"
+  - "**Chứng minh.**"
+  - hiển thị: $$a^\circ\in\arg\max_a\tD{q_a}:\quad \max_a\tD{\widehat Q_a}\ge\tD{\widehat Q_{a^\circ}}\ \Rightarrow\ \mathbb E\Bigl[\max_a\tD{\widehat Q_a}\Bigr]\ge\mathbb E\bigl[\tD{\widehat Q_{a^\circ}}\bigr]=\max_a\tD{q_a}$$
+- **Số đếm:** ≈ 46 (đo); trần 50 (trang "Tính đúng", không hình).
+- **Ghi chú diễn giả:** Lấy một hành động có giá trị đúng lớn nhất. Ở mọi hiện thực, cực đại của ước lượng không nhỏ hơn ước lượng của hành động đó; lấy kỳ vọng hai vế và dùng giả thiết không chệch. Dấu bằng: hiệu giữa cực đại và ước lượng của hành động tốt nhất không âm, nên có kỳ vọng không khi và chỉ khi nó bằng không hầu chắc chắn. Ở Nóng, chậm thắng ở mọi cặp, đúng điều kiện dấu bằng; ở Mát, nhanh thua ở một cặp. Với $m$ hành động cùng giá trị và nhiễu cộng trừ một, $\beta=1-2^{1-m}$: một phần hai với hai hành động, bảy phần tám với bốn. (≈ 150 âm tiết)
+- **Lý do:** TB27, TB28 (phát biểu đủ giả thiết, chứng minh trên cùng trang); bài học Bài 05 (dòng "vì"/chứng minh ngay sau kết quả). **Mục tiêu:** 1. **Liên kết:** ← phi ví dụ; → ước lượng kép.
+- **Bước tiến:** Chứng minh $\beta\ge0$ cho mọi ước lượng không chệch.
+- **Quyết định:** sửa (trang cũ `L09-06`; tính chất có số theo $m$ sang ghi chú diễn giả vì trần; mục 7, lệch 4).
+
+#### `L09-2-05` Ước lượng kép
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B05 (Định nghĩa 09.3, đoạn sau định nghĩa).
+- **Mặt trang:**
+  - "Trong chứng minh, cùng một vector vừa chọn vừa báo giá trị."
+  - "**Ước lượng kép** (double estimator): bản $\tD{\widehat Q^A}$ chọn $a^*=\arg\max_a\tD{\widehat Q^A_a}$, bản $\tD{\widehat Q^B}$ báo $\tD{\widehat Q^B_{a^*}}$."
+  - hình: `double-estimator-mat-slide.svg` (rộng 760 px); alt: "Ở Mát, mỗi hàng có xác suất 1/4. Cột bản A chọn: bốn cặp ước lượng (7/4; 5/2), (7/4; 9/2), (15/4; 5/2), (15/4; 9/2), ô lớn hơn viền đậm; hành động được chọn: nhanh, nhanh, chậm, nhanh. Mũi tên sang cột bản B đánh giá: kỳ vọng 7/2, 7/2, 11/4, 7/2. Dưới hình: độ chệch bằng 53/16 trừ 7/2 bằng âm 3/16; một bản: cộng 5/16."
+  - hiển thị: $$\mathbb E\bigl[\tD{\widehat Q^B_{a^*}}\bigr]=\tfrac34\cdot\tfrac72+\tfrac14\cdot\tfrac{11}4=\tfrac{53}{16}\ <\ \tfrac72$$
+- **Số đếm:** ≈ 25 (đo); trần 40.
+- **Ghi chú diễn giả:** Lấy bản $B$ độc lập với bản $A$, cùng phân phối nhiễu như ví dụ trước. Bản $A$ chọn nhanh ở ba cặp và chậm ở một cặp; hòa thì chọn chậm, hành động đứng trước. Khi biết bản $A$, kỳ vọng của bản $B$ tại hành động được chọn là giá trị đúng của hành động đó, nên kỳ vọng là ba phần tư nhân bảy phần hai cộng một phần tư nhân mười một phần tư. Nhiễu của bản $A$ chỉ quyết định hành động nào được đánh giá. Ở Nóng, bản $A$ luôn chọn chậm, độ chệch bằng không. Mục tiêu kỳ vọng của $\tau_1$ thành $\tfrac{85}{32}$, so với $\tfrac{88}{32}$ đúng và $\tfrac{93}{32}$ của một bản. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-19 (khái niệm gọn: nhu cầu từ chứng minh, định nghĩa, ví dụ có số trên hình); NT30. **Mục tiêu:** 1. **Liên kết:** ← Mệnh đề 09.2; → Mệnh đề 09.4.
+- **Bước tiến:** Cho một mục tiêu không chệch lên trên số của Mát.
+- **Quyết định:** sửa (trang cũ `L09-06b` dùng hai hành động trừu tượng; nay Mát; v2 bỏ dòng so sánh mà hình đã mang, NT30).
+
+#### `L09-2-06` Tính đúng: ước lượng kép không chệch lên
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B06 (Mệnh đề 09.4).
+- **Mặt trang:**
+  - "**Giả thiết:** $\tD{\widehat Q^A}$, $\tD{\widehat Q^B}$ độc lập; $\mathbb E[\tD{\widehat Q^B_a}]=\tD{q_a}$; $a^*$ là hàm của $\tD{\widehat Q^A}$."
+  - "**Kết luận:** $\mathbb E[\tD{\widehat Q^B_{a^*}}]\le\max_a\tD{q_a}$ (Mệnh đề 09.4). **Chứng minh.**"
+  - hiển thị: $$\mathbb E\bigl[\tD{\widehat Q^B_{a^*}}\bigr]=\mathbb E\Bigl[\mathbb E\bigl[\tD{\widehat Q^B_{a^*}}\bigm|\tD{\widehat Q^A}\bigr]\Bigr]=\mathbb E\bigl[\tD{q_{a^*}}\bigr]\le\max_a\tD{q_a}$$
+  - "vì độc lập: $\mathbb E[\tD{\widehat Q^B_a}\mid\tD{\widehat Q^A}]=\tD{q_a}$, và $a^*$ là hàm của $\tD{\widehat Q^A}$."
+  - "Trường hợp riêng $\tD{\widehat Q^B}=\tD{\widehat Q^A}$ là phép cực đại: không độc lập, cho lại $\tfrac{61}{16}$."
+- **Số đếm:** ≈ 44 (đo); trần 50 (trang "Tính đúng", không hình).
+- **Ghi chú diễn giả:** Đẳng thức đầu là tính chất tháp. Đẳng thức giữa dùng hai giả thiết: $a^*$ là hàm của bản $A$, nên khi biết bản $A$ nó là một hằng; bản $B$ độc lập với bản $A$, nên kỳ vọng của bản $B$ tại mỗi hành động, khi biết bản $A$, vẫn là giá trị đúng của hành động đó. Kết quả ở Mát, $\tfrac{53}{16}<\tfrac72$, là một trường hợp của mệnh đề. Bất đẳng thức cuối đúng ở mọi hiện thực. Dấu bằng khi bản $A$ luôn chọn một hành động tốt nhất. Kết luận vẫn đúng khi bản $A$ chệch. Khi bản $A$ chọn sai với xác suất dương, ước lượng kép chệch xuống, như âm ba phần mười sáu ở Mát; ở ví dụ này, độ lớn đó nhỏ hơn năm phần mười sáu của một bản. (≈ 140 âm tiết)
+- **Lý do:** TB27, TB28; NT-RL-19 (phi ví dụ của ước lượng kép là trường hợp riêng $B=A$, nêu giả thiết bị vi phạm); quan hệ "trường hợp riêng" (yêu cầu tác giả). **Mục tiêu:** 1. **Liên kết:** ← ước lượng kép; → DQN kép.
+- **Bước tiến:** Chứng minh ước lượng kép không chệch lên khi hai bản độc lập.
+- **Quyết định:** sửa (trang cũ `L09-06c`).
+
+#### `L09-2-07` Ý tưởng DQN kép: một mục tiêu trên $\tau_0$
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="dqn-kep"`. Mã dàn ý B07 (Ví dụ 09.5).
+- **Mặt trang:**
+  - "Hai mạng của DQN nhận hai vai của ước lượng kép."
+  - "Mạng trực tuyến là bản $A$, chọn ở $O'$; mạng mục tiêu là bản $B$, đánh giá."
+  - hình: `ddqn-example-slide.svg` (rộng 780 px); alt: "Ở Nóng, o bằng 2, hai hàng giá trị. Hàng trên, mạng mục tiêu: chậm 3/4, nhanh 15/16; DQN lấy cực đại, ô nhanh. Hàng dưới, mạng trực tuyến: chậm 3/4, nhanh âm 129/32; DQN kép chọn chậm; mũi tên đánh giá đi lên ô chậm của hàng trên, 3/4."
+  - bảng:
+
+    | | $\tC y$ trên $\tau_0$ |
+    |---|---|
+    | DQN | $\tA2+\tB{\tfrac12}\cdot\tfrac{15}{16}=\tfrac{79}{32}$ |
+    | DQN kép | $\tA2+\tB{\tfrac12}\cdot\tfrac34=\tfrac{76}{32}$ |
+    | đúng | $\tA2+\tB{\tfrac12}\max_a\tD{q_*(\mathrm N,a)}=\tfrac{104}{32}$ |
+
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** DQN dùng mạng mục tiêu vừa để chọn vừa để đánh giá hành động ở quan sát kế: đó là ước lượng đơn. DQN kép giao vai chọn cho mạng trực tuyến, có sẵn và đã học từ $\tau_3$ rằng nhanh ở Nóng có giá trị âm, nên nó chọn chậm; mạng mục tiêu báo ba phần tư cho chậm. Hai mạng không độc lập, vì mạng mục tiêu là bản sao trễ của mạng trực tuyến; Mệnh đề 09.4 chỉ cho định hướng. DQN kép bỏ phần $\tfrac{15}{16}-\tfrac34$ do chọn nhanh, nên hai mục tiêu cách nhau $\tfrac3{32}$. Cả hai thấp hơn mục tiêu đúng: phần thiếu so với giá trị đúng $\tfrac52$ của chậm ở Nóng là sai số chung của các giá trị ở Nóng, vẫn còn. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 5 (ý tưởng với "tương tự … nhưng khác ở …" và một mục tiêu tính tay); chốt rà ghi chú (hai mục tiêu dưới $\tfrac{13}4$); NT30. **Mục tiêu:** 2. **Liên kết:** ← Mệnh đề 09.4; → Định nghĩa 09.5.
+- **Bước tiến:** Ghép hai vai của ước lượng kép với hai mạng có sẵn của DQN.
+- **Quyết định:** sửa (trang cũ `L09-08` đặt sau định nghĩa; nay ý tưởng đứng trước, số xe đua; v2 ghép vai bản $A$, bản $B$ với hai mạng, bỏ dòng kết theo T22).
+
+#### `L09-2-08` Mục tiêu DQN kép
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="dqn-kep"`. Mã dàn ý B08 (Định nghĩa 09.5).
+- **Mặt trang:**
+  - "Chỉ số hạng bootstrap đổi."
+  - hiển thị: $$\tC{y_i}=\underbrace{\tA{R_i}}_{(1)}+\tB\gamma\,\underbrace{(1-Z_i)}_{(2)}\,\underbrace{\tD{Q_{\tC{\theta^-}}(O'_i,a^*_i)}}_{(3)},\qquad a^*_i=\arg\max_{a'}\tD{Q_\theta(O'_i,a')}$$
+  - chú giải: "(1) phần thưởng · (2) mặt nạ kết thúc · (3) mạng mục tiêu đánh giá $a^*_i$"
+  - hiển thị: $$\tau_0:\quad a^*=\mathrm{ch},\qquad \tC y=\tA2+\tB{\tfrac12}\cdot1\cdot\tfrac34=\tfrac{19}8$$
+  - "**Trực quan.** Mạng trực tuyến chọn, mạng mục tiêu báo giá trị."
+- **Số đếm:** ≈ 32 (đo); trần 40.
+- **Ghi chú diễn giả:** Mục tiêu DQN kép giữ phần thưởng và mặt nạ kết thúc của DQN; chỉ số hạng thứ ba đổi. Hành động $a^*_i$ là hành động mạng trực tuyến cho giá trị lớn nhất ở quan sát kế, hòa thì chọn hành động đứng trước; giá trị đọc ở mạng mục tiêu tại đúng hành động đó. Cả $a^*_i$ lẫn mục tiêu được tính mà không lấy gradient, và mục tiêu là hằng trong hàm mất mát trên lô của Bài 08. Cờ cắt ngắn không vào mục tiêu. (≈ 115 âm tiết)
+- **Lý do:** NT31 (công thức trung tâm của mạch: ba số hạng có nhãn, dòng thay số, dòng "Trực quan."); NT-RL-19 (khái niệm gọn). **Mục tiêu:** 2. **Liên kết:** ← ý tưởng; → Hệ quả 09.7.
+- **Bước tiến:** Phát biểu mục tiêu DQN kép cùng ý nghĩa từng số hạng.
+- **Quyết định:** sửa (trang cũ `L09-07`; v2 viết lại câu nối và dòng "Trực quan." thành câu đủ nghĩa, B13).
+
+#### `L09-2-09` Tính đúng: mục tiêu DQN kép không vượt mục tiêu DQN
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`, `data-thuat-toan="dqn-kep"`. Mã dàn ý B08 (Hệ quả 09.7).
+- **Mặt trang:**
+  - "DQN kép không nâng mục tiêu."
+  - "**Kết luận:** với $Z_i=0$, mục tiêu DQN kép $\le$ mục tiêu DQN; dấu bằng khi hai mạng chọn cùng hành động."
+  - "**Chứng minh.** Nhân $\tB\gamma$, cộng $\tA{R_i}$ hai vế:"
+  - hiển thị: $$\tD{Q_{\tC{\theta^-}}(O'_i,a^*_i)}\le\max_{a'}\tD{Q_{\tC{\theta^-}}(O'_i,a')}$$
+  - "Trường hợp riêng $\tC{\theta^-}=\theta$ ở $t=4$ cho lại mục tiêu DQN, $\tfrac{79}{32}$ trên $\tau_0$."
+- **Số đếm:** ≈ 49 (đo); trần 50 (trang "Tính đúng", không hình).
+- **Ghi chú diễn giả:** Giá trị của một hành động không lớn hơn cực đại trên mọi hành động, cùng một mạng. Dấu bằng xảy ra khi hành động mạng trực tuyến chọn cũng là một hành động cực đại của mạng mục tiêu. Khi hai mạng trùng nhau, hành động được chọn là cực đại của chính mạng đánh giá, nên hai mục tiêu bằng nhau. Ngay sau mỗi lần đồng bộ, bước tối ưu kế tiếp của DQN kép tính đúng các mục tiêu của DQN; hai thuật toán chỉ tách khi mạng trực tuyến đã đi khỏi mạng mục tiêu. Khi $Z_i=1$, hai mục tiêu cùng bằng phần thưởng. (≈ 145 âm tiết)
+- **Lý do:** quan hệ "trường hợp riêng" trên mặt trang (yêu cầu tác giả: DQN kép với $\theta^-=\theta$ trùng mục tiêu DQN); TB28; kết quả mà câu hỏi `L09-2-19` dùng. **Mục tiêu:** 2. **Liên kết:** ← Định nghĩa 09.5; → listing.
+- **Bước tiến:** So mục tiêu mới với mục tiêu DQN: không lớn hơn, bằng khi hai mạng trùng.
+- **Quyết định:** thêm (bản cũ không có Hệ quả 09.7; v2 thêm dòng cuối, B2; v3 gọi đúng tên dòng cuối: bước 4 vừa đồng bộ là trường hợp riêng $\theta^-=\theta$ của mục tiêu DQN kép, không phải phi ví dụ, vì nó thỏa mọi giả thiết của Định nghĩa 09.5).
+
+#### `L09-2-10` Thuật toán DQN kép
+- **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="1"`, `data-thuat-toan="dqn-kep"`, `data-vai="chinh"`. Mã dàn ý B09 (Thuật toán 09.6).
+- **Mặt trang:**
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`), thân chính, 14 dòng:
+      ```
+      DQN-KÉP(Tenv)   ▷ γ: chiết khấu; εt: thăm dò; α: bước học
+      1  θ ← θ0; θ⁻ ← θ; D ← ∅; kopt ← 0; quan sát O
+      2  với t = 1, …, Tenv:
+      2.1    A ← CHỌN-ε-THAM-LAM(qθ(O), εt); thực hiện A
+               quan sát R, O′, Z, U
+      2.2    LƯU-MẪU(D, (O, A, R, O′, Z, U), N)
+      2.3    nếu Z = 1 hay U = 1: O ← quan sát đầu lượt mới
+               ngược lại: O ← O′
+      2.4    nếu |D| ≥ Nstart và t mod F = 0:
+      2.4.1      B ← RÚT-LÔ(D, |B|)
+      2.4.2      yi ← MỤC-TIÊU-DQN-KÉP(Ri, O′i, Zi, θ, θ⁻, γ), i ∈ B   [đổi]
+      2.4.3      θ ← BƯỚC-GRADIENT(θ, B, y, α); kopt ← kopt + 1
+      2.4.4      ĐỒNG-BỘ(θ⁻, θ, kopt, C)
+      3  trả θ
+      ```
+    - listing (`algo-listing`), hàm con mới, rồi khối ký hiệu (chuyển từ cột trái để cột trái còn 14 dòng):
+      ```
+      MỤC-TIÊU-DQN-KÉP(r, o′, z, θ, θ⁻, γ)
+      1  nếu z = 1: trả r
+      2  a* ← argmax_a′ [qθ(o′)]a′   ▷ hòa: hành động đứng trước
+      3  trả r + γ [qθ⁻(o′)]a*
+
+      ▷ N: sức chứa D; |B|: cỡ lô; Nstart: số mẫu trước khi học
+      ▷ F: số bước giữa hai lần tối ưu
+      ▷ C: số lần tối ưu giữa hai lần đồng bộ
+      ▷ Z: cờ kết thúc; U: cờ cắt ngắn
+      ▷ kopt: số lần tối ưu đã làm
+      ```
+  - "**Đầu vào:** môi trường, số bước $T_{\mathrm{env}}$, siêu tham số của DQN. **Đầu ra:** $\theta$."
+  - "Chỉ dòng 2.4.2 đổi; trong hàm con, dòng 2 là bản $A$, dòng 3 là bản $B$."
+- **Số đếm:** ≈ 32 (đo); trần 40.
+- **Ghi chú diễn giả:** Thân chính giống hệt DQN của Bài 08: vòng thu thập ở dòng 2.1 đến 2.3, vòng tối ưu ở dòng 2.4 khi bộ nhớ đủ mẫu và $t$ chia hết cho $F$. Chỉ dòng 2.4.2 gọi hàm mục tiêu mới. Hàm con mới có ba dòng: mẫu kết thúc trả phần thưởng; ngược lại, mạng trực tuyến chọn hành động cực đại ở quan sát kế, và mạng mục tiêu cho giá trị tại hành động đó. Bước gradient, lưu mẫu, rút lô, đồng bộ và chọn ε-tham lam giữ như Thuật toán 08.12. (≈ 130 âm tiết)
+- **Lý do:** NT-RL-14 bước 6 (listing thân chính và hàm con, dòng đổi tô); bài học Bài 07 (tách thân chính và hàm con). **Mục tiêu:** 2. **Liên kết:** ← Hệ quả 09.7; → chạy tay.
+- **Bước tiến:** Đặt mục tiêu mới vào thuật toán, đổi đúng một dòng.
+- **Quyết định:** sửa (trang cũ `L09-09` viết lại toàn bộ thuật toán không tô dòng đổi; v2 thêm "Đầu vào:/Đầu ra:" và chú thích `▷` cho mọi siêu tham số).
+
+#### `L09-2-11` Chạy tay DQN kép: bước $t=5$, mục tiêu trên lô $\{\tau_2,\tau'_0\}$
+- **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="dqn-kep"`. Mã dàn ý B10 (Ví dụ 09.6, bước $t=5$, mục tiêu).
+- **Mặt trang:**
+  - "**Nhắc lại:** sau $t=4$, $\theta=(\tfrac38;-\tfrac{129}{64})$, $\tC{\theta^-}=(\tfrac38;\tfrac{15}{32})$; $N=4,\ \lvert B\rvert=2,\ \alpha=\tfrac14,\ C=2$."
+  - bảng `trace calc` (hàng hiện dần 1–5; cột "Dòng" là dòng của listing `L09-2-10`; "2.4.2: 2" là dòng 2 của hàm con MỤC-TIÊU-DQN-KÉP, gọi ở dòng 2.4.2):
+
+    | Dòng | Phép tính | Kết quả |
+    |---|---|---|
+    | 2.1 | $O=\mathrm M$ (dòng 2.3 đặt lại sau $\tau_3$); $\tD{\mathbf q_\theta(1)}$: tham lam chọn chậm, như lượt 2; $\tA R=1$ | $\tau'_0=(\mathrm M,\mathrm{ch},1,\mathrm M)$ |
+    | 2.2, 2.4.1 | LƯU-MẪU ghi $\tau'_0$ đè $\tau_0$; RÚT-LÔ (lô cho sẵn) | lô $\{\tau_2,\tau'_0\}$ |
+    | 2.4.2: 2 | $\tau_2=(\mathrm M,\mathrm{nh},2,\mathrm N)$: $\tD{\mathbf q_\theta(2)}=(\tfrac34;-\tfrac{129}{32})$ | $a^*=\mathrm{ch}$ |
+    | 2.4.2: 3 | $\tC y=\tA2+\tB{\tfrac12}\tD{Q_{\tC{\theta^-}}(2,\mathrm{ch})}=\tA2+\tB{\tfrac12}\cdot\tfrac34$ | $\tfrac{19}8$ |
+    | 2.4.2: 2, 3 | $\tau'_0$: $\tD{\mathbf q_\theta(1)}=(\tfrac38;-\tfrac{129}{64})$, $a^*=\mathrm{ch}$; $\tC y=\tA1+\tB{\tfrac12}\cdot\tfrac38$ | $\tfrac{19}{16}$ |
+
+- **Số đếm:** ≈ 33 (đo; `deck_lint.py` còn đếm công thức trong ô bảng); trần 40.
+- **Ghi chú diễn giả:** Đây là bước đầu tiên DQN kép tách khỏi DQN. Ở $t=2$ và $t=3$, mạng mục tiêu bằng không nên mục tiêu không phụ thuộc hành động được chọn; ở $t=4$, mạng mục tiêu vừa đồng bộ nên hai thuật toán cho cùng $\theta$. Sau $\tau_3$, mẫu kết thúc, nên dòng 2.3 đặt quan sát về đầu lượt mới, Mát. Ở $t=5$, $\mathbf q_\theta(1)=(\tfrac38;-\tfrac{129}{64})$, nên hành động tham lam là chậm, đúng hành động của lượt 2 đã ghi; như Ví dụ 08.11, ví dụ dùng hành động đã ghi thay cho lần rút ngẫu nhiên của CHỌN-ε-THAM-LAM, và RÚT-LÔ trả lô cho sẵn $\{\tau_2,\tau'_0\}$. Bộ nhớ chứa bốn mẫu, nên LƯU-MẪU ghi chuyển đầu của lượt 2 đè lên $\tau_0$, mẫu cũ nhất. Ở $\tau_2$, mạng trực tuyến chọn chậm ở Nóng vì $\tfrac34>-\tfrac{129}{32}$; mạng mục tiêu báo ba phần tư cho chậm. Ở $\tau'_0$, mạng trực tuyến chọn chậm ở Mát, và mạng mục tiêu báo $\tfrac38$ cho chậm ở Mát, vì $o(\mathrm M)=1$. DQN kép chọn chậm ở Mát dù nhanh tốt hơn, vì $\theta_{\mathrm{nh}}$ dùng chung cho hai trạng thái. (≈ 160 âm tiết)
+- **Lý do:** NT23 (một hàng mỗi bước, mỗi hàng một dòng của listing); NT-RL-14 bước 6 (chạy tay ngay sau listing, mọi hàm con có mặt); chốt dàn ý (bắt đầu từ trạng thái sau $t=4$, "Nhắc lại:" $\theta$, $\theta^-$). **Mục tiêu:** 2. **Liên kết:** ← listing; → cập nhật trên cùng lô.
+- **Bước tiến:** Tính mục tiêu DQN kép qua mọi dòng của listing ở bước đầu tiên hai thuật toán tách nhau.
+- **Quyết định:** tách (v1 là một trang sáu hàng; v2 thêm các dòng 2.1, 2.2, 2.4.1 và 2.4.4 theo B8, nên tách thành mục tiêu `L09-2-11` và cập nhật `L09-2-12`; chốt C11; v3 đưa siêu tham số của ví dụ vào "Nhắc lại:", dòng 2.1 nêu lý do $O=\mathrm M$ và hành động chậm, câu nối chuyển xuống ghi chú diễn giả để giữ trần).
+
+#### `L09-2-12` Chạy tay DQN kép: bước $t=5$, cập nhật
+- **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="dqn-kep"`. Mã dàn ý B10, B11 (Ví dụ 09.6, bước $t=5$, cập nhật; DQN ở cùng bước).
+- **Mặt trang:**
+  - "Mỗi sai số đổi một tọa độ."
+  - "**Nhắc lại:** mỗi mẫu cộng $\tfrac\alpha{\lvert B\rvert}\delta=\tfrac18\delta$ vào tọa độ của hành động, vì $o(\mathrm M)=1$."
+  - bảng `trace calc` (hàng hiện dần 1–5):
+
+    | Dòng | Phép tính | Kết quả |
+    |---|---|---|
+    | 2.4.3 | $\delta=\tC y-\tD q$: $\tfrac{19}8-(-\tfrac{129}{64})$ và $\tfrac{19}{16}-\tfrac38$ | $(\tfrac{281}{64};\tfrac{13}{16})$ |
+    | 2.4.3 | $\tau'_0$ làm chậm: $\theta_{\mathrm{ch}}=\tfrac38+\tfrac18\cdot\tfrac{13}{16}$ | $\tfrac{61}{128}$ |
+    | 2.4.3 | $\tau_2$ làm nhanh: $\theta_{\mathrm{nh}}=-\tfrac{129}{64}+\tfrac18\cdot\tfrac{281}{64}$ | $-\tfrac{751}{512}$ |
+    | 2.4.4 | $k_{\mathrm{opt}}=4$, $C=2$: $\tC{\theta^-}\leftarrow\theta$ | $(\tfrac{61}{128};-\tfrac{751}{512})$ |
+    | DQN | cùng lô: $\tC y=(\tfrac{79}{32};\tfrac{79}{64})$, $\delta=(\tfrac{287}{64};\tfrac{55}{64})$ | $\theta=(\tfrac{247}{512};-\tfrac{745}{512})$ |
+
+- **Số đếm:** ≈ 34 (đo); trần 40.
+- **Ghi chú diễn giả:** Dự đoán của $\tau_2$ là giá trị mạng trực tuyến cho nhanh ở Mát, âm $\tfrac{129}{64}$; dự đoán của $\tau'_0$ là giá trị cho chậm ở Mát, ba phần tám. Bước học là một phần tư; hàm mất mát lấy trung bình trên lô hai mẫu, nên mỗi mẫu nhận một nửa bước học, một phần tám. Ở Mát, $o=1$: $\tau'_0$ làm chậm nên chỉ đổi $\theta_{\mathrm{ch}}$, $\tau_2$ làm nhanh nên chỉ đổi $\theta_{\mathrm{nh}}$. Tính lại: $\tfrac{48}{128}+\tfrac{13}{128}=\tfrac{61}{128}$ và $-\tfrac{1032}{512}+\tfrac{281}{512}=-\tfrac{751}{512}$. Đây là lần tối ưu thứ tư, chia hết cho hai, nên mạng mục tiêu chép mạng trực tuyến. Hàng cuối: DQN lấy $\tfrac{15}{16}$ ở Nóng và $\tfrac{15}{32}$ ở Mát, mục tiêu lớn hơn, nên cả hai tọa độ lớn hơn. (≈ 165 âm tiết)
+- **Lý do:** NT23; NT-RL-14 bước 6; hàng DQN thay trang so sánh B11 (thứ tự cắt; mục 7, lệch 5). **Mục tiêu:** 2. **Liên kết:** ← mục tiêu trên lô; → cài đặt.
+- **Bước tiến:** Hoàn tất bước đó và so tham số với DQN.
+- **Quyết định:** tách (phần cập nhật của `L09-2-11` v1, thêm dòng 2.4.4 và quy tắc cập nhật từng tọa độ).
+
+#### `L09-2-13` Cài đặt DQN kép
+- **Dữ liệu:** `data-buoc="cai-dat"`, `data-bai-toan="1"`, `data-thuat-toan="dqn-kep"`. Mã dàn ý B12 (Nhận xét 09.8).
+- **Mặt trang:**
+  - `ul`:
+    - "Ba lần tính xuôi (forward pass), hai lần sau không gradient."
+    - "`argmax` của mạng trực tuyến chọn; mạng mục tiêu báo giá trị."
+    - "Đọc giá trị ở mạng trực tuyến lại thành cực đại."
+- **Số đếm:** ≈ 34 (đo); trần 40.
+- **Ghi chú diễn giả:** Mỗi bước tối ưu có ba lần tính xuôi, DQN chỉ cần hai: mạng trực tuyến trên quan sát của lô để lấy dự đoán, có gradient; hai lần sau nằm trong `torch.no_grad()`: mạng trực tuyến trên quan sát kế để chọn hành động; mạng mục tiêu trên quan sát kế để đánh giá. Hàm `argmax` chỉ trả chỉ số; giá trị tại chỉ số đó phải đọc từ mạng mục tiêu (trong notebook bằng `gather`), vì đọc từ mạng trực tuyến cho lại ước lượng đơn và đưa gradient vào mục tiêu. Phần bootstrap nhân với một trừ cờ kết thúc; cờ cắt ngắn không vào mục tiêu. Trong notebook, hàm `dqn_loss` có tùy chọn `double`; hàm mất mát lấy trung bình bình phương, không có một phần hai. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 bước 7 (chỉ điểm cài đặt, không đoạn mã; tên hàm của ghi chú). **Mục tiêu:** 2. **Liên kết:** ← chạy tay; → Atari.
+- **Bước tiến:** Nêu cách viết mã để mục tiêu không nhận gradient.
+- **Quyết định:** thêm (bản cũ không có trang cài đặt; v2 bỏ tên hàm khỏi mặt trang, chỉ giữ tên hàm của ghi chú trong ghi chú diễn giả, lệch 12).
+
+#### `L09-2-14` So sánh DQN và DQN kép trên Atari
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="dqn-kep"`. Mã dàn ý B13 (Nhận xét 09.9, phần chi phí và kết quả).
+- **Mặt trang:**
+  - "DQN kép thêm một lần tính xuôi, không thêm tham số hay bộ nhớ."
+  - bảng:
+
+    | Điểm chuẩn hóa theo người chơi, 49 trò | DQN | DQN kép |
+    |---|---:|---:|
+    | trung vị | $93{,}5\%$ | $114{,}7\%$ |
+    | trung bình | $241{,}1\%$ | $330{,}3\%$ |
+
+  - "Hai thuật toán dùng cùng siêu tham số đã chỉnh cho DQN."
+  - "Bản thứ hai là mạng mục tiêu có sẵn, bản sao trễ của mạng trực tuyến."
+- **Số đếm:** ≈ 56 (đo); trần 80 (trang so sánh).
+- **Ghi chú diễn giả:** Nguồn: van Hasselt và cộng sự (2016), Bảng 1 và Bảng 2. Với lượt bắt đầu từ trạng thái do người chơi tạo, trung vị là $47{,}5\%$ ở DQN và $88{,}4\%$ ở DQN kép, và $116{,}7\%$ với DQN kép đã chỉnh siêu tham số. Ở Pong, DQN đạt chính sách tối ưu dù hơi đánh giá cao. Notebook của bài chạy tám hạt giống; hiệu giữa hai thuật toán trên CartPole, Lunar Lander và Flappy Bird không có ý nghĩa thống kê, nên kết luận về độ chệch dựa trên Atari. (≈ 135 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (đánh giá có nguồn, có điều kiện, có số); chốt rà ghi chú (không so trên một lần chạy). **Mục tiêu:** 2. **Liên kết:** ← cài đặt; → Q-learning kép.
+- **Bước tiến:** Đánh giá DQN kép bằng số đo có nguồn.
+- **Quyết định:** thêm (bản cũ `L09-10` không có số; v2 chuyển hàng lượt bắt đầu từ trạng thái người chơi và nguồn sang ghi chú diễn giả, câu Asterix sang `L09-1-07`; chốt C5, C7).
+
+#### `L09-2-15` Q-learning kép dạng bảng (Double Q-learning): giới hạn và ý tưởng
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="q-learning-kep"`. Mã dàn ý B15 (ghi chú §2.5, đoạn mở; Ví dụ 09.7, đoạn so sánh).
+- **Mặt trang:**
+  - "Q-learning cũng dùng một bảng cho hai vai."
+  - hiển thị: $$\begin{aligned}\tau_0:&\ \tD{Q(\mathrm M,\mathrm{nh})}=0+\tfrac14\bigl(\tA2+\tB{\tfrac12}\max(0;0)-0\bigr)=\tfrac12\\ \tau_1:&\ \tC y=\tA1+\tB{\tfrac12}\max\bigl(\tD{Q(\mathrm M,\mathrm{ch})};\tD{Q(\mathrm M,\mathrm{nh})}\bigr)=\tA1+\tB{\tfrac12}\cdot\tfrac12=\tfrac54\end{aligned}$$
+  - "Một bảng vừa chọn vừa báo $\tfrac12$ vừa ghi từ $\tau_0$."
+  - hình: `double-q-cross-slide.svg` (đã vẽ; rộng 760 px); alt: "Một mẫu chuyển đi vào đồng xu một phần hai. Nhánh trên: Q1 chọn a sao ở trạng thái kế, Q2 đánh giá, cập nhật Q1. Nhánh dưới đối xứng: Q2 chọn, Q1 đánh giá, cập nhật Q2. Ở mỗi nhánh, bảng còn lại giữ nguyên."
+  - "Khác DQN kép: bản thứ hai là bảng học riêng, không là bản sao trễ."
+- **Số đếm:** ≈ 34 (đo; hình đã có, không nhãn dài); trần 40.
+- **Ghi chú diễn giả:** Q-learning một bảng trên lượt 1: sau $\tau_0$, giá trị của nhanh ở Mát là một nửa, và mục tiêu của $\tau_1$ lấy ngay giá trị đó trong phép cực đại. Q-learning kép của van Hasselt (2010), có trước DQN kép (2016), giữ hai bảng; ở mỗi bước, một đồng xu chọn bảng được cập nhật. Bảng được cập nhật chọn hành động ở trạng thái kế, bảng kia đánh giá. Hai bảng vẫn phụ thuộc nhau, vì mục tiêu của bảng này lấy giá trị của bảng kia, nên Mệnh đề 09.4 chỉ cho định hướng. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 vòng rút gọn (giới hạn có số của Q-learning một bảng, ý tưởng); tên tiếng Anh ở tiêu đề (VP-RL-11). **Mục tiêu:** 2. **Liên kết:** ← Atari; → listing.
+- **Bước tiến:** Đưa cùng nguyên tắc về Q-learning dạng bảng, với bản thứ hai học riêng.
+- **Quyết định:** sửa (trang cũ `L09-11` nêu ý tưởng không có giới hạn bằng số; v2 thêm sơ đồ thuật toán thay câu mô tả, B16, và gọi đúng tên "Q-learning kép dạng bảng", chốt C8).
+
+#### `L09-2-16` Thuật toán Q-learning kép
+- **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="1"`, `data-thuat-toan="q-learning-kep"`, `data-vai="phu"`. Mã dàn ý B15 (Thuật toán 09.10).
+- **Mặt trang:**
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`), thân chính (cấu trúc của Thuật toán 06.22, Q-LEARNING; dòng 1, 2.2 và 2.3 tô vì đổi):
+      ```
+      Q-LEARNING-KÉP(γ, K, L), với ε và α ở Đầu vào
+      1  Q1(s, a) ← 0, Q2(s, a) ← 0 với mọi cặp                      [đổi]
+      2  lặp K lần:
+      2.1    bắt đầu lượt: quan sát S0; t ← 0
+      2.2    At ← CHỌN-ε-THAM-LAM(Q1 + Q2, St, ε)   ▷ dùng cả hai bảng   [đổi]
+             thực hiện At, quan sát Rt+1, St+1
+      2.3    với xác suất ½: CẬP-NHẬT-KÉP(Q1, Q2, St, At, Rt+1, St+1)   [đổi]
+             ngược lại: CẬP-NHẬT-KÉP(Q2, Q1, St, At, Rt+1, St+1)
+      2.4    nếu St+1 kết thúc hoặc t + 1 = L: sang lượt mới
+             ngược lại: t ← t + 1, quay lại dòng 2.2
+      3  trả Q1, Q2   ▷ chính sách: tham lam theo Q1 + Q2
+      ```
+    - listing (`algo-listing`), hàm con:
+      ```
+      CẬP-NHẬT-KÉP(Qu, Qe, s, a, r, s′)   ▷ Qu cập nhật và chọn; Qe đánh giá
+      1  nếu s′ kết thúc: y ← r
+         ngược lại: a* ← argmax_a′ Qu(s′, a′)   ▷ hòa: hành động đứng trước
+                    y ← r + γ Qe(s′, a*)
+      2  Qu(s, a) ← Qu(s, a) + α [y − Qu(s, a)]
+      ```
+  - "**Đầu vào:** như Q-learning: số lượt $K$, số bước tối đa $L$ mỗi lượt, $\alpha,\gamma,\varepsilon$. **Đầu ra:** $Q_1,Q_2$."
+  - "Dòng tô đổi so với Q-learning; $Q_u$: bảng cập nhật và chọn, $Q_e$: bảng đánh giá."
+- **Số đếm:** ≈ 34 (đo); trần 40.
+- **Ghi chú diễn giả:** Thân chính giữ cấu trúc của Q-learning ở Thuật toán 06.22: $K$ lượt, mỗi lượt tối đa $L$ bước. Ba dòng đổi: dòng 1 khởi tạo hai bảng; dòng 2.2 chọn ε-tham lam theo tổng hai bảng, dùng thông tin của cả hai; dòng 2.3 tung đồng xu. Mỗi bước, đồng xu chọn bảng được cập nhật; hàm con nhận bảng cập nhật ở vị trí đầu và bảng đánh giá ở vị trí thứ hai. Trong hàm con, bảng cập nhật chọn hành động cực đại ở trạng thái kế, hòa thì chọn hành động đứng trước, và bảng kia cho giá trị. Cài đặt của ghi chú là hàm `double_q_update`, với bảng lưu thành danh sách giá trị theo hành động. (≈ 110 âm tiết)
+- **Lý do:** NT-RL-14 vòng rút gọn (listing chỉ tô dòng đổi; điểm cài đặt ở ghi chú diễn giả). **Mục tiêu:** 2. **Liên kết:** ← ý tưởng; → chạy tay.
+- **Bước tiến:** Cho thuật toán Q-learning kép đủ dòng.
+- **Quyết định:** sửa (trang cũ `L09-12` đứng sau ví dụ; nay listing trước, chạy tay ngay sau; v2 đánh số đủ dòng 2.1–2.2.3 và thêm "Đầu vào:/Đầu ra:"; v3 viết lại theo cấu trúc của Thuật toán 06.22 như Thuật toán 09.10: tên `Q-LEARNING-KÉP(γ, K, L)`, vòng "lặp $K$ lần" với cận bước $L$, dòng đổi 2.2 và 2.3 như ghi chú, bỏ chữ $M$ cho MDP).
+
+#### `L09-2-17` Chạy tay Q-learning kép trên lượt 1
+- **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="q-learning-kep"`. Mã dàn ý B16 (Ví dụ 09.7).
+- **Mặt trang:**
+  - "Đồng xu chọn $Q_1,Q_2,Q_1,Q_2$; $\alpha=\tfrac14$, hòa chọn chậm."
+  - bảng `trace calc` (hàng hiện dần 1–4; cột cuối là Q-learning một bảng):
+
+    | Bước | Cập nhật | $a^*$ | $\tC y$ | Giá trị mới | $\tC y$, một bảng | Giá trị, một bảng |
+    |---:|---|---|---|---|---|---|
+    | $\tau_0$ | $Q_1$ | chậm | $\tA2+\tB{\tfrac12}\tD{Q_2(\mathrm N,\mathrm{ch})}=2$ | $\tD{Q_1(\mathrm M,\mathrm{nh})}=\tfrac12$ | $2$ | $\tfrac12$ |
+    | $\tau_1$ | $Q_2$ | chậm | $\tA1+\tB{\tfrac12}\tD{Q_1(\mathrm M,\mathrm{ch})}=1$ | $\tD{Q_2(\mathrm N,\mathrm{ch})}=\tfrac14$ | $\tfrac54$ | $\tfrac5{16}$ |
+    | $\tau_2$ | $Q_1$ | chậm | $\tA2+\tB{\tfrac12}\cdot\tfrac14=\tfrac{17}8$ | $\tfrac12+\tfrac14(\tfrac{17}8-\tfrac12)=\tfrac{29}{32}$ | $\tfrac{69}{32}$ | $\tfrac{117}{128}$ |
+    | $\tau_3$ | $Q_2$ | — | $\tA{-10}$ | $\tD{Q_2(\mathrm N,\mathrm{nh})}=-\tfrac52$ | $\tA{-10}$ | $-\tfrac52$ |
+
+  - (hiện dần 5) "Hết lượt, Q-learning kép cho giá trị nhỏ hơn: $\tfrac{29}{32}<\tfrac{117}{128}$, $\tfrac14<\tfrac5{16}$."
+- **Số đếm:** ≈ 34 (đo); trần 40.
+- **Ghi chú diễn giả:** Hàng một: bảng $Q_1$ chọn ở Nóng, cả hai giá trị bằng không nên chọn chậm; bảng $Q_2$ đánh giá bằng không, mục tiêu bằng hai. Hàng hai: bảng $Q_2$ chọn ở Mát, bảng $Q_1$ đánh giá chậm bằng không, nên mục tiêu là một, trong khi một bảng dùng giá trị một nửa vừa ghi và cho năm phần tư. Hàng ba: bảng $Q_1$ chọn chậm ở Nóng, bảng $Q_2$ báo một phần tư từ hàng hai. Hàng bốn: chuyển kết thúc, mục tiêu là phần thưởng. Hết lượt, cả hai giá trị của Q-learning kép thấp hơn: bảng chọn khác bảng đánh giá, nên giá trị $\tfrac12$ vừa ghi của nhanh không được chọn; $\tfrac{29}{32}$ bằng $\tfrac{116}{128}$. Q-learning kép không phải lúc nào cũng cho mục tiêu thấp hơn. (≈ 145 âm tiết)
+- **Lý do:** NT-RL-14 vòng rút gọn (chạy tay trên cùng dữ liệu, cột của công cụ trước cạnh bên); NT23. **Mục tiêu:** 2. **Liên kết:** ← listing; → phạm vi.
+- **Bước tiến:** Chạy tay Q-learning kép, so với Q-learning trên cùng lượt.
+- **Quyết định:** sửa (trang cũ `L09-13` dùng ví dụ khác; nay lượt 1; v2 tách cột của Q-learning một bảng thành mục tiêu và giá trị, dòng kết thành câu đủ nghĩa, B13).
+
+#### `L09-2-18` So sánh phạm vi bảo đảm của DQN kép và Q-learning kép
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="q-learning-kep"`. Mã dàn ý B14, B16 (Nhận xét 09.9, phần giới hạn; ghi chú §2.5, đoạn hội tụ).
+- **Mặt trang:**
+  - "Hai bản không độc lập."
+  - bảng:
+
+    | | Có bảo đảm | Không có bảo đảm |
+    |---|---|---|
+    | DQN kép | mục tiêu không lớn hơn mục tiêu DQN (mọi mẫu) | không chệch lên: $\tC{\theta^-}$ chép trễ $\theta$; hội tụ: xấp xỉ hàm, bootstrap, học khác chính sách |
+    | Q-learning kép | hội tụ tới $\tD{q_*}$ khi MDP hữu hạn, ergodic, hai bảng cập nhật vô hạn lần ở mọi cặp, bước học $\alpha_t$ thỏa $\sum_t\alpha_t=\infty$, $\sum_t\alpha_t^2<\infty$ | không chệch xuống |
+
+  - "Ở $\tau'_0$, mục tiêu đúng là $\tfrac{11}4$: DQN kép ($\tfrac{76}{64}$) xa hơn DQN ($\tfrac{79}{64}$)."
+- **Số đếm:** ≈ 79 (đo); trần 80 (trang so sánh).
+- **Ghi chú diễn giả:** Mệnh đề về ước lượng kép cần hai bản độc lập; mạng mục tiêu là bản sao trễ của mạng trực tuyến và học trên cùng bộ nhớ, nên mệnh đề chỉ cho hướng giảm độ chệch, không cho số; điều có bảo đảm là Hệ quả 09.7: trên mọi mẫu, mục tiêu DQN kép không lớn hơn mục tiêu DQN. Xấp xỉ hàm, bootstrap và học khác chính sách là bộ ba bất ổn của Bài 08: khi cả ba cùng có mặt, không có bảo đảm hội tụ. Trên CartPole, Tình huống 09.1 của ghi chú cho giá trị ở quan sát đầu $114{,}2$ với DQN và $109{,}5$ với DQN kép, cả hai trên cận $100$. Q-learning kép hội tụ với xác suất một tới $q_*$ (van Hasselt 2010, Định lý 1) khi MDP hữu hạn và ergodic, $\gamma<1$, hai bảng được cập nhật vô hạn lần ở mọi cặp, bước học thỏa điều kiện Robbins–Monro trên mặt trang (tổng các bước vô hạn, tổng bình phương hữu hạn) và phương sai phần thưởng hữu hạn. Bộ nhớ gấp đôi, tính toán mỗi bước như Q-learning. Ở $\tau'_0$: $\tfrac{11}4=1+\tfrac12\cdot\tfrac72$; DQN $1+\tfrac12\cdot\tfrac{15}{32}=\tfrac{79}{64}$, DQN kép $1+\tfrac12\cdot\tfrac38=\tfrac{76}{64}$; mục tiêu thấp hơn chưa chắc đúng hơn. (≈ 165 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 cho cả hai thuật toán (DQN kép: phạm vi bảo đảm; Q-learning kép: hội tụ, chi phí); bảng so sánh thay ba đoạn chữ (NT30); ý "mục tiêu thấp hơn không chắc đúng hơn" của trang B11 đã cắt. **Mục tiêu:** 2. **Liên kết:** ← chạy tay Q-learning kép; → câu hỏi.
+- **Bước tiến:** Nêu phạm vi bảo đảm của hai thuật toán, trả lời phần "tới đâu" của câu hỏi mạch.
+- **Quyết định:** gộp (B14 và dòng đánh giá của B16; mục 7, lệch 6; v2 đưa giả thiết hội tụ của ghi chú vào ô Q-learning kép và lý do vào ô DQN kép, B4, T13; v3: ô "Có bảo đảm" của DQN kép là Hệ quả 09.7, ô Q-learning kép thêm "MDP hữu hạn, ergodic", "hai bảng" và điều kiện bước học viết ra; dòng cuối nói thẳng mục tiêu thấp hơn ở $\tau'_0$ xa giá trị đúng hơn).
+
+#### `L09-2-19` Câu hỏi: DQN kép với đồng bộ sau mỗi bước
+- **Dữ liệu:** `data-buoc="cau-hoi"`, `data-bai-toan="1"`. Mã dàn ý B17.
+- **Mặt trang:**
+  - hộp: "**Câu hỏi:** Với $C=1$, sau $t=5$, DQN kép và DQN có cùng $\theta$?"
+  - `ol type="A"`: "có" · "không" · "chỉ khi $Z=1$"
+  - (hiện dần 1) "**Lời giải:** A. Mỗi lần tối ưu có $\tC{\theta^-}=\theta$, hai mục tiêu bằng nhau; B sai."
+- **Số đếm:** ≈ 34 (đo); trần 40.
+- **Ghi chú diễn giả:** Với $C=1$, mạng mục tiêu chép mạng trực tuyến sau mỗi lần tối ưu, nên mỗi lần tối ưu kế tiếp bắt đầu với hai mạng trùng nhau. Theo Hệ quả 09.7, khi hai mạng trùng nhau, hai mục tiêu bằng nhau trên mọi mẫu; cùng $\theta$ cùng lô thì cho cùng $\theta$ mới, và hành động cũng chọn bằng cùng $\theta$. Quy nạp theo bước cho cùng $\theta$ ở mọi bước, kể cả $t=5$. Phương án B sai: nó đọc "giảm đánh giá cao" thành "luôn hạ mục tiêu"; Hệ quả 09.7 chỉ cho không lớn hơn, với dấu bằng khi hai mạng chọn cùng hành động. Phương án C nghĩ dấu bằng chỉ xảy ra khi mẫu kết thúc, lúc cả hai mục tiêu bằng phần thưởng. (≈ 175 âm tiết)
+- **Lời giải trên hình:** không có hình; lời giải là dòng chữ hiện dần.
+- **Lý do:** NT33 (sau ý chính cuối của mạch; phương án theo hiểu nhầm có nguồn ở mục 1.9; câu tự kiểm tra 2 của ghi chú §2, đáp án không in ở trang trước). **Mục tiêu:** 2. **Liên kết:** ← phạm vi; → bài tập.
+- **Bước tiến:** Kiểm hiểu quan hệ trường hợp riêng của hai mục tiêu.
+- **Quyết định:** thêm (bản cũ không có câu hỏi ở mạch này; v2 thay câu hỏi cũ, vốn hỏi lại kết quả in ở `L09-2-09`, B11).
+
+#### `L09-2-20` Bài tập: Sarsa kỳ vọng kép
+- **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="1"`. Mã dàn ý B18 (Bài tập 09.12, Sutton và Barto Bài tập 6.13).
+- **Mặt trang:**
+  - "**Câu hỏi:** (Bài tập 09.12) Sarsa kỳ vọng (Expected Sarsa) dùng mục tiêu $\tC y=\tA R+\tB\gamma(1-Z)\sum_a\pi(a\mid S')\,\tD{Q(S',a)}$."
+  - "(a) Viết hai phương trình cập nhật của Sarsa kỳ vọng kép với chính sách mục tiêu ε-tham lam, một khi cập nhật $Q_1$, một khi cập nhật $Q_2$; nêu chính sách xây từ bảng nào và kỳ vọng lấy theo bảng nào."
+  - "(b) Chứng tỏ khi $\varepsilon=0$ và hành động tham lam duy nhất, hai phương trình thành Q-learning kép."
+- **Số đếm:** ≈ 75 (đo); trần 80 (trang "Bài tập" không lời giải).
+- **Ghi chú diễn giả:** Bài lấy từ Bài tập 6.13 của Sutton và Barto. Sarsa kỳ vọng thay cực đại bằng trung bình theo chính sách mục tiêu. Câu hỏi cần trả lời: bảng nào dựng chính sách ε-tham lam, bảng nào cho giá trị trong trung bình. Câu (b) kiểm lại rằng Q-learning kép là trường hợp riêng. Lời giải có trong tập bài tập của bài. DQN kép sửa mục tiêu, nhưng hành động vẫn chọn bằng phép cực đại. (≈ 100 âm tiết)
+- **Lý do:** NT-RL-14 bước 10. **Mục tiêu:** 2. **Liên kết:** ← câu hỏi; → mạch 3.
+- **Bước tiến:** Giao bài luyện cùng nguyên tắc với mục tiêu kỳ vọng.
+- **Quyết định:** sửa (trang cũ `X01`, `L09-15` có hai bài; nay một bài của `exercises.md`).
+
+### Mạch 3. Chính sách tham số hóa và định lý gradient chính sách
+
+- **Dòng dẫn (cho người viết, không lên trang):** thay chính sách tham lam bằng một phân phối khả vi theo $\theta$, rồi viết gradient của lợi tức kỳ vọng thành kỳ vọng trên một lượt.
+- **Câu chuyện:** Chính sách softmax trên đặc trưng mức nóng cho xác suất chọn nhanh $\Lambda(o(s)\Delta)$, đổi mượt theo $\theta$, và đạt $J\approx2{,}29>2$. Sai phân hữu hạn ước lượng được $\nabla J$ nhưng cần $d+1$ giá trị $J$, mỗi giá trị trung bình trên nhiều lượt. Hàm điểm $\psi_\theta=\nabla\log\pi_\theta$ chỉ cần công thức của chính sách; xác suất quỹ đạo tách thừa số chính sách khỏi thừa số động lực, nên gradient của log xác suất quỹ đạo là tổng hàm điểm. Bỏ phần thưởng trước bước $t$, định lý gradient chính sách cho $\nabla J=\mathbb E[\sum_t\gamma^tG_t\psi_t]$; trên xe đua tại $\theta=0$, ba cách tính cùng cho $\tfrac{414}{289}$.
+- **Thứ tự trên deck:** 3-00 → 3-15. Cụm khái niệm: chính sách tham số hóa (đầy đủ, 3-01–3-03), hàm mục tiêu (gọn, 3-04–3-05), hàm điểm (đầy đủ, 3-06–3-08), định lý (3-09–3-13).
+
+#### `L09-3-00` Chính sách tham số hóa và định lý gradient chính sách (điểm vào mạch 3)
+- **Dữ liệu:** `section.strand-title`, `id="mach-3"`, `data-buoc="tieu-de-mach"`, `data-mach="chinh"`, `data-bai-toan="2"`. Mã dàn ý C00.
+- **Mặt trang:** `h2`: `span.strand-number` "3." + "Chính sách tham số hóa và định lý gradient chính sách"; `p.strand-keys strand-keys-list`, năm `span.key`:
+  - "chính sách softmax đổi xác suất mượt theo tham số"
+  - "trong một lớp chính sách bị giới hạn, chính sách ngẫu nhiên có thể vượt mọi chính sách tham lam"
+  - "hàm điểm chỉ cần công thức của chính sách"
+  - "kỳ vọng của hàm điểm bằng không"
+  - "gradient của lợi tức kỳ vọng là kỳ vọng trên một lượt"
+- **Số đếm:** không đếm.
+- **Ghi chú diễn giả:** Mạch này mở bài toán 2. Kết quả thừa hưởng: chính sách tham lam trên đặc trưng mức nóng chỉ đạt $J\le2$ và đổi hành động đột ngột. Ý cốt lõi: học một phân phối khả vi trên hành động, và viết gradient của lợi tức kỳ vọng thành kỳ vọng ước lượng được từ một lượt. Kết quả trao đi: định lý gradient chính sách, mạch 4 lấy mẫu nó. (≈ 95 âm tiết)
+- **Lý do:** NT-RL-18. **Mục tiêu:** 3, 4. **Liên kết:** ← bài tập mạch 2; → Định nghĩa 09.11.
+- **Quyết định:** sửa (mạch cũ `L09-M4T` có dòng dẫn; khóa là kiến thức thu được; v2 viết khóa 2 không dùng đối tượng của ví dụ, B14).
+
+#### `L09-3-01` Chính sách tham số hóa
+- **Dữ liệu:** `data-buoc="tinh-chat"`. Mã dàn ý C01 (Định nghĩa 09.11).
+- **Mặt trang:**
+  - "Tham lam nhảy khi $\Delta$ đổi dấu."
+  - "**Chính sách tham số hóa** (parameterized policy): họ phân phối $\pi_\theta(\cdot\mid s)$ trên $\mathcal A$, khả vi theo tham số $\theta\in\mathbb R^d$, với"
+  - hiển thị: $$\sum_{a\in\mathcal A}\pi_\theta(a\mid s)=1,\qquad \pi_\theta(a\mid s)>0\quad\forall s,a;\qquad A_t\sim\pi_\theta(\cdot\mid S_t)$$
+  - "Khi $\mathcal A=\mathbb R$, tổng thành tích phân."
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** Mỗi $\theta$ cho một chính sách ngẫu nhiên trên trạng thái, như chính sách của Bài 02, có thêm một tham số khả vi. Khi tập hành động hữu hạn, $\pi_\theta(\cdot\mid s)$ là hàm xác suất; khi tập hành động là đường thẳng thực, nó là hàm mật độ. Tính khả vi cho phép đi theo gradient; xác suất dương cho phép lấy log của xác suất, và mọi hành động đều được thử. Từ đây, $\theta$ là tham số của chính sách, không còn là tham số của hàm giá trị như ở mạch 2. Tác tử dùng $\pi_\theta$ cả để điều khiển lẫn để học: nó lấy mẫu hành động $A_t$ từ $\pi_\theta(\cdot\mid S_t)$, rồi chỉnh $\theta$ để hành động dẫn tới lợi tức cao được tăng xác suất. Tham lam theo $Q$ đổi hành động đột ngột khi $\Delta$ đổi dấu; chính sách tham số hóa đổi xác suất liên tục. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-19 (khái niệm đầy đủ: nhu cầu ở dòng đầu, định nghĩa ba thuộc tính; ví dụ ở `L09-3-02`, phi ví dụ ở `L09-3-03`). **Mục tiêu:** 3. **Liên kết:** ← tiêu đề mạch; → softmax trên xe đua.
+- **Bước tiến:** Định nghĩa lớp chính sách có $\nabla J$.
+- **Quyết định:** sửa (trang cũ `L09-17` gộp định nghĩa với softmax).
+
+#### `L09-3-02` Chính sách softmax trên xe đua
+- **Dữ liệu:** `data-buoc="vi-du"`, `class="compact"`. Mã dàn ý C02, C04 (Định nghĩa 09.12(a), Ví dụ 09.8).
+- **Mặt trang:**
+  - "Softmax đổi sở thích hành động $h$ (action preference) thành xác suất."
+  - hiển thị: $$\pi_\theta(a\mid s)=\frac{e^{h(s,a,\theta)}}{\sum_{b\in\mathcal A}e^{h(s,b,\theta)}},\qquad h(s,a,\theta)=\theta^\top x(s,a)$$
+  - "Xác suất chọn nhanh, với $x(s,\mathrm{ch})=(o(s);0),\ x(s,\mathrm{nh})=(0;o(s))$:"
+  - hiển thị: $$p_{\mathrm M}=\Lambda(\Delta),\qquad p_{\mathrm N}=\Lambda(2\Delta),\qquad \Lambda(z)=\frac1{1+e^{-z}}$$
+  - bảng:
+
+    | $\theta$ | $p_{\mathrm M}$ | $p_{\mathrm N}$ |
+    |---|---:|---:|
+    | $(0;0)$ | $\tfrac12$ | $\tfrac12$ |
+    | $(0;-\ln3)$ | $\tfrac14$ | $\tfrac1{10}$ |
+
+  - "Softmax với sở thích tuyến tính là trường hợp riêng của chính sách tham số hóa."
+- **Số đếm:** ≈ 34 (đo); trần 40.
+- **Ghi chú diễn giả:** Với hai hành động, softmax là hàm logistic của hiệu hai sở thích: ở Mát, hiệu là $\theta_{\mathrm{nh}}-\theta_{\mathrm{ch}}=\Delta$; ở Nóng, mức nóng bằng hai nên hiệu là $2\Delta$. Sở thích $o(s)\theta_a$ trùng giá trị của mạng Q không tầng ẩn ở Bài 08; chính sách tham lam chọn sở thích lớn nhất với xác suất một, softmax chọn nó với xác suất nhỏ hơn một. Hàng đầu là chính sách đều đã sinh lượt 1 và lượt 2. Hàng hai là chính sách của câu hỏi mạch 1, với $J=\tfrac{308}{135}>2$: một chính sách softmax vượt mọi chính sách tham lam trên cùng đặc trưng. Đặc trưng của chậm là $(o(s);0)$, của nhanh là $(0;o(s))$, chẳng hạn $x(\mathrm N,\mathrm{nh})=(0;2)$; ghi chú viết gọn $x(s,a)=o(s)\,e_a$, với $e_a$ là vector đơn vị của hành động $a$. Softmax với sở thích tuyến tính lại là trường hợp riêng của softmax với sở thích bất kỳ, chẳng hạn do một mạng nơ-ron tính. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-19 (ví dụ của chính sách tham số hóa, có số); NT23; quan hệ "trường hợp riêng" trên mặt trang. **Mục tiêu:** 3. **Liên kết:** ← Định nghĩa 09.11; → Gaussian và ε-tham lam.
+- **Bước tiến:** Cho một chính sách của lớp trên xe đua, có số.
+- **Quyết định:** gộp (C02 định nghĩa softmax và C04 ví dụ xe đua; mục 7, lệch 10).
+
+#### `L09-3-03` So sánh: chính sách Gaussian, chính sách softmax và chính sách ε-tham lam
+- **Dữ liệu:** `data-buoc="vi-du"`, `class="compact"`. Mã dàn ý C03, C04 (Định nghĩa 09.12(b); đoạn sau Ví dụ 09.8).
+- **Mặt trang:**
+  - "Một chính sách khác thuộc lớp, một chính sách quen không thuộc."
+  - hiển thị: $$\pi_\theta(a\mid s)=\frac1{\sqrt{2\pi}\,\sigma}\exp\Bigl(-\frac{(a-\mu_\theta(s))^2}{2\sigma^2}\Bigr),\qquad \mu_\theta(s)=\theta^\top x(s)$$
+  - "Chính sách Gaussian: hành động $a\in\mathbb R$, trung bình $\mu_\theta(s)$, độ lệch chuẩn $\sigma$ cố định; mật độ dương, tích phân bằng 1, nên cũng là chính sách tham số hóa."
+  - hình: `softmax-vs-greedy-slide.svg` (rộng 760 px); alt: "Xác suất nhanh ở Nóng theo hiệu theta nhanh trừ theta chậm. Chính sách softmax đổi mượt, qua 0,5 tại 0. Chính sách ε-tham lam với ε bằng 0,2 nhảy bậc tại 0: từ ε/2 lên 1 trừ ε/2."
+  - "Phi ví dụ: chính sách ε-tham lam theo $\tD{Q_\theta}$. Tại $\Delta=0$, xác suất chọn nhanh nhảy từ $\tfrac\varepsilon2$ lên $1-\tfrac\varepsilon2$, nên vi phạm tính khả vi."
+- **Số đếm:** ≈ 68 (đo, gồm nhãn dài của hình); trần 80 (trang so sánh ví dụ và phi ví dụ, NT-RL-19).
+- **Ghi chú diễn giả:** Chính sách Gaussian dùng cho hành động thực, như lực đẩy hay góc lái: trung bình là hàm tuyến tính của đặc trưng trạng thái, độ lệch chuẩn cố định. Hai chính sách của định nghĩa khác nhau ở tập hành động và cùng là chính sách tham số hóa, vì mỗi $\pi_\theta(\cdot\mid s)$ là một phân phối dương, khả vi theo $\theta$. Phi ví dụ là chính sách thăm dò của DQN: hình cho thấy xác suất của nó là hàm bậc thang theo $\Delta$, nên không có đạo hàm tại không. Chính sách tất định "luôn chậm" cũng không thuộc lớp softmax, vì gán xác suất không cho nhanh; nó là giới hạn khi $\Delta$ về âm vô cùng. Khi $\sigma$ dần về không, chính sách Gaussian dồn về hành động tất định $\mu_\theta(s)$ và ra khỏi lớp. (≈ 165 âm tiết)
+- **Lý do:** NT-RL-19, NT-RL-20 (ví dụ thứ hai khác ở tập hành động; phi ví dụ nêu đối tượng, thuộc tính vi phạm, vì sao); NT30 (hình so sánh thay câu). **Mục tiêu:** 3. **Liên kết:** ← softmax; → hàm mục tiêu.
+- **Bước tiến:** Cho ví dụ thứ hai và phi ví dụ của lớp.
+- **Quyết định:** thêm (bản cũ `L09-18` nêu Gaussian không có phi ví dụ).
+
+#### `L09-3-04` Hàm mục tiêu trên xe đua
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `class="compact"`. Mã dàn ý C05 (Định nghĩa 09.13, Ví dụ 09.9).
+- **Mặt trang:**
+  - "Cần một số cho mỗi $\theta$."
+  - "**Hàm mục tiêu** (objective): $J(\theta)=\mathbb E_{\pi_\theta}[\tA{G_0}]$, lợi tức kỳ vọng từ trạng thái đầu."
+  - "Xe đua, hệ Bellman, $J=\tD{v_{\pi_\theta}(\mathrm M)}$:"
+  - hiển thị: $$\begin{aligned}v(\mathrm M)&=p_{\mathrm M}\bigl(\tA2+\tfrac14v(\mathrm M)+\tfrac14v(\mathrm N)\bigr)+(1-p_{\mathrm M})\bigl(\tA1+\tfrac12v(\mathrm M)\bigr)\\ v(\mathrm N)&=\tA{-10}\,p_{\mathrm N}+(1-p_{\mathrm N})\bigl(\tA1+\tfrac14v(\mathrm M)+\tfrac14v(\mathrm N)\bigr)\end{aligned}$$
+  - hình: `j-softmax-curve-slide.svg` (rộng 760 px); alt: "Đường J theo Delta. Vạch ngang: luôn chậm tại 2, luôn nhanh tại âm 2/3. Điểm đều: 24/17 xấp xỉ 1,41; điểm Delta bằng âm ln 3: 308/135 xấp xỉ 2,28; đỉnh xấp xỉ 2,29 tại Delta xấp xỉ âm 1,27."
+  - "Phi ví dụ: nhãn $\tC{y_i}$ của DQN đo một mẫu, không đo chính sách."
+- **Số đếm:** ≈ 38 (đo); trần 40.
+- **Ghi chú diễn giả:** Hàm mục tiêu là lợi tức chiết khấu kỳ vọng từ trạng thái đầu; mọi lượt của xe đua bắt đầu ở Mát. Mục tiêu hồi quy của DQN là nhãn của một mẫu chuyển, giữ cố định trong bước tối ưu; còn $J$ là số đo của cả chính sách, cần làm lớn nhất. Quanh đỉnh, softmax vượt mọi chính sách tham lam. Hệ hai phương trình là hệ Bellman kỳ vọng theo $p_{\mathrm M}$, $p_{\mathrm N}$, với hệ số một phần tư vì $\gamma$ nhân xác suất một nửa. Tại $\theta=0$, $J=\tfrac{24}{17}$; đỉnh khoảng $2{,}29$ tìm bằng tính số. Lớp softmax không tới được $\pi_*$, vì cần $p_{\mathrm M}=1$ và $p_{\mathrm N}=0$ cùng lúc. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-19 (khái niệm gọn: nhu cầu, định nghĩa, ví dụ trên hình); NT30. **Mục tiêu:** 3. **Liên kết:** ← Gaussian; → sai phân hữu hạn.
+- **Bước tiến:** Định nghĩa $J$ và cho thấy softmax vượt lớp tham lam.
+- **Quyết định:** sửa (trang cũ `L09-19` không có hình $J$; v2 gọi tên hệ Bellman, phi ví dụ lên mặt trang, T23).
+
+#### `L09-3-05` Ước lượng gradient bằng sai phân hữu hạn
+- **Dữ liệu:** `data-buoc="tinh-chat"`. Mã dàn ý C06 (ghi chú §3.2, đoạn sai phân hữu hạn).
+- **Mặt trang:**
+  - "Tăng gradient $\theta\leftarrow\theta+\alpha\nabla J(\theta)$ cần $\nabla J$."
+  - "**Sai phân hữu hạn** (finite differences), bước $\epsilon$, vector đơn vị $e_k$:"
+  - hiển thị: $$\frac{\partial J}{\partial\theta_k}(\theta)\approx\frac{J(\theta+\epsilon e_k)-J(\theta)}{\epsilon},\qquad k=1,\dots,d$$
+  - hiển thị: $$\theta=0,\ \epsilon=0{,}1:\qquad \bigl(1{,}4023;\,-1{,}4523\bigr)$$
+  - "Không có mô hình: $d+1$ trung bình lợi tức trên nhiều lượt, sai số bị nhân $\tfrac1\epsilon$."
+- **Số đếm:** ≈ 34 (đo); trần 40.
+- **Ghi chú diễn giả:** Tác tử không biết $p$, nên phải ước lượng $\nabla J$ từ các lượt. Bước sai phân $\epsilon$ khác $\varepsilon$ của chính sách ε-tham lam. Cách trực tiếp nhất là đổi từng tọa độ một chút và đo lại $J$. Trên xe đua, hai giá trị $J$ mới tính bằng hệ Bellman, nên không có sai số mẫu. Không có mô hình, mỗi $J$ là trung bình lợi tức của $n$ lượt; $s_G$ là độ lệch chuẩn của lợi tức. Hiệu của hai trung bình độc lập có độ lệch chuẩn căn hai nhân $s_G$ chia căn $n$, và phép chia cho $\epsilon$ nhân sai số này lên. Cần một biểu thức của $\nabla J$ ước lượng được từ từng lượt. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 (giới hạn có số của cách thô trước công cụ mới); dàn ý C06. **Mục tiêu:** 3. **Liên kết:** ← hàm mục tiêu; → hàm điểm.
+- **Bước tiến:** Cho thấy ước lượng $\nabla J$ thô tốn nhiều lượt và khuếch đại sai số.
+- **Quyết định:** thêm (bản cũ không có sai phân hữu hạn).
+
+#### `L09-3-06` Hàm điểm
+- **Dữ liệu:** `data-buoc="tinh-chat"`. Mã dàn ý C07 (Định nghĩa 09.14).
+- **Mặt trang:**
+  - "Tác tử chỉ biết công thức của $\pi_\theta$."
+  - "**Hàm điểm** (score function), với $\pi_\theta(a\mid s)>0$:"
+  - hiển thị: $$\psi_\theta(s,a)=\nabla_\theta\log\pi_\theta(a\mid s)\in\mathbb R^d,\qquad \nabla_\theta\pi_\theta(a\mid s)=\pi_\theta(a\mid s)\,\psi_\theta(s,a)$$
+  - "Nhờ đó, gradient của trung bình theo $\pi_\theta$ là trung bình theo $\pi_\theta$, ước lượng được bằng mẫu."
+- **Số đếm:** ≈ 32 (đo); trần 40.
+- **Ghi chú diễn giả:** Gradient của $J$ cần đạo hàm của một đại lượng mà tác tử tính được. Tác tử không biết xác suất chuyển, nhưng biết công thức của chính sách, nên tính được đạo hàm của log xác suất của hành động. Đẳng thức thứ hai là quy tắc đạo hàm của log. Nhờ nó, một tổng trên hành động có trọng số là gradient của xác suất được viết lại thành tổng có trọng số là chính xác suất, tức là một kỳ vọng theo chính sách, và kỳ vọng thì ước lượng được bằng mẫu. Sutton và Barto gọi đại lượng này là vector vết (eligibility vector). Tọa độ $k$ của hàm điểm là tốc độ tăng của log xác suất theo $\theta_k$: thay đổi tương đối của xác suất, không phải thay đổi tuyệt đối. Một bước nhỏ theo $\psi_\theta(s,a)\ne0$ tăng $\pi_\theta(a\mid s)$. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-19 (khái niệm đầy đủ: nhu cầu từ sai phân hữu hạn, định nghĩa, ý nghĩa của từng tọa độ; ví dụ ở trang sau, phi ví dụ ở `L09-3-08`). **Mục tiêu:** 3. **Liên kết:** ← sai phân hữu hạn; → Mệnh đề 09.15.
+- **Bước tiến:** Cho đại lượng chỉ cần công thức của chính sách: hàm điểm.
+- **Quyết định:** sửa (trang cũ `L09-20`; v2 nêu trên mặt trang vì sao dùng log, gợi ý của báo cáo mạch 3).
+
+#### `L09-3-07` Hàm điểm của chính sách softmax
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `class="compact"`. Mã dàn ý C08 (Mệnh đề 09.15).
+- **Mặt trang:**
+  - "Hàm điểm của softmax có dạng đóng."
+  - hiển thị: $$\psi_\theta(s,a)=\underbrace{x(s,a)}_{(1)}-\underbrace{\sum_{b\in\mathcal A}\pi_\theta(b\mid s)\,x(s,b)}_{(2)}$$
+  - chú giải: "(1) đặc trưng của $a$ · (2) trung bình theo $\pi_\theta$"
+  - "vì $\nabla_\theta\log\sum_be^{\theta^\top x(s,b)}$ bằng hạng (2)."
+  - bảng ($\theta=0$; ô Mát, nhanh viền đậm):
+
+    | $\psi_0$ | chậm | nhanh |
+    |---|---|---|
+    | Mát | $(\tfrac12;-\tfrac12)$ | $(0;1)-(\tfrac12;\tfrac12)=(-\tfrac12;\tfrac12)$ |
+    | Nóng | $(1;-1)$ | $(-1;1)$ |
+
+  - "**Trực quan.** $\psi$ đẩy xác suất về hành động đã làm."
+- **Số đếm:** ≈ 37 (đo); trần 40.
+- **Ghi chú diễn giả:** Lấy log của softmax: sở thích của $a$ trừ log của tổng mũ. Gradient của hạng đầu là đặc trưng của $a$; theo quy tắc chuỗi, gradient của hạng sau là trung bình của đặc trưng theo chính sách. Ở Mát, $\theta=0$, hai đặc trưng là $(1;0)$ và $(0;1)$, trung bình $(\tfrac12;\tfrac12)$. Ở Nóng, mức nóng bằng hai nên hàm điểm dài gấp đôi. Hai tọa độ luôn đối nhau, vì cộng cùng một số vào hai tọa độ của $\theta$ không đổi chính sách. Với chính sách Gaussian, $\psi=\frac{a-\mu_\theta(s)}{\sigma^2}x(s)$: bước theo nó dời trung bình về phía hành động đã lấy mẫu. Trong mã, thư viện tính log xác suất bằng `log_softmax` rồi lấy gradient, thay cho công thức đóng. (≈ 150 âm tiết)
+- **Lý do:** NT31 (công thức trung tâm của mạch: hai số hạng có nhãn, dòng thay số trong bảng, dòng "Trực quan."); dòng "vì" (mục 1.7). **Mục tiêu:** 3. **Liên kết:** ← Định nghĩa 09.14; → kỳ vọng của hàm điểm.
+- **Bước tiến:** Tính hàm điểm của softmax, dùng ở mọi ví dụ sau.
+- **Quyết định:** sửa (trang cũ `L09-21` không có bảng số; hàm điểm Gaussian sang ghi chú diễn giả vì trần).
+
+#### `L09-3-08` Tính đúng: kỳ vọng của hàm điểm bằng không
+- **Dữ liệu:** `data-buoc="tinh-chat"`. Mã dàn ý C09 (Mệnh đề 09.16).
+- **Mặt trang:**
+  - "Ở Mát, $\theta=0$: $\tfrac12(\tfrac12;-\tfrac12)+\tfrac12(-\tfrac12;\tfrac12)=0$."
+  - "**Giả thiết:** $s$ cố định, $\mathcal A$ hữu hạn; $\pi_\theta(a\mid s)$ khả vi; tập $\{a:\pi_\theta(a\mid s)>0\}$ không đổi theo $\theta$; $c$ không phụ thuộc hành động."
+  - "**Kết luận:** $\mathbb E_{A\sim\pi_\theta(\cdot\mid s)}[c\,\psi_\theta(s,A)]=0$ (Mệnh đề 09.16), vì"
+  - hiển thị: $$\sum_a\pi_\theta(a\mid s)\,\psi_\theta(s,a)=\sum_a\nabla_\theta\pi_\theta(a\mid s)=\nabla_\theta\sum_a\pi_\theta(a\mid s)=\nabla_\theta1=0$$
+  - "Phi ví dụ: chính sách tất định không có hàm điểm, vì $\log0$ không xác định."
+- **Số đếm:** ≈ 50 (đo); trần 50 (trang "Tính đúng", không hình).
+- **Ghi chú diễn giả:** Đẳng thức đầu là quy tắc đạo hàm của log; đẳng thức thứ hai đổi gradient với tổng, được vì tập lấy tổng không đổi theo $\theta$. Giả thiết đó cần: phân phối đều trên đoạn từ không tới $\theta$ có hàm điểm âm một chia $\theta$ ở mọi điểm, nên kỳ vọng khác không. Với hành động thực, cần thêm một hàm trội để đổi gradient với tích phân. Hệ số $c$ phải không phụ thuộc hành động; trong định lý gradient chính sách, $G_t$ phụ thuộc hành động, nên vế phải không bằng không. (≈ 140 âm tiết)
+- **Lý do:** TB27, TB28 (giả thiết, kết luận, chứng minh trên trang); NT-RL-19 (phi ví dụ của hàm điểm); kết quả mà `L09-3-11` dùng. **Mục tiêu:** 3. **Liên kết:** ← Mệnh đề 09.15; → xác suất quỹ đạo.
+- **Bước tiến:** Cho tính chất kỳ vọng bằng không, dùng để bỏ phần thưởng quá khứ.
+- **Quyết định:** thêm (bản cũ không có mệnh đề này).
+
+#### `L09-3-09` Xác suất quỹ đạo và tổng hàm điểm
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `class="compact"`. Mã dàn ý C10 (Định nghĩa 09.17, Bổ đề 09.18).
+- **Mặt trang:**
+  - "$\theta$ vào $J$ qua chính sách và qua trạng thái."
+  - hiển thị: $$p_\theta(\zeta)=\mu_0(S_0)\prod_{t=0}^{T-1}\pi_\theta(A_t\mid S_t)\,p(S_{t+1},\tA{R_{t+1}}\mid S_t,A_t),\qquad J(\theta)=\sum_\zeta\tA{G_0(\zeta)}\,p_\theta(\zeta)$$
+  - "Quỹ đạo $\zeta=(S_0,A_0,\tA{R_1},\dots,S_T)$; $\mu_0$: phân phối trạng thái đầu."
+  - hình: `trajectory-factors-slide.svg` (rộng 800 px); alt: "Lượt 1 tại theta bằng 0, bốn bước. Hàng chính sách: π bằng 1/2 ở mỗi bước. Hàng động lực, không chứa theta: p bằng 1/2, 1/2, 1/2, 1. Hàng hàm điểm: ψ của từng hành động. Tích mọi thừa số: 1/128. Tổng ψ: (âm 1; 1)."
+  - "**Bổ đề.** $\nabla\log p_\theta(\zeta)=\sum_t\psi_t$, $\psi_t=\psi_\theta(S_t,A_t)$, vì động lực không chứa $\theta$ (Bổ đề 09.18)."
+- **Số đếm:** ≈ 32 (đo); trần 40.
+- **Ghi chú diễn giả:** Một quỹ đạo là dãy trạng thái, hành động, phần thưởng của một lượt. Xác suất của nó là tích của xác suất trạng thái đầu, các thừa số chính sách và các thừa số động lực. Lợi tức là hàm của quỹ đạo, không phụ thuộc $\theta$ khi quỹ đạo cố định, nên $\theta$ chỉ đi vào qua xác suất quỹ đạo. Trên lượt 1 tại $\theta=0$, bốn thừa số chính sách là một nửa, các thừa số động lực là một nửa, một nửa, một nửa và một. Lấy log biến tích thành tổng; log của phân phối đầu và của các thừa số động lực không phụ thuộc $\theta$, nên gradient của chúng bằng không. (≈ 150 âm tiết)
+- **Lý do:** NT30 (hình thừa số thay đoạn tính); dòng "vì" của Bổ đề 09.18 (mục 1.7). **Mục tiêu:** 4. **Liên kết:** ← kỳ vọng của hàm điểm; → định lý.
+- **Bước tiến:** Tách động lực khỏi chính sách trong xác suất của một lượt.
+- **Quyết định:** sửa (trang cũ `L09-22` không có ví dụ số).
+
+#### `L09-3-10` Định lý gradient chính sách
+- **Dữ liệu:** `data-buoc="tinh-chat"`. Mã dàn ý C11 (Định lý 09.20).
+- **Mặt trang:**
+  - "**Giả thiết:** $\mu_0$, $p$ không chứa $\theta$; $\pi_\theta$ softmax tuyến tính, đặc trưng bị chặn; phần thưởng bị chặn; lượt bị chặn hoặc MDP hữu hạn, $\tB\gamma<1$."
+  - hiển thị: $$\nabla J(\theta)=\mathbb E_{\pi_\theta}\Bigl[\sum_{t=0}^{T-1}\underbrace{\tB{\gamma^t}}_{(1)}\,\underbrace{\tA{G_t}}_{(2)}\,\underbrace{\psi_\theta(S_t,A_t)}_{(3)}\Bigr]$$
+  - chú giải: "(1) chiết khấu · (2) lợi tức sau $A_t$ · (3) hàm điểm"
+  - hiển thị (lượt 1): $$t=0:\quad \tA{G_0}=\tA2+\tfrac12\cdot\tA1+\tfrac14\cdot\tA2-\tfrac18\cdot\tA{10}=\tfrac74,\qquad \tfrac74\,(-\tfrac12;\tfrac12)=(-\tfrac78;\tfrac78)$$
+- **Số đếm:** ≈ 38 (đo); trần 40.
+- **Ghi chú diễn giả:** Định lý viết gradient thành kỳ vọng trên các lượt của chính sách hiện tại: mỗi bước góp lợi tức từ bước đó, nhân chiết khấu và hàm điểm. Ghi chú phát biểu định lý cho softmax với sở thích tuyến tính hoặc Gaussian với $\sigma$ cố định, đặc trưng bị chặn, giả thiết (G4); giả thiết này đủ cho miền hỗ trợ không đổi và hàm điểm bị chặn. Dòng dưới là lượt 1. Trạng thái có tính Markov. Xe đua không thỏa cận độ dài lượt, vì lượt dài tùy ý; với MDP hữu hạn và $\gamma<1$, kết luận vẫn đúng không cần cận đó (Sutton và cộng sự 2000, tr. 1059, Định lý 1), nên định lý áp dụng cho xe đua. Thừa số $\gamma^t$ đến từ định nghĩa $J=\mathbb E[G_0]$. Mỗi bước, hành động có lợi tức sau nó lớn được đẩy lên mạnh hơn. Dòng dưới là số hạng đầu trên lượt 1; mạch 4 cộng đủ bốn số hạng. (≈ 150 âm tiết)
+- **Lý do:** TB27 (giả thiết gọn trên mặt trang); NT31 (ba số hạng có nhãn, dòng thay số); dòng "Trực quan." ở `L09-3-13` (mục 7, lệch 9). **Mục tiêu:** 4. **Liên kết:** ← xác suất quỹ đạo; → ý tưởng chứng minh.
+- **Bước tiến:** Phát biểu $\nabla J$ thành kỳ vọng trên lượt, trả lời câu hỏi mạch.
+- **Quyết định:** sửa (trang cũ `L09-23` có giả thiết G1–G4 dạng mã; v2 thêm nhánh "MDP hữu hạn, $\gamma<1$" của ghi chú vào giả thiết trên mặt trang, B3).
+
+#### `L09-3-11` Ý tưởng chứng minh: định lý gradient chính sách
+- **Dữ liệu:** `data-buoc="y-tuong-chung-minh"`, `class="compact"`. Mã dàn ý C12 (Bổ đề 09.19, chứng minh Định lý 09.20).
+- **Mặt trang:**
+  - "Hai bước: mẹo tỉ số khả năng, bỏ phần thưởng quá khứ."
+  - hiển thị: $$\nabla J=\sum_\zeta\tA{G_0}\,\nabla p_\theta(\zeta)=\mathbb E\bigl[\tA{G_0}\,\nabla\log p_\theta(\zeta)\bigr]=\mathbb E\Bigl[\tA{G_0}\sum_t\psi_t\Bigr]$$
+  - "Mẹo tỉ số khả năng (likelihood-ratio trick): $\nabla p_\theta=p_\theta\nabla\log p_\theta$."
+  - hình: `past-reward-timeline-slide.svg` (rộng 800 px); alt: "Dòng thời gian một lượt: S0, A0, R1, …, St, At, Rt+1, …, RT. Ngoặc trên S0 tới St: lịch sử Ht. Ngoặc nét đứt R1 tới Rt: G nhỏ hơn t, đã biết. Ngoặc đậm Rt+1 tới RT: gamma mũ t nhân Gt, phụ thuộc At."
+  - hiển thị: $$\tA{G_0}=\tA{G_{<t}}+\tB{\gamma^t}\tA{G_t},\qquad \mathbb E[\tA{G_{<t}}\psi_t]=\mathbb E\bigl[\tA{G_{<t}}\,\mathbb E[\psi_t\mid H_t]\bigr]=0$$
+  - "$\tA{G_{<t}}$: lợi tức trước bước $t$, hàm của $H_t$; $\mathbb E[\psi_t\mid H_t]=0$ (Mệnh đề 09.16)."
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** Bước một: $\theta$ chỉ vào $J$ qua xác suất quỹ đạo; đổi gradient với tổng, viết gradient của xác suất bằng xác suất nhân gradient của log, rồi dùng Bổ đề 09.18. Bước hai: mỗi hàm điểm đang nhân với lợi tức của cả lượt, kể cả phần thưởng trước khi chọn hành động. Tách lợi tức thành phần trước bước $t$ và phần từ bước $t$. Phần trước là hàm của lịch sử $H_t$; khi biết lịch sử, hàm điểm có kỳ vọng không theo Mệnh đề 09.16, nên tích có kỳ vọng không theo tính chất tháp. Bước ba: cộng theo $t$, còn lại $\gamma^tG_t\psi_t$. (≈ 150 âm tiết)
+- **Lý do:** NT4, NT6 (ý tưởng chứng minh 3 bước trên trang riêng); NT30 (hình dòng thời gian thay câu giải thích vì sao phần thưởng quá khứ bỏ được). **Mục tiêu:** 4. **Liên kết:** ← định lý; → dạng phân bố chiếm dụng.
+- **Bước tiến:** Cho ý tưởng chứng minh hai bước.
+- **Quyết định:** sửa (trang cũ `L09-24` có bốn bước chữ, không hình; v2 định nghĩa $G_{<t}$ trên mặt trang và nối với Mệnh đề 09.16).
+
+#### `L09-3-12` Định lý gradient chính sách theo phân bố chiếm dụng
+- **Dữ liệu:** `data-buoc="tinh-chat"`. Mã dàn ý C14 (Hệ quả 09.21).
+- **Mặt trang:**
+  - "Thay $\tA{G_t}$ bằng kỳ vọng của nó, $\tD{q_\pi(S_t,A_t)}$."
+  - hiển thị: $$\nu^\pi_\gamma(s)=(1-\tB\gamma)\sum_{t\ge0}\tB{\gamma^t}\Pr(S_t=s),\qquad \nabla J(\theta)=\frac1{1-\tB\gamma}\,\mathbb E_{S\sim\nu^\pi_\gamma,\,A\sim\pi_\theta}\bigl[\tD{q_\pi(S,A)}\,\psi_\theta(S,A)\bigr]$$
+  - "$\nu^\pi_\gamma$: phân bố chiếm dụng chiết khấu (discounted state-occupancy distribution)."
+  - "Thêm giả thiết: $\mathcal S,\mathcal A$ hữu hạn. Xe đua, $\theta=0$:"
+  - bảng:
+
+    | | $\tD{q_\pi(\cdot,\mathrm{ch})}$ | $\tD{q_\pi(\cdot,\mathrm{nh})}$ | $\nu^\pi_\gamma$ |
+    |---|---:|---:|---:|
+    | Mát | $\tfrac{29}{17}$ | $\tfrac{19}{17}$ | $\tfrac{14}{17}$ |
+    | Nóng | $\tfrac2{17}$ | $-10$ | $\tfrac2{17}$ |
+    | Quá nhiệt | $0$ | $0$ | $\tfrac1{17}$ |
+
+- **Số đếm:** ≈ 31 (đo); trần 40.
+- **Ghi chú diễn giả:** Khi biết trạng thái và hành động ở bước $t$, kỳ vọng của lợi tức từ $t$ là giá trị hành động. Phân bố chiếm dụng cộng xác suất ghé mỗi trạng thái theo thời gian, lần ghé ở bước $t$ có trọng số $\gamma^t$; nhân $1-\gamma$ để tổng bằng một. Thừa số $\tfrac1{1-\gamma}$ bù cho phép chuẩn hóa đó. Quá nhiệt là trạng thái kết thúc hấp thụ: lượt ở lại đó với phần thưởng không, nên $q_\pi=0$ và phần xác suất ở đó không góp (giả thiết của Hệ quả 09.21). Trên xe đua tại $\theta=0$, $v(\mathrm M)=\tfrac{24}{17}$, $v(\mathrm N)=-\tfrac{84}{17}$; giá trị hành động là phần thưởng cộng một nửa giá trị kỳ vọng của trạng thái kế, chẳng hạn chậm ở Mát cho $1+\tfrac12\cdot\tfrac{24}{17}=\tfrac{29}{17}$. Mát được ghé gấp bảy lần Nóng theo trọng số chiết khấu. Chứng minh của hệ quả nằm trong phần Đọc thêm của ghi chú. (≈ 160 âm tiết)
+- **Lý do:** dạng thứ hai dùng ở `L09-3-13` và ở Bài 10; NT-RL-19 (tên mới giải thích ngay). **Mục tiêu:** 4. **Liên kết:** ← ý tưởng chứng minh; → ba cách tính.
+- **Bước tiến:** Cho dạng thứ hai của định lý và số tại $\theta=0$.
+- **Quyết định:** thêm (bản cũ không có hệ quả này); đổi chỗ với C13 vì hàng hai của phép kiểm dùng dạng này (mục 7, lệch 16); v2 thay dòng phân bố bằng bảng $q_\pi$ và $\nu^\pi_\gamma$ tại $\theta=0$ để `L09-3-13` tính lại được (B7).
+
+#### `L09-3-13` So sánh ba cách tính $\nabla J(0)$ trên xe đua
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `class="compact"`. Mã dàn ý C13 (Ví dụ 09.10).
+- **Mặt trang:**
+  - "Hai cách chính xác cho cùng gradient; sai phân hữu hạn lệch $0{,}030$."
+  - "Quy tắc chuỗi: $\tfrac{dp_{\mathrm M}}{d\Delta}=\tfrac14$, $\tfrac{dp_{\mathrm N}}{d\Delta}=\tfrac12$, $\tfrac{\partial\Delta}{\partial\theta_{\mathrm{ch}}}=-1$."
+  - bảng (cột cuối là tọa độ $\theta_{\mathrm{ch}}$; tọa độ $\theta_{\mathrm{nh}}$ đối dấu):
+
+    | Cách | Cần biết | Phép tính | $\partial J/\partial\theta_{\mathrm{ch}}$ |
+    |---|---|---|---:|
+    | đạo hàm hệ Bellman: $\tfrac{\partial J}{\partial p_{\mathrm M}}=-\tfrac{280}{289}$, $\tfrac{\partial J}{\partial p_{\mathrm N}}=-\tfrac{688}{289}$ | mô hình $p$ | $(-\tfrac{280}{289})\cdot\tfrac14\cdot(-1)+(-\tfrac{688}{289})\cdot\tfrac12\cdot(-1)$ | $\tfrac{414}{289}\approx1{,}4325$ |
+    | phân bố chiếm dụng | $\tD{q_\pi}$, $\nu^\pi_\gamma$ | Mát $2\cdot\tfrac{14}{17}\cdot\tfrac{10}{17}\cdot\tfrac14$ + Nóng $2\cdot\tfrac2{17}\cdot\tfrac{172}{17}\cdot\tfrac12$ | $\tfrac{70}{289}+\tfrac{344}{289}=\tfrac{414}{289}$ |
+    | sai phân hữu hạn, $\epsilon=0{,}1$ | $J$ ở hai $\theta$ | $\tfrac{J(\epsilon e_{\mathrm{ch}})-J(0)}{\epsilon}$ | $1{,}4023$ |
+
+  - "**Trực quan.** Nóng góp gần gấp năm Mát dù ít được ghé: hai giá trị hành động ở Nóng cách nhau $\tfrac{172}{17}$, ở Mát $\tfrac{10}{17}$."
+  - "Lượt một bước là trường hợp riêng: $\nabla J=\mathbb E[\tA{R_1}\psi_\theta(S_0,A_0)]$."
+- **Số đếm:** ≈ 75 (đo); trần 80 (trang so sánh).
+- **Ghi chú diễn giả:** Hàng một: $J$ chỉ phụ thuộc $\theta$ qua $\Delta$. Đạo hàm hai vế hệ Bellman theo $p_{\mathrm M}$ tại $p_{\mathrm M}=p_{\mathrm N}=\tfrac12$: số hạng mới là $q(\mathrm M,\mathrm{nh})-q(\mathrm M,\mathrm{ch})=-\tfrac{10}{17}$, hệ cho $\tfrac58\,dv(\mathrm M)=-\tfrac{10}{17}+\tfrac18\,dv(\mathrm N)$ và $dv(\mathrm N)=\tfrac17\,dv(\mathrm M)$, nên $dv(\mathrm M)=-\tfrac{280}{289}$. Theo $p_{\mathrm N}$, số hạng mới là $-10-\tfrac2{17}=-\tfrac{172}{17}$, và $dv(\mathrm N)=5\,dv(\mathrm M)$ cho $-\tfrac{688}{289}$. Mỗi số có dấu âm, và $\Delta$ giảm khi $\theta_{\mathrm{ch}}$ tăng, nên hai tích dương. Hàng hai: trọng số ghé không chuẩn hóa là $\tfrac{\nu^\pi_\gamma}{1-\gamma}=2\nu^\pi_\gamma$, tức $\tfrac{28}{17}$ ở Mát và $\tfrac4{17}$ ở Nóng; $2\cdot\tfrac{14}{17}\cdot\tfrac{10}{17}\cdot\tfrac14=\tfrac{280}{1156}=\tfrac{70}{289}$, $2\cdot\tfrac2{17}\cdot\tfrac{172}{17}\cdot\tfrac12=\tfrac{344}{289}$; ở mỗi trạng thái, tổng theo $\pi_\theta$ của $q_\pi\psi$ cho hiệu hai giá trị hành động nhân một phần tư ở Mát, một nửa ở Nóng, vì hàm điểm ở Nóng dài gấp đôi. Hàng ba lệch gradient đúng $0{,}030$. Dạng quỹ đạo của định lý chỉ cần một lượt do $\pi_\theta$ hiện tại sinh và công thức của $\pi_\theta$; mạch 4 dùng dạng đó. (≈ 240 âm tiết)
+- **Lý do:** NT31 (dòng "Trực quan." của định lý, mục 7, lệch 9); NT30 (bảng so sánh ba công cụ trên cùng số); kiểm tra kết quả bằng số. **Mục tiêu:** 4. **Liên kết:** ← Hệ quả 09.21; → câu hỏi.
+- **Bước tiến:** Kiểm định lý bằng ba cách trên cùng số.
+- **Quyết định:** thêm (bản cũ không kiểm định lý bằng số; v2 thêm cột "Cần biết", quy tắc chuỗi có dấu và hai đạo hàm theo $p$ trên mặt trang, cách tính chúng ở ghi chú diễn giả, B7; trường hợp riêng lượt một bước lên mặt trang, N15).
+
+#### `L09-3-14` Câu hỏi: hàm điểm của hành động ít được chọn
+- **Dữ liệu:** `data-buoc="cau-hoi"`. Mã dàn ý C15.
+- **Mặt trang:**
+  - hộp: "**Câu hỏi:** Tại $\theta=(0;-\ln3)$, $\pi_\theta(\cdot\mid\mathrm M)=(\tfrac34;\tfrac14)$ cho chậm, nhanh. Tính $\psi_\theta(\mathrm M,\mathrm{nh})$."
+  - hiển thị: $$\text{A. }(0;1)\qquad\text{B. }(-\tfrac34;\tfrac34)\qquad\text{C. }(-\tfrac14;\tfrac14)\qquad\text{D. }(\tfrac34;-\tfrac34)$$
+  - (hiện dần 1) hiển thị: $$\psi_\theta(\mathrm M,\mathrm{nh})=(0;1)-\bigl(\tfrac34(1;0)+\tfrac14(0;1)\bigr)=(0;1)-(\tfrac34;\tfrac14)=(-\tfrac34;\tfrac34)$$
+  - (hiện dần 1) "**Lời giải:** B. A quên trừ trung bình; C đổi chỗ hai xác suất; D trừ ngược chiều."
+- **Số đếm:** ≈ 28 (đo); trần 40.
+- **Ghi chú diễn giả:** Phương án A chỉ lấy đặc trưng của nhanh, quên trừ đặc trưng trung bình theo chính sách. Phương án C đổi chỗ hai xác suất: gán một phần tư cho đặc trưng của chậm và ba phần tư cho đặc trưng của nhanh, được $(0;1)-(\tfrac14;\tfrac34)=(-\tfrac14;\tfrac14)$. Phương án D trừ ngược chiều, lấy trung bình trừ đặc trưng. So với $(-\tfrac12;\tfrac12)$ tại $\theta=0$, hàm điểm dài hơn: hành động ít được chọn có hàm điểm dài hơn, nên một lần chọn nó đổi xác suất nhiều hơn. (≈ 120 âm tiết)
+- **Lý do:** NT33 (sau ý chính cuối của mạch; phương án theo hiểu nhầm ở mục 1.9). **Mục tiêu:** 3. **Liên kết:** ← ba cách tính; → bài tập.
+- **Bước tiến:** Kiểm cách tính hàm điểm tại một $\theta$ mới.
+- **Quyết định:** sửa (trang cũ `X02` hỏi định nghĩa, không có số; v2 sửa giải thích phương án C, B6).
+
+#### `L09-3-15` Bài tập: hàm điểm của chính sách softmax
+- **Dữ liệu:** `data-buoc="bai-tap"`. Mã dàn ý C16 (Bài tập 09.13, Sutton và Barto Bài tập 13.3).
+- **Mặt trang:**
+  - "**Câu hỏi:** (Bài tập 09.13) Chính sách softmax với sở thích $h(s,a,\theta)$ khả vi theo $\theta$."
+  - "(a) Chứng minh $\nabla_\theta\log\pi_\theta(a\mid s)=\nabla_\theta h(s,a,\theta)-\sum_b\pi_\theta(b\mid s)\nabla_\theta h(s,b,\theta)$."
+  - "(b) Suy ra hàm điểm của softmax với sở thích tuyến tính (Mệnh đề 09.15) khi $h(s,a,\theta)=\theta^\top x(s,a)$."
+  - "(c) Hành lang ngắn có bốn ô, hành động đảo ở ô thứ hai, mọi ô cùng đặc trưng: $x(s,1)=(1;0)$, $x(s,2)=(0;1)$, $p=\pi_\theta(1\mid s)$. Tính hai hàm điểm theo $p$, kiểm $\sum_a\pi_\theta(a\mid s)\psi_\theta(s,a)=0$, rồi tính tại $\theta=(\tfrac12\ln2;0)$."
+- **Số đếm:** ≈ 71 (đo); trần 80 (trang "Bài tập" không lời giải).
+- **Ghi chú diễn giả:** Bài lấy từ Bài tập 13.3 của Sutton và Barto. Câu (a) chỉ dùng log của thương và quy tắc chuỗi. Câu (c) dùng hành lang ngắn đảo hành động của Sutton và Barto, Ví dụ 13.1: bốn ô trên một hàng, ô cuối là đích, ở ô thứ hai hai hành động bị đảo; mọi ô có cùng đặc trưng, nên chính sách chọn hành động 1 với cùng xác suất $p$ ở mọi ô. Lời giải có trong tập bài tập của bài. Định lý cho gradient là một kỳ vọng; mạch 4 lấy mẫu nó trên từng lượt. (≈ 100 âm tiết)
+- **Lý do:** NT-RL-14 bước 10. **Mục tiêu:** 3. **Liên kết:** ← câu hỏi; → mạch 4.
+- **Bước tiến:** Giao bài luyện hàm điểm với sở thích tổng quát.
+- **Quyết định:** sửa (trang cũ `X02b`; bài của `exercises.md`, số theo điều phối).
+
+### Mạch 4. Học trực tiếp chính sách: REINFORCE
+
+- **Dòng dẫn (cho người viết, không lên trang):** lấy mẫu kỳ vọng của định lý trên một lượt, đi một bước tăng gradient, rồi đo độ chệch, phương sai và chi phí của bước đó.
+- **Câu chuyện:** Một lượt của $\pi_\theta$ cho $\widehat g=\sum_t\gamma^tG_t\psi_t$, một mẫu của $\nabla J$; REINFORCE đi một bước $\theta\leftarrow\theta+\alpha\widehat g$ sau mỗi lượt, tương tự Monte Carlo gradient của Bài 07 nhưng theo hướng hàm điểm và để tăng $J$. Trên lượt 2, một bước đưa $J$ từ $1{,}41$ lên $2{,}28$; trên lượt 1, chỉ lên $1{,}75$. Ước lượng không chệch, nhưng độ lệch chuẩn $2{,}355$ lớn hơn độ lớn $1{,}43$ của gradient, và $27\%$ số lượt đẩy $\theta$ ngược hướng gradient; bỏ $\gamma^t$ thì ước lượng chệch, có lúc ngược chiều. Bài tập tổng hợp cho thấy một lượt có thể làm $J$ giảm.
+- **Thứ tự trên deck:** 4-00 → 4-13 (vòng đầy đủ NT-RL-14 bước 5–10).
+
+#### `L09-4-00` Học trực tiếp chính sách: REINFORCE (điểm vào mạch 4)
+- **Dữ liệu:** `section.strand-title`, `id="mach-4"`, `data-buoc="tieu-de-mach"`, `data-mach="chinh"`, `data-bai-toan="2"`. Mã dàn ý D00.
+- **Mặt trang:** `h2`: `span.strand-number` "4." + "Học trực tiếp chính sách: REINFORCE"; `p.strand-keys strand-keys-list`, năm `span.key`:
+  - "một lượt cho một ước lượng không chệch của gradient"
+  - "mỗi lượt một bước tăng gradient, không phép cực đại"
+  - "phương sai đến từ lợi tức, độ dài lượt và hàm điểm"
+  - "bỏ trọng số chiết khấu hay dùng lượt cũ làm ước lượng chệch"
+  - "bước học Robbins–Monro đưa tới một điểm dừng của lợi tức kỳ vọng"
+- **Số đếm:** không đếm.
+- **Ghi chú diễn giả:** Mạch này hoàn tất bài toán 2. Kết quả thừa hưởng: định lý gradient chính sách, viết gradient thành kỳ vọng trên một lượt. Ý cốt lõi: thay kỳ vọng bằng một lượt vừa chạy, rồi đi một bước tăng gradient. Kết quả trao đi: thuật toán REINFORCE, cùng phương sai lớn của nó, lý do của đường cơ sở. (≈ 90 âm tiết)
+- **Lý do:** NT-RL-18. **Mục tiêu:** 5. **Liên kết:** ← bài tập mạch 3; → ý tưởng.
+- **Quyết định:** sửa (mạch cũ `L09-M5T`).
+
+#### `L09-4-01` Ý tưởng REINFORCE
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="reinforce"`. Mã dàn ý D01 (ghi chú §4.1, đoạn mở).
+- **Mặt trang:**
+  - "Không biết $p$, kỳ vọng của định lý thay bằng một lượt."
+  - hiển thị: $$\theta\leftarrow\theta+\alpha\,\widehat g,\qquad \widehat g=\sum_{t=0}^{T-1}\underbrace{\tB{\gamma^t}\tA{G_t}}_{(1)}\,\underbrace{\psi_\theta(S_t,A_t)}_{(2)}$$
+  - chú giải: "(1) lợi tức từ $t$, chiết khấu về bước $0$ · (2) hướng tăng xác suất của $A_t$ · $\alpha$: bước học"
+  - hình: `reinforce-loop-slide.svg` (đã vẽ; rộng 720 px); alt: "Vòng bốn khối nối bằng mũi tên: sinh lượt theo pi theta; tính lợi tức Gt từ cuối lượt; cộng g mũ bằng tổng gamma mũ t nhân Gt nhân psi t, cùng theta; cập nhật theta cộng alpha nhân g mũ. Mũi tên từ khối cuối quay về khối đầu: lượt mới với theta mới."
+- **Số đếm:** ≈ 32 (đo; hình đã có, không nhãn dài); trần 40.
+- **Ghi chú diễn giả:** Mỗi số hạng của kỳ vọng chỉ cần dữ liệu của một lượt và công thức của chính sách. Ước lượng $\widehat g$ là đại lượng bên trong kỳ vọng của định lý, tính trên lượt vừa chạy; số hạng (1) là lợi tức từ bước $t$, nhân $\gamma^t$ để chiết khấu về bước $0$, như trong $J=\mathbb E[G_0]$. Hình là vòng của thuật toán: sinh một lượt bằng chính sách hiện tại, tính lợi tức ngược từ cuối lượt, cộng các đóng góp, đi một bước tăng gradient, rồi sinh lượt mới. Cả mục tiêu lẫn bước chọn hành động đều không có phép cực đại. Tên REINFORCE là chữ viết tắt Williams (1992) đặt cho họ thuật toán của ông. (≈ 120 âm tiết)
+- **Lý do:** NT-RL-14 bước 5 ("tương tự … khác ở …"); NT31 (công thức trung tâm của mạch; dòng thay số và dòng "Trực quan." ở trang sau, cùng tiêu đề). **Mục tiêu:** 5. **Liên kết:** ← tiêu đề mạch; → một cập nhật.
+- **Bước tiến:** Thay kỳ vọng của định lý bằng một lượt, cho vòng của thuật toán.
+- **Quyết định:** tách (D01 thành ý tưởng và một cập nhật; mục 7, lệch 11; v2 thêm sơ đồ vòng thuật toán, B16, câu so với Monte Carlo gradient sang `L09-4-03`).
+
+#### `L09-4-02` Ý tưởng REINFORCE: một cập nhật trên lượt 2
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-thuat-toan="reinforce"`, `class="compact"`. Mã dàn ý D01 (Ví dụ 09.11).
+- **Mặt trang:**
+  - "Lượt 2, $\theta=0$, $\tB\gamma=\tfrac12$, $\alpha=\tfrac14$; lợi tức tính ngược."
+  - "**Nhắc lại:**"
+  - hiển thị: $$\Delta=\theta_{\mathrm{nh}}-\theta_{\mathrm{ch}},\qquad p_{\mathrm M}=\Lambda(\Delta),\qquad p_{\mathrm N}=\Lambda(2\Delta)$$
+  - bảng:
+
+    | $t$ | $(S_t,A_t,\tA{R_{t+1}})$ | $\tA{G_t}$ | $\tB{\gamma^t}\tA{G_t}$ | $\psi_t$ | $\tB{\gamma^t}\tA{G_t}\psi_t$ | góp vào $\widehat g_{\mathrm{nh}}-\widehat g_{\mathrm{ch}}$, chưa nhân $\alpha$ |
+    |---:|---|---:|---:|---|---|---:|
+    | 0 | $(\mathrm M,\mathrm{ch},1)$ | $-\tfrac12$ | $-\tfrac12$ | $(\tfrac12;-\tfrac12)$ | $(-\tfrac14;\tfrac14)$ | $\tfrac12$ |
+    | 1 | $(\mathrm M,\mathrm{nh},2)$ | $-3$ | $-\tfrac32$ | $(-\tfrac12;\tfrac12)$ | $(\tfrac34;-\tfrac34)$ | $-\tfrac32$ |
+    | 2 | $(\mathrm N,\mathrm{nh},-10)$ | $-10$ | $-\tfrac52$ | $(-1;1)$ | $(\tfrac52;-\tfrac52)$ | $-5$ |
+
+  - hiển thị: $$\widehat g=(3;-3),\qquad \Delta=\tfrac14(\tfrac12-\tfrac32-5)=-\tfrac32,\qquad J:\ \tfrac{24}{17}\approx1{,}41\ \to\ 2{,}28$$
+  - "**Trực quan.** Lợi tức âm giảm xác suất của hành động đã làm, mạnh nhất ở bước cuối."
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** Lợi tức tính ngược từ cuối lượt: $G_2=-10$, $G_1=2+\tfrac12(-10)=-3$, $G_0=1+\tfrac12(-3)=-\tfrac12$. Hàm điểm lấy từ bảng softmax tại $\theta=0$: ở Mát cộng trừ một nửa, ở Nóng cộng trừ một, dấu cộng ở tọa độ chậm khi hành động là chậm. Cột cuối là tọa độ nhanh trừ tọa độ chậm của đóng góp. Ở $t=0$, hành động là chậm, lợi tức âm, nên đóng góp đẩy $\Delta$ lên một nửa; hai bước sau là nhanh, đẩy $\Delta$ xuống ba phần hai và năm. Tổng âm sáu, nhân bước học một phần tư, cho $\Delta=-\tfrac32$, tức $\theta=(\tfrac34;-\tfrac34)$; xác suất chọn nhanh còn $0{,}182$ ở Mát và $0{,}047$ ở Nóng. (≈ 160 âm tiết)
+- **Lý do:** NT31 (dòng thay số của công thức trung tâm); NT-RL-14 bước 5 (một cập nhật tính tay trước listing). **Mục tiêu:** 5. **Liên kết:** ← ý tưởng; → listing.
+- **Bước tiến:** Tính tay một cập nhật trên lượt 2.
+- **Quyết định:** tách (từ D01; v2 thêm cột đóng góp vào $\Delta$ và dòng "Trực quan." đủ nghĩa).
+
+#### `L09-4-03` Thuật toán REINFORCE
+- **Dữ liệu:** `data-buoc="thuat-toan"`, `data-thuat-toan="reinforce"`, `data-vai="chinh"`. Mã dàn ý D02 (Thuật toán 09.22).
+- **Mặt trang:**
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`), thân chính:
+      ```
+      REINFORCE(M)   ▷ πθ, θ0, γ, α cho trước; M: số lượt
+         ▷ T: độ dài lượt, ngẫu nhiên; x(s, a): đặc trưng
+      1  θ ← θ0
+      2  với k = 1, …, M:
+      2.1    (S0, A0, R1, …, RT, ST) ← SINH-LƯỢT(πθ)   ▷ At ∼ πθ(· | St)
+      2.2    (G0, …, GT−1) ← TÍNH-LỢI-TỨC(R1, …, RT, γ)   ▷ như Bài 05
+      2.3    ĝ ← Σt γ^t Gt · HÀM-ĐIỂM(θ, St, At)   ▷ cùng θ đã sinh lượt
+      2.4    θ ← CẬP-NHẬT-CHÍNH-SÁCH(θ, ĝ, α)   ▷ tăng gradient, dấu cộng
+      3  trả θ
+      ```
+    - listing (`algo-listing`), hàm con mới:
+      ```
+      HÀM-ĐIỂM(θ, s, a)
+      1  trả ∇θ log πθ(a | s)
+         ▷ softmax, sở thích tuyến tính: x(s, a) − Σb πθ(b | s) x(s, b)
+
+      CẬP-NHẬT-CHÍNH-SÁCH(θ, ĝ, α)
+      1  trả θ + α ĝ
+      ```
+  - "**Đầu vào:** chính sách $\pi_\theta$ khả vi, $\theta_0$, $\tB\gamma$, $\alpha$, số lượt $M$. **Đầu ra:** $\theta$."
+  - "Tương tự Monte Carlo gradient của Bài 07: chờ hết lượt, dùng lợi tức thực; khác ở hướng $\psi_\theta$ và chiều tăng $J$."
+- **Số đếm:** ≈ 39 (đo); trần 40.
+- **Ghi chú diễn giả:** Mỗi vòng ngoài là một lượt. Dòng 2.1 chạy chính sách hiện tại tới khi lượt kết thúc, ghi cả hành động; $\theta$ không đổi trong lượt. Dòng 2.2 tính lợi tức ngược từ cuối lượt, như thủ tục của Bài 05. Dòng 2.3 cộng các đóng góp, mọi hàm điểm tính tại cùng $\theta$ đã sinh lượt. Dòng 2.4 là bước tăng gradient, dấu cộng. Monte Carlo gradient của Bài 07, Thuật toán 07.10, đi theo gradient của giá trị xấp xỉ để giảm sai số bình phương; REINFORCE đi theo hàm điểm để tăng lợi tức kỳ vọng. Không có mạng giá trị, không có bộ nhớ phát lại, không có phép cực đại. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 6 (listing thân chính và hàm con); bài học Bài 07. **Mục tiêu:** 5. **Liên kết:** ← một cập nhật; → chạy tay.
+- **Bước tiến:** Cho thuật toán REINFORCE đủ dòng.
+- **Quyết định:** sửa (trang cũ `L09-25` cập nhật sau từng bước, $\theta$ đổi trong lượt; nay theo Thuật toán 09.22; v2 thêm "Đầu vào:/Đầu ra:", chú thích `▷` và câu so với Monte Carlo gradient).
+
+#### `L09-4-04` Chạy tay REINFORCE trên lượt 1
+- **Dữ liệu:** `data-buoc="chay-tay"`, `data-thuat-toan="reinforce"`, `class="compact"`. Mã dàn ý D03, D04 (Ví dụ 09.12).
+- **Mặt trang:**
+  - "Lượt 1 bốn bước, cùng $\theta=0$, $\alpha=\tfrac14$."
+  - bảng `trace calc` (hàng hiện dần 1–4):
+
+    | $t$ | $(S_t,A_t,\tA{R_{t+1}})$ | $\tA{G_t}$, TÍNH-LỢI-TỨC | $\tB{\gamma^t}\tA{G_t}$ | $\psi_t$, HÀM-ĐIỂM | $\tB{\gamma^t}\tA{G_t}\psi_t$ | góp vào $\widehat g_{\mathrm{nh}}-\widehat g_{\mathrm{ch}}$ |
+    |---:|---|---:|---:|---|---|---:|
+    | 0 | $(\mathrm M,\mathrm{nh},2)$ | $\tfrac74$ | $\tfrac74$ | $(-\tfrac12;\tfrac12)$ | $(-\tfrac78;\tfrac78)$ | $\tfrac74$ |
+    | 1 | $(\mathrm N,\mathrm{ch},1)$ | $-\tfrac12$ | $-\tfrac14$ | $(1;-1)$ | $(-\tfrac14;\tfrac14)$ | $\tfrac12$ |
+    | 2 | $(\mathrm M,\mathrm{nh},2)$ | $-3$ | $-\tfrac34$ | $(-\tfrac12;\tfrac12)$ | $(\tfrac38;-\tfrac38)$ | $-\tfrac34$ |
+    | 3 | $(\mathrm N,\mathrm{nh},-10)$ | $-10$ | $-\tfrac54$ | $(-1;1)$ | $(\tfrac54;-\tfrac54)$ | $-\tfrac52$ |
+
+  - (hiện dần 5) hiển thị: $$\widehat g=\bigl(-\tfrac78-\tfrac28+\tfrac38+\tfrac{10}8;\ \tfrac78+\tfrac28-\tfrac38-\tfrac{10}8\bigr)=(\tfrac12;-\tfrac12),\qquad \Delta=\tfrac14(\tfrac74+\tfrac12-\tfrac34-\tfrac52)=-\tfrac14$$
+  - (hiện dần 6) "Dòng 2.4: $\theta=(\tfrac18;-\tfrac18)$, $p_{\mathrm M}\approx0{,}438$, $p_{\mathrm N}\approx0{,}378$; $J$: $1{,}41\to1{,}75$, kém lượt 2."
+- **Số đếm:** ≈ 21 (đo); trần 40.
+- **Ghi chú diễn giả:** Hàng một: lợi tức từ đầu là $2+\tfrac12\cdot1+\tfrac14\cdot2-\tfrac18\cdot10=\tfrac74$, dương, nên đóng góp tăng xác suất chọn nhanh ở Mát. Hàng hai: chậm ở Nóng có lợi tức âm một nửa, nên xác suất chọn chậm ở Nóng giảm, dù chậm là hành động tối ưu ở đó. Hàng ba và bốn: lợi tức âm, nhanh bị giảm xác suất. Tổng cột cuối là âm một; nhân bước học một phần tư, $\Delta$ xuống một phần tư, tức $\theta=(\tfrac18;-\tfrac18)$, so với ba phần hai của lượt 2. Hai lượt cho hai bước khác nhau từ cùng $\theta$. Đầu cột ghi hàm con của listing tính cột đó. (≈ 155 âm tiết)
+- **Lý do:** NT23 (ví dụ duy nhất của mạch, một hàng mỗi bước; cột ghi hàm con ở ghi chú diễn giả); NT-RL-14 bước 6 (chạy tay ngay sau listing, có `.fragment`). **Mục tiêu:** 5. **Liên kết:** ← listing; → cài đặt.
+- **Bước tiến:** Chạy tay trên lượt 1, theo từng hàm con.
+- **Quyết định:** gộp (D03 bảng và D04 bước; mục 7, lệch 11; v2 thêm cột đóng góp vào $\Delta$ và tên hàm con ở đầu cột, gợi ý toàn bài).
+
+#### `L09-4-05` Cài đặt REINFORCE
+- **Dữ liệu:** `data-buoc="cai-dat"`, `data-thuat-toan="reinforce"`. Mã dàn ý D05 (Nhận xét 09.24).
+- **Mặt trang:**
+  - `ul`:
+    - "Lấy mẫu $A_t\sim\pi_\theta$ (`sample_action`); `argmax` làm mất tính không chệch."
+    - "$\tA{G_t}$ có sau khi hết lượt (`compute_returns`); $\theta$ giữ nguyên trong lượt."
+    - "Mất mát thay thế (surrogate loss) $L=-\sum_t\tB{\gamma^t}\tA{G_t}\log\pi_\theta(A_t\mid S_t)$, $\tA{G_t}$ hằng: $-\nabla L=\widehat g$ (`reinforce_loss`)."
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** Chọn `argmax` làm lượt không còn do $\pi_\theta$ sinh, và tính không chệch mất. Hộp REINFORCE của Sutton và Barto cập nhật sau từng bước với $\theta$ đang đổi; chỉ cách cộng dồn cho một mẫu của gradient tại $\theta$ đã sinh lượt. Thư viện học sâu hạ gradient, nên cài đặt cực tiểu hóa $L$; khi $G_t$ là hằng, âm gradient của $L$ bằng $\widehat g$, còn giá trị của $L$ không đo chất lượng chính sách. Lượt bị cắt vì giới hạn số bước thiếu phần thưởng sau điểm cắt; trên xe đua, với giới hạn 200 bước, phần thiếu của lợi tức có trọng số không quá $2^{-200}$. Các hàm `reinforce_grad`, `train_reinforce` ghép mọi bước. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 7 (điểm cài đặt, tên hàm, không đoạn mã). **Mục tiêu:** 5. **Liên kết:** ← chạy tay; → tính không chệch.
+- **Bước tiến:** Nêu cách viết mã giữ ước lượng không chệch.
+- **Quyết định:** thêm (bản cũ không có trang cài đặt).
+
+#### `L09-4-06` Tính đúng: REINFORCE ước lượng không chệch gradient
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="reinforce"`. Mã dàn ý D06 (Hệ quả 09.23).
+- **Mặt trang:**
+  - "Tại $\theta=0$, lượt 1 cho $(\tfrac12;-\tfrac12)$, lượt 2 cho $(3;-3)$."
+  - "**Giả thiết:** như định lý; lượt do $\pi_\theta$ hiện tại sinh, $\theta$ cố định."
+  - "**Kết luận:**"
+  - hiển thị: $$\mathbb E[\widehat g]=\nabla J(\theta),\qquad \theta=0:\ \ \mathbb E[\widehat g]=(\tfrac{414}{289};-\tfrac{414}{289})$$
+  - "vì $\widehat g$ là đại lượng trong kỳ vọng của định lý."
+- **Số đếm:** ≈ 37 (đo); trần 50 (trang "Tính đúng", không hình).
+- **Ghi chú diễn giả:** Hệ quả 09.23 là một dòng: kỳ vọng của $\widehat g$ trên lượt có phân phối của chính sách hiện tại là vế phải của định lý. Hai lượt của xe đua cho hai ước lượng rất khác nhau; trung bình trên mọi lượt mới cho gradient. Phi ví dụ, lượt do $\theta$ cũ sinh, ở trang sau, có số. (≈ 115 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (đánh giá: độ chệch, có giả thiết); dòng "vì" (mục 1.7). **Mục tiêu:** 5. **Liên kết:** ← cài đặt; → phương sai.
+- **Bước tiến:** Chứng minh một lượt cho ước lượng không chệch.
+- **Quyết định:** sửa (trang cũ `L09-26`; v2 phi ví dụ nêu vì sao, T17; v3 chuyển phi ví dụ sang `L09-4-08` dưới dạng một hàng bảng có số của Tình huống 09.2, câu nối nêu hai lượt tại $\theta=0$).
+
+#### `L09-4-07` Phương sai: ba lượt, ba bước
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="reinforce"`, `class="compact"`. Mã dàn ý D07 (Ví dụ 09.13).
+- **Mặt trang:**
+  - "Phương sai đến từ lợi tức, độ dài lượt và dấu của hàm điểm."
+  - hình, một cột:
+    - hình: `reinforce-three-steps-slide.svg` (rộng 760 px, một cột); alt: "Đường J theo Delta. Từ theta bằng 0, J xấp xỉ 1,41, bốn mũi tên: lượt 1 tới Delta âm 1/4, J xấp xỉ 1,75; lượt 2 tới âm 3/2, J xấp xỉ 2,28; lượt ngắn tới âm 13/4, J xấp xỉ 2,07, vượt đỉnh; kỳ vọng tới âm 0,72, J xấp xỉ 2,16."
+  - "Lượt ngắn: nhanh ở Mát rồi nhanh ở Nóng."
+  - "Tại $\theta=0$, mỗi tọa độ có độ lệch chuẩn $2{,}355>1{,}43=\lvert\partial J/\partial\theta_k\rvert$; $27\%$ số lượt ngược gradient."
+- **Số đếm:** ≈ 38 (đo); trần 40.
+- **Ghi chú diễn giả:** Xác suất của ba lượt dưới $\pi_0$ là một phần 128, một phần 16 và một phần tám. Lượt ngắn là nhanh ở Mát, sang Nóng, nhanh ở Nóng; nó có xác suất lớn nhất trong mọi lượt và cho $\widehat g=(\tfrac{13}2;-\tfrac{13}2)$, bước dài nhất, đưa $\Delta$ qua đỉnh của đường $J$. Bước kỳ vọng là $\alpha$ nhân gradient đúng. Độ lệch chuẩn, gấp $1{,}6$ lần độ lớn $1{,}43$ của gradient, và tỉ lệ $27\%$ tính bằng máy trên toàn bộ phân phối của lượt. Ba nguồn phương sai: lợi tức ngẫu nhiên; độ dài lượt ngẫu nhiên, kỳ vọng tám bước; hàm điểm đổi dấu theo hành động được lấy mẫu. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (đánh giá có số: phương sai); mục tiêu 5 ("nêu nguồn phương sai"); NT30. **Mục tiêu:** 5. **Liên kết:** ← không chệch; → bỏ $\gamma^t$.
+- **Bước tiến:** Đo phương sai và nêu nguồn của nó, trả lời phần "dao động" của câu hỏi mạch.
+- **Quyết định:** sửa (trang cũ `L09-27` nêu phương sai không có số; v2 giải thích "lượt ngắn", $\pi_0$, câu nguồn phương sai đủ nghĩa, B13).
+
+#### `L09-4-08` Ước lượng chệch: bỏ $\gamma^t$ hay dùng lượt cũ
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="reinforce"`. Mã dàn ý D08 (Ví dụ 09.14).
+- **Mặt trang:**
+  - "Nhiều cài đặt bỏ $\tB{\gamma^t}$ khỏi $\widehat g$."
+  - "Lượt 1:"
+  - hiển thị: $$\sum_t\tA{G_t}\psi_t=\tfrac74(-\tfrac12;\tfrac12)-\tfrac12(1;-1)-3(-\tfrac12;\tfrac12)-10(-1;1)=(\tfrac{81}8;-\tfrac{81}8)$$
+  - bảng:
+
+    | Ước lượng | $\theta$ | kỳ vọng | $\nabla J(\theta)$ |
+    |---|---|---|---|
+    | bỏ $\tB{\gamma^t}$ | $(0;0)$ | $(11;-11)$ | $(1{,}43;-1{,}43)$ |
+    | bỏ $\tB{\gamma^t}$ | $(\tfrac34;-\tfrac34)$ | $(8{,}86;-8{,}86)$ | $(-0{,}094;0{,}094)$ |
+    | phi ví dụ: lượt cũ của $\pi_0$ | $(\tfrac34;-\tfrac34)$ | $(1{,}75;-1{,}75)$ | $(-0{,}094;0{,}094)$ |
+
+  - "Tại $(\tfrac34;-\tfrac34)$, cả hai kỳ vọng ngược chiều $\nabla J$: bước đi xuống."
+- **Số đếm:** ≈ 33 (đo); trần 40.
+- **Ghi chú diễn giả:** Bỏ $\gamma^t$ nghĩa là mỗi bước được tính như bước đầu của một lượt mới. Trên lượt 1, ước lượng thành $(\tfrac{81}8;-\tfrac{81}8)$ thay cho $(\tfrac12;-\tfrac12)$. Tại $\theta=0$, kỳ vọng của nó cùng chiều gradient nhưng dài gấp gần tám lần. Tại $\theta=(\tfrac34;-\tfrac34)$, sau cập nhật của lượt 2, kỳ vọng ngược chiều: gradient đúng muốn tăng $\Delta$ một chút, ước lượng bỏ $\gamma^t$ đẩy $\Delta$ xuống mạnh. Ước lượng này không là mẫu của $\nabla J$ với $J=\mathbb E[G_0]$: lần ghé muộn nặng như lần ghé sớm. Hàng ba là phi ví dụ của tính không chệch, Tình huống 09.2: các lượt cũ của $\pi_0$ trong một bộ nhớ, tính hàm điểm tại $\theta$ hiện tại. Chúng vi phạm giả thiết "lượt do $\pi_\theta$ hiện tại sinh"; tọa độ đầu của kỳ vọng là $-0{,}496$ từ Mát cộng $2{,}243$ từ Nóng, khoảng $1{,}75$, ngược chiều gradient đúng; đó là lý do REINFORCE không dùng bộ nhớ phát lại. (≈ 190 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (giới hạn khi bỏ một giả thiết, có số); NT-RL-20 (phi ví dụ: ước lượng bỏ $\gamma^t$, thuộc tính vi phạm là không chệch, vì sao); số đã kiểm với ghi chú Ví dụ 09.14. **Mục tiêu:** 5. **Liên kết:** ← phương sai; → hội tụ và chi phí.
+- **Bước tiến:** Cho thấy bỏ $\gamma^t$ làm mất tính không chệch.
+- **Quyết định:** thêm (bản cũ không có; v3 thêm hàng phi ví dụ lượt cũ chuyển từ `L09-4-06`, đổi tiêu đề theo hai hàng).
+
+#### `L09-4-09` Hội tụ: REINFORCE và chi phí mỗi lượt
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-thuat-toan="reinforce"`. Mã dàn ý D09 (Nhận xét 09.25).
+- **Mặt trang:**
+  - "**Giả thiết:** bước học $\alpha_k$ thỏa Robbins–Monro:"
+  - hiển thị: $$\sum_k\alpha_k=\infty,\qquad \sum_k\alpha_k^2<\infty$$
+  - "**Kết luận:** tới một điểm dừng của $J$, thường là cực đại địa phương."
+  - "Mỗi lượt $T$ bước tốn $O(Td)$ phép tính, chỉ dùng một lần."
+  - "Xe đua, $\alpha=\tfrac1{32}$ cố định, $1\,000$ lượt: $J$ trung bình $1{,}41\to2{,}24$, dưới đỉnh $2{,}29$."
+- **Số đếm:** ≈ 47 (đo); trần 50 (trang "Hội tụ", không hình).
+- **Ghi chú diễn giả:** Nguồn của kết luận: Sutton và Barto (2018), tr. 329. Với bước học đủ nhỏ, mỗi bước làm $J$ tăng theo kỳ vọng; điều kiện Robbins–Monro đủ cho hội tụ tới một điểm dừng, thường là cực đại địa phương, không bảo đảm cực đại toàn cục. Mỗi lượt cần $T$ hàm điểm, mỗi hàm điểm $d$ phép tính, và bộ nhớ cho một lượt. Không có mạng giá trị, không có bộ nhớ phát lại. Mỗi lượt chỉ dùng một lần, và phương sai lớn buộc bước học nhỏ. Lần chạy dùng $\alpha=\tfrac1{32}$ cố định, không thỏa Robbins–Monro, trên sáu hạt giống 0 đến 5; đỉnh của lớp softmax là $J\approx2{,}29$ tại $\Delta\approx-1{,}27$, một điểm dừng. Sau một nghìn lượt, trung bình $2{,}24$ đã vượt $2$ của mọi chính sách tham lam nhưng vẫn dưới cực đại $2{,}29$ của lớp softmax. Hội tụ chậm vì phương sai, chưa phải vì độ chệch. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (hội tụ có giả thiết quyết định, chi phí, kết quả chạy có điều kiện). **Mục tiêu:** 5. **Liên kết:** ← bỏ $\gamma^t$; → câu hỏi.
+- **Bước tiến:** Nêu giả thiết hội tụ và chi phí, phần "tốn kém" của câu hỏi mạch.
+- **Quyết định:** thêm (bản cũ không có số chạy; v2 câu chi phí và kết quả chạy đủ nghĩa, tiêu đề giữ chữ "Hội tụ" ở đầu, B13, N12).
+
+#### `L09-4-10` Câu hỏi: một bước REINFORCE sau đỉnh của $J$
+- **Dữ liệu:** `data-buoc="cau-hoi"`. Mã dàn ý D10.
+- **Mặt trang:**
+  - hộp: "**Câu hỏi:** $\Delta=-\tfrac32$ đã qua đỉnh. Bước REINFORCE trên lượt 2 làm $J$ tăng hay giảm?"
+  - `ol type="A"`: "tăng, vì không chệch" · "giảm" · "không đổi"
+  - (hiện dần 1) "**Lời giải:** B. A nhầm kỳ vọng với một lượt; lượt 2 kéo $\Delta$ xa đỉnh."
+- **Số đếm:** ≈ 39 (đo); trần 40.
+- **Ghi chú diễn giả:** Phương án A nhầm kỳ vọng với từng lượt: không chệch nói về trung bình trên mọi lượt, còn bước này chỉ dùng một lượt. Tại $\Delta=-\tfrac32$, gradient đúng đã đổi chiều, $(-0{,}094;0{,}094)$, nhưng lượt 2 có ba lợi tức âm: bước chậm đầu đẩy $\Delta$ lên một chút, hai bước nhanh, nhất là nhanh ở Nóng với âm mười, kéo $\Delta$ xuống mạnh. Phương án C nghĩ gần điểm dừng thì bước bằng không; ước lượng của một lượt khác gradient, nên bước vẫn dài. Bài tập tổng hợp ngay sau tính số: $J$ giảm từ $2{,}2792$ xuống $2{,}0230$. (≈ 150 âm tiết)
+- **Lý do:** NT33 (phương án theo hiểu nhầm ở mục 1.9; đáp án không in ở trang trước, cần suy chiều của bước từ dấu các đóng góp). **Mục tiêu:** 5. **Liên kết:** ← hội tụ; → bài tập.
+- **Bước tiến:** Kiểm hiểu khác biệt giữa kỳ vọng và một lượt.
+- **Quyết định:** thêm (bản cũ không có câu hỏi ở mạch này; v2 thay câu hỏi cũ, vốn hỏi lại tỉ lệ $27\%$ in ở `L09-4-07`, B11).
+
+#### `L09-4-11` Bài tập: đơn vị Bernoulli–logistic
+- **Dữ liệu:** `data-buoc="bai-tap"`. Mã dàn ý D11 (Bài tập 09.16, Sutton và Barto Bài tập 13.5).
+- **Mặt trang:**
+  - "**Câu hỏi:** (Bài tập 09.16) Đơn vị Bernoulli–logistic, một đơn vị ngẫu nhiên giống nơ-ron: đầu vào $x(S_t)\in\mathbb R^d$, đầu ra $A_t\in\{0,1\}$, $\Pr(A_t=1)=P_t$; softmax trên hai sở thích có hiệu $h(s,1,\theta)-h(s,0,\theta)=\theta^\top x(s)$."
+  - "(a) Chứng minh $P_t=\Lambda(\theta^\top x(S_t))$."
+  - "(b) Tính $\nabla_\theta\log\pi_\theta(a\mid s)$ cho $a=1$, $a=0$, viết thành một biểu thức theo $a$, $P$, $x(s)$; kiểm kỳ vọng bằng $0$."
+  - "(c) Viết cập nhật REINFORCE sau từng bước của Sutton và Barto, $\theta_{t+1}=\theta_t+\alpha\tB{\gamma^t}\tA{G_t}\psi_{\theta_t}(S_t,A_t)$, theo $A_t$, $P_t$, $x(S_t)$; rồi viết hạng thứ $t$ của $\widehat g$."
+- **Số đếm:** ≈ 78 (đo); trần 80 (trang "Bài tập" không lời giải).
+- **Ghi chú diễn giả:** Bài lấy từ Bài tập 13.5 của Sutton và Barto. Một đơn vị Bernoulli–logistic là một đơn vị ngẫu nhiên giống nơ-ron, cho đầu ra một với xác suất logistic của tổ hợp tuyến tính đầu vào. Trên xe đua, xác suất chọn nhanh $\Lambda(o(s)\Delta)$ là một đơn vị như vậy. Câu (b) dùng Bài tập 09.13(a). Câu (c) phân biệt cập nhật sau từng bước của sách, với $\theta$ đổi trong lượt, và một hạng của $\widehat g$ trong thuật toán của bài, với $\theta$ cố định cả lượt. Lời giải có trong tập bài tập của bài. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 bước 10. **Mục tiêu:** 5. **Liên kết:** ← câu hỏi; → bài tập tổng hợp.
+- **Bước tiến:** Giao bài luyện REINFORCE trên đơn vị hai hành động.
+- **Quyết định:** thêm (bài mới của `exercises.md`; v2 câu (c) đúng chữ của `exercises.md`, mở bằng "Câu hỏi:", N10).
+
+#### `L09-4-12` Bài tập: tổng hợp trên xe đua
+- **Dữ liệu:** `data-buoc="bai-tap"`. Mã dàn ý D12 (Bài tập 09.10 của ghi chú).
+- **Mặt trang:**
+  - "**Câu hỏi:** (Bài tập 09.10) Sau cập nhật trên lượt 2, $\theta=(\tfrac34;-\tfrac34)$. Lượt kế tiếp lại là lượt 2: $(\mathrm M,\mathrm{ch},1)$, $(\mathrm M,\mathrm{nh},2)$, $(\mathrm N,\mathrm{nh},-10)$."
+  - "(a) Tính $p_{\mathrm M}$, $p_{\mathrm N}$ và ba hàm điểm cần dùng."
+  - "(b) Tính $\widehat g$."
+  - "(c) Tính $\theta$ sau bước $\alpha=\tfrac14$; so $J$ trước và sau bước."
+  - "(d) So cách REINFORCE và mục tiêu DQN kép dùng phần thưởng của chuyển $(\mathrm M,\mathrm{nh},2,\mathrm N)$."
+- **Số đếm:** ≈ 62 (đo); trần 80 (trang "Bài tập" không lời giải).
+- **Ghi chú diễn giả:** Bài tổng hợp dùng cả hai nửa của bài: hàm điểm và REINFORCE của mạch 3 và 4, mục tiêu DQN kép của mạch 2. Gợi ý: với softmax trên đặc trưng mức nóng, hàm điểm của chậm là $o(s)\,p_s\,(1;-1)$, của nhanh là $o(s)(1-p_s)(-1;1)$. Đỉnh của đường $J$ ở $\Delta\approx-1{,}27$. (≈ 90 âm tiết)
+- **Lý do:** dàn ý D12 (bài tổng hợp của bài, lời giải trên mặt trang ở trang sau); NT-RL-14 bước 10. **Mục tiêu:** 2, 5. **Liên kết:** ← bài tập 09.16; → lời giải.
+- **Bước tiến:** Giao bài tổng hợp dùng cả hai nửa của bài.
+- **Quyết định:** sửa (trang cũ `X03` dùng lưới; nay xe đua).
+
+#### `L09-4-13` Bài tập: tổng hợp trên xe đua, lời giải
+- **Dữ liệu:** `data-buoc="bai-tap"`, `class="compact"`. Mã dàn ý D12 (lời giải Bài tập 09.10).
+- **Mặt trang:**
+  - "**Lời giải:**"
+  - bảng `trace calc` (hàng hiện dần 1–5):
+
+    | Câu | Phép tính | Kết quả |
+    |---|---|---|
+    | (a) | $\Delta=-\tfrac32$: $p_{\mathrm M}=\Lambda(-1{,}5)$, $p_{\mathrm N}=\Lambda(-3)$ | $0{,}1824$; $0{,}0474$ |
+    | (a) | $\psi(\mathrm M,\mathrm{ch})=p_{\mathrm M}(1;-1)$, $\psi(\mathrm M,\mathrm{nh})=(1-p_{\mathrm M})(-1;1)$, $\psi(\mathrm N,\mathrm{nh})=2(1-p_{\mathrm N})(-1;1)$ | $0{,}1824(1;-1)$, $0{,}8176(-1;1)$, $1{,}9051(-1;1)$ |
+    | (b) | $-\tfrac12\cdot0{,}1824+\tfrac32\cdot0{,}8176+\tfrac52\cdot1{,}9051$ | $\widehat g\approx(5{,}898;-5{,}898)$ |
+    | (c) | $\theta=(\tfrac34;-\tfrac34)+\tfrac14\widehat g$, $\Delta\approx-4{,}449$ | $J$: $2{,}2792\to2{,}0230$ |
+    | (d) | REINFORCE: $\tB\gamma\tA{G_1}=-\tfrac32$, lợi tức thực; DQN kép: $\tA2+\tB\gamma\,\tD{Q_{\tC{\theta^-}}(\mathrm N,a^*)}$ | không bootstrap ↔ bootstrap |
+
+  - (hiện dần 6) "$\widehat g$ không chệch, nhưng một lượt có thể làm $J$ giảm."
+- **Số đếm:** ≈ 32 (đo); trần 40 (trang "Bài tập" có "Lời giải:").
+- **Ghi chú diễn giả:** Câu (a): hàm điểm của chậm ở Mát là $p_{\mathrm M}(1;-1)$; của nhanh ở Mát là $(1-p_{\mathrm M})(-1;1)$; của nhanh ở Nóng nhân thêm mức nóng hai. Câu (b): trọng số $\gamma^tG_t$ như cập nhật trước, $(-\tfrac12;-\tfrac32;-\tfrac52)$. Câu (c): $\theta$ trước bước đã qua đỉnh $\Delta\approx-1{,}27$, và lượt này đẩy tiếp cùng chiều, nên $J$ giảm. Câu (d): REINFORCE dùng phần thưởng hai cộng mọi phần thưởng sau đó của lượt thực tế, không phép cực đại; DQN kép dùng phần thưởng một bước cộng giá trị ước lượng ở Nóng, với hành động do mạng trực tuyến chọn bằng phép cực đại. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 10 (bài tổng hợp có "Lời giải:" trên mặt trang, một hàng mỗi câu). **Mục tiêu:** 2, 5. **Liên kết:** ← đề; → mạch 5.
+- **Bước tiến:** Giải bài tổng hợp: một lượt làm $J$ giảm.
+- **Quyết định:** sửa (trang cũ `X03b`; v2 tách câu (a) thành xác suất và ba hàm điểm có dấu, T16e).
+
+### Mạch 5. Tổng kết
+
+- **Dòng dẫn (cho người viết, không lên trang):** đặt hai cách sửa phép cực đại cạnh nhau, với giả thiết không được bỏ và giới hạn còn lại.
+- **Câu chuyện:** Bài toán 1 được giải bằng cách tách chọn khỏi đánh giá: không chệch lên khi hai bản độc lập, chỉ giảm có hướng khi bản thứ hai là mạng mục tiêu. Bài toán 2 được giải bằng cách học trực tiếp một chính sách khả vi: định lý gradient chính sách cho một kỳ vọng trên lượt, REINFORCE lấy mẫu nó không chệch nhưng với phương sai lớn. Không có khái niệm mới; phương sai lớn mở Bài 10.
+- **Thứ tự trên deck:** 5-00 → 5-06. Định tính (TB32): các bảng nêu kết quả và giả thiết, không thêm số mới.
+
+#### `L09-5-00` Tổng kết (điểm vào mạch 5)
+- **Dữ liệu:** `section.strand-title`, `id="mach-5"`, `data-buoc="tieu-de-mach"`, `data-mach="tong-ket"`. Mã dàn ý E00.
+- **Mặt trang:** `h2`: `span.strand-number` "5." + "Tổng kết"; `p.strand-keys strand-keys-list`, năm `span.key`:
+  - "ước lượng kép không chệch lên khi hai bản độc lập và bản đánh giá không chệch"
+  - "DQN kép: mạng trực tuyến chọn, mạng mục tiêu đánh giá"
+  - "mạng mục tiêu là bản sao trễ, nên DQN kép chỉ giảm chệch lên"
+  - "gradient chính sách là kỳ vọng trên lượt"
+  - "REINFORCE không chệch, phương sai lớn"
+- **Số đếm:** không đếm.
+- **Ghi chú diễn giả:** Mạch cuối gom kết quả của cả bài. Kết quả thừa hưởng: DQN kép, Q-learning kép, định lý gradient chính sách và REINFORCE. Việc của mạch: nêu giả thiết không được bỏ của từng kết quả, so ba thuật toán, trả lời câu hỏi trung tâm. Kết quả trao đi: phương sai của REINFORCE, bài toán của bài sau. (≈ 90 âm tiết)
+- **Lý do:** NT15, NT-RL-18. **Mục tiêu:** cả năm. **Liên kết:** ← lời giải bài tổng hợp; → bảng kết quả.
+- **Quyết định:** sửa (mạch cũ `L09-M6T`).
+
+#### `L09-5-01` Tổng kết các kết quả
+- **Dữ liệu:** `data-buoc="tong-ket"`, `class="compact"`. Mã dàn ý E01.
+- **Mặt trang:**
+  - bảng:
+
+    | Kết quả | Giả thiết không được bỏ | Công thức |
+    |---|---|---|
+    | phép cực đại chệch lên | ước lượng không chệch | $\mathbb E[\max_a\tD{\widehat Q_a}]\ge\max_a\tD{q_a}$ |
+    | ước lượng kép không chệch lên | hai bản độc lập; bản đánh giá không chệch | $\mathbb E[\tD{\widehat Q^B_{a^*}}]\le\max_a\tD{q_a}$ |
+    | DQN kép không nâng mục tiêu | cùng $\tC{\theta^-}$, $Z=0$; bằng nhau khi $\tC{\theta^-}=\theta$ | $\tD{Q_{\tC{\theta^-}}(O',a^*)}\le\max_{a'}\tD{Q_{\tC{\theta^-}}(O',a')}$ |
+    | định lý gradient chính sách | $p$ không chứa $\theta$; softmax tuyến tính hay Gaussian $\sigma$ cố định; phần thưởng bị chặn; lượt bị chặn hoặc MDP hữu hạn, $\tB\gamma<1$ | $\nabla J=\mathbb E[\sum_t\tB{\gamma^t}\tA{G_t}\psi_t]$ |
+    | REINFORCE không chệch | lượt do $\pi_\theta$ hiện tại sinh | $\mathbb E[\widehat g]=\nabla J$ |
+
+- **Số đếm:** ≈ 76 (đo); trần 80.
+- **Ghi chú diễn giả:** Hàng một: bỏ giả thiết không chệch thì dấu của độ chệch đổi, như ước lượng chệch xuống một đơn vị. Hàng hai: với một bản, cực đại chệch lên; với hai bản không độc lập, như mạng trực tuyến và mạng mục tiêu, chỉ còn hướng giảm. Hàng ba đúng ở mọi mẫu không kết thúc, và dấu bằng ngay sau đồng bộ. Hàng bốn cần softmax với sở thích tuyến tính hay Gaussian với $\sigma$ cố định, đặc trưng bị chặn, để hàm điểm bị chặn; hai lớp này khả vi và có miền hỗ trợ không đổi, nên giả thiết (G2) đã nằm trong chúng; với MDP hữu hạn và $\gamma<1$, như xe đua, cận độ dài lượt bỏ được (Sutton và cộng sự 2000). Hàng năm: lượt của $\theta$ cũ hay lượt sinh bằng `argmax` làm mất tính không chệch. (≈ 140 âm tiết)
+- **Lý do:** NT15 (bảng `Kết quả | Giả thiết không được bỏ | Công thức hoặc thuật toán`, một hàng mỗi kết quả chính). **Mục tiêu:** 1, 2, 4, 5. **Liên kết:** ← tiêu đề mạch; → so sánh phương pháp.
+- **Bước tiến:** Gom các kết quả cùng giả thiết không được bỏ.
+- **Quyết định:** sửa (trang cũ `L09-K1` có bảy hàng; v2 sửa giả thiết các hàng 2–4 theo ghi chú, B3; v3 hàng bốn ghi đúng (G4) "softmax tuyến tính hay Gaussian $\sigma$ cố định", câu nối bỏ để giữ trần).
+
+#### `L09-5-02` So sánh ba thuật toán của bài
+- **Dữ liệu:** `data-buoc="tong-ket"`, `class="compact"`. Mã dàn ý E02.
+- **Mặt trang:**
+  - bảng:
+
+    | Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Điều kiện dừng | Giới hạn |
+    |---|---|---|---|---|
+    | DQN kép | bước gradient về $\tC y=\tA R+\tB\gamma(1-Z)\tD{Q_{\tC{\theta^-}}(O',a^*)}$ | lô từ bộ nhớ phát lại | hết $T_{\mathrm{env}}$ bước | bản sao trễ chỉ giảm chệch lên; vẫn chọn bằng phép cực đại |
+    | Q-learning kép | đồng xu chọn bảng; bảng đó chọn, bảng kia đánh giá | từng chuyển | hết $K$ lượt | chỉ dạng bảng; có thể chệch xuống |
+    | REINFORCE | $\theta\leftarrow\theta+\alpha\sum_t\tB{\gamma^t}\tA{G_t}\psi_t$ | một lượt của $\pi_\theta$ hiện tại | hết $M$ lượt | phương sai lớn |
+
+- **Số đếm:** ≈ 75 (đo); trần 80.
+- **Ghi chú diễn giả:** DQN kép và Q-learning kép bootstrap và học ngoài chính sách; REINFORCE dùng lợi tức thực tế, học trên chính sách, và bỏ mỗi lượt sau một lần dùng. DQN kép vẫn đạt $J\le2$ trên đặc trưng mức nóng, vì hành động chọn bằng phép cực đại. REINFORCE học trong lớp softmax, nơi cực đại $2{,}29$ vượt mọi chính sách tham lam, nhưng mỗi bước dao động mạnh theo lượt. Bộ ba bất ổn vẫn còn với DQN kép. (≈ 115 âm tiết)
+- **Lý do:** NT15 (bảng `Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Điều kiện dừng` cho bài nhiều thuật toán). **Mục tiêu:** 2, 5. **Liên kết:** ← bảng kết quả; → vấn đề trung tâm.
+- **Bước tiến:** So ba thuật toán và giới hạn của từng thuật toán.
+- **Quyết định:** thêm (bản cũ không so ba thuật toán; v2 đưa dòng giới hạn vào cột "Giới hạn", B14; v3 cột "Giới hạn" nêu bản sao trễ và chệch xuống, câu nối bỏ để giữ trần; cột "Điều kiện dừng" giữ theo khuôn bảng tổng kết của `CLAUDE.md` học phần).
+
+#### `L09-5-03` Vấn đề trung tâm: hai câu trả lời có điều kiện
+- **Dữ liệu:** `data-buoc="van-de"`, `class="compact"`. Mã dàn ý E03.
+- **Mặt trang:**
+  - hộp: "**Câu hỏi:** Làm thế nào để học khi phép cực đại trên giá trị ước lượng làm mục tiêu chệch lên và làm chính sách đổi hành động đột ngột?"
+  - hình: `anchor-max-deck-slide.svg` (rộng 700 px); alt như `L09-1-04`.
+  - (hiện dần 1) "Mục tiêu: một bản chọn, bản khác đánh giá, không chệch lên khi hai bản độc lập và bản đánh giá không chệch; DQN kép chỉ giảm có hướng."
+  - (hiện dần 2) "Chính sách: học trực tiếp $\pi_\theta$ khả vi; REINFORCE trên lượt của $\pi_\theta$ hiện tại không chệch, phương sai lớn."
+- **Số đếm:** ≈ 79 (đo); trần 80.
+- **Ghi chú diễn giả:** Hai câu trả lời đều có điều kiện. Câu đầu dựa trên Mệnh đề 09.4: độc lập là giả thiết quyết định, và DQN kép, với mạng mục tiêu làm bản thứ hai, chỉ thỏa gần đúng; số đo trên Atari của van Hasselt, Guez và Silver (2016) cho thấy hướng giảm. Câu sau dựa trên định lý gradient chính sách (Sutton và cộng sự 2000) và Hệ quả 09.23, với lượt do chính sách hiện tại sinh; trên xe đua, độ lệch chuẩn của ước lượng lớn gấp $1{,}6$ lần độ lớn gradient. Hai cách không loại trừ nhau: một hàm giá trị có thể giảm phương sai của gradient chính sách, việc của bài sau. (≈ 130 âm tiết)
+- **Lý do:** NT11, TB32 (vấn đề trung tâm của cả bài, câu trả lời có điều kiện, hình neo định tính, nguồn ở ghi chú diễn giả). **Mục tiêu:** cả năm. **Liên kết:** ← so sánh; → tự kiểm tra.
+- **Bước tiến:** Trả lời câu hỏi trung tâm có điều kiện.
+- **Quyết định:** sửa (trang cũ `L09-K3` trả lời theo từng mạch; v2 nhãn hộp "Câu hỏi:" theo chốt C3, hai câu trả lời nêu đủ điều kiện).
+
+#### `L09-5-04` Câu hỏi tự kiểm tra
+- **Dữ liệu:** `data-buoc="tu-kiem-tra"`. Mã dàn ý E04.
+- **Mặt trang:**
+  - "**Câu hỏi:** trả lời và nêu kết quả đã dùng."
+  - `ol`:
+    - "Giả thiết nào của ước lượng kép mà DQN kép không thỏa?"
+    - "Vì sao hàm điểm nhân với $\tB{\gamma^t}\tA{G_t}$ thay cho $\tA{G_0}$ vẫn cho đúng gradient?"
+    - "Phép cực đại ở hai chỗ nào của DQN, và mỗi phương pháp của bài sửa chỗ nào?"
+    - "Dùng chính sách ε-tham lam theo $\tD{Q_\theta}$ làm $\pi_\theta$ trong REINFORCE thì vi phạm giả thiết nào của định lý?"
+- **Số đếm:** ≈ 74 (đo); trần 80.
+- **Ghi chú diễn giả:** Lời giải. Một: Mệnh đề 09.4 cần hai bản độc lập; mạng mục tiêu là bản sao trễ của mạng trực tuyến, học trên cùng bộ nhớ, nên hai bản phụ thuộc nhau và giả thiết độc lập không thỏa. Hai: Bổ đề 09.19; $G_0=G_{<t}+\gamma^tG_t$, phần thưởng trước bước $t$ là hàm của lịch sử, và khi biết lịch sử, hàm điểm có kỳ vọng không theo Mệnh đề 09.16; thừa số $\gamma^t$ còn lại vì $J=\mathbb E[G_0]$ chiết khấu về bước $0$. Ba: ở mục tiêu bootstrap, DQN kép tách chọn khỏi đánh giá; ở bước chọn hành động, gradient chính sách thay phép cực đại bằng một chính sách khả vi, REINFORCE học nó. Bốn: giả thiết (G2), chính sách khả vi; xác suất của chính sách ε-tham lam là hàm bậc thang theo $\theta$, không khả vi tại điểm nhảy và có đạo hàm bằng không ở nơi khác, nên nó không là chính sách tham số hóa theo Định nghĩa 09.11. (≈ 190 âm tiết)
+- **Lý do:** NT15 (2–4 câu ngắn, câu mở cố định). **Mục tiêu:** 2, 4, 5. **Liên kết:** ← vấn đề trung tâm; → bài tập về nhà.
+- **Bước tiến:** Kiểm lại bằng các kết quả đã dùng.
+- **Quyết định:** sửa (trang cũ `L09-K4`; v2 viết lại câu một, thêm câu vận dụng bốn, gợi ý của báo cáo mạch 5; v3 câu hai viết $\gamma^tG_t$ thay cho $G_0$ theo độ chính xác, câu một "không thỏa", câu ba thay bằng câu tự kiểm tra 1 của ghi chú §5 (phép cực đại ở hai chỗ), câu bộ nhớ phát lại đã có số ở `L09-4-08`; câu bốn hỏi giả thiết bị vi phạm).
+
+#### `L09-5-05` Bài tập về nhà
+- **Dữ liệu:** `data-buoc="bai-tap-ve-nha"`. Mã dàn ý E05.
+- **Mặt trang:**
+  - bảng:
+
+    | Mục | Bài tập |
+    |---|---|
+    | 2. Chệch dương của phép cực đại và DQN kép | 09.12; bài củng cố của ghi chú 09.1–09.4 |
+    | 3. Chính sách tham số hóa và định lý gradient chính sách | 09.13, 09.15; bài củng cố của ghi chú 09.5–09.8 |
+    | 4. Học trực tiếp chính sách: REINFORCE | 09.14, 09.16; bài củng cố của ghi chú 09.9, 09.11; 09.10 (trên lớp) |
+
+  - "Ghi chú bài giảng · Bài tập" (hai liên kết trình xem, `material-viewer.html?doc=materials/lec-09/lecture-note.md&deck=…` và `…/exercises.md&deck=…`).
+- **Số đếm:** ≈ 55 (đo); trần 80.
+- **Ghi chú diễn giả:** Mỗi bài đặt ở mạch cho kiến thức cuối cùng nó cần. Bài 09.12 dùng ước lượng kép; Bài 09.13 và 09.15 dùng chính sách softmax, hàm mục tiêu và hàm điểm; Bài 09.14 chứng minh định lý gradient chính sách bằng hệ Bellman của gradient rồi suy ra REINFORCE; Bài 09.16 dùng hàm điểm và REINFORCE. Bài 09.10 của ghi chú là bài tổng hợp đã giải trên trang. Lời giải có trong tập bài tập và ở cuối ghi chú. (≈ 115 âm tiết)
+- **Lý do:** NT15 (bảng `Mục | Bài tập`, liên kết trình xem); số bài theo `exercises.md` (điều phối). **Mục tiêu:** cả năm. **Liên kết:** ← tự kiểm tra; → tài liệu.
+- **Bước tiến:** Giao bài tập về nhà theo mạch.
+- **Quyết định:** sửa (trang cũ `L09-K6`; v2 thêm Bài tập 09.10 với chú thích "(trên lớp)", N6).
+
+#### `L09-5-06` Tài liệu tham khảo
+- **Dữ liệu:** `data-buoc="tai-lieu"`. Mã dàn ý E06.
+- **Mặt trang:**
+  - `ul`:
+    - "Sutton và Barto (2018). *Reinforcement Learning: An Introduction*, §6.7, §13.1–13.4, §16.5–16.6."
+    - "van Hasselt (2010). Double Q-learning. *NIPS* 23. · van Hasselt, Guez và Silver (2016). Deep Reinforcement Learning with Double Q-learning. *AAAI*."
+    - "Williams (1992). *Machine Learning* 8, 229–256. · Sutton và cộng sự (2000). Policy gradient methods for reinforcement learning with function approximation. *NIPS* 12."
+    - "Hessel và cộng sự (2018). Rainbow. *AAAI*."
+  - "REINFORCE còn phương sai lớn; đường cơ sở giảm nó mà giữ tính không chệch." (liên kết tới deck của bài sau)
+- **Số đếm:** ≈ 75 (đo); trần 80.
+- **Ghi chú diễn giả:** Chương 13 của Sutton và Barto là nguồn chính cho mạch 3 và 4; §6.7 cho độ chệch của phép cực đại và Q-learning kép; §16.5 tóm tắt DQN, §16.6 AlphaGo. Hai bài của van Hasselt cho Q-learning kép và DQN kép, bài của Hessel và cộng sự cho Rainbow. Bài của Williams là "Simple statistical gradient-following algorithms for connectionist reinforcement learning"; bài của Hessel là "Rainbow: Combining Improvements in Deep Reinforcement Learning". Xe đua là ví dụ của Klein và Abbeel, CS188. Bài sau trừ một đường cơ sở khỏi $G_t$, giữ tính không chệch và giảm phương sai. (≈ 110 âm tiết)
+- **Lý do:** NT15 (trang cuối, dòng nối bài sau); chốt C4 (dòng nối nêu giới hạn phương sai và gọi tên "đường cơ sở", không ghi số hiệu bài sau trên mặt trang). **Mục tiêu:** khung. **Liên kết:** ← bài tập về nhà; → bài sau.
+- **Bước tiến:** Nêu nguồn và giới hạn còn lại.
+- **Quyết định:** sửa (trang cũ `L09-K7`; v2 nguồn ghi *NIPS* như ghi chú, §16.5–16.6, dòng nối theo C4).
+
+## 4. Mật độ (đo bằng `dem_mat_do_l09.py`, 2026-12-31, bản v3)
+
+Không tính bìa và năm trang tiêu đề mạch. Mọi hình dùng bản `-slide.svg`, nhãn ≤ 5 âm tiết (cả hai hình mới của v2, nay đã có tệp), nên cột "chữ" và cột "chữ + nhãn dài" bằng nhau.
+
+- Mạch 1: `1-02` 31/40; `1-03` 64/80; `1-04` 46/80; `1-05` 33/40; `1-06` 33/40; `1-07` 31/40; `1-08` 33/40; `1-09` 33/40; `1-10` 31/40; `1-11` 33/40; `1-12` 77/80; `1-13` 30/40.
+- Mạch 2: `2-01` 39/40; `2-02` 32/40; `2-03` 60/80; `2-04` 46/50; `2-05` 25/40; `2-06` 44/50; `2-07` 33/40; `2-08` 32/40; `2-09` 49/50; `2-10` 32/40; `2-11` 33/40; `2-12` 34/40; `2-13` 34/40; `2-14` 56/80; `2-15` 34/40; `2-16` 34/40; `2-17` 34/40; `2-18` 79/80; `2-19` 34/40; `2-20` 75/80.
+- Mạch 3: `3-01` 33/40; `3-02` 34/40; `3-03` 68/80; `3-04` 38/40; `3-05` 34/40; `3-06` 32/40; `3-07` 37/40; `3-08` 50/50; `3-09` 32/40; `3-10` 38/40; `3-11` 33/40; `3-12` 31/40; `3-13` 75/80; `3-14` 28/40; `3-15` 71/80.
+- Mạch 4: `4-01` 32/40; `4-02` 33/40; `4-03` 39/40; `4-04` 21/40; `4-05` 33/40; `4-06` 37/50; `4-07` 38/40; `4-08` 33/40; `4-09` 47/50; `4-10` 39/40; `4-11` 78/80; `4-12` 62/80; `4-13` 32/40.
+- Mạch 5: `5-01` 76/80; `5-02` 75/80; `5-03` 79/80; `5-04` 74/80; `5-05` 55/80; `5-06` 75/80.
+
+Số trang đếm 66; trung vị 34 (chốt C9: không quá 34); 35 trang ở mức ≤ 34, nên mọi chữ thêm vào một trang ≤ 34 phải bù bằng chữ cắt. Không trang nào vượt trần. Trang ở đúng trần hay cách trần một âm tiết: `3-08` (50/50); `2-18`, `5-03` (79/80); `2-01`, `4-03`, `4-10` (39/40); `2-09` (49/50). Người viết deck đo lại bằng `deck_lint.py` và cắt chữ, không thu nhỏ, nếu số đo của công cụ cao hơn (ô bảng có công thức, tên hàm trong backtick).
+
+## 5. Hình theo trang
+
+| Trang | Hình | Trạng thái |
+|---|---|---|
+| `L09-1-02` | `../lec-04/racing-mdp-deck.svg` (rộng 600 px) | dùng lại hình xe đua của Bài 04 (800×470, chữ nhỏ nhất 22 px, không nhãn dài); đường dẫn `img/lec-04/` |
+| `L09-1-04` | `anchor-max-deck-slide.svg` (560 px, cạnh danh sách mạch) | có |
+| `L09-1-06` | `cartpole-overestimate-slide.svg` (800 px) | có |
+| `L09-1-11` | `j-policies-line.svg` (760 px, fragment lời giải) | có |
+| `L09-2-02` | `max-bias-mat-nong-slide.svg` (800 px) | có |
+| `L09-2-05` | `double-estimator-mat-slide.svg` (760 px) | có |
+| `L09-2-07` | `ddqn-example-slide.svg` (780 px) | có |
+| `L09-2-15` | `double-q-cross-slide.svg` (760 px) | có (vẽ sau v2, không nhãn dài) |
+| `L09-3-03` | `softmax-vs-greedy-slide.svg` (760 px) | có |
+| `L09-3-04` | `j-softmax-curve-slide.svg` (760 px) | có |
+| `L09-3-09` | `trajectory-factors-slide.svg` (800 px) | có; hàng hàm điểm xám #455A64 |
+| `L09-3-11` | `past-reward-timeline-slide.svg` (800 px) | có |
+| `L09-4-01` | `reinforce-loop-slide.svg` (720 px) | có (vẽ sau v2, không nhãn dài) |
+| `L09-4-07` | `reinforce-three-steps-slide.svg` (760 px) | có |
+| `L09-5-03` | `anchor-max-deck-slide.svg` (700 px) | như `L09-1-04` |
+
+- Mỗi mạch nội dung có ít nhất một hình (NT29): mạch 2 bốn hình, mạch 3 bốn hình, mạch 4 hai hình. Mỗi thuật toán có sơ đồ (NT30, B16): DQN kép ở `ddqn-example-slide.svg`, Q-learning kép ở `double-q-cross-slide.svg`, REINFORCE ở `reinforce-loop-slide.svg`. Không hai trang liền nhau dùng cùng hình.
+- Các tệp `img/lec-09/` không có trong bảng thuộc deck cũ hay bản trước khi vẽ lại (`anchor-max-deck.svg`, `cartpole-overestimate.svg`, `max-bias-mat-nong.svg`, `double-estimator-mat.svg`, `ddqn-example.svg`, `softmax-vs-greedy.svg`, `j-softmax-curve.svg`, `trajectory-factors.svg`, `past-reward-timeline.svg`, `reinforce-three-steps.svg`, `aliased-grid-*`, `central-problem`, `double-estimator`, `double-q-*`, `dqn-vs-ddqn`, `maximization-bias`, `one-step-card`, `policy-distributions`, `reinforce-trajectory`, `score-exercise-card`, `softmax-score`), không dùng; `short-corridor.svg` thuộc `exercises.md`.
+- Hình rộng 900 với chữ 18 px cần khoảng 800 px để chữ trên trang đạt 16 px; hình rộng 1000 chữ 20 px cần 800–820 px (bài học Bài 03). Ở `L09-1-04`, hình neo đặt 560 px cạnh danh sách mạch: người viết deck kiểm chữ của hình ≥ 15 px; nếu thấp hơn, đặt hình dưới danh sách, rộng 700 px.
+
+## 6. Số trang và thời lượng
+
+| Mạch | Số trang | Trang tiêu đề | Phút |
+|---|---:|---|---:|
+| 1. Mở đầu | 13 | — | 14 |
+| 2. Chệch dương của phép cực đại và DQN kép | 21 | `L09-2-00` | 37 |
+| 3. Chính sách tham số hóa và định lý gradient chính sách | 16 | `L09-3-00` | 32 |
+| 4. Học trực tiếp chính sách: REINFORCE | 14 | `L09-4-00` | 27 |
+| 5. Tổng kết | 7 | `L09-5-00` | 10 |
+| **Tổng** | **71** | | **120** |
+
+- 71 trang, dưới trần 72 (NT-RL-14, chốt C11), 5 mạch; v3 không thêm, không bớt trang. Trang thêm duy nhất của v2 là phần cập nhật của chạy tay DQN kép (`L09-2-12`), tách từ `L09-2-11` của v1 theo B8; các trang `L09-2-12`–`L09-2-19` của v1 đổi mã thành `L09-2-13`–`L09-2-20`.
+- Thời lượng: trang chạy tay và trang ví dụ 2–3 phút (`2-11`, `2-12`, `2-17`, `3-13`, `4-04`), trang câu hỏi 2 phút, bài tập tổng hợp 6 phút (`4-12`, `4-13`), các trang khác khoảng 1,5 phút. 30 phút còn lại của ba tiết dành cho bài tập và notebook.
+
+## 7. Lệch so với dàn ý
+
+1. **Năm mục tiêu thay cho bảy dòng của ghi chú** (NT-RL-13: 3–5 dòng, định tính, động từ đầu, ≤ 12 âm tiết). Mục tiêu 1–2 của ghi chú gộp thành dòng 1; mục tiêu 3 là dòng 2, cùng phần DQN kép của mục tiêu 7; mục tiêu 6 và phần REINFORCE của mục tiêu 7 gộp thành dòng 5. Bảng mục 1.3 giữ ánh xạ tới trang và bài tập.
+2. **Không hình nhỏ trên trang tiêu đề mạch.** `anchor-max-l2`, `-l3`, `-l4` không dùng (NT-RL-18: trang tiêu đề không hình; như Bài 08).
+3. **A11 "Khung chung" bỏ.** Đối tượng chung lên `L09-1-02`; chuỗi định nghĩa → kết quả → phương pháp ở hình neo `L09-1-04`; câu ra của A11 thành dòng dẫn của `L09-1-13`. **A10 tách hai trang ứng dụng** (`L09-1-07`, `L09-1-10`), và **A08 tách hai trang** (`L09-1-08`, `L09-1-09`), để mỗi bài toán có đủ `bai-toan` → `vi-du` → `ung-dung` trước tính chất đầu tiên (order_check).
+4. **Tính chất có số theo $m$ hành động** ($\beta=1-2^{1-m}$) ở B04 chuyển sang ghi chú diễn giả `L09-2-04` (trần 50).
+5. **B11 thành hàng "DQN" của `L09-2-12`**; ý "mục tiêu thấp hơn không chắc đúng hơn" của B11 sang `L09-2-18` với số $\tau'_0$: $\tfrac{11}4$, $\tfrac{79}{64}$, $\tfrac{76}{64}$.
+6. **B14 và phần đánh giá của B16 gộp thành bảng `L09-2-18`** (phạm vi bảo đảm của hai thuật toán, giả thiết hội tụ của Q-learning kép trong ô bảng); chi tiết hội tụ (van Hasselt 2010, Định lý 1) và chi phí ở ghi chú diễn giả.
+7. **B03 giữ thành trang "So sánh: …" (`L09-2-03`)** với phi ví dụ có số ($\beta=-1$) và ví dụ chệch xuống nhỏ ($\tfrac3{16}$), trần 80; ví dụ Nóng của B03 lên chung hình với Mát ở `L09-2-02`; công thức độ lớn của Bài tập 09.2 ở ghi chú diễn giả.
+8. **Ước lượng kép trải trên hai trang** (`L09-2-05` định nghĩa và số, `L09-2-06` mệnh đề, chứng minh, trường hợp riêng $B=A$).
+9. **Dòng "Trực quan." của định lý gradient chính sách ở `L09-3-13`**, không ở `L09-3-10`: trang định lý đã đủ trần với giả thiết, ba nhãn và dòng thay số; chú giải của `L09-3-10` nêu vai của từng số hạng ("lợi tức sau $A_t$"), và ghi chú diễn giả có một câu trực quan.
+10. **C04 gộp**: tập lồng và trường hợp riêng lên `L09-3-02` (câu "trường hợp riêng"), chính sách tất định lên phi ví dụ `L09-3-08` và ghi chú diễn giả `L09-3-03`.
+11. **D01 tách hai trang** (`L09-4-01` ý tưởng, công thức và sơ đồ vòng, `L09-4-02` một cập nhật trên lượt 2, cùng dòng "Trực quan."); **D03 và D04 gộp** thành `L09-4-04` (bảng hiện dần, rồi tổng và bước).
+12. **Trang cài đặt không có đoạn mã** (NT-RL-14 bước 7 thắng chữ "mã gọn" của bản giao việc). `L09-2-13` nêu ý trên mặt trang, tên `dqn_loss` (tùy chọn `double`) ở ghi chú diễn giả; `L09-4-05` giữ trong ngoặc ba tên hàm mà ghi chú dùng (`sample_action`, `compute_returns`, `reinforce_loss`), vì mỗi tên gắn với đúng một điểm cài đặt. Tên notebook ở ghi chú diễn giả `L09-1-07`.
+13. **Đánh số bài tập theo `exercises.md`** (điều phối 2026-12-31): 09.12 mạch 2, 09.13 và 09.15 mạch 3, 09.14 và 09.16 mạch 4. Dàn ý C16 ghi "09.14" cho bài hàm điểm softmax: nay 09.13; dàn ý B18 ghi "Q-learning kép kỳ vọng": tên theo `exercises.md` là "Sarsa kỳ vọng kép".
+14. **Đánh giá Q-learning kép dùng chung trang với phạm vi DQN kép** (`L09-2-18`), không trang riêng (vòng rút gọn, NT-RL-14).
+15. **Q-learning kép đứng sau DQN kép** như dàn ý; ý tưởng (`L09-2-15`) mở bằng giới hạn có số của Q-learning một bảng ($\tC y=\tfrac54$), gọi tên "Q-learning kép dạng bảng" (chốt C8).
+16. **C13 và C14 đổi chỗ**: dạng phân bố chiếm dụng (`L09-3-12`) đứng trước phép kiểm ba cách (`L09-3-13`), vì hàng hai của phép kiểm dùng dạng đó; `L09-3-12` mang bảng $q_\pi$ và $\nu^\pi_\gamma$ tại $\theta=0$ cho phép kiểm.
+17. **Monte Carlo gradient của Bài 07** (Thuật toán 07.10, theo ghi chú §4.1) thay cho "Monte Carlo (Bài 05)" của dàn ý D01; câu so sánh ở `L09-4-03`.
+18. **Câu hỏi mạch 1 bỏ phương án "không so được"** (trần 40); ý đó ở ghi chú diễn giả `L09-1-11`.
+19. **Chạy tay DQN kép hai trang** (`L09-2-11` mục tiêu, `L09-2-12` cập nhật), mỗi hàng ghi dòng của listing (B8); tổng 71 trang.
+20. **Câu hỏi mạch 2 và mạch 4 đổi** (B11): `L09-2-19` là câu tự kiểm tra 2 của ghi chú §2 ($C=1$); `L09-4-10` hỏi chiều của một bước REINFORCE sau đỉnh của $J$, đáp án có số ở bài tổng hợp `L09-4-13`.
+21. **Câu hỏi tự kiểm tra `L09-5-04` có bốn câu**; câu bốn vận dụng phi ví dụ ε-tham lam của `L09-3-03` vào REINFORCE.
+22. **Bảng phương pháp `L09-5-02` thêm cột "Giới hạn"** sau bốn cột của NT15 (B14).
+23. **`L09-2-14`**: hàng trung vị với lượt bắt đầu từ trạng thái do người chơi tạo và nguồn chuyển sang ghi chú diễn giả; câu Asterix và Wizard of Wor lên trang ứng dụng `L09-1-07`.
+24. **v3: năm trang bỏ câu nối đầu trang để giữ trần hay trung vị.** `L09-1-05` (thông tin đồng bộ sang hàng "mục tiêu, chép sau bước 3" của bảng), `L09-2-06` (theo quyết định bắt buộc: dòng "vì" mới thay câu nối), `L09-3-10` (theo quyết định bắt buộc), `L09-5-01`, `L09-5-02` (trang bảng tổng kết; tiêu đề đủ nghĩa). `L09-2-11` mở bằng dòng "Nhắc lại:" thay câu nối; câu "bước đầu tiên DQN kép tách khỏi DQN" ở ghi chú diễn giả.
+25. **v3: phi ví dụ của REINFORCE (lượt cũ) chuyển từ `L09-4-06` sang hàng ba của bảng `L09-4-08`**, có số của Tình huống 09.2 (tọa độ đầu $\approx1{,}75$ so với $-0{,}094$); tiêu đề `L09-4-08` đổi thành "Ước lượng chệch: bỏ $\gamma^t$ hay dùng lượt cũ".
+26. **v3: listing Q-learning kép (`L09-2-16`) theo cấu trúc Thuật toán 06.22** như Thuật toán 09.10 của ghi chú: `Q-LEARNING-KÉP(γ, K, L)`, "lặp $K$ lần", cận bước $L$, dòng đổi 2.2 và 2.3; không còn chữ $M$ cho MDP.
+27. **v3: listing DQN kép (`L09-2-10`)**: bốn dòng chú thích `▷` của siêu tham số chuyển sang cột phải dưới hàm con, cột trái còn 14 dòng (mục 1.10: ≤ 14 dòng mỗi cột).
+28. **v3: câu tự kiểm tra `L09-5-04`**: câu ba thay bằng câu tự kiểm tra 1 của ghi chú §5 (phép cực đại ở hai chỗ); câu bộ nhớ phát lại bỏ vì `L09-4-08` đã có phi ví dụ có số.
+
+### 7.1 Bảng mã dàn ý → mã trang
+
+| Dàn ý | Trang | Dàn ý | Trang | Dàn ý | Trang |
+|---|---|---|---|---|---|
+| A01 | `L09-1-01` | B07 | `L09-2-07` | C08 | `L09-3-07` |
+| A02 | `L09-1-02` | B08 | `L09-2-08`, `L09-2-09` | C09 | `L09-3-08` |
+| A03 | `L09-1-03` | B09 | `L09-2-10` | C10 | `L09-3-09` |
+| A04 | `L09-1-04` | B10, B11 | `L09-2-11`, `L09-2-12` | C11 | `L09-3-10` |
+| A06 | `L09-1-05` | B12 | `L09-2-13` | C12 | `L09-3-11` |
+| A07 | `L09-1-06` | B13 | `L09-2-14` | C14 | `L09-3-12` |
+| A10 | `L09-1-07`, `L09-1-10` | B15 | `L09-2-15`, `L09-2-16` | C13 | `L09-3-13` |
+| A08 | `L09-1-08`, `L09-1-09` | B16 | `L09-2-17` | C15 | `L09-3-14` |
+| A09 | `L09-1-11`, `L09-1-12` | B14, B16 | `L09-2-18` | C16 | `L09-3-15` |
+| A05 | `L09-1-13` | B17 | `L09-2-19` | D00–D02 | `L09-4-00`–`L09-4-03` (D01 hai trang) |
+| A11 | bỏ | B18 | `L09-2-20` | D03, D04 | `L09-4-04` |
+| B00 | `L09-2-00` | C00 | `L09-3-00` | D05–D11 | `L09-4-05`–`L09-4-11` |
+| B01 | `L09-2-01` | C01 | `L09-3-01` | D12 | `L09-4-12`, `L09-4-13` |
+| B02, B03 | `L09-2-02` | C02, C04 | `L09-3-02` | E00–E06 | `L09-5-00`–`L09-5-06` |
+| B03 | `L09-2-03` | C03, C04 | `L09-3-03` | | |
+| B04 | `L09-2-04` | C05 | `L09-3-04` | | |
+| B05 | `L09-2-05` | C06 | `L09-3-05` | | |
+| B06 | `L09-2-06` | C07 | `L09-3-06` | | |
+
+## 8. Điểm chưa chắc
+
+1. **Trung vị đúng 34 và bảy trang sát trần** (mục 4): `deck_lint.py` có thể đếm cao hơn script vài âm tiết (ô bảng có công thức, tên hàm trong backtick). Người viết deck cắt chữ, không đổi chữ thành ký hiệu, không thu nhỏ.
+2. **Hai hình của v2 đã có** (`double-q-cross-slide.svg` ở `L09-2-15`, `reinforce-loop-slide.svg` ở `L09-4-01`), nhãn ≤ 5 âm tiết, số đo của mục 4 đã tính chúng. Nhãn của `reinforce-loop-slide.svg` không có "lượt cũ bỏ đi" (gợi ý vòng 2 cho `L09-4-01`); ý đó ở phi ví dụ `L09-4-08`, hình giữ nguyên.
+3. **Câu hỏi `L09-4-10`** báo trước chiều của kết quả câu (c) ở bài tổng hợp `L09-4-13`; bài tổng hợp vẫn đòi tính số. Nếu tác giả muốn bài tổng hợp không lộ chiều, câu hỏi đổi sang lượt 1 tại $\theta=(\tfrac34;-\tfrac34)$ (cần tính thêm số).
+4. **Hàng 2.1 của `L09-2-11`**: v3 nêu trên mặt trang lý do $O=\mathrm M$ (dòng 2.3 đặt lại sau $\tau_3$) và vì sao hành động là chậm (tham lam theo $\mathbf q_\theta(1)=(\tfrac38;-\tfrac{129}{64})$, trùng lượt 2 đã ghi); lô $\{\tau_2,\tau'_0\}$ "cho sẵn" như Ví dụ 09.6. Phần ngẫu nhiên của CHỌN-ε-THAM-LAM và RÚT-LÔ ở ghi chú diễn giả.
+5. **Màu chỉ số $B$**: mục 1.6 tô chỉ số của bản đánh giá bằng `\tC` cho khớp tím của `double-estimator-mat-slide.svg`; các công thức trong storyboard vẫn viết $\tD{\widehat Q^B}$, người viết deck áp quy ước khi dựng.
+6. **Dùng lại hình xe đua của Bài 04** (`img/lec-04/racing-mdp-deck.svg`) ở `L09-1-02`: cần kiểm hình hiển thị đúng với đường dẫn tương đối từ deck 09 và nhãn ½ đọc được ở 600 px.
+7. **Trạng thái kết thúc viết "Quá nhiệt (Q)"** trùng chữ $Q$ của hàm giá trị; mặt trang dùng $\mathrm Q$ đứng, chỉ ở `L09-1-02` và `L09-3-12`.
+8. **`L09-1-10`**: số "hơn 80 %" lấy từ Sutton và Barto (2018, tr. 444–446), theo ghi chú (chốt C5).
+9. **Dòng nối `L09-5-06`** chỉ nêu giới hạn phương sai và tên "đường cơ sở", liên kết tới deck của bài sau, không ghi số hiệu bài (chốt C4).
+10. **Sáu đề xuất cấu trúc chờ tác giả** (mục "Thay đổi sau vòng 1", phần C), cùng các đề xuất vòng 2 bị bác vì cấu trúc hay trần (mục "Thay đổi sau vòng 2", phần C).
+11. **Năm trang không có câu nối đầu trang** (mục 7, lệch 24): người dựng deck không thêm lại câu nối nếu trang chạm trần hay đẩy trung vị lên trên 34.
+12. **`L09-4-10` sau v3**: câu hỏi không lặp "của $J$" sau "đỉnh" để giữ trần; tiêu đề trang nói rõ "sau đỉnh của $J$".
+
+## 9. Khung khái niệm (NT-RL-19)
+
+| Khái niệm | Tầng | Trang | Ví dụ | Phi ví dụ (thuộc tính vi phạm) | Quan hệ | Liên hệ thực tế |
+|---|---|---|---|---|---|---|
+| Độ chệch của phép cực đại | đầy đủ | `2-01`–`2-04` | Mát $\tfrac5{16}$; Nóng $0$ (khác ở khoảng cách hai giá trị) | ước lượng tất định $q_a-1$, $\beta=-1$ (vi phạm không chệch) | mục tiêu DQN chứa nó; Bài 06 gọi là thiên lệch cực đại | CartPole $108{,}5>100$ (`1-06`) |
+| Ước lượng kép | gọn | `2-05`–`2-06` | Mát $\tfrac{53}{16}$ | $B=A$: phép cực đại, $\tfrac{61}{16}$ (vi phạm độc lập) | phép cực đại là trường hợp riêng không độc lập | Q-learning kép, DQN kép |
+| Mục tiêu DQN kép | gọn | `2-07`–`2-09` | $\tau_0$ tại $t=5$: $\tfrac{19}8$; trường hợp riêng $\theta^-=\theta$ ở $t=4$ cho lại $\tfrac{79}{32}$ (mặt trang `2-09`) | đọc giá trị ở mạng trực tuyến tại $a^*$: $Q_\theta(O',a^*)=\max_{a'}Q_\theta(O',a')$, lại là ước lượng đơn của mạng trực tuyến (vi phạm "bản đánh giá khác bản chọn"; Nhận xét 09.8; mặt trang `2-13`, dòng 3). v3: bước $t=4$ là trường hợp riêng, không phải phi ví dụ, vì nó thỏa Định nghĩa 09.5 | mục tiêu DQN là trường hợp riêng $\theta^-=\theta$ | Atari, van Hasselt và cộng sự 2016 (`2-14`, chốt C7) |
+| Chính sách tham số hóa | đầy đủ | `3-01`–`3-03` | softmax trên xe đua; Gaussian (khác ở tập hành động) | ε-tham lam theo $Q_\theta$ (vi phạm khả vi tại $\Delta=0$) | softmax với sở thích tuyến tính là trường hợp riêng | AlphaGo (`1-10`) |
+| Hàm mục tiêu $J$ | gọn | `3-04` | $J(0)=\tfrac{24}{17}$, đỉnh $\approx2{,}29$ | nhãn hồi quy $y_i$ của DQN (đo một mẫu, không đo chính sách; mặt trang `3-04`) | $J=v_{\pi_\theta}(\mathrm M)$, nghiệm của hệ Bellman | — |
+| Hàm điểm | đầy đủ | `3-06`–`3-08` | bảng bốn $\psi$ tại $\theta=0$; $(-\tfrac34;\tfrac34)$ tại $(0;-\ln3)$ | chính sách tất định ($\log0$); phân phối đều trên $[0,\theta]$ (miền hỗ trợ đổi, ghi chú diễn giả) | $\nabla\pi=\pi\psi$; kỳ vọng $0$ | AlphaGo (`1-10`): mạng chính sách cải thiện bằng gradient chính sách qua ván tự chơi (Sutton và Barto 2018, tr. 444–446) |
+| Định lý gradient chính sách | kết quả | `3-10`–`3-13` | ba cách cho $\tfrac{414}{289}$ | bỏ $\gamma^t$: chệch (`4-08`) | lượt một bước là trường hợp riêng (`3-13`); dạng chiếm dụng là hệ quả | Sutton và cộng sự 2000 |
+| REINFORCE | thuật toán chính | `4-01`–`4-09` | lượt 1, lượt 2 | lượt cũ của $\pi_0$ tại $\theta=(\tfrac34;-\tfrac34)$, kỳ vọng $\approx(1{,}75;-1{,}75)$ so với $\nabla J\approx(-0{,}094;0{,}094)$ (vi phạm "lượt do $\pi_\theta$ hiện tại sinh"; Tình huống 09.2; mặt trang `4-08`) | tương tự Monte Carlo gradient (Bài 07) | notebook CartPole, Lunar Lander, Flappy Bird, Breakout |
+
+## Hình cần vẽ (v2)
+
+Mười hình `-slide.svg` của bản v1 đã vẽ lại (nhãn ≤ 5 âm tiết, $\psi$ xám #455A64) cùng `j-policies-line.svg`; mục này chỉ còn hai hình mới, mỗi hình thay chữ trên một trang thuật toán (B16, NT30). Quy ước chung: khung 900 px, chữ ≥ 18 px (≥ 16 px trên trang); nhãn trên phần tử, ≤ 5 âm tiết, không chú thích dài; `role="img"`, `aria-label` bằng alt của storyboard; màu theo mục 1.6 và luôn kèm nhãn chữ; mũi tên và khung xám đậm #424954; phông như các hình `-slide` của bài.
+
+1. **`double-q-cross-slide.svg`** (`L09-2-15`, rộng 760 px trên trang; thay câu "Hai bảng $Q_1$, $Q_2$; đồng xu chọn bảng cập nhật, bảng kia đánh giá." của v1). Khung 900×300.
+   - Trái, giữa chiều cao: khối chữ nhật "mẫu $(S,A,R,S')$" (nhãn "mẫu chuyển", 2 âm tiết, dòng dưới là công thức), mũi tên sang một hình tròn "đồng xu" với nhãn "$\tfrac12$ mỗi nhánh" (3).
+   - Từ hình tròn, hai nhánh: nhánh trên ghi "$Q_1$" (nhãn trên mũi tên), nhánh dưới ghi "$Q_2$".
+   - Nhánh trên, ba khối nối liền từ trái sang phải: "$Q_1$ chọn $a^*$" (viền lục lam #00796B), "$Q_2$ đánh giá" (viền tím #7B5EA7, vai bản đánh giá như `double-estimator-mat-slide.svg`), "cập nhật $Q_1$" (nền #FFE9A8, phần đổi). Dưới khối cuối, chữ xám nhỏ "$Q_2$ giữ nguyên" (3).
+   - Nhánh dưới đối xứng: "$Q_2$ chọn $a^*$", "$Q_1$ đánh giá", "cập nhật $Q_2$", dưới khối cuối "$Q_1$ giữ nguyên".
+   - Không công thức cập nhật trong hình (listing `L09-2-16` mang nó). Kiểm: mọi nhãn ≤ 5 âm tiết; hai nhánh cùng kích thước; chữ trong khối ≥ 18 px.
+2. **`reinforce-loop-slide.svg`** (`L09-4-01`, rộng 720 px trên trang; sơ đồ thuật toán REINFORCE, B16). Khung 900×300.
+   - Bốn khối bo góc nối thành vòng theo chiều kim đồng hồ: (1) trên trái "sinh lượt theo $\pi_\theta$" (4); (2) trên phải "tính $\tA{G_t}$ từ cuối" (4; $G_t$ màu #B15A2B); (3) dưới phải "$\widehat g=\sum_t\tB{\gamma^t}\tA{G_t}\psi_t$" (công thức, $\gamma^t$ màu #1565C0, $G_t$ màu #B15A2B, $\psi_t$ xám #455A64), nhãn nhỏ dưới khối "cùng $\theta$" (2); (4) dưới trái "$\theta\leftarrow\theta+\alpha\widehat g$" (nền #FFE9A8, phần đổi $\theta$).
+   - Mũi tên (1)→(2)→(3)→(4); mũi tên từ (4) quay về (1) ghi "lượt mới" (2).
+   - Không nhãn nào khác trong hình. Kiểm: nhãn ≤ 5 âm tiết; công thức đọc được ở 720 px; vòng đọc được không cần màu.
+   - Nếu hình chưa có khi dựng deck, `reinforce-three-steps-slide.svg` không thay được (nó là hình đánh giá của `L09-4-07`); người dựng deck dừng phần này và báo điều phối viên.
+
+## Hình cần vẽ (v3)
+
+Không cần hình mới. Hai hình của mục "Hình cần vẽ (v2)" đã có tệp, nhãn ≤ 5 âm tiết. Gợi ý vòng 2 về một họ hình trên trục $\Delta$ cho `L09-1-08`, `L09-1-09` được xét theo `xu-ly-sb-v2.md`: hai trang ở 33/40, dưới trung vị, không trang nào trong hai trang phải cắt chữ nhờ hình, nên không vẽ hình mới; hai hình có sẵn trên trục này (`softmax-vs-greedy-slide.svg`, `j-softmax-curve-slide.svg`) dùng softmax, khái niệm chưa có ở mạch 1, nên giữ ở `L09-3-03`, `L09-3-04`. Bản sơ đồ neo có khối Q-learning kép cho `L09-5-03` cũng không vẽ: nó không thay chữ nào trên trang, và mục 1.11 giữ Q-learning kép là vòng rút gọn trong mạch 2.
+
+## Thay đổi sau vòng 1
+
+### A. Các mục B (bắt buộc)
+
+| Mục | Trang | Thay đổi |
+|---|---|---|
+| B1 | `1-04` | thêm danh sách đánh số năm mạch, mỗi mục liên kết `#/1`…`#/5`, cạnh hình neo |
+| B2 | `2-09`, mục 9 | dòng cuối `2-09` là phi ví dụ có số: $\theta^-=\theta$ ở $t=4$ cho lại mục tiêu DQN $\tfrac{79}{32}$; khung khái niệm ghi phi ví dụ và liên hệ thực tế `2-14` |
+| B3 | `3-10`, `5-01`, mục 1.4 | giả thiết thêm nhánh "lượt bị chặn hoặc MDP hữu hạn, $\gamma<1$" (ghi chú, Sutton và cộng sự 2000); ghi chú diễn giả `3-10` nói định lý áp dụng cho xe đua |
+| B4 | `2-18` | ô Q-learning kép ghi giả thiết hội tụ của ghi chú (mọi cặp cập nhật vô hạn lần, bước học Robbins–Monro); đủ giả thiết ở ghi chú diễn giả |
+| B5 | `1-09`, `1-06` | `1-09`: câu nối "Ba bước DQN cho ba giá trị $\theta$", thêm cột $\Delta$, câu kết theo dấu của $\Delta$; `1-06`: bỏ "Phép cực đại góp một phần của 8,5", thay bằng "Vậy 108,5 không là giá trị đúng của chính sách nào."; câu "một nguồn của phần vượt" của ghi chú ở ghi chú diễn giả |
+| B6 | `1-11`, `3-14`, mục 1.9 | `1-11`: B gắn hiểu nhầm "gần như luôn chậm", lời giải bác ý "giá trị nằm giữa"; `3-14`: C là đổi chỗ hai xác suất, $(0;1)-(\tfrac14;\tfrac34)$, lời giải trên mặt trang nêu đúng điều đó |
+| B7 | `1-11`, `3-12`, `3-13` | `1-11`: hệ Bellman gốc hai phương trình trước dạng rút gọn; `3-12`: bảng $q_\pi$, $\nu^\pi_\gamma$ tại $\theta=0$; `3-13`: quy tắc chuỗi có dấu, hai đạo hàm theo $p$, cột "Cần biết", hàng chiếm dụng tính từ bảng `3-12`; cách lấy đạo hàm hệ Bellman ở ghi chú diễn giả |
+| B8 | `2-11`, `2-12` (mới) | bảng chạy tay có cột "Dòng"; thêm các dòng 2.1 (hành động), 2.2 và 2.4.1 (LƯU-MẪU, RÚT-LÔ), 2.4.4 (ĐỒNG-BỘ); tách hai trang, quy tắc cập nhật từng tọa độ ở dòng "Nhắc lại:" |
+| B9 | `1-03`, mục 1.3 | năm mục tiêu định tính, động từ đầu, ≤ 12 âm tiết, 59 âm tiết |
+| B10 | `1-11`, `2-19`, `3-14`, `4-10`, `4-12` | bỏ "Cho mỗi người một phút", "Cho năm phút…"; cách hỏi trên lớp chỉ ghi ở mục 1.9 |
+| B11 | `2-19`, `4-10` | hai câu hỏi mới, đáp án không in ở trang trước (mục 1.9) |
+| B12 | `2-01` | thêm "**Trực quan.** Cực đại ưu tiên nhiễu dương." |
+| B13 | `2-08`, `2-17`, `4-06`, `4-07`, `4-09`, `4-13`; mục 1.8 | câu cụt viết lại thành câu đủ nghĩa; tên ở lần dùng đầu: "nhiễu" $\xi_a$ và "tập hành động" $\mathcal A$ (`2-01`), $\alpha$, $k_{\mathrm{opt}}$, $C$, $N$, $F$, $U$ (chú thích `▷` của `2-10`), $\psi_t$ (`3-09`), "lượt ngắn" (`4-07`); $\pi_0$ bỏ khỏi mặt trang |
+| B14 | `5-02`, `3-00` | cột "Giới hạn" trong bảng phương pháp; khóa 2 của mạch 3 không còn đối tượng của ví dụ |
+| B15 | mục 2, mọi trang | cột "Câu hỏi của mạch"; trường "Bước tiến:" ở mọi trang nội dung |
+| B16 | `2-15`, `4-01`, "Hình cần vẽ" | sơ đồ Q-learning kép `double-q-cross-slide.svg` và sơ đồ vòng REINFORCE `reinforce-loop-slide.svg` (cần vẽ, đặc tả đủ) |
+
+Không có mục B nào chưa làm.
+
+### B. Gợi ý đã áp dụng (theo tiêu chí thấp trước)
+
+- **Mạch dẫn dắt, toàn bài và mạch 5**: `5-00` năm khóa theo báo cáo mạch 5; `5-01` sửa giả thiết ba hàng; `5-03` hai câu trả lời nêu đủ điều kiện, nhãn "Câu hỏi:" (C3); `5-04` câu một viết lại, thêm câu vận dụng ε-tham lam; `5-05` thêm 09.10 "(trên lớp)" (N6); `5-06` *NIPS* như ghi chú, §16.5–16.6, dòng nối theo C4.
+- **Hiểu trực quan, mạch 1**: `1-05` thêm so sánh $\tfrac{79}{32}<\tfrac{13}4$, $(1-0)$ trong dòng thay số, câu "một mẫu chỉ cho thấy…" ở mặt trang và ghi chú diễn giả; `1-06` câu nối của ghi chú, giải thích CartPole; `1-07` câu Asterix và Wizard of Wor; `1-08` công thức luôn nhanh, lý do $\pi_*$ ở ghi chú diễn giả, chữ "tất định"; `1-09` vì sao bước nhảy cản việc học (lợi tức kỳ vọng là hàm bậc thang); `1-10` mạng khởi tạo; `1-13` bỏ dòng lặp `1-04`.
+- **Mạch 2**: `2-01` "Tại một trạng thái" ở ghi chú diễn giả, $\mathcal A$ có tên; `2-02` dữ kiện nhiễu ở ghi chú diễn giả; `2-03` công thức độ lớn sang ghi chú diễn giả; `2-06` "vì độc lập"; `2-07` ghép vai bản $A$/$B$ với hai mạng, ghi chú "hai mạng không độc lập", phần $\tfrac{15}{16}-\tfrac34$; `2-08` câu nối và dòng "Trực quan."; `2-10` chú thích `▷`, "dòng 2 là bản $A$, dòng 3 là bản $B$"; `2-11`/`2-12` cột "Dòng", $Q_{\theta^-}(1,\mathrm{ch})=\tfrac38$, "τ2 làm nhanh, τ'0 làm chậm"; `2-13` câu "đọc giá trị ở mạng trực tuyến lại thành cực đại"; `2-14` bỏ hàng 3 và câu nguồn khỏi mặt trang, thêm "bản thứ hai là mạng mục tiêu có sẵn, chép trễ"; `2-15` khác DQN kép ở bản học riêng; `2-17` tách cột một bảng; `2-18` giải thích bộ ba bất ổn trong ô, CartPole $109{,}5>100$ và bộ nhớ ở ghi chú diễn giả.
+- **Mạch 3**: `3-01` đổi vai của $\theta$ ở ghi chú diễn giả; `3-02` giá trị $o$, câu $J>2$; `3-03` Gaussian dồn về tất định khi $\sigma\to0$ (ghi chú diễn giả); `3-04` gọi tên hệ Bellman, phi ví dụ lên mặt trang (T23); `3-05` "bước $\epsilon$" và lưu ý $\epsilon$ khác $\varepsilon$ (N13); `3-06` vì sao dùng log; `3-09` $\psi_t$ có định nghĩa, nhãn "**Bổ đề.**" (N4); `3-10` vai của từng số hạng trong chú giải; `3-11` định nghĩa $G_{<t}$, nối Mệnh đề 09.16; `3-13` cột "Cần biết", câu kết về dạng quỹ đạo, trường hợp riêng lượt một bước (N15); `3-15` giải thích hành lang ngắn.
+- **Mạch 4**: `4-01` câu "không biết $p$…", chú giải vai số hạng; `4-02`, `4-04` cột đóng góp vào $\Delta$ (tổng $-6$ và $-1$, nhân $\tfrac14$), tên hàm con ở đầu cột, tọa độ thứ hai của $\widehat g$ (N14); `4-03` chú thích `▷`, "Đầu vào:/Đầu ra:" (N2), câu so với Monte Carlo gradient; `4-05` lý do của từng điểm, $-\nabla L=\widehat g$, câu $2^{-200}$ (N9); `4-06` phi ví dụ có "vì sao" (T17); `4-09` tiêu đề "Hội tụ: REINFORCE và chi phí mỗi lượt" (N12), "2,24 > 2, dưới 2,29" ở ghi chú diễn giả; `4-11` giải thích đơn vị Bernoulli–logistic, câu (c) đúng chữ `exercises.md` (N10); `4-13` câu (a) có dấu (T16e).
+- **Chung**: câu "Ví dụ trong một mạch" ở đầu tệp (N1, NT-RL-14 thắng NT23); NT-RL-20 thắng `CELL6` cho trang bảng (N17, C6); các trang bài tập mở bằng "**Câu hỏi:**" (N10); bỏ con trỏ trang trong ghi chú diễn giả (N11); mọi hình đổi sang `-slide.svg` (C10); $\psi$ xám #455A64 (mục 1.6).
+
+### C. Gợi ý bác bỏ hay chờ tác giả
+
+| Gợi ý | Nguồn | Quyết định | Lý do |
 |---|---|---|---|
-| `L09-01` | Bài tách chọn–đánh giá rồi tối ưu chính sách. | mở | Nối từ DQN. |
-| `L09-02` | Bốn kết quả kiểm chứng được. | định hướng | Chuyển vào cầu nối. |
-| `L09-03` | Cơ chế ổn định DQN chưa sửa max bias. | vấn đề | Mở sai lệch. |
-| `L09-04` | max chọn cả nhiễu thuận lợi. | trực giác | Dẫn tới ví dụ. |
-| `L09-05` | Hai ước lượng không chệch tạo max lệch $0,5$. | ví dụ | Chuẩn bị Jensen. |
-| `L09-06` | Jensen cho dấu không nghiêm. | hình thức | Cần tách hai vai trò. |
-| `L09-07` | Online chọn, target đánh giá. | thuật toán | Đi vào ca số. |
-| `L09-08` | DQN và DDQN cho 5,5 và 4,6. | ví dụ | Bổ sung hợp đồng. |
-| `L09-09` | Miền, kích thước lô và đường gradient là một hợp đồng. | hình thức | Chốt thuật toán. |
-| `L09-10` | Hai mạng sâu còn tương quan. | giới hạn | Kiểm lại cơ chế bằng số. |
-| `X01` | Tính max bias và hai đích sau khi đã có công thức; bộ số mới $(2,7)$, $(4,1)$ cho $6{,}6$ và $2{,}6$. | kiểm tra | Sang hai bảng độc lập hơn. |
-| `L09-11` | Double Q dùng cập nhật chéo. | trực giác | Viết công thức. |
-| `L09-12` | Đích từng trường hợp chỉ lấy argmax khi không kết thúc. | thuật toán | Đi vào số. |
-| `L09-13` | Áp dụng cập nhật cho $y=1,9$, $Q_1^{new}=3,79$. | ứng dụng | So sánh hai thuật toán. |
-| `L09-14` | Double Q khác Double DQN. | so sánh | Kiểm hiểu. |
-| `L09-15` | Bốn câu chốt học giá trị. | kiểm tra | Mở chính sách. |
-| `L09-16` | Chính sách trực tiếp cho phân phối khả vi và miền liên tục; không sửa aliasing. | vấn đề, phạm vi | Xây giao diện lấy mẫu. |
-| `L09-17` | Chính sách gán xác suất hoặc mật độ để lấy mẫu hành động. | trực giác | Chọn họ phân phối. |
-| `L09-18` | Miền hành động quyết định họ phân phối. | ví dụ | So giao diện. |
-| `L09-19` | Softmax và Gaussian có giao diện khác nhau. | hình thức, kiểm tra | Đặt mục tiêu học. |
-| `L09-20` | $J$, $G_t$ và miền $0\le\gamma&lt;1$ dùng quy ước nhất quán. | vấn đề | Tối ưu theta. |
-| `L09-21` | Gradient ascent tối ưu trực tiếp $J$. | hình thức | So với sai phân. |
-| `L09-22` | Đạo hàm cần $\rho_0,P$ độc lập tham số, support cố định và khả tích. | giả thiết | Định nghĩa hàm điểm. |
-| `L09-23` | Hàm điểm cần xác suất dương. | hình thức | Tính cho softmax. |
-| `L09-24` | Hàm điểm softmax giữ $\phi$ cố định và nằm trong $\mathbb R^d$. | hình thức | Đi vào ví dụ. |
-| `L09-25` | Hàm điểm chọn hành động 1 là $(1/3,-1/3)$. | ví dụ | Sang hành động liên tục. |
-| `L09-26` | Hàm điểm Gaussian giữ $\phi,\sigma^2$ cố định và có kích thước $d$. | hình thức | Đi vào ví dụ. |
-| `L09-27` | Hàm điểm Gaussian là $(1,5,3)$. | ví dụ | Kiểm hai họ. |
-| `X02` | Tính hàm điểm và kiểm kỳ vọng bằng không. | kiểm tra | Sang tỷ số xác suất. |
-| `L09-28` | $J=\int G_0p_\theta d\tau$ và $\nabla J=\mathbb E[G_0\nabla\log p]$. | hình thức | Tách phân tích quỹ đạo. |
-| `L09-28A` | $p_\theta(\tau)=\rho_0\prod\pi_\theta P$ và $\nabla\log p=\sum_t\psi_t$. | hình thức | Dùng nhân quả. |
-| `L09-29` | Kỳ vọng có điều kiện của hàm điểm bằng không cho tổng hoặc tích phân. | cầu nối nhân quả | Gom theo phân bố chiếm dụng. |
-| `L09-30` | Mở rộng: trọng số $\gamma^t$ tạo phân bố chiếm dụng và nối $G_t$ với $Q^\pi$; có thể lược. | định lý | Thành ước lượng mẫu. |
-| `L09-31` | Thu dưới $\theta_{old}$, cộng $\gamma^tG_t\psi_t$ rồi cập nhật. | thuật toán | Đi vào số. |
-| `L09-32` | Cập nhật softmax tăng xác suất từ $2/3$ lên khoảng $0,710$. | ứng dụng | Kiểm cả tham số và xác suất. |
-| `X03` | Tính tham số, xác suất mới khi return âm và return hai bước; giữ $\theta_{old}$. | kiểm tra | Sang phần mở rộng. |
-| `L09-30A` | Đọc thêm: sai phân hữu hạn, xấp xỉ $\partial J/\partial\theta_k\approx[J(\theta+\epsilon u_k)-J(\theta)]/\epsilon$; ưu điểm không cần đạo hàm giải tích, giới hạn nhiễu và chi phí đánh giá; có thể lược. | đọc thêm | Nối hai cách viết gradient sang cầu nối Bài 10. |
-| `L09-33` | Bốn hợp đồng cần giữ: sai lệch cực đại, Double DQN, chính sách, REINFORCE. | tổng hợp | Cầu nối baseline và actor–critic. |
+| Tách hay gộp mạch (tách mạch 2 thành độ chệch và DQN kép; gộp mạch 3 và 4) | báo cáo toàn bài, mạch 3 | bác bỏ; ghi vào câu hỏi cho tác giả | C1: giữ năm mạch |
+| Thêm Silver và cộng sự (2016), giải thích "điểm chuẩn hóa theo người chơi", số Atari ngoài ghi chú | báo cáo mạch 1, mạch 2 | bác bỏ | C5: chỉ dùng nguồn và số có trong ghi chú; câu giải thích điểm chuẩn hóa bỏ cả khỏi ghi chú diễn giả `2-14` |
+| Gọi tên "Bài 10" trên mặt trang `5-06` | báo cáo mạch 5 | bác bỏ | C4 |
+| Nhãn mới ngoài danh sách ("Câu hỏi trung tâm:" và nhãn khác) | báo cáo mạch 1 | bác bỏ | C2, C3 |
+| Cột "Bảo đảm" trong `5-02` | báo cáo mạch 5 | bác bỏ | C9: trang ở 73/80; bảo đảm đã ở `5-01` |
+| Dòng thay số $\beta$ hiển thị ở `2-02` | cổng NT, T3 | bác bỏ | NT30: hình `max-bias-mat-nong-slide.svg` đã mang "$\tfrac{61}{16}-\tfrac72=\tfrac5{16}$" |
+| Câu hỏi khác cho `3-14` (vì sao vế phải khác không) | báo cáo mạch 3 | bác bỏ | B6 chỉ đòi sửa phương án; câu đó là câu tự kiểm tra của ghi chú, ý chính ở ghi chú diễn giả `3-08` |
+| Hiển thị log của softmax ở `3-07`; đổi tiêu đề `3-03` | báo cáo mạch 3 | bác bỏ | C9: `3-07` ở 37/40; tiêu đề "So sánh: …" giữ trần 80 cho trang ví dụ và phi ví dụ |
+| Dòng "Trực quan." của định lý trên mặt trang `3-10` | báo cáo toàn bài | bác bỏ | C9: trang ở 40/40; ý trực quan ở chú giải và ghi chú diễn giả, dòng "Trực quan." ở `3-13` (lệch 9) |
+| Đưa `1-12` lên ngay sau `1-04` | báo cáo toàn bài | chờ tác giả | đổi thứ tự: đề xuất cấu trúc |
+| Đưa `2-09` ra sau chạy tay `2-11`/`2-12` | báo cáo toàn bài | chờ tác giả | đổi thứ tự: đề xuất cấu trúc |
+| Đổi thứ tự `4-06` → `4-08` → `4-07` | báo cáo mạch 4 | chờ tác giả | đổi thứ tự: đề xuất cấu trúc |
+| Bỏ `3-12` | báo cáo mạch 3 | chờ tác giả | cắt trang: đề xuất cấu trúc; v2 dùng `3-12` cho bảng số của `3-13` |
+
+**Câu hỏi cho tác giả.** (1) Giữ năm mạch như hiện tại (C1), hay tách mạch 2 thành "độ chệch của phép cực đại" và "DQN kép"? (2) Ba đề xuất đổi thứ tự và một đề xuất bỏ trang ở bảng trên. (3) Câu hỏi `L09-4-10` báo trước chiều của bài tổng hợp (mục 8, điểm 3): giữ hay đổi?
+
+## Thay đổi sau vòng 2
+
+Bản v3 theo `scratchpad/lec09/xu-ly-sb-v2.md` (lượt sửa cuối, không có vòng 3) và C1–C11 của `xu-ly-sb-v1.md`. Mọi số mới lấy từ ghi chú hay tính lại, phép tính ở ghi chú diễn giả. Đo lại sau sửa: 71 trang, 66 trang đếm, trung vị 34, không trang vượt trần (mục 4).
+
+### A. Mục bắt buộc (`do-chinh-xac-v2.md`)
+
+| Mục | Mức | Trang | Thay đổi |
+|---|---|---|---|
+| 5-04 câu 2 | nghiêm trọng | `5-04` | "nhân với $\tB{\gamma^t}\tA{G_t}$ thay cho $\tA{G_0}$"; lời giải ở ghi chú diễn giả thêm $G_0=G_{<t}+\gamma^tG_t$ và lý do còn $\gamma^t$ |
+| 3-10, 5-01 hàng 4 | trung bình | `3-10`, `5-01` | `3-10`: "$\pi_\theta$ softmax tuyến tính, đặc trưng bị chặn", bỏ câu nối "Gradient thành kỳ vọng trên lượt." và dòng "Lượt 1:" (nhãn chuyển vào mô tả công thức); `5-01`: "softmax tuyến tính hay Gaussian $\sigma$ cố định", bỏ câu nối "Mỗi kết quả cần đủ giả thiết." (76/80) |
+| 2-06 dòng "vì" | trung bình | `2-06` | "vì độc lập: $\mathbb E[\widehat Q^B_a\mid\widehat Q^A]=q_a$, và $a^*$ là hàm của $\widehat Q^A$" (dạng ngắn tương đương của quyết định); bỏ câu nối "Kết quả ở Mát đúng tổng quát." (44/50); ghi chú diễn giả viết lại đẳng thức giữa theo hai giả thiết |
+| 5-03, 5-00, 2-00 | trung bình | `5-03` hiện dần 1, khóa 1 `5-00`, khóa 2 `2-00` | "không chệch lên khi hai bản độc lập và bản đánh giá không chệch" |
+| 2-11, 2-12 | trung bình | `2-11`, `2-12` | `2-11` "Nhắc lại:" thêm $N=4,\ \lvert B\rvert=2,\ \alpha=\tfrac14,\ C=2$; chữ "lô của ví dụ cho sẵn" đặt ở ô RÚT-LÔ ("(lô cho sẵn)") để giữ trung vị; hàng 2.1 "$O=\mathrm M$ (dòng 2.3 đặt lại sau $\tau_3$); $\mathbf q_\theta(1)$: tham lam chọn chậm, như lượt 2"; `2-12` "$\tfrac\alpha{\lvert B\rvert}\delta=\tfrac18\delta$" |
+| 2-16 listing | trung bình | `2-16` | `Q-LEARNING-KÉP(γ, K, L)` theo cấu trúc Thuật toán 06.22: khởi tạo hai bảng, "lặp $K$ lần", dòng 2.1 bắt đầu lượt, dòng 2.2 CHỌN-ε-THAM-LAM theo $Q_1+Q_2$ [đổi], dòng 2.3 đồng xu và CẬP-NHẬT-KÉP [đổi], dòng 2.4 kiểm dừng với cận $L$; $K$, $L$ ở "Đầu vào:"; bỏ chữ $M$ |
+| 2-09, mục 9, B2 | nhẹ | `2-09` (Quyết định), mục 1.5, mục 9 | bước $t=4$ gọi là trường hợp riêng $\theta^-=\theta$; mục 9 dùng phi ví dụ thật: đọc giá trị ở mạng trực tuyến tại $a^*$ cho lại ước lượng đơn (Nhận xét 09.8, `2-13` dòng 3). Hàng B2 của "Thay đổi sau vòng 1" giữ nguyên làm lịch sử; chữ "phi ví dụ" ở đó đã được sửa ở đây |
+| 2-18 | nhẹ | `2-18` | ô "Có bảo đảm" của DQN kép: "mục tiêu không lớn hơn mục tiêu DQN (mọi mẫu)"; ô Q-learning kép: "hai bảng cập nhật vô hạn lần ở mọi cặp" |
+| 3-13 hàng 2 | nhẹ | `3-13` | "Mát $2\cdot\tfrac{14}{17}\cdot\tfrac{10}{17}\cdot\tfrac14$ + Nóng $2\cdot\tfrac2{17}\cdot\tfrac{172}{17}\cdot\tfrac12$"; ghi chú diễn giả: $\tfrac{\nu^\pi_\gamma}{1-\gamma}=2\nu^\pi_\gamma$, $\tfrac{280}{1156}=\tfrac{70}{289}$, $\tfrac{344}{289}$ |
+| 3-12 | nhẹ | `3-12` (ghi chú diễn giả) | "trạng thái kết thúc hấp thụ, $q_\pi=0$" ở ghi chú diễn giả (quyết định cho phép); hàng Quá nhiệt của bảng đã ghi $q_\pi=0$ |
+| 1-05 | nhẹ | `1-05` | dòng kết "Ở đây, cực đại chọn đúng ô có sai số dương lớn nhất." |
+| 1-09 | nhẹ | `1-09` | ghi chú diễn giả "nhảy từ $0$ (hòa thì chọn chậm) lên $1$"; ô bảng bước 2 "đồng hạng, chọn chậm" |
+| 2-15 | nhẹ | `2-15` | dòng $\tau_0$: $0+\tfrac14\bigl(\tA2+\tB{\tfrac12}\max(0;0)-0\bigr)=\tfrac12$ |
+| 2-17 | nhẹ | `2-17` (ghi chú diễn giả) | "bảng chọn khác bảng đánh giá, nên giá trị $\tfrac12$ vừa ghi của nhanh không được chọn" |
+| 4-01 | nhẹ | `4-01` | chú giải (1) "lợi tức từ $t$, chiết khấu về bước $0$" |
+| 4-10 và mục 1.9 | nhẹ | `4-10`, mục 1.9 | ba phương án như mặt trang (tăng, vì không chệch · giảm · không đổi); mục 1.9 bỏ phương án "tăng, vì $\alpha$ đủ nhỏ" |
+| 3-01 | nhẹ | `3-01` | dòng "Khi $\mathcal A=\mathbb R$, tổng thành tích phân." |
+
+Không có mục bắt buộc nào chưa làm.
+
+### B. Gợi ý vòng 2 đã áp dụng
+
+- **Mạch 1**: `1-02` "chính sách đều, $\pi(a\mid s)=\tfrac12$", gộp công thức nội dòng còn bốn; `1-05` hàng bảng "mục tiêu, chép sau bước 3" nêu $\theta^-$ là bản chép ở lần đồng bộ trước, khoảng cách $\tfrac{13}4-\tfrac{79}{32}=\tfrac{25}{32}=\tfrac12(\tfrac52-\tfrac{15}{16})$ ở ghi chú diễn giả; `1-09` "hòa chọn chậm"; `1-10` câu "Mạng chính sách của AlphaGo cho xác suất mỗi nước đi." giải thích tên; `1-11` hệ Bellman và dạng rút gọn chung một khối (hai công thức hiển thị, TB12), lời giải bác cả A và B ("vượt cả hai chính sách tham lam, kể cả luôn chậm"; $\tfrac{308}{135}-2=\tfrac{38}{135}$ ở ghi chú diễn giả); `1-12` "$\pi_\theta$ hiện tại", "$J(\theta)=\mathbb E_{\pi_\theta}[G_0]$"; mục 1.3 "trang đo 64, trần 80"; mục 1.5 nhãn "5a".
+- **Mạch 2**: `2-01` "(không chệch)", $a\in\mathcal A$ gộp; quan sát kế $O'$ ở ghi chú diễn giả; `2-10` chú thích `▷` sang cột phải, cột trái 14 dòng; `2-11` cột "Dòng" ghi "2.4.2: 2" thay "con 2"; `2-12` $\tfrac{19}8-(-\tfrac{129}{64})$; `2-13` "tính xuôi (forward pass)", `gather` thay bằng câu, tên `gather` ở ghi chú diễn giả; `2-14` câu "Hai thuật toán dùng cùng siêu tham số…" thay nhãn "Điều kiện:", "bản sao trễ" theo ghi chú; `2-15` dòng "Một bảng vừa chọn vừa báo $\tfrac12$ vừa ghi từ $\tau_0$.", "bản sao trễ"; `2-16` chú thích "▷ dùng cả hai bảng", "$Q_u$: bảng cập nhật và chọn"; `2-18` "MDP hữu hạn, ergodic", điều kiện bước học viết ra ($\sum_t\alpha_t=\infty$, $\sum_t\alpha_t^2<\infty$), dòng cuối nói thẳng DQN kép xa giá trị đúng hơn ở $\tau'_0$; `2-19` lời giải bác B; mục 2 phút 37 và 27 khớp mục 6.
+- **Mạch 3**: `3-01` bỏ nhãn "Điều khiển:", "Học:" ($A_t\sim\pi_\theta$ vào công thức hiển thị), "tham số $\theta$", câu nối đầy đủ ở ghi chú diễn giả; `3-02` hai đặc trưng viết ra thay $e_a$, "softmax với sở thích tuyến tính là trường hợp riêng"; `3-03` tiêu đề có softmax, Gaussian "mật độ dương, tích phân bằng 1"; `3-06` câu "gradient của trung bình theo $\pi_\theta$ là trung bình theo $\pi_\theta$", bỏ dòng 4 (sang ghi chú diễn giả); `3-07` `log_softmax` ở ghi chú diễn giả; `3-08` "$\mathcal A$ hữu hạn"; `3-13` câu nối "Hai cách chính xác cho cùng gradient; sai phân hữu hạn lệch $0{,}030$." thay câu sai "Ba cách cho cùng gradient"; `3-15`(b) nêu tên kết quả.
+- **Mạch 4**: `4-00` năm khóa; `4-01` câu nối ngắn hơn, ghi chú diễn giả nói vì sao chiết khấu về bước $0$; `4-02` dòng "Nhắc lại:" hiển thị $\Delta$, $p_{\mathrm M}$, $p_{\mathrm N}$, đầu cột "chưa nhân $\alpha$"; `4-03` HÀM-ĐIỂM dạng chung $\nabla_\theta\log\pi_\theta$, softmax tuyến tính là chú thích, thêm `▷`; `4-04` dòng 2.4 cho $\theta=(\tfrac18;-\tfrac18)$; `4-06` câu nối "lượt 1 cho …, lượt 2 cho …", "$\pi_\theta$ hiện tại", phi ví dụ sang `4-08`; `4-07` so độ lệch chuẩn $2{,}355$ với $\lvert\partial J/\partial\theta_k\rvert=1{,}43$; `4-08` hàng phi ví dụ lượt cũ (Tình huống 09.2), lý do "lần ghé muộn nặng như lần ghé sớm" ở ghi chú diễn giả; `4-09` "$\alpha=\tfrac1{32}$ cố định", "dưới đỉnh $2{,}29$", điểm dừng $\Delta\approx-1{,}27$ ở ghi chú diễn giả; `4-10` lời giải bác A; `4-12`, `4-13` tiêu đề "Bài tập: …".
+- **Mạch 5**: `5-00` khóa 3 "mạng mục tiêu là bản sao trễ, nên DQN kép chỉ giảm chệch lên"; `5-01`, `5-02` bỏ câu nối; `5-02` cột "Giới hạn" "bản sao trễ chỉ giảm chệch lên" và "có thể chệch xuống", "hết $K$ lượt"; `5-03` hiện dần 2 "$\pi_\theta$ hiện tại"; `5-04` câu một "không thỏa", câu ba "Phép cực đại ở hai chỗ nào…", câu bốn hỏi giả thiết bị vi phạm; `5-05` "bài củng cố của ghi chú"; `5-06` "REINFORCE còn phương sai lớn; …"; ghi chú diễn giả `4-00`, `5-00` bỏ số hiệu bài sau (C4).
+- **Chung**: "bản chép trễ" thành "bản sao trễ" (chữ của ghi chú) ở mọi chỗ; mục 1.8 cập nhật tên ($K$, $L$, $N$, $C$, $\theta^-$, bộ ba bất ổn, đặc trưng); mục 1.10 ghi `2-18`; trung vị ở đầu tệp sửa thành ≤ 34 (C9).
+
+### C. Gợi ý vòng 2 bác bỏ
+
+| Gợi ý | Nguồn | Quyết định | Lý do |
+|---|---|---|---|
+| Nguồn trên mặt trang `1-07`, `1-10`, dưới bảng `2-14` | báo cáo toàn bài, mạch 2 | bác bỏ | `CLAUDE.md` học phần: nguồn ở ghi chú diễn giả hay trang tài liệu, không ở chân từng trang; ba trang đã ghi nguồn ở ghi chú diễn giả |
+| Câu nối `1-05`, `1-08` phát biểu bài toán 1, 2 | báo cáo toàn bài | áp dụng một phần | `1-08` giữ "Cực đại còn ở bước chọn hành động." (đã nêu chỗ thứ hai của phép cực đại); `1-05` bỏ câu nối, tiêu đề nêu hiện tượng, vì trang ở trần sau dòng kết bắt buộc |
+| `2-01` câu nối "tại $O'$" | báo cáo mạch 2 | bác bỏ (sang ghi chú diễn giả) | trang 39/40 và đã có bốn công thức nội dòng (TB11) |
+| `2-07` dòng kết "DQN kép bỏ phần $\tfrac3{32}$…" | báo cáo mạch 2 | bác bỏ | C9: trang 33/40, thêm 13 âm tiết vượt trần; bảng ba hàng đã cho hai mục tiêu và mục tiêu đúng, ý ở ghi chú diễn giả |
+| `2-09` "ngay sau một lần đồng bộ" thay "ở $t=4$" | báo cáo toàn bài | bác bỏ | trang 49/50; ý ở ghi chú diễn giả, dòng trên mặt trang đã gọi đúng "trường hợp riêng" |
+| Chuyển hàng DQN kép của `2-18` lên `2-14` | báo cáo toàn bài | bác bỏ | bảng `2-18` so hai thuật toán trên cùng tiêu chí (bảng so sánh 2–4 phương pháp); `2-14` là số đo Atari |
+| `2-12` hiện dần "DQN kép cho tọa độ thấp hơn" | báo cáo mạch 2 | bác bỏ | trung vị: trang 34; hàng DQN của bảng đã cho hai bộ tham số |
+| `2-18` dòng CartPole $109{,}5$ | báo cáo mạch 2 | bác bỏ | trang 79/80; số ở ghi chú diễn giả |
+| Khối Q-learning kép trong hình neo; bản hình neo mới cho `5-03` | báo cáo toàn bài, mạch 5 | bác bỏ | không thay chữ trên trang nào ("Hình cần vẽ (v3)"); mục 1.11 |
+| Họ hình trên trục $\Delta$ cho `1-08`, `1-09` | báo cáo mạch 1 | bác bỏ | hai trang dưới trung vị, không cần cắt chữ; hai hình có sẵn dùng softmax, chưa có ở mạch 1 ("Hình cần vẽ (v3)") |
+| `1-08` giải thích "tất định" trên mặt trang | báo cáo mạch 1 | bác bỏ | mặt trang không dùng chữ "tất định"; ghi chú diễn giả giải thích |
+| `1-09` câu "$J$ tham lam là hàm bậc thang" trên mặt trang | báo cáo mạch 1 | bác bỏ (đã ở ghi chú diễn giả) | trung vị: trang 33; dòng kết "nhảy giữa 0 và 1 theo dấu của $\Delta$" mang ý đó |
+| `3-04` câu "là nghiệm của hệ Bellman" | báo cáo mạch 3 | bác bỏ | trang 38/40; dòng "Xe đua, hệ Bellman, $J=v(\mathrm M)$" giữ ý |
+| `3-13` thay hàng sai phân hữu hạn bằng hàng "dạng quỹ đạo" | báo cáo mạch 3 | bác bỏ | dạng quỹ đạo là một kỳ vọng trên mọi lượt, không có số tính tay trong ghi chú (C5); hàng sai phân nối với `3-05`; câu nối sai đã sửa |
+| `3-03` liên hệ AlphaGo; `3-12` giải thích $\tfrac1{1-\gamma}$ trên mặt trang | báo cáo mạch 3 | bác bỏ (ghi chú diễn giả) | trần và trung vị; `3-12` ghi chú diễn giả đã giải thích thừa số |
+| `3-10` chú giải (3) "hướng tăng xác suất của $A_t$" | báo cáo mạch 3 | bác bỏ | trang 38/40 sau giả thiết bắt buộc; chú giải (2) của `4-01` mang đúng câu đó |
+| `4-02` dòng "Trực quan." đầy đủ hơn | báo cáo mạch 4 | bác bỏ | trang 33 sau dòng "Nhắc lại:"; dòng hiện tại đã nêu chiều và bước mạnh nhất |
+| `4-05` lý do trên mặt trang | báo cáo mạch 4 | bác bỏ (ghi chú diễn giả) | trang 33, thêm lý do vượt trung vị; ghi chú diễn giả có lý do của từng dòng |
+| `4-01` nhãn hình "lượt cũ bỏ đi" | báo cáo mạch 4 | bác bỏ | hình đã vẽ, nhãn khớp alt; ý ở phi ví dụ `4-08` |
+| `5-01` thêm (G2) "khả vi, miền hỗ trợ không đổi" | báo cáo mạch 5 | bác bỏ | hai lớp của (G4) đã khả vi và có miền hỗ trợ không đổi; ghi chú diễn giả nói điều này; trang 76/80 |
+| `5-02` cột "Bảo đảm" thay "Điều kiện dừng" | báo cáo mạch 5 | bác bỏ | khuôn bảng tổng kết của `CLAUDE.md` học phần giữ "Điều kiện dừng"; bảo đảm ở `5-01`; giới hạn đã thêm vào cột "Giới hạn" |
+| Tách, gộp mạch; đổi thứ tự lớn | báo cáo toàn bài | bác bỏ; câu hỏi cho tác giả giữ ở "Thay đổi sau vòng 1" | C1, `xu-ly-sb-v2.md` |
+
+**Trang đổi trong v3** (cho lượt kiểm độ chính xác): `1-02`, `1-05`, `1-09`, `1-10`, `1-11`, `1-12`; `2-00`, `2-01`, `2-06`, `2-09` (chỉ Quyết định), `2-10`, `2-11`, `2-12`, `2-13`, `2-14`, `2-15`, `2-16`, `2-17` (ghi chú diễn giả), `2-18`, `2-19`; `3-01`, `3-02`, `3-03`, `3-06`, `3-07` (ghi chú diễn giả), `3-08`, `3-10`, `3-12`, `3-13`, `3-15`; `4-00`, `4-01`, `4-02`, `4-03`, `4-04`, `4-06`, `4-07`, `4-08`, `4-09`, `4-10`, `4-12`, `4-13` (tiêu đề); `5-00`, `5-01`, `5-02`, `5-03`, `5-04`, `5-05`, `5-06`; mục 1.3, 1.5, 1.8, 1.9, 1.10, 2, 4, 5, 6, 7, 8, 9.
