@@ -12,13 +12,13 @@ Tệp gồm sáu bài, Bài tập 10.13–10.17 và 10.22, dùng chung bộ đ�
 
 ## Hướng dẫn và ký hiệu
 
-Ký hiệu, giả thiết và số hiệu theo ghi chú bài giảng Bài 10; công thức của sách được ghi rõ "của sách". Thời gian rời rạc $t=0,1,\dots$; tại bước $t$, trạng thái $S_t$, hành động $A_t$, phần thưởng $R_{t+1}$; lượt kết thúc tại bước $T$, và lợi tức là $G_t=\sum_{k=t}^{T-1}\gamma^{k-t}R_{k+1}$, $G_T=0$. Lịch sử $H_t=(S_0,A_0,R_1,\dots,R_t,S_t)$ gồm mọi thứ đã quan sát khi chọn $A_t$ (Định nghĩa 09.20, Bổ đề 09.21). Như ghi chú, sau bước $T$ lượt ở một trạng thái hấp thụ có phần thưởng $0$, và mọi hàm giá trị bằng $0$ tại đó.
+Ký hiệu, giả thiết và số hiệu theo ghi chú bài giảng Bài 10; công thức của sách được ghi rõ "của sách". Thời gian rời rạc $t=0,1,\dots$; tại bước $t$, trạng thái $S_t$, hành động $A_t$, phần thưởng $R_{t+1}$; lượt kết thúc tại bước $T$, và lợi tức là $G_t=\sum_{k=t}^{T-1}\gamma^{k-t}R_{k+1}$, $G_T=0$. Lịch sử $H_t=(S_0,A_0,R_1,\dots,R_t,S_t)$ gồm mọi thứ đã quan sát khi chọn $A_t$ (Định nghĩa 09.17, Bổ đề 09.18). Như ghi chú, sau bước $T$ lượt ở một trạng thái hấp thụ có phần thưởng $0$, và mọi hàm giá trị bằng $0$ tại đó.
 
 Với hàm giá trị $\hat v(\cdot,w)$ có $w$ cố định, sai số TD (temporal-difference error) là $\delta_t=R_{t+1}+\gamma\hat v(S_{t+1},w)-\hat v(S_t,w)$, với $\hat v(S_T,w)=0$; khi đó $\delta_t$ trùng sai số TD có mặt nạ $(1-Z_{t+1})$ của ghi chú. Đây là (6.5) và (12.6) của sách.
 
 Hai bài 10.14 và 10.16 dùng dữ liệu do chính sách hành vi $\pi_{\mathrm{old}}$ sinh ra để đánh giá chính sách đích $\pi_\theta$, trên một quá trình quyết định Markov (Markov decision process, MDP) có tập trạng thái và tập hành động hữu hạn. Tỉ số một bước là
 $$\rho_t=\frac{\pi_\theta(A_t\mid S_t)}{\pi_{\mathrm{old}}(A_t\mid S_t)},$$
-như Định nghĩa 10.21, và điều kiện hỗ trợ $\pi_\theta(a\mid s)>0\Rightarrow\pi_{\mathrm{old}}(a\mid s)>0$ luôn được giả thiết. Miền hỗ trợ của $\pi_{\mathrm{old}}(\cdot\mid s)$ viết $\mathcal A^{\mathrm{old}}_s=\{a:\pi_{\mathrm{old}}(a\mid s)>0\}$. Tích các tỉ số từ bước $t$ tới bước $k$ viết $\rho_{t:k}=\prod_{j=t}^{k}\rho_j$. Quy ước $\rho_j=1$ khi $j\ge T$. Sách viết chính sách hành vi là $b$ và chính sách đích là $\pi$; ở đây chữ $b$ dành cho đường cơ sở, như ghi chú, nên hai chính sách là $\pi_{\mathrm{old}}$ và $\pi_\theta$. Sách gọi $\nabla\ln\pi(a\mid s,\boldsymbol\theta)$ là véc-tơ đủ điều kiện (eligibility vector); ghi chú gọi đại lượng này là hàm điểm $\psi_\theta(s,a)$ (Định nghĩa 09.15).
+như Định nghĩa 10.21, và điều kiện hỗ trợ $\pi_\theta(a\mid s)>0\Rightarrow\pi_{\mathrm{old}}(a\mid s)>0$ luôn được giả thiết. Miền hỗ trợ của $\pi_{\mathrm{old}}(\cdot\mid s)$ viết $\mathcal A^{\mathrm{old}}_s=\{a:\pi_{\mathrm{old}}(a\mid s)>0\}$. Tích các tỉ số từ bước $t$ tới bước $k$ viết $\rho_{t:k}=\prod_{j=t}^{k}\rho_j$. Quy ước $\rho_j=1$ khi $j\ge T$. Sách viết chính sách hành vi là $b$ và chính sách đích là $\pi$; ở đây chữ $b$ dành cho đường cơ sở, như ghi chú, nên hai chính sách là $\pi_{\mathrm{old}}$ và $\pi_\theta$. Sách gọi $\nabla\ln\pi(a\mid s,\boldsymbol\theta)$ là véc-tơ đủ điều kiện (eligibility vector); ghi chú gọi đại lượng này là hàm điểm $\psi_\theta(s,a)$ (Định nghĩa 09.14).
 
 Bài tập 10.22 xét phân phối softmax trên hai hành động. *Mức ưu tiên* (action preference) của hành động $a$ tại bước $t$ viết $h_t(a)$, vì chữ $H_t$ đã dành cho lịch sử; sách viết $H_t(a)$. Hàm logistic là $\sigma(z)=1/(1+e^{-z})$, như bảng ký hiệu của ghi chú; chữ $\sigma$ có nghĩa này trong Bài tập 10.22, còn trong Bài tập 10.17, $\sigma(s,\theta)$ là độ lệch chuẩn của chính sách Gaussian. Như ghi chú, $\log$ chỉ logarit tự nhiên.
 
@@ -291,7 +291,7 @@ $$\begin{aligned}&\nabla_{\theta_\sigma}\ln\pi(a\mid s,\theta)\\&\quad=\Bigl(\fr
 $$\begin{aligned}&\ln\pi(a\mid s,\theta)\\&=-\ln\sigma-\tfrac12\ln(2\pi)\\&\quad-\frac{(a-\mu)^2}{2\sigma^2},\end{aligned}$$
 viết gọn $\mu=\mu(s,\theta)$, $\sigma=\sigma(s,\theta)$.
 
-Phần $\theta_\mu$ chỉ đi vào $\mu=\theta_\mu^\top x_\mu(s)$, còn $\sigma$ không phụ thuộc $\theta_\mu$. Đây là tình huống của Mệnh đề 09.18 với $\phi(s)=x_\mu(s)$, nên $\nabla_{\theta_\mu}\ln\pi=\dfrac{a-\mu}{\sigma^2}\,x_\mu(s)$.
+Phần $\theta_\mu$ chỉ đi vào $\mu=\theta_\mu^\top x_\mu(s)$, còn $\sigma$ không phụ thuộc $\theta_\mu$. Đây là tình huống của Mệnh đề 09.15(b) với $x(s)=x_\mu(s)$, nên $\nabla_{\theta_\mu}\ln\pi=\dfrac{a-\mu}{\sigma^2}\,x_\mu(s)$.
 
 Phần $\theta_\sigma$ chỉ đi vào $\sigma=e^{\omega}$ với $\omega=\theta_\sigma^\top x_\sigma(s)$. Bài tập 09.7(a) cho $\partial\ln\pi/\partial\omega=(a-\mu)^2/\sigma^2-1$. Quy tắc hàm hợp với $\nabla_{\theta_\sigma}\omega=x_\sigma(s)$ cho
 $$\begin{aligned}&\nabla_{\theta_\sigma}\ln\pi\\&=\Bigl(\frac{(a-\mu)^2}{\sigma^2}-1\Bigr)x_\sigma(s).\end{aligned}$$
@@ -308,7 +308,7 @@ Vậy $F_s$ có hai khối trên đường chéo,
 $$\begin{aligned}F_{\mu\mu}&=\sigma^{-2}\,x_\mu(s)x_\mu(s)^\top,\\F_{\sigma\sigma}&=2\,x_\sigma(s)x_\sigma(s)^\top,\end{aligned}$$
 và hai khối ngoài đường chéo bằng $0$. Mỗi khối có hạng không quá $1$, nên khi số chiều của $\theta$ lớn hơn $2$, $F_s$ suy biến, như Nhận xét 10.35 mô tả cho softmax. Một bước $\Delta$ chỉ đổi $\theta_\mu$ làm kỳ vọng $\mu$ của phân phối đổi $\Delta\mu=x_\mu(s)^\top\Delta_\mu$ và giữ nguyên $\sigma$. KL giữa hai phân phối chuẩn cùng phương sai $\sigma^2$ là $(\Delta\mu)^2/(2\sigma^2)$, đúng bằng $\tfrac12\Delta^\top F_s\Delta$. Do đó, với cùng một mức đổi kỳ vọng, chính sách có $\sigma$ nhỏ đổi nhiều hơn theo KL.
 
-**Kiểm tra lại.** Hàm điểm có kỳ vọng $0$, như Mệnh đề 09.17: $\mathbb E[\psi_\mu]=\mathbb EZ\,x_\mu/\sigma=0$ và $\mathbb E[\psi_\sigma]=(\mathbb EZ^2-1)\,x_\sigma=0$. Ba lỗi thường gặp: quên số hạng $-\ln\sigma$ của hằng chuẩn hóa, được $\frac{(a-\mu)^2}{\sigma^2}x_\sigma$ thay cho $\bigl(\frac{(a-\mu)^2}{\sigma^2}-1\bigr)x_\sigma$; lấy đạo hàm theo $\sigma$ thay cho $\theta_\sigma$, được thêm thừa số $1/\sigma$; và dùng $\mathbb EZ^4=1$, được khối $\theta_\sigma\theta_\sigma$ bằng $0$.
+**Kiểm tra lại.** Hàm điểm có kỳ vọng $0$, như Mệnh đề 09.16: $\mathbb E[\psi_\mu]=\mathbb EZ\,x_\mu/\sigma=0$ và $\mathbb E[\psi_\sigma]=(\mathbb EZ^2-1)\,x_\sigma=0$. Ba lỗi thường gặp: quên số hạng $-\ln\sigma$ của hằng chuẩn hóa, được $\frac{(a-\mu)^2}{\sigma^2}x_\sigma$ thay cho $\bigl(\frac{(a-\mu)^2}{\sigma^2}-1\bigr)x_\sigma$; lấy đạo hàm theo $\sigma$ thay cho $\theta_\sigma$, được thêm thừa số $1/\sigma$; và dùng $\mathbb EZ^4=1$, được khối $\theta_\sigma\theta_\sigma$ bằng $0$.
 :::
 
 ## Tài liệu tham khảo

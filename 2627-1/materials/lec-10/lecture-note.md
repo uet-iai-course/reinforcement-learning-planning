@@ -25,10 +25,10 @@ Số hiệu `02.k`, …, `09.k` chỉ khối trong ghi chú Bài 02–09. Bài t
 - **Sai số TD và cập nhật bán gradient** (Định nghĩa 05.16, Mệnh đề 05.17, 05.20(c); Định nghĩa 07.14, Thuật toán 07.15). Sai số TD (temporal-difference error) của hàm giá trị $V$ là $\delta_t=R_{t+1}+\gamma V(S_{t+1})-V(S_t)$, với $V=0$ tại trạng thái kết thúc; khi $V=v_\pi$, $\mathbb E_\pi[\delta_t\mid S_t=s]=0$. Nếu $V$ giữ cố định trong cả lượt thì $G_t-V(S_t)=\sum_{k=t}^{T-1}\gamma^{k-t}\delta_k$. Với hàm giá trị tham số hóa $\hat v(s,w)$, cập nhật bán gradient (semi-gradient) $w\leftarrow w+\alpha\,\delta_t\nabla_w\hat v(S_t,w)$ coi mục tiêu $R_{t+1}+\gamma\hat v(S_{t+1},w)$ là hằng.
 - **Tỉ số lấy mẫu quan trọng** (importance sampling ratio; Định nghĩa 06.27). Với chính sách đích $\pi$ và chính sách hành vi thỏa điều kiện hỗ trợ (mọi hành động có xác suất dương dưới $\pi$ cũng có xác suất dương dưới chính sách hành vi), tỉ số một bước là thương của xác suất chọn $A_t$ dưới $\pi$ và dưới chính sách hành vi. Trong chương này, chính sách hành vi luôn là chính sách $\pi_{\mathrm{old}}$ đã sinh dữ liệu, và chữ $b$ dành cho đường cơ sở.
 - **Cờ kết thúc, cờ cắt ngắn, mất mát mini-batch, dừng gradient và bộ tối ưu** (Định nghĩa 08.4, 08.11, 08.18). Cờ kết thúc (termination flag) $Z_{t+1}\in\{0,1\}$ bằng $1$ khi và chỉ khi quá trình quyết định Markov (Markov decision process, MDP) kết thúc tại bước $t+1$. Cờ cắt ngắn (truncation flag) $U_{t+1}\in\{0,1\}$ bằng $1$ khi việc thu thập dừng vì một giới hạn không thuộc MDP; mục tiêu bootstrap chỉ nhân với mặt nạ $(1-Z_{t+1})$. Phép dừng gradient (stop-gradient) $\operatorname{sg}$ giữ giá trị và cho đạo hàm $0$; hạ gradient ngẫu nhiên (stochastic gradient descent, SGD) và Adam cực tiểu hóa trung bình mất mát trên mini-batch.
-- **Chính sách tham số hóa, softmax, hàm mục tiêu** (Định nghĩa 09.10, 09.11, 09.14). Chính sách tham số hóa $\pi_\theta(a\mid s)$ là một phân phối trên $\mathcal A$ với mỗi $s$, khả vi theo $\theta\in\mathbb R^d$. Chính sách softmax với đặc trưng $\phi(s,a)$ là $\pi_\theta(a\mid s)=\exp(\phi(s,a)^\top\theta)/\sum_{a'}\exp(\phi(s,a')^\top\theta)$. Hàm mục tiêu là $J(\theta)=\mathbb E_{\pi_\theta}[G_0]$ với $G_0=\sum_{t=0}^{T-1}\gamma^tR_{t+1}$, kỳ vọng lấy theo $S_0\sim\mu_0$, $A_t\sim\pi_\theta(\cdot\mid S_t)$ và động lực $P$.
-- **Hàm điểm** (Định nghĩa 09.15, Mệnh đề 09.16, 09.17). Hàm điểm (score function) là $\psi_\theta(s,a)=\nabla_\theta\log\pi_\theta(a\mid s)$. Khi miền hỗ trợ của $\pi_\theta(\cdot\mid s)$ không phụ thuộc $\theta$, $\mathbb E_{A\sim\pi_\theta(\cdot\mid s)}[c\,\psi_\theta(s,A)]=0$ với mọi $c$ không phụ thuộc $A$. Với softmax hai hành động, đặc trưng đơn vị và $p=\pi_\theta(1\mid s)$, ta có $\psi_\theta(s,1)=(1-p)(1;\,-1)$ và $\psi_\theta(s,2)=-p\,(1;\,-1)$.
-- **Quỹ đạo, lịch sử, phần thưởng quá khứ** (Định nghĩa 09.20, Bổ đề 09.21, 09.22). Lịch sử $H_t=(S_0,A_0,R_1,\dots,R_t,S_t)$ gồm mọi thứ đã quan sát khi chọn $A_t$. Với quy ước $\psi_t=\psi_\theta(S_t,A_t)$ khi $t<T$ và $\psi_t=0$ khi $t\ge T$, ta có $\mathbb E[\psi_t\mid H_t]=0$, nên phần thưởng quá khứ $\sum_{k<t}\gamma^kR_{k+1}$ nhân $\psi_t$ có kỳ vọng $0$. Hai tính chất của kỳ vọng có điều kiện được dùng: tính chất tháp (tower property) $\mathbb E\bigl[\mathbb E[X\mid Y]\bigr]=\mathbb E[X]$, và $\mathbb E[WX\mid Y]=W\,\mathbb E[X\mid Y]$ khi $W$ là hàm của $Y$.
-- **Định lý gradient chính sách** (Định lý 09.23, Hệ quả 09.24). Bốn giả thiết của định lý là:
+- **Chính sách tham số hóa, softmax, hàm mục tiêu** (Định nghĩa 09.11, 09.12, 09.13). Chính sách tham số hóa $\pi_\theta(a\mid s)$ là một phân phối trên $\mathcal A$ với mỗi $s$, khả vi theo $\theta\in\mathbb R^d$. Chính sách softmax với đặc trưng $\phi(s,a)$ là $\pi_\theta(a\mid s)=\exp(\phi(s,a)^\top\theta)/\sum_{a'}\exp(\phi(s,a')^\top\theta)$. Hàm mục tiêu là $J(\theta)=\mathbb E_{\pi_\theta}[G_0]$ với $G_0=\sum_{t=0}^{T-1}\gamma^tR_{t+1}$, kỳ vọng lấy theo $S_0\sim\mu_0$, $A_t\sim\pi_\theta(\cdot\mid S_t)$ và động lực $P$.
+- **Hàm điểm** (Định nghĩa 09.14, Mệnh đề 09.15, 09.16). Hàm điểm (score function) là $\psi_\theta(s,a)=\nabla_\theta\log\pi_\theta(a\mid s)$. Khi miền hỗ trợ của $\pi_\theta(\cdot\mid s)$ không phụ thuộc $\theta$, $\mathbb E_{A\sim\pi_\theta(\cdot\mid s)}[c\,\psi_\theta(s,A)]=0$ với mọi $c$ không phụ thuộc $A$. Với softmax hai hành động, đặc trưng đơn vị và $p=\pi_\theta(1\mid s)$, ta có $\psi_\theta(s,1)=(1-p)(1;\,-1)$ và $\psi_\theta(s,2)=-p\,(1;\,-1)$.
+- **Quỹ đạo, lịch sử, phần thưởng quá khứ** (Định nghĩa 09.17, Bổ đề 09.18, 09.19). Lịch sử $H_t=(S_0,A_0,R_1,\dots,R_t,S_t)$ gồm mọi thứ đã quan sát khi chọn $A_t$. Với quy ước $\psi_t=\psi_\theta(S_t,A_t)$ khi $t<T$ và $\psi_t=0$ khi $t\ge T$, ta có $\mathbb E[\psi_t\mid H_t]=0$, nên phần thưởng quá khứ $\sum_{k<t}\gamma^kR_{k+1}$ nhân $\psi_t$ có kỳ vọng $0$. Hai tính chất của kỳ vọng có điều kiện được dùng: tính chất tháp (tower property) $\mathbb E\bigl[\mathbb E[X\mid Y]\bigr]=\mathbb E[X]$, và $\mathbb E[WX\mid Y]=W\,\mathbb E[X\mid Y]$ khi $W$ là hàm của $Y$.
+- **Định lý gradient chính sách** (Định lý 09.20, Hệ quả 09.21). Bốn giả thiết của định lý là:
   - (G1) phân phối đầu $\mu_0$ và động lực $P$ không phụ thuộc $\theta$, trạng thái có tính Markov;
   - (G2) với mọi $s$, $\pi_\theta(\cdot\mid s)$ khả vi theo $\theta$ và có miền hỗ trợ không đổi theo $\theta$;
   - (G3) $\lvert R_{t+1}\rvert\le R_{\max}$ và độ dài lượt $T\le T_{\max}$ hầu chắc chắn;
@@ -36,8 +36,8 @@ Số hiệu `02.k`, …, `09.k` chỉ khối trong ghi chú Bài 02–09. Bài t
 
   Dưới (G1)–(G4), gradient của hàm mục tiêu có hai dạng
   $$\begin{aligned}&\nabla_\theta J(\theta)\\&\quad=\mathbb E_{\pi_\theta}\Bigl[\sum_{t=0}^{T-1}\gamma^tG_t\,\psi_t\Bigr]\\&\quad=\frac1{1-\gamma}\,\mathbb E_{\substack{S\sim\nu^\pi\\A\sim\pi_\theta(\cdot\mid S)}}\bigl[q_\pi(S,A)\\&\qquad\times\psi_\theta(S,A)\bigr],\end{aligned}$$
-  với $\pi=\pi_\theta$ và phân bố chiếm dụng chiết khấu (discounted occupancy distribution) $\nu^\pi(s)=(1-\gamma)\sum_{t\ge0}\gamma^t\Pr_\pi(S_t=s)$. Dạng thứ hai (Hệ quả 09.24) cần thêm MDP hữu hạn ($\mathcal S$ và $\mathcal A$ hữu hạn), chính sách Markov dừng và một trạng thái hấp thụ (absorbing state) sau khi lượt kết thúc, nơi $q_\pi=0$.
-- **REINFORCE** (Thuật toán 09.25, Hệ quả 09.26, Nhận xét 09.27; Ví dụ 09.20, 09.21). REINFORCE thu một lượt bằng $\pi_{\theta_{\mathrm{old}}}$, tính $\widehat g=\sum_t\gamma^tG_t\psi_t$ tại $\theta_{\mathrm{old}}$ rồi cập nhật $\theta\leftarrow\theta_{\mathrm{old}}+\alpha\widehat g$. Dưới (G1)–(G4), $\mathbb E[\widehat g\mid\theta_{\mathrm{old}}]=\nabla_\theta J(\theta_{\mathrm{old}})$. Bỏ trọng số $\gamma^t$ làm kỳ vọng của ước lượng khác $\nabla J$ khi $\gamma<1$.
+  với $\pi=\pi_\theta$ và phân bố chiếm dụng chiết khấu (discounted occupancy distribution) $\nu^\pi(s)=(1-\gamma)\sum_{t\ge0}\gamma^t\Pr_\pi(S_t=s)$. Dạng thứ hai (Hệ quả 09.21) cần thêm MDP hữu hạn ($\mathcal S$ và $\mathcal A$ hữu hạn), chính sách Markov dừng và một trạng thái hấp thụ (absorbing state) sau khi lượt kết thúc, nơi $q_\pi=0$.
+- **REINFORCE** (Thuật toán 09.22, Hệ quả 09.23; Ví dụ 09.13, 09.14). REINFORCE thu một lượt bằng $\pi_{\theta_{\mathrm{old}}}$, tính $\widehat g=\sum_t\gamma^tG_t\psi_t$ tại $\theta_{\mathrm{old}}$ rồi cập nhật $\theta\leftarrow\theta_{\mathrm{old}}+\alpha\widehat g$. Dưới (G1)–(G4), $\mathbb E[\widehat g\mid\theta_{\mathrm{old}}]=\nabla_\theta J(\theta_{\mathrm{old}})$. Bỏ trọng số $\gamma^t$ làm kỳ vọng của ước lượng khác $\nabla J$ khi $\gamma<1$.
 
 ## Bảng ký hiệu
 
@@ -86,7 +86,7 @@ Quy ước đọc bảng gồm các điểm sau.
   - $\Delta J$, $\Delta\mathcal L$, $\Delta p$, $\Delta_P$, $\Delta_\pi$ là các hiệu, khác bước $\Delta$;
   - $V$, $V'$, $C_k$ là ký hiệu cục bộ của Thuật toán 10.16 và Hệ quả 10.30, còn $V(\theta)$, $C$, $n$ trong Nhận xét 10.51 theo ký hiệu của bài báo được dẫn.
 - Kỳ vọng $\mathbb E_{S\sim\nu^\pi}$ có trọng số chiết khấu $(1-\gamma)\gamma^t$ theo thời điểm thăm. Ký hiệu $\widehat{\mathbb E}_{\mathcal D}$ chỉ trung bình đều trên các mẫu của một bộ đệm $\mathcal D$, một đại lượng tính từ mẫu hữu hạn.
-- Bài 09 viết phân phối đầu là $\rho_0$; ở đây viết $\mu_0$ vì chữ $\rho$ dành cho tỉ số chính sách. Sutton và Barto (2018, Chương 13) viết chính sách là $\pi(a\mid s,\boldsymbol\theta)$ và hai bước học là $\alpha^{\boldsymbol\theta}$, $\alpha^{\mathbf w}$; ở đây viết $\pi_\theta(a\mid s)$, $\alpha_\theta$, $\alpha_w$, còn $\hat v(s,w)$ giữ nguyên.
+- Phân phối đầu viết là $\mu_0$, như Bài 09; chữ $\rho$ dành cho tỉ số chính sách. Sutton và Barto (2018, Chương 13) viết chính sách là $\pi(a\mid s,\boldsymbol\theta)$ và hai bước học là $\alpha^{\boldsymbol\theta}$, $\alpha^{\mathbf w}$; ở đây viết $\pi_\theta(a\mid s)$, $\alpha_\theta$, $\alpha_w$, còn $\hat v(s,w)$ giữ nguyên.
 - Ký hiệu của các bài báo: $\rho_\pi$ của Schulman và cộng sự (2015) là $\eta$, bán kính $\delta$ là $\kappa$; tỉ số $r_t(\theta)$ của Schulman và cộng sự (2017) là $\rho_t(\theta)$, độ dài đoạn $T$ là $h$; phần thưởng $r_t$ là $R_{t+1}$.
 - Ứng với giáo trình *Học máy thống kê*: $v_\pi$, $q_\pi$ là $V^\pi$, $Q^\pi$.
 
@@ -97,14 +97,14 @@ Quy ước đọc bảng gồm các điểm sau.
 <!-- note-topic-id: lec-10-topic-02 -->
 ### 1.1 Kết quả kế thừa và bài toán trung tâm
 
-Bài 09 kết thúc với thuật toán REINFORCE (Thuật toán 09.25). Thuật toán thu một lượt bằng chính sách $\pi_{\theta_{\mathrm{old}}}$, tính lợi tức $G_t$ của từng bước, rồi cập nhật tham số theo ước lượng
+Bài 09 kết thúc với thuật toán REINFORCE (Thuật toán 09.22). Thuật toán thu một lượt bằng chính sách $\pi_{\theta_{\mathrm{old}}}$, tính lợi tức $G_t$ của từng bước, rồi cập nhật tham số theo ước lượng
 $$\widehat g=\sum_{t=0}^{T-1}\gamma^tG_t\,\psi_{\theta_{\mathrm{old}}}(S_t,A_t).$$
-Mỗi hàm điểm được nhân với lợi tức đến sau nó và với trọng số chiết khấu $\gamma^t$. Dưới các giả thiết (G1)–(G4) của Định lý 09.23, Hệ quả 09.26 cho $\mathbb E[\widehat g\mid\theta_{\mathrm{old}}]=\nabla_\theta J(\theta_{\mathrm{old}})$, nghĩa là mỗi lượt cho một mẫu không chệch của gradient; Ví dụ 09.21 cho thấy bỏ trọng số $\gamma^t$ làm mất tính chất này khi $\gamma<1$. Tính không chệch là một khẳng định về kỳ vọng theo phân phối của lượt. Hai ví dụ sau đo điều xảy ra trên từng lượt.
+Mỗi hàm điểm được nhân với lợi tức đến sau nó và với trọng số chiết khấu $\gamma^t$. Dưới các giả thiết (G1)–(G4) của Định lý 09.20, Hệ quả 09.23 cho $\mathbb E[\widehat g\mid\theta_{\mathrm{old}}]=\nabla_\theta J(\theta_{\mathrm{old}})$, nghĩa là mỗi lượt cho một mẫu không chệch của gradient; Ví dụ 09.14 cho thấy bỏ trọng số $\gamma^t$ làm mất tính chất này khi $\gamma<1$. Tính không chệch là một khẳng định về kỳ vọng theo phân phối của lượt. Hai ví dụ sau đo điều xảy ra trên từng lượt.
 
 ![Thẻ dữ kiện bài toán một bước, chính sách softmax, hai hành động: bảng hai cột cho a bằng 1 và a bằng 2, đặc trưng phi của s, a bằng (1; 0) và (0; 1); xác suất pi theta bằng 2/3 và 1/3; phần thưởng r bằng 3 và 0. Dòng dưới: theta bằng (log 2; 0), lượt dừng sau A 0.](img/lec-09/one-step-card.svg)
 
 ::: example Ví dụ 10.1 (Phương sai của REINFORCE trên bài toán một bước)
-**Dữ kiện.** Một trạng thái $s$, hai hành động, lượt dừng sau hành động đầu tiên. Chính sách softmax với đặc trưng $\phi(s,1)=(1;\,0)$, $\phi(s,2)=(0;\,1)$ và $\theta=(\log2;\,0)$, nên $\pi_\theta(\cdot\mid s)=(\tfrac23;\,\tfrac13)$. Phần thưởng $r(1)=3$, $r(2)=0$. Hàm điểm $\psi_\theta(s,1)=(\tfrac13;\,-\tfrac13)$, $\psi_\theta(s,2)=(-\tfrac23;\,\tfrac23)$ (Mệnh đề 09.16). Vì $T=1$, ước lượng REINFORCE là $\widehat g=G_0\,\psi_\theta(s,A_0)$ với $G_0=r(A_0)$.
+**Dữ kiện.** Một trạng thái $s$, hai hành động, lượt dừng sau hành động đầu tiên. Chính sách softmax với đặc trưng $\phi(s,1)=(1;\,0)$, $\phi(s,2)=(0;\,1)$ và $\theta=(\log2;\,0)$, nên $\pi_\theta(\cdot\mid s)=(\tfrac23;\,\tfrac13)$. Phần thưởng $r(1)=3$, $r(2)=0$. Hàm điểm $\psi_\theta(s,1)=(\tfrac13;\,-\tfrac13)$, $\psi_\theta(s,2)=(-\tfrac23;\,\tfrac23)$ (Mệnh đề 09.15(a)). Vì $T=1$, ước lượng REINFORCE là $\widehat g=G_0\,\psi_\theta(s,A_0)$ với $G_0=r(A_0)$.
 
 **Phân phối của $\widehat g$.** Với xác suất $\tfrac23$, $A_0=1$ và $\widehat g=3\,(\tfrac13;\,-\tfrac13)=(1;\,-1)$. Với xác suất $\tfrac13$, $A_0=2$ và $\widehat g=(0;\,0)$. Kỳ vọng là $\tfrac23(1;\,-1)=(\tfrac23;\,-\tfrac23)$, bằng gradient đúng $\nabla_\theta J$.
 
@@ -178,7 +178,7 @@ Trên hình, lượt (c) của Ví dụ 10.2 đi $s_1\to s_2\to s_1\to s_2\to s_
 
 Trên Breakout, notebook thực hành thứ hai của Bài 09 cho thấy REINFORCE chỉ học được một hành vi gần hằng sau $10^6$ bước, khi nhiều lượt có $\widehat g=0$ (Tình huống 10.3).
 
-Giới hạn thứ hai nằm ở cách dùng dữ liệu. Hệ quả 09.26 cần lượt do chính $\pi_{\theta_{\mathrm{old}}}$ sinh ra, nên sau một bước cập nhật, lượt vừa dùng thuộc về chính sách cũ và không còn cho mẫu không chệch của gradient tại tham số mới. REINFORCE vì vậy dùng mỗi lượt cho đúng một bước. Muốn mỗi lượt đem lại nhiều tiến bộ hơn, chúng ta cần bước lớn hơn; nhưng bước lớn đổi chính sách, chính sách mới thăm các trạng thái theo một phân bố khác, và kết quả có thể tệ đi (bài giảng gốc, tr. 4, 14). Trên hành lang của Ví dụ 10.2, ta tính một bước theo đúng gradient $(2;\,-2)$ từ $\theta=(0;\,0)$ với hai bước học:
+Giới hạn thứ hai nằm ở cách dùng dữ liệu. Hệ quả 09.23 cần lượt do chính $\pi_{\theta_{\mathrm{old}}}$ sinh ra, nên sau một bước cập nhật, lượt vừa dùng thuộc về chính sách cũ và không còn cho mẫu không chệch của gradient tại tham số mới. REINFORCE vì vậy dùng mỗi lượt cho đúng một bước. Muốn mỗi lượt đem lại nhiều tiến bộ hơn, chúng ta cần bước lớn hơn; nhưng bước lớn đổi chính sách, chính sách mới thăm các trạng thái theo một phân bố khác, và kết quả có thể tệ đi (bài giảng gốc, tr. 4, 14). Trên hành lang của Ví dụ 10.2, ta tính một bước theo đúng gradient $(2;\,-2)$ từ $\theta=(0;\,0)$ với hai bước học:
 
 - $\alpha=0{,}05$ cho $\theta=(0{,}1;\,-0{,}1)$, $p=\sigma(0{,}2)\approx0{,}55$, chưa tới $p^*\approx0{,}59$, và $J\approx-11{,}72$, tức $J$ tăng;
 - $\alpha=0{,}5$ cho $\theta=(1;\,-1)$, $p=\sigma(2)\approx0{,}88$, vượt qua $p^*\approx0{,}59$, và $J\approx-21{,}3$, tức $J$ giảm khoảng $9{,}3$.
@@ -217,7 +217,7 @@ $$
 &\quad=(\tfrac23;\,-\tfrac23)-b\,(0;\,0).
 \end{aligned}
 $$
-Đẳng thức cuối dùng $\tfrac23\cdot\tfrac13+\tfrac13\cdot(-\tfrac23)=0$, tức kỳ vọng của hàm điểm bằng $0$ (Mệnh đề 09.17).
+Đẳng thức cuối dùng $\tfrac23\cdot\tfrac13+\tfrac13\cdot(-\tfrac23)=0$, tức kỳ vọng của hàm điểm bằng $0$ (Mệnh đề 09.16).
 
 **Ba đường cơ sở.**
 
@@ -253,12 +253,12 @@ $$\widehat g_b=\sum_{t=0}^{T-1}\gamma^t\bigl(G_t-b(S_t)\bigr)\psi_t .$$
 Một *đường cơ sở ngẫu nhiên* là một dãy biến ngẫu nhiên thực bị chặn $B_0,B_1,\dots$ sao cho, với mỗi $t<T$, khi biết $(H_t,B_t)$ hành động $A_t$ vẫn có phân phối $\pi_\theta(\cdot\mid S_t)$. Ước lượng tương ứng là $\widehat g_B=\sum_{t=0}^{T-1}\gamma^t(G_t-B_t)\psi_t$.
 :::
 
-Hệ số của $\psi_t$ trong $\widehat g_b$ là chênh lệch giữa lợi tức thực nhận và mức so sánh của trạng thái $S_t$. Với $b\equiv0$, $\widehat g_b$ là ước lượng REINFORCE của Thuật toán 09.25. Ví dụ về đường cơ sở ngẫu nhiên: $\hat v(S_t,w)$ với $w$ giữ cố định trong lượt, hoặc trung bình $G_0$ của các lượt khác, độc lập với lượt đang xét. Lợi tức $G_t$ của chính lượt không là đường cơ sở, vì nó phụ thuộc $A_t$.
+Hệ số của $\psi_t$ trong $\widehat g_b$ là chênh lệch giữa lợi tức thực nhận và mức so sánh của trạng thái $S_t$. Với $b\equiv0$, $\widehat g_b$ là ước lượng REINFORCE của Thuật toán 09.22. Ví dụ về đường cơ sở ngẫu nhiên: $\hat v(S_t,w)$ với $w$ giữ cố định trong lượt, hoặc trung bình $G_0$ của các lượt khác, độc lập với lượt đang xét. Lợi tức $G_t$ của chính lượt không là đường cơ sở, vì nó phụ thuộc $A_t$.
 
-Mệnh đề sau cho thấy phép trừ không đổi kỳ vọng, với cùng lập luận đã dùng cho phần thưởng quá khứ trong Bổ đề 09.22.
+Mệnh đề sau cho thấy phép trừ không đổi kỳ vọng, với cùng lập luận đã dùng cho phần thưởng quá khứ trong Bổ đề 09.19.
 
 ::: proposition Mệnh đề 10.2 (Đường cơ sở không làm chệch)
-**Giả thiết.** (G1)–(G4) của Định lý 09.23; $b:\mathcal S\to\mathbb R$ thỏa $\lvert b(s)\rvert\le\bar b$ với mọi $s$.
+**Giả thiết.** (G1)–(G4) của Định lý 09.20; $b:\mathcal S\to\mathbb R$ thỏa $\lvert b(s)\rvert\le\bar b$ với mọi $s$.
 
 **Kết luận.**
 $$\begin{aligned}&\mathbb E_{\pi_\theta}\Bigl[\sum_{t=0}^{T-1}\gamma^t\,b(S_t)\,\psi_t\Bigr]=0,\\&\text{do đó}\quad\mathbb E_{\pi_\theta}[\widehat g_b]=\nabla_\theta J(\theta).\end{aligned}$$
@@ -269,7 +269,7 @@ $$\begin{aligned}&\mathbb E_{\pi_\theta}\Bigl[\sum_{t=0}^{T-1}\gamma^t\,b(S_t)\,
 :::
 
 ::: proof
-**Bước 1 (tách ước lượng).** Theo Định nghĩa 10.1, $\widehat g_b=\widehat g-\sum_{t=0}^{T-1}\gamma^tb(S_t)\psi_t$, trong đó $\widehat g$ là ước lượng REINFORCE. Hệ quả 09.26, hệ quả của Định lý 09.23, cho $\mathbb E[\widehat g]=\nabla_\theta J(\theta)$, nên chỉ cần chứng minh tổng thứ hai có kỳ vọng $0$. Với quy ước $\psi_t=0$ khi $t\ge T$ và giả thiết $T\le T_{\max}$ của (G3), tổng theo $t$ từ $0$ đến $T-1$ bằng tổng theo $t$ từ $0$ đến $T_{\max}-1$, một tổng có số số hạng cố định.
+**Bước 1 (tách ước lượng).** Theo Định nghĩa 10.1, $\widehat g_b=\widehat g-\sum_{t=0}^{T-1}\gamma^tb(S_t)\psi_t$, trong đó $\widehat g$ là ước lượng REINFORCE. Hệ quả 09.23, hệ quả của Định lý 09.20, cho $\mathbb E[\widehat g]=\nabla_\theta J(\theta)$, nên chỉ cần chứng minh tổng thứ hai có kỳ vọng $0$. Với quy ước $\psi_t=0$ khi $t\ge T$ và giả thiết $T\le T_{\max}$ của (G3), tổng theo $t$ từ $0$ đến $T-1$ bằng tổng theo $t$ từ $0$ đến $T_{\max}-1$, một tổng có số số hạng cố định.
 
 **Bước 2 (kỳ vọng có điều kiện của một số hạng).** Cố định $t<T_{\max}$. Trên sự kiện $\{t\ge T\}$, xác định bởi $H_t$, số hạng bằng $0$. Trên $\{t<T\}$, khi biết $H_t$, trạng thái $S_t$ đã xác định và $A_t\sim\pi_\theta(\cdot\mid S_t)$, vì chính sách Markov và trạng thái Markov theo (G1). Do đó
 $$
@@ -280,7 +280,7 @@ $$
 &=0.
 \end{aligned}
 $$
-Đẳng thức thứ nhất dùng việc $b(S_t)$ là hàm của $H_t$; đẳng thức thứ hai dùng $A_t\sim\pi_\theta(\cdot\mid S_t)$; đẳng thức thứ ba là Mệnh đề 09.17, cần (G2).
+Đẳng thức thứ nhất dùng việc $b(S_t)$ là hàm của $H_t$; đẳng thức thứ hai dùng $A_t\sim\pi_\theta(\cdot\mid S_t)$; đẳng thức thứ ba là Mệnh đề 09.16, cần (G2).
 
 **Bước 3 (lấy kỳ vọng và cộng theo $t$).** Theo (G4), $\psi_t$ khả tích (bị chặn với softmax, có mọi mô men với Gaussian), nên $\lvert b(S_t)\psi_t\rvert\le\bar b\lVert\psi_t\rVert$ khả tích. Tính chất tháp cho $\mathbb E[\gamma^tb(S_t)\psi_t]=\gamma^t\,\mathbb E\bigl[\mathbb E[b(S_t)\psi_t\mid H_t]\bigr]=0$. Cộng $T_{\max}$ số hạng được kỳ vọng của tổng bằng $0$, và cùng Bước 1 được $\mathbb E[\widehat g_b]=\nabla_\theta J(\theta)$.
 
@@ -311,7 +311,7 @@ trong đó số hạng thiếu ở phương trình thứ ba là đích, có giá
 **Kiểm tra lại.** $v_\pi(s_1)=-12=J(\tfrac12)$, đúng với $J(p)=-2(2-p)/\bigl(p(1-p)\bigr)$ của Ví dụ 10.2. Thay $v_\pi$ vào phương trình thứ hai: $-1+\tfrac12(-12)+\tfrac12(-6)=-10$.
 :::
 
-Hành lang có $\gamma=1$ và độ dài lượt không bị chặn, nên không thỏa (G3). Tuy vậy, từ mọi ô, lượt về đích trong ba bước kế tiếp với xác suất ít nhất $(\tfrac12)^3$, nên $\Pr(T>3k)\le(\tfrac78)^k$ và $T$ có mọi mô men hữu hạn. Ngoài ra $\mathbb E[T]=-J(\tfrac12)=12$ (Ví dụ 10.2). Do đó Hệ quả 09.26 vẫn cho $\mathbb E[\widehat g]=(2;\,-2)$. Với $\lvert b\rvert\le\bar b=12$ và $\lVert\psi\rVert\le c_\psi=\tfrac{\sqrt2}2$, ta có $\sum_{t<T}\lvert b(S_t)\rvert\,\lVert\psi_t\rVert\le\bar b\,c_\psi\,T$; *định lý hội tụ trội* (dominated convergence theorem) cho phép đổi kỳ vọng với tổng theo $t$, và Bước 2 của chứng minh Mệnh đề 10.2 cho mỗi số hạng đường cơ sở kỳ vọng $0$. Do đó $\mathbb E[\widehat g_b]=\mathbb E[\widehat g]=(2;\,-2)$.
+Hành lang có $\gamma=1$ và độ dài lượt không bị chặn, nên không thỏa (G3). Tuy vậy, từ mọi ô, lượt về đích trong ba bước kế tiếp với xác suất ít nhất $(\tfrac12)^3$, nên $\Pr(T>3k)\le(\tfrac78)^k$ và $T$ có mọi mô men hữu hạn. Ngoài ra $\mathbb E[T]=-J(\tfrac12)=12$ (Ví dụ 10.2). Do đó Hệ quả 09.23 vẫn cho $\mathbb E[\widehat g]=(2;\,-2)$. Với $\lvert b\rvert\le\bar b=12$ và $\lVert\psi\rVert\le c_\psi=\tfrac{\sqrt2}2$, ta có $\sum_{t<T}\lvert b(S_t)\rvert\,\lVert\psi_t\rVert\le\bar b\,c_\psi\,T$; *định lý hội tụ trội* (dominated convergence theorem) cho phép đổi kỳ vọng với tổng theo $t$, và Bước 2 của chứng minh Mệnh đề 10.2 cho mỗi số hạng đường cơ sở kỳ vọng $0$. Do đó $\mathbb E[\widehat g_b]=\mathbb E[\widehat g]=(2;\,-2)$.
 
 **Trong thực hành.** Đường cơ sở là đầu ra của một mạng $\hat v(s,w)$ học song song với chính sách. Để áp dụng Mệnh đề 10.2, ta giữ $w$ cố định khi tính các hệ số $G_t-\hat v(S_t,w)$ của một lượt và dừng gradient (Định nghĩa 08.4) qua các hệ số đó khi lấy gradient theo $\theta$, để bước cập nhật chính sách không đi vào $w$. Giả thiết dữ liệu theo chính sách vẫn giữ nguyên như ở REINFORCE: lượt phải do chính $\pi_\theta$ sinh ra.
 
@@ -336,7 +336,7 @@ $$\begin{aligned}b^*&=\frac{\mathbb E\bigl[R\,\lVert\psi\rVert^2\bigr]}{\mathbb 
 :::
 
 ::: proof
-**Bước 1 (kỳ vọng không phụ thuộc $b$).** $\mathbb E[X_b]=\mathbb E[R\psi]-b\,\mathbb E[\psi]=\mathbb E[R\psi]$, vì $\mathbb E[\psi]=0$ theo Mệnh đề 09.17. Đặt $g=\mathbb E[R\psi]$; véc-tơ này không phụ thuộc $b$.
+**Bước 1 (kỳ vọng không phụ thuộc $b$).** $\mathbb E[X_b]=\mathbb E[R\psi]-b\,\mathbb E[\psi]=\mathbb E[R\psi]$, vì $\mathbb E[\psi]=0$ theo Mệnh đề 09.16. Đặt $g=\mathbb E[R\psi]$; véc-tơ này không phụ thuộc $b$.
 
 **Bước 2 (khai triển theo $b$).** Khai triển $\lVert X_b-g\rVert^2=\lVert X_b\rVert^2-2g^\top X_b+\lVert g\rVert^2$ và lấy kỳ vọng được $\operatorname{Var}(X_b)=\mathbb E\lVert X_b\rVert^2-\lVert g\rVert^2$. Các kỳ vọng đều hữu hạn vì $R$ bị chặn và $\psi$ chỉ nhận hữu hạn giá trị. Do đó
 $$
@@ -380,13 +380,13 @@ với quy ước $A_\pi=0$ tại trạng thái hấp thụ sau khi lượt kết
 
 $A_\pi(s,a)>0$ nghĩa là thực hiện $a$ tại $s$ rồi theo $\pi$ cho lợi tức kỳ vọng lớn hơn theo $\pi$ ngay từ $s$. Vì $v_\pi(s)$ không phụ thuộc $a$, $A_\pi(s,\cdot)$ và $q_\pi(s,\cdot)$ xếp các hành động theo cùng thứ tự, và điều kiện $q_\pi(s,\pi'(s))\ge v_\pi(s)$ của Định lý 04.14 chính là $A_\pi(s,\pi'(s))\ge0$. $A_\pi$ là đại lượng đúng của $\pi$; các đại lượng như $G_t-\hat v(S_t,w)$ là ước lượng của nó.
 
-Mệnh đề sau viết lại Hệ quả 09.24 với $A_\pi$ ở vị trí của $q_\pi$. Dạng quỹ đạo của kết luận (b) là hệ quả của Mệnh đề 10.2 với đường cơ sở $b=v_\pi$: phép trừ $v_\pi(S_t)$ không đổi kỳ vọng của ước lượng, và hệ số còn lại, $G_t-v_\pi(S_t)$, có kỳ vọng có điều kiện bằng lợi thế. Kết luận (a) dùng Mệnh đề 03.4.
+Mệnh đề sau viết lại Hệ quả 09.21 với $A_\pi$ ở vị trí của $q_\pi$. Dạng quỹ đạo của kết luận (b) là hệ quả của Mệnh đề 10.2 với đường cơ sở $b=v_\pi$: phép trừ $v_\pi(S_t)$ không đổi kỳ vọng của ước lượng, và hệ số còn lại, $G_t-v_\pi(S_t)$, có kỳ vọng có điều kiện bằng lợi thế. Kết luận (a) dùng Mệnh đề 03.4.
 
 ::: proposition Mệnh đề 10.5 (Tính chất của lợi thế, gradient dạng lợi thế)
 **Giả thiết.**
 
 - Cho (a): MDP hữu hạn, phần thưởng bị chặn, $0\le\gamma<1$, chính sách Markov dừng $\pi$, như Mệnh đề 03.4.
-- Cho (b): (G1)–(G4), MDP hữu hạn, chính sách Markov dừng $\pi=\pi_\theta$ và trạng thái hấp thụ sau khi lượt kết thúc, như Hệ quả 09.24.
+- Cho (b): (G1)–(G4), MDP hữu hạn, chính sách Markov dừng $\pi=\pi_\theta$ và trạng thái hấp thụ sau khi lượt kết thúc, như Hệ quả 09.21.
 
 **Kết luận.**
 
@@ -411,7 +411,7 @@ $$\begin{aligned}&\mathbb E\bigl[(G_t-v_\pi(S_t))\psi_t\bigr]\\&=\mathbb E\bigl[
 **Bước 4 (tính Markov).** Với chính sách Markov dừng, Bổ đề 03.2(d) cho $\mathbb E[G_t\mid H_t,A_t]=q_\pi(S_t,A_t)$ trên $\{t<T\}$; trên $\{t\ge T\}$, $\psi_t=0$. Thế vào Bước 3, dùng $q_\pi-v_\pi=A_\pi$ (Định nghĩa 10.4) rồi cộng theo $t$ như ở Bước 2:
 $$\begin{aligned}&\nabla_\theta J(\theta)\\&=\sum_{t=0}^{T_{\max}-1}\gamma^t\,\mathbb E\bigl[A_\pi(S_t,A_t)\psi_t\bigr]\\&=\mathbb E\Bigl[\sum_{t=0}^{T-1}\gamma^tA_\pi(S_t,A_t)\psi_t\Bigr].\end{aligned}$$
 
-**Bước 5 (dạng chiếm dụng).** Theo Hệ quả 09.24, $\nabla_\theta J=\frac1{1-\gamma}\mathbb E_{S\sim\nu^\pi,A\sim\pi_\theta}[q_\pi(S,A)\psi_\theta(S,A)]$. Với mỗi $s$, Mệnh đề 09.17 với $c=v_\pi(s)$ cho $\sum_a\pi_\theta(a\mid s)v_\pi(s)\psi_\theta(s,a)=0$; trừ đại lượng này trong kỳ vọng theo $A$ được dạng thứ hai của (b). $\square$
+**Bước 5 (dạng chiếm dụng).** Theo Hệ quả 09.21, $\nabla_\theta J=\frac1{1-\gamma}\mathbb E_{S\sim\nu^\pi,A\sim\pi_\theta}[q_\pi(S,A)\psi_\theta(S,A)]$. Với mỗi $s$, Mệnh đề 09.16 với $c=v_\pi(s)$ cho $\sum_a\pi_\theta(a\mid s)v_\pi(s)\psi_\theta(s,a)=0$; trừ đại lượng này trong kỳ vọng theo $A$ được dạng thứ hai của (b). $\square$
 :::
 
 Mệnh đề 10.5(b) nói rằng hướng tăng của $J$ là kỳ vọng của tổng các hàm điểm, mỗi hàm điểm nhân với lợi thế của hành động đã chọn; phép thay $q_\pi$ bằng $A_\pi$ không đổi kết quả vì phần bị trừ, $v_\pi(s)$, là hằng theo hành động.
@@ -458,7 +458,7 @@ Thay $v_\pi$ chưa biết bằng một hàm giá trị học được, ta có th
 **Chi phí mỗi bước.** Một lần tính $\hat v$ và gradient của nó theo $w$, một hàm điểm; bộ nhớ $O(T)$ để lưu lượt.
 :::
 
-Bước 3 hồi quy $\hat v$ về lợi tức Monte Carlo, không có trọng số $\gamma^t$; bước 4 có $\gamma^t$ như Thuật toán 09.25. Thuật toán giữ $w_{\mathrm{old}}$ cố định trong cả lượt, nên đường cơ sở là một hàm cố định của trạng thái như Mệnh đề 10.2 yêu cầu.
+Bước 3 hồi quy $\hat v$ về lợi tức Monte Carlo, không có trọng số $\gamma^t$; bước 4 có $\gamma^t$ như Thuật toán 09.22. Thuật toán giữ $w_{\mathrm{old}}$ cố định trong cả lượt, nên đường cơ sở là một hàm cố định của trạng thái như Mệnh đề 10.2 yêu cầu.
 
 **Trong thực hành.** Bước 3 là một bước hạ gradient của mất mát bình phương $\tfrac12\sum_t\bigl(G_t-\hat v(S_t,w)\bigr)^2$ tại $w_{\mathrm{old}}$, với $\hat v$ là một mạng hoặc một bộ xấp xỉ tuyến tính. Với $\hat v$ tùy ý, Mệnh đề 10.2 bảo đảm Thuật toán 10.6 không chệch cho gradient, nhưng hệ số $G_t-\hat v(S_t,w)$ bị chệch như một ước lượng của lợi thế: theo Bổ đề 03.2(d),
 $$\begin{aligned}&\mathbb E\bigl[G_t-\hat v(S_t,w)\mid H_t,A_t\bigr]\\&\quad=A_\pi(S_t,A_t)+v_\pi(S_t)-\hat v(S_t,w).\end{aligned}$$
@@ -475,7 +475,7 @@ Thuật toán 10.6 chỉ cập nhật khi lượt đã kết thúc, vì $G_t$ c�
 - Tại $s_A$: hành động 1 chuyển sang $s_B$ với phần thưởng $0$; hành động 2 kết thúc lượt với phần thưởng $1$.
 - Tại $s_B$: hành động 1 kết thúc với phần thưởng $3$; hành động 2 kết thúc với phần thưởng $0$.
 
-Chính sách có một tham số cho mỗi trạng thái, $\theta=(\theta_A;\,\theta_B)$, và $p_s=\pi_\theta(1\mid s)=\sigma(\theta_s)$ với $\sigma(x)=1/(1+e^{-x})$; đây là chính sách softmax (Định nghĩa 09.11) với logit $\theta_s$ cho hành động 1 và $0$ cho hành động 2. Theo Mệnh đề 09.16, $\psi_\theta(s,1)=(1-p_s)e_s$ và $\psi_\theta(s,2)=-p_se_s$, với $e_A=(1;\,0)$, $e_B=(0;\,1)$. Chính sách đang xét: $\theta=(0;\,\log2)$, tức $p_A=\sigma(0)=\tfrac12$, $p_B=\sigma(\log2)=\tfrac23$.
+Chính sách có một tham số cho mỗi trạng thái, $\theta=(\theta_A;\,\theta_B)$, và $p_s=\pi_\theta(1\mid s)=\sigma(\theta_s)$ với $\sigma(x)=1/(1+e^{-x})$; đây là chính sách softmax (Định nghĩa 09.12(a)) với logit $\theta_s$ cho hành động 1 và $0$ cho hành động 2. Theo Mệnh đề 09.15(a), $\psi_\theta(s,1)=(1-p_s)e_s$ và $\psi_\theta(s,2)=-p_se_s$, với $e_A=(1;\,0)$, $e_B=(0;\,1)$. Chính sách đang xét: $\theta=(0;\,\log2)$, tức $p_A=\sigma(0)=\tfrac12$, $p_B=\sigma(\log2)=\tfrac23$.
 
 **Hàm mục tiêu.** Mọi lượt bắt đầu ở $s_A$ và rẽ theo hành động đầu tiên.
 
@@ -589,7 +589,7 @@ Hai giả thiết của mệnh đề có vai trò riêng.
 Bước 1 dùng tính Markov và mặt nạ, Bước 2 dùng Mệnh đề 03.3, còn điều kiện critic đúng chỉ dùng ở (a). Sutton và Barto (2018, §13.5, tr. 331) nêu rằng độ chệch này không do bootstrap gây ra: critic học bằng Monte Carlo nhưng chưa hội tụ cũng cho actor bị chệch, đúng như số hạng $e$ trong (b). Ví dụ sau thực hiện hai bước actor–critic với một critic chưa đúng.
 
 ::: example Ví dụ 10.7 (Hai bước actor–critic bằng tay)
-**Dữ kiện.** Chuỗi hai trạng thái của Ví dụ 10.6: tại $s_A$, hành động 1 sang $s_B$ với phần thưởng $0$, hành động 2 kết thúc với phần thưởng $1$; tại $s_B$, hành động 1 kết thúc với phần thưởng $3$, hành động 2 kết thúc với phần thưởng $0$; $\gamma=0{,}9$; $p_s=\sigma(\theta_s)$, $\psi_\theta(s,1)=(1-p_s)e_s$; ban đầu $\theta=(0;\,\log2)$, $p_A=\tfrac12$, $p_B=\tfrac23$. Critic dạng bảng $\hat v(s,w)=w_s$ với $w=(w_A;\,w_B)=(1{,}4;\,1)$, đúng ở $s_A$ và đánh giá thấp $s_B$, vì $v_\pi=(1{,}4;\,2)$; ta có $\nabla_w\hat v(s,w)=e_s$. Bước học $\alpha_w=0{,}5$, $\alpha_\theta=1$. Ở mỗi bước $t$, critic tính $\delta_t$ và cập nhật $w$; actor dùng cùng $\delta_t$, nhân với thừa số $I=\gamma^t$, đóng vai trọng số $\gamma^t$ của Định lý 09.23. Lượt: $S_0=s_A$, $A_0=1$, $R_1=0$, $S_1=s_B$, $Z_1=0$; $A_1=1$, $R_2=3$, kết thúc, $Z_2=1$.
+**Dữ kiện.** Chuỗi hai trạng thái của Ví dụ 10.6: tại $s_A$, hành động 1 sang $s_B$ với phần thưởng $0$, hành động 2 kết thúc với phần thưởng $1$; tại $s_B$, hành động 1 kết thúc với phần thưởng $3$, hành động 2 kết thúc với phần thưởng $0$; $\gamma=0{,}9$; $p_s=\sigma(\theta_s)$, $\psi_\theta(s,1)=(1-p_s)e_s$; ban đầu $\theta=(0;\,\log2)$, $p_A=\tfrac12$, $p_B=\tfrac23$. Critic dạng bảng $\hat v(s,w)=w_s$ với $w=(w_A;\,w_B)=(1{,}4;\,1)$, đúng ở $s_A$ và đánh giá thấp $s_B$, vì $v_\pi=(1{,}4;\,2)$; ta có $\nabla_w\hat v(s,w)=e_s$. Bước học $\alpha_w=0{,}5$, $\alpha_\theta=1$. Ở mỗi bước $t$, critic tính $\delta_t$ và cập nhật $w$; actor dùng cùng $\delta_t$, nhân với thừa số $I=\gamma^t$, đóng vai trọng số $\gamma^t$ của Định lý 09.20. Lượt: $S_0=s_A$, $A_0=1$, $R_1=0$, $S_1=s_B$, $Z_1=0$; $A_1=1$, $R_2=3$, kết thúc, $Z_2=1$.
 
 **Bước $t=0$, $I=1$.** Critic:
 
@@ -926,7 +926,7 @@ Trên lượt (i) của Ví dụ 10.8 ($s_A\xrightarrow1s_B\xrightarrow1$, criti
 Sau vòng này $J=2{,}7\cdot0{,}550\cdot0{,}785+0{,}450\approx1{,}615$. Trên cùng lượt, với $\lambda=0$ (Ví dụ 10.7), $\widehat A_0=-0{,}5$ và $p_A$ giảm xuống $0{,}438$.
 
 ::: remark Nhận xét 10.17 (Vai trò của $\gamma$ và các nhầm lẫn)
-1. Ước lượng gradient của TRPO và PPO tỉ lệ với $\sum_t\widehat A_t\psi_t$, không có trọng số $\gamma^t$. Kỳ vọng của nó, khi GAE γ-just, là $\mathbb E\bigl[\sum_tA_\pi(S_t,A_t)\psi_t\bigr]$, tức $g^\gamma$ của Schulman và cộng sự (2016, (6)), không phải $\nabla_\theta J$ (Ví dụ 09.21; Nota và Thomas, 2020).
+1. Ước lượng gradient của TRPO và PPO tỉ lệ với $\sum_t\widehat A_t\psi_t$, không có trọng số $\gamma^t$. Kỳ vọng của nó, khi GAE γ-just, là $\mathbb E\bigl[\sum_tA_\pi(S_t,A_t)\psi_t\bigr]$, tức $g^\gamma$ của Schulman và cộng sự (2016, (6)), không phải $\nabla_\theta J$ (Ví dụ 09.14; Nota và Thomas, 2020).
 2. Ghi một bước cắt ngắn thành kết thúc, $Z=1$, xóa phần bootstrap $\gamma\hat v$ của quan sát cuối: mục tiêu của critic mất giá trị của tương lai, và actor bị phạt ở các bước gần giới hạn thời gian dù chúng không khác các bước khác.
 3. Trên đoạn thu, Mệnh đề 10.15(a) không áp dụng cho các lượt bị cắt ở biên, vì $\widehat A_t$ khi đó bootstrap từ $\hat v(S_h)$.
 :::
@@ -1000,7 +1000,7 @@ $$\begin{aligned}&\nu^\pi(s)\\&=(1-\gamma)\sum_{t\ge0}\gamma^t\\&\quad\times\Pr_
 
 Theo tính Markov, $\Pr_\pi(S_{t+1}=s',\,t+1<T)=\sum_{s\in\mathcal S}\Pr_\pi(S_t=s,\,t<T)\,(P_\pi)_{ss'}$, nên véc-tơ hàng của các xác suất này là $\mu_0^\top P_\pi^t$; Định lý 03.10 cho $\sum_t\gamma^tP_\pi^t=\Gamma_\pi$. Khối bằng $(1-\gamma)\mathbb E_\pi\bigl[\sum_{t<T}\gamma^t\bigr]=\mathbb E_\pi[1-\gamma^T]$.
 
-Trên $\mathcal S$, $\nu^\pi$ trùng phân bố $\nu^\pi_\gamma$ của Hệ quả 09.24, phân bố này dồn phần khối $1-\nu^\pi(\mathcal S)$ vào trạng thái hấp thụ. Tại đó $q_\pi=A_\pi=0$ và mọi khoảng cách giữa hai chính sách bằng $0$, nên các kỳ vọng của chương, như Mệnh đề 10.5(b), không đổi. Trên chuỗi, $\nu^\pi=(0{,}1;\,0{,}1\cdot0{,}9\cdot p_A)=(0{,}1;\,0{,}045)$, khối $0{,}145=1-(0{,}5\cdot0{,}9+0{,}5\cdot0{,}81)$; $\nu^{\pi'}=(0{,}1;\,0{,}054)$ và $\nu^{\tilde\pi}=(0{,}1;\,0{,}081)$.
+Trên $\mathcal S$, $\nu^\pi$ trùng phân bố $\nu^\pi_\gamma$ của Hệ quả 09.21, phân bố này dồn phần khối $1-\nu^\pi(\mathcal S)$ vào trạng thái hấp thụ. Tại đó $q_\pi=A_\pi=0$ và mọi khoảng cách giữa hai chính sách bằng $0$, nên các kỳ vọng của chương, như Mệnh đề 10.5(b), không đổi. Trên chuỗi, $\nu^\pi=(0{,}1;\,0{,}1\cdot0{,}9\cdot p_A)=(0{,}1;\,0{,}045)$, khối $0{,}145=1-(0{,}5\cdot0{,}9+0{,}5\cdot0{,}81)$; $\nu^{\pi'}=(0{,}1;\,0{,}054)$ và $\nu^{\tilde\pi}=(0{,}1;\,0{,}081)$.
 
 Bổ đề sau, theo Kakade và Langford (2002, Bổ đề 6.1), là dạng tổng quát của phép cộng theo bước thời gian trên chuỗi.
 
@@ -1125,7 +1125,7 @@ Bảng sau tóm tắt ba thành phần.
 Mệnh đề sau so $\mathcal L_{\theta_{\mathrm{old}}}$ với $J$ tại $\theta_{\mathrm{old}}$.
 
 ::: proposition Mệnh đề 10.22 (Khớp giá trị và gradient tại $\theta_{\mathrm{old}}$)
-**Giả thiết.** (G1)–(G4) tại $\theta_{\mathrm{old}}$; tập hành động hữu hạn; $\pi_{\mathrm{old}}(a\mid s)>0$ với mọi $s,a$, như với chính sách softmax; các giả thiết của Hệ quả 09.24.
+**Giả thiết.** (G1)–(G4) tại $\theta_{\mathrm{old}}$; tập hành động hữu hạn; $\pi_{\mathrm{old}}(a\mid s)>0$ với mọi $s,a$, như với chính sách softmax; các giả thiết của Hệ quả 09.21.
 
 **Kết luận.** $\mathcal L_{\theta_{\mathrm{old}}}(\theta_{\mathrm{old}})=J(\theta_{\mathrm{old}})$ và $\nabla_\theta\mathcal L_{\theta_{\mathrm{old}}}(\theta_{\mathrm{old}})=\nabla_\theta J(\theta_{\mathrm{old}})$.
 
@@ -1150,7 +1150,7 @@ $$
 &=\nabla_\theta J(\theta_{\mathrm{old}}).
 \end{aligned}
 $$
-Đẳng thức thứ hai dùng $\nabla_\theta\pi_\theta=\pi_\theta\psi_\theta$ trên tập $\pi_\theta>0$; đẳng thức thứ ba là Mệnh đề 10.5(b), với $\nu^{\mathrm{old}}$ trùng phân bố của Hệ quả 09.24 trên $\mathcal S$ và trạng thái hấp thụ không đóng góp (Định nghĩa 10.18). $\square$
+Đẳng thức thứ hai dùng $\nabla_\theta\pi_\theta=\pi_\theta\psi_\theta$ trên tập $\pi_\theta>0$; đẳng thức thứ ba là Mệnh đề 10.5(b), với $\nu^{\mathrm{old}}$ trùng phân bố của Hệ quả 09.21 trên $\mathcal S$ và trạng thái hấp thụ không đóng góp (Định nghĩa 10.18). $\square$
 :::
 
 Hàm thay thế và hàm mục tiêu có cùng giá trị và cùng tiếp tuyến tại tham số cũ, nên một bước đủ nhỏ theo hướng tăng của $\mathcal L$ cũng làm $J$ tăng; với bước hữu hạn, hai hàm tách nhau.
