@@ -133,7 +133,7 @@ New or rebuilt decks follow `NGUYEN-TAC-TRANG-CHIEU.md` (copy of `../shared/docs
 
 The policy in `../CLAUDE.md` applies (sub-agents: standing user instruction 2026-10-07, given for `../math-4-AI` and adopted here; master: 2026-10-22; matches `AGENTS.md` §"Điều phối mô hình trong dự án"):
 
-- **Effort:** every sub-agent runs at `high`.
+- **Effort:** per role, as in `../CLAUDE.md` **Effort by role**.
 - The lecture-note writer and the deck writer never run together.
 - **Checks the master runs on written files:** visual check, viewer check, `git diff --check`.
 - **Review scope:** for a local change give the reviewer the changed part, two slides either side and the section map when flow is involved. Math reviews keep the cluster's notation, assumptions, examples and sources. If a review fails for size, split it and retry with the same model. The storyline reviewer also states `vai trò trong mạch`, `kết nối vào` and `kết nối ra`.

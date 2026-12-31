@@ -27,7 +27,7 @@ Quy tắc nội dung không đổi: `NGUYEN-TAC-HOC-PHAN.md` (GC-RL, BT-RL, NT-R
   - cần sửa nguyên tắc chung, hoặc sửa học phần hay bài khác ngoài các chỗ dẫn chéo theo bảng số hiệu;
   - gặp lỗi hạ tầng không tự khắc phục được: push bị từ chối sau hai lần thử, Codex và Claude CLI đều hết hạn mức, máy hết bộ nhớ lặp lại.
 - **Báo cáo tiến độ 15 phút một lần** (mục 7), bằng một tác vụ định kỳ của phiên.
-- **Mô hình.** Điều phối viên chạy Opus 5.5 ở mức `high`. Mọi vai là `Agent`, `subagent_type: "general-purpose"`, `model: "opus"`, mức `high`. Chấm độc lập dùng `../tools/deck/codex_review.py --engine auto` (Codex trước, hết hạn mức thì Claude CLI).
+- **Mô hình.** Điều phối viên chạy Opus 5.5 ở mức `high`. Mọi vai là `Agent`, `subagent_type: "general-purpose"`, `model: "opus"`, mức theo vai ở `../CLAUDE.md` mục "Effort by role". Gọi lại hay mở tác tử mới theo mục "Reusing agents" của cùng tệp. Chấm độc lập dùng `../tools/deck/codex_review.py --engine auto` (Codex trước, hết hạn mức thì Claude CLI).
 - **Tải máy và tác tử bị ngắt:** xem mục 1a (người dùng 2026-12-23: "Nhớ kiểm soát bộ nhớ và khởi tạo lại sub agent khi bị ngắt giữa chừng").
 - **Git.**
   - Mỗi giai đoạn đạt thì commit và push không cần hỏi.
@@ -58,8 +58,8 @@ Máy có 15 GiB RAM, dùng chung với các phiên Claude khác. Mỗi tác tử
 
   Điều phối viên rà các dấu hiệu này ở mỗi lần báo cáo 15 phút.
 - **Khởi tạo lại:**
-  1. Tác tử còn nhận được tin: `SendMessage` cho chính nó, nêu tệp đã lưu cuối và phần còn lại.
-  2. Không nhận được: tạo tác tử mới cùng vai, cùng mô hình và mức (`general-purpose`, `opus`, `high`), cùng bản giao việc, thêm dòng "tiếp tục từ <tệp>, phần đã xong: …, không làm lại phần đã xong".
+  1. Tác tử còn nhận được tin và thỏa điều kiện của mục "Reusing agents" ở `../CLAUDE.md` (xong việc chưa quá 5 phút, hoặc ngữ cảnh dưới khoảng 60 nghìn token): `SendMessage` cho chính nó, nêu tệp đã lưu cuối và phần còn lại.
+  2. Ngoài trường hợp đó: tạo tác tử mới cùng vai, cùng mô hình và mức của vai, cùng bản giao việc, thêm dòng "tiếp tục từ <tệp>, phần đã xong: …, không làm lại phần đã xong".
   3. Tiến trình chấm bị ngắt: chạy lại đúng lệnh qua `run_review.sh`, cùng `--out`.
   4. Trước khi giao tiếp, đọc phần đã lưu dưới dạng diff, vì phần cuối có thể bị cắt dở.
 - **Giới hạn khởi tạo lại:** một việc bị ngắt hai lần thì chia nhỏ: mỗi tác tử một mạch hoặc một mục `##`, một bản giao việc ngắn hơn. Lần thứ ba thì ghi vào `de-xuat-tac-gia-*.md` và chuyển sang việc khác của bài.
@@ -104,17 +104,8 @@ Giờ dư của G1–G4 dồn sang G5. Nếu G2 vượt hộp, rút G4 về tố
   3. lượt sửa gọn: khoảng ≤ 15 trang, mỗi trang gắn một tiêu chí bị chấm thấp, điểm đã bác bỏ nêu trong bản giao việc;
   4. kiểm lại độ chính xác trên trang đổi, rồi kiểm máy.
 - **Đạt:** mọi tiêu chí bắt buộc ≥ 9 (miễn trừ của mạch mở đầu giữ). Phần đạt thì commit và push, không chấm thêm.
-- **Đứng điểm:** hai vòng liền nhau tăng trung bình các tiêu chí bắt buộc dưới 0,5 và không tiêu chí nào tăng từ 1 trở lên.
-  - **Lần đứng điểm thứ nhất:** đổi chiến lược một lần, chọn theo tiêu chí thấp nhất:
-    - thay chữ bằng hình (NT30);
-    - tách trang trong trần;
-    - viết lại trang mở mạch và dòng dẫn;
-    - đổi số hoặc dàn bảng của ví dụ chung;
-    - chuyển chi tiết sang ghi chú diễn giả hoặc Phụ lục;
-    - sửa ghi chú theo NT3 (tự quyết, ghi vào `de-xuat-tac-gia-*.md`).
-  - **Lần đứng điểm thứ hai:** dừng phần đó.
-- **Giới hạn cứng:** hộp thời gian của giai đoạn và tối đa 8 vòng cho mỗi phần. Thay "tối đa ba chu kỳ (sáu vòng)" của NT-RL-16 và của `../CLAUDE.md` cho học phần.
-- **Dừng mà chưa đạt:** commit và push bản sau lượt sửa cuối; ghi điểm còn thiếu, chiến lược đã thử và các mục đã bác bỏ vào `de-xuat-tac-gia-*.md`.
+- **Số vòng:** tối đa hai vòng mỗi phần (storyboard toàn bài, mỗi mạch storyboard, mỗi mạch deck), theo `../CLAUDE.md` mục "Review rounds" (người dùng 2026-12-31; thay luật đứng điểm và "tối đa 8 vòng"). Lượt sửa sau vòng 1 chọn theo tiêu chí thấp nhất: thay chữ bằng hình (NT30), tách trang trong trần, viết lại trang mở mạch, đổi số hoặc dàn bảng của ví dụ chung, chuyển chi tiết sang ghi chú diễn giả hoặc Phụ lục, sửa ghi chú theo NT3 (tự quyết, ghi vào `de-xuat-tac-gia-*.md`). Lỗi toán, thuật toán, số liệu và phát hiện `chặn bàn giao`, `nghiêm trọng` vẫn sửa hết sau vòng 2.
+- **Dừng mà chưa đạt:** sau vòng 2, chốt bản sau lượt sửa cuối, commit và push; ghi điểm còn thiếu và lý do vào `review-log.md`, các mục đã bác bỏ và mục cần tác giả vào `de-xuat-tac-gia-*.md`; báo tác giả. Không tự mở vòng ba.
 - **Thứ tự ưu tiên** khi các mạch cùng chờ chấm: mạch điểm thấp nhất trước; mạch đã đạt không chấm lại, trừ khi lượt sửa của mạch khác đụng tới trang của nó.
 
 ## 5. Bản giao việc
