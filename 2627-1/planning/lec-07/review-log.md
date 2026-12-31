@@ -2081,3 +2081,12 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 | G5 bớt chữ 2-09 (34), 4-02 (33), 5-01 (33) | — | — | — | v4b: trung vị deck 35 (đạt trần), lint 0 chặn, order 15/15, Playwright sạch, footer chỉ 6-04 (3 px), formula_overflow []. Chờ kiểm độ chính xác v4 rồi commit. |
 | G5 kiểm lại độ chính xác v4 (ad2d…) | 0 | 0 | 0 | 4 | mọi số mới đúng (4-09 Aw=c nghiệm 743/729, −215/243), hình đúng; 5 phát hiện v3 giữ. Nhẹ: 2-07 lùi (7,60 trong đẳng thức); 2-10 "dự đoán tới −10"; 5-05 câu γ=½; 6-03 thiếu w_g(s) → B, E. |
 | G5 sửa bốn lỗi nhẹ v4 (a38d, a192) | — | — | — | điều phối viên đọc diff v4b→v4c: 2-07 VE(0)−z²/Σ, 2-10 câu mới, 5-05, 6-03 w_g(s) → chấp nhận. Kiểm: order 15/15, lint 0 chặn, trung vị 35, Playwright sạch, footer 6-04 (3 px), formula_overflow []. Commit bản 4 (vòng 3). |
+| G5 commit vòng 3 | — | — | — | 295d350 đã push. Chấm vòng 4 (--prev 3), vòng cuối chu kỳ 2. |
+| G6 đồng bộ storyboard với deck (a623…) | general-purpose (tiếp tục) | opus | high | storyboard.md theo deck v4c (6-02↔6-03, 7 hình mới, 5-03 bỏ hình); chạy song song với chấm vòng 4 (tệp khác). |
+| G6 đồng bộ storyboard (a623…) | — | — | — | 72 mục khớp deck v4c (tiêu đề, mặt trang, hình, câu hỏi, số đếm); 1-09 trước 1-08, 6-02/6-03, 7 hình mới; trung vị 35. Ghi chú diễn giả, §1.5, §1.7 chưa đồng bộ → chấp nhận (ghi chú diễn giả không thuộc storyboard; §1.5/§1.7 sửa sau vòng 4 nếu còn giờ). |
+| G5 chấm vòng 4 mạch 1, 2 | run_review.sh | — | — | m1 8,5/8,5/9/9/8,5/8,5/9 (TB 8,5 → 8,71, +0,21, không tiêu chí +1) → đứng điểm lần 2, DỪNG mạch 1. m2 8,5×6, 9 (8,5 → 8,57, +0,07) → đứng điểm lần 2, DỪNG mạch 2. Đề xuất còn lại → tệp đề xuất tác giả (như Bài 06). |
+| G5 chấm vòng 4 mạch 3 | run_review.sh | — | — | 8,5/8,5/8/8/8,5/8,5/9, y như vòng 3 (+0) → đứng điểm lần 2, DỪNG mạch 3. |
+| G5 chấm vòng 4 mạch 4 | run_review.sh | — | — | 8,5/8,5/8/8,5/8,5/8,5/8,5 (8,36 → 8,43, +0,07) → đứng điểm lần 2, DỪNG mạch 4. |
+| G5 chấm vòng 4 mạch 6 | run_review.sh | — | — | 8,5/8,5/8,5/9/8,5/8,5/8,5 (8,43 → 8,57, +0,14) → đứng điểm lần 2, DỪNG mạch 6. |
+| G5 chấm vòng 4 mạch 5 | run_review.sh | — | — | y như vòng 3 (8,5×6, 9) → đứng điểm lần 2, DỪNG mạch 5. Cả sáu mạch dừng sau vòng 4; không mạch nào đủ 9. Sang G6. |
+| G6 đóng bài | — | — | — | tệp đề xuất tác giả de-xuat-tac-gia-2026-12-31.md; xóa 9 SVG cũ không còn dùng (chỉ planning dẫn); xóa 5 tệp phần tạm; viewer ghi chú, bài tập: 0 katex-error, 0 hình lỗi. Liên kết "Mở phần" đúng (hashOneBasedIndex); thẻ index có sẵn. Bài 07 xong 10:2x, khoảng 8 giờ 45 phút. |

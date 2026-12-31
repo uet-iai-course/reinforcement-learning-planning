@@ -3,6 +3,7 @@
 - **Deck:** `2627-1/lecture-07-xap-xi-ham.html` (dựng lại toàn bộ theo NT-RL-14; tên tệp giữ, `data-slide-id` cũ bỏ theo NT-RL-15(g)). Storyboard này thay storyboard của bản cũ (2026-11-13, bảy mạch, chuỗi năm trạng thái); bản cũ còn trong lịch sử git.
 - **Nguồn nội dung duy nhất:** ghi chú `materials/lec-07/lecture-note.md` (commit `dd21883`) (NT3, P1). Số liệu: dàn ý mục 3 và các ví dụ của ghi chú; số mới của storyboard (không có trong ghi chú) ghi ở mục 8, chờ vai độ chính xác kiểm. Bài tập: 07.1–07.6 ở "Bài tập củng cố" của ghi chú; 07.7–07.15 ở `exercises.md` (commit 87ff9ad: 07.8 là Sutton và Barto 10.1, 07.9–07.12 là 9.2, 9.3, 9.5, 9.6, 07.13 là 11.4); trang chiếu nêu đề 07.2 (`L07-2-16`, chỉ phần không có số đã in), 07.4 (`L07-3-12`), 07.8 (`L07-4-11`) và bài tổng hợp 07.6 của ghi chú, đổi số (`L07-5-10`, `L07-5-11`, lời giải trên mặt trang). Số mới của vòng 1 tính bằng `scratchpad/lec07/sb-sua/so_mach2.py`…`so_mach5.py`.
 - **Quy tắc:** NT1–NT34, P1–P11, NT-RL-7–20, TB1–TB33 của `NGUYEN-TAC-HOC-PHAN.md`; `CLAUDE.md` của học phần, mục "Deck structure and content"; `tools/courses/rl-plan/luat-co-dinh.md`; yêu cầu chung của tác giả 2026-12-26/27 (bìa không luận điểm, khóa mạch là kiến thức thu được, khung khái niệm NT-RL-19, câu đủ nghĩa NT-RL-20, không mã nội bộ, không huy hiệu số, mọi tên được giải thích ở lần dùng đầu, nói rõ "trường hợp riêng"). Chữ mặt trang và ghi chú diễn giả viết theo `no-ai-slop`, chế độ Edit.
+- **Đồng bộ G6 (2026-12-31):** mục từng trang (tiêu đề, "Mặt trang", hình, câu hỏi, "Số đếm"), mục 1.3, 1.9, 4, 5 và mục "Hình cần sửa khi dựng" ghi theo deck hiện tại (bản đóng băng v4c, `scratchpad/lec07/frozen/deck-v4c.html`). Thứ tự trang theo deck: `L07-1-09` trước `L07-1-08`; `L07-6-02` là bảng bốn phương pháp, `L07-6-03` là bảng kết quả chính. Trường "Ghi chú diễn giả" giữ như trước G6; ghi chú đầy đủ ở deck. Dòng "hình:" ghi `alt` của deck làm mô tả.
 - **Dàn ý:** `planning/lec-07/outline.md` (G1, commit `7ae6f9d`). Chỗ lệch dàn ý ở mục 7, bảng mã ở mục 7.1.
 - **Số đếm:** cách đếm của `deck_lint.py` (âm tiết ngoài KaTeX, cộng 1 mỗi công thức nội dòng, cộng mọi âm tiết của nhãn hình dài hơn 5 âm tiết; tiêu đề, công thức hiển thị, chữ trong `<pre>`, số trong ô bảng, ghi chú diễn giả không tính). Số "đo" ở từng mục trang lấy từ `scratchpad/lec07/dem_mat_do.py` (bản của `scratchpad/lec06/ra-sb/dem_mat_do.py`, cùng cách đếm) trên các chuỗi mặt trang của storyboard; chưa cộng nhãn hình, nên nhãn hình giữ ≤ 5 âm tiết; người viết deck đo lại bằng `deck_lint.py` (bài học Bài 05–06: ước lượng bằng mắt thấp hơn 40–55 %). Trần theo NT-RL-20 (nới 2026-12-27): trang chữ và trang có hình trần 40 (nhắm 30, trang có hình nhắm 20–30); trang so sánh, mục tiêu, nội dung, tổng kết, tài liệu và trang "Bài tập: …" không lời giải trần 80; trang "Hội tụ: …", "Ý tưởng chứng minh: …" trần 40 (trần của `deck_lint`, quyết định của điều phối viên vòng 1); trang "Bài tập …, lời giải" trần 40; trung vị deck ≤ 33 (quyết định vòng 1).
 - **Quy ước viết mục "Mặt trang":** `câu nối:` là câu nối ≤ 12 chữ (kết quả thừa hưởng, nhu cầu mới); `hộp:` một hộp nhấn; `hiển thị:` công thức hiển thị; `chú giải:` dòng `.formula-legend`; `bảng:` một bảng; `hình:` một tệp SVG trong `img/lec-07/` với độ rộng đặt trên trang; `listing:` khối `pre.algo-listing` (→ là một TAB); "(hiện dần k)" là `fragment` với `data-fragment-index="k"`. Chuỗi trong ngoặc kép lên mặt trang đúng chữ.
@@ -25,10 +26,10 @@ Trang `L07-1-03`: "Sau bài này, sinh viên có thể:" rồi năm dòng, mỗi
 | # | Dòng trên trang | Âm tiết | Mục tiêu của ghi chú | Trang phục vụ | Bài tập của ghi chú | Bài tập của `exercises.md` (mức độ) |
 |---|---|---:|---|---|---|---|
 | 1 | Giải thích vì sao một cập nhật lan qua đặc trưng (feature). | 12 | 1 | `L07-1-07`, `L07-1-08`, `L07-2-01`–`L07-2-03`, `L07-4-02`, `L07-4-04` | 07.1 | 07.7 (nhận biết); 07.9, 07.10, 07.11 (tính toán); 07.12 (chứng minh và tính toán) |
-| 2 | Đánh giá hàm xấp xỉ bằng sai số giá trị. | 10 | 2 | `L07-2-04`–`L07-2-07`, `L07-2-16` | 07.2 | 07.13 (tính toán) |
+| 2 | Đo sai số bình phương cân theo tần suất ghé. | 10 | 2 | `L07-2-04`–`L07-2-07`, `L07-2-16` | 07.2 | 07.13 (tính toán) |
 | 3 | Chạy tay thuật toán dự đoán và điều khiển. | 9 | 3, 4, 6 | `L07-2-08`–`L07-2-11`, `L07-3-02`–`L07-3-05`, `L07-4-05`–`L07-4-08`, `L07-5-01`–`L07-5-03` | 07.1, 07.3, 07.5 | 07.7, 07.8 (nhận biết); 07.14 (tính toán) |
-| 4 | So sánh cực tiểu sai số với điểm cố định TD. | 11 | 3, 4, 5 | `L07-2-12`–`L07-2-15`, `L07-3-06`–`L07-3-12`, `L07-4-09`, `L07-5-04` | 07.4 | 07.13 (tính toán) |
-| 5 | Nhận ra bộ ba bất ổn trong một thuật toán. | 10 | 7 | `L07-5-05`–`L07-5-11` | 07.6 | 07.15 (vận dụng) |
+| 4 | So sánh nghiệm Monte Carlo với điểm dừng của TD. | 13 | 3, 4, 5 | `L07-2-12`–`L07-2-15`, `L07-3-06`–`L07-3-12`, `L07-4-09`, `L07-5-04` | 07.4 | 07.13 (tính toán) |
+| 5 | Nhận ra ba yếu tố có thể gây phân kỳ. | 10 | 7 | `L07-5-05`–`L07-5-11` | 07.6 | 07.15 (vận dụng) |
 
 - Mỗi mục tiêu có trang sinh viên làm đúng việc của động từ: dòng 1 ở "Câu hỏi:" `L07-1-08` và hình `L07-2-03` (một cập nhật ở Mát đổi Nóng $\tfrac78$, đặc trưng chỉ thị đổi $0$); dòng 2 ở `L07-2-05` (thay số $\overline{\mathrm{VE}}(0)$), `L07-2-06` (hai cách cân), `L07-2-07` (cực tiểu), bài tập `L07-2-16`; dòng 3 ở `L07-2-10`, `L07-3-05`, `L07-4-07`, `L07-5-03` (bốn bảng chạy tay trên cùng hai lượt); dòng 4 ở `L07-2-15` và `L07-3-11` (lần ghé đầu, sai số giá trị tại $w_{\mathrm{TD}}$), `L07-3-10` (bảng so sánh, cận (9.14) cho nhiệm vụ tiếp diễn), bài tập `L07-3-12`; dòng 5 ở `L07-5-08` (bảng có/không), "Câu hỏi:" `L07-5-09`, bài tổng hợp `L07-5-10`, `L07-5-11`.
 - Năng lực "nêu giả thiết hội tụ" của mục tiêu 3 nằm ở dòng 4 (so sánh hai điểm dừng kèm giả thiết của từng định lý, `L07-2-12`, `L07-3-08`); cận (9.14) của mục tiêu 5 ở `L07-3-10`.
@@ -118,11 +119,11 @@ Trang `L07-1-03`: "Sau bài này, sinh viên có thể:" rồi năm dòng, mỗi
 
 | Mạch | Trang | Câu hỏi | Đáp án đúng | Phương án sai ↔ hiểu nhầm (nguồn) |
 |---|---|---|---|---|
-| 1 | `L07-1-08` | Cập nhật ở Mát tăng $w$ thêm $\tfrac7{16}$. Dự đoán ở Nóng tăng bao nhiêu? | C. $\tfrac78$ | A. $0$: nghĩ như bảng tra, cập nhật chỉ chạm trạng thái được ghé (Sutton và Barto 2018, tr. 198: khái quát hóa); B. $\tfrac7{16}$: bỏ qua mức nóng $x(\mathrm N)=2$. Phương án "không tính được khi chưa ghé Nóng" bỏ vì trần 40 (cùng hiểu nhầm với A) |
-| 2 | `L07-2-15` | Monte Carlo gradient lần ghé đầu cân đều hai trạng thái. Với Robbins–Monro, $w_k$ tới đâu? | B. $-\tfrac{144}{85}$ | A. $-\tfrac{96}{119}$: dùng lại cực tiểu theo $\mu$ của mọi lần ghé, quên rằng lần ghé đầu đổi trọng số (Nhận xét 07.13); C. $\tfrac{24}{17}$: nghĩ mục tiêu không chệch thì ước lượng tới giá trị thật |
-| 3 | `L07-3-11` | Trên xe đua, sai số giá trị tại $w_{\mathrm{TD}}$ so với cực tiểu thế nào? | B. lớn hơn 1,3 % ($\tfrac{76}{75}$, theo phân rã sai số của `L07-2-14`) | A. bằng nhau: nghĩ TD(0) bán gradient là gradient ngẫu nhiên của $\overline{\mathrm{VE}}$ (Sutton và Barto 2018, tr. 202); C. nhỏ hơn: quên rằng $w_{\mathrm{MC}}$ là cực tiểu duy nhất; D. gấp đôi, đúng cận: đọc cận (9.14) như đẳng thức, và cận chỉ cho nhiệm vụ tiếp diễn |
-| 4 | `L07-4-10` | Xe đua, $\varepsilon=\tfrac12$. Giả sử tham lam $\pi_{\mathrm{nh}}$, điểm cố định TD là $(-0{,}323;-3{,}082)$. Có nhất quán không? | B. không: $-0{,}323>-3{,}082$, tham lam theo $w$ đó là $\pi_{\mathrm{ch}}$ | A. có: nghĩ mọi điểm cố định TD trên cặp là điểm dừng, quên điều kiện nhất quán (ghi chú, đoạn trước Ví dụ 07.16); C. tùy $\alpha$: nghĩ bước học quyết định điểm dừng (bước học hằng chỉ đổi độ dao động, Nhận xét 07.25). Câu của dàn ý ($\pi_1$ với GLIE) bỏ vì `L07-4-04` đã in "$\pi_1$ tối ưu nằm ngoài lớp này" (mục 7, lệch 9) |
-| 5 | `L07-5-09` | Q-learning bán gradient trên xe đua được bảo đảm gì? | B. có điểm dừng nhất quán (điểm dừng chưa chắc ổn định, nên chưa suy ra hội tụ) | A. hội tụ vì có điểm dừng: nghĩ tồn tại điểm dừng kéo theo hội tụ; C. phân kỳ vì đủ bộ ba: đọc bộ ba như định lý phân kỳ, trong khi nó chỉ là nguy cơ (Nhận xét 07.30; Sutton và Barto 2018, tr. 263–264). Phương án "thiếu bootstrap" của bản trước bỏ: tồn tại điểm dừng không bác được phân kỳ (bản chấm toàn bài vòng 2 §4.7). Câu của dàn ý (chọn thuật toán có đủ ba) bỏ vì bảng `L07-5-08` đã in cờ ba yếu tố (mục 7, lệch 12) |
+| 1 | `L07-1-08` | Giả sử cập nhật ở Mát tăng $w$ thêm $\tfrac7{16}$. Dự đoán ở Nóng tăng bao nhiêu? | c. $\tfrac78$ | a. $0$: nghĩ như bảng tra, cập nhật chỉ chạm trạng thái được ghé (Sutton và Barto 2018, tr. 198: khái quát hóa); b. $\tfrac7{16}$: bỏ qua mức nóng $x(\mathrm N)=2$. Phương án "không tính được khi chưa ghé Nóng" bỏ vì trần 40 (cùng hiểu nhầm với A) |
+| 2 | `L07-2-15` | Lần ghé đầu bỏ các lần ghé lặp lại trong lượt; trên xe đua, trọng số là $(\tfrac12;\tfrac12)$. Với Robbins–Monro, $w_k$ tới đâu? | b. $-\tfrac{144}{85}$ | a. $-\tfrac{96}{119}$: dùng lại cực tiểu theo $\mu$ của mọi lần ghé, quên rằng lần ghé đầu đổi trọng số (Nhận xét 07.13); c. $\tfrac{24}{17}$: nghĩ mục tiêu không chệch thì ước lượng tới giá trị thật |
+| 3 | `L07-3-11` | Trên xe đua, sai số giá trị tại $w_{\mathrm{TD}}$ so với cực tiểu thế nào? | b. lớn hơn 1,3 % ($\tfrac{76}{75}$, theo phân rã sai số của `L07-2-14`) | a. bằng nhau: nghĩ TD(0) bán gradient là gradient ngẫu nhiên của $\overline{\mathrm{VE}}$ (Sutton và Barto 2018, tr. 202); c. nhỏ hơn: quên rằng $w_{\mathrm{MC}}$ là cực tiểu duy nhất; d. gấp đôi, đúng cận: đọc cận (9.14) như đẳng thức, và cận chỉ cho nhiệm vụ tiếp diễn |
+| 4 | `L07-4-10` | Với $\varepsilon=\tfrac12$, điểm $w\approx(-0{,}323;-3{,}082)$ có nhất quán không? | B. không, vì $w_{\mathrm{ch}}>w_{\mathrm{nh}}$: tham lam theo $w$ đó là $\pi_{\mathrm{ch}}$ | A. có: nghĩ mọi điểm cố định TD trên cặp là điểm dừng, quên điều kiện nhất quán (ghi chú, đoạn trước Ví dụ 07.16); C. tùy $\alpha$: nghĩ bước học quyết định điểm dừng (bước học hằng chỉ đổi độ dao động, Nhận xét 07.25). Câu của dàn ý ($\pi_1$ với GLIE) bỏ vì `L07-4-04` đã in "$\pi_1$ tối ưu nằm ngoài lớp này" (mục 7, lệch 9) |
+| 5 | `L07-5-09` | Q-learning bán gradient, xe đua, $\varepsilon=\tfrac12$: ý nào đúng? | b. có điểm dừng nhất quán, không bảo đảm | a. có bảo đảm hội tụ: nghĩ tồn tại điểm dừng kéo theo hội tụ; c. chắc chắn phân kỳ: đọc bộ ba như định lý phân kỳ, trong khi nó chỉ là nguy cơ (Nhận xét 07.30; Sutton và Barto 2018, tr. 263–264) |
 
 - Mỗi câu hỏi có đúng một phương án đúng; "Lời giải:" là fragment trên cùng trang, loại từng phương án sai bằng một lý do.
 - Câu hỏi đặt sau ý chính cuối của mạch (đánh giá) và không hỏi lại số đã in ở trang trước (NT33; quyết định điều phối vòng 1, điểm 3): $\hat v(\mathrm N)$ tăng $\tfrac78$ chỉ in ở `L07-2-03`, sau câu hỏi `L07-1-08`; $-\tfrac{144}{85}$ (lần ghé đầu) không in ở trang nào trước `L07-2-15`; tỉ số $\tfrac{76}{75}$ chỉ ở lời giải `L07-3-11`, và bảng `L07-3-10` không in số $\overline{\mathrm{VE}}$ tại hai điểm; điểm quanh $\pi_{\mathrm{nh}}$ không in ở `L07-4-09`; `L07-5-08` không có hàng Q-learning bán gradient. Câu hỏi là trang riêng; lời giải là fragment trên cùng trang (đề xuất "câu hỏi bị trả lời trước" khi lời giải là fragment: bác bỏ theo quyết định điều phối).
@@ -197,10 +198,11 @@ Số trang: 72 ≤ 72 (mục 6). Dàn ý có 70 trang; thêm trang ứng dụng 
 #### `L07-1-02` Tiên quyết và quy ước
 - **Dữ liệu:** `data-buoc="tien-quyet"`. Mã dàn ý A02.
 - **Mặt trang:**
-  - "**Nhắc lại:** Monte Carlo, TD (sai phân thời gian) sửa ô trạng thái; Sarsa, Q-learning sửa ô cặp."
-  - hiển thị (`aligned`, hai dòng): $$\begin{aligned}\tD{V(s)}&\leftarrow\underbrace{\tD{V(s)}}_{(1)}+\underbrace{\alpha}_{(2)}\,\underbrace{\bigl[\tC Y-\tD{V(s)}\bigr]}_{(3)}\\ \tC Y&=\tC{G_t}\ \ (\text{Monte Carlo}),\qquad \tC Y=\tA{R_{t+1}}+\tB\gamma\,\tD{V(S_{t+1})}\ \ (\text{TD(0)})\end{aligned}$$
-  - chú giải: "(1) giá trị cũ; (2) bước học; (3) mục tiêu trừ giá trị cũ."
-- **Số đếm:** đo 32; trần 40. Một công thức hiển thị; nhãn `\underbrace` theo bản chấm mạch 1 (`L07-1-02`): khung "cũ + bước học × sai số" dùng lại ở mọi thuật toán của bài. Trong `\text{}` chỉ có tên riêng "Monte Carlo" và "TD(0)" (NT26). Phương trình Bellman, điều kiện Robbins–Monro và chính sách ε-tham lam được nhắc ở trang dùng chúng (`L07-3-07`, `L07-2-12`, `L07-4-06`).
+  - "**Nhắc lại:** Monte Carlo, TD (sai phân thời gian) sửa một ô $\tD{V(s)}$; Sarsa, Q-learning sửa một ô $\tD{Q(s,a)}$."
+  - hiển thị: $$\begin{aligned}\tD{V(s)}&\leftarrow\tD{V(s)}+\alpha\,\underbrace{\bigl[\tC Y-\tD{V(s)}\bigr]}_{(1)}\\ \tC Y&=\tC{G_t}\ \ (\text{Monte Carlo}),\qquad \tC Y=\underbrace{\tA{R_{t+1}}+\tB\gamma\,\tD{V(S_{t+1})}}_{(2)}\ \ (\text{TD(0)})\end{aligned}$$
+  - chú giải: "(1) mục tiêu trừ giá trị cũ · $\alpha$: bước học"
+  - chú giải: "$\tC{G_t}$: lợi tức · (2) thưởng cộng giá trị kế chiết khấu"
+- **Số đếm:** `deck_lint --counts` (deck v4c): 40 (âm tiết 36, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Dòng đầu là quy tắc chung của Bài 05: mục tiêu của Monte Carlo là lợi tức, mục tiêu của TD(0) là phần thưởng một bước cộng giá trị chiết khấu của trạng thái kế, với giá trị bằng 0 ở trạng thái kết thúc. Sarsa và Q-learning của Bài 06 làm như vậy trên ô của từng cặp trạng thái và hành động. Ở cả bốn thuật toán, một cập nhật chỉ đổi đúng một ô. Bài này giữ dạng "giá trị cũ cộng bước học nhân sai số" và thay ô bằng một vector tham số. (≈ 115 âm tiết)
 - **Lý do:** NT11 ("Nhắc lại:" theo mục tiên quyết của ghi chú); "TD" có tên đầy đủ ở lần đầu. **Mục tiêu:** khung. **Liên kết:** ← bìa; → mục tiêu.
 - **Quyết định:** sửa (trang cũ nhắc chuỗi năm trạng thái; vòng 1: nhãn ba thành phần của cập nhật, cặp ghi đủ "trạng thái–hành động").
@@ -208,8 +210,14 @@ Số trang: 72 ≤ 72 (mục 6). Dàn ý có 70 trang; thêm trang ứng dụng 
 #### `L07-1-03` Mục tiêu học tập
 - **Dữ liệu:** `data-buoc="muc-tieu"`. Mã dàn ý A03.
 - **Mặt trang:**
-Sau bài này, sinh viên có thể: rồi `ol` năm dòng của mục 1.3 (mỗi mục hiện dần).
-- **Số đếm:** đo 59 (cả dòng mở); trần 80 (trang mục tiêu); mỗi dòng ≤ 12 âm tiết (NT-RL-13). "(feature)" ở dòng 1 là lần đầu "đặc trưng" lên mặt trang (VP-RL-11).
+  - "Sau bài này, sinh viên có thể:"
+  - `ol`:
+    - (hiện dần) "Giải thích vì sao một cập nhật lan qua đặc trưng (feature)."
+    - (hiện dần) "Đo sai số bình phương cân theo tần suất ghé."
+    - (hiện dần) "Chạy tay thuật toán dự đoán và điều khiển."
+    - (hiện dần) "So sánh nghiệm Monte Carlo với điểm dừng của TD."
+    - (hiện dần) "Nhận ra ba yếu tố có thể gây phân kỳ."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 58 (âm tiết 58, công thức nội dòng 0, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Dòng một: tính độ thay đổi của hàm giá trị tuyến tính ở mọi trạng thái sau một cập nhật. Dòng hai: tính phân bố ghé, sai số giá trị và tham số cực tiểu. Dòng ba: chạy tay Monte Carlo gradient, TD(0) bán gradient cho dự đoán, Sarsa và Q-learning bán gradient cho điều khiển, trên hai lượt cho trước. Dòng bốn: tính điểm cố định TD, so với cực tiểu sai số giá trị, và nêu giả thiết của hai định lý hội tụ. Dòng năm: với một thuật toán cho trước, nói nó có dùng chung tham số, bootstrap và học khác chính sách hay không. (≈ 125 âm tiết)
 - **Lý do:** NT11, NT-RL-13, NT34 (bảng ở mục 1.3). **Mục tiêu:** cả năm. **Liên kết:** ← tiên quyết; → nội dung.
 - **Quyết định:** sửa `A03` của dàn ý (năm dòng định tính thay bảy mục tiêu có số; mục 7, lệch 1; vòng 1: dòng 3 nêu cả dự đoán và điều khiển).
@@ -217,26 +225,28 @@ Sau bài này, sinh viên có thể: rồi `ol` năm dòng của mục 1.3 (mỗ
 #### `L07-1-04` Nội dung
 - **Dữ liệu:** `data-buoc="noi-dung"`. Mã dàn ý A04.
 - **Mặt trang:**
-  - hai cột: `ol` có liên kết bên trái, hình bên phải
-    - "Mở đầu" (`#/1`)
-    - "Hàm giá trị tuyến tính và Monte Carlo gradient" (`#/2`)
-    - "TD(0) bán gradient và điểm cố định TD" (`#/3`)
-    - "Sarsa bán gradient: điều khiển với giá trị hành động tuyến tính" (`#/4`)
-    - "Q-learning bán gradient và bộ ba bất ổn" (`#/5`)
-    - "Tổng kết" (`#/6`)
-  - hình: `anchor-two-rows-out-deck.svg` (rộng 820 px, cột phải; hàng "Dự đoán" và hàng "Điều khiển"; đầu mỗi hàng một hình nhỏ của đầu ra cần học: "Mát → $\hat v$" ghi "đánh giá chính sách", "Mát → chậm, nhanh → $\hat q$" ghi "so sánh hành động"; thẻ "tính chất", "thuật toán", "cải tiến"; mũi tên dọc "từ trạng thái sang cặp"; ô "Tổng kết"; H6)
-- **Số đếm:** đo 41; trần 80 (trang nội dung). Sáu mục danh sách: trang nội dung không chịu giới hạn bốn mục (`luat-co-dinh.md`). Nếu hai cột tràn 1280 px hay chữ hình dưới 15 px, đặt danh sách trên, hình dưới rộng 900 px (không thu nhỏ chữ).
+  - `ol`:
+    - "Mở đầu"
+    - "Hàm giá trị tuyến tính và Monte Carlo gradient"
+    - "TD(0) bán gradient và điểm cố định TD"
+    - "Sarsa bán gradient: điều khiển với giá trị hành động tuyến tính"
+    - "Q-learning bán gradient và bộ ba bất ổn"
+    - "Tổng kết"
+  - hình: `anchor-two-rows-out-deck.svg` (rộng 820 px); alt: "Sơ đồ của bài, hai hàng. Hàng Dự đoán: hình nhỏ Mát cho v̂, ghi đánh giá chính sách; rồi Hàm tuyến tính, sai số, cân theo lần ghé (thẻ tính chất); Monte Carlo gradient, mục tiêu lợi tức (thẻ thuật toán); mũi tên ghi học sau mỗi chuyển; TD(0) bán gradient, mục tiêu TD (thẻ cải tiến). Mũi tên từ TD(0) xuống hàng dưới ghi chọn hành động. Hàng Điều khiển: hình nhỏ Mát cho hai ô q̂ chậm và q̂ nhanh, ghi so sánh hành động; rồi Đặc trưng cặp x(s, a) (thẻ tính chất); Sarsa bán gradient, theo chính sách (thẻ thuật toán); mũi tên ghi đích tham lam; Q-learning bán gradient, khác chính sách (thẻ cải tiến). Cuối sơ đồ là ô Tổng kết."
+  - chú thích: "Bán gradient: coi mục tiêu là hằng khi lấy đạo hàm theo tham số."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 55 (âm tiết 55, công thức nội dòng 0, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Hàng trên là bài toán dự đoán: hàm tuyến tính và sai số giá trị, rồi Monte Carlo gradient, rồi TD(0) bán gradient đổi mục tiêu. Hàng dưới là bài toán điều khiển: đầu ra là giá trị của từng hành động, để so sánh và chọn; Sarsa bán gradient đặt mục tiêu TD lên cặp trạng thái và hành động, rồi Q-learning bán gradient đổi sang mục tiêu cực đại. Mỗi mũi tên ngang giữ hàm có tham số và đổi mục tiêu cập nhật. Mạch 5 kết bằng điều kiện có thể làm tham số phân kỳ. (≈ 115 âm tiết)
 - **Lý do:** NT11, TB2 (sơ đồ neo). **Mục tiêu:** khung. **Liên kết:** ← mục tiêu; → bảng tra.
 - **Quyết định:** sửa (bảy mạch của bản cũ thành sáu; vòng 1: hình đầu ra của hai hàng, nhãn mũi tên dọc, H6).
 
-#### `L07-1-05` Bảng tra khi trạng thái nhiều
+#### `L07-1-05` Giới hạn của bảng tra ở Bài 05–06
 - **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`. Mã dàn ý A06 (phần Ví dụ 07.1).
 - **Mặt trang:**
-  - "Chia nhỏ trạng thái liên tục thì bảng tra (lookup table) rất lớn."
-  - hình: `lookup-coverage-deck.svg` (rộng 820 px, H7; nhãn lượt là "1 958 lượt kết thúc thật"; trái: thanh ngang "9 216 ô", phần tô "1 896 ô đã ghé" chiếm 20,6 %, phần còn lại "7 320 ô chưa ghé", dưới thanh "1 958 lượt kết thúc"; phải: hai ô kề "ô vừa sửa" (viền đậm, mũi tên cập nhật) và "ô kề: không đổi" (viền đứt))
-  - "Xấp xỉ hàm (function approximation) cho các trạng thái dùng chung tham số."
-- **Số đếm:** đo 26; trần 40 (trang có hình). Hình (tiêu đề hình "Lunar Lander") thay bảng số liệu, câu "ô chưa ghé giữ giá trị khởi tạo" và câu "cập nhật một ô không chạm ô khác" (NT30). `tabular-vs-parametric.svg` (có $w^\top x$ trước khi định nghĩa) không dùng ở trang này; $w^\top x$ ở `L07-2-01` (bản chấm mạch 1). Số 2 000 lượt và 42 lượt bị cắt ở ghi chú diễn giả.
+  - "Bảng tra (lookup table) lưu một số cho mỗi ô."
+  - hình: `lookup-coverage-deck.svg` (rộng 820 px); alt: "Lunar Lander, biến liên tục chia lưới: 3·4⁵·3 = 9 216 ô. Thanh ngang: phần tô 1 896 ô đã ghé chiếm 20,6 %, phần còn lại 7 320 ô chưa ghé, sau 1 958 lượt. Bên phải hai hàng. Bảng tra: ô vừa sửa tô vàng, ô kề viền đứt, ghi không đổi. Dùng chung w: một nút w nối tới ba ô tô vàng, ghi một tham số, nhiều ô."
+  - "Xấp xỉ hàm (function approximation): các trạng thái dùng chung ít tham số."
+  - "Bảng tra là trường hợp riêng của hàm có tham số, mỗi ô một tham số."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 39 (âm tiết 39, công thức nội dòng 0, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Notebook Lunar Lander chia sáu biến liên tục thành ba hay bốn khoảng và ghép với hai cờ chạm đất, được 9 216 ô. Trong 2 000 lượt huấn luyện, 42 lượt bị cắt ở 1 000 bước; 1 958 lượt kết thúc thật ghé 1 896 ô. Hơn bảy nghìn ô còn lại chỉ có giá trị khởi tạo. Bảng tra có ba giới hạn: số ô tăng theo hàm mũ của số biến, ô càng nhiều thì mỗi ô càng ít mẫu, và cập nhật một ô không đổi ô bên cạnh dù hai trạng thái chỉ khác chút ít về độ cao. Xấp xỉ hàm cho các trạng thái dùng chung tham số, nên một lần ghé dạy được cả trạng thái gần nó. (≈ 145 âm tiết)
 - **Lý do:** NT-RL-14 bước 1 (bài toán: không gian lớn, số mẫu ít); số liệu Ví dụ 07.1. **Mục tiêu:** 1. **Liên kết:** ← nội dung; → hai bài toán.
 - **Quyết định:** sửa (vòng 1: hình độ phủ thay bảng nhỏ, nêu trạng thái liên tục và lượt kết thúc thật; bản chấm mạch 1 `L07-1-05`).
@@ -244,14 +254,11 @@ Sau bài này, sinh viên có thể: rồi `ol` năm dòng của mục 1.3 (mỗ
 #### `L07-1-06` Hai bài toán với xấp xỉ hàm
 - **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`. Mã dàn ý A08 (Định nghĩa 07.1, phần điều khiển của Định nghĩa 07.2).
 - **Mặt trang:**
-  - "Học $w$ từ các lượt; đặc trưng chọn trước; không biết xác suất chuyển."
-  - bảng `| Học $w$ để` (hai hàng; cột đầu là tên bài toán, ô tiêu đề trống):
-
-    | | Học $w$ để |
-    |---|---|
-    | Dự đoán | với $\pi$ cố định, $\tD{\hat v(s,w)}$ gần $\tD{v_\pi(s)}$ nơi hay ghé |
-    | Điều khiển | chọn chính sách tốt bằng $\tD{\hat q(s,a,w)}$ |
-- **Số đếm:** đo 32; trần 40. Định nghĩa 07.1 đầy đủ ("Dữ liệu:" theo ghi chú: các lượt của $\pi$, $x(s)\in\mathbb R^d$, $x=0$ ở trạng thái kết thúc; $\gamma<1$) ở ghi chú diễn giả; Định nghĩa 07.2 đầy đủ ở `L07-4-01`. Bảng hai hàng thay hai hộp (bản chấm mạch 1: hai bài toán ngang hàng từ đầu).
+  - hai cột (`grid2 fig-right`):
+    - "Dự đoán học tham số $w$ từ các lượt để $\tD{\hat v(s,w)}$ gần $\tD{v_\pi(s)}$ nơi hay ghé."
+    - "Điều khiển dùng giá trị hành động có tham số $\tD{\hat q(s,a,w)}$ để so trực tiếp hai hành động."
+    - hình: `v-vs-q-deck.svg` (rộng 640 px); alt: "Hai cách chọn hành động ở Mát. Nhánh trên: một ô v̂; hai mũi tên chậm (nét liền) và nhanh (nét đứt) tới trạng thái kế, xác suất bị che bằng dấu hỏi, ghi cần mô hình. Nhánh dưới: hai ô q̂ chậm và q̂ nhanh nối bằng dấu so sánh, ghi so trực tiếp."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 34 (âm tiết 30, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Cả hai bài toán giữ giả thiết của Bài 05 và 06: tác tử học từ các lượt, không đọc hàm động lực, mỗi lượt kết thúc với xác suất một. Dữ liệu thêm một hàm đặc trưng chọn trước, không đổi khi học, bằng 0 ở trạng thái kết thúc; $w$ là vector tham số cần học, $d$ là số đặc trưng. Bài toán dự đoán chỉ đòi gần giá trị thật ở trạng thái chính sách hay ghé, vì với số tham số ít hơn số trạng thái thường không khớp được mọi trạng thái. Phi ví dụ: nếu tác tử đọc được xác suất chuyển, nó tính thẳng giá trị bằng quy hoạch động của Bài 03, không cần lượt. Bài toán điều khiển đặt đặc trưng lên cặp trạng thái và hành động; mạch 4 nói chi tiết. (≈ 165 âm tiết)
 - **Lý do:** NT-RL-14 bước 1 (bài toán: có gì, cần gì, cho cả hai bài toán); bản chấm mạch 1 §3 (`L07-1-07` cũ). **Mục tiêu:** khung. **Liên kết:** ← bảng tra; → xe đua làm hai bài toán cụ thể.
 - **Quyết định:** sửa (vòng 1: đặt trước xe đua, đổi tên "Hai bài toán với xấp xỉ hàm", thêm hàng điều khiển; mục 7, lệch 3).
@@ -259,47 +266,59 @@ Sau bài này, sinh viên có thể: rồi `ol` năm dòng của mục 1.3 (mỗ
 #### `L07-1-07` Xe đua với một tham số
 - **Dữ liệu:** `data-buoc="vi-du"`, `data-bai-toan="1"`. Mã dàn ý A07 (Ví dụ 07.2).
 - **Mặt trang:**
-  - "Chính sách $\pi_{\mathrm{deu}}$ chọn đều, $\tB\gamma=\tfrac12$; đặc trưng $x$ là mức nóng."
-  - hình: `racing-feature-deck-base.svg` (rộng 560 px, cột trái; ba nút "Mát (M)", "Nóng (N)", "Quá nhiệt (Q)" ghi "kết thúc"; cạnh ghi hành động "chậm", "nhanh" và phần thưởng; xác suất che; dưới ba nút "$x=1$", "$x=2$", "$x=0$"); hai lớp hiện dần `racing-feature-deck-l1.svg`, `racing-feature-deck-l2.svg` (`figure.trace-stack`, H8): dải "lượt 1: M → N → M → N → Q", thưởng "2, 1, 2, −10", hành động "nh, ch, nh, nh"; dải "lượt 2: M → M → N → Q", thưởng "1, 2, −10", hành động "ch, nh, nh"
-  - cột phải, bảng:
+  - "Chính sách $\pi_{\mathrm{deu}}$ chọn đều, $\tB\gamma=\tfrac12$; đặc trưng $x$ là mức nóng, $\tD{\hat v(s,w)}=w\,x(s)$."
+  - hai cột (`grid2 fig-left`):
+    - chồng lớp (`trace-stack`):
+      - hình: `racing-feature-deck-base.svg` (rộng 560 px); alt: "Xe đua. Ba nút Mát (M), Nóng (N) và Quá nhiệt (Q), ghi kết thúc, giá trị 0. Mỗi cạnh ghi hành động chậm hay nhanh, dấu hỏi cho xác suất bị che, và phần thưởng: từ Mát, chậm +1 về Mát, nhanh +2 sang Mát hay Nóng; từ Nóng, chậm +1 sang Mát hay Nóng, nhanh −10 vào Quá nhiệt. Dưới ba nút: mức nóng x = 1, x = 2, x = 0."
+      - (hiện dần 1) hình: `racing-feature-deck-l1.svg` (rộng 560 px); alt: "Lớp 1, dải lượt 1: M, N, M, N, Q với hành động nh, ch, nh, nh và phần thưởng +2, +1, +2, −10."
+      - (hiện dần 2) hình: `racing-feature-deck-l2.svg` (rộng 560 px); alt: "Lớp 2, dải lượt 2: M, M, N, Q với hành động ch, nh, nh và phần thưởng +1, +2, −10."
+    - bảng:
 
-    | | Dự đoán $w\,x(s)$ | $w=0$ | Giá trị thật (Bài 04) |
-    |---|---|---|---|
-    | Mát | $w$ | $0$ | $\tD{\tfrac{24}{17}}$ |
-    | Nóng | $2w$ | $0$ | $\tD{-\tfrac{84}{17}}$ |
-  - "Không $w$ nào cho hai dự đoán trái dấu như giá trị thật."
-- **Số đếm:** đo 33; trần 40 (trang có hình). Bảng thay vector $(\tfrac{24}{17};-\tfrac{84}{17})$ và câu "Nóng luôn gấp đôi Mát" (cổng NT, câu cụt dễ hiểu là giá trị thật gấp đôi). Hai lượt hiện trên hình là hai lượt mọi bảng chạy tay dùng lại (bản chấm mạch 1). Mốc thô $w=0$ (sai ở cả hai trạng thái) ở ghi chú diễn giả, số ở `L07-2-05`.
+      |  | Dự đoán | tại $w=0$ | $\tD{v_{\pi_{\mathrm{deu}}}}$ (Bài 04) |
+      |---|---|---|---|
+      | Mát | $w$ | $0$ | $\tD{\tfrac{24}{17}}$ |
+      | Nóng | $2w$ | $0$ | $\tD{-\tfrac{84}{17}}$ |
+
+    - "Hai dự đoán luôn cùng dấu, nên không khớp hai giá trị thật trái dấu."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 34 (âm tiết 24, công thức nội dòng 4, chữ bảng 6, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Xe có ba trạng thái: Mát, Nóng và Quá nhiệt, trạng thái kết thúc. Ở Mát và Nóng người lái chọn chậm hay nhanh; lái nhanh ở Nóng cho phần thưởng âm mười và vào Quá nhiệt. Tác tử thấy trạng thái, hành động, phần thưởng, không biết xác suất chuyển. Giá trị thật lấy từ Bài 04. Mỗi trạng thái được mô tả bằng một số, mức nóng, nên $d$ bằng 1. Hàm $w\,x(s)$ cho Nóng gấp đôi Mát, nên hai dự đoán luôn cùng dấu; $w=0$ cho 0 ở cả hai, sai ở cả hai. Hai lượt trên hình là dữ liệu chung của mọi bảng chạy tay trong bài. (≈ 150 âm tiết)
-- **Lý do:** NT-RL-14 bước 2 (ví dụ chung của bài, TB25; mốc thô $w=0$); NT23. Nguồn xe đua: Klein và Abbeel, CS188 (ghi chú diễn giả của `L07-1-09` và trang tài liệu). **Mục tiêu:** 1, 2. **Liên kết:** ← hai bài toán; → câu hỏi về lan cập nhật.
+- **Lý do:** NT-RL-14 bước 2 (ví dụ chung của bài, TB25; mốc thô $w=0$); NT23. Nguồn xe đua: Klein và Abbeel, CS188 (ghi chú diễn giả của `L07-1-09` và trang tài liệu). **Mục tiêu:** 1, 2. **Liên kết:** ← hai bài toán; → ứng dụng.
 - **Quyết định:** thêm (bản cũ dùng chuỗi năm trạng thái; vòng 1: bảng dự đoán–giá trị thật, hai lượt hiện dần, H8).
-
-#### `L07-1-08` Câu hỏi: một cập nhật ở Mát đổi gì ở Nóng
-- **Dữ liệu:** `data-buoc="cau-hoi"`. Mã dàn ý A08.
-- **Mặt trang:**
-  - "**Câu hỏi:** Cập nhật ở Mát tăng $w$ thêm $\tfrac7{16}$. Dự đoán ở Nóng tăng bao nhiêu?"
-  - `ol type="A"`: "$0$" · "$\tfrac7{16}$" · "$\tfrac78$"
-  - (hiện dần 1) "**Lời giải:** C, vì hai trạng thái chung $w$; A là bảng tra, B bỏ qua mức nóng 2."
-  - (hiện dần 1) hiển thị: $$2\cdot\tfrac7{16}=\tfrac78$$
-- **Số đếm:** đo 39; trần 40. Ba phương án (phương án "không tính được" bỏ vì trần 40; nó chung hiểu nhầm với A, mục 1.9).
-- **Ghi chú diễn giả:** Mức tăng của $w$ là dữ kiện cho trước. Một phút cho mỗi người chọn. Phương án A là cách nghĩ của bảng tra: một lần ghé chỉ đổi ô của trạng thái được ghé. Với một tham số dùng chung, mọi trạng thái có đặc trưng khác 0 đều đổi, theo hệ số là đặc trưng của nó. Biết mức đổi của $w$ là đủ để tính. Con số $\tfrac7{16}$ là cập nhật Monte Carlo gradient đầu tiên ở mạch 2. (≈ 95 âm tiết)
-- **Lý do:** NT33 (dự đoán trên ví dụ của mạch; phương án sai theo hiểu nhầm của mục 1.9). **Mục tiêu:** 1. **Liên kết:** ← xe đua; → ứng dụng.
-- **Quyết định:** thêm theo `A08` của dàn ý (vòng 1: câu hỏi nói rõ dữ kiện, lời giải câu đủ, phép nhân hiển thị).
 
 #### `L07-1-09` Ứng dụng: hàm giá trị tuyến tính
 - **Dữ liệu:** `data-buoc="ung-dung"`, `data-bai-toan="1"`. Mã dàn ý A09.
 - **Mặt trang:**
   - "Các hệ thống dưới đây chọn trước đặc trưng và học hệ số từ dữ liệu."
-  - hình: `applications-groups-deck.svg` (rộng 820 px; hai nhóm "dự đoán" (cờ đam, Samuel 1959; Lunar Lander) và "điều khiển" (bộ nhớ DRAM, İpek 2008; Atari 2600, Bellemare 2013; Flappy Bird); Lunar Lander và Flappy Bird ghi nguồn "Bài thực hành"; mỗi hàng cột "đặc trưng" và "học gì"; H9)
-- **Số đếm:** đo 16; trần 40 (trang có hình). Dòng "DQN là mạng Q sâu" bỏ (hàng Atari ghi "Atari 2600", không viết tắt DQN). Năm và tác giả trên hình, nguồn đầy đủ ở ghi chú diễn giả (bản chấm mạch 1 `L07-1-09`).
+  - "Lunar Lander thay bảng 9 216 ô bằng 154 hàm cos và 2 cờ chạm đất."
+  - hình: `applications-groups-deck.svg` (rộng 820 px); alt: "Hai nhóm ứng dụng, mỗi hàng có cột đặc trưng và cột học gì. Nhóm dự đoán: Cờ đam, Samuel 1959, đặc trưng thế cờ, học giá trị thế cờ; Lunar Lander, bài thực hành, Fourier bậc 3, học v̂ của π. Nhóm điều khiển: Bộ nhớ DRAM, İpek 2008, mã hóa ô xếp, học q̂ bằng Sarsa; Atari 2600, Bellemare 2013, đặc trưng thiết kế tay, học q̂ tuyến tính; Flappy Bird, bài thực hành, học q̂ bằng Sarsa."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 32 (âm tiết 32, công thức nội dòng 0, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Nguồn: Samuel (1959) chấm điểm thế cờ đam bằng tổ hợp tuyến tính của đặc trưng vị trí (Sutton và Barto 2018, §16.2, tr. 426–427). İpek và cộng sự (2008) dùng Sarsa chọn lệnh cho bộ điều khiển bộ nhớ truy cập ngẫu nhiên động (DRAM), giá trị hành động tuyến tính trên mã hóa ô xếp 32 lưới (§16.4, tr. 434). Bellemare và cộng sự (2013) báo hệ tốt nhất trên Atari 2600 trước mạng Q sâu dùng hàm tuyến tính trên đặc trưng thiết kế tay (§16.5, tr. 438). Lunar Lander dùng cơ sở Fourier 156 chiều; Flappy Bird dùng mã hóa bốn khối 771 chiều. Xe đua: Klein và Abbeel, CS188. (≈ 150 âm tiết)
-- **Lý do:** NT-RL-14 bước 3 (ứng dụng có nguồn, năm ở ghi chú diễn giả theo `order_check.py`). **Mục tiêu:** khung. **Liên kết:** ← câu hỏi; → vấn đề trung tâm.
+- **Lý do:** NT-RL-14 bước 3 (ứng dụng có nguồn, năm ở ghi chú diễn giả theo `order_check.py`). **Mục tiêu:** khung. **Liên kết:** ← xe đua; → câu hỏi.
 - **Quyết định:** thêm (vòng 1: nhóm dự đoán và điều khiển, năm trên hình, giải nghĩa DRAM, H9).
+
+#### `L07-1-08` Câu hỏi: một cập nhật ở Mát đổi gì ở Nóng
+- **Dữ liệu:** `data-buoc="cau-hoi"`. Mã dàn ý A08.
+- **Mặt trang:**
+  - hộp:
+    - "**Câu hỏi:** Giả sử cập nhật ở Mát tăng $w$ thêm $\tfrac7{16}$. Dự đoán ở Nóng tăng bao nhiêu?"
+  - `ol type="a"`:
+    - "$0$"
+    - "$\tfrac7{16}$"
+    - "$\tfrac78$"
+  - hai cột (`grid2 fig-right`):
+    - (hiện dần 1) "**Lời giải:** c; a ứng với bảng tra, b bỏ hệ số 2."
+    - (hiện dần 1) hình: `shared-parameter-effect-deck.svg` (rộng 820 px); alt: "Hai khung, cập nhật ở Mát. Khung trái, mức nóng: w tăng 7/16; thanh v̂(Mát) từ 0 lên +7/16, mũi tên ghi về 24/17; thanh v̂(Nóng) từ 0 lên +7/8, mũi tên ghi xa −84/17. Khung phải, bảng tra: ô Mát tăng 7/16; v̂(Mát) lên +7/16, về 24/17; v̂(Nóng) +0, không đổi."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 30, công thức nội dòng 5, chữ bảng 0, nhãn dài 0); trần 40.
+- **Ghi chú diễn giả:** Mức tăng của $w$ là dữ kiện cho trước. Một phút cho mỗi người chọn. Phương án A là cách nghĩ của bảng tra: một lần ghé chỉ đổi ô của trạng thái được ghé. Với một tham số dùng chung, mọi trạng thái có đặc trưng khác 0 đều đổi, theo hệ số là đặc trưng của nó. Biết mức đổi của $w$ là đủ để tính. Con số $\tfrac7{16}$ là cập nhật Monte Carlo gradient đầu tiên ở mạch 2. (≈ 95 âm tiết)
+- **Lý do:** NT33 (dự đoán trên ví dụ của mạch; phương án sai theo hiểu nhầm của mục 1.9). **Mục tiêu:** 1. **Liên kết:** ← ứng dụng; → vấn đề trung tâm.
+- **Quyết định:** thêm theo `A08` của dàn ý (vòng 1: câu hỏi nói rõ dữ kiện, lời giải câu đủ, phép nhân hiển thị).
 
 #### `L07-1-10` Vấn đề trung tâm
 - **Dữ liệu:** `data-buoc="van-de"`. Mã dàn ý A05.
 - **Mặt trang:**
-  - hộp "**Câu hỏi:** Khi không gian trạng thái quá lớn để lập bảng, học hàm giá trị từ các lượt thế nào?"
-- **Số đếm:** đo 21; trần 40. Chỉ một hộp "Câu hỏi:" (NT11); câu hỏi đúng câu của ghi chú (NT3).
+  - hộp:
+    - "**Câu hỏi:** Khi không gian trạng thái quá lớn để lập bảng, học hàm giá trị từ các lượt thế nào?"
+- **Số đếm:** `deck_lint --counts` (deck v4c): 21 (âm tiết 21, công thức nội dòng 0, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Bài trả lời theo bốn bước. Mạch 2 đo sai bằng sai số giá trị cân theo tần suất ghé, và Monte Carlo gradient đi theo gradient ngẫu nhiên của nó về cực tiểu. Mạch 3, TD(0) bán gradient, cập nhật sau mỗi chuyển và hội tụ về điểm cố định của toán tử Bellman chiếu khi học theo chính sách. Mạch 4 đặt cùng khung lên giá trị hành động để điều khiển bằng Sarsa. Mạch 5 dùng mục tiêu cực đại của Q-learning và chỉ ra rằng dùng chung tham số, bootstrap và học khác chính sách cùng lúc có thể làm tham số phân kỳ. (≈ 135 âm tiết)
 - **Lý do:** NT11 (một hộp "Câu hỏi:"; câu trả lời từng mạch chỉ ở ghi chú diễn giả). **Mục tiêu:** khung. **Liên kết:** ← ứng dụng; → mạch 2 thừa hưởng "không $w$ nào khớp".
 - **Quyết định:** giữ (vị trí cuối mạch 1 như deck 04–06; mục 7, lệch 2).
@@ -325,13 +344,14 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-00` Hàm giá trị tuyến tính và Monte Carlo gradient (điểm vào mạch 2)
 - **Dữ liệu:** `section.strand-title`, `id="mach-2"`, `data-buoc="tieu-de-mach"`. Mã dàn ý B00.
 - **Mặt trang:**
-  - h2: `span.strand-number` "2." + "Hàm giá trị tuyến tính và Monte Carlo gradient"
-  - `p.strand-keys strand-keys-list`, năm `span.key`:
-    - "hàm tuyến tính và các trường hợp riêng"
-    - "mức lan của một cập nhật"
-    - "sai số giá trị theo tần suất ghé"
-    - "nghiệm cực tiểu của sai số giá trị"
-    - "Monte Carlo gradient và điều kiện hội tụ"
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "2." + "Hàm giá trị tuyến tính và Monte Carlo gradient"
+    - `p.strand-keys strand-keys-list`, 5 `span.key`:
+      - "bảng tra, gộp trạng thái là trường hợp riêng của hàm tuyến tính"
+      - "cập nhật lan theo tích hai vector đặc trưng"
+      - "sai số giá trị cân theo tần suất ghé"
+      - "Monte Carlo gradient tới cực tiểu sai số giá trị"
+      - "hội tụ cần bước học Robbins–Monro"
 - **Số đếm:** không đếm (trang tiêu đề mạch).
 - **Ghi chú diễn giả:** Thừa hưởng: một tham số dùng chung không khớp được giá trị thật ở cả Mát và Nóng. Việc của mạch: viết hàm giá trị tuyến tính tổng quát, đo sai bằng sai số giá trị cân theo tần suất ghé, tìm tham số cực tiểu, rồi tới nó từ các lượt bằng Monte Carlo gradient. Đầu ra: cực tiểu âm 96 phần 119, điều kiện hội tụ, và giới hạn chờ hết lượt. Khung "cũ cộng bước học nhân sai số nhân đặc trưng" dùng lại ở cả bốn thuật toán của bài. (≈ 110 âm tiết)
 - **Lý do:** NT-RL-18 (h2 và khóa là kiến thức thu được). **Mục tiêu:** 1, 2, 3, 4. **Liên kết:** ← vấn đề trung tâm; → hàm tuyến tính.
@@ -340,13 +360,14 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-01` Hàm giá trị tuyến tính và vector đặc trưng (feature vector)
 - **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B01.
 - **Mặt trang:**
-  - hộp "**Định nghĩa.** Mỗi trạng thái có $d$ đặc trưng cố định:"
-  - hiển thị: $$\tD{\hat v(s,w)}=w^\top x(s)=\sum_{i=1}^{d}\underbrace{w_i}_{(1)}\,\underbrace{x_i(s)}_{(2)}$$
-  - chú giải: "(1) hệ số học; (2) đặc trưng."
-  - hiển thị (thay số): $$d=1:\ \ \tD{\hat v(\mathrm N,w)}=w\cdot2,\qquad \nabla_w\tD{\hat v(s,w)}=x(s)$$
-  - "**Trực quan.** $\lvert x_i(s)\rvert$ lớn thì $\tD{\hat v}$ nhạy với $w_i$."
-  - "Đặc trưng đổi khi học vi phạm điều kiện cố định."
-- **Số đếm:** đo 38; trần 40. Hai công thức hiển thị (TB12). Tiếng Anh ở tiêu đề (không đếm). $d$ là số đặc trưng: định nghĩa ghi $\mathbb R^d$, chú giải và ghi chú diễn giả nói tên. "$x=0$ ở trạng thái kết thúc" và ma trận $\Phi$ ở ghi chú diễn giả; $\Phi$ lên mặt trang ở `L07-3-07`. Phi ví dụ của vector đặc trưng (cổng NT, nghiêm trọng). Câu nối "Một tham số không khớp cả hai giá trị; đặc trưng quyết định dự đoán đạt được" (bản chấm toàn bài §3) ở ghi chú diễn giả vì trần.
+  - hộp:
+    - "**Định nghĩa.** $x(s)\in\mathbb R^d$ cố định khi học:"
+    - hiển thị: $$\tD{\hat v(s,w)}=w^\top x(s)=\sum_{i=1}^{d}\underbrace{w_i}_{(1)}\,\underbrace{x_i(s)}_{(2)}$$
+  - chú giải: "(1) hệ số học · (2) đặc trưng"
+  - hiển thị: $$d=1:\ \ \tD{\hat v(\mathrm N,w)}=w\cdot2,\qquad \nabla_w\tD{\hat v(s,w)}=x(s)$$
+  - "**Trực quan.** Đặc trưng lớn, dự đoán nhạy với hệ số đó."
+  - "Đặc trưng $2+w$ ở Nóng cho $\tD{\hat v(\mathrm N,w)}=2w+w^2$: không tuyến tính theo $w$."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 38 (âm tiết 34, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Một tham số không khớp cả hai giá trị của xe đua; câu hỏi của trang là đặc trưng quyết định gì. Mỗi trạng thái được mô tả bằng $d$ số chọn trước, $d$ là số đặc trưng, và mỗi số có một hệ số. Hệ số dùng chung cho mọi trạng thái và được học; đặc trưng cố định khi học, bằng 0 ở trạng thái kết thúc. Hàm tuyến tính theo hệ số, không nhất thiết tuyến tính theo trạng thái. Gradient theo $w$ là vector đặc trưng, không phụ thuộc $w$, nên mọi cập nhật của mạch này dời $w$ theo hướng $x(s)$. Một hàm mô tả trạng thái mà đổi khi $w$ đổi thì không còn là đặc trưng, và gradient không còn bằng $x(s)$. (≈ 160 âm tiết)
 - **Lý do:** NT-RL-14 bước 4; NT31 (công thức trung tâm, thay số $d=1$, "Trực quan."); NT-RL-19 (phi ví dụ); Định nghĩa 07.3. **Mục tiêu:** 1. **Liên kết:** ← vấn đề trung tâm; → ba cách chọn $x$.
 - **Quyết định:** sửa (trang cũ "Xấp xỉ tuyến tính" dùng chuỗi năm trạng thái; vòng 1: câu nối nối với mâu thuẫn của xe đua, phi ví dụ, "Trực quan." câu đủ).
@@ -354,10 +375,11 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-02` Ba cách chọn đặc trưng
 - **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B02.
 - **Mặt trang:**
-  - hình: `feature-columns-deck.svg` (rộng 820 px; ba cột "Mức nóng", "Chỉ thị trạng thái", "Gộp trạng thái"; mỗi cột ghi $x$ và $\hat v$ ở Mát, Nóng: $w,2w$; $w_1,w_2$; $w,w$; cột "Gộp" có khung nhóm bao Mát và Nóng ghi "một nhóm"; tiêu đề hàng "(Mát; Nóng)"; H3)
-  - "Bảng tra (chỉ thị, indicator feature) và gộp trạng thái (state aggregation) là trường hợp riêng."
-  - "$\max(0;w\,x(s))$ không tuyến tính theo $w$: độ dốc đổi tại $w=0$."
-- **Số đếm:** đo 27; trần 40 (trang có hình). Hình thay ba câu mô tả ba cột (NT30); thứ tự vector "(Mát; Nóng)" ghi trên hình (cổng NT, tên dùng trước khi giải thích). Hai câu trường hợp riêng đủ chủ ngữ (bản chấm toàn bài §5); câu "cả hai là trường hợp riêng của hàm tuyến tính" và quy tắc "mỗi trạng thái thuộc đúng một nhóm" ở ghi chú diễn giả, khung nhóm trên hình chở quy tắc. Phi ví dụ nêu đối tượng, thuộc tính vi phạm và lý do (NT-RL-20).
+  - chồng lớp (`r-stack`):
+    - hình: `feature-columns-deck.svg` (rộng 820 px); alt: "Ba cột đặc trưng trên hai trạng thái, thứ tự (Mát; Nóng). Mức nóng, một tham số w: Mát x = 1, v̂ = w; Nóng x = 2, v̂ = 2w; v̂ = (w; 2w). Chỉ thị trạng thái, tức bảng tra: Mát x = (1; 0), v̂ = w1; Nóng x = (0; 1), v̂ = w2; v̂ = (w1; w2). Gộp trạng thái: Mát và Nóng cùng x = 1 trong khung ghi một nhóm, v̂ = (w; w)."
+  - "Bảng tra (chỉ thị, indicator feature) và gộp trạng thái (state aggregation) là trường hợp riêng của hàm tuyến tính."
+  - "Hàm $\max(0;w\,x(s))$ không tuyến tính theo $w$: khi $w<0$, gradient bằng 0."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 32 (âm tiết 29, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Cột giữa là bảng tra viết thành hàm tuyến tính: đặc trưng chỉ thị cho mỗi trạng thái một hệ số riêng, nên số hệ số bằng số trạng thái (Hệ quả 07.4). Cột phải gộp hai trạng thái thành một nhóm: mỗi trạng thái thuộc đúng một nhóm, đặc trưng là chỉ thị của nhóm, nên mọi trạng thái trong nhóm có cùng giá trị ước lượng. Cả bảng tra và gộp trạng thái là trường hợp riêng của hàm tuyến tính. Hàm lấy cực đại với 0 không tuyến tính theo $w$: khi $w$ âm, giá trị bằng 0 ở mọi trạng thái và gradient bằng 0, khác $x(s)$. Notebook Lunar Lander dùng đặc trưng Fourier bậc ba, 156 chiều. (≈ 160 âm tiết)
 - **Lý do:** NT-RL-19 (ví dụ và phi ví dụ cùng đối tượng); yêu cầu tác giả: nói rõ "trường hợp riêng". Ví dụ 07.3, Hệ quả 07.4. **Mục tiêu:** 1. **Liên kết:** ← định nghĩa; → lan cập nhật trên hai cột đầu.
 - **Quyết định:** sửa (trang cũ "Thiết kế đặc trưng" liệt kê họ đặc trưng; vòng 1: hai câu trường hợp riêng, quy tắc một nhóm, tên tiếng Anh đầy đủ).
@@ -365,12 +387,13 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-03` Một cập nhật lan sang trạng thái khác
 - **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B03.
 - **Mặt trang:**
-  - "Khái quát hóa (generalization): cập nhật ở $s$ đổi dự đoán ở $s'$."
-  - "**Mệnh đề.** Với $e$ là mục tiêu trừ dự đoán và $w'=w+\alpha\,e\,x(s)$:"
-  - hiển thị: $$\tD{\hat v(s',w')}-\tD{\hat v(s',w)}=\alpha\,e\,x(s)^\top x(s')$$
-  - hình: `shared-parameter-effect.svg` (rộng 820 px, H10; trái "mức nóng": thanh Mát từ 0 lên "+7/16", mũi tên "về 24/17"; thanh Nóng từ 0 lên "+7/8", mũi tên "xa −84/17"; phải "chỉ thị": Nóng "+0")
-  - "Mát gần đúng hơn, Nóng sai hơn."
-- **Số đếm:** đo 32; trần 40 (trang có hình). Câu định nghĩa khái quát hóa mở trang (bản chấm toàn bài §5); câu "vì" cũ thành ghi chú diễn giả (dòng mở câu bằng "vì" bị chê là câu cụt). Hình chở ba dòng thay số của Ví dụ 07.4 (NT30) và hướng tới giá trị thật (bản chấm mạch 2 §4.1).
+  - hộp:
+    - "**Mệnh đề** (khái quát hóa, generalization)**.** Cập nhật ở $s$ đổi dự đoán ở $s'$:"
+    - hiển thị: $$\tD{\hat v\bigl(s',\,w+\alpha e\,x(s)\bigr)}-\tD{\hat v(s',w)}=\bigl(\alpha e\,x(s)\bigr)^{\top}x(s')=\alpha e\,x(s)^\top x(s')$$
+  - "Bước đầu ở Mát, bước học nhân sai số: $1/4\cdot(\tC{7/4}-0)$, lợi tức trừ dự đoán."
+  - chồng lớp (`r-stack`):
+    - hình: `shared-parameter-effect.svg` (rộng 820 px); alt: "Hai khung, cập nhật ở Mát. Khung trái, mức nóng: w tăng 7/16; thanh v̂(Mát) từ 0 lên +7/16, mũi tên ghi về 24/17; thanh v̂(Nóng) từ 0 lên +7/8, mũi tên ghi xa −84/17. Khung phải, chỉ thị: w1 tăng 7/16; v̂(Mát) lên +7/16, về 24/17; v̂(Nóng) +0, không đổi."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 30 (âm tiết 27, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Mệnh đề đúng vì $\hat v(s',w)=w^\top x(s')$: thay $w'$ vào, phần đổi là bước học nhân sai số nhân tích vô hướng của hai vector đặc trưng. Tích dương thì cùng chiều, âm thì ngược chiều, bằng 0 thì không đổi. Với mức nóng, tích của Mát và Nóng là 2, nên Nóng tăng gấp đôi Mát: Mát tiến về 24 phần 17, Nóng rời xa âm 84 phần 17. Với đặc trưng chỉ thị, tích bằng 0: đúng bảng tra. Với gộp, tích là 1, Nóng tăng đúng bằng Mát. Lan có ích khi trạng thái có đặc trưng gần nhau có giá trị gần nhau; trên xe đua, giá trị thật trái dấu, nên cần một thước đo để cân hai chiều sai. (≈ 165 âm tiết)
 - **Lý do:** NT-RL-14 bước 4 (tính chất dùng để giải); Mệnh đề 07.5. **Mục tiêu:** 1. **Liên kết:** ← ba cách chọn; → cần thước đo sai.
 - **Quyết định:** sửa (trang cũ "Ví dụ: một cập nhật lan" có số chuỗi năm trạng thái; vòng 1: mở bằng định nghĩa khái quát hóa, giải nghĩa $e$, hình chỉ hướng tới giá trị thật).
@@ -378,11 +401,17 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-04` Phân bố ghé theo lượt (on-policy distribution)
 - **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B04.
 - **Mặt trang:**
-  - "**Định nghĩa.** $\eta(s)$: số bước trung bình ở $s$ mỗi lượt; $\mu=\eta/\sum\eta$; $h$: phân bố đầu."
-  - "Sai ở trạng thái hay gặp ảnh hưởng nhiều bước hơn:"
-  - hiển thị: $$\begin{aligned}\eta&=h+P_\pi^\top\eta,\quad h=(1;0)\ \Rightarrow\ \eta=(6;2),\quad \mu=\bigl(\tfrac34;\tfrac14\bigr)\\ \eta(\mathrm N)&=\tfrac14\eta(\mathrm M)+\tfrac14\eta(\mathrm N)=\tfrac14\cdot6+\tfrac14\cdot2=2\end{aligned}$$
-  - hình: `visit-distribution-deck-base.svg` + `visit-distribution-deck-l1.svg`, `visit-distribution-deck-l2.svg` (`figure.trace-stack`, rộng 640 px, H11; đồ thị chuyển, cạnh ghi xác suất 3/4, 1/4, 1/4, 1/4, 1/2; mũi tên "bắt đầu" vào Mát; hai cạnh vào Nóng tô; dưới đồ thị thanh tám ô, sáu ô "Mát", hai ô "Nóng", nhãn "6/8", "2/8", chú thích "trung bình nhiều lượt"); nền: đồ thị và "bắt đầu"; lớp 1: tô hai cạnh vào Nóng (phương trình cân bằng ở dòng thứ hai của khối hiển thị); lớp 2: thanh tám ô
-- **Số đếm:** đo 27; trần 40 (trang có hình). $h$ là phân bố trạng thái đầu và $P_\pi$ là ma trận chuyển dưới $\pi$: câu thứ hai nói vai trò, ghi chú diễn giả nói tên đầy đủ (cổng NT). Câu nối cũ "Sai ở trạng thái hay ghé thì nặng hơn." chuyển vào ghi chú diễn giả. Phi ví dụ của $\mu$ ở `L07-2-06` (cổng NT cho phép một trong hai trang).
+  - hai cột (`grid2 fig-right`):
+    - "Không hệ số nào khớp cả hai trạng thái; sai số cân theo số bước ghé."
+    - hộp:
+      - "**Định nghĩa.** $\eta(s)$: số bước trung bình ở $s$ mỗi lượt; $\mu=\eta/\sum\eta$."
+    - "Bước đầu hoặc đến từ bước trước:"
+    - hiển thị: $$\begin{aligned}\eta(\mathrm M)&=\underbrace{1}_{h(\mathrm M)}+\tfrac34\,\eta(\mathrm M)+\tfrac14\,\eta(\mathrm N)\\ \eta(\mathrm N)&=\tfrac14\,\eta(\mathrm M)+\tfrac14\,\eta(\mathrm N)\\ \eta&=(6;2),\qquad \mu=\bigl(\tfrac34;\tfrac14\bigr)\end{aligned}$$
+    - chồng lớp (`r-stack`):
+      - hình: `visit-distribution-deck-base.svg` (rộng 640 px); alt: "Đồ thị xe đua dưới chính sách chọn đều. Mũi tên bắt đầu vào Mát. Các cạnh ghi xác suất chuyển: Mát về Mát 3/4, Mát sang Nóng 1/4, Nóng về Mát 1/4, Nóng ở Nóng 1/4, Nóng sang Quá nhiệt (kết thúc) 1/2."
+      - (hiện dần 1) hình: `visit-distribution-deck-l1.svg` (rộng 640 px); alt: "Lớp 1: tô hai cạnh đi vào Nóng, từ Mát với 1/4 và từ Nóng với 1/4."
+      - (hiện dần 2) hình: `visit-distribution-deck-l2.svg` (rộng 640 px); alt: "Lớp 2: dưới đồ thị, thanh tám ô, sáu ô Mát và hai ô Nóng, ghi 6/8 và 2/8, trung bình nhiều lượt."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 32, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Sai ở trạng thái hay ghé thì nặng hơn, nên trước hết đếm lần ghé. $h$ là phân bố trạng thái đầu; mọi lượt bắt đầu ở Mát, nên $h=(1;0)$. $P_\pi$ là ma trận xác suất chuyển dưới chính sách chọn đều. Một bước ở $s$ hoặc là bước đầu, hoặc đến từ một bước trước đó; cộng hai nguồn được phương trình trên. Phương trình ở Nóng cho $\eta(\mathrm N)=\tfrac13\eta(\mathrm M)$; thế vào phương trình ở Mát được $\eta(\mathrm M)=6$. Một lượt dài trung bình 8 bước, trong đó 6 bước ở Mát; tỉ lệ này tính trên nhiều lượt nối tiếp. Chuẩn hóa được phân bố ghé theo lượt, ba phần tư và một phần tư. (≈ 165 âm tiết)
 - **Lý do:** NT-RL-14 bước 4; Định nghĩa 07.6, Ví dụ 07.5 (dòng kết quả có số, không chuỗi tính dài, NT23); NT30 (thanh tám ô). **Mục tiêu:** 2. **Liên kết:** ← lan cập nhật; → trọng số của sai số giá trị.
 - **Quyết định:** thêm (bản cũ không tính $\mu$ trên ví dụ; vòng 1: câu nguồn gốc của phương trình, thanh tám ô, ba lớp hiện dần).
@@ -390,12 +419,13 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-05` Sai số giá trị (mean squared value error)
 - **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B05.
 - **Mặt trang:**
-  - hộp "**Định nghĩa.**":
-  - hiển thị: $$\overline{\mathrm{VE}}(w)=\sum_s\underbrace{\mu(s)}_{(1)}\,\underbrace{\bigl[\tD{v_\pi(s)}-\tD{\hat v(s,w)}\bigr]^2}_{(2)}$$
-  - chú giải: "(1) tỉ lệ bước ở $s$; (2) bình phương sai số."
-  - hiển thị (thay số): $$\overline{\mathrm{VE}}(0)=\tfrac34\bigl(\tfrac{24}{17}\bigr)^2+\tfrac14\bigl(\tfrac{84}{17}\bigr)^2=\tfrac{2196}{289}\approx7{,}60$$
-  - "**Trực quan.** Đại lượng này là trung bình có trọng số của các bình phương sai số."
-- **Số đếm:** đo 30; trần 40. Hai công thức hiển thị. Thay số $w=0$ là mốc thô của `L07-1-07`. Câu nối cũ bỏ: chú giải (1) đã nói trọng số.
+  - hộp:
+    - "**Định nghĩa.**"
+    - hiển thị: $$\overline{\mathrm{VE}}(w)=\sum_s\underbrace{\mu(s)}_{(1)}\,\underbrace{\bigl[\tD{v_\pi(s)}-\tD{\hat v(s,w)}\bigr]^2}_{(2)}$$
+  - chú giải: "(1) tỉ lệ bước ở $s$ · (2) bình phương sai số"
+  - hiển thị: $$\overline{\mathrm{VE}}(0)=\tfrac34\bigl(\tfrac{24}{17}\bigr)^2+\tfrac14\bigl(\tfrac{84}{17}\bigr)^2=\tfrac{2196}{289}\approx7{,}60$$
+  - "**Trực quan.** $\sqrt{7{,}60}\approx2{,}76$: độ lệch điển hình của dự đoán tại $w=0$, cùng đơn vị với lợi tức."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 31 (âm tiết 28, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Sai số giá trị cộng bình phương sai số ở từng trạng thái, cân theo tỉ lệ số bước. Lấy đều một bước trong rất nhiều lượt và đo bình phương sai số tại trạng thái của bước đó: kỳ vọng là sai số giá trị. Với $w=0$, sai số ở Mát là 24 phần 17, ở Nóng là 84 phần 17; cân ba phần tư và một phần tư được khoảng 7,60. Bảng hai ô của Bài 05, khi đúng bằng giá trị thật, có sai số giá trị bằng 0. (≈ 115 âm tiết)
 - **Lý do:** NT31 (công thức trung tâm, chú giải ≤ 4 số hạng, thay số, "Trực quan."); Định nghĩa 07.7. **Mục tiêu:** 2. **Liên kết:** ← phân bố ghé; → vì sao cân theo lần ghé.
 - **Quyết định:** sửa (trang cũ "Sai số giá trị" không có thay số; vòng 1: tên tiếng Anh như Định nghĩa 07.7, "Trực quan." câu đủ).
@@ -405,9 +435,10 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 - **Mặt trang:**
   - "Giữ hai bình phương sai số tại $w=0$, chỉ đổi trọng số:"
   - hiển thị: $$\underbrace{\tfrac34\bigl(\tfrac{24}{17}\bigr)^2+\tfrac14\bigl(\tfrac{84}{17}\bigr)^2}_{\mu}\approx7{,}60,\qquad \underbrace{\tfrac12\bigl(\tfrac{24}{17}\bigr)^2+\tfrac12\bigl(\tfrac{84}{17}\bigr)^2}_{(\frac12;\frac12)}\approx13{,}20$$
-  - hình: `two-weightings-deck.svg` (rộng 820 px, H12; hai thanh cùng độ dài: thanh trên ba phần "Mát", một phần "Nóng", nhãn "theo μ"; thanh dưới chia đôi, nhãn "đều"; hai ô sai số "Mát 24/17", "Nóng 84/17" nối tới cả hai thanh)
-  - "Trọng số $(\tfrac12;\tfrac12)$ không là $\mu$, vì Mát chiếm $\tfrac34$ số bước."
-- **Số đếm:** đo 24; trần 40 (trang có hình). Phi ví dụ của sai số giá trị và của $\mu$ (NT-RL-19; cổng NT, nghiêm trọng): chỉ đổi một thuộc tính, trọng số; bình phương và phép cộng giữ nguyên (bản chấm mạch 2 §4.3). Nhãn dưới ngoặc "theo $\mu$", "đều" là nhãn ngắn, không dấu tiếng Việt dài trong `\text{}`; nếu `deck_lint` báo NT26, chuyển hai nhãn ra hình. $\tfrac{3816}{289}\approx13{,}20$ tính bằng Python (`sb-sua/so_mach2.py`). Cực tiểu với trọng số đều ($-\tfrac{144}{85}$) không in: lời giải câu hỏi `L07-2-15`. Sai số lớn nhất ($\tfrac{396}{119}$ ở Nóng) chuyển vào ghi chú diễn giả.
+  - chồng lớp (`r-stack`):
+    - hình: `two-weightings-deck.svg` (rộng 820 px); alt: "Hai thanh cùng độ dài. Thanh trên, theo μ: ba phần Mát, một phần Nóng. Thanh dưới, đều: nửa Mát, nửa Nóng. Hai ô sai số ở w = 0, Mát 24/17 và Nóng 84/17, nối tới cả hai thanh."
+  - "Cập nhật rơi theo $\mu$; cân đều cho Nóng nửa trọng số, dù chỉ 2 trong 8 bước."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 30 (âm tiết 28, công thức nội dòng 2, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Hai tổng có cùng hai bình phương sai số; chỉ trọng số khác. Cân đều cho Nóng một nửa, trong khi tác tử chỉ ở Nóng một phần tư số bước, nên sai số lớn ở Nóng bị đếm quá mức, và tổng gần gấp đôi. Thước đo nào cũng cho một hàm sai số hợp lệ; câu hỏi là thuật toán nào cực tiểu thước đo nào. Monte Carlo gradient cập nhật ở mọi bước với cùng quy tắc, nên trọng số tự nhiên của nó là tỉ lệ bước $\mu$. Một thước đo khác bỏ hẳn trọng số là sai số lớn nhất theo trạng thái; tại cực tiểu của sai số giá trị, nó bằng 396 phần 119, đạt ở Nóng. (≈ 165 âm tiết)
 - **Lý do:** NT-RL-19 (phi ví dụ trước tính chất, vi phạm một thuộc tính), NT-RL-20; NT30 (hai thanh). **Mục tiêu:** 2. **Liên kết:** ← định nghĩa; → cực tiểu của thước đo đúng.
 - **Quyết định:** sửa (vòng 1: đổi chỗ với trang cực tiểu; phi ví dụ sai số lớn nhất đổi ba thuộc tính nên thay bằng trọng số đều; mục 7, lệch 5).
@@ -415,13 +446,13 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-07` Nghiệm cực tiểu của sai số giá trị
 - **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B07.
 - **Mặt trang:**
-  - hai cột; trái:
-    - "**Mệnh đề.** Nếu $\Sigma_\mu=\sum_s\mu(s)x(s)x(s)^\top$ khả nghịch, cực tiểu duy nhất là nơi gradient bằng 0:"
-    - hiển thị: $$-\tfrac12\nabla\overline{\mathrm{VE}}(w)=z_\mu-\Sigma_\mu w=0\ \Rightarrow\ w_{\mathrm{MC}}=\Sigma_\mu^{-1}z_\mu,\qquad z_\mu=\sum_s\mu(s)\,\tD{v_\pi(s)}\,x(s)$$
-    - hiển thị (thay số, `aligned`, hai dòng): $$\begin{aligned}\Sigma_\mu&=\tfrac34\cdot1+\tfrac14\cdot4=\tfrac74,\qquad z_\mu=\tfrac{18}{17}-\tfrac{42}{17}=-\tfrac{24}{17}\\ w_{\mathrm{MC}}&=-\tfrac{96}{119}\approx-0{,}807,\qquad \overline{\mathrm{VE}}(w_{\mathrm{MC}})\approx6{,}46\end{aligned}$$
-    - "Đáy nằm phía âm vì đóng góp của Nóng lớn hơn."
-  - phải: hình `ve-curve-deck.svg` (rộng 720 px, H13; parabol, "$w = 0$", "7,60", "đáy 6,46", "$w_{\mathrm{MC}}$"; dưới trục, tại $w=0$, hai mũi tên ngược chiều "Mát +18/17", "Nóng −42/17" và mũi tên tổng "−24/17" chỉ về phía đáy)
-- **Số đếm:** đo 26; trần 40 (trang có hình). Hai công thức hiển thị. Câu nối cũ ("hàm bậc hai của $w$") và dòng "vì $\nabla\overline{\mathrm{VE}}=2(\Sigma_\mu w-z_\mu)$" ở ghi chú diễn giả; dòng cuối thay bằng lý do vị trí đáy (bản chấm mạch 2 §4.5). Hai số hạng của $z_\mu$ là hai mũi tên trên hình, tính bằng Python (`sb-sua/so_mach2.py`). Hai cột: trái 500 px, phải 720 px; nếu công thức tràn 500 px thì đặt hình dưới, rộng 720 px.
+  - "**Mệnh đề.** Với $z_\mu=\sum_s\mu(s)\,\tD{v_\pi(s)}\,x(s)$ và $\Sigma_\mu=\sum_s\mu(s)x(s)x(s)^\top$ khả nghịch, cực tiểu duy nhất $w_{\mathrm{MC}}$, giới hạn của Monte Carlo gradient, thỏa:"
+  - hai cột (`grid2 fig-right`):
+    - hiển thị: $$\begin{aligned}-\tfrac12\nabla\overline{\mathrm{VE}}&=z_\mu-\Sigma_\mu w=0\\ \Sigma_\mu&=\tfrac34\cdot1+\tfrac14\cdot4=\tfrac74\\ z_\mu&=\tfrac{3\cdot24-84\cdot2}{4\cdot17}=-\tfrac{24}{17}\\ w_{\mathrm{MC}}&=\Sigma_\mu^{-1}z_\mu=-\tfrac{96}{119}\\ \min\overline{\mathrm{VE}}&=\overline{\mathrm{VE}}(0)-z_\mu^2/\Sigma_\mu\end{aligned}$$
+    - "Đáy 6,46 nằm ở phía $w<0$ vì đóng góp của Nóng lớn hơn của Mát."
+    - chồng lớp (`r-stack`):
+      - hình: `ve-curve-deck.svg` (rộng 720 px); alt: "Parabol sai số giá trị theo w với mức nóng. Tại w = 0 giá trị 7,60; đáy 6,46 tại w_MC, khoảng −0,807. Dưới trục, tại w = 0, hai mũi tên ngược chiều: Mát +18/17, Nóng −42/17; mũi tên tổng −24/17 chỉ về phía đáy."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 31, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Với hàm tuyến tính, khai triển bình phương thì sai số giá trị là hàm bậc hai của $w$ với ma trận $\Sigma_\mu$. Gradient bằng hai lần $\Sigma_\mu w$ trừ $z_\mu$, bằng 0 tại nghiệm của hệ chuẩn. $\Sigma_\mu$ khả nghịch thì xác định dương, nên cực tiểu duy nhất. Khả nghịch nghĩa là các cột của ma trận đặc trưng độc lập tuyến tính trên trạng thái được ghé; với $d=1$, là có một trạng thái được ghé với đặc trưng khác 0. $\Sigma_\mu$ quyết định độ cong; $z_\mu$ cộng đóng góp của giá trị thật theo đặc trưng. Nóng ít được ghé nhưng có giá trị lớn hơn và đặc trưng gấp đôi, nên kéo đáy về phía âm. Đáy là 13068 phần 2023, khoảng 6,46, không chạm 0: đó là sai số nhỏ nhất mà mức nóng cho phép, dù dùng thuật toán nào. (≈ 185 âm tiết)
 - **Lý do:** NT-RL-14 bước 4 (điểm đích của thuật toán chính); Mệnh đề 07.8; NT30 (mũi tên đóng góp). **Mục tiêu:** 2, 4. **Liên kết:** ← vì sao cân theo lần ghé; → tác tử không biết $v_\pi$, $\mu$.
 - **Quyết định:** thêm (bản cũ không có nghiệm đóng trên ví dụ chung; vòng 1: đứng sau phi ví dụ, hình đóng góp).
@@ -429,47 +460,49 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-08` Ý tưởng: lợi tức thay giá trị chưa biết
 - **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="mc-gradient"`. Mã dàn ý B08.
 - **Mặt trang:**
-  - "**Trực quan.** Lợi tức trung bình bằng giá trị thật; cập nhật mọi lần ghé tự tạo trọng số $\mu$."
+  - "**Trực quan.** Lợi tức trung bình bằng giá trị thật."
   - hiển thị: $$w\leftarrow w+\alpha\,\bigl[\underbrace{\tC{G_t}}_{(1)}-\underbrace{\tD{\hat v(S_t,w)}}_{(2)}\bigr]\,\underbrace{x(S_t)}_{(3)}$$
-  - chú giải: "(1) lợi tức; (2) dự đoán; (3) đặc trưng."
-  - hiển thị (thay số, lượt 1, $t=0$): $$w\leftarrow0+\tfrac14\bigl(\tfrac74-0\bigr)\cdot1=\tfrac7{16}$$
-  - hình: `visit-distribution-deck-bar.svg` (rộng 560 px, H11b; thanh tám ô của `L07-2-04`, sáu ô "Mát" nối "6 lần", hai ô "Nóng" nối "2 lần", cả hai vào khối "cùng quy tắc"; nhãn thanh "trung bình nhiều lượt")
-- **Số đếm:** đo 29; trần 40 (trang có hình). Hai câu đầu theo bản chấm toàn bài §5.1 (hai phép thay thế). Dòng "Trực quan." cũ ("$G_t$ không chệch …") ở ghi chú diễn giả; hình thanh tám ô chở ý "trạng thái thường gặp được cập nhật nhiều hơn" (NT30). Tên tiếng Anh *gradient Monte Carlo* ở trang nội dung `L07-1-04` không có; đặt ở tiêu đề listing `L07-2-09`.
+  - chú giải: "(1) lợi tức · (2) dự đoán · (3) đặc trưng"
+  - hai cột (`grid2 fig-right`):
+    - "Mỗi bước là bước gradient của bình phương sai số; lượt 1:"
+    - hiển thị: $$\begin{gathered}\bigl[\tC{G_t}-\tD{\hat v}\bigr]\,x(S_t)=-\tfrac12\nabla_w\bigl[\tC{G_t}-\tD{\hat v}\bigr]^2\\ \tC{G_0}=2+\tfrac12\cdot1+\tfrac14\cdot2-\tfrac18\cdot10=\tC{\tfrac74}\\ w\leftarrow0+\tfrac14\bigl(\tC{\tfrac74}-\tD0\bigr)\cdot1=\tfrac7{16}\end{gathered}$$
+    - chồng lớp (`r-stack`):
+      - hình: `visit-distribution-deck-bar.svg` (rộng 560 px); alt: "Thanh tám ô, trung bình nhiều lượt: sáu ô Mát nối tới nhãn 6 lần, hai ô Nóng nối tới nhãn 2 lần; cả hai đi vào khối cùng quy tắc."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 31 (âm tiết 31, công thức nội dòng 0, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Gradient của sai số giá trị là tổng theo $\mu$ của sai số nhân đặc trưng. Tác tử không biết giá trị thật và không biết $\mu$. Lợi tức có kỳ vọng bằng giá trị thật, nên thay được giá trị thật. Còn $\mu$ không cần tính: mỗi lượt có trung bình 6 bước ở Mát và 2 bước ở Nóng, và mỗi bước cho một cập nhật cùng quy tắc, nên Mát tự được cập nhật nhiều gấp ba. Lợi tức không chứa $w$, nên mỗi số hạng là gradient đầy đủ của một bình phương sai số; theo Mệnh đề 07.9, trung bình các cập nhật của một lượt theo hướng âm gradient của sai số giá trị. Cập nhật đầu đặt $w$ bằng 7 phần 16, đúng số của câu hỏi mạch 1; lợi tức 7 phần 4 tính ngược từ lượt 1. (≈ 175 âm tiết)
 - **Lý do:** NT-RL-14 bước 5 (tính chất được khai thác: gradient của $\overline{\mathrm{VE}}$; một cập nhật tính tay); NT31. **Mục tiêu:** 3. **Liên kết:** ← cực tiểu; → listing.
 - **Quyết định:** sửa (trang cũ "Monte Carlo gradient" gộp ý tưởng và thuật toán; vòng 1: hai phép thay thế lên mặt trang, hình thanh tám ô dùng lại).
 
-#### `L07-2-09` Thuật toán Monte Carlo gradient (gradient Monte Carlo, MC-GRADIENT)
+#### `L07-2-09` Thuật toán Monte Carlo gradient
 - **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="1"`, `data-thuat-toan="mc-gradient"`, `data-vai="chinh"`. Mã dàn ý B09.
 - **Mặt trang:**
-  - câu nối: "Dòng 2.3 sửa hệ số thay cho ô."
-  - "**Đầu vào:** $K$ lượt của $\pi$; $\alpha_k$ hằng trong lượt. **Đầu ra:** $w$."
-  - listing hai cột (`div.algo-listing-cols code-left`; dòng 2.3 và lời gọi `CẬP-NHẬT-GRADIENT` có `span.line-changed`):
-    - trái:
+  - "Monte Carlo gradient (gradient Monte Carlo) sửa hệ số chung."
+  - "**Đầu vào:** $K$ lượt, $\alpha_k$ hằng trong lượt; **Đầu ra:** $w$."
+  - listing hai cột (`algo-listing-cols`):
+    - listing (`algo-listing`):
       ```
-      MC-GRADIENT(π, x, γ, K, (α_k))
-      1   w ← 0
-      2   với k = 1, …, K:
-      2.1 →  (S_0, R_1, …, R_T, S_T) ← SINH-LƯỢT(π)   ▷ lượt bị cắt: bỏ
-      2.2 →  (G_0, …, G_{T−1}) ← TÍNH-LỢI-TỨC(R_1, …, R_T, γ)
-      2.3 →  với t = 0, 1, …, T − 1:   ▷ duyệt xuôi                [đổi]
-      →  →  w ← CẬP-NHẬT-GRADIENT(w, x(S_t), G_t, α_k)           [đổi]
-      3   trả w
+      MC-GRADIENT(π, x, γ, K, (αk))
+      1  w ← 0
+      2  với k = 1, …, K:  ▷ bỏ lượt chưa kết thúc
+      2.1  (S0, R1, …, RT, ST) ← SINH-LƯỢT(π)
+      2.2  (G0, …, GT−1) ← TÍNH-LỢI-TỨC(R1, …, RT, γ)
+      2.3  với t = 0, 1, …, T − 1:  ▷ duyệt xuôi   [đổi]
+            w ← CẬP-NHẬT-GRADIENT(w, x(St), Gt, αk)   [đổi]
+      3  trả w
       ```
-    - phải:
+    - listing (`algo-listing`):
       ```
-      TÍNH-LỢI-TỨC(R_1, …, R_T, γ)
+      TÍNH-LỢI-TỨC(R1, …, RT, γ)
       1  G ← 0
-      2  với t = T − 1, …, 0:   ▷ duyệt ngược
-      →  G ← R_{t+1} + γ G;  G_t ← G
-      3  trả (G_0, …, G_{T−1})
-
+      2  với t = T − 1, …, 0:  ▷ duyệt ngược
+          G ← Rt+1 + γ G;  Gt ← G
+      3  trả (G0, …, GT−1)
       CẬP-NHẬT-GRADIENT(w, x, Y, α)
-      1  e ← Y − wᵀx   ▷ sai số
+      1  e ← Y − w⊤x  ▷ sai số
       2  trả w + α e x
       ```
-  - "Chỉ thị trạng thái cho lại Monte Carlo dạng bảng."
-- **Số đếm:** đo 31 (ngoài khối mã); trần 40. Cột trái 8 dòng, cột phải 9 dòng (≤ 14). Listing theo Thuật toán 07.10 của ghi chú; thân `TÍNH-LỢI-TỨC` theo Thuật toán 05.9 và hàm `compute_returns`. $K$, $\alpha_k$ giải nghĩa ở dòng đầu vào; $T$ là độ dài lượt, quy ước của Bài 05 (ghi chú diễn giả). Chi phí $O(dT)$ chuyển sang `L07-2-14` (bản chấm toàn bài, bước 8). Câu trường hợp riêng không dùng ký hiệu $e_s$ (cổng NT).
+  - "Monte Carlo dạng bảng là trường hợp riêng với đặc trưng chỉ thị."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 34 (âm tiết 31, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Thân chính sinh một lượt, tính mọi lợi tức bằng một lần duyệt ngược, rồi duyệt xuôi và gọi thủ tục cập nhật ở mỗi bước. $T$ là số bước của lượt, như Bài 05. Lượt bị cắt trước khi kết thúc không cho lợi tức đúng, nên bị bỏ. So với Monte Carlo mọi lần ghé của Bài 05 với bước học hằng, chỉ dòng 2.3 đổi: thay vì ghi vào ô của trạng thái, thủ tục ghi vào vector dùng chung. Với đặc trưng chỉ thị, $x(S_t)$ có đúng một số 1, nên thủ tục sửa đúng một hệ số: đó là Monte Carlo mọi lần ghé dạng bảng. (≈ 140 âm tiết)
 - **Lý do:** NT-RL-14 bước 6 (listing tách thủ tục con có tên, TB31). **Mục tiêu:** 3. **Liên kết:** ← ý tưởng; → chạy tay.
 - **Quyết định:** sửa (trang cũ có listing một khối, không thủ tục con; vòng 1: đầu vào đủ, chi phí chuyển đi, câu trường hợp riêng bằng chữ).
@@ -477,26 +510,30 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-10` Chạy tay Monte Carlo gradient trên hai lượt
 - **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="mc-gradient"`. Mã dàn ý B10.
 - **Mặt trang:**
-  - câu nối: "Hai lượt xe đua, $\alpha=\tfrac14$, $w=0$; mỗi hàng một lời gọi."
-  - bảng dữ kiện nhỏ:
+  - bảng `calc`:
 
-    | Lượt | Dãy |
-    |---|---|
-    | 1 | $\mathrm M\xrightarrow{\mathrm{nh},\,\tA2}\mathrm N\xrightarrow{\mathrm{ch},\,\tA1}\mathrm M\xrightarrow{\mathrm{nh},\,\tA2}\mathrm N\xrightarrow{\mathrm{nh},\,\tA{-10}}\mathrm Q$ |
-    | 2 | $\mathrm M\xrightarrow{\mathrm{ch},\,\tA1}\mathrm M\xrightarrow{\mathrm{nh},\,\tA2}\mathrm N\xrightarrow{\mathrm{nh},\,\tA{-10}}\mathrm Q$ |
-  - bảng `table.trace.calc`, mỗi hàng `tr.trace-step.fragment` (hiện dần 1–7):
+    | Lượt | Dãy, với $\alpha=1/4$, $w_0=0$ | Lợi tức |
+    |---|---|---|
+    | 1 | $\mathrm M\xrightarrow{\mathrm{nh},\,\tA2}\mathrm N\xrightarrow{\mathrm{ch},\,\tA1}\mathrm M\xrightarrow{\mathrm{nh},\,\tA2}\mathrm N\xrightarrow{\mathrm{nh},\,\tA{-10}}\mathrm Q$ | $\tC{(\tfrac74,-\tfrac12,-3,-10)}$ |
+    | 2 | $\mathrm M\xrightarrow{\mathrm{ch},\,\tA1}\mathrm M\xrightarrow{\mathrm{nh},\,\tA2}\mathrm N\xrightarrow{\mathrm{nh},\,\tA{-10}}\mathrm Q$ | $\tC{(-\tfrac12,-3,-10)}$ |
 
-    | Lượt | $t$ | $S_t$ | $\tC{G_t}$ | $\tD{\hat v(S_t,w)}$ | $e$ | $w$ mới |
-    |---:|---:|---|---:|---:|---:|---:|
-    | 1 | 0 | $\mathrm M$ | $\tfrac74$ | $0$ | $\tfrac74$ | $\tfrac7{16}$ |
-    | 1 | 1 | $\mathrm N$ | $-\tfrac12$ | $\tfrac78$ | $-\tfrac{11}8$ | $-\tfrac14$ |
-    | 1 | 2 | $\mathrm M$ | $-3$ | $-\tfrac14$ | $-\tfrac{11}4$ | $-\tfrac{15}{16}$ |
-    | 1 | 3 | $\mathrm N$ | $-10$ | $-\tfrac{15}8$ | $-\tfrac{65}8$ | $-5$ |
-    | 2 | 0 | $\mathrm M$ | $-\tfrac12$ | $-5$ | $\tfrac92$ | $-\tfrac{31}8$ |
-    | 2 | 1 | $\mathrm M$ | $-3$ | $-\tfrac{31}8$ | $\tfrac78$ | $-\tfrac{117}{32}$ |
-    | 2 | 2 | $\mathrm N$ | $-10$ | $-\tfrac{117}{16}$ | $-\tfrac{43}{16}$ | $-5$ |
-  - (hiện dần 8) "Ở Nóng, $\tfrac14\cdot2^2=1$: bước cuối sửa hết sai số, nên mỗi lượt kết thúc ở $w=-5$."
-- **Số đếm:** đo 31; trần 40. Câu nối ≤ 12 từ (cổng NT); mã trang trong câu nối là liên kết nội bộ, người viết deck ghi "Hai lượt ở trang xe đua" nếu `deck_lint` báo VP8. Cột $\tC{G_t}$ hiện trước cả bảng ở lớp 0 (lợi tức tính ngược trước các cập nhật xuôi, bản chấm mạch 2 §4.7); đường nối mảnh "×2" từ $w$ mới của hàng 1 sang $\hat v$ hàng 2 (`td.trace-link`, nếu CSS không có thì ở ghi chú diễn giả). Ô $w$ mới tô `td.trace-cell-changed`. Hai bảng: nếu cao quá 720 px, đặt bảng dữ kiện thành hai dòng hiển thị trên đầu trang.
+  - hai cột (`grid2 fig-left`):
+    - bảng `trace calc` (hàng 2–8 hiện dần):
+
+      | Lượt | $t$ | $S_t$ | $\tC{G_t}$ | $\tD{\hat v(S_t,w)}$ | $e$ | $w$ mới |
+      |---|---|---|---|---|---|---|
+      | 1 | $0$ | $\mathrm M$ | $\tfrac74$ | $0$ | $\tfrac74$ | $\tfrac7{16}$ |
+      | 1 | $1$ | $\mathrm N$ | $-\tfrac12$ | $\tfrac78$ | $-\tfrac{11}8$ | $-\tfrac14$ |
+      | 1 | $2$ | $\mathrm M$ | $-3$ | $-\tfrac14$ | $-\tfrac{11}4$ | $-\tfrac{15}{16}$ |
+      | 1 | $3$ | $\mathrm N$ | $-10$ | $-\tfrac{15}8$ | $-\tfrac{65}8$ | $-5$ |
+      | 2 | $0$ | $\mathrm M$ | $-\tfrac12$ | $-5$ | $\tfrac92$ | $-\tfrac{31}8$ |
+      | 2 | $1$ | $\mathrm M$ | $-3$ | $-\tfrac{31}8$ | $\tfrac78$ | $-\tfrac{117}{32}$ |
+      | 2 | $2$ | $\mathrm N$ | $-10$ | $-\tfrac{117}{16}$ | $-\tfrac{43}{16}$ | $-5$ |
+
+    - (hiện dần 8) chồng lớp (`r-stack fragment`):
+      - hình: `mc-w-trajectory-deck.svg` (rộng 520 px); alt: "Quỹ đạo của w với bước học cố định 1/4. Đường w theo số cập nhật, 90 cập nhật trên 12 lượt xe đua: hai lượt chạy tay (vùng tô, w = 7/16, −1/4, −15/16, −5, −31/8, −117/32, −5) rồi 10 lượt sinh ngẫu nhiên. w dao động từ −5 đến khoảng 2,6, quanh đường nét đứt w_MC ≈ −0,81 (trung bình dài hạn khoảng −0,78). Mọi chấm cuối lượt đều ở −5, vì bước cuối ở Nóng sửa hết sai số; với bước học cố định, w không dừng ở đáy."
+    - (hiện dần 8) "Nóng: $1/4\cdot2^2=1$, dự đoán nhảy tới đúng lợi tức; bước cuối là −10."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 20 (âm tiết 12, công thức nội dòng 1, chữ bảng 7, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Cột lợi tức tính trước, ngược từ cuối lượt với gamma một phần hai: lượt 1 cho 7 phần 4, âm một phần hai, âm 3, âm 10; lượt 2 cho âm một phần hai, âm 3, âm 10. Rồi các cập nhật đi xuôi. Hàng đầu là cập nhật của trang ý tưởng. Hàng hai: ở Nóng giá trị ước lượng là 2 nhân 7 phần 16, tức 7 phần 8; sai số âm 11 phần 8; $w$ giảm một phần tư nhân sai số nhân 2. Ở Nóng, bước học nhân bình phương đặc trưng bằng 1, nên bước cuối đặt giá trị ở Nóng đúng bằng âm 10 và $w$ bằng âm 5 bất kể trước đó; với bước học một phần tám thì $w$ chia đôi trừ 5 phần 2. Âm 5 xa cực tiểu âm 0,807: bước học hằng làm $w$ đi theo mẫu cuối. (≈ 185 âm tiết)
 - **Lý do:** NT23 (ví dụ của mạch, mỗi hàng một bước); NT-RL-14 bước 6 (chạy tay ngay sau listing). **Mục tiêu:** 3. **Liên kết:** ← listing; → cài đặt.
 - **Quyết định:** sửa (trang cũ chạy tay trên chuỗi năm trạng thái; vòng 1: câu nối ngắn, lợi tức hiện trước, câu kết đủ).
@@ -504,12 +541,17 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-11` Cài đặt Monte Carlo gradient
 - **Dữ liệu:** `data-buoc="cai-dat"`, `data-bai-toan="1"`, `data-thuat-toan="mc-gradient"`. Mã dàn ý B11.
 - **Mặt trang:**
-  - danh sách (ba mục):
-    - "Đặc trưng ở trạng thái kết thúc bằng 0."
-    - "Bỏ lượt bị cắt vì chưa đủ lợi tức; dữ liệu có thể lệch."
-    - "$\kappa$: phần sai số sửa mỗi bước:"
-  - hiển thị: $$\alpha=\frac{\kappa}{\mathbb E_\mu\lVert x\rVert^2},\qquad \kappa=\tfrac14\cdot\tfrac74=\tfrac7{16}$$
-- **Số đếm:** đo 30; trần 40. Không đoạn mã (NT-RL-14 bước 7). "Tính lợi tức ngược, rồi cập nhật xuôi" đã là chú thích của listing, chuyển vào ghi chú diễn giả. Hệ số đổi tên $c\to\kappa$ để không trùng $\mathbf c$ của mạch 3 (cổng NT); phép chọn bước học thành khối hiển thị (bản chấm mạch 2 §5.1). $\mathbb E_\mu\lVert x\rVert^2=\tfrac74$ là $\Sigma_\mu$ của `L07-2-07` với $d=1$. Lệch phân bố khi bỏ lượt bị cắt theo ghi chú, phần Đọc thêm "Lượt bị cắt ngắn".
+  - hai cột (`grid2 fig-right`):
+    - `ul`:
+      - "Mỗi lượt $O(dT)$ phép tính, bộ nhớ $O(T)$."
+      - "Mệnh đề khái quát hóa: cập nhật sửa phần $\alpha\lVert x(s)\rVert^2$ sai số tại đó."
+      - "Chọn trước phần sửa trung bình $\kappa$, suy ra bước học:"
+    - hiển thị: $$\alpha=\frac{\kappa}{\mathbb E_\mu\lVert x\rVert^2}=\frac{\kappa}{\tfrac34\cdot1+\tfrac14\cdot4}=\tfrac47\,\kappa$$
+    - hiển thị: $$\kappa=\tfrac7{16}\ \Rightarrow\ \alpha=\tfrac14$$
+    - "Vượt 1 thì sai số đổi dấu."
+    - chồng lớp (`r-stack`):
+      - hình: `mc-error-share-deck.svg` (rộng 420 px); alt: "Phần sai số được sửa ở mỗi bước, bước học 1/4. Hai cột, mỗi cột cao bằng toàn bộ sai số tại trạng thái đó (khung nét đứt). Ở Mát, một cập nhật với bước học 1/4 sửa phần 1/4·1² = 1/4 của sai số; ở Nóng sửa 1/4·2² = 1, tức toàn bộ. Mát chiếm 3/4 số bước, Nóng 1/4. Đường nét đứt κ = 7/16 = 3/4·1/4 + 1/4·1 là phần trung bình qua các bước."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 40 (âm tiết 36, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Lợi tức tính ngược, rồi cập nhật đi xuôi. Ba hàm của ghi chú: compute_returns cho TÍNH-LỢI-TỨC, gradient_step cho CẬP-NHẬT-GRADIENT, mc_gradient cho MC-GRADIENT; notebook Lunar Lander gọi hàm sau là mc_linear. Notebook bỏ 42 lượt bị cắt ở 1 000 bước; nếu khả năng bị cắt phụ thuộc trạng thái, các lượt còn lại không cùng phân bố với lượt của chính sách. Ở Nóng, bước một phần tư nhân bình phương đặc trưng 4 cho 1: dự đoán nhảy hết sai số, như hàng cuối bảng chạy tay. Sutton và Barto đề nghị chia bước học cho kỳ vọng bình phương chuẩn đặc trưng, để mỗi cập nhật dời dự đoán ở một trạng thái điển hình khoảng một phần kappa của sai số; trên xe đua kappa bằng 7 phần 16, lớn so với 0,01 của notebook. (≈ 170 âm tiết)
 - **Lý do:** NT-RL-14 bước 7; Nhận xét 07.11 (Sutton và Barto 2018, (9.19), tr. 222–223). **Mục tiêu:** 3. **Liên kết:** ← chạy tay; → hội tụ với bước học giảm dần.
 - **Quyết định:** sửa (trang cũ "Monte Carlo gradient trong thực hành" có đoạn mã; vòng 1: bỏ câu nối, câu đủ, mục đích của quy tắc bước học, $\kappa$).
@@ -517,26 +559,34 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-12` Hội tụ: Monte Carlo gradient
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="mc-gradient"`. Mã dàn ý B12.
 - **Mặt trang:**
-  - hộp "**Định lý.**":
-    - "**Giả thiết:** $\mathcal S$ hữu hạn; thưởng, đặc trưng bị chặn; lượt độc lập của $\pi$ cố định, cùng $h$, kết thúc hầu chắc chắn; $\Sigma_\mu$ khả nghịch; $\alpha_k$ hằng trong lượt, Robbins–Monro:"
+  - hộp:
+    - "**Định lý.** **Giả thiết:**"
+    - `ul`:
+      - "hữu hạn trạng thái, thưởng bị chặn;"
+      - "lượt độc lập, cùng $\pi$ và $h$, kết thúc với xác suất 1;"
+      - "$\Sigma_\mu$ khả nghịch;"
+      - "bước học Robbins–Monro, hằng trong lượt:"
     - hiển thị: $$\sum_k\alpha_k=\infty,\qquad \sum_k\alpha_k^2<\infty$$
-    - "**Kết luận:** $w_k\to w_{\mathrm{MC}}$ hầu chắc chắn."
-- **Số đếm:** đo 40; trần 40 (trang "Hội tụ:", trần của `deck_lint`). Giả thiết đủ của Định lý 07.12 (cổng NT, bản chấm toàn bài §4.1); phần chung ($\mathcal S$ hữu hạn, chặn, lượt độc lập cùng $h$, Robbins–Monro) nêu một lần ở đây, `L07-3-08` ghi "giả thiết chung như Monte Carlo gradient" và chỉ nêu điều kiện riêng. "Hầu chắc chắn" là "với xác suất 1" của ghi chú, cùng thuật ngữ các bài 05, 06. Câu nối cũ và dòng "Nhắc lại:" chuyển vào ghi chú diễn giả.
+    - "**Kết luận:** $w_k\to w_{\mathrm{MC}}$ với xác suất 1."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 40 (âm tiết 36, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Hai lượt vừa xét dùng bước học hằng; định lý xét bước học giảm dần. Định lý 07.12 theo Sutton và Barto, trang 202 và 205. Giả thiết chung dùng lại cho TD ở mạch 3: không gian trạng thái hữu hạn, phần thưởng và đặc trưng bị chặn, các lượt độc lập do chính sách cố định sinh ra, cùng phân bố trạng thái đầu $h$, kết thúc với xác suất 1, và bước học thỏa hai điều kiện Robbins–Monro của Bài 05. Ma trận $\Sigma_\mu$ khả nghịch bảo đảm cực tiểu duy nhất. Kết luận nói về tham số sau lượt thứ $k$; giới hạn là cực tiểu toàn cục của sai số giá trị, không phải giá trị thật. Bước học hằng một phần tư không thỏa điều kiện thứ hai. (≈ 165 âm tiết)
 - **Lý do:** NT-RL-14 bước 8 (điểm dừng và điều kiện hội tụ, giả thiết đủ trên mặt trang). **Mục tiêu:** 4. **Liên kết:** ← cài đặt; → ý tưởng chứng minh.
 - **Quyết định:** sửa (trang cũ "Hội tụ" không nêu điểm dừng có số; vòng 1: giả thiết đủ, tách chung và riêng).
 
-#### `L07-2-13` Ý tưởng chứng minh: hội tụ của Monte Carlo gradient
+#### `L07-2-13` Ý tưởng chứng minh: vì sao hội tụ
 - **Dữ liệu:** `data-buoc="y-tuong-chung-minh"`, `data-bai-toan="1"`, `data-thuat-toan="mc-gradient"`. Mã dàn ý B13.
 - **Mặt trang:**
-  - "Giữ $w$ cố định trong lượt:"
-  - hiển thị: $$\Delta w_k=\alpha_k\Bigl[\underbrace{8\cdot\tfrac74\,(w_{\mathrm{MC}}-w)}_{(1)}+\underbrace{\xi_k}_{(2)}\Bigr]$$
-  - chú giải: "(1) hướng trung bình, trung bình 8 bước mỗi lượt; (2) nhiễu, kỳ vọng 0."
-  - danh sách:
-    - "$\sum_k\alpha_k=\infty$: đi tới đáy."
-    - "$\sum_k\alpha_k^2<\infty$: tổng nhiễu hội tụ."
-    - "Sửa $w$ trong lượt thêm sai khác bậc $\alpha_k^2$."
-- **Số đếm:** đo 39; trần 40 (trang "Ý tưởng chứng minh:"). Phần trung bình viết $14(w_{\mathrm{MC}}-w)$ dưới dạng $8\cdot\tfrac74(\dots)$ để thấy độ dài lượt và $\Sigma_\mu$ (bản chấm mạch 2 §4.9; $8\cdot(-\tfrac{24}{17})=14\,w_{\mathrm{MC}}$, `sb-sua/so_mach2.py`). Hai điều kiện viết bằng công thức nội dòng (mỗi công thức đếm 1, gọn hơn lời). Dòng cuối thay viện dẫn số hiệu định lý (cổng NT; bản chấm toàn bài §4.2); "định lý Robbins–Monro của Bài 05" ở ghi chú diễn giả.
+  - "Bỏ qua thay đổi của $w$ trong lượt, cỡ $\alpha_k$; lợi tức trung bình bằng giá trị thật:"
+  - hiển thị: $$\Delta w_k=\alpha_k\Bigl[\underbrace{\textstyle\sum_s\eta(s)\,\bigl[\tD{v_\pi(s)}-w^\top x(s)\bigr]\,x(s)}_{(1)}+\underbrace{\xi_k}_{(2)}\Bigr]$$
+  - chú giải: "(1) hướng cả lượt, 8 lần mỗi bước · (2) nhiễu trung bình 0"
+  - hiển thị: $$(1)=(6+2)\,(z_\mu-\Sigma_\mu w)=(6+2)\cdot\tfrac74\,(w_{\mathrm{MC}}-w)$$
+  - hai cột (`grid2 fig-right`):
+    - `ul`:
+      - "$\sum_k\alpha_k=\infty$: tới đáy."
+      - "$\sum_k\alpha_k^2<\infty$: tổng nhiễu hội tụ."
+    - chồng lớp (`r-stack`):
+      - hình: `mc-pull-wmc-deck.svg` (rộng 720 px); alt: "Hướng trung bình mỗi lượt kéo w về w_MC. Trục số w. Hướng trung bình mỗi lượt là 8·7/4·(w_MC − w) = 14(w_MC − w). Tại w = −2 bằng +284/17, mũi tên chỉ sang phải; tại w = 0 bằng −192/17, mũi tên chỉ sang trái. Cả hai chỉ về w_MC = −96/119, nơi hướng bằng 0; mũi tên dài hơn khi w xa w_MC hơn."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 39 (âm tiết 35, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Tổng cập nhật của một lượt bằng bước học nhân phần trung bình cộng nhiễu. 8 là độ dài trung bình của lượt, 7 phần 4 là $\Sigma_\mu$; phần trung bình bằng 14 nhân $w_{\mathrm{MC}}$ trừ $w$: $w$ ở bên trái đáy thì bị đẩy sang phải, ở bên phải thì bị kéo sang trái. Nhiễu có kỳ vọng 0 khi biết quá khứ và phương sai bị chặn theo bình phương chuẩn của $w$. Điều kiện thứ nhất cho tổng các bước đủ dài; điều kiện thứ hai, như định lý Robbins–Monro của Bài 05, cho tổng nhiễu hội tụ. Thuật toán thật sửa $w$ sau từng lần ghé; khi bước học giảm, sai khác so với bản giữ $w$ cố định có bậc hai theo bước học, với hệ số phụ thuộc độ dài lượt. (≈ 175 âm tiết)
 - **Lý do:** TB28 (trang "Ý tưởng chứng minh" riêng, 3–5 bước); NT-RL-14 bước 8. **Mục tiêu:** 4. **Liên kết:** ← định lý; → giới hạn.
 - **Quyết định:** thêm (bản cũ không có ý tưởng chứng minh; vòng 1: hướng trung bình dạng $w_{\mathrm{MC}}-w$, dòng sai khác bậc hai).
@@ -544,12 +594,16 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-14` Giới hạn của Monte Carlo gradient
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="mc-gradient"`. Mã dàn ý B13 (Nhận xét 07.13).
 - **Mặt trang:**
-  - "Lợi tức không chệch, phương sai lớn; mỗi lượt tốn $O(dT)$."
   - hiển thị: $$\overline{\mathrm{VE}}(w_k)=\underbrace{\overline{\mathrm{VE}}(w_{\mathrm{MC}})}_{(1)}+\underbrace{(w_k-w_{\mathrm{MC}})^\top\Sigma_\mu\,(w_k-w_{\mathrm{MC}})}_{(2)}$$
-  - chú giải: "(1) do đặc trưng; (2) do ước lượng."
-  - hình: `ve-curve-deck-split.svg` (rộng 640 px, H13b; parabol của `L07-2-07`, thêm điểm "$w=-5$" ở mức "37,23"; đoạn đứng từ trục tới "6,46" ghi "(1)", đoạn từ 6,46 lên 37,23 ghi "(2)" và "30,77")
-  - "Trên Lunar Lander, sai số theo lợi tức gồm cả phương sai."
-- **Số đếm:** đo 31; trần 40 (trang có hình). Hình thay chú giải số (NT30); $\overline{\mathrm{VE}}(-5)=\tfrac{43039}{1156}\approx37{,}23$, phần (2) $\approx30{,}77$, tính bằng Python (`sb-sua/so_mach2.py`). Chi phí chuyển từ `L07-2-09` (bản chấm toàn bài, bước 8). Câu nối cũ "Hội tụ về …, nhưng:" thành câu đủ (bản chấm mạch 2 §5.3). Dòng Lunar Lander là liên hệ thực tế của "sai số giá trị" (bản chấm toàn bài §5.2).
+  - hai cột (`grid2 fig-left`):
+    - chồng lớp (`r-stack`):
+      - hình: `ve-curve-deck-split.svg` (rộng 640 px); alt: "Parabol sai số giá trị theo w, đáy 6,46. Điểm w = −5 ở mức 37,23. Đoạn đứng từ trục tới 6,46 ghi (1); đoạn từ 6,46 lên 37,23 ghi (2), dài 30,77."
+    - chú giải: "(1) do đặc trưng · (2) do ước lượng · tách được vì gradient bằng 0 ở đáy"
+    - "Bước học 1/4: hệ số cuối mọi lượt là −5."
+    - "Chờ trung bình 8 bước; lợi tức dàn rộng:"
+    - chồng lớp (`r-stack`):
+      - hình: `mat-return-band-deck.svg` (rộng 480 px); alt: "Lợi tức ở Mát dàn rộng quanh v_π(Mát). Biểu đồ tần suất của lợi tức tại các lần ghé Mát trong 20 000 lượt mô phỏng xe đua (chính sách chọn đều, γ = 1/2): lợi tức trải từ −3 đến gần 4, khoảng 13 % bằng đúng −3, trung bình 1,41, gần v_π(Mát) = 24/17 ≈ 1,41 (đường dọc). Bốn chấm phía trên là bốn lợi tức ở Mát của hai lượt chạy tay: 7/4, −3, −1/2, −3."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 35, công thức nội dòng 0, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Cập nhật đầu tiên của một lượt chỉ có khi lượt kết thúc; một lượt Lunar Lander của notebook dài trung bình khoảng 270 bước. Mỗi cập nhật tốn $O(d)$ phép tính, một lượt $O(dT)$, và bộ nhớ giữ cả lượt. Lợi tức cộng mọi phần thưởng ngẫu nhiên tới cuối lượt, nên nhiễu lớn khi lượt dài, bước học phải nhỏ và cần nhiều lượt. Sai số giá trị tách thành hai phần. Phần đầu do đặc trưng quyết định, 6,46 với mức nóng, không giảm khi chạy thêm. Phần sau là sai số ước lượng: sau hai lượt với bước học hằng, $w=-5$ cho tổng khoảng 37,23; theo định lý, phần này về 0. Notebook không biết giá trị thật, nên đo sai bằng lợi tức của các lượt kiểm tra, và con số ấy còn chứa nhiễu của lợi tức. Muốn giảm phần đầu phải đổi đặc trưng; muốn cập nhật trước khi hết lượt phải đổi mục tiêu. (≈ 205 âm tiết)
 - **Lý do:** NT-RL-14 bước 8 (chi phí, độ chệch, phương sai, giới hạn có số mở cải tiến, bước 9). **Mục tiêu:** 4. **Liên kết:** ← ý tưởng chứng minh; → câu hỏi.
 - **Quyết định:** thêm (mục 7, lệch 6: tách đánh giá thành trang hội tụ và trang giới hạn; vòng 1: chi phí, hình hai phần sai số trên parabol, dòng Lunar Lander).
@@ -557,11 +611,15 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-15` Câu hỏi: lần ghé đầu tiên hội tụ về đâu
 - **Dữ liệu:** `data-buoc="cau-hoi"`, `data-bai-toan="1"`, `data-thuat-toan="mc-gradient"`. Mã dàn ý B14.
 - **Mặt trang:**
-  - "**Câu hỏi:** Monte Carlo gradient lần ghé đầu cân đều hai trạng thái. Với Robbins–Monro, $w_k$ tới đâu?"
-  - `ol type="A"`: "$-\tfrac{96}{119}$" · "$-\tfrac{144}{85}$" · "$\tfrac{24}{17}$"
-  - (hiện dần 1) "**Lời giải:** B; A cân theo $\mu$, C là $v_\pi(\mathrm M)$:"
+  - hộp:
+    - "**Câu hỏi:** Lần ghé đầu bỏ các lần ghé lặp lại trong lượt; trên xe đua, trọng số là $(\tfrac12;\tfrac12)$. Với Robbins–Monro, $w_k$ tới đâu?"
+  - `ol type="a"`:
+    - "$-\tfrac{96}{119}$"
+    - "$-\tfrac{144}{85}$"
+    - "$\tfrac{24}{17}$"
+  - (hiện dần 1) "**Lời giải:** b; a cân theo $\mu$, c là $\tD{v_\pi(\mathrm M)}$:"
   - (hiện dần 1) hiển thị: $$w=\frac{\tfrac12\cdot\tfrac{24}{17}+\tfrac12\cdot2\cdot\bigl(-\tfrac{84}{17}\bigr)}{\tfrac12\cdot1+\tfrac12\cdot4}=-\tfrac{144}{85}$$
-- **Số đếm:** đo 31; trần 40. Câu hỏi về số chưa in (cổng NT; quyết định điều phối 3): dùng phi ví dụ trọng số đều của `L07-2-06` và công thức cực tiểu của `L07-2-07`. Phương án A là hiểu nhầm "mọi biến thể Monte Carlo tới cùng một điểm"; C là hiểu nhầm "mục tiêu không chệch thì ước lượng tiến tới giá trị thật" (mục 1.9). $-\tfrac{144}{85}$ kiểm bằng Python (`sb-sua/so_mach2.py`).
+- **Số đếm:** `deck_lint --counts` (deck v4c): 38 (âm tiết 31, công thức nội dòng 7, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Một phút chọn. Lần ghé đầu cho mỗi trạng thái tối đa một cập nhật mỗi lượt; trên xe đua mọi lượt ghé cả Mát lẫn Nóng, nên hai trạng thái được cân như nhau. Cực tiểu với trọng số đều là âm 144 phần 85, khoảng âm 1,69, khác cực tiểu âm 96 phần 119 của sai số giá trị. Phương án C sai vì hàm $w\,x(s)$ không đi qua giá trị thật; mục tiêu không chệch không kéo theo ước lượng không chệch. (≈ 110 âm tiết)
 - **Lý do:** NT33 (câu hỏi sau ý chính cuối của mạch; phương án sai theo hiểu nhầm; không hỏi lại số đã in). **Mục tiêu:** 2, 4. **Liên kết:** ← giới hạn; → bài tập.
 - **Quyết định:** sửa `B14` của dàn ý (vòng 1: hỏi điểm tới của lần ghé đầu thay cho $w_{\mathrm{MC}}$ đã in).
@@ -569,11 +627,11 @@ Thời lượng mạch 1: 14 phút (bìa đến nội dung 4, bảng tra và hai
 #### `L07-2-16` Bài tập: sai số giá trị với hai cách cân
 - **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="1"`. Mã dàn ý B15. Bài tập 07.2 (c)(d) của ghi chú.
 - **Mặt trang:**
-  - "Xe đua, mức nóng $x=(1;2)$, chính sách $\pi_{\mathrm{deu}}$, mọi lượt bắt đầu ở Mát."
-  - danh sách (a)–(b):
+  - "Xe đua với mức nóng, mọi lượt bắt đầu ở Mát."
+  - `ul`:
     - "(a) Giải thích vì sao Monte Carlo gradient lần ghé đầu cân đều hai trạng thái."
-    - "(b) Tính sai số giá trị theo $\mu$ tại nghiệm cân đều, và so với sai số nhỏ nhất khi cập nhật mọi lần ghé."
-- **Số đếm:** đo 55; trần 80 (trang "Bài tập:" không lời giải). Không nhãn "Câu hỏi:" (cổng NT; quyết định điều phối 2). Chỉ giữ phần chưa in (quyết định điều phối 3): 07.2(a)(b) đã in ở `L07-2-04`–`L07-2-07`; nghiệm $-\tfrac{144}{85}$ là lời giải `L07-2-15`, nên (b) dùng nó làm dữ kiện. Lời giải ($\tfrac{56628}{7225}\approx7{,}84>6{,}46$) ở ghi chú, không trên mặt trang (NT-RL-14 bước 10).
+    - "(b) Tính sai số giá trị theo $\mu$ tại nghiệm cân đều $w=-\tfrac{144}{85}$; so với $\overline{\mathrm{VE}}(w_{\mathrm{MC}})$."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 43 (âm tiết 40, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Câu (a) dùng ý: lần ghé đầu cập nhật mỗi trạng thái tối đa một lần mỗi lượt, nên trọng số là xác suất ghé trong một lượt. Gợi ý: trên xe đua mọi lượt ghé cả Mát lẫn Nóng. Câu (b) thay nghiệm của câu hỏi vừa rồi vào sai số giá trị cân theo ba phần tư và một phần tư. Hai câu (a), (b) của Bài tập 07.2 trong ghi chú tính lại các số của mạch bằng tay. (≈ 95 âm tiết)
 - **Lý do:** NT-RL-14 bước 10; NT-RL-10. **Mục tiêu:** 2. **Liên kết:** ← câu hỏi; → mạch 3.
 - **Quyết định:** sửa (trang cũ "Bài tập" mạch 2 dùng chuỗi năm trạng thái; vòng 1: bỏ nhãn "Câu hỏi:", chỉ giữ hai phần chưa in).
@@ -599,13 +657,14 @@ Thời lượng mạch 2: 30 phút (hàm và đặc trưng 6, phân bố ghé đ
 #### `L07-3-00` TD(0) bán gradient và điểm cố định TD (điểm vào mạch 3)
 - **Dữ liệu:** `section.strand-title`, `id="mach-3"`, `data-buoc="tieu-de-mach"`. Mã dàn ý C00.
 - **Mặt trang:**
-  - h2: `span.strand-number` "3." + "TD(0) bán gradient và điểm cố định TD"
-  - `p.strand-keys strand-keys-list`, năm `span.key`:
-    - "cập nhật ngay sau mỗi chuyển"
-    - "bán gradient giữ mục tiêu khi lấy đạo hàm"
-    - "TD(0) dạng bảng là trường hợp riêng"
-    - "điểm cố định của toán tử Bellman chiếu"
-    - "điều kiện hội tụ khi học theo chính sách"
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "3." + "TD(0) bán gradient và điểm cố định TD"
+    - `p.strand-keys strand-keys-list`, 5 `span.key`:
+      - "cập nhật ngay sau mỗi chuyển"
+      - "bán gradient giữ mục tiêu khi lấy đạo hàm"
+      - "TD(0) dạng bảng là trường hợp riêng"
+      - "điểm cố định TD, khác cực tiểu sai số giá trị"
+      - "điều kiện hội tụ khi học theo chính sách"
 - **Số đếm:** không đếm (trang tiêu đề mạch).
 - **Ghi chú diễn giả:** Thừa hưởng: Monte Carlo gradient hội tụ về cực tiểu của sai số giá trị nhưng chờ hết lượt. Việc của mạch: dùng mục tiêu TD của Bài 05 trên hàm tuyến tính, hiểu vì sao cập nhật mới chỉ là bán gradient, và tìm điểm nó hướng tới. Đầu ra: điểm cố định âm 36 phần 35, định lý hội tụ khi dữ liệu do chính sách đang đánh giá sinh ra, và bảng so sánh với Monte Carlo gradient. (≈ 100 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** 3, 4. **Liên kết:** ← giới hạn của Monte Carlo gradient; → mục tiêu TD.
@@ -614,10 +673,11 @@ Thời lượng mạch 2: 30 phút (hàm và đặc trưng 6, phân bố ghé đ
 #### `L07-3-01` Mục tiêu TD thay lợi tức
 - **Dữ liệu:** `data-buoc="cai-tien"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C01.
 - **Mặt trang:**
-  - câu nối: "Ở lượt 1, Monte Carlo gradient chờ cả bốn bước."
-  - hình: `target-times-deck.svg` (rộng 820 px, H4; dải lượt 1 bốn chuyển; hàng "Monte Carlo": "chờ hết lượt", $G_0,\dots,G_3$ ở cuối; hàng "TD(0)": "sau mỗi chuyển", $Y_0,\dots,Y_3$ dưới từng chuyển; không ghi số)
-  - "**Nhắc lại:** mục tiêu TD của Bài 05, $\tA{R_{t+1}}+\tB\gamma\tD{V(S_{t+1})}$, có ngay sau một chuyển."
-- **Số đếm:** đo 24; trần 40 (trang có hình). Câu nối ≤ 12 từ (cổng NT). Hình không ghi $Y_0=2$, … trước khi tính (H4). Giới hạn có số của thuật toán trước (NT-RL-14 bước 9).
+  - "Một lượt dài trung bình 8 bước."
+  - "Monte Carlo gradient còn bỏ lượt bị cắt."
+  - hình: `target-times-deck.svg` (rộng 820 px); alt: "Trên lượt 1, Monte Carlo gradient giữ w = 0 suốt bốn chuyển và chỉ có mục tiêu khi hết lượt; TD(0) bán gradient có một mục tiêu và một w mới sau mỗi chuyển. Hàng trên, lượt 1: M, nhanh, +2, N, chậm, +1, M, nhanh, +2, N, nhanh, −10, Q. Hàng Monte Carlo gradient: mũi tên đứt ghi chờ hết lượt, dưới mỗi chuyển ghi w = 0, dẫn tới ô G: 7/4, −1/2, −3, −10 ở cuối dải, dưới ô vẫn ghi w = 0. Hàng TD(0) bán gradient, ghi sau mỗi chuyển: bốn ô Y0, Y1, Y2, Y3, dưới lần lượt ghi w = 1/2, w = 5/8, w = 9/8, w = −5."
+  - "**Nhắc lại:** mục tiêu TD của Bài 05, $\tA{R_{t+1}}+\tB\gamma\,\tD{V(S_{t+1})}$, có ngay sau một chuyển."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 29 (âm tiết 28, công thức nội dòng 1, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Dải trên hình là lượt 1. Monte Carlo gradient cần lợi tức, nên bốn cập nhật dồn ở cuối, khi xe đã vào Quá nhiệt. Mục tiêu TD của Bài 05 chỉ cần phần thưởng một bước và giá trị ước lượng ở trạng thái kế, nên có ngay sau chuyển. Trên hàm tuyến tính, giá trị ước lượng ở trạng thái kế là $w$ nhân đặc trưng, nên mục tiêu chứa chính tham số đang học. Một lượt Lunar Lander dài khoảng 270 bước; TD cập nhật ở từng bước. (≈ 120 âm tiết)
 - **Lý do:** NT-RL-14 bước 9 (giới hạn có số mở vòng mới), bước 5 (tính chất được khai thác: bootstrap). **Mục tiêu:** 3. **Liên kết:** ← mạch 2; → cập nhật bán gradient.
 - **Quyết định:** sửa (trang cũ "Từ Monte Carlo sang TD" không có hình thời điểm; vòng 1: câu nối ngắn, hình không số).
@@ -625,12 +685,14 @@ Thời lượng mạch 2: 30 phút (hàm và đặc trưng 6, phân bố ghé đ
 #### `L07-3-02` Cập nhật bán gradient (semi-gradient)
 - **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C02.
 - **Mặt trang:**
-  - hộp "**Định nghĩa.**":
-  - hiển thị: $$w\leftarrow w+\alpha\,\bigl[\underbrace{\tA{R_{t+1}}+\tB\gamma\,\tD{\hat v(S_{t+1},w)}}_{(1)\ \tC{Y_t}}-\tD{\hat v(S_t,w)}\bigr]\,\underbrace{\nabla\tD{\hat v(S_t,w)}}_{(2)}$$
-  - chú giải: "(1) mục tiêu TD, giữ như hằng số; (2) chỉ qua ước lượng, bằng $x(S_t)$."
-  - hiển thị (thay số, chuyển đầu của lượt 1): $$\tC{Y_0}=\tA2+\tB{\tfrac12}\cdot0=2,\quad \delta_0=2-0=2,\quad w=0+\tfrac14\cdot2\cdot1=\tfrac12$$
-  - "**Trực quan.** Khi lấy đạo hàm, thuật toán giữ nguyên mục tiêu TD."
-- **Số đếm:** đo 30; trần 40. Hai công thức hiển thị; thay số thành khối hiển thị (giảm ký hiệu nội dòng, bản chấm mạch 3 §6). Sai số TD $\delta_t=\tC{Y_t}-\tD{\hat v(S_t,w)}$ gọi tên ở ghi chú diễn giả (Bài 05 đã có tên này).
+  - hộp:
+    - "**Định nghĩa.**"
+    - hiển thị: $$w\leftarrow w+\alpha\,\bigl[\underbrace{\tA{R_{t+1}}+\tB\gamma\,\tD{\hat v(S_{t+1},w)}}_{(1)\ \tC{Y_t}}-\tD{\hat v(S_t,w)}\bigr]\,\underbrace{\nabla\tD{\hat v(S_t,w)}}_{(2)}$$
+  - chú giải: "(1) mục tiêu TD · (2) đạo hàm chỉ qua dự đoán ở $S_t$, bằng $x(S_t)$"
+  - "Lượt 1, $t=0$:"
+  - hiển thị: $$\begin{aligned}\tC{Y_0}&=\tA2+\tB{\tfrac12}\cdot\tD0=2\\ \delta_0&=\tC{Y_0}-\tD{\hat v(\mathrm M,w)}=2-0=2\\ w&\leftarrow0+\tfrac14\cdot2\cdot1=\tfrac12\end{aligned}$$
+  - "**Trực quan.** Mục tiêu chứa $w$ nhưng được coi như số cho trước."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 33 (âm tiết 29, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Nhắc lại từ Bài 05: mục tiêu TD và sai số TD, với ô $V$ thay bằng giá trị ước lượng. Mục tiêu chứa $w$, nên nếu lấy đạo hàm của bình phương sai số theo $w$ một cách đầy đủ, sẽ có thêm một số hạng đến từ mục tiêu. Cập nhật bán gradient bỏ số hạng đó: mục tiêu được giữ như hằng số, đạo hàm chỉ đi qua ước lượng ở trạng thái hiện tại. Với hàm tuyến tính, đạo hàm đó là vector đặc trưng. Chuyển đầu của lượt 1 cho mục tiêu 2, sai số 2, và $w$ thành một phần hai; vì $w=0$, phần dự đoán tương lai chưa lộ ra, chuyển thứ hai sẽ cho thấy nó. (≈ 145 âm tiết)
 - **Lý do:** NT-RL-14 bước 5 (ý tưởng, một cập nhật tính tay); NT31; Định nghĩa 07.14, Ví dụ 07.8. **Mục tiêu:** 3. **Liên kết:** ← mục tiêu TD; → vì sao gọi là bán gradient.
 - **Quyết định:** sửa (trang cũ "TD(0) bán gradient" không có thay số; vòng 1: "Trực quan." câu đủ, thay số hiển thị).
@@ -638,12 +700,16 @@ Thời lượng mạch 2: 30 phút (hàm và đặc trưng 6, phân bố ghé đ
 #### `L07-3-03` Bán gradient và hướng giảm đầy đủ
 - **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C03.
 - **Mặt trang:**
-  - câu nối: "Chuyển Nóng → Mát, $w=\tfrac12$."
-  - hình: `semi-full-gradient-deck-l1.svg` rồi `semi-full-gradient-deck-l2.svg` (rộng 720 px, H14; hai ảnh đầy đủ thay nhau, không chồng; nút "$w$ = 1/2" tách hai nhánh: nhánh trái tới "$\hat v$(Nóng) = 1", nhánh phải tới "$\hat v$(Mát) = 1/2" rồi "mục tiêu 5/4"; hai nhánh gặp ở "δ = 1/4"; lớp 1: đường qua Nóng tô, nhánh mục tiêu có vạch chặn, mũi tên "hướng bán gradient" (cả hai ảnh ghi "trước khi nhân bước học") $\tfrac12$; lớp 2: nhánh mục tiêu mở, mũi tên "hướng giảm của $\tfrac12\delta_1^2$" $\tfrac38$, đoạn chênh "−1/8")
-  - hiển thị (`aligned`): $$\begin{aligned}\delta_1\,x(\mathrm N)&=\tfrac14\cdot2=\tfrac12\\ -\nabla\tfrac12\delta_1^2=\delta_1\bigl[x(\mathrm N)-\tB\gamma\,x(\mathrm M)\bigr]&=\tfrac14\bigl(2-\tfrac12\bigr)=\tfrac38\end{aligned}$$
-  - "Hướng $\tfrac38$ lấy đạo hàm qua cả mục tiêu nên không là bán gradient."
-  - "Hướng TD nói chung không là gradient của sai số giá trị."
-- **Số đếm:** đo 30; trần 40 (trang có hình). Hai mũi tên là hướng trước khi nhân bước học (ghi chú diễn giả). Hướng chỉ thị $(0;\tfrac54)$ và Hệ quả 07.16 chuyển sang `L07-3-04` (bản chấm mạch 3 §3.3, bản chấm toàn bài: một phép so sánh mỗi trang). Phi ví dụ có lý do trên mặt trang (cổng NT). Ba đại lượng tách bạch: hướng bán gradient, hướng giảm của $\tfrac12\delta_1^2$ và hướng gradient của $\overline{\mathrm{VE}}$; câu cuối nói về đại lượng thứ ba, kiểm bằng hai nghiệm khác nhau ở `L07-3-06`.
+  - "Chuyển thứ hai, từ $w=\tfrac12$."
+  - hai cột (`grid2 fig-left`):
+    - chồng lớp (`trace-stack`):
+      - (hiện dần 1, ẩn đi) hình: `semi-full-gradient-deck-l1.svg` (rộng 720 px); alt: "Hướng bán gradient chặn đường đi qua mục tiêu. Bên trái: nút w = 1/2 tách hai nhánh; nhánh trái, ghi ×2, tới v̂(Nóng) = 1, tô vàng; nhánh phải, ghi ×1, tới v̂(Mát) = 1/2, rồi ghi ×½ tới mục tiêu 5/4, có vạch đỏ ghi chặn; hai nhánh gặp ở δ = 1/4, cạnh từ v̂(Nóng) ghi dấu −, cạnh từ mục tiêu ghi dấu +. Bên phải: trục từ 0 đến 1/2 có vạch 1/4 và 3/8; mũi tên hướng bán gradient dài 1/2, ghi trước khi nhân bước học."
+      - (hiện dần 1) hình: `semi-full-gradient-deck-l2.svg` (rộng 720 px); alt: "Hướng giảm của nửa bình phương sai số TD đi qua cả hai nhánh. Bên trái: cả hai nhánh từ w = 1/2 tô vàng, nhánh ×1 rồi ×½ qua mục tiêu 5/4 không còn bị chặn; cạnh vào δ = 1/4 ghi dấu − từ v̂(Nóng) và dấu + từ mục tiêu. Bên phải: mũi tên đứt 1/2 vẽ mờ; mũi tên hướng giảm của nửa δ1 bình phương dài 3/8, ghi trước khi nhân bước học; đoạn từ 3/8 đến 1/2 tô vàng, ghi −1/8."
+    - hiển thị: $$\begin{aligned}\delta_1&=\tfrac54-1=\tfrac14\\ \delta_1\,x(\mathrm N)&=\tfrac14\cdot2=\tfrac12\end{aligned}$$
+    - (hiện dần 1) "Hướng $\tfrac38$ lấy đạo hàm qua cả mục tiêu."
+    - (hiện dần 2) "Với đặc trưng chỉ thị, bán gradient chỉ sửa ô $S_t$, như TD(0) dạng bảng."
+  - (hiện dần 1) hiển thị: $$-\nabla\tfrac12\delta_1^2=\delta_1\bigl[x(\mathrm N)-\tB\gamma\,x(\mathrm M)\bigr]=\tfrac14\bigl(2-\tfrac12\bigr)=\tfrac38$$
+- **Số đếm:** `deck_lint --counts` (deck v4c): 29 (âm tiết 26, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Chuyển thứ hai của lượt 1 đi từ Nóng về Mát với phần thưởng 1, khi $w$ đã là một phần hai. Tham số đi vào sai số TD qua hai đường: dự đoán ở Nóng bằng 1, và dự đoán ở Mát bằng một phần hai nằm trong mục tiêu 5 phần 4. Sai số TD là một phần tư. Bán gradient chặn đường qua mục tiêu: hướng là sai số nhân đặc trưng ở Nóng, một phần hai. Hướng giảm của nửa bình phương sai số TD lấy đạo hàm qua cả hai đường, thêm âm một phần tám, được 3 phần 8. Cả hai là hướng trước khi nhân bước học. Vì mục tiêu TD chứa $w$, cập nhật TD nói chung không là bước gradient của sai số giá trị; mạch này sẽ thấy nó dừng ở một điểm khác cực tiểu. (≈ 165 âm tiết)
 - **Lý do:** NT-RL-19 (ví dụ và phi ví dụ cùng chuyển); NT30 (hình hai nhánh); Ví dụ 07.9. **Mục tiêu:** 3. **Liên kết:** ← định nghĩa; → listing.
 - **Quyết định:** thêm (bản cũ không so hai hướng; vòng 1: hình hai nhánh, hai hướng hiển thị, lý do phi ví dụ, tính chất không là gradient của $\overline{\mathrm{VE}}$; trường hợp bảng chuyển sang `L07-3-04`).
@@ -651,34 +717,34 @@ Thời lượng mạch 2: 30 phút (hàm và đặc trưng 6, phân bố ghé đ
 #### `L07-3-04` Thuật toán TD(0) bán gradient (TD0-BÁN-GRADIENT)
 - **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`, `data-vai="cai-tien"`. Mã dàn ý C04 (gộp C06).
 - **Mặt trang:**
-  - câu nối: "Hai chỗ đổi: cập nhật trong vòng bước, mục tiêu TD."
-  - "**Đầu vào:** lượt của $\pi$, tối đa $L$ bước. **Đầu ra:** $w$."
-  - listing hai cột (`span.line-changed` ở dòng đánh dấu [đổi]):
-    - trái:
+  - "**Đầu vào:** như MC-GRADIENT, thêm $L$ bước tối đa mỗi lượt; **Đầu ra:** $w$."
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`):
       ```
-      TD0-BÁN-GRADIENT(π, x, γ, K, L, (α_k))
-      1   w ← 0
-      2   với k = 1, …, K:
-      2.1 →  quan sát S_0; t ← 0                                     [đổi]
-      2.2 →  chọn A_t ~ π(·|S_t); quan sát R_{t+1}, S_{t+1}           [đổi]
-      2.3 →  Y_t ← MỤC-TIÊU-TD(R_{t+1}, S_{t+1}, w, γ)                 [đổi]
-      2.4 →  w ← CẬP-NHẬT-GRADIENT(w, x(S_t), Y_t, α_k)
-      2.5 →  nếu S_{t+1} kết thúc hay t + 1 = L: sang lượt mới           [đổi]
-      →     ngược lại: t ← t + 1, về dòng 2.2
-      3   trả w
+      TD0-BÁN-GRADIENT(π, x, γ, K, L, (αk))
+      1  w ← 0
+      2  với k = 1, …, K:
+      2.1    quan sát S0; t ← 0   [đổi]
+      2.2    chọn At ~ π(·|St); quan sát Rt+1, St+1   [đổi]
+      2.3    Yt ← MỤC-TIÊU-TD(Rt+1, St+1, w, γ)   [đổi]
+      2.4    w ← CẬP-NHẬT-GRADIENT(w, x(St), Yt, αk)
+      2.5    nếu St+1 kết thúc hay t+1 = L: sang lượt mới   [đổi]
+                ngược lại: t ← t+1, về dòng 2.2   [đổi]
+      3  trả w
       ```
-    - phải:
+    - listing (`algo-listing`):
       ```
-      MỤC-TIÊU-TD(r, s′, w, γ)                                        [đổi]
-      1  nếu s′ kết thúc: trả r
-      2  trả r + γ wᵀx(s′)    ▷ cả khi lượt bị cắt
-
-      CẬP-NHẬT-GRADIENT(w, x, Y, α)   ▷ như MC-GRADIENT
-      1  e ← Y − wᵀx
-      2  trả w + α e x
+      MỤC-TIÊU-TD(r, s′, w, γ)   [đổi]
+      1  nếu s′ kết thúc: trả r   [đổi]
+      2  trả r + γ w⊤x(s′)   [đổi]
+          ▷ lượt bị cắt vẫn có mục tiêu   [đổi]
+      CẬP-NHẬT-GRADIENT(w, x, Y, α)
+      1  e ← Y − w⊤x
+      2  trả w + α·e·x  ▷ như MC-GRADIENT
       ```
-  - "Đặc trưng chỉ thị cho lại TD(0) dạng bảng."
-- **Số đếm:** đo 32 (ngoài khối mã); trần 40. Cột trái 10 dòng, cột phải 6 dòng. Listing theo Thuật toán 07.15. "Đầu vào:" thêm theo cổng NT. Câu trường hợp riêng (Hệ quả 07.16) chuyển từ `L07-3-03` (bản chấm mạch 3 §3.3); chú thích "cả khi lượt bị cắt" ở dòng 2 của `MỤC-TIÊU-TD` (bản chấm mạch 3, bước 7). Chi phí chuyển sang hàng "chi phí" của `L07-3-10`.
+    - "Các dòng tô khác MC-GRADIENT."
+    - "TD(0) dạng bảng là trường hợp riêng với đặc trưng chỉ thị."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 31 (âm tiết 29, công thức nội dòng 2, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** So với Monte Carlo gradient, thân lượt không còn sinh cả lượt rồi tính lợi tức; mỗi chuyển được dùng ngay. Thủ tục cập nhật giữ nguyên, chỉ mục tiêu đổi. Ở trạng thái kết thúc mục tiêu là phần thưởng, vì đặc trưng ở đó bằng 0. Lượt bị cắt ở $L$ bước vẫn dùng được: chuyển cuối bootstrap, vì trạng thái kế chưa phải trạng thái kết thúc thật. Với đặc trưng chỉ thị và $w=(\tfrac12;0)$, chuyển Nóng về Mát chỉ sửa thành phần của Nóng, thêm một phần tư nhân 5 phần 4: đúng TD(0) dạng bảng, theo Hệ quả 07.16. Trong ghi chú, hai hàm Python là td_target và td0_semi_gradient; notebook Lunar Lander gọi hàm sau là td0_linear. (≈ 160 âm tiết)
 - **Lý do:** NT-RL-14 bước 6 (vòng rút gọn: dòng đổi tô); vai `cai-tien`; yêu cầu tác giả ("trường hợp riêng"). **Mục tiêu:** 3. **Liên kết:** ← hai hướng; → chạy tay cùng hai lượt.
 - **Quyết định:** sửa (trang cũ không đánh dấu dòng đổi; vòng 1: đầu vào, câu trường hợp riêng, chú thích lượt bị cắt).
@@ -686,55 +752,60 @@ Thời lượng mạch 2: 30 phút (hàm và đặc trưng 6, phân bố ghé đ
 #### `L07-3-05` Chạy tay TD(0) bán gradient, cột Monte Carlo
 - **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C05.
 - **Mặt trang:**
-  - câu nối: "Cùng hai lượt, $\alpha=\tfrac14$; cột cuối là Monte Carlo gradient."
-  - bảng `table.trace.calc`, mỗi hàng `tr.trace-step.fragment` (hiện dần 1–7):
+  - "Cùng hai lượt, $\alpha=\tfrac14$; mục tiêu dùng $w$ vừa sửa."
+  - bảng `trace calc` (hàng 2–8 hiện dần):
 
-    | Lượt | $t$ | Chuyển | $\tC{Y_t}$ | $\delta_t$ | $w$ mới | Monte Carlo sau lượt |
-    |---:|---:|---|---|---:|---:|---:|
-    | 1 | 0 | $\mathrm M\xrightarrow{2}\mathrm N$ | $2+\tfrac12\cdot0=2$ | $2$ | $\tfrac12$ | $\tfrac7{16}$ |
-    | 1 | 1 | $\mathrm N\xrightarrow{1}\mathrm M$ | $1+\tfrac12\cdot\tfrac12=\tfrac54$ | $\tfrac14$ | $\tfrac58$ | $-\tfrac14$ |
-    | 1 | 2 | $\mathrm M\xrightarrow{2}\mathrm N$ | $2+\tfrac12\cdot\tfrac54=\tfrac{21}8$ | $2$ | $\tfrac98$ | $-\tfrac{15}{16}$ |
-    | 1 | 3 | $\mathrm N\xrightarrow{-10}\mathrm Q$ | $-10$ | $-\tfrac{49}4$ | $-5$ | $-5$ |
-    | 2 | 0 | $\mathrm M\xrightarrow{1}\mathrm M$ | $1+\tfrac12\cdot(-5)=-\tfrac32$ | $\tfrac72$ | $-\tfrac{33}8$ | $-\tfrac{31}8$ |
-    | 2 | 1 | $\mathrm M\xrightarrow{2}\mathrm N$ | $2+\tfrac12\cdot(-\tfrac{33}4)=-\tfrac{17}8$ | $2$ | $-\tfrac{29}8$ | $-\tfrac{117}{32}$ |
-    | 2 | 2 | $\mathrm N\xrightarrow{-10}\mathrm Q$ | $-10$ | $-\tfrac{11}4$ | $-5$ | $-5$ |
-  - (hiện dần 8) "Ở lượt 1, trước chuyển cuối, hai tham số trái dấu."
-  - (hiện dần 8) hiển thị: $$w+\tfrac14\,(-10-2w)\cdot2=-5$$
-  - (hiện dần 8) "Với bước học này, chuyển cuối đưa cả hai về $-5$."
-- **Số đếm:** đo 39; trần 40. Cột cuối đổi tên "Monte Carlo sau lượt" (bản chấm mạch 3, bước 6: Monte Carlo không cập nhật sau từng chuyển; hàng của nó tính khi hết lượt). Lớp 8 khoanh bốn ô $-5$ (`td.trace-cell-changed` và viền chung, bản chấm toàn bài §3) và thêm phép tính của chuyển cuối (bản chấm mạch 3 §3.1, Bài tập 07.3(b)). Số sau "$\tfrac12\cdot$" trong cột $Y_t$ là $\hat v(S_{t+1},w)$ với $w$ trước cập nhật (ghi chú diễn giả).
+    | Lượt | $t$ | Chuyển | $\tC{Y_t}$ | $\delta_t$ | $w$ mới | $w$ Monte Carlo |
+    |---|---|---|---|---|---|---|
+    | $1$ | $0$ | $\mathrm M\xrightarrow{\tA2}\mathrm N$ | $\tA2+\tB{\tfrac12}\cdot\tD{(2\cdot0)}=2$ | $2-\tD0=2$ | $\tfrac12$ | $0$ |
+    | $1$ | $1$ | $\mathrm N\xrightarrow{\tA1}\mathrm M$ | $\tA1+\tB{\tfrac12}\cdot\tD{(1\cdot\tfrac12)}=\tfrac54$ | $\tfrac54-\tD1=\tfrac14$ | $\tfrac58$ | $0$ |
+    | $1$ | $2$ | $\mathrm M\xrightarrow{\tA2}\mathrm N$ | $\tA2+\tB{\tfrac12}\cdot\tD{(2\cdot\tfrac58)}=\tfrac{21}8$ | $\tfrac{21}8-\tD{\tfrac58}=2$ | $\tfrac98$ | $0$ |
+    | $1$ | $3$ | $\mathrm N\xrightarrow{\tA{-10}}\mathrm Q$ | $\tA{-10}$ | $-10-\tD{\tfrac94}=-\tfrac{49}4$ | $\boxed{-5}$ | $\boxed{-5}$ |
+    | $2$ | $0$ | $\mathrm M\xrightarrow{\tA1}\mathrm M$ | $\tA1+\tB{\tfrac12}\cdot\tD{(1\cdot(-5))}=-\tfrac32$ | $-\tfrac32-\tD{(-5)}=\tfrac72$ | $-\tfrac{33}8$ | $-5$ |
+    | $2$ | $1$ | $\mathrm M\xrightarrow{\tA2}\mathrm N$ | $\tA2+\tB{\tfrac12}\cdot\tD{\bigl(2\cdot(-\tfrac{33}8)\bigr)}=-\tfrac{17}8$ | $-\tfrac{17}8-\tD{(-\tfrac{33}8)}=2$ | $-\tfrac{29}8$ | $-5$ |
+    | $2$ | $2$ | $\mathrm N\xrightarrow{\tA{-10}}\mathrm Q$ | $\tA{-10}$ | $-10-\tD{(-\tfrac{29}4)}=-\tfrac{11}4$ | $\boxed{-5}$ | $\boxed{-5}$ |
+
+  - (hiện dần 8) "Chuyển cuối đưa cả hai về $-5$, vì $w+\tfrac14(\tA{-10}-\tD{2w})\cdot2=-5$."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 24 (âm tiết 15, công thức nội dòng 4, chữ bảng 5, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Mỗi hàng chạy các dòng 2.2 đến 2.4 một lần. Trong cột mục tiêu, số sau một phần hai là giá trị ước lượng ở trạng thái kế với $w$ trước cập nhật. Trong lượt 1, TD đưa $w$ lên một phần hai, năm phần tám, chín phần tám, vì mục tiêu TD đọc giá trị ước lượng còn dương; Monte Carlo, tính sau khi hết lượt, xuống âm từ bước hai, vì lợi tức đã chứa phần thưởng âm mười. Ở chuyển cuối, cả hai có mục tiêu âm 10, đặc trưng ở Nóng là 2 và bước học một phần tư, nên giá trị trước bị triệt tiêu và cả hai về âm 5. Đó là kết quả của một lần chạy với bước học hằng, chưa phải điểm tới. (≈ 165 âm tiết)
 - **Lý do:** NT23; NT-RL-14 (chạy tay trên cùng lượt, cột của thuật toán trước). **Mục tiêu:** 3. **Liên kết:** ← listing; → TD đi về đâu khi bước học giảm dần.
 - **Quyết định:** sửa (trang cũ chạy tay trên chuỗi năm trạng thái; vòng 1: tên cột, lý do cùng về $-5$, câu trái dấu).
 
-#### `L07-3-06` Hướng trung bình và điểm cố định TD (TD fixed point)
+#### `L07-3-06` Điểm cố định TD (TD fixed point)
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C07.
 - **Mặt trang:**
-  - câu nối: "Để tìm điểm tới, xét hướng trung bình khi giữ $w$ cố định."
-  - hộp "**Mệnh đề.**" (Mệnh đề 07.18(a)), trạng thái theo $\mu$:
-  - hiển thị: $$\mathbb E\bigl[\delta_t\,x_t\bigr]=\underbrace{\mathbb E\bigl[\tA{R_{t+1}}\,x_t\bigr]}_{\mathbf c}-\underbrace{\mathbb E\bigl[x_t\bigl(x_t-\tB\gamma\,x_{t+1}\bigr)^\top\bigr]}_{\mathbf A}\,w$$
-  - bảng đóng góp (hiện dần sau công thức):
+  - "Khi bước học giảm dần, $w$ tới chỗ trung bình bằng 0."
+  - hộp:
+    - "**Mệnh đề.** $S_t$ theo $\mu$:"
+    - hiển thị: $$\mathbb E\bigl[\delta_t\,x_t\bigr]=\underbrace{\mathbb E\bigl[\tA{R_{t+1}}\,x_t\bigr]}_{\mathbf c}-\underbrace{\mathbb E\bigl[x_t\bigl(x_t-\tB\gamma\,x_{t+1}\bigr)^\top\bigr]}_{\mathbf A}\,w$$
+  - (hiện dần 1) hai cột (`grid2 fragment`):
+    - bảng `calc`:
 
-    | Trạng thái | $\mu$ | $x$ | $\mathbb E[\tA R]$ | $\mathbb E[x']$ | $x-\tB\gamma\,\mathbb E[x']$ |
-    |---|---:|---:|---:|---:|---:|
-    | Mát | $\tfrac34$ | $1$ | $\tfrac32$ | $\tfrac54$ | $\tfrac38$ |
-    | Nóng | $\tfrac14$ | $2$ | $-\tfrac92$ | $\tfrac34$ | $\tfrac{13}8$ |
-  - hiển thị (thay số): $$\mathbf A=\tfrac34\cdot1\cdot\tfrac38+\tfrac14\cdot2\cdot\tfrac{13}8=\tfrac{35}{32},\quad \mathbf c=\tfrac34\cdot\tfrac32\cdot1+\tfrac14\cdot\bigl(-\tfrac92\bigr)\cdot2=-\tfrac98,\quad w_{\mathrm{TD}}=-\tfrac{36}{35}$$
-  - "**Trực quan.** $w_{\mathrm{TD}}$ là chỗ cập nhật trung bình bằng 0."
-- **Số đếm:** đo 30; trần 40. Hai công thức hiển thị; dưới ngoặc chỉ ký hiệu $\mathbf c$, $\mathbf A$ (không chữ trong `\text{}`). $x_t$ là đặc trưng hiện tại $x(S_t)$ (ghi chú diễn giả). Bảng đóng góp thay dòng chú giải và câu "đặc trưng kế trung bình …" (bản chấm toàn bài §3, bản chấm mạch 3 §3.4); số kiểm bằng `sb-sua/so_mach3.py`. Câu nối theo bản chấm mạch 3 §3.1, ≤ 12 từ.
+      | $s$ | $\mu$ | $x_t$ | $\mathbb E[\tA{R_{t+1}}]$ | $\mathbb E[x_{t+1}]$ | $x_t-\tB\gamma\,\mathbb E[x_{t+1}]$ |
+      |---|---|---|---|---|---|
+      | Mát | $\tfrac34$ | $1$ | $\tfrac32$ | $\tfrac54$ | $\tfrac38$ |
+      | Nóng | $\tfrac14$ | $2$ | $-\tfrac92$ | $\tfrac34$ | $\tfrac{13}8$ |
+
+    - hiển thị: $$\begin{aligned}\mathbf A&=\tfrac34\cdot1\cdot\tfrac38+\tfrac14\cdot2\cdot\tfrac{13}8=\tfrac{35}{32}\\ \mathbf c&=\tfrac34\cdot\tfrac32-\tfrac14\cdot\tfrac92\cdot2=-\tfrac98\\ w_{\mathrm{TD}}&=\mathbf A^{-1}\mathbf c=-\tfrac{36}{35}\end{aligned}$$
+  - (hiện dần 2) "**Trực quan.** Tại $w_{\mathrm{MC}}$, $\mathbf Aw=-\tfrac{15}{17}$, khác $\mathbf c=-\tfrac98$: hướng TD trung bình không là gradient của $\overline{\mathrm{VE}}$."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 26, công thức nội dòng 7, chữ bảng 2, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Thuật toán chỉ thấy từng chuyển; kỳ vọng xuất hiện khi phân tích điểm tới. $x_t$ viết gọn cho đặc trưng hiện tại. Hướng của một chuyển tách thành phần chứa thưởng và phần chứa $w$; lấy trung bình hai phần được $\mathbf c$ và $\mathbf A$. Bảng đọc từ các cạnh của hình phân bố ghé: ở Mát, thưởng trung bình 3 phần 2 và đặc trưng kế trung bình 5 phần 4; ở Nóng, âm 9 phần 2 và 3 phần 4. Cân theo $\mu$ và nhân với đặc trưng hiện tại được $\mathbf A$ bằng 35 phần 32, $\mathbf c$ bằng âm 9 phần 8. Dạng ma trận $\Phi^\top D(I-\gamma P_\pi)\Phi$ và $\Phi^\top Dr_\pi$ là Định nghĩa 07.17; Sutton và Barto viết $\mathbf b$ cho $\mathbf c$. Điểm cố định âm 36 phần 35 khác cực tiểu âm 96 phần 119. (≈ 185 âm tiết)
 - **Lý do:** NT-RL-14 bước 8 (điểm bất động); NT31; NT30 (bảng đóng góp); Định nghĩa 07.17, Mệnh đề 07.18(a), Ví dụ 07.11. **Mục tiêu:** 4. **Liên kết:** ← chạy tay; → ý nghĩa hình học.
 - **Quyết định:** sửa (trang cũ cho $\mathbf A$, $\mathbf b$ không thay số; vòng 1: câu nối từ bảng chạy tay, công thức tách hai phần, bảng đóng góp).
 
-#### `L07-3-07` Toán tử Bellman chiếu (projected Bellman operator)
+#### `L07-3-07` Toán tử Bellman chiếu
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C08.
 - **Mặt trang:**
-  - câu nối: "**Nhắc lại:** toán tử Bellman $T_\pi v=\tA{r_\pi}+\tB\gamma P_\pi v$."
-  - "$\Phi w$: dự đoán; hàng của $\Phi$ là đặc trưng."
-  - "$\Pi$ chọn dự đoán tuyến tính có sai số bình phương theo $\mu$ nhỏ nhất."
-  - "**Mệnh đề.** $\mathbf Aw=\mathbf c$ khi và chỉ khi $\Phi w=\Pi T_\pi(\Phi w)$."
-  - hình: `projected-bellman-deck-base.svg` + `projected-bellman-deck-l1.svg`, `projected-bellman-deck-l2.svg` (`figure.trace-stack`, rộng 720 px, cột phải, H15; đường MC → Bellman → chiếu tới $-\tfrac{225}{238}\approx-0{,}945$; trục "v(Mát)", "v(Nóng)"; ba lớp: (1) đường "mọi w·x" qua gốc, hướng (1;2); (2) điểm "$v_\pi$", nét đứt chiếu tới "MC" $\Phi w_{\mathrm{MC}}$; (3) điểm "TD" $\Phi w_{\mathrm{TD}}$, mũi tên "Bellman" tới $(\tfrac67;-\tfrac{171}{35})$, nét đứt chiếu về "TD"; mũi tên ngắn từ "MC" qua Bellman rồi chiếu, ghi "không trở lại"; ô phóng to đoạn đường chứa hai điểm, ghi "$w=-0{,}807$", "$w=-1{,}029$"; không vẽ dấu góc vuông)
-  - (hiện dần 3) hiển thị: $$\mathbf Aw_{\mathrm{MC}}=-\tfrac{15}{17}\ne\mathbf c=-\tfrac98$$
-- **Số đếm:** đo 38; trần 40 (trang có hình). Phi ví dụ có phép kiểm trên mặt trang (cổng NT; bản chấm mạch 3 §3.5): $\Phi w_{\mathrm{MC}}$ nằm trong lớp dự đoán, chỉ vi phạm "điểm cố định của $\Pi T_\pi$". Câu về $\Phi$ (bản chấm toàn bài §7) và câu phép chiếu (bản chấm toàn bài §3) lên mặt trang; dòng thay số $T_\pi(\Phi w_{\mathrm{TD}})\xrightarrow{\Pi}\Phi w_{\mathrm{TD}}$ chuyển lên hình (lớp 3). Phép chiếu theo $\mu$ không vuông góc trong hệ trục thường (ghi chú diễn giả). Gộp trạng thái không in: câu (a) của bài tập `L07-3-12`.
+  - hai cột (`grid2 fig-right`):
+    - "**Nhắc lại:** $T_\pi v=\tA{r_\pi}+\tB\gamma P_\pi v$."
+    - "$\Pi u$ là dự đoán $\Phi w=(w;2w)$ gần $u$ nhất, cân theo $\mu$."
+    - "**Mệnh đề.** $\mathbf Aw=\mathbf c$ khi và chỉ khi $\Phi w$ là điểm cố định của toán tử Bellman chiếu (projected Bellman operator) $\Pi T_\pi$."
+    - chồng lớp (`trace-stack`):
+      - hình: `projected-bellman-deck-base.svg`; alt: "Mặt phẳng có trục ngang v(Mát) và trục đứng v(Nóng); đường thẳng qua gốc ghi mọi w·x, theo hướng (1; 2)."
+      - (hiện dần 1) hình: `projected-bellman-deck-l1.svg`; alt: "Lớp 1: điểm v_π nằm ngoài đường; nét đứt, ghi chiếu theo μ, đưa nó tới điểm MC, tức Φw_MC, trên đường."
+      - (hiện dần 2) hình: `projected-bellman-deck-l2.svg`; alt: "Lớp 2: điểm TD, tức Φw_TD, trên đường; cung Bellman, nhãn ghi bên dưới cung, đưa nó tới điểm (6/7; −171/35) ngoài đường, nét đứt chiếu về đúng điểm TD. Ô phóng to theo w: TD tại w = −1,029, MC tại w = −0,807; mũi tên từ MC qua Bellman rồi chiếu rơi ở điểm khác, ghi không trở lại."
+  - (hiện dần 3) hiển thị: $$\Phi w=\Pi T_\pi(\Phi w)\iff\textstyle\sum_s\mu(s)\,x(s)\,\bigl[T_\pi(\Phi w)-\Phi w\bigr](s)=\mathbf c-\mathbf Aw=0$$
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 27, công thức nội dòng 8, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Ma trận $\Phi$ có hàng là vector đặc trưng của từng trạng thái, nên $\Phi w$ là vector giá trị ước lượng; trên xe đua nó nằm trên đường thẳng hướng một, hai, Nóng luôn gấp đôi Mát. Phép chiếu lấy điểm trên đường có sai số bình phương nhỏ nhất cân theo $\mu$, nên nét chiếu không vuông góc trong hệ trục thường. Monte Carlo gradient hướng tới chiếu của giá trị thật. Áp toán tử Bellman lên điểm TD đưa nó ra khỏi đường, tới 6 phần 7, âm 171 phần 35; chiếu lại thì rơi đúng chỗ cũ. Điểm Monte Carlo qua Bellman rồi chiếu thì không trở lại chính nó: $\mathbf A w_{\mathrm{MC}}$ bằng âm 15 phần 17, khác $\mathbf c$. Hai điểm gần nhau trên đường, âm 0,807 và âm 1,029. (≈ 175 âm tiết)
 - **Lý do:** NT30 (hình chở quan hệ hình học, ba lớp); NT-RL-19 (phi ví dụ có phép kiểm); Mệnh đề 07.18(b), Ví dụ 07.11. **Mục tiêu:** 4. **Liên kết:** ← điểm cố định; → khi nào hội tụ về đó.
 - **Quyết định:** sửa (trang cũ trên chuỗi năm trạng thái; vòng 1: câu $\Phi$ và phép chiếu, ba lớp hình, mũi tên "không trở lại", phép kiểm phi ví dụ).
@@ -742,47 +813,51 @@ Thời lượng mạch 2: 30 phút (hàm và đặc trưng 6, phân bố ghé đ
 #### `L07-3-08` Hội tụ: TD(0) bán gradient
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C09.
 - **Mặt trang:**
-  - hộp "**Định lý.**":
-    - "**Giả thiết:** như Monte Carlo gradient, $\tB\gamma<1$; dữ liệu và $\mu$ do chính $\pi$ sinh ra; cột đặc trưng độc lập trên trạng thái được ghé."
-    - "**Kết luận:** $\mathbf A$ xác định dương và $w_k\to w_{\mathrm{TD}}$ hầu chắc chắn."
-  - hình: `td-pull-deck.svg` (rộng 720 px, H16; trục số $w$; điểm "$w_{\mathrm{TD}}$" giữa, ghi "hướng trung bình = 0"; tại "$w=-2$" mũi tên sang phải "+17/16"; tại "$w=0$" mũi tên sang trái "−9/8"; tiêu đề hình "kéo về $w_{\mathrm{TD}}$")
-  - hiển thị: $$\mathbf c-\mathbf Aw=-\tfrac{35}{32}\bigl(w-w_{\mathrm{TD}}\bigr)$$
-- **Số đếm:** đo 39; trần 40 (trang "Hội tụ:", trần của `deck_lint`). Chỉ điều kiện riêng của Định lý 07.19 (quyết định điều phối, ưu tiên một); phần chung đã nêu ở `L07-2-12` ("Giả thiết chung"). Hình trục số và công thức nối "xác định dương" với lực kéo về nghiệm (bản chấm mạch 3 §3.6); $\tfrac{17}{16}$, $-\tfrac98$ tính bằng `sb-sua/so_mach3.py`. Cận (9.14) chuyển sang `L07-3-10`; tỉ số $\tfrac{76}{75}$ là lời giải `L07-3-11`.
+  - hộp:
+    - "**Định lý.**"
+    - "**Giả thiết:** như Monte Carlo gradient; $\tB\gamma<1$; dữ liệu theo chính sách đang đánh giá; đặc trưng độc lập tuyến tính."
+    - "**Kết luận:** $\mathbf A$ xác định dương (positive definite), với $d=1$ là $\mathbf A>0$; $w_k\to w_{\mathrm{TD}}$ với xác suất 1."
+  - hai cột (`grid2 fig-left`):
+    - hình: `td-pull-deck.svg` (rộng 720 px); alt: "Hướng trung bình kéo w về w_TD từ hai phía, không về w_MC. Tiêu đề hình: kéo về w_TD. Trục số w; điểm w_TD gần −1, ghi hướng trung bình = 0; ngay bên phải, vạch đứt ghi w_MC. Tại w = −2, mũi tên sang phải ghi +17/16; tại w = 0, mũi tên sang trái ghi −9/8."
+    - hiển thị: $$\begin{gathered}\mathbf c-\mathbf Aw=-\tfrac{35}{32}\bigl(w-w_{\mathrm{TD}}\bigr)\\ \mathbf c=(\mathbf c-\mathbf Aw)\big|_{w=0}=-\tfrac98\\ \mathbf A=-\tfrac{d}{dw}(\mathbf c-\mathbf Aw)=\tfrac{35}{32}\end{gathered}$$
+- **Số đếm:** `deck_lint --counts` (deck v4c): 40 (âm tiết 35, công thức nội dòng 5, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Định lý 07.19. Giả thiết chung như Monte Carlo gradient: trạng thái hữu hạn, phần thưởng và đặc trưng bị chặn, các lượt độc lập cùng phân bố đầu, kết thúc hầu chắc chắn, bước học Robbins–Monro. Điều kiện riêng: gamma nhỏ hơn 1; dữ liệu do chính chính sách đang đánh giá sinh ra, nên $\mu$ là phân bố ghé của chính sách ấy; các cột đặc trưng độc lập tuyến tính trên các trạng thái được ghé. Với $d=1$, hướng trung bình bằng âm 35 phần 32 nhân $w$ trừ $w_{\mathrm{TD}}$: bên trái điểm cố định hướng dương, bên phải hướng âm, nên hai phía đều kéo về nghiệm; đó là ý nghĩa của "xác định dương". Phần (a) được chứng minh ở trang sau; phần (b) trích dẫn Sutton và Barto, trang 206 đến 208, và Tsitsiklis và Van Roy năm 1997, phát biểu cho nhiệm vụ tiếp diễn; bài toán theo lượt đưa về đó bằng cách nối các lượt. (≈ 200 âm tiết)
 - **Lý do:** NT-RL-14 bước 8 (điều kiện hội tụ, giả thiết quyết định trên mặt trang); NT30. **Mục tiêu:** 4. **Liên kết:** ← Bellman chiếu; → vì sao $\mathbf A$ xác định dương.
 - **Quyết định:** sửa (trang cũ thay số vào cận (9.14) cho bài toán theo lượt; vòng 1: giả thiết riêng đủ, hình lực kéo, cận chuyển đi).
 
-#### `L07-3-09` Ý tưởng chứng minh: $\mathbf A$ xác định dương (positive definite)
+#### `L07-3-09` Ý tưởng chứng minh: $\mathbf A$ xác định dương
 - **Dữ liệu:** `data-buoc="y-tuong-chung-minh"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C10.
 - **Mặt trang:**
   - hiển thị: $$\mathbf A=\Phi^\top B\,\Phi,\qquad B=D\,(I-\tB\gamma P_\pi),\qquad D=\operatorname{diag}(\mu)$$
-  - danh sách (hiện dần 1–4), trên các trạng thái có $\mu>0$:
-    - "Đường chéo của $B$ dương, ngoài đường chéo không dương."
-    - "Tổng hàng dương, ít nhất $(1-\tB\gamma)\mu(s)$."
-    - "Tổng cột không âm vì $\mu$, $P_\pi$ cùng từ $\pi$:"
-    - "Chéo trội và cột đặc trưng độc lập cho $\mathbf A$ xác định dương."
-  - hiển thị (hiện dần 3, `aligned`): $$\begin{aligned}\eta^\top-\eta^\top P_\pi&=h^\top\\ \mathbf 1^\top B&=(1-\tB\gamma)\,\mu^\top+\frac{\tB\gamma\,h^\top}{\sum_s\eta(s)}\ \ge0\end{aligned}$$
-- **Số đếm:** đo 39; trần 40 (trang "Ý tưởng chứng minh:"). Định nghĩa $B$ thành khối hiển thị (bản chấm mạch 3 §6); quan hệ của $\eta$ nổi bật ở lớp 3 (bản chấm mạch 3 §3.6). Ma trận $B$ của xe đua và tổng hàng, tổng cột ($B\mathbf 1=(\tfrac38;\tfrac3{16})$, $\mathbf 1^\top B=(\tfrac7{16};\tfrac18)$) ở ghi chú diễn giả vì hai khối hiển thị đã dùng. Phạm vi "$\mu>0$" theo Mệnh đề 07.31.
+  - `ol`:
+    - (hiện dần 1) "Trên $\mu(s)>0$, chéo của $B$ dương, ngoài chéo không dương; xe đua: $B=\bigl(\begin{smallmatrix}15/32&-3/32\\-1/32&7/32\end{smallmatrix}\bigr)$."
+    - (hiện dần 2) "Tổng hàng ít nhất $(1-\tB\gamma)\mu(s)>0$."
+    - (hiện dần 3) "Tổng cột không âm, vì $\mu$ sinh từ chính $P_\pi$:"
+    - (hiện dần 4) "$B+B^\top$ chéo trội nên xác định dương; đặc trưng độc lập:"
+  - (hiện dần 3) hiển thị: $$\eta^\top-\eta^\top P_\pi=h^\top,\qquad \mathbf 1^\top B=(1-\tB\gamma)\,\mu^\top+\tB\gamma\,h^\top\big/{\textstyle\sum_s\eta(s)}\ \ge0$$
+  - (hiện dần 4) hiển thị: $$w^\top\mathbf Aw=\tfrac12(\Phi w)^\top\bigl(B+B^\top\bigr)(\Phi w)>0\quad(w\ne0)$$
+- **Số đếm:** `deck_lint --counts` (deck v4c): 39 (âm tiết 32, công thức nội dòng 7, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Tách $\mathbf A$ thành $\Phi^\top B\Phi$; đủ chứng minh $B+B^\top$ xác định dương. Đường chéo của $B$ dương và phần ngoài không dương. Tổng hàng ít nhất là một trừ gamma nhân $\mu(s)$. Tổng cột dùng phương trình của $\eta$: số bước ở mỗi trạng thái bằng phân bố đầu cộng số bước đến từ trạng thái khác; điều này chỉ đúng khi chính sách sinh ra tần suất ghé cũng là chính sách tạo ma trận chuyển trong $\mathbf A$. Học khác chính sách làm hỏng đúng bước này; mạch 5 có phản ví dụ. Trên xe đua, $B$ có hàng 15 phần 32, âm 3 phần 32 và âm 1 phần 32, 7 phần 32; tổng hàng 3 phần 8 và 3 phần 16, tổng cột 7 phần 16 và 1 phần 8, đều dương. (≈ 175 âm tiết)
 - **Lý do:** TB28; chỗ dùng giả thiết theo chính sách được chỉ trên mặt trang. **Mục tiêu:** 4. **Liên kết:** ← định lý; → so sánh hai thuật toán.
 - **Quyết định:** sửa (trang cũ chép đủ chứng minh; vòng 1: $B$ hiển thị, phạm vi $\mu>0$, quan hệ $\eta$ nổi bật, số xe đua vào ghi chú diễn giả).
 
-#### `L07-3-10` So sánh Monte Carlo gradient và TD(0) bán gradient
+#### `L07-3-10` So sánh hai thuật toán dự đoán
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C11.
 - **Mặt trang:**
-  - bảng `Tiêu chí | Monte Carlo gradient | TD(0) bán gradient`:
+  - bảng:
 
-    | | Monte Carlo gradient | TD(0) bán gradient |
+    | Tiêu chí | Monte Carlo gradient | TD(0) bán gradient |
     |---|---|---|
     | mục tiêu | $\tC{G_t}$ | $\tA{R_{t+1}}+\tB\gamma\,\tD{\hat v(S_{t+1},w)}$ |
-    | độ chệch của mục tiêu | không | có thể, do dự đoán kế |
-    | nguồn phương sai | cả phần lượt còn lại | một chuyển |
-    | chi phí mỗi bước | $O(d)$, giữ lượt | $O(d)$, không giữ lượt |
-    | điểm tới | cực tiểu $\overline{\mathrm{VE}}$ | điểm cố định $\Pi T_\pi$ |
-  - "**Bảo đảm:** nhiệm vụ tiếp diễn, $\mu$ dừng của $\pi$:"
+    | độ chệch của mục tiêu | không | có, khi $\tD{\hat v(S_{t+1},w)}\ne\tD{v_\pi(S_{t+1})}$ |
+    | nguồn phương sai | phần lượt còn lại | một chuyển |
+    | chi phí mỗi bước | $O(d)$, giữ cả lượt | $O(d)$, không giữ lượt |
+    | điểm tới | cực tiểu của $\overline{\mathrm{VE}}$ | điểm cố định của $\Pi T_\pi$ |
+
+  - "**Bảo đảm** chỉ ở nhiệm vụ tiếp diễn; xe đua có kết thúc nên không áp dụng:"
   - hiển thị: $$\overline{\mathrm{VE}}(w_{\mathrm{TD}})\le\frac1{1-\tB\gamma}\,\min_w\overline{\mathrm{VE}}(w)$$
-  - "TD bình phương tối thiểu (least-squares TD, LSTD) giải hệ ước lượng từ dữ liệu Lunar Lander."
-- **Số đếm:** đo 73; trần 80 (trang so sánh). Hàng "bảo đảm" cũ bỏ: hai cột so hai loại thuộc tính khác nhau (bản chấm mạch 3 §5.6); giả thiết hội tụ đã ở `L07-2-12`, `L07-3-08`. Cận (9.14) chuyển từ `L07-3-08`, với phạm vi đủ (cổng NT, ưu tiên một). Cột "điểm tới" ghi bằng lời, không ghi số, để câu hỏi `L07-3-11` không hỏi lại số đã in. Tên LSTD tiếng Việt trước (cổng NT; bản chấm toàn bài §5.3).
+  - "TD bình phương tối thiểu (least-squares TD, LSTD) giải thẳng $\mathbf Aw=\mathbf c$ ước lượng từ dữ liệu."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 79 (âm tiết 32, công thức nội dòng 1, chữ bảng 46, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Monte Carlo gradient có mục tiêu không chệch nhưng phương sai của cả phần lượt còn lại, và chỉ cập nhật khi hết lượt. TD(0) bán gradient có mục tiêu có thể chệch khi ước lượng ở trạng thái kế còn sai, nhưng phương sai của một chuyển, và cập nhật ngay; trên Lunar Lander nó cập nhật sau từng chuyển của lượt bay. Cả hai tốn $O(d)$ mỗi bước; Monte Carlo phải giữ cả lượt. Cận của Sutton và Barto, công thức 9.14, chỉ phát biểu cho nhiệm vụ tiếp diễn với $\mu$ là phân bố dừng của chính sách đang đánh giá; với gamma 0,99 hệ số là 100, và xe đua theo lượt không thuộc phạm vi của cận. Khi đã có một tập chuyển, LSTD ước lượng thẳng $\mathbf A$ và $\mathbf c$ bằng trung bình mẫu rồi giải hệ; notebook Lunar Lander có hàm lstd. (≈ 185 âm tiết)
 - **Lý do:** NT-RL-14 bước 8 (so sánh, chi phí); TB24; Nhận xét 07.20. **Mục tiêu:** 4. **Liên kết:** ← ý tưởng chứng minh; → câu hỏi.
 - **Quyết định:** sửa (trang cũ có tám hàng, có số; vòng 1: hàng chệch, phương sai, chi phí, điểm tới viết lại; cận với phạm vi; LSTD có tên tiếng Việt).
@@ -790,12 +865,18 @@ Thời lượng mạch 2: 30 phút (hàm và đặc trưng 6, phân bố ghé đ
 #### `L07-3-11` Câu hỏi: sai số giá trị tại điểm cố định TD
 - **Dữ liệu:** `data-buoc="cau-hoi"`, `data-bai-toan="1"`, `data-thuat-toan="td0-ban-gradient"`. Mã dàn ý C12.
 - **Mặt trang:**
-  - "**Câu hỏi:** Trên xe đua, sai số giá trị tại $w_{\mathrm{TD}}$ so với cực tiểu thế nào?"
-  - `ol type="A"`: "bằng nhau" · "lớn hơn 1,3 %" · "nhỏ hơn" · "gấp đôi, đúng cận"
-  - (hiện dần 1) hình: `ve-curve-deck-td.svg` (rộng 640 px, H13c; parabol của `L07-2-07`, điểm "MC" $(-0{,}807;\,6{,}46)$ ở đáy, điểm "TD" $(-1{,}029;\,6{,}55)$ cao hơn; đoạn đứng giữa hai mức ghi "tăng 1,3 %")
-  - (hiện dần 1) "**Lời giải:** B; cận D chỉ cho nhiệm vụ tiếp diễn:"
-  - (hiện dần 1) hiển thị (`aligned`): $$\begin{aligned}\overline{\mathrm{VE}}(w_{\mathrm{TD}})&=\overline{\mathrm{VE}}(w_{\mathrm{MC}})+\tfrac74\bigl(-\tfrac{36}{35}+\tfrac{96}{119}\bigr)^2\approx6{,}546\\ \overline{\mathrm{VE}}(w_{\mathrm{TD}})/\overline{\mathrm{VE}}(w_{\mathrm{MC}})&=\tfrac{76}{75}\approx1{,}013\end{aligned}$$
-- **Số đếm:** đo 39; trần 40. Câu hỏi về số chưa in (quyết định điều phối 3: so sánh sai số giá trị); tỉ số và parabol hai điểm theo bản chấm toàn bài §3, đặt ở lời giải để không in trước. Phương án A: hiểu nhầm "hai thuật toán hội tụ về cùng điểm"; C: "TD ít phương sai nên sai số nhỏ hơn"; D: áp cận của nhiệm vụ tiếp diễn cho bài toán theo lượt, và nhầm cận là đẳng thức. Số kiểm bằng `sb-sua/so_mach3.py`.
+  - hai cột (`grid2`):
+    - hộp:
+      - "**Câu hỏi:** Trên xe đua, sai số giá trị tại $w_{\mathrm{TD}}$ so với cực tiểu thế nào?"
+    - `ol type="a"`:
+      - "bằng nhau"
+      - "lớn hơn 1,3 %"
+      - "nhỏ hơn"
+      - "gấp đôi, đúng cận"
+    - (hiện dần 1) "**Lời giải:** b; cận ở d chỉ cho nhiệm vụ tiếp diễn."
+    - (hiện dần 1) hình: `ve-curve-deck-td.svg` (rộng 640 px); alt: "Sai số giá trị tại điểm TD cao hơn đáy parabol khoảng 1,3 %. Trục ngang w từ −1,5 đến khoảng −0,4; trục đứng sai số, phóng to quanh 6,4 đến 7,0. Điểm MC (−0,807; 6,46) ở đáy; điểm TD (−1,029; 6,55) cao hơn; đoạn đứng giữa hai mức ghi tăng 1,3 %."
+  - (hiện dần 1) hiển thị: $$\overline{\mathrm{VE}}(w_{\mathrm{TD}})=\overline{\mathrm{VE}}(w_{\mathrm{MC}})+\tfrac74\bigl(-\tfrac{36}{35}+\tfrac{96}{119}\bigr)^2\approx6{,}546\approx\tfrac{76}{75}\cdot6{,}460$$
+- **Số đếm:** `deck_lint --counts` (deck v4c): 40 (âm tiết 39, công thức nội dòng 1, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Một phút chọn. Cực tiểu của sai số giá trị là đáy parabol, nên mọi điểm khác cho sai số lớn hơn: loại A và C. Phương sai nhỏ giúp đi nhanh hơn, không đổi điểm tới. Cận một chia một trừ gamma bằng 2 với gamma một phần hai, nhưng cận chỉ phát biểu cho nhiệm vụ tiếp diễn, và cận là chặn trên, không phải giá trị. Trên xe đua, sai số tại điểm TD khoảng 6,546, chỉ lớn hơn cực tiểu 6,460 khoảng 1,3 phần trăm. (≈ 120 âm tiết)
 - **Lý do:** NT33 (câu hỏi sau ý chính cuối của mạch; không hỏi lại số đã in). **Mục tiêu:** 4. **Liên kết:** ← so sánh; → bài tập.
 - **Quyết định:** sửa `C12` của dàn ý (vòng 1: hỏi so sánh sai số giá trị thay cho điểm tới đã in ở `L07-3-06`).
@@ -803,12 +884,13 @@ Thời lượng mạch 2: 30 phút (hàm và đặc trưng 6, phân bố ghé đ
 #### `L07-3-12` Bài tập: điểm cố định với gộp trạng thái
 - **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="1"`. Mã dàn ý C13. Bài tập 07.4 của ghi chú.
 - **Mặt trang:**
-  - "Xe đua dùng chính sách chọn đều. Gộp Mát và Nóng vào một nhóm: $x(\mathrm M)=x(\mathrm N)=1$."
-  - danh sách (a)–(c):
-    - "(a) Tính ma trận $\mathbf A$, vector $\mathbf c$, điểm cố định TD và cực tiểu sai số giá trị."
+  - "Xe đua dùng chính sách chọn đều $\pi_{\mathrm{deu}}$."
+  - "Gộp Mát và Nóng vào một nhóm: đặc trưng bằng 1 ở cả hai trạng thái."
+  - `ul`:
+    - "(a) Tính $\mathbf A$, $\mathbf c$, điểm cố định TD và điểm cực tiểu sai số giá trị."
     - "(b) Tính tỉ số sai số giá trị tại hai điểm đó."
     - "(c) Kiểm $\Pi T_\pi(\Phi w_{\mathrm{TD}})=\Phi w_{\mathrm{TD}}$."
-- **Số đếm:** đo 48; trần 80. Không nhãn "Câu hỏi:" (cổng NT; quyết định điều phối 2). Câu chữ theo bản chấm mạch 3 §6. Lời giải ở ghi chú.
+- **Số đếm:** `deck_lint --counts` (deck v4c): 55 (âm tiết 51, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Gộp trạng thái cho cùng một giá trị ước lượng ở Mát và Nóng. Câu (a) dùng bảng đóng góp của trang điểm cố định với đặc trưng bằng 1 ở cả hai trạng thái. Câu (b) cho thấy với đặc trưng này hai điểm dừng gần nhau đến mức nào. Câu (c) kiểm mệnh đề về toán tử Bellman chiếu trên một đường khác. Gợi ý: phần thưởng trung bình cân theo $\mu$ bằng 0. (≈ 90 âm tiết)
 - **Lý do:** NT-RL-14 bước 10. **Mục tiêu:** 4. **Liên kết:** ← câu hỏi; → mạch 4.
 - **Quyết định:** sửa (trang cũ dùng chuỗi năm trạng thái; vòng 1: bỏ nhãn "Câu hỏi:", câu đủ, câu (a) bằng lời).
@@ -830,12 +912,13 @@ Thời lượng mạch 3: 26 phút (mục tiêu TD và bán gradient 7, listing 
 #### `L07-4-00` Sarsa bán gradient: điều khiển với giá trị hành động tuyến tính (điểm vào mạch 4)
 - **Dữ liệu:** `section.strand-title`, `id="mach-4"`, `data-buoc="tieu-de-mach"`. Mã dàn ý D00.
 - **Mặt trang:**
-  - h2: `span.strand-number` "4." + "Sarsa bán gradient: điều khiển với giá trị hành động tuyến tính"
-  - `p.strand-keys strand-keys-list`, bốn `span.key`:
-    - "giá trị hành động chọn được hành động không cần mô hình"
-    - "đặc trưng giới hạn các chính sách tham lam"
-    - "Sarsa dạng bảng là trường hợp riêng với chỉ thị cặp"
-    - "điểm dừng phải nhất quán với chính sách"
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "4." + "Sarsa bán gradient: điều khiển với giá trị hành động tuyến tính"
+    - `p.strand-keys strand-keys-list`, 4 `span.key`:
+      - "giá trị hành động có tham số chọn được hành động khi không có mô hình"
+      - "đặc trưng của cặp quyết định các chính sách tham lam đạt được"
+      - "Sarsa dạng bảng là trường hợp riêng với đặc trưng chỉ thị của cặp"
+      - "điểm dừng nhất quán với chính sách tham lam, chưa phải bảo đảm hội tụ"
 - **Số đếm:** không đếm (trang tiêu đề mạch).
 - **Ghi chú diễn giả:** Thừa hưởng: Monte Carlo gradient và TD(0) bán gradient dự đoán giá trị của một chính sách cố định. Việc của mạch: đặt bài toán điều khiển, dựng giá trị hành động tuyến tính trên đặc trưng của cặp, xem đặc trưng giới hạn chính sách nào, và chạy Sarsa bán gradient. Với đặc trưng chỉ thị của cặp, Sarsa bán gradient là Sarsa dạng bảng của Bài 06. Đầu ra: tham số sau hai lượt, điểm dừng nhất quán với $\varepsilon$ cố định, và giới hạn: đó là giá trị của chính sách còn thăm dò. (≈ 120 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** 1, 3, 4. **Liên kết:** ← mạch 3; → bài toán điều khiển.
@@ -844,40 +927,47 @@ Thời lượng mạch 3: 26 phút (mục tiêu TD và bán gradient 7, listing 
 #### `L07-4-01` Bài toán điều khiển với xấp xỉ hàm
 - **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="2"`. Mã dàn ý D01 (Định nghĩa 07.2).
 - **Mặt trang:**
-  - câu nối: "Không biết mô hình, $\tD{\hat v}$ chưa chọn được hành động."
-  - hình: `v-vs-q-deck.svg` (rộng 640 px, H17; hai nhánh từ "Mát": trên, một ô "$\hat v$", hai mũi tên "chậm", "nhanh" tới trạng thái kế, xác suất che, nhãn "cần mô hình"; dưới, hai ô "$\hat q$ chậm", "$\hat q$ nhanh" với dấu so sánh, nhãn "so trực tiếp")
-  - hộp "**Định nghĩa.**" (Định nghĩa 07.2):
-    - "**Đầu vào:** các lượt tác tử tự sinh, đặc trưng cặp $x(s,a)$."
-    - "**Đầu ra:** $w$ để chính sách tham lam theo $\tD{\hat q}$ có giá trị cao."
-  - hiển thị: $$\tD{\hat q(s,a,w)}=w^\top x(s,a),\qquad \nabla_w\tD{\hat q(s,a,w)}=x(s,a)$$
-- **Số đếm:** đo 38; trần 40 (trang có hình). Ký hiệu $p$ bỏ khỏi câu nối; hình chở lý do "cần mô hình" (bản chấm mạch 4 §4.1, §6). Giả thiết "như bài toán dự đoán, trừ chính sách do tác tử đặt" ở ghi chú diễn giả. Chính sách ε-tham lam được nhắc ở `L07-4-06`.
+  - "Không biết mô hình thì $\tD{\hat v}$ chưa chọn được hành động."
+  - hai cột (`grid2 fig-left`):
+    - hình: `v-vs-q-deck.svg` (rộng 640 px); alt: "Hai cách chọn hành động ở Mát. Nhánh trên: một ô v̂; hai mũi tên chậm (nét liền) và nhanh (nét đứt) tới trạng thái kế, xác suất bị che bằng dấu hỏi, ghi cần mô hình. Nhánh dưới: hai ô q̂ chậm và q̂ nhanh nối bằng dấu so sánh, ghi so trực tiếp."
+    - hộp:
+      - "**Định nghĩa.**"
+      - "**Đầu vào:** lượt tương tác, đặc trưng cho mỗi cặp trạng thái–hành động."
+      - "**Đầu ra:** $w$ để chính sách tham lam theo $\tD{\hat q(s,a,w)}$ có giá trị cao."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 40 (âm tiết 37, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Bài 06 chọn hành động theo bảng $Q$, vì chọn theo bảng $V$ cần xác suất chuyển để tính giá trị của từng hành động. Lý do đó còn nguyên với hàm có tham số: nhánh trên của hình phải biết xác suất của các mũi tên, nhánh dưới chỉ cần so hai ô. Bài toán điều khiển giữ giả thiết của bài toán dự đoán, trừ chính sách: tác tử tự đặt chính sách và có thể đổi nó giữa các bước. Đặc trưng giờ là của cặp trạng thái và hành động, bằng 0 khi trạng thái kết thúc. (≈ 130 âm tiết)
 - **Lý do:** NT-RL-14 bước 1 cho bài toán 2; NT30. **Mục tiêu:** khung. **Liên kết:** ← mạch 3; → đặc trưng cặp trên xe đua.
 - **Quyết định:** thêm (bản cũ mở mạch Sarsa bằng thuật toán; vòng 1: hình hai nhánh, câu nối không dùng $p$).
 
-#### `L07-4-02` Đặc trưng của cặp (state–action features) trên xe đua
+#### `L07-4-02` Đặc trưng của cặp trên xe đua
 - **Dữ liệu:** `data-buoc="vi-du"`, `data-bai-toan="2"`. Mã dàn ý D02.
 - **Mặt trang:**
-  - "**Định nghĩa.** $x(s,a)=e_a\otimes x(s)$: khối của $a$ chứa $x(s)$, khối khác bằng 0."
-  - hình: `pair-features-example-deck.svg` (rộng 720 px, H5; đầu cột "$e_{\mathrm{ch}}=(1;0)$", "$e_{\mathrm{nh}}=(0;1)$"; cạnh ô Nóng, nhanh ô gạch "$(1;2)$", thành phần 1 khoanh đỏ; tiêu đề cột "chậm: $w_{\mathrm{ch}}=1$", "nhanh: $w_{\mathrm{nh}}=-1$"; hàng "Mát": vector $(1;0)$, $(0;1)$, giá trị $1$, $-1$; hàng "Nóng": $(2;0)$, $(0;2)$, giá trị $2$, $-2$; thành phần hoạt động viền đậm, thành phần 0 nền nhạt; đường dọc mỗi cột ghi "chung tham số")
-  - "Nóng, nhanh: $(0;2)$, không phải $(1;2)$."
-  - "Bảng $\tD Q$ là trường hợp riêng với chỉ thị của cặp."
-- **Số đếm:** đo 29; trần 40 (trang có hình). $w=(1;-1)$ khác $w=(\tfrac58;-5)$ của bảng chạy tay, để hình không in trước kết quả `L07-4-07` (quyết định điều phối 10); số kiểm bằng `sb-sua/so_mach4.py`. Câu định nghĩa nói thao tác đặt vào khối (bản chấm mạch 4 §4.2); $e_a$ là vector đơn vị của $a$ (ghi chú diễn giả). Phi ví dụ đúng đối tượng (cổng NT; bản chấm mạch 4 §4.2), câu hệ quả đủ nghĩa.
+  - hộp:
+    - "**Định nghĩa.** Đặc trưng của cặp (state–action features): $x(s,a)=e_a\otimes x(s)$, khối $a$ chứa $x(s)$, còn lại bằng 0."
+  - hai cột (`grid2 fig-left`):
+    - hình: `pair-features-example-deck.svg` (rộng 720 px); alt: "Đặc trưng cặp với w = (1; −1). Hai cột theo hành động: chậm, e_ch = (1; 0), w_ch = 1; nhanh, e_nh = (0; 1), w_nh = −1. Hàng Mát, x = 1: x(Mát, chậm) = (1; 0), q̂ = 1; x(Mát, nhanh) = (0; 1), q̂ = −1. Hàng Nóng, x = 2: x(Nóng, chậm) = (2; 0), q̂ = 2; x(Nóng, nhanh) = (0; 2), q̂ = −2. Thành phần khác 0 viền đậm, thành phần 0 nền nhạt; đường dọc mỗi cột ghi chung tham số. Cạnh ô Nóng, nhanh, ô gạch (1; 2) có thành phần 1 khoanh đỏ."
+    - hiển thị: $$\begin{aligned}\tD{\hat q(s,a,w)}&=w^\top x(s,a)\\ \nabla_w\tD{\hat q(s,a,w)}&=x(s,a)\end{aligned}$$
+    - "Ô gạch đỏ không là $x(\mathrm N,\mathrm{nh})$."
+    - "Bảng $\tD Q$ là trường hợp riêng với chỉ thị cặp."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 33 (âm tiết 28, công thức nội dòng 5, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Đặc trưng cặp xếp theo khối hành động; $e_a$ là vector đơn vị của hành động $a$: khối của hành động được chọn bằng đặc trưng trạng thái, khối kia bằng 0. Trên xe đua có hai hành động, nên $w$ có hai thành phần, $w_{\mathrm{ch}}$ cho chậm và $w_{\mathrm{nh}}$ cho nhanh. Ở Mát giá trị của mỗi hành động bằng tham số của nó, ở Nóng gấp đôi; mỗi cột dùng chung một tham số. Nếu dùng thẳng $x(s)$ cho mọi hành động, hai hành động luôn cùng giá trị và không chọn được. Với đặc trưng chỉ thị của cặp, mỗi cặp có một tham số riêng, nên Sarsa và Q-learning bán gradient thành Sarsa và Q-learning dạng bảng của Bài 06 (Hệ quả 07.22). (≈ 165 âm tiết)
 - **Lý do:** NT-RL-14 bước 2 cho bài toán 2 (ví dụ chung); yêu cầu tác giả ("trường hợp riêng"); Định nghĩa 07.21, Ví dụ 07.13, Hệ quả 07.22. **Mục tiêu:** 1. **Liên kết:** ← bài toán; → ứng dụng.
 - **Quyết định:** sửa (trang cũ "Đặc trưng cặp, bốn khối" dùng chuỗi năm trạng thái; vòng 1: $w$ khác, phi ví dụ đúng đối tượng, hình khối).
 
-#### `L07-4-03` Ứng dụng: điều khiển với giá trị hành động tuyến tính
+#### `L07-4-03` Ứng dụng: giá trị hành động tuyến tính
 - **Dữ liệu:** `data-buoc="ung-dung"`, `data-bai-toan="2"`. Không có mã dàn ý (trang mới).
 - **Mặt trang:**
-  - bảng `Hệ thống | Thuật toán | Hành động`:
+  - bảng `calc`:
 
-    | Hệ thống | Thuật toán | Hành động |
-    |---|---|---|
-    | bộ điều khiển bộ nhớ | Sarsa | chọn lệnh |
-    | Flappy Bird | Sarsa, Q-learning | vỗ cánh hay không |
-  - hình: `flappy-bars-deck.svg` (rộng 640 px, H18; ba thanh ngang cùng gốc 0, nhãn "Sarsa 38,04", "luật tay 34,30", "Q-learning 28,86"; trục "số ống trung bình"; chú thích "100 lượt kiểm tra", "một lần huấn luyện")
-- **Số đếm:** đo 22; trần 40 (trang có hình). Cột "Hành động" thay cột đặc trưng kỹ thuật; "bộ điều khiển bộ nhớ" thay "DRAM" (bản chấm mạch 4 §4.3). Thanh ngang thay dòng số (NT30); chú thích "một lần chạy" tránh đọc thành xếp hạng hai thuật toán. Ô bảng ≤ 6 âm tiết (`CELL6`). Câu nối cũ bỏ: tiêu đề đã nói.
+    | Hệ thống | Thuật toán | Đặc trưng | Nguồn |
+    |---|---|---|---|
+    | bộ nhớ DRAM | Sarsa | ô xếp, 32 lưới lệch | İpek và cộng sự (2008) |
+    | Flappy Bird | Sarsa, Q-learning | Fourier bậc 3 | bài thực hành |
+
+  - chồng lớp (`r-stack`):
+    - hình: `flappy-bars-deck.svg` (rộng 640 px); alt: "Flappy Bird: ba thanh ngang cùng gốc 0 trên trục số ống trung bình. Sarsa 38,04; luật tay 34,30; Q-learning 28,86. Chú thích: 100 lượt kiểm tra, một lần huấn luyện."
+  - "Sarsa vượt luật viết tay, trong giới hạn của đặc trưng."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 39 (âm tiết 11, công thức nội dòng 0, chữ bảng 28, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Nguồn: İpek và cộng sự (2008) dùng Sarsa chọn lệnh cho bộ điều khiển bộ nhớ truy cập ngẫu nhiên động (DRAM), giá trị hành động tuyến tính trên mã hóa ô xếp 32 lưới (Sutton và Barto 2018, §16.4, tr. 434). Notebook Flappy Bird của bài, Tình huống 07.2: mười hai biến liên tục, hai hành động, mã hóa bốn khối 771 chiều, 4 000 lượt. Trên 100 lượt kiểm tra của một lần chạy, Sarsa qua trung bình 38,04 ống, luật viết tay 34,30, Q-learning 28,86, chính sách ngẫu nhiên 0,03; muốn so hai thuật toán phải dùng nhiều hạt giống. (≈ 140 âm tiết)
 - **Lý do:** NT-RL-14 bước 3 cho bài toán 2 (năm và "Nguồn" ở ghi chú diễn giả theo `order_check.py`). **Mục tiêu:** khung. **Liên kết:** ← đặc trưng cặp; → đặc trưng giới hạn chính sách.
 - **Quyết định:** thêm (mục 7, lệch 8; vòng 1: cột hành động, thanh số ống).
@@ -886,10 +976,11 @@ Thời lượng mạch 3: 26 phút (mục tiêu TD và bán gradient 7, listing 
 - **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="2"`. Mã dàn ý D03.
 - **Mặt trang:**
   - hiển thị: $$\tD{\hat q(s,\mathrm{nh},w)}-\tD{\hat q(s,\mathrm{ch},w)}=x(s)\,\bigl(w_{\mathrm{nh}}-w_{\mathrm{ch}}\bigr)$$
-  - hình: `greedy-classes-deck.svg` (rộng 720 px, H19; bảng ba hàng "$w_{\mathrm{ch}}>w_{\mathrm{nh}}$", "$w_{\mathrm{nh}}>w_{\mathrm{ch}}$", "bằng nhau"; hai cột "Mát", "Nóng" ghi "chậm", "nhanh", "chọn đều"; đầu hàng ghi "$\pi_{\mathrm{ch}}$", "$\pi_{\mathrm{nh}}$", "$\pi_{\mathrm{deu}}$"; hàng đối chiếu cuối "$\pi_1$ tối ưu": "nhanh", "chậm", ô đảo thứ tự tô; dưới hình, ví dụ $w=(1;-1)$: "−2", "−4", cùng dấu)
-  - "Mức nóng dương giữ nguyên thứ tự hai hành động. Khi đồng hạng, chính sách chọn đều."
-  - "$\pi_1$ tối ưu nằm ngoài lớp này."
-- **Số đếm:** đo 24; trần 40 (trang có hình). Trường hợp đồng hạng (cổng NT; bản chấm toàn bài §4; bản chấm mạch 4 §4.4); câu theo bản chấm toàn bài. Câu nối cũ bỏ; "Mỗi cột dùng chung một tham số" ở hình `L07-4-02` và ghi chú diễn giả. $\pi_1$ là dòng giới hạn. Hai hiệu $-2$, $-4$ dùng $w$ của `L07-4-02` (`sb-sua/so_mach4.py`). Giá trị $v_{\pi_1}=(\tfrac72;\tfrac52)$, $v_{\pi_{\mathrm{ch}}}=(2;2)$ ở ghi chú diễn giả.
+  - chồng lớp (`r-stack`):
+    - hình: `greedy-classes-deck.svg` (rộng 720 px); alt: "Bảng chính sách tham lam mà đặc trưng cặp cho phép, hai cột Mát và Nóng. Hàng π_ch, w_ch lớn hơn w_nh: chậm, chậm. Hàng π_nh, w_nh lớn hơn w_ch: nhanh, nhanh. Hàng π_deu, bằng nhau: chọn đều, chọn đều. Hàng đối chiếu π1 tối ưu: nhanh, chậm, hai ô tô vì thứ tự đảo. Dưới hình, với w = (1; −1): hiệu bằng −2 ở Mát và −4 ở Nóng, cùng dấu."
+  - "Mức nóng dương, nên hai hành động giữ cùng thứ tự ở Mát và Nóng."
+  - "Tham lam của Sarsa luôn là một trong ba hàng trên; $\pi_1$ tối ưu nằm ngoài."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 31 (âm tiết 30, công thức nội dòng 1, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Mỗi cột dùng chung một tham số. Hiệu giá trị của hai hành động là mức nóng nhân hiệu hai tham số. Mức nóng dương ở cả Mát và Nóng, nên hiệu cùng dấu ở hai trạng thái: với $w$ của trang trước, hiệu là âm 2 ở Mát và âm 4 ở Nóng, độ lớn đổi nhưng dấu giữ nguyên. Tham lam lái chậm ở cả hai, hay nhanh ở cả hai, hay đồng hạng thì chọn đều. Chính sách $\pi_1$ lái nhanh ở Mát và chậm ở Nóng là chính sách tối ưu, giá trị 7 phần 2 và 5 phần 2; nó cần thứ tự hai hành động đảo giữa hai trạng thái, điều mà mức nóng không cho. Giới hạn thuộc về đặc trưng, không phụ thuộc thuật toán; $\pi_{\mathrm{ch}}$ có giá trị 2 ở cả hai trạng thái. (≈ 175 âm tiết)
 - **Lý do:** NT-RL-14 bước 4 cho bài toán 2; NT30 (bảng ba trường hợp); Ví dụ 07.13. **Mục tiêu:** 1. **Liên kết:** ← ứng dụng; → học $w$ bằng Sarsa.
 - **Quyết định:** thêm (vòng 1: trường hợp đồng hạng, hình ba hàng và hàng $\pi_1$).
@@ -897,50 +988,47 @@ Thời lượng mạch 3: 26 phút (mục tiêu TD và bán gradient 7, listing 
 #### `L07-4-05` Ý tưởng: mục tiêu Sarsa trên giá trị có tham số
 - **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="2"`, `data-thuat-toan="sarsa-ban-gradient"`. Mã dàn ý D04.
 - **Mặt trang:**
-  - câu nối: "Như Sarsa của Bài 06, nhưng ghi vào $w$ dùng chung."
-  - hiển thị: $$\tC{Y_t}=\tA{R_{t+1}}+\tB\gamma\,\underbrace{\tD{\hat q(S_{t+1},A_{t+1},w)}}_{(1)},\qquad w\leftarrow w+\alpha\,\underbrace{\bigl[\tC{Y_t}-\tD{\hat q(S_t,A_t,w)}\bigr]}_{(2)\ \delta_t}\,x(S_t,A_t)$$
-  - chú giải: "(1) cặp kế đã chọn; (2) sai số TD, mục tiêu giữ cố định."
-  - hiển thị (thay số, lượt 1, $(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{ch})$): $$\tC{Y_0}=\tA2+\tB{\tfrac12}\cdot0=2,\qquad w=(0;0)+\tfrac14\,(2-0)\,(0;1)=\bigl(0;\tfrac12\bigr)$$
-  - hình: `pair-update-deck.svg` (rộng 560 px, H5b; bảng $2\times2$ của `L07-4-02`, mỗi ô "trước → sau": Mát, nhanh "0 → 1/2" viền đậm; Nóng, nhanh "0 → 1"; hai ô chậm "0"; mũi tên dọc cột nhanh "chung tham số")
-  - "**Trực quan.** Khối của hành động vừa thực hiện đổi, nên cả cột đổi."
-- **Số đếm:** đo 39; trần 40 (trang có hình). Hai công thức hiển thị; phép trừ tạo sai số hiện trong thay số (bản chấm mạch 4 §4.5). Hình thay câu "giá trị ở Nóng, nhanh thành 1 theo" (NT30). "Trực quan." nói rõ hành động vừa thực hiện, khác hành động kế đã chọn (bản chấm mạch 4 §6).
+  - "Như Sarsa của Bài 06, nhưng ghi vào $w$ dùng chung."
+  - hai cột (`grid2 fig-right`):
+    - hiển thị: $$\begin{aligned}\tC{Y_t}&=\tA{R_{t+1}}+\tB\gamma\,\underbrace{\tD{\hat q(S_{t+1},A_{t+1},w)}}_{(1)}\\ \delta_t&=\tC{Y_t}-\tD{\hat q(S_t,A_t,w)}\\ w&\leftarrow w+\alpha\,\delta_t\,x(S_t,A_t)\end{aligned}$$
+    - chú giải: "(1) cặp kế đã chọn · $\tC{Y_t}$ cố định khi lấy gradient"
+    - hình: `pair-update-deck.svg` (rộng 560 px); alt: "Một cập nhật Sarsa trên bảng giá trị cặp, hai hàng Mát, Nóng, hai cột chậm, nhanh; mỗi ô ghi trước và sau. Mát, nhanh: 0 thành 1/2, viền đậm vì là cặp được cập nhật. Nóng, nhanh: 0 thành 1. Hai ô chậm giữ 0. Mũi tên dọc cột nhanh ghi chung tham số."
+  - "**Trực quan.** Khối của hành động vừa làm đổi, nên cả cột đổi."
+  - hiển thị: $$\begin{gathered}(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{ch}):\ \tC{Y_0}=\tA2+\tB{\tfrac12}\cdot\tD0=2\\ w=(0;0)+\tfrac14\,(2-\tD0)\,(0;1)=\bigl(0;\tfrac12\bigr)\end{gathered}$$
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 33, công thức nội dòng 2, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Mục tiêu Sarsa của Bài 06 với giá trị có tham số thay cho bảng: phần thưởng một bước cộng gamma nhân giá trị của cặp kế tiếp, với hành động kế tiếp do chính sách ε-tham lam chọn. Sai số TD là mục tiêu trừ giá trị của cặp hiện tại; khi lấy gradient, mục tiêu được giữ cố định như mạch 3, và cập nhật đi theo đặc trưng của cặp hiện tại. Chuyển đầu của lượt 1 là lái nhanh ở Mát, sang Nóng, rồi chọn chậm. Mục tiêu là 2, giá trị hiện tại là 0, sai số là 2, và chỉ $w_{\mathrm{nh}}$ đổi thành một phần hai. Giá trị ở Nóng, nhanh thành 1 dù tác tử chưa lái nhanh ở Nóng: cùng một tham số. (≈ 160 âm tiết)
 - **Lý do:** NT-RL-14 bước 5 (một cập nhật tính tay, câu "như … nhưng …"); NT31; NT30; Ví dụ 07.14. **Mục tiêu:** 3. **Liên kết:** ← lớp tham lam; → listing.
 - **Quyết định:** sửa (trang cũ gộp ý tưởng và thuật toán; vòng 1: sai số trong công thức, phép trừ hiện ra, hình trước–sau).
 
-#### `L07-4-06` Thuật toán Sarsa bán gradient (SARSA-BÁN-GRADIENT)
+#### `L07-4-06` Thuật toán Sarsa bán gradient
 - **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="2"`, `data-thuat-toan="sarsa-ban-gradient"`, `data-vai="chinh"`. Mã dàn ý D05.
 - **Mặt trang:**
-  - câu nối: "Với chỉ thị cặp, cập nhật chỉ đổi một ô như Sarsa dạng bảng."
-  - "**Đầu vào:** $K$ lượt, tối đa $L$ bước, $\alpha_k$, $\varepsilon_k$. **Đầu ra:** $w$."
-  - listing hai cột (`span.line-changed` ở dòng 2.4, 2.5 và `MỤC-TIÊU-SARSA`; mũi tên `algo-link` từ $A_{t+1}$ ở dòng 2.3 tới chú thích dòng 2.6, hai chỗ $A_{t+1}$ gạch chân):
-    - trái:
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`):
       ```
-      SARSA-BÁN-GRADIENT(γ, K, L, (α_k), (ε_k))
-      1   w ← 0
-      2   với k = 1, …, K:
-      2.1 →  quan sát S_0; A_0 ← CHỌN-ε-THAM-LAM(q̂(S_0, ·, w), ε_k); t ← 0
-      2.2 →  thực hiện A_t, quan sát R_{t+1}, S_{t+1}
-      2.3 →  nếu S_{t+1} kết thúc: A_{t+1} ← rỗng
-      →     ngược lại: A_{t+1} ← CHỌN-ε-THAM-LAM(q̂(S_{t+1}, ·, w), ε_k)
-      2.4 →  Y_t ← MỤC-TIÊU-SARSA(R_{t+1}, S_{t+1}, A_{t+1}, w, γ)      [đổi]
-      2.5 →  w ← CẬP-NHẬT-GRADIENT(w, x(S_t, A_t), Y_t, α_k)              [đổi]
-      2.6 →  nếu S_{t+1} kết thúc hay t + 1 = L: sang lượt mới
-      →     ngược lại: t ← t + 1, về dòng 2.2   ▷ dùng lại A_{t+1} đã chọn
-      3   trả w
+      SARSA-BÁN-GRADIENT(γ, K, L)  ▷ x, εk, αk cho trước
+      1  w ← 0
+      2  với k = 1, …, K:
+      2.1    quan sát S0; A0 ← CHỌN-ε-THAM-LAM(q̂(S0,·,w), εk); t ← 0
+      2.2    thực hiện At, quan sát Rt+1, St+1
+      2.3    nếu St+1 không kết thúc:  ▷ chọn trước cập nhật
+              At+1 ← CHỌN-ε-THAM-LAM(q̂(St+1,·,w), εk)
+      2.4    Yt ← MỤC-TIÊU-SARSA(Rt+1, St+1, At+1, w, γ)   [đổi]
+      2.5    w ← CẬP-NHẬT-GRADIENT(w, x(St, At), Yt, αk)   [đổi]
+      2.6    nếu St+1 kết thúc hay t+1 = L: sang lượt mới
+              ngược lại: t ← t+1, về dòng 2.2  ▷ thực hiện At+1
+      3  trả w
       ```
-    - phải:
+    - listing (`algo-listing`):
       ```
-      MỤC-TIÊU-SARSA(r, s′, a′, w, γ)                               [đổi]
+      MỤC-TIÊU-SARSA   [đổi]
+        (r, s′, a′, w, γ)   [đổi]
       1  nếu s′ kết thúc: trả r
-      2  trả r + γ q̂(s′, a′, w)
-
-      CẬP-NHẬT-GRADIENT(w, x, Y, α)   ▷ như MC-GRADIENT
-      1  e ← Y − wᵀx   ▷ e là δ_t
-      2  trả w + α e x
+      2  trả r + γ·q̂(s′, a′, w)   [đổi]
       ```
-  - "**Nhắc lại:** CHỌN-ε-THAM-LAM chọn đều với xác suất $\varepsilon$, còn lại tham lam."
-- **Số đếm:** đo 40 (ngoài khối mã); trần 40. Cột trái 13 dòng, cột phải 6 dòng (≤ 14). Listing theo Thuật toán 07.23; $A_{t+1}$ rỗng khi kết thúc và chú thích "e là δ_t" theo bản chấm mạch 4 §4.6. Chi phí $O(dm)$ chuyển sang `L07-4-08`. `CHỌN-ε-THAM-LAM` là hàm con của Thuật toán 06.9, không chép lại.
+    - "**Nhắc lại:** CHỌN‑ε‑THAM‑LAM chọn đều với xác suất ε, còn lại chọn đều trong các hành động có $\tD{\hat q}$ lớn nhất."
+    - "Dòng tô khác Sarsa dạng bảng; với $m$ hành động, mỗi chuyển tốn $O(dm)$."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 32, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Thân chính giữ thứ tự của Sarsa dạng bảng: hành động kế tiếp được chọn trước khi cập nhật và được thực hiện đúng ở bước sau, kể cả khi cập nhật vừa đổi thứ tự hai hành động. Hai chỗ đổi: mục tiêu đọc giá trị có tham số thay cho bảng, và thủ tục cập nhật ghi vào vector $w$ thay cho một ô. $K$ là số lượt, $L$ là số bước tối đa mỗi lượt; lịch bước học và lịch thăm dò là đầu vào, cố định hay giảm dần. Khi trạng thái kế kết thúc, không có hành động kế, và mục tiêu chỉ là phần thưởng. (≈ 140 âm tiết)
 - **Lý do:** NT-RL-14 bước 6 (thuật toán chính của bài toán 2, listing tách thủ tục con). **Mục tiêu:** 3. **Liên kết:** ← ý tưởng; → chạy tay.
 - **Quyết định:** sửa (trang cũ có listing một khối; vòng 1: đầu vào, $A_{t+1}$ rỗng, mũi tên "dùng lại").
@@ -948,22 +1036,21 @@ Thời lượng mạch 3: 26 phút (mục tiêu TD và bán gradient 7, listing 
 #### `L07-4-07` Chạy tay Sarsa bán gradient trên hai lượt
 - **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="2"`, `data-thuat-toan="sarsa-ban-gradient"`. Mã dàn ý D06.
 - **Mặt trang:**
-  - câu nối: "Hai lượt đã ghi đều có thể xảy ra khi thăm dò."
-  - "$\alpha=\tfrac14$, $\varepsilon=\tfrac12$, $w=(0;0)$."
-  - bảng `table.trace.calc`, mỗi hàng `tr.trace-step.fragment` (hiện dần 1–7):
+  - "Hai lượt của các mạch trước, $w=(0;0)$, $\alpha=\tfrac14$, $\varepsilon=\tfrac12$."
+  - bảng `trace calc` (hàng 2–8 hiện dần):
 
-    | Lượt | $t$ | $(S_t,A_t,R_{t+1},S_{t+1},A_{t+1})$ | $\tC{Y_t}$ | $\delta_t$ | $w$ mới |
-    |---:|---:|---|---|---:|---|
-    | 1 | 0 | $(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{ch})$ | $2+\tfrac12\cdot0=2$ | $2$ | $(0;\tfrac12)$ |
-    | 1 | 1 | $(\mathrm N,\mathrm{ch},\tA1,\mathrm M,\mathrm{nh})$ | $1+\tfrac12\cdot\tfrac12=\tfrac54$ | $\tfrac54$ | $\bigl(\underbrace{\tfrac14\cdot\tfrac54\cdot2}_{5/8};\tfrac12\bigr)$ |
-    | 1 | 2 | $(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{nh})$ | $2+\tfrac12\cdot\underbrace{1}_{\mathrm{nh}}=\tfrac52$, $\ \hat q(\mathrm N,\mathrm{ch})=\tfrac54$ | $2$ | $(\tfrac58;1)$ |
-    | 1 | 3 | $(\mathrm N,\mathrm{nh},\tA{-10},\mathrm Q,\cdot)$ | $-10$ | $-10-2=-12$ | $(\tfrac58;-5)$ |
-    | 2 | 0 | $(\mathrm M,\mathrm{ch},\tA1,\mathrm M,\mathrm{nh})$ | $1+\tfrac12\cdot(-5)=-\tfrac32$ | $-\tfrac{17}8$ | $(\tfrac3{32};-5)$ |
-    | 2 | 1 | $(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{nh})$ | $2+\tfrac12\cdot(-10)=-3$ | $2$ | $(\tfrac3{32};-\tfrac92)$ |
-    | 2 | 2 | $(\mathrm N,\mathrm{nh},\tA{-10},\mathrm Q,\cdot)$ | $-10$ | $-1$ | $(\tfrac3{32};-5)$ |
-  - (hiện dần 2) "Nhanh ở Mát đã chọn trước cập nhật, nên vẫn được thực hiện."
-  - (hiện dần 8) "Sau hai lượt $w=(\tfrac3{32};-5)$, tham lam là $\pi_{\mathrm{ch}}$."
-- **Số đếm:** đo 38; trần 40. Câu nối theo bản chấm mạch 4 §4.7; dữ kiện $\alpha$, $\varepsilon$, $w$ một dòng riêng. Ô hàng $t=1$ ghi phép tính, ô hàng $t=3$ ghi $-10-2$ (bản chấm mạch 4 §4.7). Lớp 2 gắn vào hàng $t=1$: sau cập nhật, chậm ở Mát ($\tfrac58$) lớn hơn nhanh ($\tfrac12$), nhưng hành động đã chọn vẫn là nhanh (dòng 2.3 của listing). Ô đổi của $w$ tô `td.trace-cell-changed`.
+    | Lượt | $t$ | $(S_t,A_t,\tA{R_{t+1}},S_{t+1},A_{t+1})$ | chọn $A_{t+1}$ | $\tC{Y_t}$ | $\delta_t=\tC{Y_t}-\tD{\hat q}$ | $w$ mới |
+    |---|---|---|---|---|---|---|
+    | $1$ | $0$ | $(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{ch})$ | hòa | $\tA2+\tB{\tfrac12}\cdot\tD0$ | $2-\tD0=2$ | $(0;\boldsymbol{\tfrac12})$ |
+    | $1$ | $1$ | $(\mathrm N,\mathrm{ch},\tA1,\mathrm M,\mathrm{nh})$ | tham lam | $\tA1+\tB{\tfrac12}\cdot\tD{\tfrac12}$ | $\tfrac54-\tD0=\tfrac54$ | $(\boldsymbol{\tfrac58};\tfrac12)$ |
+    | $1$ | $2$ | $(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{nh})$ | thăm dò | $\tA2+\tB{\tfrac12}\cdot\tD1$ | $\tfrac52-\tD{\tfrac12}=2$ | $(\tfrac58;\boldsymbol1)$ |
+    | $1$ | $3$ | $(\mathrm N,\mathrm{nh},\tA{-10},\mathrm Q,\cdot)$ | — | $\tA{-10}$ | $-10-\tD2=-12$ | $(\tfrac58;\boldsymbol{-5})$ |
+    | $2$ | $0$ | $(\mathrm M,\mathrm{ch},\tA1,\mathrm M,\mathrm{nh})$ | thăm dò | $\tA1+\tB{\tfrac12}\cdot(\tD{-5})$ | $-\tfrac32-\tD{\tfrac58}=-\tfrac{17}8$ | $(\boldsymbol{\tfrac3{32}};-5)$ |
+    | $2$ | $1$ | $(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{nh})$ | thăm dò | $\tA2+\tB{\tfrac12}\cdot(\tD{-10})$ | $-3-(\tD{-5})=2$ | $(\tfrac3{32};\boldsymbol{-\tfrac92})$ |
+    | $2$ | $2$ | $(\mathrm N,\mathrm{nh},\tA{-10},\mathrm Q,\cdot)$ | — | $\tA{-10}$ | $-10-(\tD{-9})=-1$ | $(\tfrac3{32};\boldsymbol{-5})$ |
+
+  - (hiện dần 8) "Sau hai lượt, $\tD{\hat q}$ chậm $(\tfrac3{32};\tfrac3{16})$ vượt nhanh $(-5;-10)$: tham lam là $\pi_{\mathrm{ch}}$."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 34 (âm tiết 15, công thức nội dòng 7, chữ bảng 12, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Mỗi hàng chạy các dòng 2.2 đến 2.5 một lần, với hành động đã ghi trong lượt; với $\varepsilon$ một phần hai, mỗi hành động có xác suất ít nhất một phần tư, nên chính sách ε-tham lam sinh được cả hai lượt. Hàng hai: ở Nóng, chậm; giá trị kế là Mát, nhanh, bằng một phần hai; chỉ $w_{\mathrm{ch}}$ đổi, tăng một phần tư nhân 5 phần 4 nhân 2. Sau hàng này chậm ở Mát đã hơn nhanh, nhưng nhanh đã được chọn ở dòng 2.3 nên vẫn được thực hiện. Hàng ba: ở Nóng chậm có giá trị 5 phần 4, nhanh có 1, nhưng mục tiêu dùng 1 vì nhanh đã được chọn; mạch 5 đổi đúng chỗ này. Hàng bốn: sai số âm 10 trừ 2. Đầu lượt 2 giữ $w$ của cuối lượt 1. (≈ 175 âm tiết)
 - **Lý do:** NT23; NT-RL-14 bước 6. **Mục tiêu:** 3. **Liên kết:** ← listing; → cài đặt.
 - **Quyết định:** sửa (trang cũ chạy tay trên chuỗi năm trạng thái; vòng 1: câu nối, phép tính trong ô, lớp "chọn trước").
@@ -971,13 +1058,13 @@ Thời lượng mạch 3: 26 phút (mục tiêu TD và bán gradient 7, listing 
 #### `L07-4-08` Cài đặt Sarsa bán gradient
 - **Dữ liệu:** `data-buoc="cai-dat"`, `data-bai-toan="2"`, `data-thuat-toan="sarsa-ban-gradient"`. Mã dàn ý D07.
 - **Mặt trang:**
-  - danh sách (bốn mục):
-    - "Mỗi chuyển tính $m$ giá trị hành động: $O(dm)$."
-    - "Ước lượng kế còn sai có thể gây chệch."
-    - "Phương sai đến từ một chuyển và hành động kế."
-    - "Đặc trưng lớn thì bước học nhỏ; phần sai số được sửa:"
-  - hiển thị: $$\alpha\,x(\mathrm M)^2=\tfrac14,\qquad \alpha\,x(\mathrm N)^2=1$$
-- **Số đếm:** đo 40; trần 40. Không đoạn mã (NT-RL-14 bước 7). Câu đủ, không dòng mở "Khi viết thành chương trình" (bản chấm mạch 4 §4.8, §6). $w_a$ không lên mặt trang (cổng NT). Chi phí chuyển từ `L07-4-06`; $m$ là số hành động (ghi chú diễn giả). Khối hiển thị dùng phương án thứ hai của bản chấm mạch 4 §4.8.
+  - "Hành động kế đã chọn được giữ, dù cập nhật đổi tham lam."
+  - chồng lớp (`r-stack`):
+    - hình: `sarsa-greedy-timeline-deck.svg` (rộng 800 px); alt: "Ba bước trên trục thời gian, mỗi bước có cặp ô q̂(Mát, ·) chậm, nhanh. t = 1, chọn nhanh khi w = (0; 1/2): chậm 0, nhanh 1/2, nhanh lớn hơn. t = 1, cập nhật: chậm thành 5/8, nhanh giữ 1/2, chậm lớn hơn. t = 2, vẫn lái nhanh, hành động đã chọn trước cập nhật."
+  - `ul`:
+    - "Chọn ε-tham lam tốn $m$ tích vô hướng độ dài $d$."
+    - "Phần sai số được sửa $\alpha\,x(s)^2$ bằng 1 ở Nóng: $w_{\mathrm{nh}}$ về $-5$ cuối lượt."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 39 (âm tiết 34, công thức nội dòng 5, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Chọn hành động cần giá trị của cả $m$ hành động ở trạng thái kế, mỗi giá trị một tích vô hướng, nên mỗi chuyển tốn $O(dm)$ phép tính. Hàm của ghi chú: x_sa dựng đặc trưng cặp, q_values trả giá trị của mọi hành động, epsilon_greedy_action là CHỌN-ε-THAM-LAM của Bài 06, sarsa_target và sarsa_semi_gradient. Với bước một phần tư, cập nhật ở Mát dời giá trị một phần tư sai số, ở Nóng dời cả sai số: đó là lý do $w_{\mathrm{nh}}$ về âm 5 ở cuối mỗi lượt. Chuẩn của đặc trưng cặp bằng chuẩn của đặc trưng trạng thái, nên quy tắc chia bước học cho kỳ vọng bình phương chuẩn đặc trưng dùng lại được. Khi môi trường phát lại hai lượt, hàm trả đúng $(\tfrac3{32};-5)$. (≈ 170 âm tiết)
 - **Lý do:** NT-RL-14 bước 7; Nhận xét 07.24. **Mục tiêu:** 3. **Liên kết:** ← chạy tay; → điểm dừng.
 - **Quyết định:** thêm (bản cũ không có trang cài đặt cho Sarsa; vòng 1: câu đủ, chi phí, tác động của bước học ở hai trạng thái).
@@ -985,23 +1072,29 @@ Thời lượng mạch 3: 26 phút (mục tiêu TD và bán gradient 7, listing 
 #### `L07-4-09` Hội tụ: điểm dừng của Sarsa bán gradient
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="2"`, `data-thuat-toan="sarsa-ban-gradient"`. Mã dàn ý D08 (Ví dụ 07.16, Nhận xét 07.25).
 - **Mặt trang:**
-  - "Khi chính sách cố định, Sarsa là TD(0) trên chuỗi cặp:"
-  - hiển thị: $$\mathbb E_\mu\bigl[\delta_t\,x(S_t,A_t)\bigr]=\mathbf c-\mathbf Aw=0$$
-  - hình: `sarsa-consistency-deck.svg` (rộng 900 px, H20; hai hàng, mỗi hàng bốn khối nối mũi tên: hàng 1 "giả sử $\pi_{\mathrm{ch}}$" → "hành vi ε = 1/2, chậm 3/4" → $(1{,}019;-0{,}885)$ → "so hai hệ số" → mũi tên vòng về khối đầu, nhãn "nhất quán"; hàng 2 "hành vi chọn đều" → "mỗi hành động 1/2" → $(\tfrac{67}{245};-\tfrac{571}{245})$ → "cho $\pi_{\mathrm{ch}}$", mũi tên vòng đứt, nhãn "không nhất quán")
-  - "**Bảo đảm:** $\pi$ cố định: như TD(0). $\pi$ theo $w$: có thể dao động."
-  - "Nhất quán chưa kéo theo hội tụ."
-- **Số đếm:** đo 32; trần 40 (trang "Hội tụ:"; không đổi tiêu đề thành "So sánh" để lấy trần 80, vì quyết định điều phối không đổi trần). Hình thay bảng bốn cột (bản chấm toàn bài §3, bản chấm mạch 4 §4.9); hàng 2 gọi là "hành vi chọn đều" (quyết định điều phối 9); "quanh" không lên mặt trang (cổng NT). "Nhất quán" được hình định nghĩa: tham lam theo điểm cố định TD cho lại chính sách đã giả sử. Câu đầu theo bản chấm toàn bài §4. Hàng $\pi_{\mathrm{nh}}$ không in: câu hỏi `L07-4-10` (NT33). Nhãn hình ≤ 5 âm tiết. Nhận xét chệch–phương sai ở ghi chú diễn giả vì trần.
+  - "Hành vi cố định: Sarsa là TD(0) trên chuỗi cặp, nên hội tụ."
+  - hiển thị: $$\pi_{\mathrm{ch}}:\ \mathbf Aw=\mathbf c,\quad\begin{pmatrix}\tfrac34&{-\tfrac18}^{\,(1)}\\ -\tfrac{15}{128}&\tfrac{43}{128}\end{pmatrix}\begin{pmatrix}w_{\mathrm{ch}}\\ w_{\mathrm{nh}}\end{pmatrix}=\begin{pmatrix}\tfrac78\\ -\tfrac5{12}\end{pmatrix}$$
+  - chú giải: "(1) thăm dò chọn nhanh, xác suất $\tfrac14$"
+  - chồng lớp (`r-stack`):
+    - hình: `sarsa-consistency-deck.svg` (rộng 900 px); alt: "Hai hàng, mỗi hàng bốn khối nối mũi tên; trên cùng ghi A11 = 5/8·5/8 + 1/8·23/8 = 3/4 và c1 = 7/8. Hàng 1: giả sử π_ch; ε = 1/2, chậm 3/4; điểm dừng (1,019; −0,885); so hai hệ số; mũi tên vòng liền về khối đầu ghi nhất quán. Hàng 2: giả sử π_deu; chọn đều, mỗi bên 1/2; điểm dừng (67/245; −571/245); so hai hệ số; mũi tên vòng đứt ghi không nhất quán."
+  - "Sarsa chỉ dừng ở điểm cố định TD có tham lam trùng giả sử."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 34, công thức nội dòng 1, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Với $\varepsilon$ cố định, khi $w$ thôi đổi thì chính sách hành vi là chính sách ε-tham lam theo một chính sách tham lam, và $w$ phải là điểm cố định TD trên cặp, nghiệm của $\mathbf Aw=\mathbf c$ với phân bố ghé cặp của chính sách đó, như mạch 3. Giả sử tham lam là luôn chậm: hành vi chọn chậm với xác suất ba phần tư; giải hệ hai ẩn được 743 phần 729 và âm 215 phần 243, khoảng 1,019 và âm 0,885; tham lam lại là luôn chậm, nên điểm này nhất quán. Hành vi chọn đều cho điểm cố định mà tham lam là luôn chậm, khác chọn đều. Bảo đảm: Sutton và Barto trang 244 cho chính sách cố định; Gordon 1996 và 2001 cho dao động khi chính sách đổi theo $w$; giữ $\varepsilon$ cố định không làm chính sách cố định. Tìm được điểm nhất quán không chứng minh dãy tham số tới đó. Mục tiêu một bước có thể chệch khi giá trị kế còn sai, nhưng chỉ lấy mẫu một chuyển. (≈ 205 âm tiết)
 - **Lý do:** NT-RL-14 bước 8 (điểm dừng, điều kiện, nguồn của bảo đảm ở ghi chú diễn giả); NT30. **Mục tiêu:** 4. **Liên kết:** ← cài đặt; → câu hỏi.
 - **Quyết định:** thêm (bản cũ không có điểm dừng của Sarsa; vòng 1: vòng kiểm tra bốn khối, hàng "hành vi chọn đều", nhất quán khác hội tụ, bảo đảm tách hai trường hợp).
 
-#### `L07-4-10` Câu hỏi: điểm cố định khi giả sử lái nhanh
+#### `L07-4-10` Câu hỏi: điểm cố định TD khi giả sử $\pi_{\mathrm{nh}}$
 - **Dữ liệu:** `data-buoc="cau-hoi"`, `data-bai-toan="2"`, `data-thuat-toan="sarsa-ban-gradient"`. Mã dàn ý D09.
 - **Mặt trang:**
-  - "**Câu hỏi:** Xe đua, $\varepsilon=\tfrac12$. Giả sử tham lam $\pi_{\mathrm{nh}}$, điểm cố định TD là $(-0{,}323;-3{,}082)$. Có nhất quán không?"
-  - `ol type="A"`: "có" · "không" · "tùy $\alpha$"
-  - (hiện dần 1) "**Lời giải:** B: $-0{,}323>-3{,}082$, tham lam là $\pi_{\mathrm{ch}}$."
-- **Số đếm:** đo 32; trần 40. Ngữ cảnh đủ: xe đua, đặc trưng cặp, $\varepsilon$ cố định (cổng NT); "nhất quán" thay "dừng ở đó" (bản chấm mạch 4 §4.10). Phương án A: hiểu nhầm "điểm cố định TD trên cặp là điểm dừng"; C: "bước học quyết định điểm dừng". Số chính xác $(-\tfrac{1283}{3971};-\tfrac{12239}{3971})$ (`sb-sua/so_mach4.py`).
+  - hộp:
+    - "**Câu hỏi:** Với $\varepsilon=\tfrac12$, điểm $w\approx(-0{,}323;-3{,}082)$ có nhất quán không?"
+  - `ol type="A"`:
+    - "Có."
+    - "Không."
+    - "Tùy $\alpha$."
+  - (hiện dần 1) "**Lời giải:** b, vì $w_{\mathrm{ch}}>w_{\mathrm{nh}}$."
+  - (hiện dần 1) "Do số hạng (1), $\tD{\hat q}$ học được thuộc chính sách ε-tham lam, không thuộc tham lam."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 35 (âm tiết 30, công thức nội dòng 5, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Một phút chọn. Điểm cố định khi giả sử luôn nhanh có $w_{\mathrm{ch}}$ khoảng âm 0,323, lớn hơn $w_{\mathrm{nh}}$ khoảng âm 3,082, nên tham lam theo nó là lái chậm, trái giả thiết. Nếu Sarsa đứng ở đó, chính sách ε-tham lam đổi sang theo luôn chậm, dữ liệu đổi, và điểm cố định đổi theo. Bước học hằng chỉ đổi độ dao động, không đổi nghiệm của hệ. (≈ 105 âm tiết)
 - **Lý do:** NT33. **Mục tiêu:** 4. **Liên kết:** ← điểm dừng; → bài tập.
 - **Quyết định:** sửa `D09` của dàn ý (câu hỏi mới; mục 7, lệch 9; vòng 1: ngữ cảnh đủ, chữ "nhất quán").
@@ -1009,12 +1102,13 @@ Thời lượng mạch 3: 26 phút (mục tiêu TD và bán gradient 7, listing 
 #### `L07-4-11` Bài tập: Monte Carlo cho điều khiển với xấp xỉ hàm
 - **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="2"`. Mã dàn ý D10. Bài tập 07.8 của `exercises.md` (Sutton và Barto, Bài tập 10.1).
 - **Mặt trang:**
-  - "Trong bài toán xe leo núi (mountain car), xe phải lùi lấy đà để lên đỉnh. Mỗi bước nhận thưởng $-1$; có ba mức ga."
-  - danh sách (a)–(c):
+  - "Trong bài toán xe leo núi (mountain car), xe phải lùi lấy đà để lên đỉnh."
+  - "Mỗi bước nhận thưởng $-1$; có ba mức ga; giá trị khởi tạo bằng 0 và $\varepsilon=0$."
+  - `ul`:
     - "(a) Mô tả phương pháp Monte Carlo cho điều khiển với xấp xỉ hàm."
     - "(b) Giải thích vì sao không cần mã giả riêng cho phương pháp đó."
-    - "(c) Mô tả hoạt động của phương pháp đó trên xe leo núi."
-- **Số đếm:** đo 66; trần 80. Không nhãn "Câu hỏi:" (cổng NT; quyết định điều phối 2); câu mở đủ nghĩa (bản chấm mạch 4 §4.11). Lời giải ở `exercises.md`. Bài tập 07.5 của ghi chú ở bảng bài tập về nhà của mạch 5 (mục 7, lệch 10).
+    - "(c) Mô tả hoạt động của phương pháp đó trên xe leo núi, so với Sarsa bán gradient."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 79 (âm tiết 77, công thức nội dòng 2, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Bài tập theo Sutton và Barto, Bài tập 10.1. Gợi ý: phương pháp Monte Carlo thay mục tiêu Sarsa bằng lợi tức và cập nhật sau khi lượt kết thúc, như Monte Carlo gradient của mạch 2 trên đặc trưng cặp. Câu (b) dùng khung chung: chỉ mục tiêu đổi. Câu (c) cần nghĩ tới việc lượt đầu tiên có thể rất dài khi xe chưa biết lấy đà, và mọi cập nhật phải chờ lượt kết thúc. (≈ 100 âm tiết)
 - **Lý do:** NT-RL-14 bước 10. **Mục tiêu:** 3. **Liên kết:** ← câu hỏi; → mạch 5.
 - **Quyết định:** thêm (vòng 1: bỏ nhãn "Câu hỏi:", câu mở đủ nghĩa).
@@ -1036,12 +1130,13 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 #### `L07-5-00` Q-learning bán gradient và bộ ba bất ổn (điểm vào mạch 5)
 - **Dữ liệu:** `section.strand-title`, `id="mach-5"`, `data-buoc="tieu-de-mach"`. Mã dàn ý E00.
 - **Mặt trang:**
-  - h2: `span.strand-number` "5." + "Q-learning bán gradient và bộ ba bất ổn"
-  - `p.strand-keys strand-keys-list`, bốn `span.key`:
-    - "mục tiêu cực đại học giá trị tham lam từ dữ liệu thăm dò"
-    - "điểm dừng nhất quán chưa là hội tụ"
-    - "đủ ba yếu tố có thể gây phân kỳ, nhưng không buộc phân kỳ"
-    - "mỗi cách tránh bộ ba có giới hạn riêng"
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "5." + "Q-learning bán gradient và bộ ba bất ổn"
+    - `p.strand-keys strand-keys-list`, 4 `span.key`:
+      - "mục tiêu cực đại học giá trị tham lam từ dữ liệu thăm dò"
+      - "điểm dừng nhất quán chưa là hội tụ"
+      - "đủ ba yếu tố có thể gây phân kỳ, nhưng không buộc phân kỳ"
+      - "chính sách cố định, thiếu một yếu tố: có định lý hội tụ"
 - **Số đếm:** không đếm (trang tiêu đề mạch).
 - **Ghi chú diễn giả:** Thừa hưởng: Sarsa bán gradient và điểm dừng của nó với $\varepsilon$ cố định, giá trị của chính sách đang thăm dò. Việc của mạch: đặt mục tiêu cực đại lên giá trị có tham số, chạy tay, tìm điểm dừng, rồi xem vì sao học khác chính sách có thể làm tham số phân kỳ, ngay cả trong một bài toán dự đoán. Đầu ra: tham số sau hai lượt, hệ số nhân của mảnh hai trạng thái, ba yếu tố của bộ ba bất ổn, và các phương pháp có bảo đảm hội tụ với giả thiết riêng. (≈ 130 âm tiết)
 - **Lý do:** NT-RL-18. **Mục tiêu:** 4, 5. **Liên kết:** ← mạch 4; → mục tiêu cực đại.
@@ -1050,46 +1145,46 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 #### `L07-5-01` Ý tưởng: mục tiêu cực đại trên giá trị có tham số
 - **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="2"`, `data-thuat-toan="q-learning-ban-gradient"`. Mã dàn ý E01 (Định nghĩa 07.26).
 - **Mặt trang:**
-  - câu nối: "Nếu dừng với $\varepsilon=\tfrac12$, Sarsa cho $\tD{\hat q(\mathrm M,\mathrm{ch})}=\tfrac{743}{729}$, giá trị của chính sách còn thăm dò."
-  - hiển thị: $$\tC{Y_t}=\tA{R_{t+1}}+\tB\gamma\,\underbrace{\max_a\tD{\hat q(S_{t+1},a,w)}}_{(1)},\qquad w\leftarrow w+\alpha\,\delta_t\,x(S_t,A_t)$$
-  - chú giải: "(1) giá trị kế theo tham lam."
-  - hình: `max-vs-sarsa-deck.svg` (rộng 640 px, H21; nút "Mát, nhanh" → mũi tên "thưởng 2" → nút "Nóng"; từ Nóng hai nhánh "chậm $2\cdot\tfrac58=\tfrac54$" (nét liền, ghi "Q-learning", nối tới "mục tiêu 21/8") và "nhanh $2\cdot\tfrac12=1$" (nét đứt, ghi "Sarsa", nối tới "mục tiêu 5/2"); mũi tên quay về "Mát, nhanh" ghi "cập nhật cặp này"; ghi "$w=(5/8;1/2)$ trước cập nhật")
-  - hiển thị (thay số, lượt 1, $t=2$, `aligned`): $$\begin{aligned}\tC{Y_2}&=\tA2+\tB{\tfrac12}\max\bigl(\tfrac54;1\bigr)=\tfrac{21}8,\qquad \delta_2=\tfrac{21}8-\tfrac12=\tfrac{17}8\\ w_{\mathrm{nh}}&\leftarrow\tfrac12+\tfrac14\cdot\tfrac{17}8=\tfrac{33}{32}\end{aligned}$$
-  - "**Trực quan.** Mục tiêu lấy hành động tốt nhất."
-- **Số đếm:** đo 31; trần 40 (trang có hình). Giới hạn có số của Sarsa trong câu nối (cổng NT: $\tfrac{743}{729}$ từ `L07-4-09`). Hình thay dòng Sarsa của khối thay số và phân biệt ba vai của hành động (bản chấm mạch 5 §3.2; bản chấm toàn bài §3). Sai số $\tfrac{17}8$ có đường tính. Câu trường hợp riêng chuyển sang `L07-5-02`.
+  - "Sarsa, $\varepsilon=\tfrac12$: $\tD{\hat q(\mathrm M,\mathrm{ch})}=\tfrac{743}{729}$ ($1{,}019$), giá trị thăm dò; khai thác thì chạy tham lam."
+  - hiển thị: $$\tC{Y_t}=\tA{R_{t+1}}+\tB\gamma\,\max_a\tD{\hat q(S_{t+1},a,w)},\qquad w\leftarrow w+\alpha\,\delta_t\,x(S_t,A_t)$$
+  - hai cột (`grid2 fig-left`):
+    - hình: `max-vs-sarsa-deck.svg` (rộng 640 px); alt: "Lượt 1, t = 2, trước cập nhật w = (5/8; 1/2). Nút Mát, nhanh, mũi tên thưởng 2 sang nút Nóng. Từ Nóng hai nhánh: nhánh liền ghi Q-learning: tốt nhất, chậm 2·5/8 = 5/4, nối tới mục tiêu 21/8; nhánh đứt ghi Sarsa: kế thăm dò, nhanh 2·1/2 = 1, nối tới mục tiêu 5/2; giữa hai mục tiêu dấu khác. Mũi tên quay về Mát, nhanh ghi cập nhật cặp này."
+    - hiển thị: $$\begin{aligned}\tC{Y_2}&=\tA2+\tB{\tfrac12}\max\bigl(\tfrac54;1\bigr)=\tfrac{21}8\\ \delta_2&=\tfrac{21}8-\underbrace{\tfrac12}_{\tD{\hat q(\mathrm M,\mathrm{nh})}}=\tfrac{17}8\\ w_{\mathrm{nh}}&\leftarrow\tfrac12+\tfrac14\cdot\tfrac{17}8=\tfrac{33}{32}\end{aligned}$$
+    - "**Trực quan.** Mục tiêu dùng hành động tốt nhất ở trạng thái kế, không dùng hành động đã chọn."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 33 (âm tiết 30, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Mục tiêu Q-learning của Bài 06 với giá trị có tham số: phần thưởng cộng gamma nhân giá trị lớn nhất ở trạng thái kế, không cần hành động kế tiếp mà hành vi sẽ chọn. Ở $t=2$ của lượt 1, tham số là năm phần tám và một phần hai, nên ở Nóng giá trị chậm là 5 phần 4 và nhanh là 1. Xe vừa lái nhanh ở Mát; Sarsa lấy giá trị của hành động đã chọn ở Nóng, nhanh, được 5 phần 2; mục tiêu cực đại lấy chậm, 5 phần 4, được 21 phần 8. Cặp được sửa vẫn là Mát, nhanh: sai số là 21 phần 8 trừ một phần hai, và chỉ $w_{\mathrm{nh}}$ đổi. Giá trị 743 phần 729 của Sarsa là điểm dừng nhất quán ở mạch 4. (≈ 165 âm tiết)
 - **Lý do:** NT-RL-14 bước 9 và 5 của vòng rút gọn (giới hạn có số, một cập nhật tính tay); NT31; NT30. **Mục tiêu:** 4. **Liên kết:** ← mạch 4 (`L07-4-09`); → listing.
 - **Quyết định:** sửa `E01` của dàn ý (vòng 1: số trong câu nối, hình hai nhánh, đường tính của sai số, "Trực quan." câu đủ).
 
-#### `L07-5-02` Thuật toán Q-learning bán gradient (Q-LEARNING-BÁN-GRADIENT)
+#### `L07-5-02` Thuật toán Q-LEARNING-BÁN-GRADIENT
 - **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="2"`, `data-thuat-toan="q-learning-ban-gradient"`, `data-vai="cai-tien"`. Mã dàn ý E02 (Thuật toán 07.27).
 - **Mặt trang:**
-  - câu nối: "Mục tiêu cực đại không cần hành động kế."
-  - listing hai cột (`span.line-changed` ở dòng 2.2, 2.3 và `MỤC-TIÊU-CỰC-ĐẠI`):
-    - trái:
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`):
       ```
-      Q-LEARNING-BÁN-GRADIENT(γ, K, L, (α_k), (ε_k))
-      1   w ← 0
-      2   với k = 1, …, K:
-      2.1 →  quan sát S_0; t ← 0
-      2.2 →  A_t ← CHỌN-ε-THAM-LAM(q̂(S_t, ·, w), ε_k)              [đổi]
-      →      thực hiện A_t, quan sát R_{t+1}, S_{t+1}
-      2.3 →  Y_t ← MỤC-TIÊU-CỰC-ĐẠI(R_{t+1}, S_{t+1}, w, γ)         [đổi]
-      2.4 →  w ← CẬP-NHẬT-GRADIENT(w, x(S_t, A_t), Y_t, α_k)
-      2.5 →  nếu S_{t+1} kết thúc hay t + 1 = L: sang lượt mới
-      →      ngược lại: t ← t + 1, về dòng 2.2
-      3   trả w
+      Q-LEARNING-BÁN-GRADIENT(γ, K, L)
+      1  w ← 0
+      2  với k = 1, …, K:
+      2.1    quan sát S0; t ← 0
+      2.2    At ← CHỌN-ε-THAM-LAM(q̂(St, ·, w), εk)   [đổi]
+          thực hiện At, quan sát Rt+1, St+1
+      2.3    Yt ← MỤC-TIÊU-CỰC-ĐẠI(Rt+1, St+1, w, γ)   [đổi]
+      2.4    w ← CẬP-NHẬT-GRADIENT(w, x(St, At), Yt, αk)
+      2.5    nếu St+1 kết thúc hay t + 1 = L: sang lượt mới
+          ngược lại: t ← t + 1, về dòng 2.2
+      3  trả w    ▷ dòng tô: khác Sarsa
       ```
-    - phải:
+    - listing (`algo-listing`):
       ```
-      MỤC-TIÊU-CỰC-ĐẠI(r, s′, w, γ)                                 [đổi]
+      MỤC-TIÊU-CỰC-ĐẠI(r, s′, w, γ)   [đổi]
       1  nếu s′ kết thúc: trả r
-      2  trả r + γ max_a q̂(s′, a, w)
+      2  trả r + γ maxa q̂(s′, a, w)
       ```
-      và dưới đó hình nhỏ `order-sarsa-q-deck.svg` (rộng 520 px, H22; hai chuỗi khối: "Sarsa: chọn kế → mục tiêu → cập nhật"; "Q-learning: mục tiêu → cập nhật → chọn kế"; khối "chọn kế" tô)
-  - "**Đầu ra:** $w$; mỗi chuyển xét $m$ hành động, $O(dm)$."
-  - "Với chỉ thị của cặp, Q-learning dạng bảng là trường hợp riêng."
-- **Số đếm:** đo 31 (ngoài khối mã); trần 40. Cột trái 11 dòng, cột phải 3 dòng cộng hình nhỏ. Câu nối nói lý do đổi thứ tự (bản chấm mạch 5 §3.3), ≤ 12 từ; $m$ là số hành động, nguồn của chi phí. Câu trường hợp riêng chuyển từ `L07-5-01`. `CHỌN-ε-THAM-LAM`, `CẬP-NHẬT-GRADIENT` như `L07-4-06`, không chép lại.
+    - hình: `order-sarsa-q-deck.svg` (rộng 520 px); alt: "Hai chuỗi khối. Sarsa: chọn kế, rồi mục tiêu, rồi cập nhật. Q-learning: mục tiêu, rồi cập nhật, rồi chọn kế. Khối chọn kế được tô ở cả hai chuỗi."
+    - "**Đầu vào:** đặc trưng cặp $x$, $\varepsilon_k$, $\alpha_k$."
+    - "**Đầu ra:** $w$; $O(dm)$ mỗi chuyển."
+  - "Với đặc trưng chỉ thị của cặp, Q-learning dạng bảng là trường hợp riêng."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 28 (âm tiết 23, công thức nội dòng 5, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** So với Sarsa bán gradient, mục tiêu thay bằng cực đại, nên không cần biết trước hành động kế tiếp; hành động ở bước sau được chọn theo tham số vừa cập nhật. Mọi dòng khác giữ nguyên, kể cả thủ tục cập nhật gradient. Mỗi chuyển phải tính giá trị của cả $m$ hành động ở trạng thái kế để lấy cực đại, mỗi giá trị $d$ phép nhân. Với đặc trưng chỉ thị của cặp, thuật toán này là Q-learning dạng bảng của Bài 06. Khi cài đặt, chỉ thay hàm mục tiêu: max_target thay sarsa_target, và q_learning_semi_gradient dùng lại x_sa, q_values, epsilon_greedy_action và gradient_step. (≈ 150 âm tiết)
 - **Lý do:** NT-RL-14 bước 6 và 7 của vòng rút gọn (listing tô dòng đổi, cài đặt ở ghi chú diễn giả). **Mục tiêu:** 4. **Liên kết:** ← ý tưởng; → chạy tay.
 - **Quyết định:** sửa (trang cũ có listing một khối; vòng 1: câu nối nêu lý do, hình thứ tự, nguồn của chi phí, câu trường hợp riêng).
@@ -1097,11 +1192,10 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 #### `L07-5-03` Chạy tay Q-learning bán gradient, cột Sarsa
 - **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="2"`, `data-thuat-toan="q-learning-ban-gradient"`. Mã dàn ý E03 (Ví dụ 07.17).
 - **Mặt trang:**
-  - câu nối: "Phát lại hai lượt, $\alpha=\tfrac14$; chạy thật thì hành động kế chọn theo $w$ vừa sửa."
-  - bảng `table.trace.calc`, mỗi hàng `tr.trace-step.fragment` (hiện dần 1–7):
+  - bảng `trace calc` (hàng 2–8 hiện dần):
 
     | Lượt | $t$ | $(S_t,A_t,\tA{R_{t+1}},S_{t+1})$ | $\tC{Y_t}$ | $\delta_t$ | $w$ mới | $w$ Sarsa |
-    |---:|---:|---|---|---:|---|---|
+    |---|---|---|---|---|---|---|
     | 1 | 0 | $(\mathrm M,\mathrm{nh},\tA2,\mathrm N)$ | $2+\tfrac12\max(0;0)=2$ | $2$ | $(0;\tfrac12)$ | $(0;\tfrac12)$ |
     | 1 | 1 | $(\mathrm N,\mathrm{ch},\tA1,\mathrm M)$ | $1+\tfrac12\max(0;\tfrac12)=\tfrac54$ | $\tfrac54$ | $(\tfrac58;\tfrac12)$ | $(\tfrac58;\tfrac12)$ |
     | 1 | 2 | $(\mathrm M,\mathrm{nh},\tA2,\mathrm N)$ | $2+\tfrac12\max(\tfrac54;1)=\tfrac{21}8$ | $\tfrac{17}8$ | $(\tfrac58;\tfrac{33}{32})$ | $(\tfrac58;1)$ |
@@ -1109,9 +1203,11 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
     | 2 | 0 | $(\mathrm M,\mathrm{ch},\tA1,\mathrm M)$ | $1+\tfrac12\max(\tfrac58;-5)=\tfrac{21}{16}$ | $\tfrac{11}{16}$ | $(\tfrac{51}{64};-5)$ | $(\tfrac3{32};-5)$ |
     | 2 | 1 | $(\mathrm M,\mathrm{nh},\tA2,\mathrm N)$ | $2+\tfrac12\max(\tfrac{51}{32};-10)=\tfrac{179}{64}$ | $\tfrac{499}{64}$ | $(\tfrac{51}{64};-\tfrac{781}{256})$ | $(\tfrac3{32};-\tfrac92)$ |
     | 2 | 2 | $(\mathrm N,\mathrm{nh},\tA{-10},\mathrm Q)$ | $-10$ | $-\tfrac{499}{128}$ | $(\tfrac{51}{64};-5)$ | $(\tfrac3{32};-5)$ |
-  - (hiện dần 5) hình nhỏ `wch-split-deck.svg` (rộng 420 px, H23; từ "5/8" hai mũi tên: "Q: 51/64" lên, ghi "Q: dùng 5/8 (chậm)", "Sarsa: 3/32" xuống, ghi "Sarsa: dùng −5 (nhanh)")
-  - (hiện dần 8) "Tham số khác nhau, nhưng cả hai cùng chọn chậm ở hai trạng thái."
-- **Số đếm:** đo 33; trần 40. Cột "$\max_a\hat q$" bỏ (quyết định điều phối 8): phép cực đại nằm trong ô $\tC{Y_t}$. Chỉ tô ô thật sự khác cột Sarsa (hàng 3, hàng 5–7; hàng 4 bằng nhau trở lại, bản chấm mạch 5 §3.4). Lý do hàng 4 bằng nhau ($w_{\mathrm{nh}}+\tfrac14(-10-2w_{\mathrm{nh}})\cdot2=-5$) ở ghi chú diễn giả, như `L07-3-05`. Bảng rộng: người dựng đo ở 390 px và cho cuộn ngang trong khung bảng nếu cần.
+
+  - "Phát lại hai lượt, $\alpha=\tfrac14$; chạy thật thì hành động kế chọn theo $w$ vừa sửa."
+  - chú thích: "Ô nền vàng: khác cột Sarsa."
+  - (hiện dần 8) "Tham số khác, nhưng cả hai cùng chọn chậm ở hai trạng thái."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 38 (âm tiết 33, công thức nội dòng 2, chữ bảng 3, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Mỗi hàng chạy các dòng 2.2 đến 2.4 một lần. Hai hàng đầu trùng Sarsa vì hành động đã chọn ở trạng thái kế cũng là hành động tốt nhất. Hai cột tách nhau ở hàng ba, cập nhật vừa tính ở trang trước. Cuối lượt 1, cả hai về âm 5: mục tiêu âm 10, đặc trưng ở Nóng 2, bước học một phần tư, nên giá trị trước bị triệt tiêu. Ở lượt 2, từ cùng năm phần tám, mục tiêu cực đại tại Mát dùng giá trị chậm năm phần tám, nên $w_{\mathrm{ch}}$ tăng lên 51 phần 64; Sarsa dùng giá trị nhanh âm 5 của hành động thăm dò, nên $w_{\mathrm{ch}}$ giảm còn 3 phần 32. Chính sách tham lam như nhau, $w$ khác nhau. (≈ 165 âm tiết)
 - **Lý do:** NT23; NT-RL-14 bước 6 của vòng rút gọn (cột thuật toán trước cạnh bên). **Mục tiêu:** 4. **Liên kết:** ← listing; → điểm dừng.
 - **Quyết định:** sửa (trang cũ chạy tay trên chuỗi năm trạng thái; vòng 1: bỏ cột cực đại, hình tách $w_{\mathrm{ch}}$, câu kết đủ).
@@ -1119,11 +1215,13 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 #### `L07-5-04` Hội tụ: điểm dừng khi học khác chính sách
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="2"`, `data-thuat-toan="q-learning-ban-gradient"`. Mã dàn ý E04 (Ví dụ 07.18).
 - **Mặt trang:**
-  - "Hành vi $b$ sinh dữ liệu; chính sách đích tham lam theo $\tD{\hat q}$."
-  - hiển thị (hàng đầu của $\mathbf Aw=\mathbf c$, đích $\pi_{\mathrm{ch}}$): $$\tfrac58\,w_{\mathrm{ch}}=\tfrac78\ \Rightarrow\ w_{\mathrm{ch}}=\tfrac75>\tfrac{743}{729}$$
-  - hình: `sarsa-consistency-deck-q.svg` (rộng 900 px, H20b; vòng bốn khối của `L07-4-09`, khối thứ ba đổi thành "kế tiếp: tham lam", tô; hàng 1 "đích $\pi_{\mathrm{ch}}$" → "hành vi $\varepsilon=\tfrac12$" → $(\tfrac75;-\tfrac{19}{36})$ → "so hai hệ số" → "nhất quán"; hàng 2 "hành vi chọn đều" → $(\tfrac54;-\tfrac{179}{112})$ → "nhất quán")
-  - "Mục tiêu bỏ nhánh nhanh âm nên $w_{\mathrm{ch}}$ lớn hơn. **Bảo đảm:** không có bảo đảm hội tụ chung."
-- **Số đếm:** đo 32; trần 40 (trang "Hội tụ:"). Hình dùng lại vòng của `L07-4-09` với khối đổi (bản chấm toàn bài §3); bảng cũ và tiêu đề cột "$w$ cố định" bỏ (cổng NT). Câu bảo đảm theo bản chấm toàn bài §4. Hệ phương trình $\bigl(\begin{smallmatrix}5/8&0\\-5/32&3/8\end{smallmatrix}\bigr)w=(\tfrac78;-\tfrac5{12})$ ở ghi chú diễn giả vì trần.
+  - "Hành vi $b$ chọn chậm với xác suất $\tfrac34$; mục tiêu dùng chậm nên hàng chậm chỉ chứa $w_{\mathrm{ch}}$."
+  - hiển thị: $$\begin{aligned}\mu_b\cdot\tfrac34&=\bigl(\tfrac56;\tfrac16\bigr)\cdot\tfrac34=\bigl(\tfrac58;\tfrac18\bigr),\qquad \mathbf c_1=\tfrac58\cdot1\cdot1+\tfrac18\cdot1\cdot2=\tfrac78\\ \mathbf A_{11}&=\tfrac58\cdot\underbrace{1\cdot(1-\tB{\tfrac12}\cdot1)}_{(\mathrm M,\mathrm{ch})}+\tfrac18\cdot\underbrace{2\cdot(2-\tB{\tfrac12}\cdot\tfrac32)}_{(\mathrm N,\mathrm{ch})}=\tfrac58\ \Rightarrow\ w_{\mathrm{ch}}=\tfrac75\end{aligned}$$
+  - hai cột (`grid2 fig-left`):
+    - hình: `sarsa-consistency-deck-q.svg` (rộng 900 px); alt: "Vòng bốn khối như trang điểm dừng của Sarsa, khối thứ ba đổi thành kế: tham lam và được tô. Hàng 1: đích π_ch, hành vi ε = 1/2, kế: tham lam, điểm dừng (7/5; −19/36), so hai hệ số, nhất quán. Hàng 2: đích π_ch, hành vi chọn đều, kế: tham lam, điểm dừng (5/4; −179/112), so hai hệ số, nhất quán; phía trên hàng 2 ghi Sarsa: không nhất quán, tức Sarsa với cùng hành vi chọn đều."
+    - "Giá trị thật: $1+\tB{\tfrac12}+\tfrac14+\dots=2$; Q-learning gần hơn Sarsa."
+    - "**Bảo đảm:** không có."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 31 (âm tiết 27, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Q-learning học khác chính sách: dữ liệu do chính sách hành vi sinh, còn mục tiêu là giá trị của chính sách tham lam. Ứng viên điểm dừng là điểm cố định TD trên cặp, với hành động kế tiếp là hành động tham lam. Giả sử đích là luôn chậm và hành vi ε-tham lam với $\varepsilon$ một phần hai: hệ là năm phần tám, 0; âm năm phần ba mươi hai, ba phần tám, nhân $w$ bằng bảy phần tám, âm năm phần mười hai; nghiệm 7 phần 5 và âm 19 phần 36; tham lam theo đó vẫn là luôn chậm, nên nhất quán. Với hành vi chọn đều cũng vậy. Có điểm nhất quán không chứng minh dãy tham số tới đó. Nguồn của bảo đảm: Watkins và Dayan cho dạng bảng; Melo, Meyn và Ribeiro 2008, theo Szepesvári 2010, mục 4.3.2. (≈ 185 âm tiết)
 - **Lý do:** NT-RL-14 bước 8 (điểm dừng, điều kiện, nguồn của bảo đảm ở ghi chú diễn giả); chính sách hành vi $b$ gọi tên ở lần dùng đầu. **Mục tiêu:** 4, 5. **Liên kết:** ← chạy tay; → phân kỳ khi dự đoán.
 - **Quyết định:** sửa `E04` của dàn ý (vòng 1: hình vòng thay bảng, câu không có bảo đảm tổng quát).
@@ -1131,26 +1229,33 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 #### `L07-5-05` Phân kỳ khi dự đoán bằng TD(0) khác chính sách
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="2"`. Mã dàn ý E05 (Mệnh đề 07.28, Ví dụ 07.19).
 - **Mặt trang:**
-  - câu nối: "Ngay cả khi chính sách đích cố định, tham số vẫn có thể phân kỳ."
-  - hình: `two-state-offpolicy-deck-base.svg` + `two-state-offpolicy-deck-l1.svg`, `two-state-offpolicy-deck-l2.svg` (`figure.trace-stack`, rộng 760 px, H2; nền và hai lớp: (1) nút "$s_1$" $x=1$, $\hat v=w$ và nút "$s_2$" $x=2$, $\hat v=2w$, mũi tên "thưởng 0"; (2) mũi tên cập nhật về $s_1$ ghi "mục tiêu $\gamma\cdot2w$", chuyển ra khỏi $s_2$ nét đứt, gạch chéo, ghi "không cập nhật" và "hành vi đi, đích không chọn"; (3) dưới hai nút "(1; 2) → (9/8; 9/4)")
-  - "**Mệnh đề.** Giả sử $w_0\ne0$, bước học hằng, chỉ chuyển $s_1\to s_2$ được cập nhật. Sau $n$ cập nhật:"
-  - hiển thị: $$w_n=\bigl(1+\alpha(2\tB\gamma-1)\bigr)^n\,w_0,\qquad \tB\gamma>\tfrac12\ \Rightarrow\ \lvert w_n\rvert\to\infty$$
-  - hiển thị (thay số): $$\delta=\tB\gamma\cdot2w-w=(2\tB\gamma-1)\,w,\qquad \alpha=\tfrac14,\ \tB\gamma=\tfrac34:\ \ w\leftarrow\bigl(1+\tfrac14\cdot\tfrac12\bigr)w=\tfrac98\,w$$
-- **Số đếm:** đo 33; trần 40 (trang có hình). Tiêu đề và câu nối nói rõ đây là phản ví dụ TD(0) dự đoán khác chính sách, không phải lần chạy Q-learning (bản chấm toàn bài §4; bản chấm mạch 5 §3.6). Giả thiết $w_0\ne0$ và bước học hằng (cổng NT; quyết định điều phối, ưu tiên một). Mặt trang và hình cùng dùng $s_1$, $s_2$ (cổng NT). Chữ SVG phải đạt 15 px sau thu phóng: chữ gốc ≥ 22 px trong viewBox 1100 (bản chấm mạch 5 §3.7). Dãy $1,\tfrac98,\tfrac{81}{64},\dots$ bỏ: một lần thay số trên hình đủ (`sb-sua/so_mach5.py`).
+  - "Tách nguyên nhân: bỏ cực đại, giữ đích cố định, xét hai trạng thái trong MDP lớn."
+  - hai cột (`grid2 fig-left`):
+    - chồng lớp (`trace-stack`):
+      - hình: `two-state-offpolicy-deck-base.svg` (rộng 760 px); alt: "Hai nút: s_1 với x = 1, v̂ = w; s_2 với x = 2, v̂ = 2w; mũi tên từ s_1 sang s_2 ghi thưởng 0."
+      - (hiện dần 1) hình: `two-state-offpolicy-deck-l1.svg` (rộng 760 px); alt: "Lớp 1: mũi tên cập nhật về s_1 ghi mục tiêu γ·2w. Chuyển ra khỏi s_2 nét đứt đi vào trạng thái kết thúc ∅, gạch chéo, ghi không cập nhật và hành vi đi, đích bỏ: chính sách đích không cho chuyển này vào dữ liệu cập nhật."
+      - (hiện dần 2) hình: `two-state-offpolicy-deck-l2.svg` (rộng 760 px); alt: "Lớp 2: dưới hai nút, giá trị (1; 2) thành (9/8; 9/4) sau một cập nhật."
+    - hiển thị: $$\begin{aligned}&w_0=1,\ \alpha=\tfrac14,\ \tB\gamma=\tfrac34:\\ &\delta=\tB\gamma\cdot2w-w=\tfrac12w\\ &w\leftarrow w+\tfrac14\cdot\tfrac12w=\tfrac98\,w\end{aligned}$$
+    - "Với $\tB\gamma=\tfrac12$ như xe đua, hệ số bằng 1."
+  - hộp:
+    - "**Mệnh đề.** $w_0\ne0$, bước học hằng $\alpha$, chỉ cập nhật $s_1\to s_2$; sau $n$ lần:"
+    - hiển thị: $$w_n=\bigl(1+\alpha(2\tB\gamma-1)\bigr)^n\,w_0,\qquad \tB\gamma>\tfrac12\ \Rightarrow\ \lvert w_n\rvert\to\infty$$
+- **Số đếm:** `deck_lint --counts` (deck v4c): 40 (âm tiết 35, công thức nội dòng 5, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Một bài toán dự đoán nhỏ của Sutton và Barto, tách riêng cơ chế bất ổn khỏi xe đua. Hai trạng thái có đặc trưng 1 và 2, nên giá trị là $w$ và $2w$. Chuyển từ $s_1$ sang $s_2$ có thưởng 0 và là chuyển duy nhất được cập nhật. Sai số TD là gamma nhân $2w$ trừ $w$; mỗi cập nhật nhân $w$ với một cộng alpha nhân $2\gamma-1$. Khi gamma lớn hơn một phần hai, hệ số lớn hơn 1 với mọi bước học dương, và $\lvert w\rvert$ tăng không chặn. Nếu $w_0=0$, mọi sai số bằng 0 và $w$ đứng yên. Với alpha một phần tư, gamma ba phần tư, hệ số là 9 phần 8; từ $w=1$, hai giá trị thành 9 phần 8 và 9 phần 4, cùng tăng vì dùng chung tham số. (≈ 175 âm tiết)
 - **Lý do:** NT-RL-19 (nhu cầu của khái niệm bộ ba bất ổn: hiện tượng trước tên); Mệnh đề 07.28. **Mục tiêu:** 5. **Liên kết:** ← điểm dừng trên xe đua; → vì sao phân kỳ.
 - **Quyết định:** sửa (vòng 1: tiêu đề và câu nối nêu phạm vi, $w_0\ne0$, ba lớp hình, $s_1$, $s_2$ thống nhất).
 
-#### `L07-5-06` Ý tưởng chứng minh: vì sao bỏ chuyển ra khỏi $s_2$ gây phân kỳ
+#### `L07-5-06` Ý tưởng chứng minh: phân kỳ khi $\tB\gamma>\tfrac12$
 - **Dữ liệu:** `data-buoc="y-tuong-chung-minh"`, `data-bai-toan="2"`. Mã dàn ý E06.
 - **Mặt trang:**
-  - hình: `two-state-push-pull-deck.svg` (rộng 640 px, H24; hai hàng dùng hai nút của `L07-5-05`: hàng trên mũi tên $s_1\to s_2$, nhãn "đẩy ra"; hàng dưới, ghi "nếu học theo chính sách", mũi tên $s_2\to$ "kết thúc", "thưởng 0", nhãn "kéo về 0"; trục $w$ có mốc 0)
-  - hiển thị (`aligned`): $$\begin{aligned}(1)\ s_1\to s_2:&\quad \Delta w=\alpha\,(2\tB\gamma-1)\,w\\ (2)\ s_2\to\varnothing:&\quad \Delta w=\alpha\,(0-2w)\cdot2=-4\alpha w\\ (1)+(2):&\quad \Delta w=-\alpha\,(5-2\tB\gamma)\,w,\qquad 4>2\tB\gamma-1\end{aligned}$$
-  - danh sách (hiện dần):
-    - "$\lvert w\rvert$ tăng thì mục tiêu càng xa dự đoán đang sửa."
-    - "Bỏ chuyển ra khỏi $s_2$ nên sai số ở $s_2$ không được sửa."
-    - "Xe đua theo chính sách: $\mathbf A=\tfrac{35}{32}>0$, nên TD(0) hội tụ."
-- **Số đếm:** đo 34; trần 40 (trang "Ý tưởng chứng minh:"). Hai hàng lực đẩy, lực kéo thay hai câu bước 1, 3 cũ (bản chấm mạch 5 §3.8). Dòng xe đua nêu rõ dự đoán và trung bình theo chuyển thật (bản chấm toàn bài §4; bản chấm mạch 5 §3.8: chuyển Mát–nhanh đến Nóng riêng lẻ góp 0). Chữ "kết thúc" trong `\text{}` là nhãn trạng thái của hình; nếu `deck_lint` báo NT26, viết $s_2\to\varnothing$ và để chữ trên hình. Hệ số kỳ vọng $\tfrac9{16}$ không in: câu (c) của bài tổng hợp.
+  - hai cột (`grid2 fig-left`):
+    - hình: `two-state-push-pull-deck.svg` (rộng 640 px); alt: "Hàng trên: chuyển (1) s_1 sang s_2, thưởng 0; trên trục w mũi tên đỏ ghi đẩy ra, đưa w ra xa 0. Hàng dưới, ghi theo chính sách: chuyển (2) s_2 sang kết thúc ∅, thưởng 0; trên trục w mũi tên ghi kéo về 0."
+    - `ul`:
+      - (hiện dần 1) "Mục tiêu bằng $2\tB\gamma>1$ lần dự đoán: cập nhật đẩy $w$ ra."
+      - (hiện dần 2) "Đích không chọn hành động rời $s_2$: dữ liệu khác chính sách bỏ (2)."
+      - (hiện dần 3) "Theo chính sách: (2) thắng (1), $\mathbf A>0$ như định lý TD."
+  - hiển thị: $$\begin{aligned}(1)\ s_1\to s_2:&\quad \Delta w=\alpha\,(2\tB\gamma-1)\,w\\ (2)\ s_2\to\varnothing:&\quad \Delta w=\alpha\,(0-2w)\cdot2=-4\alpha w\\ (1)+(2):&\quad \Delta w=-\alpha\,(5-2\tB\gamma)\,w,\qquad 5-2\tB\gamma>0\end{aligned}$$
+- **Số đếm:** `deck_lint --counts` (deck v4c): 37 (âm tiết 33, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Hàng trên: mục tiêu của $s_1$ chứa giá trị của $s_2$, mà giá trị đó dùng chung tham số, nên đuổi theo mục tiêu làm mục tiêu chạy xa hơn; khi gamma lớn hơn một phần hai, mỗi cập nhật đẩy $\lvert w\rvert$ ra. Hàng dưới: chuyển từ $s_2$ về kết thúc có sai số âm $2w$ và kéo $w$ về 0 một lượng bốn alpha nhân $w$, lớn hơn lượng đẩy ra. Khi học khác chính sách, tỉ số lấy mẫu quan trọng của Bài 06 bằng 0 ở chuyển này, nên sai số ở $s_2$ không bao giờ được sửa. Trên xe đua, với TD(0) dự đoán trên đặc trưng cặp, phần góp của bốn cặp vào $\mathbf A$ khi lấy trung bình theo chuyển thật là một phần hai, một phần tư, 5 phần 2 và 4, đều dương. (≈ 175 âm tiết)
 - **Lý do:** NT6 (ý tưởng chứng minh trên trang riêng); NT30. **Mục tiêu:** 5. **Liên kết:** ← mảnh hai trạng thái; → bộ ba bất ổn.
 - **Quyết định:** sửa `E06` của dàn ý (vòng 1: hình đẩy–kéo, hai công thức, dòng xe đua có phạm vi).
@@ -1158,11 +1263,12 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 #### `L07-5-07` Bộ ba bất ổn (deadly triad)
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="2"`. Mã dàn ý E07 (Định nghĩa 07.29).
 - **Mặt trang:**
-  - hình (cột trái): `deadly-triad.svg` (rộng 680 px, H25; ba vòng "xấp xỉ hàm" / "chung tham số $w$", "bootstrap" / "dùng ước lượng kế", "khác chính sách" / "bỏ chuyển từ $s_2$"; vùng giao tô, nhãn "có thể phân kỳ"; chữ gốc ≥ 22 px)
-  - cột phải, hộp "**Định nghĩa.** Bộ ba bất ổn: ba yếu tố cùng có mặt."
-  - "Khác chính sách: phân bố của chuyển được cập nhật khác phân bố của chính sách đích."
-  - "**Trực quan.** Sai số ở trạng thái kế không được sửa."
-- **Số đếm:** đo 40; trần 40 (trang có hình). Nhãn vòng là dấu hiệu của mảnh hai trạng thái, chữ trên mặt trang là nghĩa tổng quát (bản chấm mạch 5 §3.9). "Trực quan." câu đủ (cổng NT). Nhãn hình ≤ 5 âm tiết.
+  - hai cột (`grid2 fig-left`):
+    - hình: `deadly-triad.svg` (rộng 680 px); alt: "Ba vòng tròn giao nhau: xấp xỉ hàm, chung tham số w; bootstrap, dùng ước lượng kế; khác chính sách, bỏ chuyển từ s_2. Vùng giao của cả ba được tô, ghi có thể phân kỳ."
+    - hộp:
+      - "**Định nghĩa.** Bộ ba bất ổn: tham số dùng chung, bootstrap, học khác chính sách cùng có mặt trong một thuật toán."
+    - "Dùng chung: nhiều trạng thái cùng một thành phần của $w$; bảng tra thì không."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 37 (âm tiết 36, công thức nội dòng 1, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Mảnh hai trạng thái có ba thứ cùng lúc: một tham số cho hai trạng thái, một mục tiêu dùng ước lượng ở trạng thái kế, và một phân bố cập nhật bỏ chuyển ra khỏi $s_2$ mà chính sách đích có. Sutton và Barto gọi ba thứ đó là bộ ba bất ổn. Khi học theo chính sách, trạng thái kế cũng được cập nhật nên sai số của nó được sửa; khi học khác chính sách, trạng thái kế có thể không bao giờ được cập nhật. Đủ ba yếu tố thì ma trận $\mathbf A$ có thể không xác định dương; đó là điều kiện để có thể phân kỳ, không phải định lý phân kỳ. (≈ 145 âm tiết)
 - **Lý do:** NT-RL-19 (định nghĩa sau hiện tượng và trực quan); NT31 ("Trực quan."). **Mục tiêu:** 5. **Liên kết:** ← ý tưởng chứng minh; → so sánh theo ba yếu tố.
 - **Quyết định:** sửa (vòng 1: nhãn vòng theo ví dụ, định nghĩa và nghĩa của khác chính sách thành câu đủ).
@@ -1170,17 +1276,18 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 #### `L07-5-08` So sánh theo bộ ba bất ổn
 - **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="2"`. Mã dàn ý E08 (Ví dụ 07.20, Nhận xét 07.30).
 - **Mặt trang:**
-  - câu nối: "Hàng đầu đủ ba yếu tố; ba hàng sau thiếu ít nhất một và hội tụ."
-  - bảng `Thuật toán | Dùng chung tham số | Bootstrap | Khác chính sách | Kết quả` (hàng đầu là ví dụ, hai hàng sau là phi ví dụ; đường phân cách mảnh trước hàng Monte Carlo; ô không tô nền):
+  - bảng:
 
     | Thuật toán | Dùng chung tham số | Bootstrap | Khác chính sách | Kết quả |
     |---|---|---|---|---|
     | TD(0), mảnh hai trạng thái | có | có | có | phân kỳ, $\tB\gamma>\tfrac12$ |
-    | Q-learning dạng bảng | không | có | có | về $q_*$ (độ phủ, Robbins–Monro) |
+    | Q-learning bán gradient, xe đua | có | có | có | điểm dừng nhất quán |
+    | Q-learning dạng bảng | không | có | có | về $\tD{q_*}$ |
     | TD(0) bán gradient, $\pi$ cố định | có | có | không | về $w_{\mathrm{TD}}$ |
-    | Monte Carlo gradient, $\pi$ cố định | có | không | không | về $w_{\mathrm{MC}}$ |
-  - "Trên Flappy Bird, $\lVert w\rVert$ lớn nhất là $1\,895{,}1$ với Q-learning, $15{,}1$ với Sarsa."
-- **Số đếm:** đo 79; trần 80 (trang so sánh). Câu nối theo quyết định điều phối (cổng NT: không nói "thiếu một yếu tố thì có định lý"). Hàng Monte Carlo là hàng đối chiếu thêm, thiếu hai yếu tố (bản chấm toàn bài §5; bản chấm mạch 5 §3.10). Cột "Dùng chung tham số" thay "Xấp xỉ hàm" (bản chấm toàn bài §5). Dòng Flappy Bird lên mặt trang, giữ chữ "sơ bộ" (Tình huống 07.2 của ghi chú: ba hạt giống, 48 đặc trưng). Hàng Q-learning bán gradient không in: câu hỏi `L07-5-09`.
+
+  - "Đủ ba yếu tố: có thể phân kỳ, không buộc phân kỳ."
+  - "Flappy Bird, thử nghiệm sơ bộ: chuẩn $\lVert w\rVert$ lớn nhất khi học $1\,895{,}1$ với Q-learning, $15{,}1$ với Sarsa."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 80 (âm tiết 27, công thức nội dòng 3, chữ bảng 50, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Hàng đầu đủ ba yếu tố và phân kỳ theo mệnh đề vừa chứng minh. Hai hàng sau là phi ví dụ, mỗi hàng thiếu đúng một yếu tố: Q-learning dạng bảng không dùng chung tham số, vì mỗi cập nhật chỉ đổi một ô, và hội tụ về $q_*$ khi mọi cặp được thử vô hạn lần và bước học thỏa Robbins–Monro; TD(0) bán gradient với dữ liệu của chính sách đang đánh giá hội tụ theo Định lý 07.19. Monte Carlo gradient thiếu hai yếu tố và hội tụ theo Định lý 07.12. Mỗi cách bỏ có giá: mất khái quát hóa, chờ hết lượt, hay chỉ học giá trị của chính sách đang dùng. Phản ví dụ Baird là một bài toán dự đoán khác chính sách, phân kỳ với mọi bước học dương; nó ở Bài tập 07.15. Flappy Bird: thử nghiệm sơ bộ với 48 đặc trưng, ba hạt giống; một chuẩn tham số lớn chưa đủ để kết luận phân kỳ. (≈ 190 âm tiết)
 - **Lý do:** NT-RL-19 (ví dụ, phi ví dụ một thuộc tính, liên hệ thực tế); NT-RL-20. **Mục tiêu:** 5. **Liên kết:** ← định nghĩa; → câu hỏi.
 - **Quyết định:** sửa `E08` của dàn ý (vòng 1: câu nối có giả thiết, cột "Dùng chung tham số", hàng Monte Carlo đối chiếu thêm, điều kiện của Q-learning dạng bảng, dòng Flappy Bird; mục 7, lệch 13).
@@ -1188,10 +1295,14 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 #### `L07-5-09` Câu hỏi: bộ ba bất ổn trên xe đua
 - **Dữ liệu:** `data-buoc="cau-hoi"`, `data-bai-toan="2"`, `data-thuat-toan="q-learning-ban-gradient"`. Mã dàn ý E09.
 - **Mặt trang:**
-  - "**Câu hỏi:** Q-learning bán gradient trên xe đua được bảo đảm gì?"
-  - `ol type="A"`: "Hội tụ vì có điểm dừng." · "Có điểm dừng nhất quán." · "Phân kỳ vì đủ bộ ba."
-  - (hiện dần 1) "**Lời giải:** B; điểm dừng chưa chắc ổn định."
-- **Số đếm:** đo 38; trần 40. Thân câu theo quyết định điều phối 3 (câu đủ, hành vi ε-tham lam nêu ở ghi chú diễn giả vì trần); phương án C là khẳng định sai chứng minh được bằng `L07-5-04` (cổng NT). Câu hỏi đòi nhận ra ba yếu tố, việc chưa trang nào in cho Q-learning bán gradient (hàng này vắng ở `L07-5-08`). Phương án A: hiểu nhầm "mục tiêu cực đại không bootstrap".
+  - "**Câu hỏi:** Q-learning bán gradient, xe đua, $\varepsilon=\tfrac12$: ý nào đúng?"
+  - `ol type="a"`:
+    - "Có bảo đảm hội tụ."
+    - "Có điểm dừng nhất quán, không bảo đảm."
+    - "Chắc chắn phân kỳ."
+  - (hiện dần 1) hộp:
+    - "**Lời giải:** b. Bộ ba: không bảo đảm, không buộc phân kỳ."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 40 (âm tiết 39, công thức nội dòng 1, chữ bảng 0, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Một phút chọn. Mục tiêu cực đại dùng tham số chung và chứa ước lượng hiện tại; hành vi ε-tham lam khác chính sách đích tham lam. Vậy đủ ba yếu tố, loại A. Nhưng điểm cố định với hành vi ε-tham lam theo luôn chậm là 7 phần 5 và âm 19 phần 36, và nó nhất quán, nên C sai. Bộ ba bất ổn chỉ nói rằng không có bảo đảm; Sutton và Barto ghi rằng Q-learning chưa được thấy phân kỳ khi hành vi gần chính sách đích, nhưng chưa có phân tích lý thuyết. (≈ 125 âm tiết)
 - **Lý do:** NT33. **Mục tiêu:** 5. **Liên kết:** ← so sánh; → bài tổng hợp.
 - **Quyết định:** sửa `E09` của dàn ý (vòng 1: thân câu đủ, phương án C sai chứng minh được; mục 7, lệch 12).
@@ -1199,15 +1310,15 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 #### `L07-5-10` Bài tập: mảnh hai trạng thái theo và khác chính sách
 - **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="2"`. Mã dàn ý E10. Bài tập 07.6 của ghi chú, số liệu đổi (bài tổng hợp).
 - **Mặt trang:**
-  - "Mảnh hai trạng thái, $\alpha=\tfrac14$, $w_0=1$."
-  - danh sách (a)–(d):
-    - "(a) Với $\tB\gamma=\tfrac9{10}$, viết hệ số nhân $w$ sau mỗi cập nhật."
-    - "(b) Với $\tB\gamma=\tfrac34$, sau bao nhiêu cập nhật thì $w>100$?"
-    - "(c) Với $\tB\gamma=\tfrac34$, thêm chuyển $s_2\to$ kết thúc, thưởng 0, cập nhật cùng tần suất với $s_1\to s_2$. Tính $\mathbf A$ và hệ số kỳ vọng mỗi cập nhật."
-    - "(d) Yếu tố nào của bộ ba bất ổn mất ở (c)? Vì sao?"
-  - "**Gợi ý:** tổng theo các chuyển $s\to s'$:"
+  - "Bài tập 07.6 của ghi chú bài giảng: mảnh hai trạng thái, $\alpha=\tfrac14$."
+  - `ol type="a"`:
+    - "Viết hệ số nhân $w$ sau mỗi cập nhật theo $\tB\gamma$."
+    - "Với $\tB\gamma=\tfrac34$, $w_0=1$: sau bao nhiêu cập nhật thì $w>10$?"
+    - "Thêm chuyển $s_2\to$ kết thúc, thưởng 0, cùng tần suất với $s_1\to s_2$; tính $\mathbf A$ và hệ số kỳ vọng."
+    - "Nêu ba yếu tố của bộ ba bất ổn ở (b), và yếu tố mất ở (c)."
+  - "**Gợi ý:** mỗi chuyển $s\to s'$ chiếm tỉ lệ $\tfrac12$:"
   - hiển thị: $$\mathbf A=\sum_{s\to s'}\tfrac12\,x(s)\bigl[x(s)-\tB\gamma\,x(s')\bigr],\qquad \mathbb E[\Delta w]=-\alpha\,\mathbf A\,w$$
-- **Số đếm:** đo 76; trần 80 ("Bài tập: …" không lời giải). Không nhãn "Câu hỏi:" (cổng NT). Đổi số để không hỏi lại số đã in (quyết định điều phối 3): (a) $\gamma=\tfrac9{10}$ thay $\tfrac34$ (hệ số $\tfrac98$ in ở `L07-5-05`); (b) $w>100$ thay $w>10$; (d) bỏ nửa đầu đã in ở `L07-5-08`. Gợi ý thành khối hiển thị và thêm $\mathbb E[\Delta w]=-\alpha\mathbf Aw$ (bản chấm mạch 5 §3.12). Chữ "chuyển" trong `\text{}` là chỉ số tổng; nếu `deck_lint` báo NT26, viết "tổng theo các chuyển" bằng chữ ngoài công thức. Đề trên trang khác Bài tập 07.6 của ghi chú ở (a), (b), (d): ghi chú diễn giả nói rõ.
+- **Số đếm:** `deck_lint --counts` (deck v4c): 79 (âm tiết 68, công thức nội dòng 11, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Bài tổng hợp của bài: nó dùng mệnh đề phân kỳ của mạch này, ma trận $\mathbf A$ của hướng trung bình ở mạch 3, và định nghĩa bộ ba bất ổn. Đề trên trang đổi số so với Bài tập 07.6 của ghi chú, để không lặp số đã có trên các trang trước. Câu (c) đặt mảnh hai trạng thái về học theo chính sách: chuyển ra khỏi $s_2$ cũng được cập nhật. Với phần thưởng 0, hướng trung bình là âm $\mathbf A$ nhân $w$, nên hệ số kỳ vọng là một trừ alpha nhân $\mathbf A$. (≈ 115 âm tiết)
 - **Lý do:** NT-RL-14 bước 10; NT15 (một bài tổng hợp có lời giải trên mặt trang). **Mục tiêu:** 5. **Liên kết:** ← câu hỏi; → lời giải.
 - **Quyết định:** sửa `E10` của dàn ý (vòng 1: số mới, động từ ở mọi câu, gợi ý hiển thị).
@@ -1216,16 +1327,17 @@ Thời lượng mạch 4: 22 phút (bài toán, đặc trưng, ứng dụng, l�
 - **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="2"`. Mã dàn ý E11.
 - **Mặt trang:**
   - "**Lời giải:**"
-  - bảng `table.trace.calc`, mỗi hàng `tr.trace-step.fragment` (hiện dần 1–4):
+  - bảng `trace calc` (hàng 2–5 hiện dần):
 
     | Câu | Tính | Kết quả |
     |---|---|---|
-    | (a) | $1+\tfrac14\bigl(2\cdot\tfrac9{10}-1\bigr)=\tfrac65$ | hệ số $\tfrac65$ |
-    | (b) | $(\tfrac98)^{39}\approx98{,}8$, $(\tfrac98)^{40}\approx111{,}2$ | cập nhật thứ 40 |
-    | (c) | $\mathbf A=\underbrace{-\tfrac14}_{s_1\to s_2}+\underbrace{2}_{s_2\to\varnothing}=\tfrac74$; $1-\tfrac14\cdot\tfrac74=\tfrac9{16}$ | trung bình kéo $w$ về 0 |
-    | (d) | chuyển ra khỏi $s_2$ được cập nhật | mất khác chính sách |
-  - (hiện dần 5) "Với $\tB\gamma=\tfrac12$, hệ số bằng 1: đúng ngưỡng của mệnh đề."
-- **Số đếm:** đo 40; trần 40 ("Bài tập …, lời giải"). Một bước lập luận mỗi hàng; hai phần góp trái dấu của $\mathbf A$ hiện ra (bản chấm mạch 5 §3.12). Mọi số kiểm bằng `sb-sua/so_mach5.py`.
+    | (a) | $1+\tfrac14\bigl(2\tB\gamma-1\bigr)$ | $\tfrac98$ khi $\tB\gamma=\tfrac34$ |
+    | (b) | $(\tfrac98)^{19}\approx9{,}37$, $(\tfrac98)^{20}\approx10{,}55$ | cập nhật thứ 20 |
+    | (c) | $\mathbf A=\underbrace{-\tfrac14}_{s_1\to s_2}+\underbrace{2}_{s_2\to\varnothing}=\tfrac74$; $1-\tfrac14\cdot\tfrac74=\tfrac9{16}$ | $\mathbf A>0$: kéo $w$ về 0 |
+    | (d) | (b): đủ ba yếu tố | (c): mất khác chính sách |
+
+  - (hiện dần 5) "$\tB\gamma=\tfrac12$ cho hệ số 1: đúng ngưỡng."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 33 (âm tiết 8, công thức nội dòng 1, chữ bảng 24, nhãn dài 0); trần 40.
 - **Ghi chú diễn giả:** Câu (a): sai số TD là $2\gamma-1$ nhân $w$, nhân đặc trưng 1 và bước học một phần tư; với gamma chín phần mười được 6 phần 5. Câu (b): lũy thừa ba mươi chín của 9 phần 8 khoảng 98,8, chưa tới 100; lũy thừa bốn mươi khoảng 111,2. Câu (c): chuyển từ $s_1$ góp âm một phần tư, đẩy ra; chuyển từ $s_2$ về kết thúc góp 2, kéo về; tổng 7 phần 4, dương, nên cập nhật trung bình nhân $w$ với 9 phần 16. Với bước học một phần tư, riêng chuyển thứ hai đưa $w$ về đúng 0 ngay khi nó được cập nhật. Câu (d): bản (c) cập nhật đúng các chuyển mà chính sách sinh ra, nên mất yếu tố khác chính sách; hai yếu tố còn lại vẫn có. (≈ 180 âm tiết)
 - **Lý do:** NT15; `CLAUDE.md` của học phần (bài có "Lời giải:" trên mặt trang, một bước mỗi dòng, kết thúc bằng kết luận ngắn). **Mục tiêu:** 5. **Liên kết:** ← đề; → mạch 6.
 - **Quyết định:** sửa `E11` của dàn ý (vòng 1: số mới, hai phần góp của $\mathbf A$, câu (d) theo dấu hiệu của bài).
@@ -1245,100 +1357,108 @@ Thời lượng mạch 5: 20 phút (mục tiêu cực đại, listing, chạy ta
 #### `L07-6-00` Tổng kết (điểm vào mạch 6)
 - **Dữ liệu:** `section.strand-title`, `id="mach-6"`, `data-buoc="tieu-de-mach"`. Mã dàn ý F00 (phần tiêu đề).
 - **Mặt trang:**
-  - h2: `span.strand-number` "6." + "Tổng kết"
-  - `p.strand-keys strand-keys-list`, năm `span.key`:
-    - "một khung cập nhật tham số, bốn mục tiêu"
-    - "theo chính sách: cực tiểu sai số giá trị hay điểm cố định TD"
-    - "Sarsa học giá trị chính sách thăm dò, Q-learning nhắm chính sách tham lam"
-    - "bộ ba bất ổn có thể gây phân kỳ"
-    - "đặc trưng và phân bố dữ liệu giới hạn kết quả đạt được"
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "6." + "Tổng kết"
+    - `p.strand-keys strand-keys-list`, 5 `span.key`:
+      - "một khung cập nhật tham số, bốn mục tiêu cập nhật"
+      - "theo chính sách: cực tiểu sai số giá trị hay điểm cố định TD"
+      - "Sarsa học giá trị chính sách thăm dò, Q-learning nhắm chính sách tham lam"
+      - "bộ ba bất ổn có thể gây phân kỳ"
+      - "đặc trưng và phân bố dữ liệu giới hạn kết quả đạt được"
 - **Số đếm:** không đếm (trang tiêu đề mạch).
 - **Ghi chú diễn giả:** Thừa hưởng: bốn thuật toán trên cùng xe đua và cùng hai lượt, cùng mảnh hai trạng thái phân kỳ. Việc của mạch: đặt mục tiêu, bảo đảm và giới hạn của chúng cạnh nhau, rồi trả lời câu hỏi trung tâm. Đầu ra: câu trả lời có điều kiện, và giới hạn chung: đặc trưng chọn tay, bất ổn khi học khác chính sách. (≈ 85 âm tiết)
 - **Lý do:** NT-RL-18, NT15. **Mục tiêu:** cả năm. **Liên kết:** ← bài tổng hợp; → sơ đồ neo.
 - **Quyết định:** sửa `F00` của dàn ý (sơ đồ neo đủ khối chuyển sang `L07-6-01`, vì trang tiêu đề mạch chỉ có `h2` và khóa, NT-RL-18; mục 7, lệch 14; vòng 1: khóa không gọi Monte Carlo gradient là bán gradient, bản chấm toàn bài §6 và bản chấm mạch 6).
 
-#### `L07-6-01` Tổng kết: bốn thuật toán trên sơ đồ neo
+#### `L07-6-01` Tổng kết: bốn thuật toán trên sơ đồ của bài
 - **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F00 (phần sơ đồ neo).
 - **Mặt trang:**
-  - hiển thị: $$w\leftarrow w+\alpha\,\underbrace{\bigl[\,\underbrace{\tC{Y_t}}_{(1)}-\tD{\hat v(S_t,w)}\,\bigr]}_{(2)}\,\underbrace{x(S_t)}_{(3)}$$
-  - chú giải `.formula-legend`: "(1) mục tiêu, khác nhau giữa bốn thuật toán; (2) sai số; (3) đặc trưng của trạng thái vừa ghé."
-  - "Lợi tức không chứa $w$, nên Monte Carlo gradient là gradient thật. Mục tiêu TD chứa $w$ mà không lấy đạo hàm qua nó: bán gradient."
-  - "Đủ bộ ba, sai số ở trạng thái kế có thể không được sửa, nên $w$ có thể phân kỳ."
-  - `figure.trace-stack`: `anchor-two-rows-summary-base.svg` (rộng 900 px; hình học của `anchor-two-rows-out-deck.svg`, H1: khối "hàm tuyến tính" ở đầu; hàng "Dự đoán $v_\pi$" với "Monte Carlo gradient" → "TD(0) bán gradient", hàng "Điều khiển" với "Sarsa bán gradient" → "Q-learning bán gradient"; mũi tên dọc TD → Sarsa ghi "từ trạng thái sang cặp"; dải dưới hình "đặc trưng chọn tay") và ba lớp hiện dần:
-    - (hiện dần 1) `anchor-two-rows-summary-l1.svg`: dưới mỗi khối, mục tiêu, tô `term-c`: "lợi tức", "mục tiêu TD", "giá trị cặp kế", "cực đại cặp kế"
-    - (hiện dần 2) `anchor-two-rows-summary-l2.svg`: dưới mỗi khối ba ô cờ của bộ ba (chú thích một lần ở lề trái: "tham số dùng chung", "bootstrap", "khác chính sách"; ô tô là có): Monte Carlo ■□□, TD(0) ■■□, Sarsa ■■□, Q-learning ■■■; khối Q-learning viền đỏ, ghi "có thể phân kỳ"; cạnh khối Sarsa ghi "$\pi$ cố định: như TD"
-    - (hiện dần 3) `anchor-two-rows-summary-l3.svg`: trên mỗi cạnh, giới hạn: "chờ hết lượt" (Monte Carlo → TD), "chưa chọn hành động" (TD → Sarsa), "giá trị thăm dò" (Sarsa → Q-learning)
-- **Số đếm:** đo 66; trần 80 (trang "Tổng kết: …"). Nhãn hình ≤ 5 âm tiết. Không số của ví dụ (NT15). Lớp 2 vẽ bộ ba thay cột "Bảo đảm" lặp với `L07-6-03` (bản chấm mạch 6, mục 4 của `L07-6-01`); thanh "theo chính sách" bỏ, Sarsa có chú thích riêng (bản chấm toàn bài §6.1). Hai nhãn công thức (2), (3) và dòng "giá trị và đặc trưng chuyển sang cặp" theo hai bản chấm.
+  - hai cột (`grid2 fig-left`):
+    - hiển thị: $$w\leftarrow w+\alpha\,\bigl[\,\underbrace{\tC{Y_t}}_{(1)}-w^\top x\,\bigr]\,\underbrace{x}_{(2)}$$
+    - chú giải: "(1) mục tiêu · $[\,\cdot\,]$: sai lệch với mục tiêu · (2) đặc trưng vừa ghé, $x(S_t)$ hay $x(S_t,A_t)$"
+  - "Mục tiêu chứa $w$ coi là hằng: bán gradient; lợi tức Monte Carlo: gradient thật."
+  - chồng lớp (`trace-stack`):
+    - hình: `anchor-two-rows-summary-base.svg` (rộng 900 px); alt: "Hai hàng cùng dạng tính chất, thuật toán, cải tiến như sơ đồ mở bài. Đầu mỗi hàng một nút bài toán: ô Mát với v̂ cho hàng Dự đoán, ô Mát với q̂ chậm và q̂ nhanh cho hàng Điều khiển. Hàng Dự đoán: Hàm tuyến tính, sai số; Monte Carlo gradient; TD(0) bán gradient. Mũi tên từ TD(0) vòng xuống hàng Điều khiển ghi từ trạng thái sang cặp. Hàng Điều khiển: Đặc trưng cặp, tính chất lớp tham lam; Sarsa bán gradient; Q-learning bán gradient. Dải dưới cùng ghi đặc trưng chọn tay."
+    - (hiện dần 1) hình: `anchor-two-rows-summary-l1.svg` (rộng 900 px); alt: "Lớp 1: dưới mỗi khối, mục tiêu tô tím: lợi tức, mục tiêu TD, giá trị cặp kế, cực đại cặp kế."
+    - (hiện dần 2) hình: `anchor-two-rows-summary-l2.svg` (rộng 900 px); alt: "Lớp 2: dưới mỗi khối thuật toán ba ô cờ của bộ ba, chú giải ở góc trái: tham số dùng chung, bootstrap, khác chính sách; ô tô là có. Monte Carlo gradient một ô tô, TD(0) và Sarsa hai ô, Q-learning ba ô. Dưới ô cờ của Sarsa ghi π cố định: hội tụ; khối Q-learning viền đỏ ghi có thể phân kỳ."
+    - (hiện dần 3) hình: `anchor-two-rows-summary-l3.svg` (rộng 900 px); alt: "Lớp 3: trên mỗi cạnh, giới hạn của thuật toán trước: chờ hết lượt từ Monte Carlo sang TD(0); chưa chọn hành động từ TD(0) sang hàng Điều khiển; giá trị ε-tham lam từ Sarsa sang Q-learning."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 32 (âm tiết 28, công thức nội dòng 4, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Bốn thuật toán dùng một quy tắc: kéo giá trị có tham số về một mục tiêu, theo hướng đặc trưng của trạng thái hay cặp vừa ghé. Đặc trưng quyết định cập nhật lan sang trạng thái nào. Monte Carlo gradient có mục tiêu không chứa $w$, nên là gradient thật; ba mục tiêu sau chứa $w$. Lớp một: lợi tức, mục tiêu TD, mục tiêu Sarsa với hành động kế đã chọn, và mục tiêu cực đại. Lớp hai: chỉ Q-learning bán gradient có đủ ba yếu tố của bộ ba bất ổn. Sarsa với chính sách cố định là TD(0) trên cặp, nên thừa hưởng bảo đảm của TD(0). Lớp ba: mỗi giới hạn mở thuật toán bên cạnh. Dải dưới cùng là giới hạn chung: đặc trưng do người thiết kế chọn trước. (≈ 165 âm tiết)
-- **Lý do:** NT15, TB2 (sơ đồ neo của tổng kết có lớp, cùng hình học với sơ đồ mở đầu). **Mục tiêu:** cả năm. **Liên kết:** ← tiêu đề mạch; → kết quả chính.
+- **Lý do:** NT15, TB2 (sơ đồ neo của tổng kết có lớp, cùng hình học với sơ đồ mở đầu). **Mục tiêu:** cả năm. **Liên kết:** ← tiêu đề mạch; → bốn phương pháp.
 - **Quyết định:** thêm (mục 7, lệch 14; hình H1; vòng 1: hình học của `L07-1-04`, lớp 2 là bộ ba, nhãn mũi tên dọc, ba nhãn công thức).
 
-#### `L07-6-02` Tổng kết: kết quả chính
+#### `L07-6-02` Tổng kết: bốn phương pháp
+- **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F02.
+- **Mặt trang:**
+  - bảng (hàng 2–5 hiện dần):
+
+    |  | Mục tiêu $\tC{Y_t}$ | Dữ liệu | Bảo đảm | Giới hạn |
+    |---|---|---|---|---|
+    | Monte Carlo gradient | $\tC{G_t}$ | cả lượt | cực tiểu sai số giá trị | chờ hết lượt, phương sai lớn |
+    | TD(0) bán gradient | $\tA{R_{t+1}}+\tB\gamma\,\tD{\hat v(S_{t+1},w)}$ | một chuyển | điểm cố định TD | chệch; chưa chọn hành động |
+    | Sarsa bán gradient | $\tA{R_{t+1}}+\tB\gamma\,\tD{\hat q(S_{t+1},A_{t+1},w)}$ | chuyển, hành động kế | $\pi$ cố định: hội tụ; $\pi$ theo $w$: có thể dao động | giá trị ε-tham lam |
+    | Q-learning bán gradient | $\tA{R_{t+1}}+\tB\gamma\max_a\tD{\hat q(S_{t+1},a,w)}$ | chuyển từ hành vi khác | không bảo đảm chung | đủ bộ ba bất ổn |
+
+- **Số đếm:** `deck_lint --counts` (deck v4c): 76 (âm tiết 0, công thức nội dòng 0, chữ bảng 76, nhãn dài 0); trần 80.
+- **Ghi chú diễn giả:** Hai hàng điều khiển thay $\hat v$ bằng $\hat q$ và đặc trưng trạng thái bằng đặc trưng cặp. Cột mục tiêu là chỗ khác duy nhất trong khung chung; các cột sau là hệ quả. Lợi tức cần cả lượt; mục tiêu TD và mục tiêu cực đại chỉ cần một chuyển; mục tiêu Sarsa cần thêm hành động kế tiếp đã chọn. Với chính sách cố định, Sarsa bán gradient hội tụ như TD(0); khi chính sách đổi theo $w$, Gordon chỉ ra tham số có thể dao động trong một vùng bị chặn, và nếu dừng thì dừng ở điểm nhất quán. Q-learning bán gradient học từ chuyển do chính sách hành vi sinh, nên học khác chính sách. Bỏ một yếu tố của bộ ba có giá: bảng mất khái quát hóa, Monte Carlo chờ hết lượt và có phương sai lớn, học theo chính sách chỉ cho giá trị của chính sách đang dùng. (≈ 170 âm tiết)
+- **Lý do:** NT15; `CLAUDE.md` của học phần (bảng phương pháp của bài nhiều thuật toán, có giới hạn mở cải tiến kế tiếp, TB32). **Mục tiêu:** 2, 3, 4. **Liên kết:** ← sơ đồ của bài; → kết quả chính.
+- **Quyết định:** sửa `F02` của dàn ý (cột "Bảo đảm" nói hội tụ về đâu, không số; vòng 1: quy tắc chung, ô Sarsa và Q-learning, giới hạn nêu lý do).
+
+#### `L07-6-03` Tổng kết: kết quả chính
 - **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F01.
 - **Mặt trang:**
-  - "**Giả thiết chung:** $\mathcal S$ hữu hạn; thưởng, đặc trưng bị chặn; Robbins–Monro; cột đặc trưng độc lập."
-  - "Monte Carlo dừng ở đáy sai số, TD nơi hướng trung bình bằng 0."
-  - bảng `Kết quả | Giả thiết không được bỏ | Công thức` (hàng hiện dần theo mạch):
+  - "**Giả thiết:** $\mathcal S$ hữu hạn; thưởng, đặc trưng bị chặn; đặc trưng độc lập tuyến tính."
+  - bảng (hàng 2–5 hiện dần):
 
     | Kết quả | Giả thiết riêng | Công thức |
     |---|---|---|
-    | Bảng tra: trường hợp riêng | chỉ thị | $\hat v(s,w)=w_s$ |
-    | Monte Carlo gradient: cực tiểu sai số giá trị | theo chính sách, mọi lần ghé | $\nabla\overline{\mathrm{VE}}(w_{\mathrm{MC}})=0$ |
-    | TD(0) bán gradient: điểm cố định TD | theo chính sách, $\tB\gamma<1$ | $\mathbb E[\delta_t\,x(S_t)]=0$ |
-    | Mảnh hai trạng thái phân kỳ | chỉ chuyển đầu, $w_0\ne0$, $\alpha$ hằng | $\tB\gamma>\tfrac12$ |
-- **Số đếm:** đo 80; trần 80. Không câu nối (trang khung NT15); dòng đầu nêu giả thiết chung của hai định lý một lần, cùng phạm vi với `L07-2-12`; nghĩa của "theo chính sách" (dữ liệu do chính sách đang đánh giá sinh ra) ở ghi chú diễn giả vì trần (bản chấm toàn bài §6; bản chấm mạch 6, mục 3 của `L07-6-02`). Hàng lan cập nhật trả lời mục tiêu 1 (Mệnh đề 07.5). Hai điều kiện dừng đặt cạnh nhau cho thấy hướng TD không là gradient của $\overline{\mathrm{VE}}$ (bản chấm mạch 6, mục 4); $\Sigma_\mu^{-1}z_\mu$, $\mathbf A^{-1}\mathbf c$ bỏ. "Mọi lần ghé" là giả thiết không được bỏ: lần ghé đầu tới điểm khác (`L07-2-15`). Đầu cột "Công thức" theo khuôn của `CLAUDE.md` của học phần. Ký hiệu nội dòng vượt 4: chấp nhận ở bảng tổng kết (quyết định điều phối 4).
+    | Bảng tra, gộp trạng thái: trường hợp riêng | chỉ thị riêng, theo nhóm | $\tD{\hat v(s,w)}=w_s$; $w_{g(s)}$ khi gộp |
+    | Monte Carlo gradient: cực tiểu $\overline{\mathrm{VE}}$ | dữ liệu từ $\pi$, Robbins–Monro | ${\nabla\overline{\mathrm{VE}}(w_{\mathrm{MC}})=0}$, $\overline{\mathrm{VE}}$: sai số theo lần ghé |
+    | TD(0) bán gradient: điểm cố định | dữ liệu từ $\pi$, $\tB\gamma<1$, Robbins–Monro | ${\mathbb E[\delta_t\,x(S_t)]=0}$ |
+    | TD(0) khác chính sách: phân kỳ | hai trạng thái, chỉ chuyển đầu, $w_0\ne0$, bước học hằng | $w\leftarrow\bigl(1+\alpha(2\tB\gamma-1)\bigr)w$: hệ số $>1$ khi $\tB\gamma>\tfrac12$ |
+
+- **Số đếm:** `deck_lint --counts` (deck v4c): 80 (âm tiết 15, công thức nội dòng 1, chữ bảng 64, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** "Theo chính sách" nghĩa là dữ liệu do chính sách đang đánh giá sinh ra. Hàng một gộp ba hệ quả: với đặc trưng chỉ thị của trạng thái hay của cặp, Monte Carlo gradient, TD(0), Sarsa và Q-learning bán gradient thành bản dạng bảng của Bài 05 và Bài 06. Hàng hai là lý do hàm tuyến tính giúp được: một cập nhật đổi giá trị ở mọi trạng thái có đặc trưng không trực giao với đặc trưng vừa ghé. Hàng ba và bốn: hai điều kiện dừng khác nhau, gradient của sai số giá trị bằng 0 cho Monte Carlo, sai số TD trung bình nhân đặc trưng bằng 0 cho TD; vì vậy hai điểm khác nhau. Hàng cuối: chỉ chuyển $s_1$ sang $s_2$ được cập nhật, hệ số một cộng alpha nhân $2\gamma-1$ lớn hơn 1. Nguồn: Hệ quả 07.4, 07.16, 07.22; Mệnh đề 07.5, 07.8; Định lý 07.12; Mệnh đề 07.18 và Định lý 07.19; Mệnh đề 07.28; Sutton và Barto chương 9 và 11; Tsitsiklis và Van Roy 1997. (≈ 190 âm tiết)
-- **Lý do:** NT15; `CLAUDE.md` của học phần (bảng kết quả của mạch tổng kết). **Mục tiêu:** 1, 2, 5. **Liên kết:** ← sơ đồ neo; → bốn phương pháp.
+- **Lý do:** NT15; `CLAUDE.md` của học phần (bảng kết quả của mạch tổng kết). **Mục tiêu:** 1, 2, 5. **Liên kết:** ← bốn phương pháp; → vấn đề trung tâm.
 - **Quyết định:** sửa `F01` của dàn ý (ba hệ quả gộp một hàng; Mệnh đề 07.18 gộp với Định lý 07.19; vòng 1: giả thiết chung, hàng lan cập nhật, hai điều kiện dừng, "mọi lần ghé").
-
-#### `L07-6-03` Tổng kết: bốn phương pháp
-- **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F02.
-- **Mặt trang:**
-  - hiển thị: $$w\leftarrow w+\alpha\,\bigl(\tC{Y_t}-w^\top x\bigr)\,x,\qquad x\in\bigl\{x(S_t),\ x(S_t,A_t)\bigr\}$$
-  - bảng `Phương pháp | Mục tiêu | Dữ liệu dùng | Bảo đảm | Giới hạn` (hàng hiện dần):
-
-    | | Mục tiêu | Dữ liệu | Bảo đảm | Giới hạn |
-    |---|---|---|---|---|
-    | Monte Carlo gradient | $\tC{G_t}$ | cả lượt | cực tiểu sai số | chờ hết lượt, phương sai lớn |
-    | TD(0) bán gradient | $\tA{R_{t+1}}+\tB\gamma\,\tD{\hat v(S_{t+1},w)}$ | một chuyển | điểm cố định TD | chưa chọn hành động |
-    | Sarsa bán gradient | $\tA{R_{t+1}}+\tB\gamma\,\tD{\hat q(S_{t+1},A_{t+1},w)}$ | chuyển, hành động kế | $\pi$ cố định: như TD; $\pi$ theo $w$: có thể dao động | giá trị chính sách thăm dò |
-    | Q-learning bán gradient | $\tA{R_{t+1}}+\tB\gamma\max_a\tD{\hat q(S_{t+1},a,w)}$ | chuyển do chính sách hành vi sinh | không bảo đảm hội tụ chung | có thể phân kỳ |
-- **Số đếm:** đo 78; trần 80. Dòng quy tắc chung trên bảng (bản chấm toàn bài §6.2); hai hàng điều khiển dùng $\hat q$ và đặc trưng cặp, như cột mục tiêu cho thấy (ghi chú diễn giả). Ô giới hạn nêu lý do dẫn sang phương pháp sau; ô Sarsa phân biệt chính sách cố định với chính sách đổi theo $w$ (Nhận xét 07.25); ô dữ liệu của Q-learning cho thấy học khác chính sách (bản chấm mạch 6). Bốn công thức ở cột mục tiêu (bảng tổng kết, mục 8, điểm 3). Ký hiệu nội dòng vượt 4: chấp nhận ở bảng tổng kết (quyết định điều phối 4).
-- **Ghi chú diễn giả:** Hai hàng điều khiển thay $\hat v$ bằng $\hat q$ và đặc trưng trạng thái bằng đặc trưng cặp. Cột mục tiêu là chỗ khác duy nhất trong khung chung; các cột sau là hệ quả. Lợi tức cần cả lượt; mục tiêu TD và mục tiêu cực đại chỉ cần một chuyển; mục tiêu Sarsa cần thêm hành động kế tiếp đã chọn. Với chính sách cố định, Sarsa bán gradient hội tụ như TD(0); khi chính sách đổi theo $w$, Gordon chỉ ra tham số có thể dao động trong một vùng bị chặn, và nếu dừng thì dừng ở điểm nhất quán. Q-learning bán gradient học từ chuyển do chính sách hành vi sinh, nên học khác chính sách. Bỏ một yếu tố của bộ ba có giá: bảng mất khái quát hóa, Monte Carlo chờ hết lượt và có phương sai lớn, học theo chính sách chỉ cho giá trị của chính sách đang dùng. (≈ 170 âm tiết)
-- **Lý do:** NT15; `CLAUDE.md` của học phần (bảng phương pháp của bài nhiều thuật toán, có giới hạn mở cải tiến kế tiếp, TB32). **Mục tiêu:** 2, 3, 4. **Liên kết:** ← kết quả chính; → vấn đề trung tâm.
-- **Quyết định:** sửa `F02` của dàn ý (cột "Bảo đảm" nói hội tụ về đâu, không số; vòng 1: quy tắc chung, ô Sarsa và Q-learning, giới hạn nêu lý do).
 
 #### `L07-6-04` Tổng kết: vấn đề trung tâm
 - **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F03.
 - **Mặt trang:**
-  - hộp "**Câu hỏi:** Khi không gian trạng thái quá lớn để lập bảng, học hàm giá trị từ các lượt thế nào?"
-  - `ul` (mỗi mục hiện dần):
-    - "Tham số dùng chung lan cập nhật sang trạng thái khác."
-    - "Theo chính sách: Monte Carlo gradient tới cực tiểu sai số, TD(0) tới điểm cố định."
-    - "Sarsa học giá trị thăm dò; Q-learning đủ bộ ba, có thể phân kỳ."
-    - "Định lý cần trạng thái hữu hạn; đặc trưng giới hạn sai số và chính sách đạt được."
-- **Số đếm:** đo 80; trần 80. Bốn mục đầu theo bản chấm toàn bài §6.3; mục năm theo bản chấm mạch 6 (vai trò của đặc trưng). Câu đủ chủ vị; không số (NT15). Cây điều kiện của bản chấm mạch 6 không vẽ: trùng lớp 2 của `L07-6-01`.
+  - hộp:
+    - "**Câu hỏi:** Khi không gian trạng thái quá lớn để lập bảng, học hàm giá trị từ các lượt thế nào?"
+  - hai cột (`grid2 fig-left`):
+    - (hiện dần 2) hình (`fragment`):
+      - hình: `ve-parabola-deck.svg` (rộng 600 px); alt: "Một parabol không ghi số: trục ngang là tham số w, trục đứng là sai số giá trị cân theo phân bố ghé μ. Chấm ở đáy ghi đáy: Monte Carlo; chấm ghi TD(0) nằm trên sườn trái, sát đáy. Dải xám dưới mức đáy ghi sàn do đặc trưng: phần sai số không thuật toán nào bớt được với đặc trưng đã chọn."
+    - `ul`:
+      - (hiện dần 1) "Tham số chung: cập nhật lan sang trạng thái khác."
+      - (hiện dần 2) "Dự đoán theo $\pi$: lợi tức không chệch đưa Monte Carlo tới đáy; TD(0) có thể lệch."
+      - (hiện dần 3) "Điều khiển: Sarsa hội tụ khi $\pi$ cố định; Q-learning đủ bộ ba, không bảo đảm."
+      - (hiện dần 4) "$\mathcal S$ hữu hạn dù lớn: định lý áp dụng; đặc trưng đặt sàn sai số."
+- **Số đếm:** `deck_lint --counts` (deck v4c): 79 (âm tiết 76, công thức nội dòng 3, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Câu trả lời có điều kiện cho cả bài. Hàm có tham số dùng chung cho mỗi cập nhật lan sang mọi trạng thái có đặc trưng chung; sai số nhỏ nhất do đặc trưng quyết định. Với dữ liệu theo chính sách và đủ giả thiết, hai thuật toán dự đoán hội tụ, về hai điểm khác nhau. Trong điều khiển, Sarsa học giá trị của chính sách còn thăm dò; Q-learning học giá trị tham lam nhưng có đủ xấp xỉ hàm, bootstrap và học khác chính sách. Đủ ba yếu tố có thể gây phân kỳ, không buộc phân kỳ. Các định lý của bài giả thiết số trạng thái hữu hạn; trên không gian liên tục chúng không áp dụng nguyên văn. Nguồn: Sutton và Barto chương 9 đến 11; Tsitsiklis và Van Roy 1997; Melo, Meyn và Ribeiro 2008. (≈ 175 âm tiết)
-- **Lý do:** NT11, NT15 (câu trả lời có điều kiện cho cả bài, nguồn ở ghi chú diễn giả). **Mục tiêu:** cả năm. **Liên kết:** ← bốn phương pháp; → câu hỏi tự kiểm tra.
+- **Lý do:** NT11, NT15 (câu trả lời có điều kiện cho cả bài, nguồn ở ghi chú diễn giả). **Mục tiêu:** cả năm. **Liên kết:** ← kết quả chính; → câu hỏi tự kiểm tra.
 - **Quyết định:** sửa (bản cũ trả lời theo từng mạch; vòng 1: bốn mục theo bản chấm toàn bài, thêm vai trò đặc trưng).
 
 #### `L07-6-05` Tổng kết: câu hỏi tự kiểm tra
 - **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F04.
 - **Mặt trang:**
-  - "**Câu hỏi:** trả lời và nêu kết quả đã dùng."
-  - `ol` (mỗi câu hiện dần):
-    - "Hai trạng thái cùng nhóm gộp. Sau một cập nhật, dự đoán của chúng đổi giống hay khác?"
-    - "Vì sao TD(0) bán gradient không là gradient của sai số giá trị? Nó tới điểm nào, dưới giả thiết nào?"
-    - "Một robot học từ dữ liệu của chính sách cũ, dùng chung tham số, lấy cực đại làm mục tiêu. Bảo đảm của TD theo chính sách còn áp dụng không?"
-- **Số đếm:** đo 80; trần 80. Câu 1 vận dụng lan cập nhật thay câu nhắc lại hàng 1 của `L07-6-02` (bản chấm mạch 6); câu 2 thêm giả thiết; câu 3 là tình huống mới (bản chấm toàn bài §6.4; quyết định điều phối).
+  - hộp:
+    - "**Câu hỏi:** trả lời và nêu kết quả đã dùng."
+    - `ol`:
+      - (hiện dần) "Gộp trạng thái: cập nhật một trạng thái đổi trạng thái cùng nhóm thế nào?"
+      - (hiện dần) "Vì sao hướng TD(0) không là gradient sai số giá trị? Nó tới đâu, khi nào?"
+      - (hiện dần) "Học $\hat q$ tuyến tính, mục tiêu cực đại, dữ liệu cũ: đổi gì để có bảo đảm hội tụ?"
+      - (hiện dần) "Lò sưởi, đặc trưng cặp là nhiệt độ luôn dương: tham lam bật khi lạnh, tắt khi nóng được không?"
+- **Số đếm:** `deck_lint --counts` (deck v4c): 80 (âm tiết 79, công thức nội dòng 1, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Câu 1: hai trạng thái có cùng đặc trưng nên cùng giá trị; cập nhật ở trạng thái này đổi giá trị trạng thái kia đúng bằng lượng nó đổi ở trạng thái vừa ghé, alpha nhân sai số. Câu 2 (câu "nó tới đâu" kiểm cả giả thiết): mục tiêu TD chứa $w$, cập nhật bán gradient bỏ đạo hàm qua mục tiêu, nên hướng trung bình là $\mathbf c$ trừ $\mathbf A$ nhân $w$, không phải gradient của sai số giá trị; với dữ liệu theo chính sách, $\mathcal S$ hữu hạn, các cột độc lập và bước học Robbins–Monro, nó tới điểm cố định TD. Câu 3: không; dữ liệu của chính sách cũ làm việc học khác chính sách, nên giả thiết theo chính sách của Định lý 07.19 bị vi phạm; robot có đủ ba yếu tố của bộ ba bất ổn, nên có thể phân kỳ. (≈ 185 âm tiết)
-- **Lý do:** NT15 (mở bằng "Câu hỏi: trả lời và nêu kết quả đã dùng.", ba câu ngắn). **Mục tiêu:** 1, 3, 5. **Liên kết:** ← vấn đề trung tâm; → bài tập về nhà.
+- **Lý do:** NT15 (mở bằng "Câu hỏi: trả lời và nêu kết quả đã dùng.", bốn câu ngắn). **Mục tiêu:** 1, 3, 5. **Liên kết:** ← vấn đề trung tâm; → bài tập về nhà.
 - **Quyết định:** sửa `F04` của dàn ý (vòng 1: câu 1 vận dụng, câu 3 tình huống mới).
 
 #### `L07-6-06` Bài tập về nhà
 - **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F05.
 - **Mặt trang:**
-  - bảng `Mạch | Bài trong ghi chú | Bài trong tệp bài tập` (mỗi bài xếp vào mạch cấp kiến thức cuối nó cần; tên mạch rút gọn như trang tiêu đề mạch):
+  - bảng:
 
     | Mạch | Bài trong ghi chú | Bài trong tệp bài tập |
     |---|---|---|
@@ -1346,8 +1466,9 @@ Thời lượng mạch 5: 20 phút (mục tiêu cực đại, listing, chạy ta
     | 3. TD(0) bán gradient | 07.1, 07.3, 07.4 | 07.13 |
     | 4. Sarsa bán gradient | — | 07.8 |
     | 5. Q-learning bán gradient và bộ ba bất ổn | 07.5, 07.6 | 07.14, 07.15 |
-  - "Ghi chú bài giảng · Bài tập" (hai liên kết xem tài liệu `material-viewer.html?doc=materials/lec-07/lecture-note.md&deck=lecture-07-xap-xi-ham.html` và `…exercises.md…`)
-- **Số đếm:** đo 33; trần 80. Số bài theo bản đánh số mới của `exercises.md` (commit 87ff9ad). Bài 07.1 và 07.3 của ghi chú xếp vào mạch 3 vì câu (c) của 07.1 và câu (b) của 07.3 cần TD(0) bán gradient. Tên tệp deck theo người dựng.
+
+  - "Ghi chú bài giảng · Bài tập"
+- **Số đếm:** `deck_lint --counts` (deck v4c): 33 (âm tiết 6, công thức nội dòng 0, chữ bảng 27, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Bài 07.2, 07.4 và 07.8 có đề đổi số trên trang chiếu cuối các mạch 2, 3 và 4; bài 07.6 có lời giải, đổi số, ở cuối mạch 5. Bài 07.15 là bài lập trình: Q-learning bán gradient trên phản ví dụ Baird. Bài 07.14 dựng Sarsa kỳ vọng bán gradient từ mục tiêu kỳ vọng của Bài 06. Bài 07.5 cần cả mục tiêu Sarsa và mục tiêu cực đại, nên xếp vào mạch 5. (≈ 110 âm tiết)
 - **Lý do:** NT15; `CLAUDE.md` của học phần (bảng `Mục | Bài tập` theo mạch cấp kiến thức cuối; liên kết xem tài liệu). **Mục tiêu:** cả năm. **Liên kết:** ← câu hỏi tự kiểm tra; → tài liệu.
 - **Quyết định:** sửa `F05` của dàn ý (số mới; 07.1, 07.3 ở mạch 3; mục 7, lệch 16).
@@ -1357,11 +1478,11 @@ Thời lượng mạch 5: 20 phút (mục tiêu cực đại, listing, chạy ta
 - **Mặt trang:**
   - `ul`:
     - "Sutton và Barto (2018), *Reinforcement Learning: An Introduction*: §9.1–9.6, §9.8, §10.1, §11.1–11.3, §11.7, §16.2, §16.4, §16.5."
-    - "Tsitsiklis và Van Roy (1997): hội tụ của TD tuyến tính. Szepesvári (2010), *Algorithms for Reinforcement Learning*: §4.3.2."
-    - "Gordon (1996, 2001); Perkins và Precup (2003); Melo, Meyn và Ribeiro (2008): điều khiển với xấp xỉ hàm."
-    - "Samuel (1959): cờ đam. Ipek và cộng sự (2008): DRAM. Bellemare và cộng sự (2013): Atari. Klein và Abbeel, CS188: xe đua."
-  - dòng cuối: liên kết "Bài tiếp theo" tới deck kế tiếp (không ghi số hay tên bài trên mặt trang, `luat-co-dinh.md`).
-- **Số đếm:** đo 77; trần 80 (trang tài liệu). Nguồn của ví dụ chung lên mặt trang (bản chấm mạch 6). Deck nguồn của dàn ý không lên mặt trang; nó có trong danh sách tài liệu của ghi chú bài giảng. "İpek" viết như ghi chú nếu phông có dấu; người dựng kiểm.
+    - "Tsitsiklis và Van Roy (1997): TD tuyến tính. Szepesvári (2010), *Algorithms for Reinforcement Learning*: §4.3.2."
+    - "Gordon (1996, 2001), qua Sutton và Barto; Perkins và Precup (2003); Melo, Meyn và Ribeiro (2008): điều khiển với xấp xỉ hàm."
+    - "Samuel (1959): cờ đam. İpek và cộng sự (2008): DRAM. Bellemare và cộng sự (2013): Atari. Klein và Abbeel, CS188: xe đua."
+  - "Bài tiếp theo"
+- **Số đếm:** `deck_lint --counts` (deck v4c): 78 (âm tiết 78, công thức nội dòng 0, chữ bảng 0, nhãn dài 0); trần 80.
 - **Ghi chú diễn giả:** Sutton và Barto chương 9 đến 11 là nguồn chính của dự đoán, điều khiển và bất ổn với xấp xỉ hàm; chương 16 cho các ứng dụng. Tsitsiklis và Van Roy chứng minh hội tụ của TD tuyến tính theo chính sách. Szepesvári dẫn kết quả có điều kiện cho Q-learning tuyến tính. Danh sách đầy đủ, có số trang, ở cuối ghi chú bài giảng, kể cả hai notebook thực hành. Bài sau dùng mạng sâu, có đủ ba yếu tố của bộ ba bất ổn. (≈ 125 âm tiết)
 - **Lý do:** NT15, `CLAUDE.md` của học phần (trang cuối "Tài liệu tham khảo" với liên kết bài sau). **Mục tiêu:** khung. **Liên kết:** ← bài tập về nhà; → bài sau.
 - **Quyết định:** sửa `F06` của dàn ý (thêm Gordon, Perkins và Precup, Melo và cộng sự; deck nguồn bỏ khỏi mặt trang; vòng 1: thêm Klein và Abbeel).
@@ -1370,59 +1491,64 @@ Thời lượng mạch 6: 8 phút (tiêu đề 0,5; sơ đồ neo 1,5; kết qu�
 
 ## 4. Mật độ
 
-Số đếm trong các mục trang là số đo bằng `scratchpad/lec07/sb-sua/dem_mat_do.py` trên chuỗi mặt trang (cách đếm của `deck_lint.py`: âm tiết ngoài KaTeX, cộng một cho mỗi `$…$` nội dòng; trong ô bảng chỉ đếm chữ có chữ cái; tiêu đề, công thức hiển thị, khối mã và ghi chú diễn giả không đếm). Script không cộng nhãn hình; mọi nhãn hình, kể cả nhãn mới của mục "Hình cần sửa khi dựng", giữ ≤ 5 âm tiết. Người dựng đo lại bằng `deck_lint.py --course rl-plan` và sửa theo thứ tự NT30 → chuyển sang ghi chú diễn giả → tách. Bảng đo đầy đủ: `scratchpad/lec07/sb-sua/do-cuoi.txt`.
+Số đếm trong các mục trang lấy từ `deck_lint.py --course rl-plan --counts` trên deck hiện tại (bản đóng băng v4c; đồng bộ G6): âm tiết ngoài KaTeX, cộng một cho mỗi `$…$` nội dòng, chữ trong ô bảng, nhãn hình dài hơn 5 âm tiết; tiêu đề, công thức hiển thị, khối mã và ghi chú diễn giả không đếm. Trần 80 là trang `deck_lint` gắn trần lớn (cột "trần 60" ghi "có").
 
 | Loại trang | Trần | Trang | Lớn nhất đo được |
 |---|---:|---|---:|
-| nội dung, có hay không có hình, kể cả "Bài tập …, lời giải" | 40 | mọi trang khác | 40 (`L07-4-06`, `L07-4-08`, `L07-5-07`, `L07-5-11`) |
-| "Hội tụ: …", "Ý tưởng chứng minh: …" (trần của `deck_lint`, quyết định vòng 1) | 40 | `L07-2-12` 40, `L07-2-13` 39, `L07-3-08` 39, `L07-3-09` 39, `L07-4-09` 32, `L07-5-04` 32, `L07-5-06` 32 | 40 |
-| mục tiêu, nội dung, so sánh, tổng kết, tài liệu, "Bài tập: …" không lời giải | 80 | `L07-1-03` 59, `L07-1-04` 41, `L07-2-16` 55, `L07-3-10` 73, `L07-3-12` 48, `L07-4-11` 66, `L07-5-08` 79, `L07-5-10` 76, `L07-6-01` 66, `L07-6-02` 80, `L07-6-03` 78, `L07-6-04` 80, `L07-6-05` 80, `L07-6-06` 33, `L07-6-07` 77 | 80 |
+| nội dung, có hay không có hình | 40 | 51 trang | 40 (`L07-1-02`, `L07-2-11`, `L07-2-12`, `L07-3-08`, `L07-3-11`, `L07-4-01`, `L07-5-05`, `L07-5-09`) |
+| mục tiêu, nội dung, so sánh, tổng kết, tài liệu, bài tập không lời giải | 80 | `L07-1-03` 58, `L07-1-04` 55, `L07-2-16` 43, `L07-3-10` 79, `L07-3-12` 55, `L07-4-11` 79, `L07-5-08` 80, `L07-5-10` 79, `L07-6-01` 32, `L07-6-02` 76, `L07-6-03` 80, `L07-6-04` 79, `L07-6-05` 80, `L07-6-06` 33, `L07-6-07` 78 | 80 |
 
-- Trung vị của 66 trang có đếm (trừ bìa và năm trang tiêu đề mạch `L07-2-00`…`L07-6-00`): 33 ≤ 33 (bản sửa vòng 2). Không trang nào vượt trần.
-- Trang trần 40 sát trần (38–40): `L07-2-12`, `L07-4-06`, `L07-4-08`, `L07-5-07`, `L07-5-11` 40; `L07-1-08`, `L07-2-13`, `L07-3-05`, `L07-3-08`, `L07-3-09`, `L07-3-11`, `L07-4-05` 39; `L07-2-01`, `L07-3-07`, `L07-4-01`, `L07-4-07`, `L07-5-09` 38. Trang trần 80 sát trần: `L07-6-02`, `L07-6-04`, `L07-6-05` 80, `L07-5-08` 79. Nếu `deck_lint.py` đếm cao hơn, câu nối hay dòng giải thích chuyển sang ghi chú diễn giả trước.
-- Trung vị đúng đích: 30 trang ≤ 32 và bốn trang bằng 33 (`L07-1-07`, `L07-5-03`, `L07-5-05`, `L07-6-06`). Một trang ≤ 33 tăng quá 33 khi dựng thì trung vị vượt 33; khi đó cắt một dòng ở trang 33 đó hoặc ở một trang 34–35.
+- `deck_lint`: trung vị 35 trên 66 trang có đếm (trần trung vị của deck 35); 35 trang ≤ 35. Không trang nào vượt trần.
+- Trang trần 40 từ 38 trở lên: `L07-1-02` 40, `L07-2-11` 40, `L07-2-12` 40, `L07-3-08` 40, `L07-3-11` 40, `L07-4-01` 40, `L07-5-05` 40, `L07-5-09` 40, `L07-1-05` 39, `L07-2-13` 39, `L07-3-09` 39, `L07-4-03` 39, `L07-4-08` 39, `L07-2-01` 38, `L07-2-15` 38, `L07-5-03` 38.
+- Phát hiện còn lại của `deck_lint` (deck v4c): `L07-1-04` NOTECOPY (nghiêm trọng) ở chuỗi "Q-learning bán gradient và bộ ba bất ổn"; `style=""` tĩnh (trung bình); `L07-2-12` FORMLEG cần người rà xem.
 - Giới hạn khác: ≤ 4 mục danh sách (TB13; `L07-6-04` có bốn mục), ≤ 2 công thức hiển thị (TB12; khối `aligned` tính một), ≤ 1 hộp chữ. TB11 (≤ 4 ký hiệu nội dòng): chấp nhận ở bảng chạy tay và bảng tổng kết (quyết định điều phối vòng 1, điểm 4); trang chữ vượt TB11 người dựng đo và chuyển ký hiệu sang công thức hiển thị nếu còn chỗ.
 - Listing: `L07-2-09`, `L07-3-04`, `L07-4-06`, `L07-5-02`, mỗi listing một trang riêng (TB14); số đếm chỉ tính chữ ngoài khối mã.
 
 ## 5. Hình theo trang
 
-Mọi hình ở `img/lec-07/`, đã vẽ xong (đợt 2, `scratchpad/lec07/hinh/danh-sach.md`, mục "Đợt 2"). Tên tệp và độ rộng dưới đây là tên và độ rộng deck dùng; ở độ rộng này chữ hiển thị nhỏ nhất 15,1 px. Cột "Trạng thái": "có" là dùng nguyên; "sửa nhãn", "thêm nhãn" là việc ở mục "Hình cần sửa khi dựng".
+Theo deck hiện tại (bản đóng băng v4c, `scratchpad/lec07/frozen/deck-v4c.html`; đồng bộ G6). Tên tệp và độ rộng lấy từ thẻ `img` của deck. So với storyboard trước khi dựng: thêm `shared-parameter-effect-deck.svg` (`L07-1-08`), `mc-w-trajectory-deck.svg` (`L07-2-10`), `mc-error-share-deck.svg` (`L07-2-11`), `mc-pull-wmc-deck.svg` (`L07-2-13`), `mat-return-band-deck.svg` (`L07-2-14`), `sarsa-greedy-timeline-deck.svg` (`L07-4-08`), `ve-parabola-deck.svg` định tính (`L07-6-04`), và `v-vs-q-deck.svg` dùng cả ở `L07-1-06`; bỏ `wch-split-deck.svg` (`L07-5-03`).
 
-| Trang | Hình | Rộng (px) | Mã | Trạng thái |
-|---|---|---:|---|---|
-| `L07-1-04` | `anchor-two-rows-out-deck.svg` | 820 | H6 | có; kiểm nhãn |
-| `L07-1-05` | `lookup-coverage-deck.svg` | 820 | H7 | có; sửa nhãn |
-| `L07-1-07` | `racing-feature-deck-base.svg` + `racing-feature-deck-l1.svg`, `racing-feature-deck-l2.svg` (`figure.trace-stack`) | 560 | H8 | có; sửa nhãn |
-| `L07-1-09` | `applications-groups-deck.svg` | 820 | H9 | có; sửa nhãn |
-| `L07-2-02` | `feature-columns-deck.svg` | 820 | H3 | có; sửa nhãn |
-| `L07-2-03` | `shared-parameter-effect.svg` | 820 | H10 | có |
-| `L07-2-04` | `visit-distribution-deck-base.svg` + `visit-distribution-deck-l1.svg`, `visit-distribution-deck-l2.svg` (`figure.trace-stack`) | 640 | H11 | có; sửa nhãn |
-| `L07-2-06` | `two-weightings-deck.svg` | 820 | H12 | có |
-| `L07-2-07` | `ve-curve-deck.svg` | 720 | H13 | có |
-| `L07-2-08` | `visit-distribution-deck-bar.svg` | 560 | H11b | có; sửa nhãn |
-| `L07-2-14` | `ve-curve-deck-split.svg` | 640 | H13b | có; thêm nhãn |
-| `L07-3-01` | `target-times-deck.svg` | 820 | H4 | có |
-| `L07-3-03` | `semi-full-gradient-deck-l1.svg`, `semi-full-gradient-deck-l2.svg` (hai ảnh đầy đủ thay nhau, không chồng) | 720 | H14 | có; sửa nhãn |
-| `L07-3-07` | `projected-bellman-deck-base.svg` + `projected-bellman-deck-l1.svg`, `projected-bellman-deck-l2.svg` (`figure.trace-stack`) | 720 | H15 | có; sửa nhãn |
-| `L07-3-08` | `td-pull-deck.svg` | 720 | H16 | có; sửa nhãn |
-| `L07-3-11` | `ve-curve-deck-td.svg` | 640 | H13c | có; thêm nhãn |
-| `L07-4-01` | `v-vs-q-deck.svg` | 640 | H17 | có |
-| `L07-4-02` | `pair-features-example-deck.svg` | 720 | H5 | có; thêm nhãn |
-| `L07-4-03` | `flappy-bars-deck.svg` | 640 | H18 | có; sửa nhãn |
-| `L07-4-04` | `greedy-classes-deck.svg` | 720 | H19 | có; thêm nhãn |
-| `L07-4-05` | `pair-update-deck.svg` | 560 | H5b | có |
-| `L07-4-09` | `sarsa-consistency-deck.svg` | 900 | H20 | có |
-| `L07-5-01` | `max-vs-sarsa-deck.svg` | 640 | H21 | có; sửa nhãn |
-| `L07-5-02` | `order-sarsa-q-deck.svg` (cột phải, dưới listing) | 520 | H22 | có |
-| `L07-5-03` | `wch-split-deck.svg` | 420 | H23 | có; sửa nhãn |
-| `L07-5-04` | `sarsa-consistency-deck-q.svg` | 900 | H20b | có |
-| `L07-5-05` | `two-state-offpolicy-deck-base.svg` + `two-state-offpolicy-deck-l1.svg`, `two-state-offpolicy-deck-l2.svg` (`figure.trace-stack`) | 760 | H2 | có; sửa nhãn |
-| `L07-5-06` | `two-state-push-pull-deck.svg` | 640 | H24 | có; thêm nhãn |
-| `L07-5-07` | `deadly-triad.svg` | 680 | H25 | có |
-| `L07-6-01` | `anchor-two-rows-summary-base.svg` + `anchor-two-rows-summary-l1.svg`, `-l2.svg`, `-l3.svg` (`figure.trace-stack`) | 900 | H1 | có; sửa nhãn |
+| Trang | Hình | Rộng (px) | Mã |
+|---|---|---:|---|
+| `L07-1-04` | `anchor-two-rows-out-deck.svg` | 820 | H6 |
+| `L07-1-05` | `lookup-coverage-deck.svg` | 820 | H7 |
+| `L07-1-06` | `v-vs-q-deck.svg` | 640 | H17 |
+| `L07-1-07` | `racing-feature-deck-base.svg`, `racing-feature-deck-l1.svg`, `racing-feature-deck-l2.svg` (chồng lớp) | 560 | H8 |
+| `L07-1-09` | `applications-groups-deck.svg` | 820 | H9 |
+| `L07-1-08` | `shared-parameter-effect-deck.svg` | 820 | mới (G5) |
+| `L07-2-02` | `feature-columns-deck.svg` | 820 | H3 |
+| `L07-2-03` | `shared-parameter-effect.svg` | 820 | H10 |
+| `L07-2-04` | `visit-distribution-deck-base.svg`, `visit-distribution-deck-l1.svg`, `visit-distribution-deck-l2.svg` (chồng lớp) | 640 | H11 |
+| `L07-2-06` | `two-weightings-deck.svg` | 820 | H12 |
+| `L07-2-07` | `ve-curve-deck.svg` | 720 | H13 |
+| `L07-2-08` | `visit-distribution-deck-bar.svg` | 560 | H11b |
+| `L07-2-10` | `mc-w-trajectory-deck.svg` | 520 | mới (G5) |
+| `L07-2-11` | `mc-error-share-deck.svg` | 420 | mới (G5) |
+| `L07-2-13` | `mc-pull-wmc-deck.svg` | 720 | mới (G5) |
+| `L07-2-14` | `ve-curve-deck-split.svg`, `mat-return-band-deck.svg` (hai hình riêng) | 640, 480 | H13b, mới (G5) |
+| `L07-3-01` | `target-times-deck.svg` | 820 | H4 |
+| `L07-3-03` | `semi-full-gradient-deck-l1.svg`, `semi-full-gradient-deck-l2.svg` (hai ảnh đầy đủ thay nhau) | 720 | H14 |
+| `L07-3-07` | `projected-bellman-deck-base.svg`, `projected-bellman-deck-l1.svg`, `projected-bellman-deck-l2.svg` (chồng lớp) | theo cột (không đặt `width`) | H15 |
+| `L07-3-08` | `td-pull-deck.svg` | 720 | H16 |
+| `L07-3-11` | `ve-curve-deck-td.svg` | 640 | H13c |
+| `L07-4-01` | `v-vs-q-deck.svg` | 640 | H17 |
+| `L07-4-02` | `pair-features-example-deck.svg` | 720 | H5 |
+| `L07-4-03` | `flappy-bars-deck.svg` | 640 | H18 |
+| `L07-4-04` | `greedy-classes-deck.svg` | 720 | H19 |
+| `L07-4-05` | `pair-update-deck.svg` | 560 | H5b |
+| `L07-4-08` | `sarsa-greedy-timeline-deck.svg` | 800 | mới (G5) |
+| `L07-4-09` | `sarsa-consistency-deck.svg` | 900 | H20 |
+| `L07-5-01` | `max-vs-sarsa-deck.svg` | 640 | H21 |
+| `L07-5-02` | `order-sarsa-q-deck.svg` | 520 | H22 |
+| `L07-5-04` | `sarsa-consistency-deck-q.svg` | 900 | H20b |
+| `L07-5-05` | `two-state-offpolicy-deck-base.svg`, `two-state-offpolicy-deck-l1.svg`, `two-state-offpolicy-deck-l2.svg` (chồng lớp) | 760 | H2 |
+| `L07-5-06` | `two-state-push-pull-deck.svg` | 640 | H24 |
+| `L07-5-07` | `deadly-triad.svg` | 680 | H25 |
+| `L07-6-01` | `anchor-two-rows-summary-base.svg`, `anchor-two-rows-summary-l1.svg`, `anchor-two-rows-summary-l2.svg`, `anchor-two-rows-summary-l3.svg` (chồng lớp) | 900 | H1 |
+| `L07-6-04` | `ve-parabola-deck.svg` | 600 | mới (G5) |
 
-- Bảng HTML (không vẽ hình): `L07-1-06`, `L07-1-07`, `L07-2-10`, `L07-3-05`, `L07-3-10`, `L07-4-07`, `L07-5-03`, `L07-5-08`, `L07-5-11`, `L07-6-02`, `L07-6-03`, `L07-6-06`.
-- Mạch nội dung nào cũng có ít nhất một hình (NT29): mạch 2 bảy hình, mạch 3 năm hình, mạch 4 sáu hình, mạch 5 bảy hình.
+- Bảng HTML (không vẽ hình): `L07-1-07`, `L07-2-10`, `L07-3-05`, `L07-3-06`, `L07-3-10`, `L07-4-03`, `L07-4-07`, `L07-5-03`, `L07-5-08`, `L07-5-11`, `L07-6-02`, `L07-6-03`, `L07-6-06`.
+- Mạch nội dung nào cũng có ít nhất một hình (NT29): mạch 2 mười trang có hình, mạch 3 năm, mạch 4 bảy, mạch 5 sáu.
 - Tệp của ghi chú, deck không dùng (ghi chú dd21883 giữ nguyên): `anchor-two-rows-deck.svg`, `applications-linear-deck.svg`, `racing-feature-deck.svg`, `visit-distribution-deck.svg`, `semi-full-gradient-deck.svg`, `projected-bellman.svg`, `pair-features-deck.svg`, `two-state-offpolicy.svg`.
 - Không dùng trên deck: `tabular-vs-parametric.svg`, `chapter-map.svg`, `five-state-features.svg`, `chain-strip-dc.svg`, `two-state-features.svg`, `control-loop.svg`, `mc-update-vector.svg`, `feature-domains.svg`, `linear-pipeline.svg`. Bản thu nhỏ `anchor-two-rows-l2…l5.svg` không vẽ (mục 1.11).
 
@@ -1478,8 +1604,8 @@ Mọi hình ở `img/lec-07/`, đã vẽ xong (đợt 2, `scratchpad/lec07/hinh/
 | A08 | `L07-1-06`, `L07-1-08` | C02 | `L07-3-02` | — | `L07-4-03` (mới) |
 | A09 | `L07-1-09` | C03 | `L07-3-03` | E00–E11 | `L07-5-00`–`L07-5-11` |
 | A10 | bỏ | C04, C06 | `L07-3-04` | F00 | `L07-6-00`, `L07-6-01` |
-| B00 | `L07-2-00` | C05 | `L07-3-05` | F01 | `L07-6-02` |
-| B01 | `L07-2-01` | C07 | `L07-3-06` | F02 | `L07-6-03` |
+| B00 | `L07-2-00` | C05 | `L07-3-05` | F01 | `L07-6-03` |
+| B01 | `L07-2-01` | C07 | `L07-3-06` | F02 | `L07-6-02` |
 | B02 | `L07-2-02` | C08 | `L07-3-07` | F03 | `L07-6-04` |
 | B03 | `L07-2-03` | C09 | `L07-3-08` | F04 | `L07-6-05` |
 | B04 | `L07-2-04` | C10 | `L07-3-09` | F05 | `L07-6-06` |
@@ -1521,35 +1647,4 @@ Mọi hình ở `img/lec-07/`, đã vẽ xong (đợt 2, `scratchpad/lec07/hinh/
 
 ## Hình cần sửa khi dựng
 
-Mọi hình đã có (mục 5). Dưới đây chỉ còn các sửa nhãn do bản chấm storyboard vòng 2 và bản sửa này đặt ra; mỗi mục ghi tệp, chỗ sửa và chữ mới. Nhãn mới ≤ 5 âm tiết, cùng cỡ chữ gốc của tệp; sửa xong đo lại chữ hiển thị ≥ 15 px ở độ rộng mục 5. Dòng "hình:" của mục trang đã ghi theo bản sau khi sửa.
-
-**Mạch 1**
-- **H6** `anchor-two-rows-out-deck.svg`: kiểm hình nhỏ hàng "Điều khiển" có hai ô giá trị tách rời "$\hat q$ chậm", "$\hat q$ nhanh"; nếu đang là một ô, tách làm hai.
-- **H7** `lookup-coverage-deck.svg`: "1 958 lượt kết thúc" → "1 958 lượt kết thúc thật" (phân biệt với lượt bị cắt).
-- **H8** `racing-feature-deck-base.svg`: nút Quá nhiệt ghi thêm "kết thúc"; `racing-feature-deck-l1.svg`, `-l2.svg`: dưới mỗi mũi tên của dải lượt ghi hành động "nh" hoặc "ch" như bảng chạy tay `L07-4-07`.
-- **H9** `applications-groups-deck.svg`: hàng Lunar Lander và Flappy Bird ghi nguồn "Bài thực hành" thay chỗ năm và tác giả.
-
-**Mạch 2**
-- **H3** `feature-columns-deck.svg`: tiêu đề cột "Chỉ thị" → "Chỉ thị trạng thái", "Gộp" → "Gộp trạng thái".
-- **H11** `visit-distribution-deck-l2.svg` và **H11b** `visit-distribution-deck-bar.svg`: nhãn thanh tám ô "số bước trung bình" → "trung bình nhiều lượt".
-- **H13b** `ve-curve-deck-split.svg`: cạnh đoạn "(2)" ghi "30,77" ($37{,}23-6{,}46$).
-
-**Mạch 3**
-- **H14** `semi-full-gradient-deck-l1.svg`, `-l2.svg`: thêm "trước khi nhân bước học" cạnh hai mũi tên hướng; ở `-l2`, "hướng giảm đầy đủ" → "hướng giảm của $\tfrac12\delta_1^2$".
-- **H15** `projected-bellman-deck-l2.svg`: trong ô phóng to, "−1,029", "−0,807" → "$w=-1{,}029$", "$w=-0{,}807$".
-- **H16** `td-pull-deck.svg`: "hướng = 0" → "hướng trung bình = 0".
-- **H13c** `ve-curve-deck-td.svg`: đoạn đứng giữa hai mức 6,46 và 6,55, nhãn "tăng 1,3 %".
-
-**Mạch 4**
-- **H5** `pair-features-example-deck.svg`: đầu hai cột ghi "$e_{\mathrm{ch}}=(1;0)$", "$e_{\mathrm{nh}}=(0;1)$"; cạnh ô Nóng, nhanh đặt ô gạch "$(1;2)$" với thành phần 1 khoanh đỏ (phi ví dụ của mặt trang).
-- **H18** `flappy-bars-deck.svg`: trục "số ống" → "số ống trung bình"; "một lần chạy" → "một lần huấn luyện".
-- **H19** `greedy-classes-deck.svg`: đầu mỗi hàng ghi tên chính sách "$\pi_{\mathrm{ch}}$", "$\pi_{\mathrm{nh}}$", "$\pi_{\mathrm{deu}}$"; hàng đối chiếu giữ "$\pi_1$ tối ưu".
-
-**Mạch 5**
-- **H21** `max-vs-sarsa-deck.svg`: hai nhánh "chậm 5/4", "nhanh 1" → "chậm $2\cdot\tfrac58=\tfrac54$", "nhanh $2\cdot\tfrac12=1$".
-- **H23** `wch-split-deck.svg`: hai mũi tên ghi lý do "Q: dùng 5/8 (chậm)", "Sarsa: dùng −5 (nhanh)".
-- **H2** `two-state-offpolicy-deck-l1.svg`: trên chuyển nét đứt ra khỏi $s_2$, cạnh "không cập nhật", thêm "hành vi đi, đích không chọn".
-- **H24** `two-state-push-pull-deck.svg`: hàng dưới ghi "nếu học theo chính sách".
-
-**Mạch 6**
-- **H1** `anchor-two-rows-summary-l2.svg`: chú thích lề trái ô đầu của bộ ba "xấp xỉ hàm" → "tham số dùng chung" (cùng tên với mặt trang `L07-6-04`).
+Đã làm khi dựng (G5); kiểm lại ở G6 trên tệp `img/lec-07/`. Mọi sửa nhãn của danh sách vòng 2 có trên hình, với hai chỗ khác chữ: `lookup-coverage-deck.svg` ghi "sau 1 958 lượt" (thay "1 958 lượt kết thúc thật"), `two-state-offpolicy-deck-l1.svg` ghi "hành vi đi, đích bỏ" (thay "hành vi đi, đích không chọn"). `wch-split-deck.svg` (H23) không còn trên deck. Hình thêm khi dựng ở mục 5. Không còn sửa hình nào chờ làm.
