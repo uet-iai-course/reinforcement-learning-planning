@@ -27,7 +27,7 @@ Số hiệu `01.k`, …, `10.k` chỉ khối trong ghi chú Bài 01–10; `11.k`
 - **Bất đẳng thức Hoeffding** (Mệnh đề 06.29; Hoeffding, 1963). Nếu $X_1,\dots,X_n$ độc lập và $X_i\in[a_i,b_i]$ hầu chắc chắn thì với mọi $t>0$
   $$\begin{aligned}&\Pr\Bigl\{\textstyle\sum_iX_i-\mathbb E\sum_iX_i\ge t\Bigr\}\\&\quad\le\exp\Bigl(-\frac{2t^2}{\sum_i(b_i-a_i)^2}\Bigr),\end{aligned}$$
   và cùng chặn cho biến cố $\le-t$; Mệnh đề 06.29 là dạng hai phía cho lợi tức cùng phân phối.
-- **Bộ nhớ phát lại, hạ gradient** (Định nghĩa 08.7, 08.15, 08.16). Bộ nhớ phát lại giữ $N$ mẫu chuyển gần nhất và rút đều; hạ gradient với tốc độ học $\eta>0$ cập nhật $\theta\leftarrow\theta-\eta g$.
+- **Bộ nhớ phát lại, hạ gradient** (Định nghĩa 08.8, 08.18). Bộ nhớ phát lại giữ $N$ mẫu chuyển gần nhất và rút đều; hạ gradient với tốc độ học $\eta>0$ cập nhật $\theta\leftarrow\theta-\eta g$.
 - **Đoạn thu, lợi tức $n$ bước** (Định nghĩa 10.11; Bài 10, Mục 3.3). Đoạn thu (rollout) của Bài 10 là một đoạn dữ liệu nhiều bước thu bằng chính sách hiện hành; lợi tức $n$ bước dùng $n$ phần thưởng thật rồi bootstrap.
 - **Giải tích và xác suất.** Quy tắc dây chuyền; phương sai của trung bình các biến độc lập; bất đẳng thức hợp (union bound) $\Pr(\bigcup_iE_i)\le\sum_i\Pr(E_i)$; chuỗi hình học $\sum_{j\ge1}x^{j-1}=1/(1-x)$ với $\lvert x\rvert<1$.
 
@@ -410,7 +410,7 @@ Hình vẽ lại ý của Sutton và Barto (2018, Hình 8.1, tr. 163): hai đư�
 Q-planning và bước (f) của Dyna-Q là lập kế hoạch nền. Trên mê cung, cập nhật $Q(\mathrm F,\rightarrow)$ khi tác tử đang đứng ở $\mathrm A$ là lập kế hoạch nền.
 
 ::: remark Nhận xét 11.10 (Dyna-Q, bộ nhớ phát lại và bảo đảm)
-- **Về cấu trúc.** Với mô hình tất định, bước (f) giống rút một mẫu từ bộ nhớ phát lại (Định nghĩa 08.7), nhưng mô hình gộp mẫu theo cặp và chỉ giữ kết quả gần nhất.
+- **Về cấu trúc.** Với mô hình tất định, bước (f) giống rút một mẫu từ bộ nhớ phát lại (Định nghĩa 08.8), nhưng mô hình gộp mẫu theo cặp và chỉ giữ kết quả gần nhất.
 - **Về bảo đảm.** Bước (f) chỉ chọn cặp đã thử (Sutton và Barto, 2018, tr. 163), nên cặp chưa thử giữ giá trị khởi tạo mà vẫn đi vào $\max_{a'}Q(S',a')$. Mô hình còn đổi sau mỗi bước thật. Giả thiết của Mệnh đề 11.4 không thỏa, nên bảng đạt được phụ thuộc cả dãy bước thật.
 :::
 
