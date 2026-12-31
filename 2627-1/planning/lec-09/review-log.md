@@ -1294,3 +1294,18 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 **Đề nghị sửa ghi chú (chờ người dùng quyết định; không sửa `materials/` trong đợt này).** Hệ quả 09.24 vừa giả thiết (G1)–(G4) vừa giả thiết $\mathcal A$ hữu hạn, nên nhánh Gaussian của (G4) không áp dụng: viết "(G1)–(G3); (G4) với softmax; MDP hữu hạn …". Ghi chú dòng 90 viết $O_0$, Ví dụ 09.1 viết $S_0$: đổi thành $S_0$.
 
 **Quyết định của điều phối viên:** **chấp nhận** deck và các tệp kế hoạch; mọi phát hiện `nghiêm trọng` và `trung bình` của bảng 2026-11-13 và của lượt kiểm lại đã xử lý; phát hiện không sửa có lý do ghi ở bảng xử lý.
+
+## Dựng lại 2026-12-31 (NT-RL-17), bắt đầu 18:46
+
+| Giai đoạn | Vai | Loại tác tử | Mô hình | Nỗ lực | Ghi chú |
+|---|---|---|---|---|---|
+| G1 | người lập kế hoạch (outline.md) | general-purpose | opus | high | bản giao việc scratchpad/lec09/brief-g1.md |
+| G1 | người phân tích nguồn (scratchpad/lec09/phan-tich-nguon.md) | general-purpose | opus | high | chạy song song |
+| G1 phân tích nguồn | — | — | — | — | Bàn giao đủ chín mục. Điều phối viên tính lại: E[max] ở Mát 61/16 (chệch 5/16); y DQN 23/8, y kép 9/4 trên τ₁; REINFORCE lượt 2: G=(−½;−3;−10), ĝ=(3;−3). Khớp. Chấp nhận. |
+| G1 lập kế hoạch | — | — | — | — | outline 684 dòng, 8 mục, 68 trang (11/19/17/14/7), ví dụ chung xe đua nối Ví dụ 08.11. Điều phối viên tính lại: t=5 lô {τ₂,σ₀}: θ=(3/8;−129/64), θ⁻=(3/8;15/32), q_θ(2)=(3/4;−129/32) chọn chậm, y kép=2+½·3/4=19/8, y DQN=79/32. Khớp. Chốt KN 1–21 (gửi lại người lập kế hoạch ghi dòng "Chốt"). Yêu cầu sửa 7.2: 09.13 và 09.15 theo báo cáo nguồn. |
+| G1c kiểm số độc lập | general-purpose | opus | high | — | dựng lại toàn bộ số mục 3 và 7.1, ra scratchpad/lec09/g1c/kiem-so.md |
+| G1c kiểm số | — | — | — | — | 56 số khớp; ba sửa: 3(i) số đúng thay Monte Carlo, 09.4 ảnh gương của (e) → đổi dữ kiện, 3(h) bỏ câu nhận dạng phân số. Chấp nhận, gửi người lập kế hoạch sửa. |
+| G2 người viết ghi chú | general-purpose | opus | high | — | brief scratchpad/lec09/brief-ghi-chu.md |
+| G2 người viết mã | general-purpose | opus | high | — | brief-ma.md, ra scratchpad/lec09/code/ |
+| G2 người vẽ hình | general-purpose | opus | high | — | brief-hinh.md, ra img/lec-09/ |
+| G1 outline sửa sau G1c | — | — | — | — | 3(i), 3(h), 09.4 (Q₁,Q₁,Q₂,Q₂: ½, ¼, 17/32, −5/2; điều phối viên tính lại, khớp), C13/D06/D07/D08 số đúng. Chấp nhận. **G1 xong.** |
