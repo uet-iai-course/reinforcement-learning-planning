@@ -20,7 +20,7 @@
 <p><strong>Nhắc lại:</strong></p>
 <div>$$\begin{aligned}w&amp;\leftarrow w+\alpha\,\underbrace{\bigl[\tC{Y_t}-\tD{\hat q(S_t,A_t,w)}\bigr]}_{(1)}\,\nabla_w\tD{\hat q(S_t,A_t,w)}\\ \underbrace{\tC{Y_t}}_{(2)}&amp;=\tA{R_{t+1}}+\tB\gamma\max_a\tD{\hat q(S_{t+1},a,w)}\end{aligned}$$</div>
 <p class="formula-legend"><span class="legend-item">(1) sai số TD</span> · <span class="legend-item">(2) coi là hằng: bán gradient</span></p>
-<p>Mạng vẫn đủ bộ ba bất ổn (deadly triad): xấp xỉ hàm, bootstrap, học khác chính sách.</p>
+<p>Với mạng nơ-ron, vẫn đủ bộ ba bất ổn (deadly triad): xấp xỉ hàm, bootstrap, học khác chính sách.</p>
 <p><strong>Ký hiệu:</strong> $\theta$ thay $w$, $O$ thay $S$.</p>
 <aside class="notes"><p>TD là sai phân thời gian (temporal difference): hiệu giữa mục tiêu một bước và dự đoán. Từ trang sau, quan sát $O$ thay trạng thái $S$; $\alpha$ là bước học, $\nabla_w\hat q$ là hướng làm dự đoán tăng. Mục tiêu $Y_t$ phụ thuộc $w$, nhưng Bài 07 coi nó là hằng khi lấy đạo hàm, nên cập nhật gọi là bán gradient. Khi cả ba yếu tố của bộ ba bất ổn có mặt, tham số có thể phân kỳ, như trên mảnh hai trạng thái của Bài 07, nơi mỗi bước nhân $w$ với $1+\alpha(2\gamma-1)$. Thay hàm tuyến tính bằng mạng thì cả ba yếu tố vẫn còn. Bài này viết $O_t$ cho quan sát của trạng thái $S_t$, $\theta$ cho tham số thay $w$, và dùng mạng nhiều tầng với hàm kích hoạt ReLU, $\max(0;z)$, cùng lan truyền ngược để tính gradient.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Kiến thức tiên quyết.</p></aside>
 </section>
@@ -32,7 +32,7 @@
 <li class="fragment">Tính hàm mất mát TD trên một lô mẫu chuyển.</li>
 <li class="fragment">Chạy tay Q-learning với mạng, đo hai nguồn bất ổn.</li>
 <li class="fragment">Chạy tay DQN, giải thích điều kiện dùng mẫu cũ.</li>
-<li class="fragment">Kiểm trên phản ví dụ: mạng mục tiêu không ngăn phân kỳ.</li>
+<li class="fragment">Kiểm phân kỳ trên mảnh hai trạng thái có mạng mục tiêu.</li>
 <li class="fragment">Tính bước thích nghi, đánh giá việc cắt phần thưởng.</li>
 </ol>
 <aside class="notes"><p>Dòng một: viết mục tiêu, dự đoán, hàm mất mát trên một lô và tính gradient. Dòng hai: chạy tay Q-learning với mạng trên lượt 1 và đo mục tiêu di động cùng mẫu liền nhau. Dòng ba: chạy tay DQN với bộ nhớ bốn mẫu và mạng mục tiêu đồng bộ mỗi hai bước, và nêu các giả thiết để mẫu cũ cho đúng kỳ vọng của mục tiêu. Dòng bốn: phản ví dụ là mảnh hai trạng thái của Bài 07; tính hệ số chu kỳ khi có mạng mục tiêu vẫn lớn hơn một. Mạng mục tiêu là một bản sao cũ của mạng, dùng để tính mục tiêu; mục tiêu di động là mục tiêu đổi theo chính tham số vừa cập nhật. Dòng năm: tính một bước SGD, RMSProp, Adam, và tác động của cắt phần thưởng lên giá trị tối ưu của xe đua.</p></aside>
@@ -65,12 +65,13 @@
 <section data-slide-id="L08-1-06" data-buoc="bai-toan" data-bai-toan="1" class="compact">
 <h2>Bài toán điều khiển từ quan sát lớn</h2>
 <img src="img/lec-08/markov-observation-deck.svg" width="640" style="display:block;margin:0 auto;max-width:none;max-height:none" alt="Ô (O_t, A_t) nối tới cụm ba ô có nhãn phân phối: phần thưởng, quan sát kế, cờ kết thúc. Một đường nét đứt từ ô lịch sử cũ tới cụm ba ô, gạch chéo, ghi không cần lịch sử."/>
-<div class="box"><p><strong>Định nghĩa.</strong> Điều khiển từ quan sát lớn: hầu hết $O_t$ chỉ gặp một lần. Cần học mạng $\tD{Q_\theta(o,a)}$ từ tương tác để chính sách tham lam có lợi tức kỳ vọng cao.</p></div>
+<div class="box"><p><strong>Định nghĩa.</strong> Điều khiển từ quan sát lớn: hầu hết $O_t$ chỉ gặp một lần. Học mạng $\tD{Q_\theta(o,a)}$ từ tương tác để chính sách tham lam có lợi tức kỳ vọng cao.</p></div>
+<p><strong>Ví dụ.</strong> Atari.</p>
 <aside class="notes"><p>Hàm động lực $p$ không đổi theo thời gian và tác tử không đọc nó; phần thưởng bị chặn, $\gamma$ nhỏ hơn 1. Theo hình, biết quan sát và hành động hiện tại thì phân phối của phần thưởng, quan sát kế và cờ kết thúc không phụ thuộc lịch sử cũ hơn; nhờ đó mục tiêu Q-learning viết được theo quan sát kế như ở Bài 06. Hàm $Q_\theta$ học không qua đặc trưng chọn trước; bài toán không cấm tiền xử lý ảnh. Xe đua ở trang sau thỏa mọi giả thiết trừ quan sát lớn. Atari với một khung không thỏa giả thiết Markov; mạch 5 xét chồng khung, cách này cũng không bảo đảm Markov.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Định nghĩa 08.1.</p></aside>
 </section>
 
 <section data-slide-id="L08-1-07" data-buoc="vi-du" data-bai-toan="1" class="compact">
-<h2>Xe đua với quan sát mức nóng</h2>
+<h2>Xe đua: phi ví dụ đủ nhỏ để tính tay</h2>
 <div class="grid2 fig-left">
 <img src="img/lec-08/racing-observation-deck.svg" width="545" style="max-width:none;max-height:none" alt="Xe đua. Ba nút Mát (M), Nóng (N), Quá nhiệt (Q) ghi kết thúc, giá trị 0. Mỗi cạnh ghi hành động chậm hay nhanh, dấu hỏi cho xác suất bị che, và phần thưởng: từ Mát, chậm +1 về Mát, nhanh +2 sang Mát hay Nóng; từ Nóng, chậm +1 sang Mát hay Nóng, nhanh −10 vào Quá nhiệt. Dưới Mát ghi quan sát o = 1, dưới Nóng ghi quan sát o = 2."/>
 <div>
@@ -85,7 +86,7 @@
 <div>$$\begin{aligned}&amp;\mathrm M\xrightarrow[\tau_0]{\mathrm{nh},\,+2}\mathrm N\xrightarrow[\tau_1]{\mathrm{ch},\,+1}\mathrm M\\ &amp;\phantom{\mathrm M}\xrightarrow[\tau_2]{\mathrm{nh},\,+2}\mathrm N\xrightarrow[\tau_3]{\mathrm{nh},\,-10}\mathrm Q\end{aligned}$$</div>
 </div>
 </div>
-<div class="box"><p>Xe đua lặp lại hai quan sát nên là phi ví dụ. Chạy tay bằng mạng không tầng ẩn $\tD{Q_\theta(o,a)}=o\,\theta_a$, trường hợp riêng trùng Bài 07.</p></div>
+<div class="box"><p>Xe đua chỉ có hai quan sát. Chạy tay bằng mạng không tầng ẩn $\tD{Q_\theta(o,a)}=o\,\theta_a$, trường hợp riêng của mạng Q, trùng hàm tuyến tính Bài 07.</p></div>
 <aside class="notes"><p>Quan sát là mức nóng: Mát cho 1, Nóng cho 2. Hai quan sát lặp lại ở mọi lượt, nên xe đua vi phạm thuộc tính "hầu hết quan sát chỉ gặp một lần"; bài vẫn dùng nó vì mọi cập nhật tính tay được. $\gamma$ là chiết khấu, $\alpha$ là bước học. Bảng $q_*$ lấy từ Bài 03, chỉ để đối chiếu. Ô viền đậm là hành động tối ưu: nhanh ở Mát, chậm ở Nóng. $\tau_k$ là chuyển thứ $k$ của lượt 1, viết theo thứ tự quan sát, hành động, phần thưởng, quan sát kế; Q ở cuối là Quá nhiệt. Lượt 2 gồm $(\mathrm M,\mathrm{ch},1,\mathrm M)$, $(\mathrm M,\mathrm{nh},2,\mathrm N)$, $(\mathrm N,\mathrm{nh},-10,\mathrm Q)$. Mạng không tầng ẩn trên mức nóng là hàm tuyến tính của Bài 07 (Hệ quả 08.3); $\theta_0=(0;0)$.</p><p class="note-source"><strong>Nguồn:</strong> Klein và Abbeel, CS188; ghi chú bài giảng Bài 08, Ví dụ 08.2.</p></aside>
 </section>
 
@@ -103,7 +104,7 @@
 <div class="grid2">
 <div>
 <p class="formula-legend">$\Delta(o)&gt;0$: chọn nhanh</p>
-<div class="box"><p><strong>Câu hỏi:</strong> Với $\theta_{\mathrm{ch}}\ne\theta_{\mathrm{nh}}$, tham lam đạt chính sách nào?</p></div>
+<div class="box"><p><strong>Câu hỏi:</strong> $\theta_{\mathrm{ch}}\ne\theta_{\mathrm{nh}}$: tham lam đạt chính sách nào?</p></div>
 <ol type="A" style="list-style-type:upper-alpha">
 <li>cả bốn chính sách tất định</li>
 <li>luôn chậm hoặc luôn nhanh</li>
@@ -112,8 +113,8 @@
 </ol>
 </div>
 <div class="fragment" data-fragment-index="1">
-<p><strong>Lời giải:</strong> B: hiệu cùng dấu; $\pi_*$ cần trái dấu.</p>
-<img src="img/lec-08/rays-vs-qstar-deck.svg" width="560" style="max-width:none;max-height:none" alt="Hai tia qua gốc của mạng không tầng ẩn với θ = (5/8; −5) sau lượt 1: hiệu nhanh trừ chậm là −45/8 ở Mát và −45/4 ở Nóng, cùng dấu. Bốn giá trị q*: hiệu là +3/4 ở Mát và −25/2 ở Nóng, trái dấu."/>
+<p><strong>Lời giải:</strong> B: hiệu cùng dấu; mức nóng không đủ.</p>
+<img src="img/lec-08/rays-vs-qstar-deck.svg" width="545" style="max-width:none;max-height:none" alt="Hai tia qua gốc của mạng không tầng ẩn với θ = (5/8; −5) sau lượt 1: hiệu nhanh trừ chậm là −45/8 ở Mát và −45/4 ở Nóng, cùng dấu. Bốn giá trị q*: hiệu là +3/4 ở Mát và −25/2 ở Nóng, trái dấu."/>
 </div>
 </div>
 <aside class="notes"><p>Quay lại xe đua để thấy vì sao cần mạng có tầng ẩn. Phương án A đếm tham số: hai tham số cho hai trạng thái. Nhưng $o$ dương ở cả hai trạng thái, nên $\Delta$ ở Nóng gấp đôi ở Mát và cùng dấu. Hiệu tính từ $q_*$ là $\tfrac72-\tfrac{11}4=\tfrac34$ ở Mát và $-10-\tfrac52=-\tfrac{25}2$ ở Nóng, trái dấu, nên C sai. D sai vì $\theta=(0;1)$ cho luôn nhanh, $\theta=(1;0)$ cho luôn chậm. Hình vẽ hai tia với $\theta=(\tfrac58;-5)$ sau lượt 1, nơi Q-learning bán gradient của Bài 07 dừng ở luôn chậm. Đặc trưng chọn trước không đủ; cần đặc trưng học được, và câu hỏi tiếp theo là học thế nào cho ổn định.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, §1.3, câu hỏi tự kiểm tra 2.</p></aside>
@@ -163,7 +164,7 @@
 </figure>
 <div>
 <p>$u_a$: hàng của tầng ra (output layer).</p>
-<p>Tám tham số biểu diễn đúng $\tD{q_*}$, nên chính sách tham lam là $\pi_*$.</p>
+<p>Bộ tham số này biểu diễn đúng $\tD{q_*}$, nên chính sách tham lam là $\pi_*$.</p>
 </div>
 </div>
 <aside class="notes"><p>Đây là Ví dụ 08.3. Nơ-ron thứ nhất bằng 1 ở Mát và 0 ở Nóng, nơ-ron thứ hai ngược lại; trọng số vào tầng ẩn là âm 1 và 1, độ lệch là 2 và âm 1. Tầng ra không độ lệch. Lần bấm thứ nhất tô đường của Mát: tầng ẩn $(1;0)$ chọn hàng thứ nhất của mỗi trọng số ra, được 11 phần 4 và 7 phần 2. Lần bấm thứ hai tô đường của Nóng: tầng ẩn $(0;1)$ cho 5 phần 2 và âm 10. Đặc trưng mức nóng của Bài 07 không làm được điều này, vì nó bắt hai trạng thái chọn cùng hành động. Mạng được dựng tay để có số tròn; mạng học từ dữ liệu không nhất thiết ra đúng các trọng số này.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Ví dụ 08.3.</p></aside>
@@ -172,7 +173,7 @@
 <section data-slide-id="L08-2-03" data-buoc="tinh-chat" data-bai-toan="1" class="compact">
 <h2>Mạng nhận cặp và mạng giá trị trạng thái</h2>
 <img src="img/lec-08/q-network-forms-deck.svg" width="820" style="max-width:none" alt="Hai sơ đồ cùng khung. Trái, ghi ví dụ: mạng nhận cặp (o, a); cùng một mạng tính hai lần, Mát, chậm cho 11/4 và Mát, nhanh cho 7/2, hai kết quả vào khối cực đại cho 7/2; ghi hai lần tính. Phải, ghi phi ví dụ: mạng giá trị trạng thái nhận o, trả một đầu ra v mũ của o, theta; ghi không so hành động."/>
-<p><strong>Dạng khác:</strong> mạng nhận cặp $(o,a)$ cho cùng giá trị, nhưng cần $\lvert\mathcal A\rvert$ lần tính cho phép cực đại.</p>
+<p><strong>Dạng khác:</strong> mạng nhận cặp $(o,a)$ vẫn đủ ba thuộc tính, nhưng cần $\lvert\mathcal A\rvert$ lần tính cho phép cực đại.</p>
 <p>Mạng $\hat v(o,\theta)$ không là mạng Q: thiếu giá trị từng hành động, không so được hai hành động.</p>
 <aside class="notes"><p>Mạng nhận cặp thỏa cả ba thuộc tính: đầu vào là quan sát cùng mã của hành động, có giá trị cho mọi hành động, tham số dùng chung. Nó chỉ tốn hơn: muốn có cả vector thì tính xuôi một lần cho mỗi hành động, nên trên xe đua phép cực đại ở Mát cần hai lần tính. Mạng giá trị trạng thái có một đầu ra, vi phạm thuộc tính thứ hai; không có mô hình $p$ thì nó không so được chậm với nhanh. DQN dùng mạng tích chập: đầu vào là bốn khung ảnh, mỗi hành động hợp lệ một đầu ra, và lan truyền ngược chỉ đi qua đầu ra của hành động đã làm.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Ví dụ 08.3; Mnih và cộng sự (2015), Methods; Sutton và Barto (2018), tr. 439.</p></aside>
 </section>
@@ -206,12 +207,12 @@
 
 <section data-slide-id="L08-2-06" data-buoc="tinh-chat" data-bai-toan="1" class="compact">
 <h2>Gradient của hàm mất mát TD</h2>
-<p>Ví dụ trên $\tau_0$:</p>
+<p>Trên $\tau_0$:</p>
 <div>$$\theta=(0;0):\ \ \tC y=2,\ \ \tD q=0,\ \ \delta=2,\ \ \nabla_\theta\tD q=(0;1),\ \ -\nabla_\theta L_B=(0;2)$$</div>
-<div class="box fragment" data-fragment-index="1"><p><strong>Mệnh đề.</strong> $\tD{Q_\theta}$ khả vi tại $\theta$. (a)</p>
+<div class="box fragment" data-fragment-index="1"><p><strong>Mệnh đề.</strong> Nếu $\tD{Q_\theta}$ khả vi tại $\theta$ thì (a)</p>
 <div>$$\begin{aligned}-\nabla_\theta L_B&amp;=\tfrac1{\lvert B\rvert}\textstyle\sum_{i\in B}\bigl(\tC{y_i}-\tD{q_i}\bigr)\bigl(\nabla_\theta\tD{q_i}-\underbrace{\nabla_\theta\operatorname{sg}(\tC{y_i})}_{0}\bigr)\\&amp;=\tfrac1{\lvert B\rvert}\textstyle\sum_{i\in B}\underbrace{\delta_i}_{(1)}\,\underbrace{\nabla_\theta\tD{q_i}}_{(2)}\end{aligned}$$</div>
 <p class="formula-legend"><span class="legend-item">(1) sai số TD $\delta_i=\tC{y_i}-\tD{q_i}$</span> · <span class="legend-item">(2) qua đầu ra $A_i$</span></p>
-<p>(b) Lô một mẫu, không tầng ẩn: bán gradient Bài 07 là trường hợp riêng.</p>
+<p>(b) Không tầng ẩn: $\nabla_\theta\tD{q_i}=x(O_i)$ ở khối $A_i$; lô một mẫu: bán gradient Bài 07.</p>
 </div>
 <aside class="notes"><p>Dòng đầu là ví dụ trên $\tau_0$: ở Nóng cả hai hành động có giá trị 0, nên mục tiêu là phần thưởng 2, sai số 2; chỉ đầu ra nhanh ở Mát nhận gradient, nên hướng giảm là $(0;2)$. Lần bấm hiện Mệnh đề 08.5. Đạo hàm của một nửa bình phương là hiệu nhân đạo hàm của hiệu; đạo hàm qua $\operatorname{sg}(y_i)$ bằng 0, nên mỗi mẫu góp $\delta_i$ nhân $\nabla_\theta q_i$; lấy trung bình theo lô được (a). Bước gradient vì vậy là trung bình các hướng bán gradient của từng mẫu. Với một mẫu và mạng không tầng ẩn, $\nabla_\theta q$ là đặc trưng cặp và mục tiêu là mục tiêu Q-learning của Bài 07; đó là (b).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Mệnh đề 08.5, §2.3.</p></aside>
 </section>
@@ -261,7 +262,7 @@
 1	nếu z = 1: trả r
 2	trả r + γ · max<sub>a</sub> q′<sub>a</sub>
 <span class="algo-name">BƯỚC-GRADIENT</span>(θ, B, y, α)
-1	với mỗi mẫu i của B:
+1	với mỗi mẫu i của B:  <span class="algo-comment">▷ y = (y<sub>i</sub>)</span>
 		δ<sub>i</sub> ← y<sub>i</sub> − [<b>q</b><sub>θ</sub>(O<sub>i</sub>)]<sub>A<sub>i</sub></sub>
 2	trả θ + α/|B| · Σ<sub>i</sub> δ<sub>i</sub> ∇<sub>θ</sub>Q<sub>θ</sub>(O<sub>i</sub>, A<sub>i</sub>)
 </code></pre>
@@ -298,7 +299,7 @@
 <div>
 <div>$$\begin{aligned}&amp;\theta_{\mathrm{ch}}=0\le\theta_{\mathrm{nh}}:\\ &amp;\tC y=\tA2+\underbrace{\tB{\tfrac12}\cdot2}_{1}\,\theta_{\mathrm{nh}}=2+\theta_{\mathrm{nh}}\\ &amp;\tD q=\theta_{\mathrm{nh}},\qquad \delta=2\end{aligned}$$</div>
 <p>Mỗi bước, $\theta_{\mathrm{nh}}$ tăng $\tfrac12$, không chặn.</p>
-<p>Bảng $\tD Q$: $\tau_0$ chỉ đổi ô $(\mathrm M,\mathrm{nh})$; $\tC y$ giữ $2$.</p>
+<p>Bảng $\tD Q$: mục tiêu của $\tau_0$ giữ bằng $2$.</p>
 </div>
 </div>
 <aside class="notes"><p>Đây là Ví dụ 08.6. Khi $\theta_{\mathrm{ch}}=0$ không lớn hơn $\theta_{\mathrm{nh}}$, phép cực đại ở Nóng lấy nhanh, bằng $2\theta_{\mathrm{nh}}$; nhân gamma một nửa được $\theta_{\mathrm{nh}}$. Hệ số của $\theta_{\mathrm{nh}}$ trong mục tiêu là gamma nhân mức nóng ở Nóng, bằng 1, đúng bằng hệ số của nó trong dự đoán, là mức nóng ở Mát. Vì vậy sai số giữ 2 sau mọi bước, và $\theta_{\mathrm{nh}}$ vượt xa $q_*(\mathrm M,\mathrm{nh})=\tfrac72$. Với bảng, mục tiêu của $\tau_0$ đọc hai ô của Nóng, còn bước trên $\tau_0$ chỉ đổi ô Mát–nhanh, nên mục tiêu giữ 2 và sai số giảm dần. Chuỗi lặp này là dữ liệu dựng để tách hiện tượng; nó không là một lượt của xe đua.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Ví dụ 08.6.</p></aside>
@@ -306,14 +307,15 @@
 
 <section data-slide-id="L08-2-12" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="q-hoc-truc-tuyen" class="compact">
 <h2>Mẫu liền nhau đổi hành động ở trạng thái khác</h2>
-<p><strong>Mẫu liền nhau tương quan</strong>: mẫu gần nhau cùng vùng quan sát, kéo $\theta$ về đó.</p>
+<p><strong>Mẫu liền nhau tương quan</strong>: mẫu gần nhau cùng vùng quan sát kéo $\theta$ một hướng.</p>
 <div class="grid2 fig-left">
 <img src="img/lec-08/correlated-drift-deck.svg" width="720" style="max-width:none;margin:0" alt="Đường theta nhanh theo số chuyển ở Mát, n từ 0 đến 6: −5; −3,17; −1,80; −0,77; −0,001; 0,58; 1,01; dải sáu ô M phía trên trục. Vạch ngang theta chậm = 5/8, không đổi. Đường cắt vạch giữa n = 5 và n = 6; điểm cuối ghi Nóng: chọn nhanh. Ghi lặp Mát–nhanh–Mát."/>
 <div>
-<div>$$\begin{aligned}&amp;\theta_{\mathrm{nh}}\le\tfrac58:\\ &amp;\tC y=\tA2+\tB{\tfrac12}\cdot\tfrac58=\tfrac{37}{16}\\ &amp;\theta_{\mathrm{nh}}\leftarrow\theta_{\mathrm{nh}}+\tfrac14\bigl(\tC y-\tD{\theta_{\mathrm{nh}}}\bigr)\end{aligned}$$</div>
+<p>Sau lượt 1, chỉ mẫu ở Mát:</p>
+<div>$$\begin{aligned}&amp;\theta=(\tfrac58;-5),\ \ \theta_{\mathrm{nh}}\le\tfrac58:\\ &amp;\tC y=\tA2+\tB{\tfrac12}\cdot\tfrac58=\tfrac{37}{16}\\ &amp;\theta_{\mathrm{nh}}\leftarrow\theta_{\mathrm{nh}}+\tfrac14\bigl(\tC y-\tD{\theta_{\mathrm{nh}}}\bigr)\end{aligned}$$</div>
 <div>$$n=6:\quad \tD{\mathbf q_\theta(2)}=(\tfrac54;\,2{,}02)$$</div>
 <p>$\theta_{\mathrm{nh}}$ chung, nên Nóng chuyển sang nhanh.</p>
-<p>Lượt 1 xen Nóng: $\tau_3$ kéo $\theta_{\mathrm{nh}}$ về $-5$.</p>
+<p>Lượt 1 xen Nóng nên $\tau_3$ sửa lại.</p>
 </div>
 </div>
 <aside class="notes"><p>Đây là Ví dụ 08.7. Sau lượt 1, ở Nóng chậm có 5 phần 4, nhanh có âm 10. Một lượt khác bắt đầu bằng sáu lần chạy nhanh mà xe vẫn Mát, quỹ đạo có xác suất dương. Mỗi bước chỉ dùng mẫu ở Mát, kéo $\theta_{\mathrm{nh}}$ một phần tư quãng về 37 phần 16; dạng đóng là $\theta_{\mathrm{nh}}^{(n)}=\tfrac{37}{16}-\tfrac{117}{16}(\tfrac34)^n$. Sau năm bước, giá trị nhanh ở Nóng là 1,15, còn nhỏ hơn 5 phần 4; sau sáu bước là khoảng 2,02, lớn hơn chậm: giá trị âm 10 học từ $\tau_3$ bị xóa dù không mẫu nào ở Nóng được dùng. Phi ví dụ: trong lượt 1, mẫu ở Mát xen mẫu ở Nóng, và $\tau_3$ ở Nóng kéo $\theta_{\mathrm{nh}}$ về âm 5. Với bảng, sáu mẫu ở Mát chỉ đổi ô Mát–nhanh.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Ví dụ 08.7; Mnih và cộng sự (2015), tr. 529.</p></aside>
@@ -322,9 +324,10 @@
 <section data-slide-id="L08-2-13" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="q-hoc-truc-tuyen" class="compact">
 <h2>Hai nguồn bất ổn của Q-learning trực tuyến</h2>
 <img src="img/lec-08/two-sources-deck.svg" width="720" style="max-width:none;margin:0 auto;display:block" alt="Hai ô. Trái, mục tiêu di động: đường y và đường q song song qua ba bước, khe delta bằng 2 không đổi; mũi tên xuống hộp giữ mục tiêu cố định. Phải, mẫu liền nhau: đường theta nhanh đi từ âm 5 qua vạch 5/8 tới 1,01 sau 6 chuyển ở Mát; mũi tên xuống hộp trộn mẫu cũ."/>
-<p>Mục tiêu di động: giá trị và mục tiêu tương quan qua $\theta$ chung.</p>
-<p>Mẫu liền nhau: chuỗi quan sát tương quan, phân phối dữ liệu đổi theo chính sách.</p>
-<aside class="notes"><p>Đây là Nhận xét 08.7. Ô trái: mục tiêu và dự đoán dùng chung $\theta$, nên bước nào đẩy dự đoán lên cũng đẩy mục tiêu lên; cần giữ mục tiêu cố định một thời gian. Ô phải: các mẫu gần đây cùng một vùng quan sát kéo tham số chung về vùng đó; cần trộn mẫu cũ với mẫu mới trong mỗi bước, như lượt 1 xen mẫu ở Nóng. Hàm tuyến tính của Bài 07 đã có cả hai nguồn; mạng sâu không tạo ra chúng. Mnih và cộng sự (2015) nêu ba nguyên nhân: tương quan trong chuỗi quan sát, phân phối dữ liệu đổi theo chính sách, và tương quan giữa giá trị và mục tiêu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Nhận xét 08.7; Mnih và cộng sự (2015), tr. 529.</p></aside>
+<p>Mục tiêu di động: bước học $\tD q$ đổi cả $\tC y$, vì chung tọa độ của $\theta$.</p>
+<p>Mẫu liền nhau: mẫu gần nhau cùng vùng quan sát kéo $\theta$ một hướng.</p>
+<p>Nóng chọn nhanh thì dữ liệu sau có Quá nhiệt.</p>
+<aside class="notes"><p>Đây là Nhận xét 08.7. Ô trái: mục tiêu và dự đoán dùng chung $\theta$, nên bước nào đẩy dự đoán lên cũng đẩy mục tiêu lên; cần giữ mục tiêu cố định một thời gian. Ô phải: các mẫu gần đây cùng một vùng quan sát kéo tham số chung về vùng đó; cần trộn mẫu cũ với mẫu mới trong mỗi bước, như lượt 1 xen mẫu ở Nóng. Khi Nóng đã chọn nhanh, lượt sau có chuyển $(\mathrm N,\mathrm{nh},-10,\mathrm Q)$: dữ liệu đổi theo chính sách. Hàm tuyến tính của Bài 07 đã có cả hai nguồn; mạng sâu không tạo ra chúng. Mnih và cộng sự (2015) nêu ba nguyên nhân: tương quan trong chuỗi quan sát, phân phối dữ liệu đổi theo chính sách, và tương quan giữa giá trị và mục tiêu.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Nhận xét 08.7; Mnih và cộng sự (2015), tr. 529.</p></aside>
 </section>
 
 <section data-slide-id="L08-2-14" data-buoc="cau-hoi" data-bai-toan="1" data-thuat-toan="q-hoc-truc-tuyen" class="compact">
@@ -332,7 +335,7 @@
 <div class="box"><p><strong>Câu hỏi:</strong> Một cập nhật trên $\tau_0$ từ $\theta=(0;0)$, $\alpha=\tfrac18$; $\delta(\tau_0)$ sau bước?</p>
 <div>$$\text{A. }0\qquad\text{B. }\tfrac74\qquad\text{C. }2\qquad\text{D. }\tfrac94$$</div>
 <div class="fragment" data-fragment-index="1">$$\theta=(0;\tfrac14):\quad \tD{q'}=\tfrac14,\quad \tC{y'}=\tA2+\tB{\tfrac12}\cdot2\cdot\tfrac14=\tfrac94,\quad \delta'=2$$</div>
-<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> C. Mục tiêu và dự đoán cùng tăng $\tfrac14$, nên giảm $\alpha$ không bỏ được mục tiêu di động.</p>
+<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> C. Mục tiêu và dự đoán cùng tăng $\tfrac14$, nên giảm $\alpha$ không bỏ được mục tiêu di động. B là $\delta$ nếu giữ $\tC y=2$.</p>
 </div>
 <aside class="notes"><p>Một phút cho mỗi người chọn. Phương án A là cách nghĩ của hồi quy: nhãn cố định, bước đưa dự đoán tới nhãn; nhưng bước học một phần tám không đi hết quãng, và nhãn cũng đổi. Phương án B giữ mục tiêu bằng 2 như trước bước: đó là số có được nếu mục tiêu được giữ cố định, ý mà mạch 3 dùng. Phương án D lấy mục tiêu mới làm sai số, quên trừ dự đoán mới. Bước tăng dự đoán và mục tiêu cùng một lượng, bằng bước học nhân sai số, nên sai số giữ 2 với mọi bước học: giảm bước học không bỏ được mục tiêu di động.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, §2.4, câu tự kiểm tra 3.</p></aside>
 </section>
@@ -706,10 +709,10 @@
 <h2>Bước SGD tỉ lệ với thang của gradient</h2>
 <div class="grid2 fig-right">
 <div>
-<div>$$\begin{aligned}g&amp;=-\tfrac12\Bigl[\underbrace{1\cdot(2;0)}_{\delta_1\nabla q_1}+\underbrace{(-10)\cdot(0;2)}_{\delta_3\nabla q_3}\Bigr]\\ &amp;=(-1;10)\\ &amp;\phantom{=}\ (B=\{\tau_1,\tau_3\},\ \theta=\tC{\theta^-}=0)\end{aligned}$$</div>
+<div>$$\begin{aligned}g&amp;=-\underbrace{\tfrac12}_{1/\lvert B\rvert}\Bigl[\underbrace{1\cdot(2;0)}_{\delta_1\nabla q_1}+\underbrace{(-10)\cdot(0;2)}_{\delta_3\nabla q_3}\Bigr]\\ &amp;=(-1;10)\\ &amp;\phantom{=}\ (B=\{\tau_1,\tau_3\},\ \theta=\tC{\theta^-}=0)\end{aligned}$$</div>
 <p class="fragment" data-fragment-index="1">Hạ gradient ngẫu nhiên (stochastic gradient descent, SGD): $-\alpha g=(\tfrac14;-\tfrac52)$.</p>
-<p class="fragment" data-fragment-index="2">Nhân $L_B$ với 2: $g=(-2;20)$, bước SGD gấp đôi, phải chọn lại $\alpha$.</p>
-<p class="fragment" data-fragment-index="2">Gradient 1 và 10: chia bước từng tọa độ cho độ lớn gradient.</p>
+<p class="fragment" data-fragment-index="2">Nhân mọi phần thưởng với 2: bước SGD gấp đôi, phải chọn lại $\alpha$.</p>
+<p class="fragment" data-fragment-index="2">Bước $\alpha$ hợp gradient 10 thì gradient 1 đi chậm gấp 10.</p>
 </div>
 <figure class="trace-stack" style="width:520px">
 <img src="img/lec-08/optimizer-steps-deck-base.svg" width="520" style="max-height:none" alt="Mặt phẳng tham số theta chậm (trục ngang), theta nhanh (trục dọc), gốc 0; ghi g = (−1; 10), α = 1/4."/>
@@ -717,16 +720,21 @@
 <img class="fragment" data-fragment-index="2" src="img/lec-08/optimizer-steps-deck-l1x2.svg" width="520" style="max-height:none" alt="Mũi tên nhạt cùng hướng SGD, dài gấp đôi, cắt ở mép trục, ghi g gấp đôi, tới (1/2; âm 5)."/>
 </figure>
 </div>
-<aside class="notes"><p>Ở $\theta=0$ mọi giá trị bằng 0, nên sai số là phần thưởng: 1 cho $\tau_1=(\mathrm N,\mathrm{ch},1,\mathrm M)$, âm 10 cho $\tau_3=(\mathrm N,\mathrm{nh},-10,\mathrm Q)$. Cả hai mẫu có mức nóng 2. Bước SGD nhân $g$ với một $\alpha$ chung, nên bước giữ đúng tỉ lệ giữa các tọa độ của gradient, và độ dài bước theo thang của hàm mất mát. Số một phần hai trước ngoặc là $1/\lvert B\rvert$. Hàm mất mát gấp đôi $L_B$, như <code>dqn_loss</code> của notebook, cho gradient gấp đôi và bước SGD $(\tfrac12;-5)$. Mỗi lần thang thưởng hay thang mất mát đổi, $\alpha$ phải chọn lại; điểm các trò Atari chênh nhau nhiều bậc. Hai tọa độ có gradient cỡ khác nhau, nên phép chia lấy riêng từng tọa độ.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, §4 (đoạn mở), §4.2 câu hỏi tự kiểm tra 1, §4.1 "Trong thực hành", §5.2 (đoạn mở).</p></aside>
+<aside class="notes"><p>Ở $\theta=0$ mọi giá trị bằng 0, nên sai số là phần thưởng: 1 cho $\tau_1=(\mathrm N,\mathrm{ch},1,\mathrm M)$, âm 10 cho $\tau_3=(\mathrm N,\mathrm{nh},-10,\mathrm Q)$. Cả hai mẫu có mức nóng 2. Bước SGD nhân $g$ với một $\alpha$ chung, nên bước giữ đúng tỉ lệ giữa các tọa độ của gradient, và độ dài bước theo thang của hàm mất mát. Ở $\theta=\theta^-=0$, mục tiêu bằng phần thưởng, nên nhân mọi phần thưởng với 2 thì mọi sai số và $g$ gấp đôi; hàm mất mát gấp đôi $L_B$, như <code>dqn_loss</code> của notebook, cũng vậy. Bước SGD thành $(\tfrac12;-5)$. Muốn $\theta_{\mathrm{ch}}$ đi xa hơn thì phải tăng $\alpha$, và khi đó $\theta_{\mathrm{nh}}$ đi xa hơn gấp mười. Điểm các trò Atari chênh nhau nhiều bậc. Hai tọa độ có gradient cỡ khác nhau, nên phép chia lấy riêng từng tọa độ.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, §4 (đoạn mở), §4.2 câu hỏi tự kiểm tra 1, §4.1 "Trong thực hành", §5.2 (đoạn mở).</p></aside>
 </section>
 
 <section data-slide-id="L08-4-02" data-buoc="y-tuong" data-bai-toan="1" data-thuat-toan="bo-toi-uu-thich-nghi" class="compact">
 <h2>RMSProp (root mean square propagation): bước thích nghi theo từng tọa độ</h2>
 <div>$$\nu_j\leftarrow\rho\,\nu_j+(1-\rho)\,g_j^2,\qquad \theta_j\leftarrow\theta_j-\alpha\,\frac{g_j}{\underbrace{\sqrt{\nu_j}}_{(1)}+\epsilon_{\mathrm{opt}}}$$</div>
-<p class="formula-legend"><span class="legend-item">(1) căn trung bình trượt của $g_j^2$</span> · <span class="legend-item">$\rho$: hệ số giữ lại</span> · <span class="legend-item">$\epsilon_{\mathrm{opt}}$: hằng tránh chia cho 0</span></p>
-<div>$$\begin{aligned}\rho=\tfrac34,\ \epsilon_{\mathrm{opt}}\approx0:\quad \nu&amp;\leftarrow\tfrac34\cdot0+\tfrac14\,(1;100)=(\tfrac14;25),\qquad \sqrt\nu=(\tfrac12;5)\\ -\alpha\,\frac{g}{\sqrt\nu}&amp;=-\tfrac14\Bigl(\frac{-1}{1/2};\ \frac{10}{5}\Bigr)=(\tfrac12;-\tfrac12)\end{aligned}$$</div>
-<p><strong>Trực quan.</strong> Gradient 1 và 10, bước bằng nhau.</p>
-<p><strong>Lưu ý:</strong> $\nu$ từ 0 nên bước đầu dài $2\alpha$, với $\rho=\tfrac34$.</p>
+<p class="formula-legend"><span class="legend-item">(1) căn trung bình trượt của $g_j^2$</span> · <span class="legend-item">$\rho$: hệ số giữ lại</span> · <span class="legend-item">$\epsilon_{\mathrm{opt}}$: hằng nhỏ</span></p>
+<div class="grid2 fig-left">
+<img src="img/lec-08/rmsprop-bars-deck.svg" width="600" style="max-height:none" alt="Hai nhóm cột theo θ chậm và θ nhanh: độ lớn gradient 1 và 10; căn ν bằng 1/2 và 5; bước RMSProp bằng 1/2 và 1/2; cột mờ bước SGD 1/4 và 5/2. Ghi bước bằng nhau."/>
+<div>
+<div>$$-\alpha\tfrac{g}{\sqrt\nu}=-\tfrac14\bigl(\tfrac{-1}{1/2};\tfrac{10}{5}\bigr)=(\tfrac12;-\tfrac12)$$</div>
+<p><strong>Lưu ý:</strong> $\rho=\tfrac34$, $\nu$ từ 0: bước đầu dài $2\alpha$.</p>
+<p>DQN trên Atari dùng RMSProp (Mnih và cộng sự).</p>
+</div>
+</div>
 <aside class="notes"><p>"Thích nghi": độ dài bước tự chỉnh theo độ lớn gradient của từng tọa độ. Với $g$ gấp đôi, $\nu$ gấp bốn và $\sqrt\nu$ gấp đôi, nên bước không đổi. Phần cũ của trung bình trượt giữ ba phần tư, bình phương mới góp một phần tư. Tọa độ có gradient lớn nhận bước ngắn hơn, tọa độ có gradient nhỏ nhận bước dài hơn. Vì $\nu$ bắt đầu từ 0, ở bước đầu nó chỉ bằng một phần tư bình phương gradient, tức bị kéo về 0. Adam sửa đúng chỗ này. Mnih và cộng sự (2015) huấn luyện DQN bằng RMSProp. Phi ví dụ: chia cả hai tọa độ cho cùng một số chỉ là SGD với bước học khác.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Định nghĩa 08.18, Ví dụ 08.13, §4.1 "Trong thực hành".</p></aside>
 </section>
 
@@ -753,7 +761,7 @@
 </code></pre>
 </div>
 <ul>
-<li>$m,\nu$ từ 0 nên lệch về 0; dòng 3 hiệu chỉnh độ chệch (bias correction).</li>
+<li>$m,\nu$ từ 0 nên lệch về 0: dòng 3 hiệu chỉnh độ chệch (bias correction).</li>
 <li>RMSProp là trường hợp riêng của BƯỚC-ADAM: $\beta_1=0$, $\beta_2=\rho$, bỏ dòng 3.</li>
 </ul>
 <aside class="notes"><p>Hệ số giữ lại $\beta_1$, $\beta_2$ đóng vai trò như $\rho$ của RMSProp. Lệch về 0 là lý do bước đầu của RMSProp dài $2\alpha$. Chỉ hai dòng của <code>BƯỚC-GRADIENT</code> đổi: thủ tục tính $g$ rồi giao cho bộ tối ưu, thay dòng $\theta-\alpha g$. Adam giữ $m$ và $\nu$ giữa các lần gọi, mỗi vectơ cùng cỡ $\theta$; khởi tạo lại chúng ở mỗi lần gọi thì mọi bước đều thành bước đầu. Đối số $k_{\mathrm{opt}}+1$ là số thứ tự của bước tối ưu này, vì DQN tăng $k_{\mathrm{opt}}$ sau lời gọi. Với $\beta_1=0$ thì $m=g$; bỏ hiệu chỉnh thì $\hat\nu=\nu$, và bước trùng bước RMSProp. Hàm <code>adam_step</code> của ghi chú cài đặt đúng các dòng này. Notebook dùng Adam, bước học 0,001, trên CartPole.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Định nghĩa 08.18, §4.1 "Trong thực hành".</p></aside>
@@ -768,10 +776,10 @@
 <tbody>
 <tr class="trace-step fragment" data-fragment-index="1"><td>SGD</td><td>$1$</td><td>$(\tfrac14;-\tfrac52)$</td><td>$(\tfrac12;-5)$</td></tr>
 <tr class="trace-step fragment" data-fragment-index="2"><td>RMSProp, $\rho=\tfrac34$</td><td>$\sqrt\nu=(\tfrac12;5)$</td><td class="trace-cell-changed">$(\tfrac12;-\tfrac12)$</td><td class="trace-cell-changed">$(\tfrac12;-\tfrac12)$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="3"><td>Adam, $k_{\mathrm{opt}}=1$</td><td>$\sqrt{\hat\nu}=(1;10)$</td><td class="trace-cell-changed">$(\tfrac14;-\tfrac14)$</td><td class="trace-cell-changed">$(\tfrac14;-\tfrac14)$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td>Adam, $k_{\mathrm{opt}}=1$</td><td>$\sqrt{\hat\nu}=\lvert g\rvert$</td><td class="trace-cell-changed">$(\tfrac14;-\tfrac14)$</td><td class="trace-cell-changed">$(\tfrac14;-\tfrac14)$</td></tr>
 </tbody>
 </table>
-<p class="fragment" data-fragment-index="4">Bước đầu Adam là $-\alpha$ nhân dấu $g$, mọi $\beta_1,\beta_2$, khi $\epsilon_{\mathrm{opt}}\approx0$.</p>
+<p class="fragment" data-fragment-index="4">Bước đầu Adam: $-\alpha$ nhân dấu $g$, mọi $\beta_1,\beta_2$, khi $\epsilon_{\mathrm{opt}}\approx0$.</p>
 <p class="fragment" data-fragment-index="4"><strong>Kết luận:</strong> bước thích nghi không đổi khi $g$ gấp đôi.</p>
 </div>
 <figure class="trace-stack" style="width:520px">
@@ -779,6 +787,7 @@
 <img class="fragment" data-fragment-index="1" src="img/lec-08/optimizer-steps-deck-l1.svg" width="520" style="max-height:none" alt="Mũi tên SGD từ gốc tới (1/4; âm 5/2), dài theo trục theta nhanh."/>
 <img class="fragment" data-fragment-index="2" src="img/lec-08/optimizer-steps-deck-l2.svg" width="520" style="max-height:none" alt="Mũi tên RMSProp từ gốc tới (1/2; âm 1/2), theo đường chéo."/>
 <img class="fragment" data-fragment-index="3" src="img/lec-08/optimizer-steps-deck-l3.svg" width="520" style="max-height:none" alt="Mũi tên Adam từ gốc tới (1/4; âm 1/4), cùng hướng chéo với RMSProp, vẽ lệch song song; ghi hai tọa độ bằng nhau, Adam bằng nửa RMSProp."/>
+<img class="fragment" data-fragment-index="4" src="img/lec-08/optimizer-steps-deck-l4.svg" width="520" style="max-height:none" alt="Gradient gấp đôi: mũi tên SGD nhạt tới (1/2; âm 5); mũi tên RMSProp và Adam ghi giữ nguyên."/>
 </figure>
 </div>
 <aside class="notes"><p>Mỗi lần bấm hiện một hàng cùng mũi tên của nó; $g=(-1;10)$, $\alpha=\tfrac14$ ghi ở góc hình. Cột cuối trả lời giới hạn ở đầu mạch: SGD gấp đôi, hai bộ tối ưu thích nghi giữ nguyên. Với $\rho=\tfrac34$, bước RMSProp gấp đôi bước Adam. Mnih và cộng sự (2015) huấn luyện DQN trên Atari bằng RMSProp. Hàng RMSProp chia tọa độ chậm cho một nửa và tọa độ nhanh cho 5, nên hai tọa độ cùng đi nửa đơn vị. Hàng Adam: ở bước đầu $m=(1-\beta_1)g$, $\nu=(1-\beta_2)g^2$, và hiệu chỉnh với $k_{\mathrm{opt}}=1$ cho lại đúng $g$ và $g^2$, nên tỉ số là dấu của $g$ ở từng tọa độ, bất kể $\beta_1$, $\beta_2$. RMSProp không hiệu chỉnh nên $\sqrt\nu=\tfrac12\lvert g\rvert$, bước dài gấp đôi. Hai bước thích nghi khác bước SGD cả hướng lẫn độ dài, vì phép chia lấy theo từng tọa độ.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Ví dụ 08.13.</p></aside>
@@ -789,7 +798,7 @@
 <p>Mục tiêu, dữ liệu như cũ: bộ ba bất ổn còn nguyên.</p>
 <div class="grid2 fig-right">
 <div>
-<p>Mảnh hai trạng thái, $\tB\gamma=\tfrac34$, $w_0>0$:</p>
+<p>Mảnh hai trạng thái, $C=1$, $\tB\gamma=\tfrac34$, $w_0>0$:</p>
 <div>$$\delta=\underbrace{\tB{\tfrac34}\cdot2w}_{\tC{y}}-w=\tfrac12w,\quad g=-\delta$$</div>
 <div>$$\begin{aligned}w_k>0&amp;\Rightarrow g_k&lt;0,\ m_k&lt;0\\ &amp;\Rightarrow w_{k+1}>w_k\end{aligned}$$</div>
 <p><strong>Kết luận:</strong> cả ba làm $w$ tăng; SGD vượt Adam ở bước 12, RMSProp ở 16.</p>
@@ -798,8 +807,8 @@
 <img src="img/lec-08/w-steps-deck.svg" width="520" style="max-height:none" alt="Đồ thị w theo bước k từ 0 đến 20, w0 = 1, γ = 3/4, α = 1/4. Ba đường đều tăng. Ở k = 20: SGD (nhân 9/8 mỗi bước) 10,545; RMSProp (ρ = 3/4) 7,548; Adam (cộng khoảng α) 6,274. SGD vượt Adam ở k = 12, vượt RMSProp ở k = 16."/>
 </figure>
 </div>
-<p>Chi phí: Adam thêm $m,\nu$.</p>
-<aside class="notes"><p>Bộ tối ưu chỉ đổi cách đi từ gradient tới bước; Adam giữ thêm $m$, $\nu$ cùng cỡ $\theta$. Nó không đổi nhãn, mẫu trong bộ nhớ, mạng hay chính sách hành vi, nên xấp xỉ hàm, bootstrap và học khác chính sách vẫn đủ. Trên mảnh hai trạng thái, mục tiêu tính bằng $w$ hiện hành, tức $C=1$. Quy nạp: $w$ dương nên sai số dương, gradient âm; mọi gradient trước đó âm nên trung bình trượt $m$ của Adam âm; bước của cả ba bộ tối ưu dương. Hình cho hai mươi bước từ $w_0=1$: SGD nhân chín phần tám mỗi bước, như $\kappa_1$ ở mạch 3; Adam thêm khoảng $\alpha$. Đường SGD thấp nhất chỉ trong các bước đầu. Bộ tối ưu thích nghi đổi tốc độ tăng, không đổi chiều.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Nhận xét 08.19; Mệnh đề 07.28; số trên hình tính từ <code>adam_step</code>, <code>rmsprop_step</code> của ghi chú.</p></aside>
+<p>Adam lưu thêm $m,\nu$.</p>
+<aside class="notes"><p>Bộ tối ưu chỉ đổi cách đi từ gradient tới bước; Adam giữ thêm $m$, $\nu$ cùng cỡ $\theta$. Nó không đổi nhãn, mẫu trong bộ nhớ, mạng hay chính sách hành vi, nên xấp xỉ hàm, bootstrap và học khác chính sách vẫn đủ. Trên mảnh hai trạng thái, mục tiêu tính bằng $w$ hiện hành, tức $C=1$, không mạng mục tiêu. Quy nạp: $w$ dương nên sai số dương, gradient âm; mọi gradient trước đó âm nên trung bình trượt $m$ của Adam âm; bước của cả ba bộ tối ưu dương. Hình cho hai mươi bước từ $w_0=1$: SGD nhân chín phần tám mỗi bước, như $\kappa_1$ ở mạch 3; Adam thêm khoảng $\alpha$. Đường SGD thấp nhất chỉ trong các bước đầu. Bộ tối ưu thích nghi đổi tốc độ tăng, không đổi chiều.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Nhận xét 08.19; Mệnh đề 07.28; số trên hình tính từ <code>adam_step</code>, <code>rmsprop_step</code> của ghi chú.</p></aside>
 </section>
 
 <section data-slide-id="L08-4-06" data-buoc="cau-hoi" data-bai-toan="1" data-thuat-toan="bo-toi-uu-thich-nghi" class="compact">
@@ -808,7 +817,7 @@
 <p><strong>Câu hỏi:</strong> RMSProp, $\rho=\tfrac34$, $\epsilon_{\mathrm{opt}}\approx0$, nhận lại $g=(-1;10)$ ở bước 2. Bước bằng bao nhiêu?</p>
 <div>$$\text{A. }(\tfrac12;-\tfrac12)\qquad\text{B. }(\tfrac1{\sqrt7};-\tfrac1{\sqrt7})\qquad\text{C. }(\tfrac14;-\tfrac14)\qquad\text{D. }(\tfrac14;-\tfrac52)$$</div>
 </div>
-<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> B, vì $\nu$ lớn dần nên bước ngắn dần; dòng 3 của Adam bù phần này.</p>
+<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> B, khoảng $1{,}51\alpha$: $\nu$ lớn dần nên bước ngắn dần về $\alpha$; Adam đi $\alpha$ từ bước đầu.</p>
 <div class="fragment" data-fragment-index="1">$$\begin{aligned}\nu&amp;=\tfrac34(\tfrac14;25)+\tfrac14(1;100)=(\tfrac7{16};\tfrac{175}4)\\ -\alpha\,\frac{g}{\sqrt\nu}&amp;=(\tfrac1{\sqrt7};-\tfrac1{\sqrt7})\approx(0{,}378;-0{,}378)\end{aligned}$$</div>
 <aside class="notes"><p>Một phút để chọn. Phương án A coi $\nu$ khởi tạo lại ở mỗi lần gọi, nên lặp bước đầu; thật ra $\nu$ giữ giữa các lần gọi. Phương án C là bước đầu của Adam. Phương án D là bước SGD. Ở bước thứ hai, $\sqrt\nu=(\tfrac{\sqrt7}4;\tfrac{5\sqrt7}2)$, nên hai tọa độ vẫn đi bằng nhau, mỗi tọa độ một phần căn bảy.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, §4.2, câu hỏi tự kiểm tra 2.</p></aside>
 </section>
@@ -841,15 +850,14 @@
 <section data-slide-id="L08-5-01" data-buoc="y-tuong" data-bai-toan="1" data-thuat-toan="tien-xu-ly" class="compact">
 <h2>Một khung không cho hướng bay của quả bóng</h2>
 <div class="grid2 fig-left">
-<img src="img/lec-08/frame-ambiguity-deck.svg" width="640" style="max-height:none" alt="Hai khung ảnh giống hệt nhau, quả bóng ở cùng ô (5; 3), có vợt ở đáy; mũi tên nét đứt ghi hướng bay ẩn: một hàng bóng bay lên, hàng kia bay xuống; khung kế của mỗi hàng có bóng ở ô (4; 3) và ô (6; 3). Ngoặc nối hai khung giữa, ghi cùng khung x, tới mạng Q và một đầu ra, ghi cùng q theta của x."/>
+<img src="img/lec-08/frame-ambiguity-deck.svg" width="640" style="max-height:none" alt="Hai khung ảnh giống hệt nhau, quả bóng ở cùng ô (5; 3), có vợt ở đáy; mũi tên nét đứt ghi hướng bay ẩn: một hàng bóng bay lên, hàng kia bay xuống; khung kế của hàng bay lên có bóng ở ô (4; 3), ghi chưa cần đỡ; khung kế của hàng bay xuống có bóng ở ô (6; 3), gần đáy cạnh vợt, ghi phải đỡ ngay. Ngoặc nối hai khung giữa, ghi cùng khung x, tới mạng Q và một đầu ra, ghi cùng q theta của x."/>
 <div>
 <ul>
-<li>Trò đỡ bóng (Breakout): cùng ô, ngược chiều, cùng $\tD{\mathbf q_\theta(x)}$.</li>
-<li>Vợt chỉ đỡ bóng xuống: không $\tD{\mathbf q_\theta(x)}$ nào đúng cả hai.</li>
+<li>Trò đỡ bóng (Breakout): hai trạng thái cho cùng $\tD{\mathbf q_\theta(x)}$, nên chỉ khớp trung bình.</li>
 </ul>
 <div>$$\mathbb E[\tC y\mid x,a]=p\,\tC{\bar y_{\downarrow}}+(1-p)\,\tC{\bar y_{\uparrow}}$$</div>
-<p class="formula-legend"><span class="legend-item">$p$: tỉ lệ bay xuống, do hành vi</span></p>
-<p>Không Markov: Mệnh đề mẫu cũ ở mạch 3 không áp.</p>
+<p class="formula-legend"><span class="legend-item">$\tC{\bar y_\downarrow},\tC{\bar y_\uparrow}$: kỳ vọng mục tiêu mỗi chiều</span> · <span class="legend-item">$p$: tỉ lệ bay xuống, do hành vi</span></p>
+<p>Không Markov: Mệnh đề mẫu cũ (mạch 3) không áp.</p>
 </div>
 </div>
 <aside class="notes"><p>Ở trạng thái $s$, bóng ở ô $(5;3)$ và bay lên; ở $s'$, bóng ở cùng ô và bay xuống. Một khung ảnh chụp vị trí, không chụp hướng, nên hai trạng thái cho cùng khung $x$ và mạng trả cùng một vector. Ở bước kế, bóng ở ô $(4;3)$ hay $(6;3)$, nên giả thiết Markov của Định nghĩa 08.1 bị vi phạm. Tỉ lệ các trạng thái ẩn sau cùng một khung phụ thuộc hành vi, nên kỳ vọng của mục tiêu một bước có thể phụ thuộc hành vi đã ghi mẫu. Với $\bar y_\downarrow$, $\bar y_\uparrow$ là kỳ vọng mục tiêu khi bóng bay xuống, bay lên, $p=\tfrac14$ và $p=\tfrac34$ cho hai kỳ vọng khác nhau tại cùng $(x,a)$, trong bộ nhớ $\mathcal D$. Giả thiết thứ nhất của Mệnh đề 08.9, mệnh đề về mẫu do $\theta$ cũ sinh ra ở mạch 3, không thỏa. </p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Ví dụ 08.14, Tình huống 08.2.</p></aside>
@@ -858,13 +866,13 @@
 <section data-slide-id="L08-5-02" data-buoc="y-tuong" data-bai-toan="1" data-thuat-toan="tien-xu-ly" class="compact">
 <h2>Chồng khung hình (frame stacking)</h2>
 <div>$$\varphi_t=\bigl(\underbrace{x_{t-L+1}}_{(1)},\dots,\underbrace{x_t}_{(2)}\bigr),\qquad L=4:\ 84\cdot84\cdot4=28\,224$$</div>
-<p class="formula-legend"><span class="legend-item">(1) cũ nhất</span> · <span class="legend-item">(2) hiện tại</span> · <span class="legend-item">gấp 4 một khung</span></p>
+<p class="formula-legend"><span class="legend-item">(1) cũ nhất</span> · <span class="legend-item">(2) hiện tại</span> · <span class="legend-item">gấp 4 một khung</span> · <span class="legend-item">$x_t$: khung đã xử lý</span></p>
 <div class="grid2 fig-left">
 <img src="img/lec-08/frame-stack-deck.svg" width="640" style="max-height:none" alt="Hàng trên: bốn khung theo thời gian, bóng ở hàng 2, 3, 4, 5 của cột 3, ghi theo thứ tự, đủ biết hướng bay; không vẽ vị trí cũ trong khung. Hàng dưới: cùng bốn khung theo thứ tự ngược, bóng ở hàng 5, 4, 3, 2. Bên phải mỗi hàng là ảnh trung bình với bốn vị trí bóng cùng độ đậm; hai chồng khung nối bằng dấu khác, hai ảnh trung bình nối bằng dấu bằng. Góc hình ghi L = 1: một khung."/>
 <ul>
 <li>$L=1$: DQN ở mạch 3 là trường hợp riêng.</li>
-<li>Có thể cần tin cũ hơn: chưa bảo đảm Markov.</li>
-<li><strong>Trực quan.</strong> Thứ tự cho hướng bay; trung bình thì không.</li>
+<li>Có thể cần tin cũ hơn: chưa chắc Markov.</li>
+<li><strong>Trực quan.</strong> Thứ tự cho hướng bay.</li>
 </ul>
 </div>
 <aside class="notes"><p>Mỗi $x_t$ là khung đã tiền xử lý ở bước $t$. Với hai khung chồng, $\varphi$ của $s$ có bóng ở ô dưới rồi ô $(5;3)$, còn $\varphi$ của $s'$ có bóng ở ô trên rồi ô $(5;3)$: hai đầu vào khác nhau, nên mạng có thể trả hai vector khác nhau. Hàng dưới của hình là phi ví dụ: bay xuống và bay lên qua cùng bốn ô cho cùng một ảnh trung bình, vì phép trung bình bỏ thứ tự. Với $L=1$, $\varphi_t=x_t$: chồng khung là một khung. Trạng thái của trò có thể phụ thuộc thông tin cũ hơn $L$ khung. DQN chọn $L=4$; kết quả gần như không đổi với 3 hay 5. Bốn khung chỉ làm nhiều trò gần Markov hơn.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Định nghĩa 08.20, §5.1; Mnih và cộng sự (2015), Methods; Sutton và Barto (2018), tr. 438.</p></aside>
@@ -872,14 +880,14 @@
 
 <section data-slide-id="L08-5-03" data-buoc="thuat-toan" data-bai-toan="1" data-thuat-toan="tien-xu-ly" data-vai="cai-tien" class="listing compact">
 <h2>Thuật toán: DQN với tiền xử lý Atari</h2>
-<p>Chạy tay ở mạch 3, $t=4$: $\delta=(2;-\tfrac{175}{16})$, mẫu Quá nhiệt quyết định gần hết bước.</p>
-<p>Điểm các trò chênh nhiều bậc, nên DQN cắt phần thưởng (reward clipping).</p>
+<p>Mạch 3, $t=4$: $\delta=(2;-\tfrac{175}{16})$ cùng chỉnh $\theta_{\mathrm{nh}}$, RMSProp, Adam không cân lại.</p>
+<p>Một bước học khó hợp mọi trò: DQN cắt phần thưởng (reward clipping).</p>
 <pre class="algo-listing"><code class="hljs nohighlight" data-noescape data-trim>
 <span class="algo-name">DQN</span>(T)	<span class="algo-comment">▷ dòng tô: chồng khung, cắt phần thưởng; dòng thường theo Mnih và cộng sự</span>
-1	…; x ← khung đầu đã xử lý; φ ← chồng khung của lượt mới
+1	khởi tạo như DQN; x ← khung đầu đã xử lý; φ ← chồng khung của lượt mới
 2	với t = 1, …, T:
 2.1		A ← <span class="algo-name">CHỌN-ε-THAM-LAM</span>(q<sub>θ</sub>(φ), ε<sub>t</sub>)
-		giữ A trong 4 khung thô; quan sát R, Z, U	<span class="algo-comment">▷ Z = 1 cả khi mất một lượt chơi</span>
+		giữ A trong 4 khung thô; quan sát R, Z, U	<span class="algo-comment">▷ Z = 1 cả khi mất một lượt chơi (life)</span>
 		x′ ← cực đại hai khung thô cuối, kênh độ sáng, 84 × 84	<span class="algo-comment">▷ có vật chỉ hiện ở khung chẵn hay lẻ</span>
 <span class="line-changed">		φ′ ← <span class="algo-name">CHỒNG-KHUNG</span>(các khung đã xử lý tới x′, L = 4)</span>
 <span class="line-changed">2.2		<span class="algo-name">LƯU-MẪU</span>(𝒟, (φ, A, <span class="algo-name">CẮT-THƯỞNG</span>(R), φ′, Z, U), N)	<span class="algo-comment">▷ dương về 1, âm về −1, 0 giữ nguyên</span></span>
@@ -893,7 +901,7 @@
 <h2>Chạy tay: chồng khung và cắt phần thưởng</h2>
 <div class="grid2 fig-left">
 <figure class="trace-stack" style="width:820px">
-<img src="img/lec-08/stack-shift-deck-base.svg" width="820" style="max-height:none" alt="Chồng cũ: bốn khung theo trục thời gian, bóng ở hàng 2, 3, 4, 5 của cột 3."/>
+<img src="img/lec-08/stack-shift-deck-base.svg" width="820" style="max-height:none" alt="Chồng cũ: bốn khung theo trục thời gian, bóng ở hàng 2, 3, 4, 5 của cột 3, ghi bóng đang rơi."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-08/stack-shift-deck-l1.svg" width="820" style="max-height:none" alt="Dải trên: bốn khung thô trong một hành động, hai khung cuối tô, mũi tên cực đại tới một khung, mũi tên 84 × 84 tới khung mới x′ có bóng ở hàng 6. Khung cũ nhất của chồng cũ bị gạch, ghi bỏ khung cũ nhất."/>
 <img class="fragment" data-fragment-index="2" src="img/lec-08/stack-shift-deck-l2.svg" width="820" style="max-height:none" alt="Chồng mới: bốn khung, bóng ở hàng 3, 4, 5, 6."/>
 </figure>
@@ -902,14 +910,14 @@
 <p class="fragment" data-fragment-index="3">Giữ $\tC{\theta^-}=(\tfrac38;\tfrac{15}{32})$ của mạch 3, chỉ cắt thưởng ở lô $t=4$: $\tA{(2;-10)}\mapsto\tA{(1;-1)}$, bootstrap giữ nguyên:</p>
 </div>
 </div>
-<div class="fragment" data-fragment-index="3">$$\begin{aligned}\tC y&amp;=\bigl(\tA1+\tB{\tfrac12}\max(\tfrac34;\tfrac{15}{16});\ \tA{-1}\bigr)=(\tfrac{47}{32};-1)\\ \delta&amp;=\tC y-\tD q=(\tfrac{47}{32};-1)-(\tfrac{15}{32};\tfrac{15}{16})=(1;-\tfrac{31}{16})\end{aligned}$$</div>
-<p class="fragment" data-fragment-index="3"><strong>Kết luận:</strong> tỉ lệ hai sai số từ 5,5 còn khoảng 2.</p>
+<div class="fragment" data-fragment-index="3">$$\begin{aligned}\tC y&amp;=\bigl(\tA1+\tB{\tfrac12}\max(2\cdot\tfrac38;\,2\cdot\tfrac{15}{32});\ \tA{-1}\bigr)=(\tfrac{47}{32};-1)\\ \delta&amp;=\tC y-\tD q=(\tfrac{47}{32};-1)-(\tfrac{15}{32};\tfrac{15}{16})=(1;-\tfrac{31}{16})\end{aligned}$$</div>
+<p class="fragment" data-fragment-index="3"><strong>Kết luận:</strong> tỉ lệ $\lvert\delta\rvert$ hai mẫu từ $\tfrac{175}{32}\approx5{,}5$ còn $\tfrac{31}{16}\approx2$.</p>
 <aside class="notes"><p>Lần bấm một chạy phần tiền xử lý của dòng 2.1: bốn khung thô của một hành động, cực đại hai khung cuối, thu về 84 nhân 84, được khung mới với bóng ở hàng 6. Lần bấm hai chạy CHỒNG-KHUNG: chồng $[2,3,4,5]$ thành $[3,4,5,6]$. Lần bấm ba là dòng 2.2 trên lô $\{\tau_0,\tau_3\}$ của bước $t=4$ ở mạch 3: phần thưởng 2 của chạy nhanh ở Mát về 1, âm 10 của Quá nhiệt về âm 1. Phép cực đại là $2\theta^-$ ở Nóng: $\max(2\cdot\tfrac38;2\cdot\tfrac{15}{32})=\tfrac{15}{16}$. Mục tiêu của $\tau_0$ là $\tfrac{47}{32}$, lớn hơn 1, vì phần bootstrap giữ nguyên; không cắt thì là $\tfrac{79}{32}$. Sai số $(2;-\tfrac{175}{16})$ của mạch 3 thành $(1;-\tfrac{31}{16})$, và $\theta_{\mathrm{nh}}$ sau bước là $\tfrac7{64}$ thay cho $-\tfrac{129}{64}$. Trang giả định $\theta^-$ của mạch 3, học từ thưởng chưa cắt. Nếu cắt từ đầu lượt, như dòng 2.2, thì $\theta^-=(\tfrac38;\tfrac{15}{64})$ và $\delta=(\tfrac{73}{64};-\tfrac{47}{32})$. </p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Định nghĩa 08.20, §5.1 câu hỏi tự kiểm tra 1; §5.2.</p></aside>
 </section>
 
 <section data-slide-id="L08-5-05" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="tien-xu-ly" class="compact">
 <h2>So sánh: cắt phần thưởng trên xe đua</h2>
-<p>Thưởng đã cắt, $\tB\gamma=\tfrac12$, thử $v=(2;2)$ trong phương trình Bellman tối ưu:</p>
+<p>Thưởng đã cắt, thử $v=(2;2)$ trong phương trình Bellman tối ưu:</p>
 <div class="grid2 fig-right">
 <div>$$\begin{aligned}q(\cdot,\mathrm{ch})&amp;=\tA1+\tB{\tfrac12}\cdot2=2\\ q(\mathrm M,\mathrm{nh})&amp;=\tA1+\tB{\tfrac12}\bigl(\underbrace{\tfrac12\cdot2+\tfrac12\cdot2}_{(1)}\bigr)=2\\ q(\mathrm N,\mathrm{nh})&amp;=\tA{-1}\end{aligned}$$</div>
 <div>
@@ -923,26 +931,26 @@
 <p class="formula-legend"><span class="legend-item">(1) nửa sang Mát, nửa sang Nóng</span></p>
 </div>
 </div>
-<p><strong>Kết luận:</strong> $(2;2)$ là $v_*$; nhanh 2 thành 1, bằng chậm: Mát hòa, $\pi_{\mathrm{ch}}$ cũng tối ưu.</p>
-<p class="fragment" data-fragment-index="2">Theo thưởng gốc, $\pi_{\mathrm{ch}}$ (luôn chậm) được 1 mỗi bước ở Mát, kém $\pi_*$:</p>
+<p><strong>Kết luận:</strong> $v_*$ sau cắt là $(2;2)$; Mát hòa, nên luôn chậm cũng tối ưu.</p>
+<p class="fragment" data-fragment-index="2">Theo thưởng gốc, $\pi_{\mathrm{ch}}$ (luôn chậm) được 1 mỗi bước ở Mát, kém chính sách tối ưu gốc:</p>
 <div class="fragment" data-fragment-index="2">$$v_*(\mathrm M)-v_{\pi_{\mathrm{ch}}}(\mathrm M)=\tfrac72-\frac{\tA1}{1-\tB{\tfrac12}}=\tfrac32$$</div>
-<aside class="notes"><p>Mnih và cộng sự cắt phần thưởng khi huấn luyện để dùng một bước học cho mọi trò. Phép thử: thay $v=(2;2)$ vào phương trình Bellman tối ưu với thưởng đã cắt; ở mỗi trạng thái cực đại lại bằng 2, nên $v$ là nghiệm. Hai khoảng cách khác nhau: $\tfrac34$ là $q_*(\mathrm M,\mathrm{nh})-q_*(\mathrm M,\mathrm{ch})$, khi chỉ hành động đầu là chậm rồi tiếp tục tối ưu; $\tfrac32$ là khi luôn chậm, giá trị 1 chia một nửa bằng 2. Chồng khung không đổi bài toán; nó chỉ không bảo đảm Markov. Điểm đánh giá vẫn tính bằng phần thưởng gốc trên cả trò.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Ví dụ 08.15, Nhận xét 08.21; Mnih và cộng sự (2015), Methods.</p></aside>
+<aside class="notes"><p>Điểm các trò Atari chênh nhau nhiều bậc. Mnih và cộng sự cắt phần thưởng khi huấn luyện để dùng một bước học cho mọi trò. Nhanh được 2 thành 1, bằng chậm, nên ở Mát hai hành động hòa. Phép thử: thay $v=(2;2)$ vào phương trình Bellman tối ưu với thưởng đã cắt; ở mỗi trạng thái cực đại lại bằng 2, nên $v$ là nghiệm. Hai khoảng cách khác nhau: $\tfrac34$ là $q_*(\mathrm M,\mathrm{nh})-q_*(\mathrm M,\mathrm{ch})$, khi chỉ hành động đầu là chậm rồi tiếp tục tối ưu; $\tfrac32$ là khi luôn chậm, giá trị 1 chia một nửa bằng 2. Chồng khung không đổi bài toán; nó chỉ không bảo đảm Markov. Điểm đánh giá vẫn tính bằng phần thưởng gốc trên cả trò.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Ví dụ 08.15, Nhận xét 08.21; Mnih và cộng sự (2015), Methods.</p></aside>
 </section>
 
 <section data-slide-id="L08-5-06" data-buoc="cau-hoi" data-bai-toan="1" data-thuat-toan="tien-xu-ly" class="compact">
 <h2>Câu hỏi: đầu vào nào phân biệt được hướng bay</h2>
 <div class="box">
-<p><strong>Câu hỏi:</strong> Đầu vào nào phân biệt cả hai cặp?</p>
+<p><strong>Câu hỏi:</strong> Số: hàng của bóng. Đầu vào nào phân biệt cả hai cặp?</p>
 <div>$$\begin{aligned}&amp;\text{(1)}\quad \downarrow:\ 2\to3\to4\to5\qquad\uparrow:\ 8\to7\to6\to5\\ &amp;\text{(2)}\quad \downarrow:\ 2\to3\to4\to5\qquad\uparrow:\ 5\to4\to3\to2\end{aligned}$$</div>
 </div>
 <ol type="A">
-<li>khung hiện tại</li>
+<li>khung cuối</li>
 <li>ảnh trung bình</li>
 <li>chồng bốn khung</li>
 <li>chồng hai khung cuối</li>
 </ol>
-<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> c và d: thứ tự hai khung cho hướng bay.</p>
-<aside class="notes"><p>Một phút để chọn. Bóng ở cột 3, các số là hàng. Cặp 1 là tình huống của trang đầu mạch: bóng cùng ở hàng 5, ngược chiều. Phương án a sai ở cặp 1, vì khung hiện tại trùng nhau. Phương án b sai ở cặp 2: ảnh trung bình có mức một phần tư ở cả bốn ô trong hai trường hợp. Phương án d là chồng khung với $L=2$: cặp 1 cho hàng 4 rồi 5 và hàng 6 rồi 5, cặp 2 cho hàng 4 rồi 5 và hàng 3 rồi 2, nên luôn khác nhau. Điều cần là thứ tự thời gian của ít nhất hai khung, không phải đúng bốn khung: bóng cùng ô, ngược chiều, có hai đầu vào khác nhau, điều một khung ở trang đầu mạch không làm được.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, §5.2, câu hỏi tự kiểm tra 1.</p></aside>
+<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> c và d; a sai ở (1), b sai ở (2).</p>
+<aside class="notes"><p>Bóng ở cột 3. Cặp 1 là tình huống của trang đầu mạch: bóng cùng ở hàng 5, ngược chiều. Phương án a sai ở cặp 1, vì khung cuối, tức khung hiện tại, trùng nhau. Phương án b sai ở cặp 2: ảnh trung bình có mức một phần tư ở cả bốn ô trong hai trường hợp. Phương án d là chồng khung với $L=2$: cặp 1 cho hàng 4 rồi 5 và hàng 6 rồi 5, cặp 2 cho hàng 4 rồi 5 và hàng 3 rồi 2, nên luôn khác nhau. Điều cần là thứ tự thời gian của ít nhất hai khung, không phải đúng bốn khung: bóng cùng ô, ngược chiều, có hai đầu vào khác nhau, điều một khung ở trang đầu mạch không làm được.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, §5.2, câu hỏi tự kiểm tra 1.</p></aside>
 </section>
 
 <section data-slide-id="L08-5-07" data-buoc="bai-tap" data-bai-toan="1" data-thuat-toan="tien-xu-ly" class="compact">
@@ -969,7 +977,7 @@
 <tr class="trace-step fragment" data-fragment-index="1"><td>(b)</td><td>$\tD q=(\tfrac{33}{32};\tfrac{33}{16})$, $\delta=\tC y-\tD q$</td><td>$\delta=(1;-\tfrac{49}{16})$</td></tr>
 <tr class="trace-step fragment" data-fragment-index="2"><td>(c)</td><td>$\theta_{\mathrm{nh}}\leftarrow\tfrac{33}{32}+\underbrace{\tfrac14\cdot\tfrac12}_{\alpha/\lvert B\rvert}\bigl(1\cdot1-\tfrac{49}{16}\cdot2\bigr)$</td><td class="trace-cell-changed">bước $-\tfrac{41}{64}$, $\theta=(\tfrac58;\tfrac{25}{64})$</td></tr>
 <tr class="trace-step fragment" data-fragment-index="3"><td>(d)</td><td>$\tD{Q_\theta(\mathrm N,\mathrm{nh})}=\tfrac{25}{32}&lt;\tD{Q_\theta(\mathrm N,\mathrm{ch})}=\tfrac54$</td><td>chậm</td></tr>
-<tr class="trace-step fragment" data-fragment-index="3"><td></td><td>lô rút đều, không cắt: $\tfrac14\cdot\tfrac12\bigl(2\cdot1-\tfrac{193}{16}\cdot2\bigr)$</td><td>$-\tfrac{177}{64}$, dài hơn $-\tfrac{41}{64}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td></td><td>lô rút đều, không cắt: $\tfrac14\cdot\tfrac12\bigl(2\cdot1-\tfrac{193}{16}\cdot2\bigr)$</td><td>$\theta_{\mathrm{nh}}=-\tfrac{111}{64}$: chậm</td></tr>
 <tr class="trace-step fragment" data-fragment-index="4"><td>(e)</td><td>$\kappa_2=2\tB\gamma-(2\tB\gamma-1)(1-\alpha)^2=\tfrac32-\tfrac12\cdot\tfrac9{16}$</td><td>$\tfrac{39}{32}&lt;\tfrac{81}{64}$, vẫn $>1$</td></tr>
 </tbody>
 </table>
@@ -992,13 +1000,13 @@
 
 <section data-slide-id="L08-6-01" data-buoc="tong-ket" class="compact">
 <h2>Tổng kết: bốn phương pháp</h2>
-<img src="img/lec-08/anchor-chain-l6.svg" width="790" style="display:block;margin:0 auto;max-width:none;max-height:none" alt="Chuỗi khối: bài toán quan sát lớn, Q-learning trực tuyến, DQN, bộ tối ưu thích nghi, tiền xử lý ảnh Atari. Dưới ba mũi tên giữa các phương pháp, ô nét đứt ghi giới hạn dẫn sang khối sau: hai nguồn bất ổn; bước tỉ lệ thang gradient; một khung thiếu hướng bay."/>
+<img src="img/lec-08/anchor-chain-l6.svg" width="790" style="display:block;margin:0 auto;max-width:none;max-height:none" alt="Chuỗi khối: bài toán quan sát lớn, Q-learning trực tuyến, DQN, bộ tối ưu thích nghi, tiền xử lý ảnh Atari. Ô nét đứt ghi giới hạn dẫn sang khối sau: mẫu liền nhau vào bộ nhớ phát lại, mục tiêu di động vào mạng mục tiêu; từ DQN, bước tỉ lệ thang gradient sang bộ tối ưu và, vì thưởng khác thang, sang tiền xử lý; một khung thiếu hướng bay sang tiền xử lý. Ngoặc dưới cả bốn phương pháp: cả bốn lấy cực đại, dẫn tới cực đại chệch lên, giới hạn mở."/>
 <table style="table-layout:fixed;width:100%">
-<colgroup><col style="width:17%"><col style="width:18%"><col style="width:19%"><col style="width:10%"><col style="width:36%"></colgroup>
+<colgroup><col style="width:15%"><col style="width:18%"><col style="width:17%"><col style="width:9%"><col style="width:41%"></colgroup>
 <thead><tr><th>Phương pháp</th><th>Cập nhật</th><th>Dữ liệu</th><th>Bảo đảm</th><th>Giới hạn</th></tr></thead>
 <tbody>
-<tr><td>Q-learning trực tuyến</td><td>mục tiêu theo $\theta$</td><td>chuyển vừa thu</td><td>không</td><td>mục tiêu di động; mẫu liền nhau</td></tr>
-<tr><td>DQN</td><td>mục tiêu theo bản sao $\tC{\theta^-}$</td><td>lô rút đều</td><td>không</td><td>bước tỉ lệ thang gradient; một khung thiếu hướng bay</td></tr>
+<tr><td>Q-learning trực tuyến</td><td>mục tiêu theo $\theta$</td><td>chuyển mới</td><td>không</td><td>mục tiêu di động; mẫu liền nhau</td></tr>
+<tr><td>DQN</td><td>mục tiêu theo bản sao $\tC{\theta^-}$</td><td>lô rút đều</td><td>không</td><td>bước tỉ lệ thang gradient và thưởng; một khung thiếu hướng bay</td></tr>
 <tr><td>RMSProp, Adam</td><td>bước riêng mỗi tọa độ</td><td>như DQN</td><td>không</td><td>bộ ba còn nguyên</td></tr>
 <tr><td>tiền xử lý</td><td>như DQN</td><td>chồng khung, cắt thưởng</td><td>không</td><td>chưa Markov; đổi tập chính sách tối ưu</td></tr>
 </tbody>
@@ -1008,12 +1016,12 @@
 
 <section data-slide-id="L08-6-02" data-buoc="tong-ket" class="compact">
 <h2>Tổng kết: kết quả chính</h2>
-<img src="img/lec-08/special-case-stairs-deck.svg" width="900" style="display:block;margin:0 auto;max-width:none;max-height:none" alt="Bậc thang bốn khối từ DQN xuống Q-learning trực tuyến với mạng, hàm tuyến tính của Bài 07, bảng Q; mỗi bậc là trường hợp riêng của bậc trên, với điều kiện ghi trên mũi tên: bộ nhớ một ô và đồng bộ mỗi bước; mạng không tầng ẩn; đặc trưng chỉ thị."/>
+<img src="img/lec-08/special-case-stairs-deck.svg" width="900" style="display:block;margin:0 auto;max-width:none;max-height:none" alt="Bậc thang bốn khối từ DQN xuống Q-learning trực tuyến với mạng, hàm tuyến tính của Bài 07, bảng Q; mỗi bậc là trường hợp riêng của bậc trên, với điều kiện ghi trên mũi tên: bộ nhớ một ô, lô một mẫu, cập nhật mỗi bước, đồng bộ mỗi bước; mạng không tầng ẩn; đặc trưng chỉ thị."/>
 <table>
 <thead><tr><th>Kết quả</th><th>Giả thiết</th><th>Lý do</th></tr></thead>
 <tbody>
 <tr><td>mẫu cũ: kỳ vọng mục tiêu không tùy hành vi</td><td>cặp xác suất dương; Markov, động lực cố định; hành động chọn trước kết quả; rút đều; $\tC{\theta^-}$ không tùy phần tiếp nối</td><td>mục tiêu lấy cực đại, không tùy hành động kế</td></tr>
-<tr><td>mạng mục tiêu không ngăn phân kỳ, mọi $C$</td><td>mảnh hai trạng thái, ${\tB\gamma&gt;\tfrac12}$, ${\alpha\in(0;1)}$, trọng số đầu khác 0</td><td>mục tiêu trễ một chu kỳ; mỗi chu kỳ, trọng số nhân hệ số lớn hơn 1</td></tr>
+<tr><td>mạng mục tiêu không ngăn phân kỳ, mọi $C$</td><td>mảnh hai trạng thái, ${\tB\gamma&gt;\tfrac12}$, ${\alpha\in(0;1)}$, trọng số đầu khác 0</td><td>mục tiêu trễ; vì $2\tB\gamma&gt;1$, mỗi chu kỳ trọng số nhân hệ số lớn hơn 1</td></tr>
 </tbody>
 </table>
 <aside class="notes"><p>Hình gom Hệ quả 08.13 (bộ nhớ một ô, lô một mẫu, đồng bộ mỗi bước) và Hệ quả 08.3 (mạng không tầng ẩn, đặc trưng chỉ thị). Hàng một là Mệnh đề 08.9: mục tiêu dùng hành động của mẫu làm đối số và lấy cực đại ở quan sát kế, không lấy hành động của hành vi. Bỏ giả thiết Markov thì cùng một quan sát ứng với nhiều trạng thái ẩn có tỉ lệ tùy hành vi, và kết luận sai. Hàng hai là Mệnh đề 08.16: trên mảnh $\hat v(s_1)=w$, $\hat v(s_2)=2w$, mục tiêu đứng yên trong một chu kỳ, nên hệ số chu kỳ nhỏ hơn nhưng vẫn lớn hơn một. Không hàng nào là định lý hội tụ cho DQN.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, Hệ quả 08.3, 08.13; Mệnh đề 08.9, 08.16.</p></aside>
@@ -1021,14 +1029,13 @@
 
 <section data-slide-id="L08-6-03" data-buoc="tong-ket" class="compact">
 <h2>Tổng kết: vấn đề trung tâm</h2>
-<div class="box"><p><strong>Câu hỏi:</strong> Khi quan sát quá lớn để thiết kế đặc trưng, học giá trị hành động bằng mạng nơ-ron thế nào để việc học ổn định?</p></div>
-<p><strong>Kết luận:</strong> bộ ba còn đủ nên không bảo đảm hội tụ.</p>
+<div class="box"><p><strong>Câu hỏi:</strong> Học hàm Q bằng mạng nơ-ron thế nào cho ổn định khi quan sát quá lớn để thiết kế đặc trưng?</p></div>
 <ul>
 <li>Mạng học đặc trưng; chồng khung chưa chắc Markov.</li>
-<li>Rút đều giảm tương quan; mẫu cũ cần Markov, động lực cố định.</li>
-<li>Mạng mục tiêu đứng yên trong chu kỳ.</li>
-<li>Phép thử loại bỏ trên năm trò ủng hộ cả hai.</li>
+<li>Bộ nhớ phát lại giảm tương quan; mẫu cũ cần Markov, động lực cố định.</li>
+<li>Mạng mục tiêu đứng yên trong chu kỳ, không ngăn phân kỳ.</li>
 </ul>
+<p><strong>Kết luận:</strong> phép thử loại bỏ ủng hộ hai cơ chế; bộ ba còn đủ, không bảo đảm hội tụ.</p>
 <aside class="notes"><p>Câu trả lời có điều kiện cho cả bài. Mạng Q tự học đặc trưng từ quan sát lớn. Học từng chuyển bất ổn vì mục tiêu di động và mẫu liền nhau. Bộ nhớ phát lại sửa nguồn thứ hai, hợp lệ theo Mệnh đề 08.9 khi quan sát Markov và động lực cố định; chồng khung làm nhiều trò gần Markov hơn nhưng không bảo đảm. Bộ nhớ chỉ giảm tương quan, không tạo dữ liệu độc lập. Mạng mục tiêu sửa nguồn thứ nhất nhưng không ngăn phân kỳ. Bộ tối ưu và cắt phần thưởng không bỏ yếu tố nào của bộ ba bất ổn, nên không có bảo đảm hội tụ. Bằng chứng là thực nghiệm: 49 trò Atari, và phép thử loại bỏ trên năm trò Atari.</p><p class="note-source"><strong>Nguồn:</strong> Mnih và cộng sự (2015); ghi chú bài giảng Bài 08, phần mở chương, Tóm tắt chương.</p></aside>
 </section>
 
@@ -1037,7 +1044,7 @@
 <ol>
 <li>Thay SGD bằng Adam, trọng số trên mảnh hai trạng thái có thôi tăng không?</li>
 <li>Nếu động lực $p$ đổi sau khi ghi mẫu, mẫu cũ còn cho đúng kỳ vọng của mục tiêu không?</li>
-<li>Nếu mục tiêu dùng hành động kế đã ghi thay phép cực đại, mẫu cũ còn đúng kỳ vọng không?</li>
+<li>Dùng hành động kế của hành vi cũ thay phép cực đại: mẫu cũ còn đúng kỳ vọng không?</li>
 <li>Một trò có thưởng +1 và +100. Sau khi cắt phần thưởng, chính sách tối ưu có thể đổi không?</li>
 </ol>
 <aside class="notes"><p>Câu một: không; bộ tối ưu không đổi mục tiêu hay dữ liệu, sai số vẫn dương khi $w&gt;0$, nên bước của Adam cũng dương ở mọi bước (Nhận xét 08.19). Câu hai: không; Mệnh đề 08.9 cần động lực không đổi, để phần tiếp nối của mẫu cũ vẫn theo phân phối hiện tại. Câu ba: không; hành động kế đã ghi do hành vi cũ chọn, nên mục tiêu phụ thuộc hành vi, khác phép cực đại tính trọn phần tiếp nối. Câu bốn: có thể; sau khi cắt, hai mức thưởng cùng thành 1, và chính sách tối ưu của bài toán đã cắt có thể không tối ưu cho phần thưởng gốc.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 08, câu hỏi ôn cuối chương; Mệnh đề 08.9 và đoạn sau; Nhận xét 08.19; §5.2.</p></aside>
