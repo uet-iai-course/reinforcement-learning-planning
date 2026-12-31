@@ -1405,21 +1405,7 @@ $V_2=-(1+\gamma)\big/(1-\gamma^2+p\gamma^2)$ là $-(1+\gamma)$ nhân một hàm 
 
 ### Hành lang ngắn đảo hành động
 
-Sutton và Barto (2018, Ví dụ 13.1, tr. 323) dùng một hành lang ba ô trước ô đích, phần thưởng $-1$ mỗi bước, $\gamma=1$, hai hành động phải và trái. Ở ô $1$ và ô $3$, hai hành động có tác dụng thường (trái ở ô $1$ đứng yên); ở ô $2$, chúng bị đảo: phải sang trái, trái sang phải. Đặc trưng $x(s,\text{phải})=(1;0)$, $x(s,\text{trái})=(0;1)$ ở mọi ô, nên mọi chính sách của lớp chọn phải với cùng xác suất $p$ ở cả ba ô.
-
-**Giá trị.** Với $v_i$ là giá trị của ô $i$:
-
-$$
-v_1=-1+pv_2+(1-p)v_1,\qquad v_2=-1+pv_1+(1-p)v_3,\qquad v_3=-1+(1-p)v_2 .
-$$
-
-Phương trình đầu cho $v_1=v_2-\tfrac1p$; thay $v_1$ và $v_3$ vào phương trình giữa được $p(1-p)v_2=-(3-p)$. Do đó
-
-$$
-J(p)=v_1=-\frac{4-2p}{p(1-p)} .
-$$
-
-**Cực đại.** $J'(p)=0$ cho $p^2-4p+2=0$, nghiệm trong $(0,1)$ là $p=2-\sqrt2\approx0{,}586$, với $J=-(6+4\sqrt2)\approx-11{,}66$. Hai chính sách ε-tham lam với $\varepsilon=0{,}1$ chọn phải với xác suất $0{,}95$ hay $0{,}05$, cho $J\approx-44{,}2$ và $J\approx-82{,}1$; hai chính sách tất định không bao giờ tới đích.
+Sutton và Barto (2018, Ví dụ 13.1, tr. 323) dùng một hành lang ba ô trước ô đích, phần thưởng $-1$ mỗi bước, hai hành động phải và trái; ở ô $2$, hai hành động bị đảo. Mọi ô có cùng đặc trưng, nên mọi chính sách của lớp chọn phải với cùng xác suất ở cả ba ô. Hai chính sách tất định không bao giờ tới đích, còn một chính sách ngẫu nhiên đạt giá trị lớn nhất trên lớp; Bài tập 09.15 tính xác suất tối ưu đó.
 
 ### Chính sách Gaussian với độ lệch chuẩn học được
 
