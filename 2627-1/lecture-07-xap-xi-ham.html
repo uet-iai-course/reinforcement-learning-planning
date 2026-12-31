@@ -17,9 +17,10 @@
 
 <section data-slide-id="L07-1-02" data-buoc="tien-quyet" class="compact">
 <h2>Tiên quyết và quy ước</h2>
-<p><strong>Nhắc lại:</strong> Monte Carlo, TD (sai phân thời gian) chỉ sửa một ô $\tD{V(s)}$; Sarsa, Q-learning chỉ sửa một ô $\tD{Q(s,a)}$.</p>
+<p><strong>Nhắc lại:</strong> Monte Carlo, TD (sai phân thời gian) sửa một ô $\tD{V(s)}$; Sarsa, Q-learning sửa một ô $\tD{Q(s,a)}$.</p>
 <div>$$\begin{aligned}\tD{V(s)}&amp;\leftarrow\tD{V(s)}+\alpha\,\underbrace{\bigl[\tC Y-\tD{V(s)}\bigr]}_{(1)}\\ \tC Y&amp;=\tC{G_t}\ \ (\text{Monte Carlo}),\qquad \tC Y=\underbrace{\tA{R_{t+1}}+\tB\gamma\,\tD{V(S_{t+1})}}_{(2)}\ \ (\text{TD(0)})\end{aligned}$$</div>
-<p class="formula-legend"><span class="legend-item">(1) <span class="term-c">mục tiêu</span> trừ <span class="term-d">giá trị cũ</span></span> · <span class="legend-item">$\tC{G_t}$: <span class="term-c">lợi tức</span></span> · <span class="legend-item">(2) <span class="term-a">thưởng</span> cộng <span class="term-d">giá trị kế</span> đã <span class="term-b">chiết khấu</span></span></p>
+<p class="formula-legend"><span class="legend-item">(1) <span class="term-c">mục tiêu</span> trừ <span class="term-d">giá trị cũ</span></span> · <span class="legend-item">$\alpha$: bước học</span></p>
+<p class="formula-legend"><span class="legend-item">$\tC{G_t}$: <span class="term-c">lợi tức</span></span> · <span class="legend-item">(2) <span class="term-a">thưởng</span> cộng <span class="term-d">giá trị kế</span> <span class="term-b">chiết khấu</span></span></p>
 <aside class="notes"><p>Đây là quy tắc chung của Bài 05, với bước học $\alpha$: mục tiêu của Monte Carlo là lợi tức, mục tiêu của TD(0) là phần thưởng một bước cộng giá trị chiết khấu của trạng thái kế, với giá trị bằng 0 ở trạng thái kết thúc. Sarsa và Q-learning của Bài 06 làm như vậy trên ô của từng cặp trạng thái và hành động. Ở cả bốn thuật toán, một cập nhật chỉ đổi đúng một ô. Màu tím là mục tiêu, màu xanh lục là giá trị, màu nâu đỏ là phần thưởng, màu xanh dương là hệ số chiết khấu; bộ màu này giữ trong cả bài. Bài này giữ dạng giá trị cũ cộng bước học nhân sai số, và thay ô bằng một vector tham số.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Kiến thức tiên quyết.</p></aside>
 </section>
 
@@ -28,17 +29,17 @@
 <p>Sau bài này, sinh viên có thể:</p>
 <ol>
 <li class="fragment">Giải thích vì sao một cập nhật lan qua đặc trưng (feature).</li>
-<li class="fragment">Đánh giá hàm xấp xỉ bằng sai số giá trị.</li>
+<li class="fragment">Đo sai số bình phương cân theo tần suất ghé.</li>
 <li class="fragment">Chạy tay thuật toán dự đoán và điều khiển.</li>
-<li class="fragment">So sánh cực tiểu sai số với điểm cố định TD.</li>
-<li class="fragment">Nhận ra bộ ba bất ổn trong một thuật toán.</li>
+<li class="fragment">So sánh nghiệm Monte Carlo với điểm dừng của TD.</li>
+<li class="fragment">Nhận ra ba yếu tố có thể gây phân kỳ.</li>
 </ol>
-<aside class="notes"><p>Dòng một: tính độ thay đổi của hàm giá trị tuyến tính ở mọi trạng thái sau một cập nhật. Dòng hai: tính phân bố ghé, sai số giá trị và tham số cực tiểu. Dòng ba: chạy tay Monte Carlo gradient, TD(0) bán gradient cho dự đoán, Sarsa và Q-learning bán gradient cho điều khiển, trên hai lượt cho trước. Dòng bốn: tính điểm cố định TD, so với cực tiểu sai số giá trị, và nêu giả thiết của hai định lý hội tụ. Dòng năm: với một thuật toán cho trước, nói nó có dùng chung tham số, bootstrap và học khác chính sách hay không.</p></aside>
+<aside class="notes"><p>Dòng một: tính độ thay đổi của hàm giá trị tuyến tính ở mọi trạng thái sau một cập nhật. Dòng hai: tính phân bố ghé, sai số giá trị (bình phương sai số cân theo tần suất ghé) và tham số cực tiểu. Dòng ba: chạy tay Monte Carlo gradient, TD(0) bán gradient cho dự đoán, Sarsa và Q-learning bán gradient cho điều khiển, trên hai lượt cho trước. Dòng bốn: tính điểm cố định TD, nơi cập nhật TD trung bình bằng 0, so với cực tiểu sai số giá trị, và nêu giả thiết của hai định lý hội tụ. Dòng năm: ba yếu tố là dùng chung tham số, bootstrap và học khác chính sách, gọi chung là bộ ba bất ổn; với một thuật toán cho trước, nói nó có từng yếu tố hay không.</p></aside>
 </section>
 
 <section data-slide-id="L07-1-04" data-buoc="noi-dung" class="compact">
 <h2>Nội dung</h2>
-<ol style="columns:2;column-gap:1.5em">
+<ol style="columns:2;column-gap:1.5em;margin-top:0;margin-bottom:0">
 <li><a href="#/1">Mở đầu</a></li>
 <li><a href="#/2">Hàm giá trị tuyến tính và Monte Carlo gradient</a></li>
 <li><a href="#/3">TD(0) bán gradient và điểm cố định TD</a></li>
@@ -46,16 +47,17 @@
 <li><a href="#/5">Q-learning bán gradient và bộ ba bất ổn</a></li>
 <li><a href="#/6">Tổng kết</a></li>
 </ol>
-<img src="img/lec-07/anchor-two-rows-out-deck.svg" width="820" style="display:block;margin:.2em auto 0;max-width:none;max-height:none" alt="Sơ đồ của bài, hai hàng. Hàng Dự đoán bắt đầu bằng hình nhỏ: Mát cho v̂, ghi đánh giá chính sách; tiếp theo ba khối nối bằng mũi tên: Hàm tuyến tính, sai số giá trị, cân theo lần ghé (thẻ tính chất); Monte Carlo gradient, mục tiêu lợi tức (thẻ thuật toán); TD(0) bán gradient, mục tiêu TD (thẻ cải tiến). Mũi tên dọc ghi từ trạng thái sang cặp. Hàng Điều khiển bắt đầu bằng hình nhỏ: Mát cho hai ô q̂ chậm và q̂ nhanh, ghi so sánh hành động; tiếp theo Sarsa bán gradient, theo chính sách (thẻ thuật toán) và Q-learning bán gradient, khác chính sách (thẻ cải tiến). Cuối sơ đồ là ô Tổng kết."/>
+<img src="img/lec-07/anchor-two-rows-out-deck.svg" width="820" style="display:block;margin:0 auto;max-width:none;max-height:none" alt="Sơ đồ của bài, hai hàng. Hàng Dự đoán: hình nhỏ Mát cho v̂, ghi đánh giá chính sách; rồi Hàm tuyến tính, sai số, cân theo lần ghé (thẻ tính chất); Monte Carlo gradient, mục tiêu lợi tức (thẻ thuật toán); mũi tên ghi học sau mỗi chuyển; TD(0) bán gradient, mục tiêu TD (thẻ cải tiến). Mũi tên từ TD(0) xuống hàng dưới ghi chọn hành động. Hàng Điều khiển: hình nhỏ Mát cho hai ô q̂ chậm và q̂ nhanh, ghi so sánh hành động; rồi Đặc trưng cặp x(s, a) (thẻ tính chất); Sarsa bán gradient, theo chính sách (thẻ thuật toán); mũi tên ghi đích tham lam; Q-learning bán gradient, khác chính sách (thẻ cải tiến). Cuối sơ đồ là ô Tổng kết."/>
+<p class="caption" style="margin:0">Bán gradient: coi mục tiêu là hằng khi lấy đạo hàm theo tham số.</p>
 <aside class="notes"><p>Hàng trên là bài toán dự đoán: hàm tuyến tính và sai số giá trị, rồi Monte Carlo gradient, rồi TD(0) bán gradient đổi mục tiêu. Hàng dưới là bài toán điều khiển: đầu ra là giá trị của từng hành động, để so sánh và chọn; Sarsa bán gradient đặt mục tiêu TD lên cặp trạng thái và hành động, rồi Q-learning bán gradient đổi sang mục tiêu cực đại. Mỗi mũi tên từ thuật toán sang cải tiến giữ hàm có tham số và đổi mục tiêu cập nhật. Mạch 5 kết bằng điều kiện có thể làm tham số phân kỳ.</p></aside>
 </section>
 
 <section data-slide-id="L07-1-05" data-buoc="bai-toan" data-bai-toan="1" class="compact">
 <h2>Giới hạn của bảng tra ở Bài 05–06</h2>
-<p>Bảng tra (lookup table) lưu một số cho mỗi trạng thái hay cặp.</p>
-<img src="img/lec-07/lookup-coverage-deck.svg" width="820" style="max-width:none;max-height:none" alt="Lunar Lander. Bên trái, thanh ngang 9 216 ô; phần tô 1 896 ô đã ghé chiếm 20,6 %, phần còn lại 7 320 ô chưa ghé; dưới thanh ghi 1 958 lượt thật. Bên phải, hai ô kề nhau: ô vừa sửa có viền đậm và mũi tên cập nhật; ô kề viền đứt, ghi không đổi."/>
-<p>Xấp xỉ hàm (function approximation): ít tham số hơn trạng thái, trạng thái dùng chung.</p>
-<p>Bảng tra là trường hợp riêng, mỗi trạng thái một tham số.</p>
+<p>Bảng tra (lookup table) lưu một số cho mỗi ô.</p>
+<img src="img/lec-07/lookup-coverage-deck.svg" width="820" style="max-width:none;max-height:none" alt="Lunar Lander, biến liên tục chia lưới: 3·4⁵·3 = 9 216 ô. Thanh ngang: phần tô 1 896 ô đã ghé chiếm 20,6 %, phần còn lại 7 320 ô chưa ghé, sau 1 958 lượt. Bên phải hai hàng. Bảng tra: ô vừa sửa tô vàng, ô kề viền đứt, ghi không đổi. Dùng chung w: một nút w nối tới ba ô tô vàng, ghi một tham số, nhiều ô."/>
+<p>Xấp xỉ hàm (function approximation): các trạng thái dùng chung ít tham số.</p>
+<p>Bảng tra là trường hợp riêng của hàm có tham số, mỗi ô một tham số.</p>
 <aside class="notes"><p>Notebook Lunar Lander chia sáu biến liên tục thành ba, bốn, bốn, bốn, bốn, bốn khoảng, được 3 072 ô, rồi ghép với số chân chạm đất, không, một hay hai, được 9 216 ô. Trong 2 000 lượt huấn luyện, 42 lượt bị cắt ở 1 000 bước; 1 958 lượt còn lại kết thúc thật, tức tới trạng thái kết thúc, và ghé 1 896 ô. 7 320 ô, khoảng 79 %, chỉ có giá trị khởi tạo. Số ô còn tăng theo hàm mũ của số biến. Với tham số dùng chung, một lần ghé dạy được cả trạng thái gần nó. Bảng tra là hàm có số tham số bằng số trạng thái, nên là trường hợp riêng; mạch 2 viết nó thành hàm tuyến tính.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.1; notebook Lunar Lander.</p></aside>
 </section>
 
@@ -73,7 +75,7 @@
 
 <section data-slide-id="L07-1-07" data-buoc="vi-du" data-bai-toan="1" class="compact">
 <h2>Xe đua với một tham số</h2>
-<p>Chính sách $\pi_{\mathrm{deu}}$ chọn đều, $\tB\gamma=\tfrac12$; đặc trưng $x$ là mức nóng.</p>
+<p>Chính sách $\pi_{\mathrm{deu}}$ chọn đều, $\tB\gamma=\tfrac12$; đặc trưng $x$ là mức nóng, $\tD{\hat v(s,w)}=w\,x(s)$.</p>
 <div class="grid2 fig-left">
 <figure class="trace-stack" style="width:560px">
 <img src="img/lec-07/racing-feature-deck-base.svg" width="560" style="max-height:none" alt="Xe đua. Ba nút Mát (M), Nóng (N) và Quá nhiệt (Q), ghi kết thúc, giá trị 0. Mỗi cạnh ghi hành động chậm hay nhanh, dấu hỏi cho xác suất bị che, và phần thưởng: từ Mát, chậm +1 về Mát, nhanh +2 sang Mát hay Nóng; từ Nóng, chậm +1 sang Mát hay Nóng, nhanh −10 vào Quá nhiệt. Dưới ba nút: mức nóng x = 1, x = 2, x = 0."/>
@@ -82,7 +84,7 @@
 </figure>
 <div>
 <table>
-<thead><tr><th></th><th>Dự đoán $\tD{\hat v(s,w)}=w\,x(s)$</th><th>tại $w=0$</th><th>$\tD{v_{\pi_{\mathrm{deu}}}}$ (Bài 04)</th></tr></thead>
+<thead><tr><th></th><th>Dự đoán</th><th>tại $w=0$</th><th>$\tD{v_{\pi_{\mathrm{deu}}}}$ (Bài 04)</th></tr></thead>
 <tbody>
 <tr><td>Mát</td><td>$w$</td><td>$0$</td><td>$\tD{\tfrac{24}{17}}$</td></tr>
 <tr><td>Nóng</td><td>$2w$</td><td>$0$</td><td>$\tD{-\tfrac{84}{17}}$</td></tr>
@@ -97,7 +99,7 @@
 <section data-slide-id="L07-1-09" data-buoc="ung-dung" data-bai-toan="1">
 <h2>Ứng dụng: hàm giá trị tuyến tính</h2>
 <p>Các hệ thống dưới đây chọn trước đặc trưng và học hệ số từ dữ liệu.</p>
-<p>Lunar Lander thay bảng 9 216 ô bằng 156 hệ số.</p>
+<p>Lunar Lander thay bảng 9 216 ô bằng 154 hàm cos và 2 cờ chạm đất.</p>
 <img src="img/lec-07/applications-groups-deck.svg" width="820" style="max-width:none;max-height:none" alt="Hai nhóm ứng dụng, mỗi hàng có cột đặc trưng và cột học gì. Nhóm dự đoán: Cờ đam, Samuel 1959, đặc trưng thế cờ, học giá trị thế cờ; Lunar Lander, bài thực hành, Fourier bậc 3, học v̂ của π. Nhóm điều khiển: Bộ nhớ DRAM, İpek 2008, mã hóa ô xếp, học q̂ bằng Sarsa; Atari 2600, Bellemare 2013, đặc trưng thiết kế tay, học q̂ tuyến tính; Flappy Bird, bài thực hành, học q̂ bằng Sarsa."/>
 <aside class="notes"><p>Samuel (1959) chấm điểm thế cờ đam bằng tổ hợp tuyến tính của đặc trưng vị trí. İpek và cộng sự (2008) dùng Sarsa chọn lệnh cho bộ điều khiển bộ nhớ truy cập ngẫu nhiên động (DRAM), giá trị hành động tuyến tính trên mã hóa ô xếp 32 lưới. Bellemare và cộng sự (2013): hệ tốt nhất trên Atari 2600 trước mạng Q sâu dùng hàm tuyến tính trên đặc trưng thiết kế tay. Đặc trưng Fourier là các hàm cos của biến trạng thái; Lunar Lander dùng 156 hàm như vậy. Mã hóa ô xếp dùng nhiều lưới lệch nhau, mỗi lưới bật một ô. Flappy Bird dùng mã hóa bốn khối, 771 chiều ở lần chạy chính, với Sarsa và Q-learning.</p><p class="note-source"><strong>Nguồn:</strong> Sutton và Barto (2018), §16.2, tr. 426–427; §16.4, tr. 434; §16.5, tr. 438; ghi chú bài giảng Bài 07, §1.3, Tình huống 07.1, 07.2.</p></aside>
 </section>
@@ -111,10 +113,10 @@
 <li>$\tfrac78$</li>
 </ol>
 <div class="grid2 fig-right">
-<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> c; a đúng với bảng tra, b bỏ hệ số 2.</p>
-<img class="fragment" data-fragment-index="1" src="img/lec-07/shared-parameter-effect.svg" width="820" style="max-width:none;max-height:none" alt="Hai khung, cập nhật ở Mát. Khung trái, mức nóng: w tăng 7/16; thanh v̂(Mát) từ 0 lên +7/16, mũi tên ghi về 24/17; thanh v̂(Nóng) từ 0 lên +7/8, mũi tên ghi xa −84/17. Khung phải, chỉ thị: w1 tăng 7/16; v̂(Mát) lên +7/16, về 24/17; v̂(Nóng) +0, không đổi."/>
+<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> c; a ứng với bảng tra, b bỏ hệ số 2.</p>
+<img class="fragment" data-fragment-index="1" src="img/lec-07/shared-parameter-effect-deck.svg" width="820" style="max-width:none;max-height:none" alt="Hai khung, cập nhật ở Mát. Khung trái, mức nóng: w tăng 7/16; thanh v̂(Mát) từ 0 lên +7/16, mũi tên ghi về 24/17; thanh v̂(Nóng) từ 0 lên +7/8, mũi tên ghi xa −84/17. Khung phải, bảng tra: ô Mát tăng 7/16; v̂(Mát) lên +7/16, về 24/17; v̂(Nóng) +0, không đổi."/>
 </div>
-<aside class="notes"><p>Mức tăng của $w$ là dữ kiện cho trước. Một phút cho mỗi người chọn. Phương án a là cách nghĩ của bảng tra: một lần ghé chỉ đổi ô của trạng thái được ghé. Với một tham số dùng chung, mọi trạng thái có đặc trưng khác 0 đều đổi, theo hệ số là đặc trưng của nó. Biết mức đổi của $w$ là đủ để tính. Con số $\tfrac7{16}$ là cập nhật Monte Carlo gradient đầu tiên ở mạch 2. Khung trái của hình cho thấy cùng cập nhật đưa Mát lại gần giá trị thật $\tfrac{24}{17}$ nhưng đẩy Nóng từ 0 lên $\tfrac78$, xa giá trị thật âm; vì vậy cần nói sai ở trạng thái nào nặng bao nhiêu. Khung phải là đặc trưng chỉ thị, tức bảng tra: Nóng không đổi, đúng phương án a.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, §1.3, câu hỏi tự kiểm tra 2.</p></aside>
+<aside class="notes"><p>Mức tăng của $w$ là dữ kiện cho trước. Một phút cho mỗi người chọn. Phương án a là cách nghĩ của bảng tra: một lần ghé chỉ đổi ô của trạng thái được ghé. Với một tham số dùng chung, mọi trạng thái có đặc trưng khác 0 đều đổi, theo hệ số là đặc trưng của nó. Biết mức đổi của $w$ là đủ để tính. Con số $\tfrac7{16}$ là cập nhật Monte Carlo gradient đầu tiên ở mạch 2. Khung trái của hình cho thấy cùng cập nhật đưa Mát lại gần giá trị thật $\tfrac{24}{17}$ nhưng đẩy Nóng từ 0 lên $\tfrac78$, xa giá trị thật âm; vì vậy cần nói sai ở trạng thái nào nặng bao nhiêu. Khung phải là bảng tra: chỉ ô Mát tăng, Nóng không đổi, đúng phương án a.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, §1.3, câu hỏi tự kiểm tra 2.</p></aside>
 </section>
 
 <section data-slide-id="L07-1-10" data-buoc="van-de">
@@ -156,7 +158,7 @@
 <h2>Một cập nhật lan sang trạng thái khác</h2>
 <div class="box"><p><strong>Mệnh đề</strong> (khái quát hóa, generalization)<strong>.</strong> Cập nhật ở $s$ đổi dự đoán ở $s'$:</p>
 <div>$$\tD{\hat v\bigl(s',\,w+\alpha e\,x(s)\bigr)}-\tD{\hat v(s',w)}=\bigl(\alpha e\,x(s)\bigr)^{\top}x(s')=\alpha e\,x(s)^\top x(s')$$</div></div>
-<p>Bước đầu lượt 1 ở Mát, bước học nhân sai số: $1/4\cdot(\tC{7/4}-0)$; Nóng đổi gấp đôi.</p>
+<p>Bước đầu ở Mát, bước học nhân sai số: $1/4\cdot(\tC{7/4}-0)$, lợi tức trừ dự đoán.</p>
 <div class="r-stack"><img class="r-stretch" src="img/lec-07/shared-parameter-effect.svg" width="820" alt="Hai khung, cập nhật ở Mát. Khung trái, mức nóng: w tăng 7/16; thanh v̂(Mát) từ 0 lên +7/16, mũi tên ghi về 24/17; thanh v̂(Nóng) từ 0 lên +7/8, mũi tên ghi xa −84/17. Khung phải, chỉ thị: w1 tăng 7/16; v̂(Mát) lên +7/16, về 24/17; v̂(Nóng) +0, không đổi."/></div>
 <aside class="notes"><p>Đây là Mệnh đề 07.5 và Ví dụ 07.4. Bước học một phần tư; sai số 7 phần 4 là lợi tức đầu lượt 1 trừ dự đoán 0. Mệnh đề đúng vì $\hat v(s',w)=w^\top x(s')$: thay $w'$ vào, phần đổi là bước học nhân sai số nhân tích vô hướng của hai vector đặc trưng. Với mức nóng, tích của Mát và Nóng là 2, nên Nóng tăng gấp đôi Mát: Mát tiến về 24 phần 17, Nóng rời xa âm 84 phần 17. Với đặc trưng chỉ thị, tích bằng 0, đúng như bảng tra. Lan có ích khi các trạng thái có đặc trưng gần nhau có giá trị gần nhau; ở đây hai giá trị thật trái dấu, nên không $w$ nào khớp cả hai trạng thái. Mũi tên đứt chỉ hướng tới giá trị thật.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Mệnh đề 07.5, Ví dụ 07.4.</p></aside>
 </section>
@@ -165,7 +167,7 @@
 <h2>Phân bố ghé theo lượt (on-policy distribution)</h2>
 <div class="grid2 fig-right">
 <div>
-<p>Không $w$ nào khớp cả hai trạng thái; sai số cân theo số bước ghé.</p>
+<p>Không hệ số nào khớp cả hai trạng thái; sai số cân theo số bước ghé.</p>
 <div class="box"><p><strong>Định nghĩa.</strong> $\eta(s)$: số bước trung bình ở $s$ mỗi lượt; $\mu=\eta/\sum\eta$.</p></div>
 <p>Bước đầu hoặc đến từ bước trước:</p>
 <div>$$\begin{aligned}\eta(\mathrm M)&amp;=\underbrace{1}_{h(\mathrm M)}+\tfrac34\,\eta(\mathrm M)+\tfrac14\,\eta(\mathrm N)\\ \eta(\mathrm N)&amp;=\tfrac14\,\eta(\mathrm M)+\tfrac14\,\eta(\mathrm N)\\ \eta&amp;=(6;2),\qquad \mu=\bigl(\tfrac34;\tfrac14\bigr)\end{aligned}$$</div>
@@ -194,7 +196,7 @@
 <p>Giữ hai bình phương sai số tại $w=0$, chỉ đổi trọng số:</p>
 <div>$$\underbrace{\tfrac34\bigl(\tfrac{24}{17}\bigr)^2+\tfrac14\bigl(\tfrac{84}{17}\bigr)^2}_{\mu}\approx7{,}60,\qquad \underbrace{\tfrac12\bigl(\tfrac{24}{17}\bigr)^2+\tfrac12\bigl(\tfrac{84}{17}\bigr)^2}_{(\frac12;\frac12)}\approx13{,}20$$</div>
 <div class="r-stack"><img class="r-stretch" src="img/lec-07/two-weightings-deck.svg" width="820" alt="Hai thanh cùng độ dài. Thanh trên, theo μ: ba phần Mát, một phần Nóng. Thanh dưới, đều: nửa Mát, nửa Nóng. Hai ô sai số ở w = 0, Mát 24/17 và Nóng 84/17, nối tới cả hai thanh."/></div>
-<p>Cân theo $\mu$ vì các bước của lượt rơi vào mỗi trạng thái theo tỉ lệ $\mu$.</p>
+<p>Cập nhật rơi theo $\mu$; cân đều cho Nóng nửa trọng số, dù chỉ 2 trong 8 bước.</p>
 <aside class="notes"><p>Hai tổng có cùng hai bình phương sai số; chỉ trọng số khác. Cân đều cho Nóng một nửa, trong khi tác tử chỉ ở Nóng một phần tư số bước, nên sai số lớn ở Nóng bị đếm quá mức và tổng gần gấp đôi. Tổng cân đều vì vậy không là sai số giá trị. Trung bình trên các bước của lượt thay được tổng theo $\mu$: Monte Carlo gradient cập nhật ở mọi bước với cùng quy tắc, nên trọng số tự nhiên của nó là tỉ lệ bước $\mu$. Sai số lớn nhất theo trạng thái bỏ hẳn trọng số; tại cực tiểu của sai số giá trị, nó bằng 396 phần 119, đạt ở Nóng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, §2.2, đoạn "Cực tiểu và trọng số".</p></aside>
 </section>
 
@@ -203,8 +205,8 @@
 <p><strong>Mệnh đề.</strong> Với $z_\mu=\sum_s\mu(s)\,\tD{v_\pi(s)}\,x(s)$ và $\Sigma_\mu=\sum_s\mu(s)x(s)x(s)^\top$ khả nghịch, cực tiểu duy nhất $w_{\mathrm{MC}}$, giới hạn của Monte Carlo gradient, thỏa:</p>
 <div class="grid2 fig-right">
 <div>
-<div>$$\begin{aligned}-\tfrac12\nabla\overline{\mathrm{VE}}&amp;=z_\mu-\Sigma_\mu w=0\\ \Sigma_\mu&amp;=\tfrac34\cdot1+\tfrac14\cdot4=\tfrac74\\ z_\mu&amp;=\tfrac{18}{17}-\tfrac{42}{17}=-\tfrac{24}{17}\\ w_{\mathrm{MC}}&amp;=\Sigma_\mu^{-1}z_\mu=-\tfrac{96}{119}\\ \min\overline{\mathrm{VE}}&amp;=\overline{\mathrm{VE}}(0)-z_\mu^2/\Sigma_\mu\end{aligned}$$</div>
-<p>Đáy nằm ở phía $w&lt;0$ vì đóng góp của Nóng lớn hơn của Mát.</p>
+<div>$$\begin{aligned}-\tfrac12\nabla\overline{\mathrm{VE}}&amp;=z_\mu-\Sigma_\mu w=0\\ \Sigma_\mu&amp;=\tfrac34\cdot1+\tfrac14\cdot4=\tfrac74\\ z_\mu&amp;=\tfrac{3\cdot24-84\cdot2}{4\cdot17}=-\tfrac{24}{17}\\ w_{\mathrm{MC}}&amp;=\Sigma_\mu^{-1}z_\mu=-\tfrac{96}{119}\\ \min\overline{\mathrm{VE}}&amp;=\overline{\mathrm{VE}}(0)-z_\mu^2/\Sigma_\mu\end{aligned}$$</div>
+<p>Đáy 6,46 nằm ở phía $w&lt;0$ vì đóng góp của Nóng lớn hơn của Mát.</p>
 </div>
 <div class="r-stack"><img class="r-stretch" src="img/lec-07/ve-curve-deck.svg" width="720" alt="Parabol sai số giá trị theo w với mức nóng. Tại w = 0 giá trị 7,60; đáy 6,46 tại w_MC, khoảng −0,807. Dưới trục, tại w = 0, hai mũi tên ngược chiều: Mát +18/17, Nóng −42/17; mũi tên tổng −24/17 chỉ về phía đáy."/></div>
 </div>
@@ -228,7 +230,7 @@
 
 <section data-slide-id="L07-2-09" data-buoc="thuat-toan" data-bai-toan="1" data-thuat-toan="mc-gradient" data-vai="chinh" class="listing compact">
 <h2>Thuật toán Monte Carlo gradient</h2>
-<p>Monte Carlo gradient (gradient Monte Carlo): dòng 2.3 sửa hệ số chung thay cho ô.</p>
+<p>Monte Carlo gradient (gradient Monte Carlo) sửa hệ số chung.</p>
 <p><strong>Đầu vào:</strong> $K$ lượt, $\alpha_k$ hằng trong lượt; <strong>Đầu ra:</strong> $w$.</p>
 <div class="algo-listing-cols">
 <div>
@@ -254,7 +256,7 @@
 2	trả w + α e x
 </code></pre>
 </div>
-<p>Trường hợp riêng: đặc trưng chỉ thị cho Monte Carlo dạng bảng.</p>
+<p>Monte Carlo dạng bảng là trường hợp riêng với đặc trưng chỉ thị.</p>
 <aside class="notes"><p>Đây là Thuật toán 07.10. Thân chính sinh một lượt, tính mọi lợi tức bằng một lần duyệt ngược, rồi duyệt xuôi và gọi thủ tục cập nhật ở mỗi bước. $T$ là số bước của lượt, như Bài 05. Lượt bị cắt ở giới hạn bước, chưa tới trạng thái kết thúc, không cho lợi tức đúng, nên bị bỏ. So với Monte Carlo mọi lần ghé của Bài 05 với bước học hằng, chỉ dòng 2.3 đổi: thay vì ghi vào ô của trạng thái, thủ tục ghi vào vector dùng chung. Với đặc trưng chỉ thị, $x(S_t)$ có đúng một số 1, nên thủ tục sửa đúng một hệ số: đó là trường hợp riêng Monte Carlo mọi lần ghé dạng bảng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Thuật toán 07.10.</p></aside>
 </section>
 
@@ -282,7 +284,7 @@
 </table>
 <div>
 <div class="r-stack fragment" data-fragment-index="8"><img class="r-stretch" src="img/lec-07/mc-w-trajectory-deck.svg" width="520" alt="Quỹ đạo của w với bước học cố định 1/4. Đường w theo số cập nhật, 90 cập nhật trên 12 lượt xe đua: hai lượt chạy tay (vùng tô, w = 7/16, −1/4, −15/16, −5, −31/8, −117/32, −5) rồi 10 lượt sinh ngẫu nhiên. w dao động từ −5 đến khoảng 2,6, quanh đường nét đứt w_MC ≈ −0,81 (trung bình dài hạn khoảng −0,78). Mọi chấm cuối lượt đều ở −5, vì bước cuối ở Nóng sửa hết sai số; với bước học cố định, w không dừng ở đáy."/></div>
-<p class="fragment" data-fragment-index="8">Ở Nóng, $1/4\cdot2^2=1$: cuối lượt $w=-5$.</p>
+<p class="fragment" data-fragment-index="8">Nóng: $1/4\cdot2^2=1$, dự đoán nhảy tới đúng lợi tức; bước cuối là −10.</p>
 </div>
 </div>
 <aside class="notes"><p>Đây là Ví dụ 07.7. Cột lợi tức của bảng trên tính trước, ngược từ cuối lượt với $\gamma$ một phần hai. Rồi các cập nhật đi xuôi; mỗi hàng của bảng dưới là một lời gọi CẬP-NHẬT-GRADIENT: dự đoán, sai số, rồi $w$ mới. Hàng đầu là cập nhật của trang ý tưởng. Ở Nóng, bước học nhân bình phương đặc trưng bằng 1, nên bước cuối đặt dự đoán ở Nóng đúng bằng âm 10 và $w$ bằng âm 5, bất kể trước đó. Âm 5 xa cực tiểu âm 0,807: với bước học hằng, $w$ đi theo mẫu cuối. Hình chạy tiếp mười lượt sinh ngẫu nhiên với cùng bước học: $w$ dao động từ âm 5 tới khoảng 2,6, không dừng ở đáy, và mọi lượt vẫn kết thúc ở âm 5.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.7.</p></aside>
@@ -293,12 +295,13 @@
 <div class="grid2 fig-right">
 <div>
 <ul>
-<li>Mỗi lượt $O(dT)$ phép tính; giữ cả lượt, bộ nhớ $O(T)$.</li>
-<li>Mệnh đề lan: một cập nhật sửa phần $\alpha\lVert x(s)\rVert^2$ của sai số tại trạng thái đó.</li>
-<li>$\kappa$: trung bình phần này qua các bước:</li>
+<li>Mỗi lượt $O(dT)$ phép tính, bộ nhớ $O(T)$.</li>
+<li>Mệnh đề khái quát hóa: cập nhật sửa phần $\alpha\lVert x(s)\rVert^2$ sai số tại đó.</li>
+<li>Chọn trước phần sửa trung bình $\kappa$, suy ra bước học:</li>
 </ul>
-<div>$$\kappa=\tfrac34\cdot\tfrac14+\tfrac14\cdot1=\tfrac7{16}$$</div>
-<div>$$\alpha=\frac{\kappa}{\mathbb E_\mu\lVert x\rVert^2}=\frac{7/16}{7/4}=\tfrac14$$</div>
+<div>$$\alpha=\frac{\kappa}{\mathbb E_\mu\lVert x\rVert^2}=\frac{\kappa}{\tfrac34\cdot1+\tfrac14\cdot4}=\tfrac47\,\kappa$$</div>
+<div>$$\kappa=\tfrac7{16}\ \Rightarrow\ \alpha=\tfrac14$$</div>
+<p>Vượt 1 thì sai số đổi dấu.</p>
 </div>
 <div class="r-stack"><img class="r-stretch" src="img/lec-07/mc-error-share-deck.svg" width="420" alt="Phần sai số được sửa ở mỗi bước, bước học 1/4. Hai cột, mỗi cột cao bằng toàn bộ sai số tại trạng thái đó (khung nét đứt). Ở Mát, một cập nhật với bước học 1/4 sửa phần 1/4·1² = 1/4 của sai số; ở Nóng sửa 1/4·2² = 1, tức toàn bộ. Mát chiếm 3/4 số bước, Nóng 1/4. Đường nét đứt κ = 7/16 = 3/4·1/4 + 1/4·1 là phần trung bình qua các bước."/></div>
 </div>
@@ -309,10 +312,10 @@
 <h2>Hội tụ: Monte Carlo gradient</h2>
 <div class="box"><p><strong>Định lý.</strong> <strong>Giả thiết:</strong></p>
 <ul>
-<li>$\mathcal S$ hữu hạn; thưởng, đặc trưng bị chặn;</li>
+<li>hữu hạn trạng thái, thưởng bị chặn;</li>
 <li>lượt độc lập, cùng $\pi$ và $h$, kết thúc với xác suất 1;</li>
 <li>$\Sigma_\mu$ khả nghịch;</li>
-<li>bước học hằng trong lượt:</li>
+<li>bước học Robbins–Monro, hằng trong lượt:</li>
 </ul>
 <div>$$\sum_k\alpha_k=\infty,\qquad \sum_k\alpha_k^2&lt;\infty$$</div>
 <p><strong>Kết luận:</strong> $w_k\to w_{\mathrm{MC}}$ với xác suất 1.</p></div>
@@ -323,8 +326,8 @@
 <h2>Ý tưởng chứng minh: vì sao hội tụ</h2>
 <p>Bỏ qua thay đổi của $w$ trong lượt, cỡ $\alpha_k$; lợi tức trung bình bằng giá trị thật:</p>
 <div>$$\Delta w_k=\alpha_k\Bigl[\underbrace{\textstyle\sum_s\eta(s)\,\bigl[\tD{v_\pi(s)}-w^\top x(s)\bigr]\,x(s)}_{(1)}+\underbrace{\xi_k}_{(2)}\Bigr]$$</div>
-<p class="formula-legend"><span class="legend-item">(1) hướng trung bình</span> · <span class="legend-item">(2) nhiễu trung bình 0</span></p>
-<div>$$(1)=\textstyle\sum_s\eta(s)\,(z_\mu-\Sigma_\mu w)=(6+2)\cdot\tfrac74\,(w_{\mathrm{MC}}-w)$$</div>
+<p class="formula-legend"><span class="legend-item">(1) hướng cả lượt, 8 lần mỗi bước</span> · <span class="legend-item">(2) nhiễu trung bình 0</span></p>
+<div>$$(1)=(6+2)\,(z_\mu-\Sigma_\mu w)=(6+2)\cdot\tfrac74\,(w_{\mathrm{MC}}-w)$$</div>
 <div class="grid2 fig-right">
 <ul>
 <li>$\sum_k\alpha_k=\infty$: tới đáy.</li>
@@ -341,8 +344,8 @@
 <div class="grid2 fig-left">
 <div class="r-stack"><img class="r-stretch" src="img/lec-07/ve-curve-deck-split.svg" width="640" alt="Parabol sai số giá trị theo w, đáy 6,46. Điểm w = −5 ở mức 37,23. Đoạn đứng từ trục tới 6,46 ghi (1); đoạn từ 6,46 lên 37,23 ghi (2), dài 30,77."/></div>
 <div>
-<p class="formula-legend"><span class="legend-item">(1) do đặc trưng</span> · <span class="legend-item">(2) do ước lượng</span></p>
-<p>Tách được vì $\nabla\overline{\mathrm{VE}}(w_{\mathrm{MC}})=0$.</p>
+<p class="formula-legend"><span class="legend-item">(1) do đặc trưng</span> · <span class="legend-item">(2) do ước lượng</span> · <span class="legend-item">tách được vì gradient bằng 0 ở đáy</span></p>
+<p>Bước học 1/4: hệ số cuối mọi lượt là −5.</p>
 <p>Chờ trung bình 8 bước; lợi tức dàn rộng:</p>
 <div class="r-stack"><img class="r-stretch" src="img/lec-07/mat-return-band-deck.svg" width="480" alt="Lợi tức ở Mát dàn rộng quanh v_π(Mát). Biểu đồ tần suất của lợi tức tại các lần ghé Mát trong 20 000 lượt mô phỏng xe đua (chính sách chọn đều, γ = 1/2): lợi tức trải từ −3 đến gần 4, khoảng 13 % bằng đúng −3, trung bình 1,41, gần v_π(Mát) = 24/17 ≈ 1,41 (đường dọc). Bốn chấm phía trên là bốn lợi tức ở Mát của hai lượt chạy tay: 7/4, −3, −1/2, −3."/></div>
 </div>
@@ -414,7 +417,7 @@
 <div>
 <div>$$\begin{aligned}\delta_1&amp;=\tfrac54-1=\tfrac14\\ \delta_1\,x(\mathrm N)&amp;=\tfrac14\cdot2=\tfrac12\end{aligned}$$</div>
 <p class="fragment" data-fragment-index="1">Hướng $\tfrac38$ lấy đạo hàm qua cả mục tiêu.</p>
-<p class="fragment" data-fragment-index="2">Bán gradient bỏ phần qua mục tiêu, giữ dạng TD(0) của Bài 05.</p>
+<p class="fragment" data-fragment-index="2">Với đặc trưng chỉ thị, bán gradient chỉ sửa ô $S_t$, như TD(0) dạng bảng.</p>
 </div>
 </div>
 <div class="fragment" data-fragment-index="1">$$-\nabla\tfrac12\delta_1^2=\delta_1\bigl[x(\mathrm N)-\tB\gamma\,x(\mathrm M)\bigr]=\tfrac14\bigl(2-\tfrac12\bigr)=\tfrac38$$</div>
@@ -458,25 +461,25 @@
 <h2>Chạy tay TD(0) bán gradient, cột Monte Carlo</h2>
 <p>Cùng hai lượt, $\alpha=\tfrac14$; mục tiêu dùng $w$ vừa sửa.</p>
 <table class="trace calc">
-<thead><tr><th>Lượt</th><th>$t$</th><th>Chuyển</th><th>$\tC{Y_t}$</th><th>$\delta_t$</th><th>$w$ mới</th><th>$w$ Monte Carlo, sửa khi hết lượt</th></tr></thead>
+<thead><tr><th>Lượt</th><th>$t$</th><th>Chuyển</th><th>$\tC{Y_t}$</th><th>$\delta_t$</th><th>$w$ mới</th><th>$w$ Monte Carlo</th></tr></thead>
 <tbody>
-<tr class="trace-step fragment" data-fragment-index="1"><td>$1$</td><td>$0$</td><td>$\mathrm M\xrightarrow{\tA2}\mathrm N$</td><td>$\tA2+\tB{\tfrac12}\cdot\tD{(2\cdot0)}=2$</td><td>$2$</td><td class="trace-cell-changed">$\tfrac12$</td><td>$\tfrac7{16}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="2"><td>$1$</td><td>$1$</td><td>$\mathrm N\xrightarrow{\tA1}\mathrm M$</td><td>$\tA1+\tB{\tfrac12}\cdot\tD{(1\cdot\tfrac12)}=\tfrac54$</td><td>$\tfrac14$</td><td class="trace-cell-changed">$\tfrac58$</td><td>$-\tfrac14$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="3"><td>$1$</td><td>$2$</td><td>$\mathrm M\xrightarrow{\tA2}\mathrm N$</td><td>$\tA2+\tB{\tfrac12}\cdot\tD{(2\cdot\tfrac58)}=\tfrac{21}8$</td><td>$2$</td><td class="trace-cell-changed">$\tfrac98$</td><td>$-\tfrac{15}{16}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="4"><td>$1$</td><td>$3$</td><td>$\mathrm N\xrightarrow{\tA{-10}}\mathrm Q$</td><td>$\tA{-10}$</td><td>$-\tfrac{49}4$</td><td class="trace-cell-changed">$\boxed{-5}$</td><td>$\boxed{-5}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="5"><td>$2$</td><td>$0$</td><td>$\mathrm M\xrightarrow{\tA1}\mathrm M$</td><td>$\tA1+\tB{\tfrac12}\cdot\tD{(1\cdot(-5))}=-\tfrac32$</td><td>$\tfrac72$</td><td class="trace-cell-changed">$-\tfrac{33}8$</td><td>$-\tfrac{31}8$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="6"><td>$2$</td><td>$1$</td><td>$\mathrm M\xrightarrow{\tA2}\mathrm N$</td><td>$\tA2+\tB{\tfrac12}\cdot\tD{\bigl(2\cdot(-\tfrac{33}8)\bigr)}=-\tfrac{17}8$</td><td>$2$</td><td class="trace-cell-changed">$-\tfrac{29}8$</td><td>$-\tfrac{117}{32}$</td></tr>
-<tr class="trace-step fragment" data-fragment-index="7"><td>$2$</td><td>$2$</td><td>$\mathrm N\xrightarrow{\tA{-10}}\mathrm Q$</td><td>$\tA{-10}$</td><td>$-\tfrac{11}4$</td><td class="trace-cell-changed">$\boxed{-5}$</td><td>$\boxed{-5}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="1"><td>$1$</td><td>$0$</td><td>$\mathrm M\xrightarrow{\tA2}\mathrm N$</td><td>$\tA2+\tB{\tfrac12}\cdot\tD{(2\cdot0)}=2$</td><td>$2-\tD0=2$</td><td class="trace-cell-changed">$\tfrac12$</td><td>$0$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="2"><td>$1$</td><td>$1$</td><td>$\mathrm N\xrightarrow{\tA1}\mathrm M$</td><td>$\tA1+\tB{\tfrac12}\cdot\tD{(1\cdot\tfrac12)}=\tfrac54$</td><td>$\tfrac54-\tD1=\tfrac14$</td><td class="trace-cell-changed">$\tfrac58$</td><td>$0$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td>$1$</td><td>$2$</td><td>$\mathrm M\xrightarrow{\tA2}\mathrm N$</td><td>$\tA2+\tB{\tfrac12}\cdot\tD{(2\cdot\tfrac58)}=\tfrac{21}8$</td><td>$\tfrac{21}8-\tD{\tfrac58}=2$</td><td class="trace-cell-changed">$\tfrac98$</td><td>$0$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="4"><td>$1$</td><td>$3$</td><td>$\mathrm N\xrightarrow{\tA{-10}}\mathrm Q$</td><td>$\tA{-10}$</td><td>$-10-\tD{\tfrac94}=-\tfrac{49}4$</td><td class="trace-cell-changed">$\boxed{-5}$</td><td>$\boxed{-5}$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="5"><td>$2$</td><td>$0$</td><td>$\mathrm M\xrightarrow{\tA1}\mathrm M$</td><td>$\tA1+\tB{\tfrac12}\cdot\tD{(1\cdot(-5))}=-\tfrac32$</td><td>$-\tfrac32-\tD{(-5)}=\tfrac72$</td><td class="trace-cell-changed">$-\tfrac{33}8$</td><td>$-5$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="6"><td>$2$</td><td>$1$</td><td>$\mathrm M\xrightarrow{\tA2}\mathrm N$</td><td>$\tA2+\tB{\tfrac12}\cdot\tD{\bigl(2\cdot(-\tfrac{33}8)\bigr)}=-\tfrac{17}8$</td><td>$-\tfrac{17}8-\tD{(-\tfrac{33}8)}=2$</td><td class="trace-cell-changed">$-\tfrac{29}8$</td><td>$-5$</td></tr>
+<tr class="trace-step fragment" data-fragment-index="7"><td>$2$</td><td>$2$</td><td>$\mathrm N\xrightarrow{\tA{-10}}\mathrm Q$</td><td>$\tA{-10}$</td><td>$-10-\tD{(-\tfrac{29}4)}=-\tfrac{11}4$</td><td class="trace-cell-changed">$\boxed{-5}$</td><td>$\boxed{-5}$</td></tr>
 </tbody>
 </table>
 <p class="fragment" data-fragment-index="8">Chuyển cuối đưa cả hai về $-5$, vì $w+\tfrac14(\tA{-10}-\tD{2w})\cdot2=-5$.</p>
-<aside class="notes"><p>Đây là Ví dụ 07.10. Mỗi hàng chạy các dòng 2.2 đến 2.4 một lần. Trong cột mục tiêu, ngoặc sau một phần hai là đặc trưng của trạng thái kế nhân $w$ vừa sửa ở hàng trên. Trong lượt 1, TD đưa $w$ lên một phần hai, năm phần tám, chín phần tám, vì mục tiêu đọc giá trị ước lượng còn dương; Monte Carlo, tính khi hết lượt, xuống âm từ bước hai, vì lợi tức đã chứa phần thưởng âm mười. Ở chuyển cuối, mục tiêu là âm 10, đặc trưng ở Nóng là 2 và bước học một phần tư, nên giá trị trước bị triệt tiêu. Đó là kết quả của bước học hằng, chưa phải điểm tới.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.10.</p></aside>
+<aside class="notes"><p>Đây là Ví dụ 07.10. Trong cột mục tiêu, ngoặc sau một phần hai là đặc trưng của trạng thái kế nhân $w$ vừa sửa ở hàng trên. Trong lượt 1, TD đưa $w$ lên một phần hai, năm phần tám, chín phần tám, vì mục tiêu đọc giá trị ước lượng còn dương; Monte Carlo giữ $w$ bằng 0 suốt lượt; hết lượt nó sửa bốn lần, qua 7 phần 16, âm 1 phần 4, âm 15 phần 16, tới âm 5, vì lợi tức đã chứa phần thưởng âm mười. Ở chuyển cuối, mục tiêu là âm 10, đặc trưng ở Nóng là 2 và bước học một phần tư, nên giá trị trước bị triệt tiêu. Đó là kết quả của bước học hằng, chưa phải điểm tới.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.10.</p></aside>
 </section>
 
 <section data-slide-id="L07-3-06" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="td0-ban-gradient" class="compact">
 <h2>Điểm cố định TD (TD fixed point)</h2>
 <p>Khi bước học giảm dần, $w$ tới chỗ trung bình bằng 0.</p>
-<div class="box"><p><strong>Mệnh đề.</strong> $S_t$ theo $\mu$, $x_t=x(S_t)$:</p>
+<div class="box"><p><strong>Mệnh đề.</strong> $S_t$ theo $\mu$:</p>
 <div>$$\mathbb E\bigl[\delta_t\,x_t\bigr]=\underbrace{\mathbb E\bigl[\tA{R_{t+1}}\,x_t\bigr]}_{\mathbf c}-\underbrace{\mathbb E\bigl[x_t\bigl(x_t-\tB\gamma\,x_{t+1}\bigr)^\top\bigr]}_{\mathbf A}\,w$$</div></div>
 <div class="grid2 fragment" data-fragment-index="1">
 <table class="calc">
@@ -488,7 +491,7 @@
 </table>
 <div>$$\begin{aligned}\mathbf A&amp;=\tfrac34\cdot1\cdot\tfrac38+\tfrac14\cdot2\cdot\tfrac{13}8=\tfrac{35}{32}\\ \mathbf c&amp;=\tfrac34\cdot\tfrac32-\tfrac14\cdot\tfrac92\cdot2=-\tfrac98\\ w_{\mathrm{TD}}&amp;=\mathbf A^{-1}\mathbf c=-\tfrac{36}{35}\end{aligned}$$</div>
 </div>
-<p class="fragment" data-fragment-index="2"><strong>Trực quan.</strong> Tại $w_{\mathrm{MC}}$, $\mathbf Aw\ne\mathbf c$: hướng TD trung bình không là gradient của $\overline{\mathrm{VE}}$.</p>
+<p class="fragment" data-fragment-index="2"><strong>Trực quan.</strong> Tại $w_{\mathrm{MC}}$, $\mathbf Aw=-\tfrac{15}{17}$, khác $\mathbf c=-\tfrac98$: hướng TD trung bình không là gradient của $\overline{\mathrm{VE}}$.</p>
 <aside class="notes"><p>Đây là Mệnh đề 07.18(a) và Ví dụ 07.11. Hướng của một chuyển tách thành phần chứa thưởng và phần chứa $w$; lấy trung bình được $\mathbf c$ và $\mathbf A$. $\mathbf c$ dùng phần thưởng thay giá trị thật chưa biết. $\mathbf A$ bằng $\Sigma_\mu$, tức 7 phần 4, trừ 21 phần 32, phần do mục tiêu chứa dự đoán ở trạng thái kế. Bảng đọc từ các cạnh của hình phân bố ghé: ở Mát, thưởng trung bình 3 phần 2, đặc trưng kế trung bình 5 phần 4; ở Nóng, âm 9 phần 2 và 3 phần 4. Cân theo $\mu$, nhân với đặc trưng hiện tại. Tại cực tiểu âm 96 phần 119, $\mathbf A w$ bằng âm 15 phần 17, khác âm 9 phần 8. Dạng ma trận là Định nghĩa 07.17; Sutton và Barto viết $\mathbf b$ cho $\mathbf c$.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Định nghĩa 07.17, Mệnh đề 07.18, Ví dụ 07.11.</p></aside>
 </section>
 
@@ -496,10 +499,9 @@
 <h2>Toán tử Bellman chiếu</h2>
 <div class="grid2 fig-right">
 <div>
-<p><strong>Nhắc lại:</strong> toán tử Bellman $T_\pi v=\tA{r_\pi}+\tB\gamma P_\pi v$.</p>
-<p>$\Pi u$ là dự đoán $\Phi w$ gần $u$ nhất, sai số cân theo $\mu$.</p>
-<p>Toán tử Bellman chiếu (projected Bellman operator) là $\Pi T_\pi$.</p>
-<p><strong>Mệnh đề.</strong> $\mathbf Aw=\mathbf c$ khi và chỉ khi $\Phi w=\Pi T_\pi(\Phi w)$.</p>
+<p><strong>Nhắc lại:</strong> $T_\pi v=\tA{r_\pi}+\tB\gamma P_\pi v$.</p>
+<p>$\Pi u$ là dự đoán $\Phi w=(w;2w)$ gần $u$ nhất, cân theo $\mu$.</p>
+<p><strong>Mệnh đề.</strong> $\mathbf Aw=\mathbf c$ khi và chỉ khi $\Phi w$ là điểm cố định của toán tử Bellman chiếu (projected Bellman operator) $\Pi T_\pi$.</p>
 </div>
 <figure class="trace-stack" style="width:720px">
 <img style="max-height:none" src="img/lec-07/projected-bellman-deck-base.svg" alt="Mặt phẳng có trục ngang v(Mát) và trục đứng v(Nóng); đường thẳng qua gốc ghi mọi w·x, theo hướng (1; 2)."/>
@@ -508,14 +510,14 @@
 </figure>
 </div>
 <div class="fragment" data-fragment-index="3">$$\Phi w=\Pi T_\pi(\Phi w)\iff\textstyle\sum_s\mu(s)\,x(s)\,\bigl[T_\pi(\Phi w)-\Phi w\bigr](s)=\mathbf c-\mathbf Aw=0$$</div>
-<aside class="notes"><p>Đây là Mệnh đề 07.18(b). Hàng của $\Phi$ là đặc trưng của từng trạng thái, trên xe đua là 1 và 2, nên $\Phi w$ nằm trên đường thẳng hướng một, hai. Vector $r_\pi$ là cột thưởng trung bình của bảng điểm cố định, 3 phần 2 và âm 9 phần 2. Phép chiếu là bình phương tối thiểu cân theo $\mu$. Dòng chứng minh: chiếu cho lại $\Phi w$ khi phần dư vuông góc với đặc trưng theo trọng số $\mu$; thế phần dư sau một lần Bellman thì được đúng hướng trung bình của trang trước. Áp toán tử Bellman lên điểm TD đưa nó ra khỏi đường, tới 6 phần 7, âm 171 phần 35; chiếu lại thì rơi đúng chỗ cũ. Điểm Monte Carlo qua Bellman rồi chiếu thì không trở lại chính nó.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Mệnh đề 07.18, Ví dụ 07.11.</p></aside>
+<aside class="notes"><p>Đây là Mệnh đề 07.18(b). Trên xe đua $\Phi w$ là $w$ và $2w$, nằm trên đường thẳng hướng một, hai. Vector $r_\pi$ là cột thưởng trung bình của bảng điểm cố định, 3 phần 2 và âm 9 phần 2. Phép chiếu là bình phương tối thiểu cân theo $\mu$, cùng dạng hệ chuẩn của mạch 2; Mát nặng gấp ba Nóng nên nét chiếu xiên, không vuông góc theo thước. Dòng chứng minh: chiếu cho lại $\Phi w$ khi phần dư vuông góc với đặc trưng theo trọng số $\mu$; thế phần dư sau một lần Bellman thì được đúng hướng trung bình của trang trước. Bellman đưa điểm TD ra khỏi đường, tới 6 phần 7, âm 171 phần 35; chiếu lại thì rơi đúng chỗ cũ. Điểm Monte Carlo qua Bellman rồi chiếu thì không trở lại chính nó.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Mệnh đề 07.18, Ví dụ 07.11.</p></aside>
 </section>
 
 <section data-slide-id="L07-3-08" data-buoc="danh-gia" data-bai-toan="1" data-thuat-toan="td0-ban-gradient" class="compact">
 <h2>Hội tụ: TD(0) bán gradient</h2>
 <div class="box"><p><strong>Định lý.</strong></p>
 <p><strong>Giả thiết:</strong> như Monte Carlo gradient; $\tB\gamma&lt;1$; dữ liệu theo chính sách đang đánh giá; đặc trưng độc lập tuyến tính.</p>
-<p><strong>Kết luận:</strong> $\mathbf A$ xác định dương (positive definite), với $d=1$ là $\mathbf A&gt;0$; $w_k\to w_{\mathrm{TD}}$ hầu chắc chắn.</p></div>
+<p><strong>Kết luận:</strong> $\mathbf A$ xác định dương (positive definite), với $d=1$ là $\mathbf A&gt;0$; $w_k\to w_{\mathrm{TD}}$ với xác suất 1.</p></div>
 <div class="grid2 fig-left">
 <img src="img/lec-07/td-pull-deck.svg" width="720" alt="Hướng trung bình kéo w về w_TD từ hai phía, không về w_MC. Tiêu đề hình: kéo về w_TD. Trục số w; điểm w_TD gần −1, ghi hướng trung bình = 0; ngay bên phải, vạch đứt ghi w_MC. Tại w = −2, mũi tên sang phải ghi +17/16; tại w = 0, mũi tên sang trái ghi −9/8."/>
 <div>$$\begin{gathered}\mathbf c-\mathbf Aw=-\tfrac{35}{32}\bigl(w-w_{\mathrm{TD}}\bigr)\\ \mathbf c=(\mathbf c-\mathbf Aw)\big|_{w=0}=-\tfrac98\\ \mathbf A=-\tfrac{d}{dw}(\mathbf c-\mathbf Aw)=\tfrac{35}{32}\end{gathered}$$</div>
@@ -527,10 +529,10 @@
 <h2>Ý tưởng chứng minh: $\mathbf A$ xác định dương</h2>
 <div>$$\mathbf A=\Phi^\top B\,\Phi,\qquad B=D\,(I-\tB\gamma P_\pi),\qquad D=\operatorname{diag}(\mu)$$</div>
 <ol>
-<li class="fragment" data-fragment-index="1">Trên $\mu(s)&gt;0$, chéo của $B$ dương, ngoài chéo không dương.</li>
+<li class="fragment" data-fragment-index="1">Trên $\mu(s)&gt;0$, chéo của $B$ dương, ngoài chéo không dương; xe đua: $B=\bigl(\begin{smallmatrix}15/32&amp;-3/32\\-1/32&amp;7/32\end{smallmatrix}\bigr)$.</li>
 <li class="fragment" data-fragment-index="2">Tổng hàng ít nhất $(1-\tB\gamma)\mu(s)&gt;0$.</li>
 <li class="fragment" data-fragment-index="3">Tổng cột không âm, vì $\mu$ sinh từ chính $P_\pi$:</li>
-<li class="fragment" data-fragment-index="4">Cộng lại, $B+B^\top$ chéo trội nên xác định dương; đặc trưng độc lập:</li>
+<li class="fragment" data-fragment-index="4">$B+B^\top$ chéo trội nên xác định dương; đặc trưng độc lập:</li>
 </ol>
 <div class="fragment" data-fragment-index="3">$$\eta^\top-\eta^\top P_\pi=h^\top,\qquad \mathbf 1^\top B=(1-\tB\gamma)\,\mu^\top+\tB\gamma\,h^\top\big/{\textstyle\sum_s\eta(s)}\ \ge0$$</div>
 <div class="fragment" data-fragment-index="4">$$w^\top\mathbf Aw=\tfrac12(\Phi w)^\top\bigl(B+B^\top\bigr)(\Phi w)&gt;0\quad(w\ne0)$$</div>
@@ -602,7 +604,7 @@
 <div class="grid2 fig-left">
 <div><img src="img/lec-07/v-vs-q-deck.svg" width="640" alt="Hai cách chọn hành động ở Mát. Nhánh trên: một ô v̂; hai mũi tên chậm (nét liền) và nhanh (nét đứt) tới trạng thái kế, xác suất bị che bằng dấu hỏi, ghi cần mô hình. Nhánh dưới: hai ô q̂ chậm và q̂ nhanh nối bằng dấu so sánh, ghi so trực tiếp."/></div>
 <div class="box"><p><strong>Định nghĩa.</strong></p>
-<p><strong>Đầu vào:</strong> lượt tương tác, đặc trưng cặp.</p>
+<p><strong>Đầu vào:</strong> lượt tương tác, đặc trưng cho mỗi cặp trạng thái–hành động.</p>
 <p><strong>Đầu ra:</strong> $w$ để chính sách tham lam theo $\tD{\hat q(s,a,w)}$ có giá trị cao.</p></div>
 </div>
 <aside class="notes"><p>Đây là Định nghĩa 07.2. Bài 06 chọn hành động theo bảng $Q$, vì chọn theo bảng $V$ cần xác suất chuyển để tính giá trị của từng hành động. Lý do đó còn nguyên với hàm có tham số: nhánh trên của hình phải biết xác suất của các mũi tên, nhánh dưới chỉ cần so hai ô. Bài toán điều khiển giữ giả thiết của bài toán dự đoán, trừ chính sách: tác tử tự đặt chính sách và có thể đổi nó giữa các bước. Đặc trưng giờ là của cặp trạng thái và hành động, bằng 0 khi trạng thái kết thúc.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Định nghĩa 07.2.</p></aside>
@@ -615,11 +617,11 @@
 <div><img src="img/lec-07/pair-features-example-deck.svg" width="720" alt="Đặc trưng cặp với w = (1; −1). Hai cột theo hành động: chậm, e_ch = (1; 0), w_ch = 1; nhanh, e_nh = (0; 1), w_nh = −1. Hàng Mát, x = 1: x(Mát, chậm) = (1; 0), q̂ = 1; x(Mát, nhanh) = (0; 1), q̂ = −1. Hàng Nóng, x = 2: x(Nóng, chậm) = (2; 0), q̂ = 2; x(Nóng, nhanh) = (0; 2), q̂ = −2. Thành phần khác 0 viền đậm, thành phần 0 nền nhạt; đường dọc mỗi cột ghi chung tham số. Cạnh ô Nóng, nhanh, ô gạch (1; 2) có thành phần 1 khoanh đỏ."/></div>
 <div>
 <div>$$\begin{aligned}\tD{\hat q(s,a,w)}&=w^\top x(s,a)\\ \nabla_w\tD{\hat q(s,a,w)}&=x(s,a)\end{aligned}$$</div>
-<p>Ô gạch đỏ không hợp lệ: khối chậm khác 0.</p>
+<p>Ô gạch đỏ không là $x(\mathrm N,\mathrm{nh})$.</p>
 <p>Bảng $\tD Q$ là trường hợp riêng với chỉ thị cặp.</p>
 </div>
 </div>
-<aside class="notes"><p>Đây là Định nghĩa 07.21 và Ví dụ 07.13. Đặc trưng cặp xếp theo khối hành động: khối của hành động được chọn bằng đặc trưng trạng thái, khối kia bằng 0. Trên xe đua có hai hành động, nên $w$ có hai thành phần, $w_{\mathrm{ch}}$ cho chậm và $w_{\mathrm{nh}}$ cho nhanh. Ở Mát giá trị của mỗi hành động bằng tham số của nó, ở Nóng gấp đôi; mỗi cột dùng chung một tham số. Nếu dùng thẳng $x(s)$ cho mọi hành động, hai hành động luôn cùng giá trị và không so được. Với đặc trưng chỉ thị của cặp, mỗi cặp có một tham số riêng (Hệ quả 07.22).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Định nghĩa 07.21, Ví dụ 07.13, Hệ quả 07.22.</p></aside>
+<aside class="notes"><p>Đây là Định nghĩa 07.21 và Ví dụ 07.13. Đặc trưng cặp xếp theo khối hành động: khối của hành động được chọn bằng đặc trưng trạng thái, khối kia bằng 0. Trên xe đua có hai hành động, nên $w$ có hai thành phần, $w_{\mathrm{ch}}$ cho chậm và $w_{\mathrm{nh}}$ cho nhanh. Ở Mát giá trị của mỗi hành động bằng tham số của nó, ở Nóng gấp đôi; mỗi cột dùng chung một tham số. Ô gạch đỏ $(1;2)$ không là đặc trưng của Nóng, nhanh, vì khối chậm của nó khác 0. Nếu dùng thẳng $x(s)$ cho mọi hành động, hai hành động luôn cùng giá trị và không so được. Với đặc trưng chỉ thị của cặp, mỗi cặp có một tham số riêng (Hệ quả 07.22).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Định nghĩa 07.21, Ví dụ 07.13, Hệ quả 07.22.</p></aside>
 </section>
 
 <section data-slide-id="L07-4-03" data-buoc="ung-dung" data-bai-toan="2" class="compact">
@@ -632,7 +634,7 @@
 </tbody>
 </table>
 <div class="r-stack"><img src="img/lec-07/flappy-bars-deck.svg" width="640" alt="Flappy Bird: ba thanh ngang cùng gốc 0 trên trục số ống trung bình. Sarsa 38,04; luật tay 34,30; Q-learning 28,86. Chú thích: 100 lượt kiểm tra, một lần huấn luyện."/></div>
-<p>Flappy Bird, chim bay qua ống: Sarsa vượt luật viết tay.</p>
+<p>Sarsa vượt luật viết tay, trong giới hạn của đặc trưng.</p>
 <aside class="notes"><p>İpek và cộng sự (2008) dùng Sarsa chọn lệnh cho bộ điều khiển bộ nhớ truy cập ngẫu nhiên động (DRAM), với giá trị hành động tuyến tính trên mã hóa ô xếp gồm 32 lưới. Notebook Flappy Bird của bài, Tình huống 07.2, có mười hai biến liên tục, hai hành động, mã hóa bốn khối 771 chiều và 4 000 lượt. Trên 100 lượt kiểm tra của một lần huấn luyện, Sarsa qua trung bình 38,04 ống, luật viết tay 34,30, Q-learning 28,86, chính sách ngẫu nhiên 0,03. Muốn so hai thuật toán phải chạy nhiều hạt giống.</p><p class="note-source"><strong>Nguồn:</strong> İpek và cộng sự (2008), theo Sutton và Barto (2018), §16.4, tr. 434; ghi chú bài giảng Bài 07, Tình huống 07.2.</p></aside>
 </section>
 
@@ -641,7 +643,7 @@
 <div>$$\tD{\hat q(s,\mathrm{nh},w)}-\tD{\hat q(s,\mathrm{ch},w)}=x(s)\,\bigl(w_{\mathrm{nh}}-w_{\mathrm{ch}}\bigr)$$</div>
 <div class="r-stack"><img src="img/lec-07/greedy-classes-deck.svg" width="720" alt="Bảng chính sách tham lam mà đặc trưng cặp cho phép, hai cột Mát và Nóng. Hàng π_ch, w_ch lớn hơn w_nh: chậm, chậm. Hàng π_nh, w_nh lớn hơn w_ch: nhanh, nhanh. Hàng π_deu, bằng nhau: chọn đều, chọn đều. Hàng đối chiếu π1 tối ưu: nhanh, chậm, hai ô tô vì thứ tự đảo. Dưới hình, với w = (1; −1): hiệu bằng −2 ở Mát và −4 ở Nóng, cùng dấu."/></div>
 <p>Mức nóng dương, nên hai hành động giữ cùng thứ tự ở Mát và Nóng.</p>
-<p>Chính sách tối ưu $\pi_1$ nằm ngoài lớp; tham lam của Sarsa là một trong ba hàng.</p>
+<p>Tham lam của Sarsa luôn là một trong ba hàng trên; $\pi_1$ tối ưu nằm ngoài.</p>
 <aside class="notes"><p>Hiệu giá trị của hai hành động bằng mức nóng nhân hiệu hai tham số. Mức nóng dương ở cả Mát và Nóng, nên hiệu cùng dấu ở hai trạng thái: với $w$ của trang trước, hiệu là âm 2 ở Mát và âm 4 ở Nóng. Tham lam lái chậm ở cả hai, lái nhanh ở cả hai, hay đồng hạng thì chọn đều. Chính sách $\pi_1$ là chính sách tối ưu, giá trị 7 phần 2 và 5 phần 2; nó cần thứ tự hai hành động đảo giữa hai trạng thái, mà mức nóng không cho. Giới hạn thuộc về đặc trưng, không phụ thuộc thuật toán; $\pi_{\mathrm{ch}}$ có giá trị 2 ở cả hai trạng thái.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.13.</p></aside>
 </section>
 
@@ -685,7 +687,7 @@
 <span class="line-changed">2	trả r + γ·q̂(s′, a′, w)</span>
 </code></pre>
 <p><strong>Nhắc lại:</strong> CHỌN‑ε‑THAM‑LAM chọn đều với xác suất ε, còn lại chọn đều trong các hành động có $\tD{\hat q}$ lớn nhất.</p>
-<p>Dòng tô khác Sarsa dạng bảng; mỗi chuyển tốn $O(dm)$.</p>
+<p>Dòng tô khác Sarsa dạng bảng; với $m$ hành động, mỗi chuyển tốn $O(dm)$.</p>
 </div>
 </div>
 <aside class="notes"><p>Đây là Thuật toán 07.23. Thân chính giữ thứ tự của Sarsa dạng bảng: hành động kế tiếp được chọn ở dòng 2.3, trước khi cập nhật, và được thực hiện đúng ở bước sau, kể cả khi cập nhật vừa đổi thứ tự hai hành động. Hai chỗ đổi được tô: mục tiêu đọc giá trị có tham số thay cho bảng, và CẬP-NHẬT-GRADIENT, thủ tục đã gặp ở Monte Carlo gradient, ghi vào vector $w$ thay cho một ô. CHỌN-ε-THAM-LAM là thủ tục của Bài 06, đọc hàng $\hat q(s,\cdot,w)$ và chia đều khi đồng hạng. Với đặc trưng chỉ thị của cặp, thuật toán là Sarsa dạng bảng. Khi trạng thái kế kết thúc, không có hành động kế, và mục tiêu chỉ là phần thưởng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Thuật toán 07.23.</p></aside>
@@ -695,7 +697,7 @@
 <h2>Chạy tay Sarsa bán gradient trên hai lượt</h2>
 <p>Hai lượt của các mạch trước, $w=(0;0)$, $\alpha=\tfrac14$, $\varepsilon=\tfrac12$.</p>
 <table class="trace calc">
-<thead><tr><th>Lượt</th><th>$t$</th><th>$(S_t,A_t,\tA{R_{t+1}},S_{t+1},A_{t+1})$</th><th>cách chọn</th><th>$\tC{Y_t}$</th><th>$\delta_t=\tC{Y_t}-\tD{\hat q}$</th><th>$w$ mới</th></tr></thead>
+<thead><tr><th>Lượt</th><th>$t$</th><th>$(S_t,A_t,\tA{R_{t+1}},S_{t+1},A_{t+1})$</th><th>chọn $A_{t+1}$</th><th>$\tC{Y_t}$</th><th>$\delta_t=\tC{Y_t}-\tD{\hat q}$</th><th>$w$ mới</th></tr></thead>
 <tbody>
 <tr class="trace-step fragment" data-fragment-index="1"><td>$1$</td><td>$0$</td><td>$(\mathrm M,\mathrm{nh},\tA2,\mathrm N,\mathrm{ch})$</td><td>hòa</td><td>$\tA2+\tB{\tfrac12}\cdot\tD0$</td><td>$2-\tD0=2$</td><td class="trace-cell-changed">$(0;\boldsymbol{\tfrac12})$</td></tr>
 <tr class="trace-step fragment" data-fragment-index="2"><td>$1$</td><td>$1$</td><td>$(\mathrm N,\mathrm{ch},\tA1,\mathrm M,\mathrm{nh})$</td><td>tham lam</td><td>$\tA1+\tB{\tfrac12}\cdot\tD{\tfrac12}$</td><td>$\tfrac54-\tD0=\tfrac54$</td><td class="trace-cell-changed">$(\boldsymbol{\tfrac58};\tfrac12)$</td></tr>
@@ -715,7 +717,7 @@
 <p>Hành động kế đã chọn được giữ, dù cập nhật đổi tham lam.</p>
 <div class="r-stack"><img src="img/lec-07/sarsa-greedy-timeline-deck.svg" width="800" alt="Ba bước trên trục thời gian, mỗi bước có cặp ô q̂(Mát, ·) chậm, nhanh. t = 1, chọn nhanh khi w = (0; 1/2): chậm 0, nhanh 1/2, nhanh lớn hơn. t = 1, cập nhật: chậm thành 5/8, nhanh giữ 1/2, chậm lớn hơn. t = 2, vẫn lái nhanh, hành động đã chọn trước cập nhật."/></div>
 <ul>
-<li>Mục tiêu bootstrap chệch, ít phương sai.</li>
+<li>Chọn ε-tham lam tốn $m$ tích vô hướng độ dài $d$.</li>
 <li>Phần sai số được sửa $\alpha\,x(s)^2$ bằng 1 ở Nóng: $w_{\mathrm{nh}}$ về $-5$ cuối lượt.</li>
 </ul>
 <aside class="notes"><p>Đây là Nhận xét 07.24; $m$ là số hành động. Chọn hành động cần giá trị của cả $m$ hành động ở trạng thái kế, mỗi giá trị một tích vô hướng độ dài $d$. Hành động kế được chọn trước cập nhật và giữ nguyên, như dòng 2.3; ở $w=0$ hai giá trị bằng nhau nên chọn đều. Với bước một phần tư, cập nhật ở Mát dời giá trị một phần tư sai số, ở Nóng dời cả sai số, nên $w_{\mathrm{nh}}$ về âm 5 ở cuối mỗi lượt. Chuẩn của đặc trưng cặp bằng chuẩn của đặc trưng trạng thái, nên quy tắc chọn bước học của mạch 2 dùng lại được.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Nhận xét 07.24.</p></aside>
@@ -723,24 +725,24 @@
 
 <section data-slide-id="L07-4-09" data-buoc="danh-gia" data-bai-toan="2" data-thuat-toan="sarsa-ban-gradient" class="compact">
 <h2>Hội tụ: điểm dừng của Sarsa bán gradient</h2>
-<p>Hành vi cố định thì hội tụ; tham lam đổi theo $w$ có thể dao động.</p>
-<div>$$\pi_{\mathrm{ch}}:\ (\mathbf Aw)_1=\tfrac34\,w_{\mathrm{ch}}\underbrace{-\tfrac18\,w_{\mathrm{nh}}}_{(1)}=\tfrac78=\mathbf c_1,\quad w\approx(1{,}019;-0{,}885)$$</div>
+<p>Hành vi cố định: Sarsa là TD(0) trên chuỗi cặp, nên hội tụ.</p>
+<div>$$\pi_{\mathrm{ch}}:\ \mathbf Aw=\mathbf c,\quad\begin{pmatrix}\tfrac34&{-\tfrac18}^{\,(1)}\\ -\tfrac{15}{128}&\tfrac{43}{128}\end{pmatrix}\begin{pmatrix}w_{\mathrm{ch}}\\ w_{\mathrm{nh}}\end{pmatrix}=\begin{pmatrix}\tfrac78\\ -\tfrac5{12}\end{pmatrix}$$</div>
 <p class="formula-legend"><span class="legend-item">(1) thăm dò chọn nhanh, xác suất $\tfrac14$</span></p>
 <div class="r-stack"><img src="img/lec-07/sarsa-consistency-deck.svg" width="900" alt="Hai hàng, mỗi hàng bốn khối nối mũi tên; trên cùng ghi A11 = 5/8·5/8 + 1/8·23/8 = 3/4 và c1 = 7/8. Hàng 1: giả sử π_ch; ε = 1/2, chậm 3/4; điểm dừng (1,019; −0,885); so hai hệ số; mũi tên vòng liền về khối đầu ghi nhất quán. Hàng 2: giả sử π_deu; chọn đều, mỗi bên 1/2; điểm dừng (67/245; −571/245); so hai hệ số; mũi tên vòng đứt ghi không nhất quán."/></div>
-<p>Nhất quán khi tham lam ở đó trùng giả sử.</p>
-<aside class="notes"><p>Với $\varepsilon$ cố định, khi $w$ thôi đổi thì hành vi là chính sách ε-tham lam theo một chính sách tham lam, và $w$ phải là điểm cố định TD trên cặp với phân bố ghé cặp của hành vi đó. Giả sử tham lam là luôn chậm: hành vi chọn chậm với xác suất ba phần tư; hàng chậm có $\mathbf A_{11}=\tfrac58\cdot\tfrac58+\tfrac18\cdot\tfrac{23}8$, $\mathbf c_1=\tfrac78$, số hạng âm một phần tám đến từ cặp kế nhanh do thăm dò; giải hệ được 743 phần 729 và âm 215 phần 243; tham lam lại là luôn chậm, nên điểm này nhất quán. Hành vi chọn đều cho điểm cố định mà tham lam là luôn chậm, khác chọn đều. </p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.16, Nhận xét 07.25; Sutton và Barto (2018), tr. 244, 254, 256.</p></aside>
+<p>Sarsa chỉ dừng ở điểm cố định TD có tham lam trùng giả sử.</p>
+<aside class="notes"><p>Khi hành vi cố định, Sarsa là TD(0) bán gradient trên chuỗi các cặp, với phân bố ghé cặp của chính hành vi đó, nên tới điểm cố định TD và có độ chệch, phương sai như TD(0). Giả sử tham lam là luôn chậm: hành vi chọn chậm với xác suất ba phần tư; hàng chậm có $\mathbf A_{11}=\tfrac58\cdot\tfrac58+\tfrac18\cdot\tfrac{23}8$, $\mathbf c_1=\tfrac78$, số hạng âm một phần tám đến từ cặp kế nhanh do thăm dò. Giải hệ được 743 phần 729 và âm 215 phần 243; tham lam lại là luôn chậm, nên điểm này nhất quán. Hành vi chọn đều cho điểm mà tham lam là luôn chậm, nên không nhất quán. Khi hành vi đổi theo $w$, tham số có thể dao động (Gordon, 1996).</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.16, Nhận xét 07.25; Sutton và Barto (2018), tr. 244, 254, 256.</p></aside>
 </section>
 
 <section data-slide-id="L07-4-10" data-buoc="cau-hoi" data-bai-toan="2" data-thuat-toan="sarsa-ban-gradient" class="compact">
-<h2>Câu hỏi: điểm cố định khi giả sử lái nhanh</h2>
-<div class="box"><p><strong>Câu hỏi:</strong> Giả sử $\pi_{\mathrm{nh}}$, $\varepsilon=\tfrac12$: điểm cố định $(-0{,}323;-3{,}082)$ có nhất quán không?</p></div>
+<h2>Câu hỏi: điểm cố định TD khi giả sử $\pi_{\mathrm{nh}}$</h2>
+<div class="box"><p><strong>Câu hỏi:</strong> Với $\varepsilon=\tfrac12$, điểm $w\approx(-0{,}323;-3{,}082)$ có nhất quán không?</p></div>
 <ol type="A">
 <li>Có.</li>
 <li>Không.</li>
 <li>Tùy $\alpha$.</li>
 </ol>
-<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> b, vì hệ số chậm lớn hơn.</p>
-<p class="fragment" data-fragment-index="1">Giá trị ở đây thuộc chính sách ε-tham lam, không thuộc tham lam.</p>
+<p class="fragment" data-fragment-index="1"><strong>Lời giải:</strong> b, vì $w_{\mathrm{ch}}>w_{\mathrm{nh}}$.</p>
+<p class="fragment" data-fragment-index="1">Do số hạng (1), $\tD{\hat q}$ học được thuộc chính sách ε-tham lam, không thuộc tham lam.</p>
 <aside class="notes"><p>Một phút chọn. Điểm cố định khi giả sử luôn nhanh có $w_{\mathrm{ch}}$ khoảng âm 0,323, lớn hơn $w_{\mathrm{nh}}$ khoảng âm 3,082, nên tham lam theo nó là lái chậm, trái giả thiết. Phương án A coi mọi điểm cố định TD trên cặp là điểm dừng, quên điều kiện nhất quán. Phương án C coi bước học quyết định điểm dừng; bước học hằng chỉ đổi độ dao động, không đổi nghiệm của hệ. Nếu Sarsa đứng ở đó, chính sách ε-tham lam đổi sang quanh luôn chậm, dữ liệu đổi, và điểm cố định đổi theo.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.16, Nhận xét 07.25.</p></aside>
 </section>
 
@@ -768,14 +770,13 @@
 
 <section data-slide-id="L07-5-01" data-buoc="y-tuong" data-bai-toan="2" data-thuat-toan="q-learning-ban-gradient" class="compact">
 <h2>Ý tưởng: mục tiêu cực đại trên giá trị có tham số</h2>
-<p>Sarsa, $\varepsilon=\tfrac12$, dừng ở $\tD{\hat q(\mathrm M,\mathrm{ch})}=\tfrac{743}{729}$: giá trị thăm dò; khai thác lại dùng tham lam.</p>
+<p>Sarsa, $\varepsilon=\tfrac12$: $\tD{\hat q(\mathrm M,\mathrm{ch})}=\tfrac{743}{729}$ ($1{,}019$), giá trị thăm dò; khai thác thì chạy tham lam.</p>
 <div>$$\tC{Y_t}=\tA{R_{t+1}}+\tB\gamma\,\max_a\tD{\hat q(S_{t+1},a,w)},\qquad w\leftarrow w+\alpha\,\delta_t\,x(S_t,A_t)$$</div>
-<p class="formula-legend"><span class="legend-item">$\max_a\tD{\hat q}$: giá trị kế theo tham lam</span></p>
 <div class="grid2 fig-left">
 <img src="img/lec-07/max-vs-sarsa-deck.svg" width="640" alt="Lượt 1, t = 2, trước cập nhật w = (5/8; 1/2). Nút Mát, nhanh, mũi tên thưởng 2 sang nút Nóng. Từ Nóng hai nhánh: nhánh liền ghi Q-learning: tốt nhất, chậm 2·5/8 = 5/4, nối tới mục tiêu 21/8; nhánh đứt ghi Sarsa: kế thăm dò, nhanh 2·1/2 = 1, nối tới mục tiêu 5/2; giữa hai mục tiêu dấu khác. Mũi tên quay về Mát, nhanh ghi cập nhật cặp này."/>
 <div>
 <div>$$\begin{aligned}\tC{Y_2}&=\tA2+\tB{\tfrac12}\max\bigl(\tfrac54;1\bigr)=\tfrac{21}8\\ \delta_2&=\tfrac{21}8-\underbrace{\tfrac12}_{\tD{\hat q(\mathrm M,\mathrm{nh})}}=\tfrac{17}8\\ w_{\mathrm{nh}}&\leftarrow\tfrac12+\tfrac14\cdot\tfrac{17}8=\tfrac{33}{32}\end{aligned}$$</div>
-<p><strong>Trực quan.</strong> Mục tiêu dùng hành động tốt nhất ở trạng thái kế.</p>
+<p><strong>Trực quan.</strong> Mục tiêu dùng hành động tốt nhất ở trạng thái kế, không dùng hành động đã chọn.</p>
 </div>
 </div>
 <aside class="notes"><p>Đây là mục tiêu Q-learning của Bài 06 với giá trị có tham số: phần thưởng cộng gamma nhân giá trị lớn nhất ở trạng thái kế, không cần hành động kế tiếp mà hành vi sẽ chọn. Ở $t=2$ của lượt 1, tham số là năm phần tám và một phần hai, nên ở Nóng giá trị lái chậm là 5 phần 4, lái nhanh là 1. Sarsa lấy giá trị của hành động đã chọn ở Nóng, lái nhanh, được mục tiêu 5 phần 2; mục tiêu cực đại lấy lái chậm, được 21 phần 8. Cặp được sửa vẫn là Mát, nhanh, nên chỉ $w_{\mathrm{nh}}$ đổi. Giá trị 743 phần 729 là điểm dừng nhất quán của Sarsa ở mạch 4.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Định nghĩa 07.26, cập nhật tính tay ở §5.1; Ví dụ 07.16.</p></aside>
@@ -828,19 +829,19 @@
 </table>
 <p>Phát lại hai lượt, $\alpha=\tfrac14$; chạy thật thì hành động kế chọn theo $w$ vừa sửa.</p>
 <p class="caption">Ô nền vàng: khác cột Sarsa.</p>
-<p class="fragment" data-fragment-index="8">Tham số khác nhau, nhưng cả hai cùng chọn chậm ở hai trạng thái.</p>
+<p class="fragment" data-fragment-index="8">Tham số khác, nhưng cả hai cùng chọn chậm ở hai trạng thái.</p>
 <aside class="notes"><p>Mỗi hàng chạy các dòng 2.2 đến 2.4 một lần; ô nền vàng là ô khác cột Sarsa. Hai cột tách nhau ở hàng ba, cập nhật vừa tính ở trang trước. Ở hàng bốn, sai số là âm 10 trừ $\hat q(\mathrm N,\mathrm{nh})=2\cdot\tfrac{33}{32}$, bằng âm 193 phần 16. Cuối lượt 1, cả hai về âm 5: mục tiêu âm 10, đặc trưng ở Nóng bằng 2, bước học một phần tư, nên $w_{\mathrm{nh}}+\tfrac14(-10-2w_{\mathrm{nh}})\cdot2=-5$ với mọi giá trị trước. Ở lượt 2, từ cùng năm phần tám, mục tiêu cực đại tại Mát dùng giá trị lái chậm năm phần tám, nên $w_{\mathrm{ch}}$ tăng lên 51 phần 64; Sarsa dùng giá trị âm 5 của lái nhanh, hành động thăm dò, nên $w_{\mathrm{ch}}$ giảm còn 3 phần 32.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.17, Ví dụ 07.15.</p></aside>
 </section>
 
 <section data-slide-id="L07-5-04" data-buoc="danh-gia" data-bai-toan="2" data-thuat-toan="q-learning-ban-gradient" class="compact">
 <h2>Hội tụ: điểm dừng khi học khác chính sách</h2>
-<p>Hành vi $b$, $\varepsilon=\tfrac12$; mục tiêu dùng chậm, nên hàng chậm chỉ chứa $w_{\mathrm{ch}}$.</p>
-<div>$$\begin{aligned}\mu_b\cdot\tfrac34&=\bigl(\tfrac56;\tfrac16\bigr)\cdot\tfrac34=\bigl(\tfrac58;\tfrac18\bigr),\qquad \mathbf c_1=\tfrac58\cdot1\cdot1+\tfrac18\cdot1\cdot2=\tfrac78\\ \mathbf A_{11}&=\underbrace{\tfrac58\cdot\tfrac12}_{(\mathrm M,\mathrm{ch})}+\underbrace{\tfrac18\cdot\tfrac52}_{(\mathrm N,\mathrm{ch})}=\tfrac58\ \Rightarrow\ w_{\mathrm{ch}}=\tfrac{7/8}{5/8}=\tfrac75>\tfrac{743}{729}\end{aligned}$$</div>
+<p>Hành vi $b$ chọn chậm với xác suất $\tfrac34$; mục tiêu dùng chậm nên hàng chậm chỉ chứa $w_{\mathrm{ch}}$.</p>
+<div>$$\begin{aligned}\mu_b\cdot\tfrac34&=\bigl(\tfrac56;\tfrac16\bigr)\cdot\tfrac34=\bigl(\tfrac58;\tfrac18\bigr),\qquad \mathbf c_1=\tfrac58\cdot1\cdot1+\tfrac18\cdot1\cdot2=\tfrac78\\ \mathbf A_{11}&=\tfrac58\cdot\underbrace{1\cdot(1-\tB{\tfrac12}\cdot1)}_{(\mathrm M,\mathrm{ch})}+\tfrac18\cdot\underbrace{2\cdot(2-\tB{\tfrac12}\cdot\tfrac32)}_{(\mathrm N,\mathrm{ch})}=\tfrac58\ \Rightarrow\ w_{\mathrm{ch}}=\tfrac75\end{aligned}$$</div>
 <div class="grid2 fig-left">
 <img src="img/lec-07/sarsa-consistency-deck-q.svg" width="900" alt="Vòng bốn khối như trang điểm dừng của Sarsa, khối thứ ba đổi thành kế: tham lam và được tô. Hàng 1: đích π_ch, hành vi ε = 1/2, kế: tham lam, điểm dừng (7/5; −19/36), so hai hệ số, nhất quán. Hàng 2: đích π_ch, hành vi chọn đều, kế: tham lam, điểm dừng (5/4; −179/112), so hai hệ số, nhất quán; phía trên hàng 2 ghi Sarsa: không nhất quán, tức Sarsa với cùng hành vi chọn đều."/>
 <div>
-<p>Mục tiêu nhắm tham lam: $w_{\mathrm{ch}}$ lớn hơn của Sarsa.</p>
-<p><strong>Bảo đảm:</strong> không có bảo đảm hội tụ chung.</p>
+<p>Giá trị thật: $1+\tB{\tfrac12}+\tfrac14+\dots=2$; Q-learning gần hơn Sarsa.</p>
+<p><strong>Bảo đảm:</strong> không có.</p>
 </div>
 </div>
 <aside class="notes"><p>Tần suất ghé trạng thái dưới hành vi là 5 phần 6 và 1 phần 6; nhân xác suất chậm ba phần tư được 5 phần 8 và 1 phần 8. Hàng dưới: hành vi chọn đều; đó cũng là chính sách ε-tham lam với ε bằng một phần hai khi $w_{\mathrm{ch}}=w_{\mathrm{nh}}$. Q-learning dưới hành vi này vẫn nhất quán. Sarsa ở trường hợp đồng hạng ấy không nhất quán: điểm cố định 67 phần 245 và âm 571 phần 245 có hai hệ số khác nhau. Hàng trên: nghiệm 7 phần 5 và âm 19 phần 36, tham lam vẫn là luôn chậm, nên nhất quán. Có điểm nhất quán chưa chứng minh dãy tham số tới đó.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.18, 07.16; Định lý 06.24 cho dạng bảng; Melo, Meyn và Ribeiro (2008), theo Szepesvári (2010), §4.3.2.</p></aside>
@@ -848,17 +849,20 @@
 
 <section data-slide-id="L07-5-05" data-buoc="danh-gia" data-bai-toan="2" class="compact">
 <h2>Phân kỳ khi dự đoán bằng TD(0) khác chính sách</h2>
-<p>Tách nguyên nhân: bỏ cực đại, giữ đích cố định, xét mảnh hai trạng thái.</p>
+<p>Tách nguyên nhân: bỏ cực đại, giữ đích cố định, xét hai trạng thái trong MDP lớn.</p>
 <div class="grid2 fig-left">
 <figure class="trace-stack" style="width:760px;margin:0">
 <img src="img/lec-07/two-state-offpolicy-deck-base.svg" width="760" alt="Hai nút: s_1 với x = 1, v̂ = w; s_2 với x = 2, v̂ = 2w; mũi tên từ s_1 sang s_2 ghi thưởng 0."/>
-<img class="fragment" data-fragment-index="1" src="img/lec-07/two-state-offpolicy-deck-l1.svg" width="760" alt="Lớp 1: mũi tên cập nhật về s_1 ghi mục tiêu γ·2w; chuyển ra khỏi s_2 nét đứt, gạch chéo, ghi không cập nhật và hành vi đi, đích không chọn."/>
+<img class="fragment" data-fragment-index="1" src="img/lec-07/two-state-offpolicy-deck-l1.svg" width="760" alt="Lớp 1: mũi tên cập nhật về s_1 ghi mục tiêu γ·2w. Chuyển ra khỏi s_2 nét đứt đi vào trạng thái kết thúc ∅, gạch chéo, ghi không cập nhật và hành vi đi, đích bỏ: chính sách đích không cho chuyển này vào dữ liệu cập nhật."/>
 <img class="fragment" data-fragment-index="2" src="img/lec-07/two-state-offpolicy-deck-l2.svg" width="760" alt="Lớp 2: dưới hai nút, giá trị (1; 2) thành (9/8; 9/4) sau một cập nhật."/>
 </figure>
+<div>
 <div>$$\begin{aligned}&w_0=1,\ \alpha=\tfrac14,\ \tB\gamma=\tfrac34:\\ &\delta=\tB\gamma\cdot2w-w=\tfrac12w\\ &w\leftarrow w+\tfrac14\cdot\tfrac12w=\tfrac98\,w\end{aligned}$$</div>
+<p>Với $\tB\gamma=\tfrac12$ như xe đua, hệ số bằng 1.</p>
+</div>
 </div>
 <div class="box">
-<p><strong>Mệnh đề.</strong> $w_0\ne0$, bước học hằng $\alpha$, chỉ cập nhật chuyển $s_1\to s_2$; sau $n$ lần:</p>
+<p><strong>Mệnh đề.</strong> $w_0\ne0$, bước học hằng $\alpha$, chỉ cập nhật $s_1\to s_2$; sau $n$ lần:</p>
 <div>$$w_n=\bigl(1+\alpha(2\tB\gamma-1)\bigr)^n\,w_0,\qquad \tB\gamma>\tfrac12\ \Rightarrow\ \lvert w_n\rvert\to\infty$$</div>
 </div>
 <aside class="notes"><p>Để tách nguyên nhân thiếu bảo đảm, bỏ phần cực đại. Mảnh hai trạng thái là một bài toán dự đoán nhỏ của Sutton và Barto. Ở $s_1$ chỉ có một hành động; ở $s_2$, hành vi đi những hành động mà chính sách đích không chọn. Chuyển từ $s_1$ sang $s_2$ có thưởng 0 và là chuyển duy nhất được cập nhật. Sai số TD là gamma nhân $2w$ trừ $w$; mỗi cập nhật nhân $w$ với một cộng alpha nhân $2\gamma-1$. Khi gamma lớn hơn một phần hai, hệ số lớn hơn 1 với mọi bước học dương, và $\lvert w\rvert$ tăng không chặn. Với alpha một phần tư, gamma ba phần tư, hệ số là 9 phần 8; từ $w=1$, hai giá trị thành 9 phần 8 và 9 phần 4, cùng tăng vì dùng chung tham số.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Mệnh đề 07.28, Ví dụ 07.19; Sutton và Barto (2018), §11.2, tr. 260–261.</p></aside>
@@ -871,8 +875,8 @@
 <div>
 <ul>
 <li class="fragment" data-fragment-index="1">Mục tiêu bằng $2\tB\gamma>1$ lần dự đoán: cập nhật đẩy $w$ ra.</li>
-<li class="fragment" data-fragment-index="2">Khác chính sách bỏ (2): sai số ở $s_2$ còn nguyên.</li>
-<li class="fragment" data-fragment-index="3">Theo chính sách, mỗi chuyển một lần: (2) thắng (1).</li>
+<li class="fragment" data-fragment-index="2">Đích không chọn hành động rời $s_2$: dữ liệu khác chính sách bỏ (2).</li>
+<li class="fragment" data-fragment-index="3">Theo chính sách: (2) thắng (1), $\mathbf A>0$ như định lý TD.</li>
 </ul>
 </div>
 </div>
@@ -885,8 +889,8 @@
 <div class="grid2 fig-left">
 <img src="img/lec-07/deadly-triad.svg" width="680" alt="Ba vòng tròn giao nhau: xấp xỉ hàm, chung tham số w; bootstrap, dùng ước lượng kế; khác chính sách, bỏ chuyển từ s_2. Vùng giao của cả ba được tô, ghi có thể phân kỳ."/>
 <div>
-<div class="box"><p><strong>Định nghĩa.</strong> Bộ ba bất ổn: xấp xỉ hàm, bootstrap và học khác chính sách cùng có mặt trong một thuật toán.</p></div>
-<p><strong>Nhắc lại:</strong> học khác chính sách cập nhật theo phân bố khác với chính sách đích.</p>
+<div class="box"><p><strong>Định nghĩa.</strong> Bộ ba bất ổn: tham số dùng chung, bootstrap, học khác chính sách cùng có mặt trong một thuật toán.</p></div>
+<p>Dùng chung: nhiều trạng thái cùng một thành phần của $w$; bảng tra thì không.</p>
 </div>
 </div>
 <aside class="notes"><p>Mảnh hai trạng thái có ba thứ cùng lúc: một tham số cho hai trạng thái, một mục tiêu dùng ước lượng ở trạng thái kế, và một phân bố cập nhật bỏ chuyển ra khỏi $s_2$ mà chính sách đích có. Sutton và Barto gọi ba thứ đó là bộ ba bất ổn. Bootstrap nghĩa là mục tiêu cập nhật chứa ước lượng hiện tại. Trực quan: khi học theo chính sách, trạng thái kế cũng được cập nhật nên sai số của nó được sửa; khi học khác chính sách, trạng thái kế có thể không bao giờ được cập nhật. Đủ ba yếu tố thì ma trận $\mathbf A$ có thể không xác định dương; đó là điều kiện để có thể phân kỳ, không phải định lý phân kỳ.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Định nghĩa 07.29; Sutton và Barto (2018), §11.3, tr. 264.</p></aside>
@@ -906,7 +910,7 @@
 </tbody>
 </table>
 <p>Đủ ba yếu tố: có thể phân kỳ, không buộc phân kỳ.</p>
-<p>Flappy Bird, thử nghiệm sơ bộ: $\lVert w\rVert$ lớn nhất $1\,895{,}1$ với Q-learning, $15{,}1$ với Sarsa.</p>
+<p>Flappy Bird, thử nghiệm sơ bộ: chuẩn $\lVert w\rVert$ lớn nhất khi học $1\,895{,}1$ với Q-learning, $15{,}1$ với Sarsa.</p>
 <aside class="notes"><p>Hai hàng đầu đủ ba yếu tố: mảnh hai trạng thái phân kỳ theo mệnh đề vừa chứng minh, còn Q-learning trên xe đua có điểm dừng nhất quán. Hai hàng dưới là phi ví dụ, mỗi hàng thiếu đúng một yếu tố và có định lý hội tụ: Q-learning dạng bảng chỉ đổi một ô mỗi cập nhật, với điều kiện độ phủ và Robbins–Monro; TD(0) bán gradient dùng dữ liệu của chính sách đang đánh giá. Mỗi cách bỏ một yếu tố có giá: mất khái quát hóa, chờ hết lượt, hay chỉ học giá trị của chính sách đang dùng. Phản ví dụ Baird ở Bài tập 07.15. Flappy Bird: 48 đặc trưng, ba hạt giống; một chuẩn tham số lớn chưa đủ để kết luận phân kỳ.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Ví dụ 07.20, Nhận xét 07.30, Tình huống 07.2; Định lý 06.24.</p></aside>
 </section>
 
@@ -944,7 +948,7 @@
 <tbody>
 <tr class="trace-step fragment" data-fragment-index="1"><td>(a)</td><td>$1+\tfrac14\bigl(2\tB\gamma-1\bigr)$</td><td>$\tfrac98$ khi $\tB\gamma=\tfrac34$</td></tr>
 <tr class="trace-step fragment" data-fragment-index="2"><td>(b)</td><td>$(\tfrac98)^{19}\approx9{,}37$, $(\tfrac98)^{20}\approx10{,}55$</td><td>cập nhật thứ 20</td></tr>
-<tr class="trace-step fragment" data-fragment-index="3"><td>(c)</td><td>$\mathbf A=\underbrace{-\tfrac14}_{s_1\to s_2}+\underbrace{2}_{s_2\to\varnothing}=\tfrac74$; $1-\tfrac14\cdot\tfrac74=\tfrac9{16}$</td><td>kéo $w$ về 0</td></tr>
+<tr class="trace-step fragment" data-fragment-index="3"><td>(c)</td><td>$\mathbf A=\underbrace{-\tfrac14}_{s_1\to s_2}+\underbrace{2}_{s_2\to\varnothing}=\tfrac74$; $1-\tfrac14\cdot\tfrac74=\tfrac9{16}$</td><td>$\mathbf A>0$: kéo $w$ về 0</td></tr>
 <tr class="trace-step fragment" data-fragment-index="4"><td>(d)</td><td>(b): đủ ba yếu tố</td><td>(c): mất khác chính sách</td></tr>
 </tbody>
 </table>
@@ -966,14 +970,14 @@
 <h2>Tổng kết: bốn thuật toán trên sơ đồ của bài</h2>
 <div class="grid2 fig-left">
 <div>$$w\leftarrow w+\alpha\,\bigl[\,\underbrace{\tC{Y_t}}_{(1)}-w^\top x\,\bigr]\,\underbrace{x}_{(2)}$$</div>
-<p class="formula-legend"><span class="legend-item">(1) mục tiêu</span> · <span class="legend-item">$[\,\cdot\,]$: sai lệch so với mục tiêu</span> · <span class="legend-item">(2) đặc trưng vừa ghé, $x(S_t)$ hay $x(S_t,A_t)$</span></p>
+<p class="formula-legend"><span class="legend-item">(1) mục tiêu</span> · <span class="legend-item">$[\,\cdot\,]$: sai lệch với mục tiêu</span> · <span class="legend-item">(2) đặc trưng vừa ghé, $x(S_t)$ hay $x(S_t,A_t)$</span></p>
 </div>
 <p>Mục tiêu chứa $w$ coi là hằng: bán gradient; lợi tức Monte Carlo: gradient thật.</p>
 <figure class="trace-stack" style="width:900px;margin:0 auto">
-<img src="img/lec-07/anchor-two-rows-summary-base.svg" width="900" alt="Hai hàng cùng dạng tính chất, thuật toán, cải tiến như sơ đồ mở bài. Đầu mỗi hàng một nút bài toán: ô Mát với v̂ cho hàng Dự đoán v_π, ô Mát với q̂ chậm và q̂ nhanh cho hàng Điều khiển. Hàng Dự đoán: Hàm tuyến tính, sai số; Monte Carlo gradient; TD(0) bán gradient. Mũi tên từ TD(0) vòng xuống hàng Điều khiển ghi từ trạng thái sang cặp. Hàng Điều khiển: Đặc trưng cặp; Sarsa bán gradient; Q-learning bán gradient. Dải dưới cùng ghi đặc trưng chọn tay."/>
+<img src="img/lec-07/anchor-two-rows-summary-base.svg" width="900" alt="Hai hàng cùng dạng tính chất, thuật toán, cải tiến như sơ đồ mở bài. Đầu mỗi hàng một nút bài toán: ô Mát với v̂ cho hàng Dự đoán, ô Mát với q̂ chậm và q̂ nhanh cho hàng Điều khiển. Hàng Dự đoán: Hàm tuyến tính, sai số; Monte Carlo gradient; TD(0) bán gradient. Mũi tên từ TD(0) vòng xuống hàng Điều khiển ghi từ trạng thái sang cặp. Hàng Điều khiển: Đặc trưng cặp, tính chất lớp tham lam; Sarsa bán gradient; Q-learning bán gradient. Dải dưới cùng ghi đặc trưng chọn tay."/>
 <img class="fragment" data-fragment-index="1" src="img/lec-07/anchor-two-rows-summary-l1.svg" width="900" alt="Lớp 1: dưới mỗi khối, mục tiêu tô tím: lợi tức, mục tiêu TD, giá trị cặp kế, cực đại cặp kế."/>
 <img class="fragment" data-fragment-index="2" src="img/lec-07/anchor-two-rows-summary-l2.svg" width="900" alt="Lớp 2: dưới mỗi khối thuật toán ba ô cờ của bộ ba, chú giải ở góc trái: tham số dùng chung, bootstrap, khác chính sách; ô tô là có. Monte Carlo gradient một ô tô, TD(0) và Sarsa hai ô, Q-learning ba ô. Dưới ô cờ của Sarsa ghi π cố định: hội tụ; khối Q-learning viền đỏ ghi có thể phân kỳ."/>
-<img class="fragment" data-fragment-index="3" src="img/lec-07/anchor-two-rows-summary-l3.svg" width="900" alt="Lớp 3: trên mỗi cạnh chỉ ghi giới hạn mở khối sau: chờ hết lượt từ Monte Carlo sang TD; chưa chọn hành động từ TD sang Sarsa; giá trị thăm dò từ Sarsa sang Q-learning."/>
+<img class="fragment" data-fragment-index="3" src="img/lec-07/anchor-two-rows-summary-l3.svg" width="900" alt="Lớp 3: trên mỗi cạnh, giới hạn của thuật toán trước: chờ hết lượt từ Monte Carlo sang TD(0); chưa chọn hành động từ TD(0) sang hàng Điều khiển; giá trị ε-tham lam từ Sarsa sang Q-learning."/>
 </figure>
 <aside class="notes"><p>Bốn thuật toán dùng một quy tắc: kéo giá trị có tham số về một mục tiêu, theo hướng đặc trưng của trạng thái hay cặp vừa ghé; hai thuật toán điều khiển thay trạng thái bằng cặp. Lợi tức không chứa $w$, nên Monte Carlo gradient là gradient thật; ba mục tiêu còn lại chứa $w$ mà cập nhật không lấy đạo hàm qua chúng. Lớp một: lợi tức, mục tiêu TD, mục tiêu Sarsa với hành động kế đã chọn, và mục tiêu cực đại. Lớp hai: chỉ Q-learning bán gradient có đủ ba yếu tố của bộ ba bất ổn; khi đó sai số ở trạng thái kế có thể không được sửa, nên $w$ có thể phân kỳ. Lớp ba: giới hạn mở thuật toán bên cạnh. Dải dưới cùng: đặc trưng chọn trước.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Tóm tắt chương; Định nghĩa 07.14, 07.29.</p></aside>
 </section>
@@ -983,10 +987,10 @@
 <table>
 <thead><tr><th></th><th>Mục tiêu $\tC{Y_t}$</th><th>Dữ liệu</th><th>Bảo đảm</th><th>Giới hạn</th></tr></thead>
 <tbody>
-<tr class="fragment" data-fragment-index="1"><td>Monte Carlo gradient</td><td>$\tC{G_t}$</td><td>cả lượt</td><td>cực tiểu sai số</td><td>chờ hết lượt, phương sai lớn</td></tr>
+<tr class="fragment" data-fragment-index="1"><td>Monte Carlo gradient</td><td>$\tC{G_t}$</td><td>cả lượt</td><td>cực tiểu sai số giá trị</td><td>chờ hết lượt, phương sai lớn</td></tr>
 <tr class="fragment" data-fragment-index="2"><td>TD(0) bán gradient</td><td>$\tA{R_{t+1}}+\tB\gamma\,\tD{\hat v(S_{t+1},w)}$</td><td>một chuyển</td><td>điểm cố định TD</td><td>chệch; chưa chọn hành động</td></tr>
 <tr class="fragment" data-fragment-index="3"><td>Sarsa bán gradient</td><td>$\tA{R_{t+1}}+\tB\gamma\,\tD{\hat q(S_{t+1},A_{t+1},w)}$</td><td>chuyển, hành động kế</td><td>$\pi$ cố định: hội tụ; $\pi$ theo $w$: có thể dao động</td><td>giá trị ε-tham lam</td></tr>
-<tr class="fragment" data-fragment-index="4"><td>Q-learning bán gradient</td><td>$\tA{R_{t+1}}+\tB\gamma\max_a\tD{\hat q(S_{t+1},a,w)}$</td><td>chuyển từ hành vi khác</td><td>không có bảo đảm chung</td><td>đủ bộ ba bất ổn</td></tr>
+<tr class="fragment" data-fragment-index="4"><td>Q-learning bán gradient</td><td>$\tA{R_{t+1}}+\tB\gamma\max_a\tD{\hat q(S_{t+1},a,w)}$</td><td>chuyển từ hành vi khác</td><td>không bảo đảm chung</td><td>đủ bộ ba bất ổn</td></tr>
 </tbody>
 </table>
 <aside class="notes"><p>Bốn phương pháp dùng quy tắc chung của sơ đồ neo; hai hàng điều khiển thay $\hat v$ bằng $\hat q$ và đặc trưng trạng thái bằng đặc trưng cặp. Các phương pháp chỉ khác nhau ở cột mục tiêu. Mục tiêu TD chệch khi giá trị ước lượng ở trạng thái kế còn sai. Với chính sách cố định, Sarsa bán gradient hội tụ như TD(0); khi chính sách đổi theo $w$, Gordon, theo Sutton và Barto, chỉ ra tham số đi vào một vùng bị chặn và chính sách có thể dao động giữa vài chính sách. Bỏ một yếu tố của bộ ba có giá: bảng mất khái quát hóa, Monte Carlo chờ hết lượt và có phương sai lớn, học theo chính sách chỉ cho giá trị của chính sách đang dùng.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Thuật toán 07.10, 07.15, 07.23, 07.27; Nhận xét 07.25, 07.30.</p></aside>
@@ -998,13 +1002,13 @@
 <table>
 <thead><tr><th>Kết quả</th><th>Giả thiết riêng</th><th>Công thức</th></tr></thead>
 <tbody>
-<tr class="fragment" data-fragment-index="1"><td>Bảng tra: trường hợp riêng</td><td>đặc trưng chỉ thị</td><td>$\tD{\hat v(s,w)}=w_s$</td></tr>
-<tr class="fragment" data-fragment-index="2"><td>Monte Carlo gradient: cực tiểu sai số</td><td>dữ liệu từ $\pi$, Robbins–Monro</td><td>${\nabla\overline{\mathrm{VE}}(w_{\mathrm{MC}})=0}$, $\overline{\mathrm{VE}}$: sai số giá trị</td></tr>
-<tr class="fragment" data-fragment-index="3"><td>TD(0) bán gradient: điểm cố định TD</td><td>dữ liệu từ $\pi$, $\tB\gamma&lt;1$, Robbins–Monro</td><td>${\mathbb E[\delta_t\,x(S_t)]=0}$, $\delta_t$: sai số TD</td></tr>
-<tr class="fragment" data-fragment-index="4"><td>TD(0) khác chính sách, hai trạng thái: phân kỳ</td><td>chỉ chuyển đầu, tham số đầu khác 0, bước học hằng</td><td>$\tB\gamma>\tfrac12$</td></tr>
+<tr class="fragment" data-fragment-index="1"><td>Bảng tra, gộp trạng thái: trường hợp riêng</td><td>chỉ thị riêng, theo nhóm</td><td>$\tD{\hat v(s,w)}=w_s$; $w_{g(s)}$ khi gộp</td></tr>
+<tr class="fragment" data-fragment-index="2"><td>Monte Carlo gradient: cực tiểu $\overline{\mathrm{VE}}$</td><td>dữ liệu từ $\pi$, Robbins–Monro</td><td>${\nabla\overline{\mathrm{VE}}(w_{\mathrm{MC}})=0}$, $\overline{\mathrm{VE}}$: sai số theo lần ghé</td></tr>
+<tr class="fragment" data-fragment-index="3"><td>TD(0) bán gradient: điểm cố định</td><td>dữ liệu từ $\pi$, $\tB\gamma&lt;1$, Robbins–Monro</td><td>${\mathbb E[\delta_t\,x(S_t)]=0}$</td></tr>
+<tr class="fragment" data-fragment-index="4"><td>TD(0) khác chính sách: phân kỳ</td><td>hai trạng thái, chỉ chuyển đầu, $w_0\ne0$, bước học hằng</td><td>$w\leftarrow\bigl(1+\alpha(2\tB\gamma-1)\bigr)w$: hệ số $>1$ khi $\tB\gamma>\tfrac12$</td></tr>
 </tbody>
 </table>
-<aside class="notes"><p>"Theo chính sách" nghĩa là dữ liệu, và do đó trọng số ghé, do chính sách đang đánh giá sinh ra. Hàng một: với đặc trưng chỉ thị, các thuật toán của bài thành bản dạng bảng. Điểm cố định TD có thể lệch đáy: trên xe đua, tỉ số sai số với Monte Carlo là 76 phần 75. Hàng hai và ba có hai điều kiện dừng khác nhau. Hàng cuối: chỉ chuyển $s_1$ sang $s_2$ được cập nhật, và hệ số lớn hơn 1.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Hệ quả 07.4, 07.16, 07.22; Mệnh đề 07.5, 07.8; Định lý 07.12; Mệnh đề 07.18, Định lý 07.19; Mệnh đề 07.28; Sutton và Barto (2018), chương 9 và 11; Tsitsiklis và Van Roy (1997).</p></aside>
+<aside class="notes"><p>"Theo chính sách" nghĩa là dữ liệu, và do đó trọng số ghé, do chính sách đang đánh giá sinh ra. Hàng một: với đặc trưng chỉ thị theo trạng thái, các thuật toán của bài thành bản dạng bảng; chỉ thị theo nhóm cho gộp trạng thái. Điểm cố định TD có thể lệch đáy: trên xe đua, tỉ số sai số với Monte Carlo là 76 phần 75. Hàng hai và ba có hai điều kiện dừng khác nhau. Hàng cuối: chỉ chuyển $s_1$ sang $s_2$ được cập nhật; mục tiêu bằng $2\gamma$ lần dự đoán, nên hệ số lớn hơn 1.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Hệ quả 07.4, 07.16, 07.22; Mệnh đề 07.5, 07.8; Định lý 07.12; Mệnh đề 07.18, Định lý 07.19; Mệnh đề 07.28; Sutton và Barto (2018), chương 9 và 11; Tsitsiklis và Van Roy (1997).</p></aside>
 </section>
 
 <section data-slide-id="L07-6-04" data-buoc="tong-ket" class="compact">
@@ -1012,14 +1016,13 @@
 <div class="box"><p><strong>Câu hỏi:</strong> Khi không gian trạng thái quá lớn để lập bảng, học hàm giá trị từ các lượt thế nào?</p></div>
 <div class="grid2 fig-left">
 <figure class="fragment" data-fragment-index="2" style="margin:0">
-<img src="img/lec-07/ve-parabola-deck.svg" width="600" alt="Parabol sai số giá trị theo w của xe đua dưới chính sách chọn đều, đặc trưng x = (1; 2): sai số 7,60 tại w = 0, khoảng 12 ở hai đầu. Đáy tại w_MC ≈ −0,81 với sai số 6,46, chấm Monte Carlo; điểm TD tại w_TD ≈ −1,03 với sai số 6,55, sát đáy trên sườn trái. Dải xám dưới mức 6,46 ghi sàn do đặc trưng. Hộp ghi tỉ số 76/75.">
-<figcaption class="caption">Xe đua: TD(0) sát đáy.</figcaption>
+<img src="img/lec-07/ve-parabola-deck.svg" width="600" alt="Một parabol không ghi số: trục ngang là tham số w, trục đứng là sai số giá trị cân theo phân bố ghé μ. Chấm ở đáy ghi đáy: Monte Carlo; chấm ghi TD(0) nằm trên sườn trái, sát đáy. Dải xám dưới mức đáy ghi sàn do đặc trưng: phần sai số không thuật toán nào bớt được với đặc trưng đã chọn.">
 </figure>
 <ul>
-<li class="fragment" data-fragment-index="1">Hàm tuyến tính, tham số chung: cập nhật lan sang trạng thái chưa gặp.</li>
-<li class="fragment" data-fragment-index="2">Lợi tức không chệch: Monte Carlo tới đáy; TD(0) có thể lệch.</li>
-<li class="fragment" data-fragment-index="3">Sarsa hội tụ khi chính sách cố định; Q-learning không bảo đảm.</li>
-<li class="fragment" data-fragment-index="4">Định lý cần $\mathcal S$ hữu hạn, thuật toán vẫn chạy; đặc trưng đặt sàn sai số.</li>
+<li class="fragment" data-fragment-index="1">Tham số chung: cập nhật lan sang trạng thái khác.</li>
+<li class="fragment" data-fragment-index="2">Dự đoán theo $\pi$: lợi tức không chệch đưa Monte Carlo tới đáy; TD(0) có thể lệch.</li>
+<li class="fragment" data-fragment-index="3">Điều khiển: Sarsa hội tụ khi $\pi$ cố định; Q-learning đủ bộ ba, không bảo đảm.</li>
+<li class="fragment" data-fragment-index="4">$\mathcal S$ hữu hạn dù lớn: định lý áp dụng; đặc trưng đặt sàn sai số.</li>
 </ul>
 </div>
 <aside class="notes"><p>Với dữ liệu theo chính sách và đủ giả thiết, hai thuật toán dự đoán hội tụ: lợi tức là mục tiêu không chệch nên Monte Carlo đi theo gradient tới cực tiểu; mục tiêu TD chứa $w$ nên TD(0) tới điểm cố định, có thể lệch cực tiểu: trên xe đua, đáy 6,46 và điểm TD 6,55. Sarsa với chính sách đổi theo $w$ học giá trị của chính sách còn thăm dò; Q-learning nhắm giá trị tham lam nhưng đủ ba yếu tố của bộ ba bất ổn, nên có thể phân kỳ, không buộc phân kỳ. Trên không gian liên tục thuật toán vẫn chạy, chỉ bảo đảm không suy ra trực tiếp.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, phần mở chương, Tóm tắt chương; Sutton và Barto (2018), chương 9 đến 11; Tsitsiklis và Van Roy (1997); Melo, Meyn và Ribeiro (2008).</p></aside>
@@ -1030,13 +1033,13 @@
 <div class="box">
 <p><strong>Câu hỏi:</strong> trả lời và nêu kết quả đã dùng.</p>
 <ol>
-<li class="fragment">Hai trạng thái cùng nhóm: một cập nhật đổi hai dự đoán thế nào?</li>
-<li class="fragment">Vì sao hướng TD(0) bán gradient không là gradient sai số giá trị? Nó tới đâu?</li>
-<li class="fragment">Robot: $\hat q$ tuyến tính, mục tiêu cực đại, dữ liệu chính sách cũ. Đổi gì để có bảo đảm TD?</li>
-<li class="fragment">Đặc trưng cặp chỉ có nhiệt độ, luôn dương. Tham lam có bật lò khi lạnh, tắt khi nóng không?</li>
+<li class="fragment">Gộp trạng thái: cập nhật một trạng thái đổi trạng thái cùng nhóm thế nào?</li>
+<li class="fragment">Vì sao hướng TD(0) không là gradient sai số giá trị? Nó tới đâu, khi nào?</li>
+<li class="fragment">Học $\hat q$ tuyến tính, mục tiêu cực đại, dữ liệu cũ: đổi gì để có bảo đảm hội tụ?</li>
+<li class="fragment">Lò sưởi, đặc trưng cặp là nhiệt độ luôn dương: tham lam bật khi lạnh, tắt khi nóng được không?</li>
 </ol>
 </div>
-<aside class="notes"><p>Câu 1: cùng nhóm thì cùng đặc trưng, nên hai dự đoán đổi đúng cùng một lượng. Câu 2: cập nhật bán gradient bỏ đạo hàm qua mục tiêu, nên hướng trung bình $\mathbf c$ trừ $\mathbf A$ nhân $w$ không là gradient của sai số giá trị; với dữ liệu theo chính sách và đủ giả thiết, nó tới điểm cố định TD. Câu 3: robot đủ ba yếu tố; dữ liệu và mục tiêu phải cùng theo một chính sách cố định, vì cả hai thuộc yếu tố khác chính sách; khi đó Sarsa có bảo đảm như TD. Câu 4: không; hiệu hai giá trị hành động là nhiệt độ nhân hiệu hai khối tham số, cùng dấu ở mọi trạng thái.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Mệnh đề 07.5, Định nghĩa 07.14, Định lý 07.19, Nhận xét 07.25, Định nghĩa 07.29; Ví dụ 07.13 (lớp chính sách tham lam).</p></aside>
+<aside class="notes"><p>Câu 1: cùng nhóm thì cùng đặc trưng, nên trạng thái cùng nhóm đổi đúng cùng một lượng. Câu 2: cập nhật bán gradient bỏ đạo hàm qua mục tiêu, nên hướng trung bình $\mathbf c$ trừ $\mathbf A$ nhân $w$ không là gradient của sai số giá trị; với dữ liệu theo chính sách và đủ giả thiết, nó tới điểm cố định TD. Câu 3: thuật toán đủ ba yếu tố; dữ liệu và mục tiêu phải cùng theo một chính sách cố định, vì cả hai thuộc yếu tố khác chính sách; khi đó có bảo đảm như TD. Câu 4: không; hiệu hai giá trị hành động là nhiệt độ nhân hiệu hai khối tham số, cùng dấu ở mọi trạng thái.</p><p class="note-source"><strong>Nguồn:</strong> ghi chú bài giảng Bài 07, Mệnh đề 07.5, Định nghĩa 07.14, Định lý 07.19, Nhận xét 07.25, Định nghĩa 07.29; Ví dụ 07.13 (lớp chính sách tham lam).</p></aside>
 </section>
 
 <section data-slide-id="L07-6-06" data-buoc="tong-ket">
