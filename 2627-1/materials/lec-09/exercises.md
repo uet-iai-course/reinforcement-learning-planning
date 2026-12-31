@@ -42,7 +42,7 @@ Hình đọc từ trái sang phải; trong mỗi ô, dòng "1 →" và "2 →" g
 
 ### Bài tập 09.12. Sarsa kỳ vọng kép
 
-**Mức độ:** nhận biết. Mục tiêu học tập 3. Bài thuộc mạch 2, mục 2.5 của ghi chú: bài viết lại Q-learning kép dạng bảng (Thuật toán 09.10) với mục tiêu kỳ vọng thay cho mục tiêu cực đại.
+**Mức độ:** nhận biết. Mục tiêu học tập 3. Bài thuộc mạch 2, mục 2.5 của ghi chú: bài viết lại Q-learning kép dạng bảng (Thuật toán 09.10) với mục tiêu kỳ vọng thay cho mục tiêu cực đại. Trùng trang chiếu [Bài tập: Sarsa kỳ vọng kép](lecture-09-double-dqn-va-gradient-chinh-sach.html#/2/22).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 6.13, §6.7, tr. 136; câu (b) tách từ đề của sách.
 
@@ -123,7 +123,7 @@ với $a^*_1=\arg\max_aQ_1(S',a)$, đúng mục tiêu của Q-learning kép khi 
 
 ### Bài tập 09.13. Hàm điểm của chính sách softmax
 
-**Mức độ:** chứng minh và tính toán. Mục tiêu học tập 4. Bài thuộc mạch 3, mục 3.3 của ghi chú: bài suy hàm điểm softmax của Mệnh đề 09.15(a) từ định nghĩa, cho sở thích khả vi bất kỳ; Bài tập 09.16 dùng kết quả câu (a).
+**Mức độ:** chứng minh và tính toán. Mục tiêu học tập 4. Bài thuộc mạch 3, mục 3.3 của ghi chú: bài suy hàm điểm softmax của Mệnh đề 09.15(a) từ định nghĩa, cho sở thích khả vi bất kỳ; Bài tập 09.16 dùng kết quả câu (a). Trùng trang chiếu [Bài tập: hàm điểm của chính sách softmax](lecture-09-double-dqn-va-gradient-chinh-sach.html#/3/16).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 13.3, §13.3, tr. 329; câu (b) là đề của sách, câu (a) phát biểu cho sở thích khả vi bất kỳ, đặc trưng ở câu (c) theo Ví dụ 13.1, tr. 323.
 
@@ -482,7 +482,7 @@ nên $n=(6;\,4;\,2)$ và $\mathbb E[T]=n_1+n_2+n_3=12=-J(\tfrac12)$. Các giá t
 
 ### Bài tập 09.16. Đơn vị Bernoulli–logistic
 
-**Mức độ:** vận dụng. Mục tiêu học tập 4 và 6. Bài thuộc mạch 4 của ghi chú: bài tính hàm điểm của một chính sách hai hành động và viết một cập nhật REINFORCE (Thuật toán 09.22); trên xe đua, xác suất chọn nhanh $\Lambda(o(s)\Delta)$ của Ví dụ 09.8 là một đơn vị như vậy.
+**Mức độ:** vận dụng. Mục tiêu học tập 4 và 6. Bài thuộc mạch 4 của ghi chú: bài tính hàm điểm của một chính sách hai hành động và viết một cập nhật REINFORCE (Thuật toán 09.22); trên xe đua, xác suất chọn nhanh $\Lambda(o(s)\Delta)$ của Ví dụ 09.8 là một đơn vị như vậy. Trùng trang chiếu [Bài tập: đơn vị Bernoulli–logistic](lecture-09-double-dqn-va-gradient-chinh-sach.html#/4/12).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 13.5, §13.7, tr. 336; câu (b) và (c) ở đây là câu (c) và (b) của sách.
 

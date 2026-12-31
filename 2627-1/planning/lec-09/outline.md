@@ -63,11 +63,11 @@ Gợi ý của bản giao việc đúng với nguồn, với một điều chỉ
 | # | Dòng trên trang | Âm tiết | Mạch | Bài tập (ghi chú; `exercises.md`) |
 |---|---|---:|---|---|
 | 1 | Tính độ chệch của phép cực đại. | 7 | 2 | 09.1, 09.2 |
-| 2 | Tính mục tiêu DQN kép trên một lô. | 10 | 2 | 09.3, 09.4; 09.12 |
+| 2 | Tính mục tiêu DQN kép trên một lô. | 10 | 2 | 09.3, 09.4; — |
 | 3 | Chạy tay một bước Q-learning kép. | 8 | 2 | 09.4; 09.12 |
-| 4 | Viết chính sách softmax và hàm điểm. | 8 | 3 | 09.5, 09.6, 09.7; 09.13, 09.14 |
-| 5 | Phát biểu định lý gradient chính sách. | 9 | 3 | 09.8; 09.15 |
-| 6 | Chạy tay REINFORCE trên một lượt. | 8 | 4 | 09.9, 09.10; 09.16 |
+| 4 | Viết chính sách softmax và hàm điểm. | 8 | 3 | 09.5, 09.6, 09.7; 09.13, 09.15, 09.16 |
+| 5 | Phát biểu định lý gradient chính sách. | 9 | 3 | 09.8; 09.14 |
+| 6 | Chạy tay REINFORCE trên một lượt. | 8 | 4 | 09.9, 09.10; 09.14, 09.16 |
 | 7 | Nêu vì sao REINFORCE có phương sai lớn. | 10 | 4 | 09.10, 09.11; — |
 
 Tổng 60 âm tiết ("softmax" tính 2), cộng dòng mở 8: 68 ≤ 80. Ánh xạ deck → ghi chú: dòng 1 → mục 1–2; dòng 2–3 → mục 3; dòng 4 → mục 4; dòng 5 → mục 5; dòng 6 → mục 6; dòng 7 → mục 6–7. Dòng 2 là lần đầu "DQN kép" lên mặt trang ngoài bìa; "(Double DQN)" đã ở bìa và trang "Nội dung" (VP-RL-11). Số bài tập theo mục 7.
@@ -546,7 +546,7 @@ Tiếng Việt đứng trước; tên tiếng Anh trong ngoặc ở lần đầu
 | Tình huống 09.1, 09.2 | | Tình huống 09.1, 09.2 | giữ |
 | Bài tập 09.1–09.11 | | Bài tập 09.1–09.11 | nội dung theo mục 7.1; Bài tập 09.7 giữ nguyên nội dung câu (a) |
 | Bài tập 09.12–09.17 (`exercises.md`) | | Bài tập 09.12–09.16 | năm bài của Sutton và Barto, mục 7.2 |
-| Bài tập 09.12, 09.13, 09.14, 09.15, 09.16, 09.17 (`exercises.md`) | Sarsa kỳ vọng kép; hành lang ngắn, chính sách tất định; hàm điểm softmax; định lý có chiết khấu; xác suất tối ưu trên hành lang ngắn; Bernoulli–logistic | 09.12; 09.13 (câu dẫn); 09.14; 09.15; 09.13; 09.16 | 09.13 cũ và 09.16 cũ gộp thành 09.13 mới |
+| Bài tập 09.12, 09.13, 09.14, 09.15, 09.16, 09.17 (`exercises.md`) | Sarsa kỳ vọng kép; hành lang ngắn, chính sách tất định; hàm điểm softmax; định lý có chiết khấu; xác suất tối ưu trên hành lang ngắn; Bernoulli–logistic | 09.12; 09.15 (câu dẫn); 09.13; 09.14; 09.15; 09.16 | 09.13 cũ và 09.16 cũ gộp thành 09.15 mới (số cuối theo `exercises.md`, G6) |
 
 ### 6.2 Dẫn chiếu tới số Bài 09 trong Bài 10–13 (`scratchpad/lec09/plan/refs.py`, kết quả `refs.txt`)
 
@@ -626,17 +626,22 @@ D12–D13 của deck dùng Bài tập 09.10 với lời giải trên mặt trang
 
 Sáu bài cũ dùng năm bài của Sutton và Barto (6.13, 13.1, 13.2, 13.3, 13.5), vì 13.1 bị tách làm hai (vai b, `phan-tich-nguon.md` mục 5.2; đã đối chiếu tr. in 323–324, 328). Bộ mới giữ năm bài đó và đánh số lại 09.12–09.16. Không thêm Bài tập 13.4 (Bài tập 10.17 của Bài 10) và 2.9 (Bài 10 đã dùng).
 
-| Số | Nguồn | Mạch (mục `Mạch | Mở phần | Bài tập`) | Giữ hay sửa |
-|---|---|---|---|---|
-| 09.12 | Sutton và Barto Bài tập 6.13 (Q-learning kép kỳ vọng, ε-tham lam) | 2 | giữ; đổi "Double Expected Sarsa" thành "Sarsa kỳ vọng kép (Double Expected Sarsa)" theo VP-RL-11; đề ở B18 |
-| 09.13 | ghi cũ "Bài tập 13.1, phần thứ nhất": sai; Sutton và Barto Bài tập 13.1 (tr. in 324, PDF 346) chỉ hỏi biểu thức đúng của xác suất tối ưu chọn "phải" trong Ví dụ 13.1; câu (a)–(c) của 09.13 dựng từ dữ kiện Ví dụ 13.1 (tr. in 323) | 3 | **sửa: gộp vào 09.16** thành các câu dẫn (chính sách tất định kẹt, $J(\tfrac12)=-12$) trước câu hỏi của sách. Không còn bài nào của giáo trình thay được: Bài tập 2.9 (softmax hai hành động là hàm logistic, tr. in 37) và 13.4 đã dùng ở Bài 10, §6.7 chỉ có 6.13, chương 13 dừng ở 13.5, §16.5 không có bài tập. Bộ mới còn năm bài, đánh số lại: 09.12 (6.13), 09.13 (13.1, gộp), 09.14 (13.3), 09.15 (13.2), 09.16 (13.5); Bài 10 không dẫn số nào trong khoảng này (mục 6.2) |
-| 09.14 | Bài tập 13.3 (hàm điểm softmax tuyến tính) | 3 | giữ; đề ở C16 |
-| 09.15 | Bài tập 13.2 (tr. in 328, PDF 350: tổng quát hóa hộp tr. 199, (13.5), chứng minh tr. 325 và (13.8) để có thừa số $\gamma^t$) | 4 | **sửa giả thiết**: đề sách không đặt $T\le T_{\max}$, còn đề cũ đặt "$T\le T_{\max}$ dưới mọi $\pi_\theta$", điều này loại chính hành lang ngắn mà phần "Hướng dẫn" của tệp dùng. Thay bằng: MDP hữu hạn, dưới mọi $\pi_\theta$ lượt kết thúc với xác suất 1 từ mọi trạng thái (khi đó độ dài lượt có đuôi hình học, $\mathbb E[T]<\infty$), $0\le\gamma\le1$; lời giải chứng minh phép đổi thứ tự tổng và đạo hàm bằng đuôi hình học, như lập luận của sách (tr. in 325). Giả thiết này rộng hơn (G3) của Định lý 09.20 (KN 7 giữ (G3)), nên đề ghi rõ khác biệt trong một câu; số mới 09.15 giữ nguyên; mạch 4 vì cần Thuật toán 09.22 |
-| 09.16 cũ | Bài tập 13.1 (xác suất tối ưu trên hành lang ngắn) | 3 | gộp với 09.13 cũ thành 09.13 mới; số kiểm của vai b: $p^*=2-\sqrt2\approx0{,}586$, $J^*=-(6+4\sqrt2)\approx-11{,}66$ |
-| 09.17 cũ | Bài tập 13.5 (đơn vị Bernoulli–logistic) | 4 | giữ đề; số mới 09.16; đề ở D11 |
+Số cuối theo `materials/lec-09/exercises.md` (chốt của điều phối viên 2026-12-31; đồng bộ G6, 2027-01-01). Mục tiêu theo bảng 1.3.
+
+| Số | Nguồn | Tên trong `exercises.md` | Mạch (mục `Mạch | Mở phần | Bài tập`) | Mục tiêu | Trang chiếu |
+|---|---|---|---|---|---|
+| 09.12 | Sutton và Barto Bài tập 6.13 | Sarsa kỳ vọng kép | 2 | 3 | đề ở `L09-2-20` (B18) |
+| 09.13 | Bài tập 13.3 | Hàm điểm của chính sách softmax | 3 | 4 | đề ở `L09-3-15` (C16) |
+| 09.14 | Bài tập 13.2 | Định lý gradient chính sách có chiết khấu | 4 | 5, 6 | — |
+| 09.15 | Bài tập 13.1, gộp các câu dẫn của 09.13 cũ (chính sách tất định kẹt, $J(\tfrac12)=-12$) | Hành lang ngắn và xác suất tối ưu | 3 | 4 | — |
+| 09.16 | Bài tập 13.5 | Đơn vị Bernoulli–logistic | 4 | 4, 6 | đề ở `L09-4-11` (D11) |
+
+Quyết định (G1, giữ): 13.1 gộp với các câu dẫn thành một bài, vì không còn bài nào của giáo trình thay được: Bài tập 2.9 và 13.4 đã dùng ở Bài 10, §6.7 chỉ có 6.13, chương 13 dừng ở 13.5, §16.5 không có bài tập; Bài 10 không dẫn số nào trong khoảng này (mục 6.2). Giả thiết của 09.14 sửa: đề sách không đặt $T\le T_{\max}$; đề dùng MDP hữu hạn, lượt kết thúc với xác suất 1 dưới mọi $\pi_\theta$ từ mọi trạng thái, $0\le\gamma\le1$, rộng hơn (G3) của Định lý 09.20 (KN 7 giữ (G3)); đề ghi khác biệt trong một câu; mạch 4 vì cần Thuật toán 09.22. Số kiểm của 09.15 (vai b): $p^*=2-\sqrt2\approx0{,}586$, $J^*=-(6+4\sqrt2)\approx-11{,}66$.
+
+Quyết định: sửa — bảng cũ của mục này ghi số theo phương án G1 (09.13 = 13.1 gộp, 09.14 = 13.3, 09.15 = 13.2) và cột "Giữ hay sửa"; `exercises.md` và deck dùng 09.13 = 13.3, 09.14 = 13.2, 09.15 = 13.1, xem review-log G5.
 
 Đánh số lại kéo theo bốn chỗ ngoài mục 7.2, đã sửa theo duyệt của điều phối viên 2026-12-31: bảng 1.3 (dòng 4: "09.13, 09.14, 09.16" thành "09.13, 09.14"; dòng 6: "09.17" thành "09.16"), trang D11 (Bài tập 09.17 thành 09.16), trang E05 (09.12–09.17 thành 09.12–09.16), hàng cuối bảng 6.1. Hai phương án nếu không muốn đánh số lại: giữ 09.13 làm bài dựng thì trái BT-RL-1; để trống số 09.13 thì tệp có lỗ trong dãy số.
-KN: chốt gộp 09.13 cũ vào 09.16 cũ và đánh số lại 09.12–09.16 (đề xuất), rồi sửa bốn chỗ trên; chốt giả thiết mới của 09.15.
+KN: chốt gộp 09.13 cũ vào 09.16 cũ và đánh số lại 09.12–09.16 (đề xuất), rồi sửa bốn chỗ trên; chốt giả thiết mới của 09.15 (số cuối: 09.14).
 Chốt (điều phối viên 2026-12-31): gộp 09.13 vào bài hành lang ngắn thành các câu dẫn, đánh số lại 09.12–09.16; không tệp nào ngoài Bài 09 dẫn tới 09.12–09.17.
 
 Việc của lượt G4: đổi số dẫn theo 6.1; thay chữ "mini-batch", $\eta$ nếu có; liên kết "Trùng trang chiếu" theo mã trang mới; câu nối với ví dụ xe đua khi lời giải dùng ý của ghi chú (không đổi đề của giáo trình).
