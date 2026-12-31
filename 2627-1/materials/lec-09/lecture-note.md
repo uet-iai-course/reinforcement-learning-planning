@@ -15,13 +15,13 @@ Sau chương này, người học có thể:
 <!-- note-topic-id: lec-09-topic-15 -->
 ## Kiến thức tiên quyết
 
-- **Mục tiêu DQN và mạng mục tiêu** (Định nghĩa 08.3, 08.4, Thuật toán 08.13). DQN học một mạng giá trị hành động $Q_\theta(s,a)$ trên tập hành động hữu hạn $\mathcal A$. Mạng mục tiêu $Q_{\theta^-}$ có cùng kiến trúc; tham số $\theta^-$ không nhận gradient và được gán $\theta^-\leftarrow\theta$ sau mỗi $C$ bước tối ưu, phép gán gọi là đồng bộ. Với mẫu chuyển $(S_i,A_i,R_i,S'_i,Z_i)$, mục tiêu (target) của DQN là
+- **Mục tiêu DQN và mạng mục tiêu** (Định nghĩa 08.10, 08.11, Thuật toán 08.12). DQN học một mạng giá trị hành động $Q_\theta(s,a)$ trên tập hành động hữu hạn $\mathcal A$. Mạng mục tiêu $Q_{\theta^-}$ có cùng kiến trúc; tham số $\theta^-$ không nhận gradient và được gán $\theta^-\leftarrow\theta$ sau mỗi $C$ bước tối ưu, phép gán gọi là đồng bộ. Với mẫu chuyển $(S_i,A_i,R_i,S'_i,Z_i)$, mục tiêu (target) của DQN là
   $$y_i=R_i+\gamma(1-Z_i)\max_{a'\in\mathcal A}Q_{\theta^-}(S'_i,a'),$$
   trong đó cờ kết thúc $Z_i\in\{0,1\}$ bằng $1$ khi MDP kết thúc tại $S'_i$, và thừa số $(1-Z_i)$ là mặt nạ kết thúc.
-- **Hàm mất mát và dừng gradient** (Định nghĩa 08.10, 08.12). Trên một mini-batch cỡ $b$, hàm mất mát là $L_B(\theta)=\frac1b\sum_{i=1}^b\bigl(\operatorname{sg}(y_i)-Q_\theta(S_i,A_i)\bigr)^2$. Phép dừng gradient (stop-gradient) $\operatorname{sg}$ giữ nguyên giá trị và cho đạo hàm bằng $0$, nên gradient chỉ đi qua dự đoán $Q_\theta(S_i,A_i)$ của hành động đã thực hiện.
-- **Kết thúc và cắt ngắn** (Định nghĩa 08.6). Cờ cắt ngắn $U_i\in\{0,1\}$ bằng $1$ khi việc thu thập dừng vì một giới hạn nằm ngoài MDP, chẳng hạn giới hạn $500$ bước của CartPole. Mục tiêu chỉ dùng mặt nạ $(1-Z_i)$, nên một mẫu có $U_i=1$ và $Z_i=0$ vẫn giữ phần bootstrap.
-- **Phạm vi bảo đảm của DQN** (Định nghĩa 08.7, Nhận xét 08.19, 08.21). Bộ nhớ phát lại (replay buffer) giảm tương quan giữa các mẫu liền nhau, và mạng mục tiêu làm chậm sự thay đổi của mục tiêu. DQN vẫn có đủ xấp xỉ hàm, bootstrap và dữ liệu khác chính sách, nên không có bảo đảm hội tụ tổng quát.
-- **Hạ gradient** (Định nghĩa 08.16). Hạ gradient ngẫu nhiên cập nhật $\theta\leftarrow\theta-\eta\,g$ với $g$ là gradient của hàm mất mát trên một mini-batch và $\eta>0$. Khi cần cực đại hóa một hàm, ta đi theo chiều ngược lại, $\theta\leftarrow\theta+\alpha\,\widehat g$.
+- **Hàm mất mát và dừng gradient** (Định nghĩa 08.4). Trên một mini-batch cỡ $b$, hàm mất mát là $L_B(\theta)=\frac1b\sum_{i=1}^b\bigl(\operatorname{sg}(y_i)-Q_\theta(S_i,A_i)\bigr)^2$. Phép dừng gradient (stop-gradient) $\operatorname{sg}$ giữ nguyên giá trị và cho đạo hàm bằng $0$, nên gradient chỉ đi qua dự đoán $Q_\theta(S_i,A_i)$ của hành động đã thực hiện.
+- **Kết thúc và cắt ngắn** (Định nghĩa 08.11). Cờ cắt ngắn $U_i\in\{0,1\}$ bằng $1$ khi việc thu thập dừng vì một giới hạn nằm ngoài MDP, chẳng hạn giới hạn $500$ bước của CartPole. Mục tiêu chỉ dùng mặt nạ $(1-Z_i)$, nên một mẫu có $U_i=1$ và $Z_i=0$ vẫn giữ phần bootstrap.
+- **Phạm vi bảo đảm của DQN** (Định nghĩa 08.8, Nhận xét 08.7, 08.17). Bộ nhớ phát lại (replay buffer) giảm tương quan giữa các mẫu liền nhau, và mạng mục tiêu làm chậm sự thay đổi của mục tiêu. DQN vẫn có đủ xấp xỉ hàm, bootstrap và dữ liệu khác chính sách, nên không có bảo đảm hội tụ tổng quát.
+- **Hạ gradient** (Định nghĩa 08.18). Hạ gradient ngẫu nhiên cập nhật $\theta\leftarrow\theta-\eta\,g$ với $g$ là gradient của hàm mất mát trên một mini-batch và $\eta>0$. Khi cần cực đại hóa một hàm, ta đi theo chiều ngược lại, $\theta\leftarrow\theta+\alpha\,\widehat g$.
 - **Chính sách, lợi tức và giá trị hành động** (Định nghĩa 02.3, 02.9, Nhận xét 02.12, Định nghĩa 02.15, 03.14, Bổ đề 03.2). Chính sách $\pi$ gán cho mỗi trạng thái $s$ một phân phối $\pi(\cdot\mid s)$ trên $\mathcal A$; chính sách tất định là trường hợp dồn toàn bộ xác suất vào một hành động. Trong nhiệm vụ có kết thúc, lượt (episode) dừng tại bước ngẫu nhiên $T$, và lợi tức (return) từ bước $t$ là $G_t=\sum_{k=t}^{T-1}\gamma^{\,k-t}R_{k+1}$ với quy ước $G_T=0$. Giá trị hành động $q_\pi(s,a)=\mathbb E_\pi[G_0\mid S_0=s,A_0=a]$ là lợi tức kỳ vọng khi thực hiện $a$ tại $s$ rồi theo $\pi$. Giá trị hành động tối ưu là $q_*(s,a)=\max_\pi q_\pi(s,a)$ (Định nghĩa 03.14); mục tiêu DQN là ước lượng mẫu của vế phải phương trình Bellman tối ưu cho $q_*$. Với chính sách Markov dừng, $\mathbb E_\pi[G_t\mid S_t=s,A_t=a]=q_\pi(s,a)$ ở mọi bước $t$ mà sự kiện $\{S_t=s,A_t=a\}$ có xác suất dương (Bổ đề 03.2(d)).
 - **Chính sách tối ưu tất định** (Định lý 04.18, 04.29; Hệ quả 03.18). Trên một MDP hữu hạn có tính Markov, phần thưởng bị chặn và $0\le\gamma<1$, có một chính sách tất định trên trạng thái tối ưu trên mọi chính sách, kể cả chính sách phụ thuộc lịch sử; chính sách tham lam theo $q_*$ là một chính sách như vậy.
 - **Q-learning dạng bảng** (Định lý 06.24). Q-learning cập nhật $Q(S_t,A_t)\leftarrow Q(S_t,A_t)+\alpha\bigl[R_{t+1}+\gamma\max_{a'}Q(S_{t+1},a')-Q(S_t,A_t)\bigr]$. Trên MDP hữu hạn với phần thưởng bị chặn và $0\le\gamma<1$, nếu mọi cặp được cập nhật vô hạn lần và bước học thỏa điều kiện Robbins–Monro theo cặp, thì $Q_t\to q_*$ hầu chắc chắn.
@@ -85,7 +85,7 @@ Chữ $\theta$ có hai vai. Ở Mục 2–3, $\theta$ là tham số của mạng
 <!-- note-topic-id: lec-09-topic-16 -->
 ### Bài toán trung tâm của chương
 
-Bài 08 kết thúc với thuật toán DQN (Thuật toán 08.13). Mạng $Q_\theta$ được hồi quy về mục tiêu $y_i=R_i+\gamma(1-Z_i)\max_{a'}Q_{\theta^-}(S'_i,a')$, tính bằng một mạng mục tiêu giữ cố định giữa hai lần đồng bộ. Bộ nhớ phát lại và mạng mục tiêu xử lý hai nguồn bất ổn: tương quan giữa các mẫu và sự thay đổi của mục tiêu (Nhận xét 08.19). Phép cực đại $\max_{a'}Q_{\theta^-}(S'_i,a')$ chưa được xét: nó dùng cùng một ước lượng để chọn hành động tốt nhất tại $S'_i$ và để báo giá trị của hành động đó.
+Bài 08 kết thúc với thuật toán DQN (Thuật toán 08.12). Mạng $Q_\theta$ được hồi quy về mục tiêu $y_i=R_i+\gamma(1-Z_i)\max_{a'}Q_{\theta^-}(S'_i,a')$, tính bằng một mạng mục tiêu giữ cố định giữa hai lần đồng bộ. Bộ nhớ phát lại và mạng mục tiêu xử lý hai nguồn bất ổn: tương quan giữa các mẫu và sự thay đổi của mục tiêu (Nhận xét 08.7). Phép cực đại $\max_{a'}Q_{\theta^-}(S'_i,a')$ chưa được xét: nó dùng cùng một ước lượng để chọn hành động tốt nhất tại $S'_i$ và để báo giá trị của hành động đó.
 
 Hậu quả của việc này đo được trong bài thực hành của Bài 08 (mục 7, DQN trên CartPole). Trong CartPole, mỗi bước giữ được cột cho phần thưởng $1$ và hệ số chiết khấu là $\gamma=0{,}99$. Lợi tức chiết khấu của mọi lượt vì vậy nhỏ hơn $\sum_{k\ge0}0{,}99^k=1/(1-0{,}99)=100$; với giới hạn $500$ bước, lợi tức lớn nhất là $(1-0{,}99^{500})/0{,}01\approx99{,}3$. Ở một lần chạy của bài thực hành, mạng đã huấn luyện cho $\max_aQ_\theta(O_0,a)=108{,}5$ tại quan sát đầu của một lượt có lợi tức thực tế $G_0=99{,}3$. Giá trị $108{,}5$ vượt cận $100$, nên không là giá trị đúng của bất kỳ chính sách nào.
 
@@ -118,9 +118,9 @@ Câu trả lời của từng mục, mỗi câu kèm điều kiện của nó, b
 <!-- note-topic-id: lec-09-topic-01 -->
 ### Phép cực đại trong mục tiêu DQN
 
-Phép cực đại trong $y_i$ làm hai việc cùng lúc. Nó chọn hành động $a'$ có giá trị ước lượng lớn nhất tại trạng thái kế $S'_i$, và nó báo chính giá trị ước lượng đó làm phần bootstrap của mục tiêu. Cả hai việc dùng cùng một mạng $Q_{\theta^-}$. Bộ nhớ phát lại (Định nghĩa 08.7) thay đổi cách chọn mẫu chuyển vào mini-batch, còn mạng mục tiêu (Định nghĩa 08.3) thay đổi tham số dùng để tính phần bootstrap; phép cực đại trong $y_i$ giữ nguyên ở cả hai cơ chế.
+Phép cực đại trong $y_i$ làm hai việc cùng lúc. Nó chọn hành động $a'$ có giá trị ước lượng lớn nhất tại trạng thái kế $S'_i$, và nó báo chính giá trị ước lượng đó làm phần bootstrap của mục tiêu. Cả hai việc dùng cùng một mạng $Q_{\theta^-}$. Bộ nhớ phát lại (Định nghĩa 08.8) thay đổi cách chọn mẫu chuyển vào mini-batch, còn mạng mục tiêu (Định nghĩa 08.10) thay đổi tham số dùng để tính phần bootstrap; phép cực đại trong $y_i$ giữ nguyên ở cả hai cơ chế.
 
-Phép cực đại này đã có trong Q-learning dạng bảng của Bài 06. Dưới các giả thiết của Định lý 06.24, $Q_t\to q_*$ hầu chắc chắn, nên sai số của các ước lượng, và cùng với nó độ chệch của phép cực đại, mất dần khi số bước tăng. Với số mẫu hữu hạn, các ước lượng còn sai số, và Sutton và Barto (2018, §6.7, Ví dụ 6.7) cho một MDP nhỏ trong đó Q-learning dạng bảng chọn sai hành động trong nhiều lượt đầu vì lý do này. Với mạng nơ-ron, không có định lý hội tụ tương ứng (Nhận xét 08.21), nên không có lý do để chờ sai số tự mất.
+Phép cực đại này đã có trong Q-learning dạng bảng của Bài 06. Dưới các giả thiết của Định lý 06.24, $Q_t\to q_*$ hầu chắc chắn, nên sai số của các ước lượng, và cùng với nó độ chệch của phép cực đại, mất dần khi số bước tăng. Với số mẫu hữu hạn, các ước lượng còn sai số, và Sutton và Barto (2018, §6.7, Ví dụ 6.7) cho một MDP nhỏ trong đó Q-learning dạng bảng chọn sai hành động trong nhiều lượt đầu vì lý do này. Với mạng nơ-ron, không có định lý hội tụ tương ứng (Nhận xét 08.17), nên không có lý do để chờ sai số tự mất.
 
 ::: example Ví dụ 09.1 (Giá trị ước lượng trên CartPole)
 **Dữ kiện.** CartPole: mỗi bước giữ được cột cho phần thưởng $1$; hệ số chiết khấu $\gamma=0{,}99$; lượt bị cắt ngắn ở bước $500$. Quan sát của môi trường được coi là trạng thái. Bài thực hành của Bài 08 (mục 7) huấn luyện DQN rồi in, cho lượt đầu của một hạt giống kiểm tra, giá trị $\max_aQ_\theta(S_0,a)=108{,}5$ và lợi tức thực tế $G_0=99{,}3$ ở một lần chạy.
@@ -335,7 +335,7 @@ Mục tiêu DQN $y_i=R_i+\gamma(1-Z_i)\max_{a'}Q_{\theta^-}(S'_i,a')$ dùng mạ
 Hình đặt hai mạng trên cùng một bảng. DQN chỉ đọc hàng trên; Double DQN chọn cột ở hàng dưới rồi đọc giá trị của cột đó ở hàng trên. Vì $Q_{\theta^-}(S',a^*)\le\max_aQ_{\theta^-}(S',a)$ ở mọi mẫu, với $Z=0$ luôn có $y^{\mathrm{DDQN}}\le y^{\mathrm{DQN}}$, dấu bằng khi hai mạng chọn cùng hành động. Bất đẳng thức so sánh hai mục tiêu với nhau; khoảng cách của mỗi mục tiêu tới giá trị đúng ở một mẫu phụ thuộc sai số của hai mạng.
 
 ::: algorithm Thuật toán 09.5 (Double DQN)
-**Đầu vào.** Như Thuật toán 08.13: $\gamma\in[0,1)$; xác suất thăm dò $\epsilon_{\mathrm{exp}}\in[0,1]$; một bộ tối ưu theo gradient; ngân sách $t_{\mathrm{end}}$ bước môi trường (Thuật toán 08.13 viết $T$); dung lượng $N$ của bộ nhớ phát lại $\mathcal D$, cỡ mini-batch $b$, số mẫu tối thiểu $N_{\mathrm{start}}$, số bước môi trường $F$ giữa hai bước tối ưu, số bước tối ưu $C$ giữa hai lần đồng bộ, với $b\le N_{\mathrm{start}}\le N$.
+**Đầu vào.** Như Thuật toán 08.12: $\gamma\in[0,1)$; xác suất thăm dò $\epsilon_{\mathrm{exp}}\in[0,1]$; một bộ tối ưu theo gradient; ngân sách $t_{\mathrm{end}}$ bước môi trường (Thuật toán 08.12 viết $T$); dung lượng $N$ của bộ nhớ phát lại $\mathcal D$, cỡ mini-batch $b$, số mẫu tối thiểu $N_{\mathrm{start}}$, số bước môi trường $F$ giữa hai bước tối ưu, số bước tối ưu $C$ giữa hai lần đồng bộ, với $b\le N_{\mathrm{start}}\le N$.
 
 **Đầu ra.** Tham số $\theta$ và chính sách tham lam theo $Q_\theta$.
 
@@ -354,7 +354,7 @@ Hình đặt hai mạng trên cùng một bảng. DQN chỉ đọc hàng trên; 
 **Chi phí mỗi bước tối ưu.** Ba lần tính của mạng trên mini-batch (mạng trực tuyến trên $S_i$ và $S'_i$, mạng mục tiêu trên $S'_i$), so với hai lần của DQN.
 :::
 
-Thuật toán 09.5 khác Thuật toán 08.13 đúng ở bước 3. Phép arg max là hàm hằng từng khúc theo $\theta$, nên không có gradient đi qua $a_i^*$, và $\operatorname{sg}$ giữ $y_i$ là hằng như trong DQN. Khi $Z_i=1$, giá trị tại $S'_i$ không vào mục tiêu; dạng từng trường hợp "$y_i=R_i$ khi $Z_i=1$, $y_i=R_i+\gamma Q_{\theta^-}(S'_i,a_i^*)$ khi $Z_i=0$" cho cùng giá trị. Cài đặt theo mini-batch có thể tính $a_i^*$ cho mọi mẫu rồi nhân mặt nạ.
+Thuật toán 09.5 khác Thuật toán 08.12 đúng ở bước 3. Phép arg max là hàm hằng từng khúc theo $\theta$, nên không có gradient đi qua $a_i^*$, và $\operatorname{sg}$ giữ $y_i$ là hằng như trong DQN. Khi $Z_i=1$, giá trị tại $S'_i$ không vào mục tiêu; dạng từng trường hợp "$y_i=R_i$ khi $Z_i=1$, $y_i=R_i+\gamma Q_{\theta^-}(S'_i,a_i^*)$ khi $Z_i=0$" cho cùng giá trị. Cài đặt theo mini-batch có thể tính $a_i^*$ cho mọi mẫu rồi nhân mặt nạ.
 
 **Trong thực hành.** Trong bài thực hành của Bài 08, hàm `dqn_loss_double` (mục 14) và tùy chọn `double` (mục 15) cài đúng bước 3: tính `argmax` của mạng trực tuyến trên $S'_i$, rồi lấy giá trị của mạng mục tiêu tại chỉ số đó, cả hai trong khối không lấy gradient. Mạng trực tuyến chỉ là bản A gần đúng của Mệnh đề 09.4: nó không độc lập với mạng mục tiêu.
 
@@ -364,7 +364,7 @@ Thuật toán 09.5 khác Thuật toán 08.13 đúng ở bước 3. Phép arg max
 Mệnh đề 09.4 cần bản đánh giá độc lập với bản chọn. Trong Double DQN, $\theta^-$ là bản sao của $\theta$ tại mốc đồng bộ gần nhất, và cả hai được huấn luyện trên cùng một bộ nhớ phát lại; sai số của hai mạng vì vậy tương quan. Giả thiết độc lập không thỏa, nên Mệnh đề 09.4 không áp dụng và mục tiêu Double DQN vẫn có thể chệch lên.
 
 ::: remark Nhận xét 09.6 (Điều Double DQN thay đổi và không thay đổi)
-1. Double DQN chỉ đổi công thức mục tiêu. Tương quan giữa các mẫu, sự thay đổi của mục tiêu tại mốc đồng bộ và việc thiếu bảo đảm hội tụ tổng quát (Nhận xét 08.21) vẫn như DQN.
+1. Double DQN chỉ đổi công thức mục tiêu. Tương quan giữa các mẫu, sự thay đổi của mục tiêu tại mốc đồng bộ và việc thiếu bảo đảm hội tụ tổng quát (Nhận xét 08.17) vẫn như DQN.
 2. Ngay sau mốc đồng bộ, $\theta^-=\theta$ và mục tiêu Double DQN trùng mục tiêu DQN. Hai mạng khác nhau nhiều hơn khi số bước tối ưu từ mốc đồng bộ tăng.
 3. Bài giảng gốc (trang 17) nêu các tác động mong đợi: giảm đánh giá cao, giá trị ổn định hơn, thứ hạng hành động đáng tin hơn. Đây là các quan sát thực nghiệm của van Hasselt, Guez và Silver (2016) trên trò chơi Atari.
 4. Bộ ước lượng kép có thể chệch âm (Ví dụ 09.5), nên giảm đánh giá cao không đồng nghĩa với ước lượng đúng.
@@ -868,7 +868,7 @@ Khi các hành động không hợp lệ ở một trạng thái được gán l
 
 Còn thiếu hai điều: gradient trên một lượt nhiều bước, và các giả thiết về môi trường để đổi đạo hàm với kỳ vọng trên cả lượt. Trong Mục 6, chúng ta xây dựng cả hai.
 
-*Nguồn: bài giảng gốc lecture09-ddqn-and-policy-gradient-part1.pdf (2025–2026), trang 30–38; Sutton và Barto (2018), §13.1–13.3, §13.7; ghi chú bài giảng Bài 08, Định nghĩa 08.16.*
+*Nguồn: bài giảng gốc lecture09-ddqn-and-policy-gradient-part1.pdf (2025–2026), trang 30–38; Sutton và Barto (2018), §13.1–13.3, §13.7; ghi chú bài giảng Bài 08, Định nghĩa 08.18.*
 
 ---
 
@@ -1192,11 +1192,11 @@ Bảng đọc theo hai nửa: bốn hàng đầu nói về giá trị của hàn
 
 ### So sánh bốn phương pháp
 
-Bài có bốn phương pháp học từ mẫu: DQN của Bài 08 (Thuật toán 08.13), Double DQN, Double Q-learning và REINFORCE. Ba phương pháp đầu học giá trị hành động và suy ra chính sách bằng phép cực đại; phương pháp cuối học trực tiếp chính sách.
+Bài có bốn phương pháp học từ mẫu: DQN của Bài 08 (Thuật toán 08.12), Double DQN, Double Q-learning và REINFORCE. Ba phương pháp đầu học giá trị hành động và suy ra chính sách bằng phép cực đại; phương pháp cuối học trực tiếp chính sách.
 
 | Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | Điều kiện dừng |
 |---|---|---|---|
-| DQN (Thuật toán 08.13) | bước tối ưu trên $L_B$ với mục tiêu $R_i+\gamma(1-Z_i)\max_{a'}Q_{\theta^-}(S'_i,a')$; đồng bộ $\theta^-\leftarrow\theta$ sau mỗi $C$ bước tối ưu | mini-batch rút đều từ bộ nhớ phát lại; dữ liệu khác chính sách | sau $t_{\mathrm{end}}$ bước môi trường |
+| DQN (Thuật toán 08.12) | bước tối ưu trên $L_B$ với mục tiêu $R_i+\gamma(1-Z_i)\max_{a'}Q_{\theta^-}(S'_i,a')$; đồng bộ $\theta^-\leftarrow\theta$ sau mỗi $C$ bước tối ưu | mini-batch rút đều từ bộ nhớ phát lại; dữ liệu khác chính sách | sau $t_{\mathrm{end}}$ bước môi trường |
 | Double DQN (Thuật toán 09.5) | như DQN, mục tiêu $R_i+\gamma(1-Z_i)Q_{\theta^-}(S'_i,a_i^*)$ | như DQN | như DQN |
 | Double Q-learning (Thuật toán 09.7) | đồng xu chọn bảng được cập nhật; bảng đó chọn $a^*$, bảng kia đánh giá; đổi một ô | mẫu chuyển vừa thu, dùng một lần; hành vi theo $Q_1+Q_2$ | sau số lượt định trước |
 | REINFORCE (Thuật toán 09.25) | $\theta\leftarrow\theta_{\mathrm{old}}+\alpha\sum_t\gamma^tG_t\psi_{\theta_{\mathrm{old}}}(S_t,A_t)$, một lần mỗi lượt | một lượt sinh bởi $\pi_{\theta_{\mathrm{old}}}$, dùng cho đúng một cập nhật | sau $N$ lượt |
@@ -1210,7 +1210,7 @@ DQN và Double DQN khác nhau đúng ở một dòng mục tiêu; không điều
 | Double DQN | $\theta^-$ là bản sao trễ của $\theta$, nên không độc lập | gần thỏa điều kiện tách; không bảo đảm hết chệch lên, mức giảm phải đo bằng thực nghiệm |
 | REINFORCE | (G1)–(G4); lượt theo $\pi_{\theta_{\mathrm{old}}}$ | $\widehat g$ không chệch cho $\nabla J(\theta_{\mathrm{old}})$; phương sai lớn |
 
-Bảng thứ hai ghi kết luận về độ chệch. Về hội tụ, Double Q-learning dạng bảng hội tụ tới $q_*$ theo van Hasselt (2010), dưới các giả thiết nêu ở Mục 3. DQN và Double DQN có đủ xấp xỉ hàm, bootstrap và dữ liệu khác chính sách nên không có bảo đảm hội tụ tổng quát (Nhận xét 08.21). Với REINFORCE, Định lý 09.23 và Hệ quả 09.26 chỉ nói về gradient tại một $\theta$, không nói về hội tụ của phép tăng gradient. Hai hàng giữa khác nhau ở mức độc lập: Mệnh đề 09.4 cần độc lập, Double Q-learning chỉ thỏa gần đúng vì mỗi bảng bootstrap từ bảng kia, còn Double DQN thỏa yếu hơn nữa vì mạng mục tiêu là một bản sao trễ của mạng trực tuyến.
+Bảng thứ hai ghi kết luận về độ chệch. Về hội tụ, Double Q-learning dạng bảng hội tụ tới $q_*$ theo van Hasselt (2010), dưới các giả thiết nêu ở Mục 3. DQN và Double DQN có đủ xấp xỉ hàm, bootstrap và dữ liệu khác chính sách nên không có bảo đảm hội tụ tổng quát (Nhận xét 08.17). Với REINFORCE, Định lý 09.23 và Hệ quả 09.26 chỉ nói về gradient tại một $\theta$, không nói về hội tụ của phép tăng gradient. Hai hàng giữa khác nhau ở mức độc lập: Mệnh đề 09.4 cần độc lập, Double Q-learning chỉ thỏa gần đúng vì mỗi bảng bootstrap từ bảng kia, còn Double DQN thỏa yếu hơn nữa vì mạng mục tiêu là một bản sao trễ của mạng trực tuyến.
 
 ### Trả lời vấn đề trung tâm
 
@@ -1253,13 +1253,13 @@ Bài 10 nhận hai giới hạn của REINFORCE. Để giảm phương sai, chú
 ::: application Tình huống 09.1 (Double DQN trên Lunar Lander và Flappy Bird)
 **Bài toán.** Notebook thực hành Bài 08 (`thuc-hanh-dqn-cartpole-lunarlander-flappybird.ipynb`) huấn luyện DQN trên `LunarLander-v3` và trên Flappy Bird. Cần biết thay mục tiêu DQN bằng mục tiêu Double DQN có làm chính sách tốt hơn không.
 
-**Mô hình hóa.** Mục 15.2 của notebook cài đặt mục tiêu của Thuật toán 09.5, $y_i=R_i+\gamma(1-Z_i)\operatorname{sg}\bigl(Q_{\theta^-}(O'_i,a_i^*)\bigr)$ với $a_i^*=\arg\max_aQ_\theta(O'_i,a)$, và giữ mọi phần khác của Thuật toán 08.13. Ô kiểm bằng `assert` ở mục 15.2 cho lại hai mục tiêu $5{,}5$ và $4{,}6$ của Ví dụ 09.6.
+**Mô hình hóa.** Mục 15.2 của notebook cài đặt mục tiêu của Thuật toán 09.5, $y_i=R_i+\gamma(1-Z_i)\operatorname{sg}\bigl(Q_{\theta^-}(O'_i,a_i^*)\bigr)$ với $a_i^*=\arg\max_aQ_\theta(O'_i,a)$, và giữ mọi phần khác của Thuật toán 08.12. Ô kiểm bằng `assert` ở mục 15.2 cho lại hai mục tiêu $5{,}5$ và $4{,}6$ của Ví dụ 09.6.
 
 **Kiểm giả thiết.**
 
 - Mệnh đề 09.4 cần bản đánh giá độc lập với bản chọn: không thỏa, vì $\theta^-$ là bản sao trễ của $\theta$; Double DQN chỉ gần thỏa điều kiện tách.
 - Mệnh đề 09.2 cần các ước lượng không chệch: không thỏa, vì sai số của mạng sau một số bước huấn luyện hữu hạn nói chung không có kỳ vọng $0$.
-- Mặt nạ chỉ dùng $Z$; cắt ngắn ở giới hạn bước vẫn bootstrap: thỏa, như Thuật toán 08.13.
+- Mặt nạ chỉ dùng $Z$; cắt ngắn ở giới hạn bước vẫn bootstrap: thỏa, như Thuật toán 08.12.
 
 **Áp dụng.** Bảng chọn cấu hình ở mục 15.4–15.5 của notebook, đo bằng tổng thưởng (Lunar Lander) hoặc số ống (Flappy Bird) của chính sách cuối trên $100$ lượt đánh giá, cho các số sau. Trên Lunar Lander với $10^5$ bước môi trường, Double DQN đạt trung bình $200{,}0$ trên năm hạt giống, cấu hình gốc đạt $205{,}4$ trên đúng năm hạt giống đó; hiệu ghép cặp $-5{,}4$, $t=-0{,}38$. Trên Flappy Bird với $3\cdot10^5$ bước, Double DQN đạt $39{,}8$ ống trên ba hạt giống so với $31{,}5$ của cấu hình gốc trên cùng hạt giống, $t=0{,}76$. Không hiệu nào phân biệt được ở mức $5\%$.
 
