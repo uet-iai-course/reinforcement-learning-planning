@@ -22,7 +22,7 @@ Số hiệu `02.k`, …, `09.k` chỉ khối trong ghi chú Bài 02–09. Bài t
   trong đó $r(s,a)$ là phần thưởng kỳ vọng của một bước và $v_\pi=0$ tại trạng thái kết thúc.
 - **Dạng ma trận** (Định nghĩa 03.8, Định lý 03.10). Trên tập $\mathcal S=\{s_1,\dots,s_n\}$ các trạng thái chưa kết thúc, ma trận chuyển dưới $\pi$ là $(P_\pi)_{ss'}=\sum_a\pi(a\mid s)P(s'\mid s,a)$; mỗi hàng không âm và có tổng không quá $1$, phần còn thiếu là xác suất đi tới trạng thái kết thúc. Với $0\le\gamma<1$, ma trận $I-\gamma P_\pi$ khả nghịch và có khai triển $(I-\gamma P_\pi)^{-1}=\sum_{k\ge0}\gamma^kP_\pi^k$.
 - **Cải thiện chính sách** (Định lý 04.14). Cho $\pi$ là chính sách trên trạng thái với giá trị chính xác $v_\pi$, và $\pi'$ là chính sách tất định trên trạng thái thỏa $q_\pi(s,\pi'(s))\ge v_\pi(s)$ với mọi $s$. Khi đó (a) $v_{\pi'}(s)\ge v_\pi(s)$ với mọi $s$; (b) bất đẳng thức là nghiêm ngặt tại $s$ nếu điều kiện nghiêm ngặt tại $s$.
-- **Sai số TD và cập nhật bán gradient** (Định nghĩa 05.16, Mệnh đề 05.17, 05.20(c); Định nghĩa 07.19, 07.21, Thuật toán 07.22). Sai số TD (temporal-difference error) của hàm giá trị $V$ là $\delta_t=R_{t+1}+\gamma V(S_{t+1})-V(S_t)$, với $V=0$ tại trạng thái kết thúc; khi $V=v_\pi$, $\mathbb E_\pi[\delta_t\mid S_t=s]=0$. Nếu $V$ giữ cố định trong cả lượt thì $G_t-V(S_t)=\sum_{k=t}^{T-1}\gamma^{k-t}\delta_k$. Với hàm giá trị tham số hóa $\hat v(s,w)$, cập nhật bán gradient (semi-gradient) $w\leftarrow w+\alpha\,\delta_t\nabla_w\hat v(S_t,w)$ coi mục tiêu $R_{t+1}+\gamma\hat v(S_{t+1},w)$ là hằng.
+- **Sai số TD và cập nhật bán gradient** (Định nghĩa 05.16, Mệnh đề 05.17, 05.20(c); Định nghĩa 07.14, Thuật toán 07.15). Sai số TD (temporal-difference error) của hàm giá trị $V$ là $\delta_t=R_{t+1}+\gamma V(S_{t+1})-V(S_t)$, với $V=0$ tại trạng thái kết thúc; khi $V=v_\pi$, $\mathbb E_\pi[\delta_t\mid S_t=s]=0$. Nếu $V$ giữ cố định trong cả lượt thì $G_t-V(S_t)=\sum_{k=t}^{T-1}\gamma^{k-t}\delta_k$. Với hàm giá trị tham số hóa $\hat v(s,w)$, cập nhật bán gradient (semi-gradient) $w\leftarrow w+\alpha\,\delta_t\nabla_w\hat v(S_t,w)$ coi mục tiêu $R_{t+1}+\gamma\hat v(S_{t+1},w)$ là hằng.
 - **Tỉ số lấy mẫu quan trọng** (importance sampling ratio; Định nghĩa 06.27). Với chính sách đích $\pi$ và chính sách hành vi thỏa điều kiện hỗ trợ (mọi hành động có xác suất dương dưới $\pi$ cũng có xác suất dương dưới chính sách hành vi), tỉ số một bước là thương của xác suất chọn $A_t$ dưới $\pi$ và dưới chính sách hành vi. Trong chương này, chính sách hành vi luôn là chính sách $\pi_{\mathrm{old}}$ đã sinh dữ liệu, và chữ $b$ dành cho đường cơ sở.
 - **Cờ kết thúc, cờ cắt ngắn, mất mát mini-batch, dừng gradient và bộ tối ưu** (Định nghĩa 08.4, 08.6, 08.10, 08.12, 08.16, 08.18). Cờ kết thúc (termination flag) $Z_{t+1}\in\{0,1\}$ bằng $1$ khi và chỉ khi quá trình quyết định Markov (Markov decision process, MDP) kết thúc tại bước $t+1$. Cờ cắt ngắn (truncation flag) $U_{t+1}\in\{0,1\}$ bằng $1$ khi việc thu thập dừng vì một giới hạn không thuộc MDP; mục tiêu bootstrap chỉ nhân với mặt nạ $(1-Z_{t+1})$. Phép dừng gradient (stop-gradient) $\operatorname{sg}$ giữ giá trị và cho đạo hàm $0$; hạ gradient ngẫu nhiên (stochastic gradient descent, SGD) và Adam cực tiểu hóa trung bình mất mát trên mini-batch.
 - **Chính sách tham số hóa, softmax, hàm mục tiêu** (Định nghĩa 09.10, 09.11, 09.14). Chính sách tham số hóa $\pi_\theta(a\mid s)$ là một phân phối trên $\mathcal A$ với mỗi $s$, khả vi theo $\theta\in\mathbb R^d$. Chính sách softmax với đặc trưng $\phi(s,a)$ là $\pi_\theta(a\mid s)=\exp(\phi(s,a)^\top\theta)/\sum_{a'}\exp(\phi(s,a')^\top\theta)$. Hàm mục tiêu là $J(\theta)=\mathbb E_{\pi_\theta}[G_0]$ với $G_0=\sum_{t=0}^{T-1}\gamma^tR_{t+1}$, kỳ vọng lấy theo $S_0\sim\mu_0$, $A_t\sim\pi_\theta(\cdot\mid S_t)$ và động lực $P$.
@@ -542,7 +542,7 @@ Mục tiêu bootstrap trong định nghĩa là lợi tức một bước, với 
 
 Để so mục tiêu bootstrap với giá trị của trạng thái đầu, ta lập sai số TD với critic $\hat v(\cdot,w)$ và mặt nạ kết thúc của Bài 08:
 $$\begin{aligned}\delta_t&=R_{t+1}+\gamma\,(1-Z_{t+1})\,\hat v(S_{t+1},w)\\&\quad-\hat v(S_t,w).\end{aligned}$$
-Mục tiêu một bước $R_{t+1}+\gamma(1-Z_{t+1})\hat v(S_{t+1},w)$ là mục tiêu TD(0) của Định nghĩa 07.19. Mệnh đề sau cho biết $\delta_t$ ước lượng gì.
+Mục tiêu một bước $R_{t+1}+\gamma(1-Z_{t+1})\hat v(S_{t+1},w)$ là mục tiêu TD(0) của Định nghĩa 07.14. Mệnh đề sau cho biết $\delta_t$ ước lượng gì.
 
 ::: proposition Mệnh đề 10.8 (Sai số TD và lợi thế)
 **Giả thiết.** MDP hữu hạn có tính Markov, phần thưởng bị chặn, $0\le\gamma<1$; chính sách Markov dừng $\pi$; critic $\hat v(\cdot,w)$ là một hàm cố định của trạng thái; $Z_{t+1}=1$ khi và chỉ khi $S_{t+1}$ là trạng thái kết thúc. Đặt $e(s)=\hat v(s,w)-v_\pi(s)$ với $s\in\mathcal S$.
@@ -622,7 +622,7 @@ Actor:
 
 ![Sơ đồ một bước chuyển: S t, hành động A t, phần thưởng R t+1, trạng thái S t+1 và cờ Z t+1. Khung critic v mũ của s, w tính v mũ tại S t và tại S t+1. Nút sai số TD: delta t bằng R t+1 cộng gamma nhân (1 trừ Z t+1) nhân v mũ của S t+1, trừ v mũ của S t; phần mục tiêu R t+1 cộng gamma (1 trừ Z t+1) v mũ của S t+1 nằm trong khung nét đứt ghi dừng gradient. Từ delta t có hai mũi tên: tới critic, ghi w cộng alpha w nhân delta t nhân gradient theo w của v mũ tại S t; tới actor pi theta, ghi theta cộng alpha theta nhân I nhân delta t nhân psi theta tại S t, A t.](img/lec-10/actor-critic-advantage.svg)
 
-Trên hình, critic cho hai giá trị, tại $S_t$ và tại $S_{t+1}$, để lập $\delta_t$; khung nét đứt đánh dấu mục tiêu được dừng gradient, như cập nhật bán gradient của Định nghĩa 07.21. Cùng một số $\delta_t$ làm sai lệch cho critic và làm hệ số của hàm điểm cho actor, ở vị trí của $G_t-\hat v(S_t,w)$ trong Thuật toán 10.6.
+Trên hình, critic cho hai giá trị, tại $S_t$ và tại $S_{t+1}$, để lập $\delta_t$; khung nét đứt đánh dấu mục tiêu được dừng gradient, như cập nhật bán gradient của Định nghĩa 07.14. Cùng một số $\delta_t$ làm sai lệch cho critic và làm hệ số của hàm điểm cho actor, ở vị trí của $G_t-\hat v(S_t,w)$ trong Thuật toán 10.6.
 
 ::: algorithm Thuật toán 10.9 (Actor–critic một bước)
 **Đầu vào.** Chính sách tham số hóa khả vi $\pi_\theta$; critic khả vi $\hat v(s,w)$; bước học $\alpha_\theta>0$, $\alpha_w>0$; $\gamma\in[0,1)$; số lượt $E$.
@@ -646,7 +646,7 @@ Trên hình, critic cho hai giá trị, tại $S_t$ và tại $S_{t+1}$, để l
 **Chi phí mỗi bước.** Hai lần tính $\hat v$, một gradient của $\hat v$ theo $w$ và một hàm điểm; bộ nhớ không phụ thuộc độ dài lượt.
 :::
 
-Thuật toán 10.9 thay $G_t$ của Thuật toán 10.6 bằng lợi tức một bước, theo (13.12)–(13.14) của Sutton và Barto (2018, §13.5); critic là TD(0) bán gradient (Thuật toán 07.22). Ví dụ 10.7 là hai vòng lặp của nó.
+Thuật toán 10.9 thay $G_t$ của Thuật toán 10.6 bằng lợi tức một bước, theo (13.12)–(13.14) của Sutton và Barto (2018, §13.5); critic là TD(0) bán gradient (Thuật toán 07.15). Ví dụ 10.7 là hai vòng lặp của nó.
 
 ::: remark Nhận xét 10.10 (Đường cơ sở và critic; nhầm lẫn thường gặp)
 1. Một nhầm lẫn thường gặp là coi mọi phương pháp có hàm giá trị học được là actor–critic theo Định nghĩa 10.7. Ước lượng của Thuật toán 10.6 không chệch với mọi $\hat v$ cố định (Mệnh đề 10.2); ước lượng của actor–critic chệch khi critic sai (ý 3).
@@ -701,7 +701,7 @@ $$\begin{aligned}&G_{t:t+n}=\sum_{k=0}^{n-1}\gamma^kR_{t+k+1}\\&\quad+\gamma^n\h
 *Lợi thế $n$ bước* là $\widehat A^{(n)}_t=G_{t:t+n}-\hat v(S_t,w)$.
 :::
 
-Lợi tức $n$ bước dùng $n$ phần thưởng thực rồi bootstrap từ giá trị ước lượng của trạng thái đạt tới sau $n$ bước. Khi lượt kết thúc trước bước $t+n$, không còn gì để bootstrap và lợi tức $n$ bước là lợi tức thực. Trường hợp $n=1$ là mục tiêu TD(0) của Định nghĩa 05.16 và 07.19; trường hợp $n\ge T-t$ là lợi tức Monte Carlo. Lợi thế $n$ bước dùng $\hat v(S_t,w)$ làm đường cơ sở, như Thuật toán 10.6.
+Lợi tức $n$ bước dùng $n$ phần thưởng thực rồi bootstrap từ giá trị ước lượng của trạng thái đạt tới sau $n$ bước. Khi lượt kết thúc trước bước $t+n$, không còn gì để bootstrap và lợi tức $n$ bước là lợi tức thực. Trường hợp $n=1$ là mục tiêu TD(0) của Định nghĩa 05.16 và 07.14; trường hợp $n\ge T-t$ là lợi tức Monte Carlo. Lợi thế $n$ bước dùng $\hat v(S_t,w)$ làm đường cơ sở, như Thuật toán 10.6.
 
 Bổ đề sau, theo cùng quy ước $\delta_k=0$ khi $k\ge T$, viết lợi thế $n$ bước thành tổng của $n$ sai số TD đầu tiên.
 
