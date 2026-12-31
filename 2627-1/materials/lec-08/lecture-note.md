@@ -59,7 +59,7 @@ Số hiệu `0k.j` chỉ ghi chú Bài 0k; `08.j` chỉ ghi chú này.
 | $N_{\mathrm{start}}$; $F$; $C$ | số mẫu chuyển tối thiểu trước bước tối ưu đầu; số bước môi trường giữa hai bước tối ưu; số bước tối ưu giữa hai lần đồng bộ | số nguyên dương |
 | $\alpha$; $\varepsilon$; $b$ | bước học; xác suất khám phá của chính sách ε-tham lam; chính sách hành vi | $(0,\infty)$; $[0,1]$; chính sách |
 | $g$; $\rho,\beta_1,\beta_2$; $\epsilon_{\mathrm{opt}}$ | gradient của $L_B$; hệ số suy giảm của RMSProp, Adam; hằng ổn định số | $\mathbb R^d$; $[0,1)$; $(0,\infty)$ |
-| $m$; $v$ | trung bình trượt của $g$; trung bình trượt của $g^2$ theo từng tọa độ (RMSProp, Adam) | $\mathbb R^d$ |
+| $m$; $\nu$ | trung bình trượt của $g$; trung bình trượt của $g^2$ theo từng tọa độ (RMSProp, Adam) | $\mathbb R^d$ |
 | $L$ | số khung ảnh chồng thành một quan sát | số nguyên dương |
 
 Vector viết theo cột, $(a;b)$. Trên xe đua, tham số viết $\theta=(\theta_{\mathrm{ch}};\theta_{\mathrm{nh}})$ và vector giá trị $\mathbf q_\theta(o)=(Q_\theta(o,\mathrm{ch});Q_\theta(o,\mathrm{nh}))$; tên trạng thái và hành động viết chữ đứng, chữ nghiêng dành cho biến. Mạng Q thay cho $\hat q(s,a,w)$ của Bài 07, với $\theta$ ở vai của $w$; giáo trình *Học máy thống kê* viết $Q^*$ cho $q_*$.
@@ -888,27 +888,27 @@ Với $\alpha=\tfrac14$, bước SGD là $-\alpha g=(\tfrac14;-\tfrac52)$: $\the
 Một bộ tối ưu thích nghi giữ, cho mỗi tọa độ, một trung bình trượt của bình phương gradient, rồi chia bước của tọa độ đó cho căn của trung bình này. Tọa độ có gradient lớn nhận bước ngắn hơn, tọa độ có gradient nhỏ nhận bước dài hơn.
 
 ::: definition Định nghĩa 08.18 (SGD, RMSProp, Adam)
-**Giả thiết.** Ở bước tối ưu thứ $k_{\mathrm{opt}}\ge1$, $g=\nabla_\theta L_B(\theta)$; bước học $\alpha>0$; hằng ổn định số $\epsilon_{\mathrm{opt}}>0$; $m=v=0$ trước bước đầu. Bình phương, căn và phép chia lấy theo từng tọa độ.
+**Giả thiết.** Ở bước tối ưu thứ $k_{\mathrm{opt}}\ge1$, $g=\nabla_\theta L_B(\theta)$; bước học $\alpha>0$; hằng ổn định số $\epsilon_{\mathrm{opt}}>0$; $m=\nu=0$ trước bước đầu. Bình phương, căn và phép chia lấy theo từng tọa độ.
 
 | Bộ tối ưu | Đại lượng giữ | Bước |
 |---|---|---|
 | SGD | không | $\theta\leftarrow\theta-\alpha g$ |
-| RMSProp, hệ số $\rho\in[0,1)$ | $v\leftarrow\rho v+(1-\rho)g^2$ | $\theta\leftarrow\theta-\alpha\,\dfrac{g}{\sqrt v+\epsilon_{\mathrm{opt}}}$ |
-| Adam, hệ số $\beta_1,\beta_2\in[0,1)$ | $m\leftarrow\beta_1m+(1-\beta_1)g$, $v\leftarrow\beta_2v+(1-\beta_2)g^2$ | $\hat m=\dfrac{m}{1-\beta_1^{k_{\mathrm{opt}}}}$, $\hat v=\dfrac{v}{1-\beta_2^{k_{\mathrm{opt}}}}$, $\theta\leftarrow\theta-\alpha\,\dfrac{\hat m}{\sqrt{\hat v}+\epsilon_{\mathrm{opt}}}$ |
+| RMSProp, hệ số $\rho\in[0,1)$ | $\nu\leftarrow\rho \nu+(1-\rho)g^2$ | $\theta\leftarrow\theta-\alpha\,\dfrac{g}{\sqrt \nu+\epsilon_{\mathrm{opt}}}$ |
+| Adam, hệ số $\beta_1,\beta_2\in[0,1)$ | $m\leftarrow\beta_1m+(1-\beta_1)g$, $\nu\leftarrow\beta_2\nu+(1-\beta_2)g^2$ | $\hat m=\dfrac{m}{1-\beta_1^{k_{\mathrm{opt}}}}$, $\hat\nu=\dfrac{\nu}{1-\beta_2^{k_{\mathrm{opt}}}}$, $\theta\leftarrow\theta-\alpha\,\dfrac{\hat m}{\sqrt{\hat\nu}+\epsilon_{\mathrm{opt}}}$ |
 
 Trong Thuật toán 08.12, `BƯỚC-GRADIENT` tính $g$ rồi gọi bộ tối ưu thay cho dòng $\theta\leftarrow\theta-\alpha g$.
 :::
 
-Phép chia $m$ cho $1-\beta_1^{k_{\mathrm{opt}}}$ và $v$ cho $1-\beta_2^{k_{\mathrm{opt}}}$ là **hiệu chỉnh độ chệch** (bias correction): vì $m$ và $v$ bắt đầu từ $0$, ở các bước đầu chúng bị kéo về $0$ so với trung bình của $g$ và của $g^2$. RMSProp với $\rho=\beta_2$ là trường hợp riêng của Adam với $\beta_1=0$ và bỏ hiệu chỉnh độ chệch: khi đó $m=g$, $\hat v=v$, và hai công thức bước trùng nhau.
+Phép chia $m$ cho $1-\beta_1^{k_{\mathrm{opt}}}$ và $\nu$ cho $1-\beta_2^{k_{\mathrm{opt}}}$ là **hiệu chỉnh độ chệch** (bias correction): vì $m$ và $\nu$ bắt đầu từ $0$, ở các bước đầu chúng bị kéo về $0$ so với trung bình của $g$ và của $g^2$. RMSProp với $\rho=\beta_2$ là trường hợp riêng của Adam với $\beta_1=0$ và bỏ hiệu chỉnh độ chệch: khi đó $m=g$, $\hat\nu=\nu$, và hai công thức bước trùng nhau.
 
 ::: example Ví dụ 08.13 (Một bước của ba bộ tối ưu)
 **Dữ kiện.** Lô $\{\tau_1,\tau_3\}$, $\theta=\theta^-=(0;0)$, $g=(-1;10)$, $\alpha=\tfrac14$; bỏ qua $\epsilon_{\mathrm{opt}}$.
 
 **SGD.** Bước $-\tfrac14(-1;10)=(\tfrac14;-\tfrac52)$.
 
-**RMSProp, $\rho=\tfrac34$.** $v=\tfrac14g^2=(\tfrac14;25)$, $\sqrt v=(\tfrac12;5)$, bước $-\tfrac14\bigl(\tfrac{-1}{1/2};\tfrac{10}5\bigr)=(\tfrac12;-\tfrac12)$.
+**RMSProp, $\rho=\tfrac34$.** $\nu=\tfrac14g^2=(\tfrac14;25)$, $\sqrt \nu=(\tfrac12;5)$, bước $-\tfrac14\bigl(\tfrac{-1}{1/2};\tfrac{10}5\bigr)=(\tfrac12;-\tfrac12)$.
 
-**Adam, bước đầu.** $m=(1-\beta_1)g$, $v=(1-\beta_2)g^2$; hiệu chỉnh độ chệch với $k_{\mathrm{opt}}=1$ cho $\hat m=g$, $\hat v=g^2$, nên $\hat m/\sqrt{\hat v}=(-1;1)$, dấu của $g$ ở từng tọa độ. Bước $(\tfrac14;-\tfrac14)$.
+**Adam, bước đầu.** $m=(1-\beta_1)g$, $\nu=(1-\beta_2)g^2$; hiệu chỉnh độ chệch với $k_{\mathrm{opt}}=1$ cho $\hat m=g$, $\hat\nu=g^2$, nên $\hat m/\sqrt{\hat\nu}=(-1;1)$, dấu của $g$ ở từng tọa độ. Bước $(\tfrac14;-\tfrac14)$.
 
 **Kết quả.** Hai bộ tối ưu thích nghi cho hai tọa độ bước cùng độ dài, dù gradient lệch nhau mười lần; SGD cho hai bước lệch mười lần. Vì phép chia lấy theo từng tọa độ, bước thích nghi khác bước SGD cả về hướng lẫn độ dài.
 :::
@@ -918,24 +918,24 @@ Phép chia $m$ cho $1-\beta_1^{k_{\mathrm{opt}}}$ và $v$ cho $1-\beta_2^{k_{\ma
 Ba mũi tên của hình cùng đi theo hướng giảm $L_B$ ở cả hai tọa độ. Mũi tên SGD gần như song song trục $\theta_{\mathrm{nh}}$; hai mũi tên thích nghi nằm trên đường chéo, tức khác hướng mũi tên SGD. Hai hàm dưới đây nhận $g$ từ `td_loss` và thay dòng $\theta-\alpha g$ của `gradient_step_batch`.
 
 ```python fold
-def rmsprop_step(theta, g, v, alpha, rho, eps_opt):
-    # RMSProp (Định nghĩa 08.18), theo từng tọa độ j: v_j ← ρ v_j + (1 − ρ) g_j², θ_j ← θ_j − α g_j / (√v_j + ε_opt)
-    # g = ∇L_B(θ); v: trung bình trượt của bình phương gradient, khởi tạo 0; trả (θ mới, v mới)
-    v = [rho * vj + (1 - rho) * gj ** 2 for vj, gj in zip(v, g)]
-    theta = [tj - alpha * gj / (vj ** 0.5 + eps_opt) for tj, gj, vj in zip(theta, g, v)]
-    return theta, v
+def rmsprop_step(theta, g, nu, alpha, rho, eps_opt):
+    # RMSProp (Định nghĩa 08.18), theo từng tọa độ j: ν_j ← ρ ν_j + (1 − ρ) g_j², θ_j ← θ_j − α g_j / (√ν_j + ε_opt)
+    # g = ∇L_B(θ); nu: trung bình trượt của bình phương gradient, khởi tạo 0; trả (θ mới, ν mới)
+    nu = [rho * nuj + (1 - rho) * gj ** 2 for nuj, gj in zip(nu, g)]
+    theta = [tj - alpha * gj / (nuj ** 0.5 + eps_opt) for tj, gj, nuj in zip(theta, g, nu)]
+    return theta, nu
 ```
 
 ```python fold
-def adam_step(theta, g, m, v, k_opt, alpha, beta1, beta2, eps_opt, bias_correction=True):
+def adam_step(theta, g, m, nu, k_opt, alpha, beta1, beta2, eps_opt, bias_correction=True):
     # Adam (Định nghĩa 08.18) ở bước tối ưu thứ k_opt = 1, 2, ..., theo từng tọa độ:
-    # m ← β1 m + (1 − β1) g, v ← β2 v + (1 − β2) g²; m̂ = m / (1 − β1^k_opt), v̂ = v / (1 − β2^k_opt)
-    # θ ← θ − α m̂ / (√v̂ + ε_opt); m, v khởi tạo 0; trả (θ mới, m mới, v mới)
+    # m ← β1 m + (1 − β1) g, ν ← β2 ν + (1 − β2) g²; m̂ = m / (1 − β1^k_opt), ν̂ = ν / (1 − β2^k_opt)
+    # θ ← θ − α m̂ / (√ν̂ + ε_opt); m, ν khởi tạo 0; trả (θ mới, m mới, ν mới)
     m = [beta1 * mj + (1 - beta1) * gj for mj, gj in zip(m, g)]
-    v = [beta2 * vj + (1 - beta2) * gj ** 2 for vj, gj in zip(v, g)]
+    nu = [beta2 * nuj + (1 - beta2) * gj ** 2 for nuj, gj in zip(nu, g)]
     c1, c2 = (1 - beta1 ** k_opt, 1 - beta2 ** k_opt) if bias_correction else (1, 1)
-    theta = [tj - alpha * (mj / c1) / ((vj / c2) ** 0.5 + eps_opt) for tj, mj, vj in zip(theta, m, v)]
-    return theta, m, v
+    theta = [tj - alpha * (mj / c1) / ((nuj / c2) ** 0.5 + eps_opt) for tj, mj, nuj in zip(theta, m, nu)]
+    return theta, m, nu
 ```
 
 **Trong thực hành.** Mnih và cộng sự (2015, Extended Data Table 1) dùng RMSProp với bước học $0{,}00025$, hệ số $0{,}95$ cho trung bình bình phương gradient (squared gradient momentum), hệ số $0{,}95$ cho trung bình gradient (gradient momentum) và hằng $0{,}01$ cộng vào bình phương gradient ở mẫu số. Bảng chỉ gọi tên các hệ số, không cho công thức; Định nghĩa 08.18 không dùng trung bình gradient. Notebook của chương dùng Adam với bước học $10^{-3}$ trên CartPole và hàm mất mát bình phương. Bước của Adam không đổi khi gradient nhân với một hằng dương, bỏ qua $\epsilon_{\mathrm{opt}}$, nên hệ số $2$ giữa `dqn_loss` của notebook và $L_B$ không đổi bước của Adam.
@@ -951,11 +951,11 @@ Mnih và cộng sự (2015, Methods) còn cắt sai số TD vào $[-1,1]$ trong 
 **Câu hỏi tự kiểm tra.**
 
 1. Với hàm mất mát không có hệ số $\tfrac12$, như `dqn_loss` của notebook, gradient trên lô $\{\tau_1,\tau_3\}$ là $g=(-2;20)$. Bước đầu của Adam với $\alpha=\tfrac14$ là bao nhiêu? Bước SGD trên gradient này là bao nhiêu?
-2. RMSProp với $\rho=\tfrac34$ nhận lại $g=(-1;10)$ ở bước thứ hai. Tính $v$ và bước.
+2. RMSProp với $\rho=\tfrac34$ nhận lại $g=(-1;10)$ ở bước thứ hai. Tính $\nu$ và bước.
 
 ::: solution Lời giải câu hỏi tự kiểm tra
-1. $\hat m/\sqrt{\hat v}=g/\lvert g\rvert=(-1;1)$ ở bước đầu, nên bước Adam vẫn là $(\tfrac14;-\tfrac14)$. SGD cho $(\tfrac12;-5)$, gấp đôi bước cũ.
-2. $v=\tfrac34(\tfrac14;25)+\tfrac14(1;100)=(\tfrac7{16};\tfrac{175}4)$, $\sqrt v=(\tfrac{\sqrt7}4;\tfrac{5\sqrt7}2)$, bước $(\tfrac1{\sqrt7};-\tfrac1{\sqrt7})\approx(0{,}378;-0{,}378)$.
+1. $\hat m/\sqrt{\hat\nu}=g/\lvert g\rvert=(-1;1)$ ở bước đầu, nên bước Adam vẫn là $(\tfrac14;-\tfrac14)$. SGD cho $(\tfrac12;-5)$, gấp đôi bước cũ.
+2. $\nu=\tfrac34(\tfrac14;25)+\tfrac14(1;100)=(\tfrac7{16};\tfrac{175}4)$, $\sqrt \nu=(\tfrac{\sqrt7}4;\tfrac{5\sqrt7}2)$, bước $(\tfrac1{\sqrt7};-\tfrac1{\sqrt7})\approx(0{,}378;-0{,}378)$.
 :::
 
 Bộ tối ưu đổi cách tính bước, nhưng đầu vào của mạng vẫn có thể thiếu thông tin cần cho mục tiêu theo $O_{t+1}$: một khung ảnh Atari không cho vận tốc của vật.
@@ -1213,25 +1213,25 @@ DQN (Thuật toán 08.12) trên lượt 1 với $\theta_0=(0;0)$, bộ nhớ r�
 Lô $\{\tau_1,\tau_3\}$, $\theta=(0;0)$, $g=\nabla_\theta L_B=(-1;10)$, $\alpha=\tfrac14$, $\beta_1=0{,}9$, $\beta_2=0{,}999$; bỏ qua $\epsilon_{\mathrm{opt}}$.
 
 - (a) Tính bước SGD.
-- (b) Tính $m$, $v$, $\hat m$, $\hat v$ và bước đầu của Adam.
-- (c) Bỏ hiệu chỉnh độ chệch, dùng $m/\sqrt v$ thay cho $\hat m/\sqrt{\hat v}$. Tính bước.
+- (b) Tính $m$, $\nu$, $\hat m$, $\hat\nu$ và bước đầu của Adam.
+- (c) Bỏ hiệu chỉnh độ chệch, dùng $m/\sqrt \nu$ thay cho $\hat m/\sqrt{\hat\nu}$. Tính bước.
 - (d) Gradient gấp đôi, $g=(-2;20)$. Bước đầu của Adam có hiệu chỉnh đổi thế nào?
 :::
 
 ::: hint
-$m=(1-\beta_1)g$ và $v=(1-\beta_2)g^2$ ở bước đầu; $1-\beta_1^1=0{,}1$, $1-\beta_2^1=0{,}001$.
+$m=(1-\beta_1)g$ và $\nu=(1-\beta_2)g^2$ ở bước đầu; $1-\beta_1^1=0{,}1$, $1-\beta_2^1=0{,}001$.
 :::
 
 ::: solution
 **Câu (a).** $-\alpha g=(\tfrac14;-\tfrac52)$.
 
-**Câu (b).** $m=0{,}1\,g=(-0{,}1;1)$, $v=0{,}001\,g^2=(0{,}001;0{,}1)$. $\hat m=m/0{,}1=g$, $\hat v=v/0{,}001=g^2$, nên $\hat m/\sqrt{\hat v}=(-1;1)$ và bước là $(\tfrac14;-\tfrac14)$.
+**Câu (b).** $m=0{,}1\,g=(-0{,}1;1)$, $\nu=0{,}001\,g^2=(0{,}001;0{,}1)$. $\hat m=m/0{,}1=g$, $\hat\nu=\nu/0{,}001=g^2$, nên $\hat m/\sqrt{\hat\nu}=(-1;1)$ và bước là $(\tfrac14;-\tfrac14)$.
 
-**Câu (c).** $\lvert m_j\rvert/\sqrt{v_j}=0{,}1/\sqrt{0{,}001}=1/\sqrt{0{,}1}=\sqrt{10}\approx3{,}162$ ở cả hai tọa độ, nên bước là $\tfrac14\sqrt{10}\,(1;-1)\approx(0{,}791;-0{,}791)$, dài gấp $\sqrt{10}$ lần bước có hiệu chỉnh.
+**Câu (c).** $\lvert m_j\rvert/\sqrt{\nu_j}=0{,}1/\sqrt{0{,}001}=1/\sqrt{0{,}1}=\sqrt{10}\approx3{,}162$ ở cả hai tọa độ, nên bước là $\tfrac14\sqrt{10}\,(1;-1)\approx(0{,}791;-0{,}791)$, dài gấp $\sqrt{10}$ lần bước có hiệu chỉnh.
 
-**Câu (d).** Không đổi: $\hat m/\sqrt{\hat v}=g/\lvert g\rvert=(-1;1)$, bước $(\tfrac14;-\tfrac14)$. Bước SGD gấp đôi, $(\tfrac12;-5)$.
+**Câu (d).** Không đổi: $\hat m/\sqrt{\hat\nu}=g/\lvert g\rvert=(-1;1)$, bước $(\tfrac14;-\tfrac14)$. Bước SGD gấp đôi, $(\tfrac12;-5)$.
 
-**Kiểm tra lại.** Ở (c), $m$ nhỏ đi $10$ lần nhưng $\sqrt v$ nhỏ đi $\sqrt{1000}\approx31{,}6$ lần, nên bỏ hiệu chỉnh làm bước dài ra.
+**Kiểm tra lại.** Ở (c), $m$ nhỏ đi $10$ lần nhưng $\sqrt \nu$ nhỏ đi $\sqrt{1000}\approx31{,}6$ lần, nên bỏ hiệu chỉnh làm bước dài ra.
 :::
 
 ### Mức vận dụng
@@ -1326,7 +1326,7 @@ $$
 \mathbb E[m_k]=(1-\beta_1)\,\bar g\sum_{j=1}^{k}\beta_1^{\,k-j}=(1-\beta_1^{\,k})\,\bar g,
 $$
 
-nên $\hat m_k=m_k/(1-\beta_1^{\,k})$ có kỳ vọng $\bar g$; lập luận tương tự cho $v_k$ và $\mathbb E[g^2]$. Không hiệu chỉnh, $m_k$ và $v_k$ đều nhỏ ở các bước đầu, nhưng $\sqrt{v_k}$ nhỏ hơn theo tỉ lệ $\sqrt{1-\beta_2^{\,k}}$, còn $m_k$ theo tỉ lệ $1-\beta_1^{\,k}$. Với $\beta_1=0{,}9$, $\beta_2=0{,}999$ và $k=1$, tỉ số $m/\sqrt v$ bằng $0{,}1/\sqrt{0{,}001}=\sqrt{10}$ lần $\hat m/\sqrt{\hat v}$.
+nên $\hat m_k=m_k/(1-\beta_1^{\,k})$ có kỳ vọng $\bar g$; lập luận tương tự cho $\nu_k$ và $\mathbb E[g^2]$. Không hiệu chỉnh, $m_k$ và $\nu_k$ đều nhỏ ở các bước đầu, nhưng $\sqrt{\nu_k}$ nhỏ hơn theo tỉ lệ $\sqrt{1-\beta_2^{\,k}}$, còn $m_k$ theo tỉ lệ $1-\beta_1^{\,k}$. Với $\beta_1=0{,}9$, $\beta_2=0{,}999$ và $k=1$, tỉ số $m/\sqrt \nu$ bằng $0{,}1/\sqrt{0{,}001}=\sqrt{10}$ lần $\hat m/\sqrt{\hat\nu}$.
 
 **Hai bước trên cùng gradient.** Với $g=(-1;10)$ ở hai bước liền, $\alpha=\tfrac14$: Adam có hiệu chỉnh cho bước $(\tfrac14;-\tfrac14)$ ở cả hai bước; bỏ hiệu chỉnh cho $\approx(0{,}791;-0{,}791)$ ở bước đầu và $\approx(1{,}062;-1{,}062)$ ở bước hai.
 
@@ -1335,9 +1335,9 @@ nên $\hat m_k=m_k/(1-\beta_1^{\,k})$ có kỳ vọng $\bar g$; lập luận tư
 | Bộ tối ưu | Đại lượng giữ thêm | Nhân gradient với hằng $c>0$ | Bước đầu với $g=(-1;10)$, $\alpha=\tfrac14$ |
 |---|---|---|---|
 | SGD | không | bước nhân $c$ | $(\tfrac14;-\tfrac52)$ |
-| RMSProp, $\rho=\tfrac34$ | $v$ | bước không đổi, bỏ qua $\epsilon_{\mathrm{opt}}$ | $(\tfrac12;-\tfrac12)$ |
-| Adam, không hiệu chỉnh | $m$, $v$ | bước không đổi, bỏ qua $\epsilon_{\mathrm{opt}}$ | $\approx(0{,}791;-0{,}791)$ |
-| Adam | $m$, $v$ | bước không đổi, bỏ qua $\epsilon_{\mathrm{opt}}$ | $(\tfrac14;-\tfrac14)$ |
+| RMSProp, $\rho=\tfrac34$ | $\nu$ | bước không đổi, bỏ qua $\epsilon_{\mathrm{opt}}$ | $(\tfrac12;-\tfrac12)$ |
+| Adam, không hiệu chỉnh | $m$, $\nu$ | bước không đổi, bỏ qua $\epsilon_{\mathrm{opt}}$ | $\approx(0{,}791;-0{,}791)$ |
+| Adam | $m$, $\nu$ | bước không đổi, bỏ qua $\epsilon_{\mathrm{opt}}$ | $(\tfrac14;-\tfrac14)$ |
 
 Cột thứ ba giải thích vì sao hệ số $\tfrac12$ của $L_B$ không đổi bước của RMSProp và Adam, nhưng đổi bước của SGD.
 
