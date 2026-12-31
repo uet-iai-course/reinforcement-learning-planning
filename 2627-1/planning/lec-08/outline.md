@@ -148,7 +148,7 @@ Không có trang tiêu đề mạch (NT-RL-18 chỉ cho mạch 2–6). Câu chuy
 - **Ghi chú:** `## 1. Từ đặc trưng chọn tay đến mạng Q` (≈ 900 từ): đoạn mở (≈ 150: kết quả thừa hưởng, bài toán, hình sơ đồ neo); `### 1.1 Quan sát lớn và giới hạn của đặc trưng chọn tay` (≈ 300: Ví dụ 08.1, Ví dụ 08.2); `### 1.2 Bài toán điều khiển từ quan sát lớn` (≈ 200: Định nghĩa 08.1); `### 1.3 Ứng dụng` (≈ 150: ba hệ thống có nguồn); "Câu hỏi tự kiểm tra" (≈ 100).
 - **Bỏ** so với bản cũ: Ví dụ 08.1 cũ (Lunar Lander rời rạc hóa, $1\,935$ ô: nay là Ví dụ 07.1 của Bài 07 với số $1\,896$, mâu thuẫn số ghi ở mục 8, KN 10), bốn gạch đầu dòng chép từ deck nguồn tr. 12, 14–15.
 
-### Mạch 2. Mạng Q và hai nguồn bất ổn của Q-learning trực tuyến (tính chất, dựng trên cách làm thô; mã `L08-B`, 14 trang)
+### Mạch 2. Mạng Q và hai nguồn bất ổn của Q-learning trực tuyến (tính chất, dựng trên cách làm thô; mã `L08-B`, 14 trang; deck cuối 16 trang `L08-2-00`–`L08-2-15`)
 
 Câu chuyện: mạng Q nhận quan sát và trả một giá trị cho mỗi hành động, với tham số dùng chung; mạng không tầng ẩn trên đặc trưng $x(s)$ là hàm tuyến tính của Bài 07, còn một tầng ẩn nhỏ đã biểu diễn được $q_*$ của xe đua; học mạng bằng hàm mất mát TD, trong đó mục tiêu bị dừng gradient, nên với một mẫu, bước gradient là cập nhật bán gradient của Bài 07; cách làm thô làm một bước như vậy sau mỗi chuyển; trên lượt 1, nó cho thấy hai tính chất: mục tiêu đi theo dự đoán, nên một bước có thể không giảm sai số TD; và các mẫu liền nhau dồn ở một vùng làm tham số quên vùng khác.
 
@@ -189,7 +189,7 @@ Trang tiêu đề `L08-B00`, `id="mach-2"`: "2." + h2 "Mạng Q và hai nguồn 
   - "Câu hỏi tự kiểm tra" (≈ 100).
 - **Lấy từ** bản cũ: Định nghĩa 08.1 (791 → 400), mục "Một tham số tạo cả dự đoán lẫn mục tiêu" (350 → thay bằng Ví dụ 08.6 trên xe đua), Định nghĩa 08.10, 08.12 (843 + 879 → 650), Ví dụ 08.9 (cỡ mẫu hiệu dụng, sang Đọc thêm), Nhận xét 08.19 (849 → 250).
 
-### Mạch 3. DQN: bộ nhớ phát lại và mạng mục tiêu (thuật toán chính, vòng đủ; mã `L08-C`, 18 trang)
+### Mạch 3. DQN: bộ nhớ phát lại và mạng mục tiêu (thuật toán chính, vòng đủ; mã `L08-C`, 18 trang; deck cuối 22 trang `L08-3-00`–`L08-3-21`)
 
 Câu chuyện: bộ nhớ phát lại giữ $N$ chuyển gần nhất và rút đều một lô, nên một bước tối ưu trộn mẫu của nhiều vùng; mục tiêu Q-learning một bước không phụ thuộc hành vi đã sinh mẫu, nên mẫu của các phiên bản $\theta$ cũ vẫn dùng được, không cần tỉ số lấy mẫu quan trọng; mạng mục tiêu tính phần bootstrap bằng $\theta^-$ giữ cố định $C$ bước tối ưu, nên trong mỗi chu kỳ một bước tối ưu là một bước hồi quy về nhãn đứng yên; DQN ghép hai cơ chế vào vòng của Q-learning; trên lượt 1, mẫu kết thúc không còn ghi đè tham số; với $N=1$, $\lvert B\rvert=1$, $C=1$, DQN là cách làm thô; DQN vượt các phương pháp trước trên phần lớn 49 trò chơi Atari, và bỏ một trong hai cơ chế làm điểm giảm; nhưng DQN vẫn đủ ba yếu tố của bộ ba bất ổn, và trên mảnh hai trạng thái, mạng mục tiêu không ngăn phân kỳ với bất kỳ $C$ nào.
 
@@ -313,14 +313,14 @@ Trang tiêu đề `L08-F00`, `id="mach-6"`: "6." + h2 "Tổng kết" + `p.strand
 | Mạch | Mã | Trang | Thuật toán | Vòng |
 |---|---|---:|---|---|
 | 1 Mở đầu | L08-A | 10 | — | — |
-| 2 Mạng Q và hai nguồn bất ổn | L08-B | 14 | Q-learning trực tuyến với mạng (cách làm thô) | rút gọn |
-| 3 DQN | L08-C | 18 | DQN | đủ (bước 5–8) |
+| 2 Mạng Q và hai nguồn bất ổn | L08-B | 16 | Q-learning trực tuyến với mạng (cách làm thô) | rút gọn |
+| 3 DQN | L08-C | 22 | DQN | đủ (bước 5–8) |
 | 4 Bộ tối ưu thích nghi | L08-D | 8 | `BƯỚC-GRADIENT` gọi bộ tối ưu | rút gọn |
 | 5 Tiền xử lý Atari | L08-E | 9 | — (ánh xạ $\varphi$) | rút gọn |
 | 6 Tổng kết | L08-F | 7 | — | — |
-| **Tổng** | | **66** | | |
+| **Tổng** | | **72** | | |
 
-66 trang, dưới trần 72 (NT-RL-14) và mức nhắm ≤ 70 (phương án dự phòng của KN 12, điều phối viên chốt 2026-12-31). Thời lượng (120 phút): mạch 1 ≈ 12, mạch 2 ≈ 27, mạch 3 ≈ 41, mạch 4 ≈ 14, mạch 5 ≈ 15, mạch 6 ≈ 11. Mật độ: các trang bảng A09, C11, C13, D02, D03, E03, F01, F02 dùng trần 80; mọi trang khác trần 40 (hình 30); trung vị nhắm ≤ 30. Không mạch nào cần tách thêm trang nếu D02 giữ dạng bảng.
+**Đồng bộ với deck cuối (2026-12-31).** Bảng trên ghi số trang của deck cuối `lecture-08-deep-q-learning.html` (commit `ea05aec`): 72 trang, đúng trần 72 (NT-RL-14). Dàn ý G1 dự kiến 66 trang (mạch 2: 14, mạch 3: 18); storyboard thêm hai trang ở mạch 2 và bốn trang ở mạch 3 (storyboard mục 7). Các bảng từng mạch dưới đây giữ mã dàn ý G1; ánh xạ sang mã trang ở storyboard mục 7.1. Thời lượng (120 phút, storyboard mục 6): mạch 1 ≈ 12, mạch 2 ≈ 27, mạch 3 ≈ 42, mạch 4 ≈ 13, mạch 5 ≈ 15, mạch 6 ≈ 11. Mật độ: các trang bảng A09, C11, C13, D02, D03, E03, F01, F02 dùng trần 80; mọi trang khác trần 40 (hình 30); trung vị nhắm ≤ 30. Không mạch nào cần tách thêm trang nếu D02 giữ dạng bảng.
 
 ### Bảng khái niệm (GC-RL-23, NT-RL-19)
 
@@ -574,13 +574,22 @@ Số của 08.2: $L_B=\tfrac1{2\cdot2}(1^2+10^2)=\tfrac{101}4$. Số của 08.5:
 | Số | Nguồn | Trang in | Mức | Nội dung | Mạch | Cũ |
 |---|---|---|---|---|---|---|
 | 08.7 | Sutton và Barto, Bài tập 9.7 | 237 | tính toán | một đơn vị với hàm logistic; dẫn quy tắc học từ (9.7) không còn ký hiệu gradient | 2 (gradient qua một nơ-ron của mạng Q) | mới |
-| 08.8 | Sutton và Barto, Bài tập 9.8 | 237 | tính toán | cùng mô hình, thay sai số bình phương bằng entropy chéo; so độ phức tạp với 9.7 | 4 (chọn hàm mất mát đổi trọng số của sai số) | mới |
+| 08.8 | Sutton và Barto, Bài tập 9.8 | 237 | tính toán | cùng mô hình, thay sai số bình phương bằng entropy chéo; so độ phức tạp với 9.7 | 2 (hàm mất mát của mạng Q; deck cuối, trang "Bài tập về nhà") | mới |
 | 08.9 | Sutton và Barto, Bài tập 2.7 | 35 | chứng minh | bước học $\beta_n=\alpha/\bar o_n$ khử độ chệch khởi tạo | 4 (cơ chế hiệu chỉnh lệch của Adam) | Bài tập 08.8 |
 | 08.10 | Sutton và Barto, Bài tập 11.1 | 259 | vận dụng | đổi TD $n$ bước khác chính sách sang dạng bán gradient | 3 (mục tiêu bootstrap khác chính sách của DQN) | Bài tập 08.9 |
 
 Dự phòng: Sutton và Barto, Bài tập 11.2 (tr. in 259, Q($\sigma$) $n$ bước bán gradient), chỉ khi cần một bài khó. Không dùng lại 9.1–9.6, 10.1, 10.2, 11.3, 11.4 (Bài 07 đã dùng). Giáo trình không có bài nào về bộ nhớ phát lại, mạng mục tiêu, hàm mất mát Huber hay tiền xử lý; chương 16 không có bài tập; Goodfellow và cộng sự (2016) chưa có tệp và không có bài cuối chương (`phan-tich-nguon.md` mục 5). Vì vậy các mục tiêu 3–7 dựa vào "Bài tập củng cố" của ghi chú và các "Câu hỏi:", "Bài tập:" của deck; ghi lý do này vào `review-log.md` (BT9, BT-RL-6). Không dựng câu hỏi từ deck nguồn tr. 36 cho `exercises.md` (KN 14).
 
-Trên deck: "Bài tập: …" cuối mạch 2 (B13, 08.3), mạch 3 (C17, 08.4), mạch 4 (D07, 08.5), bài tổng hợp có lời giải trên mặt trang cuối mạch 5 (E07–E08, 08.6); F05 xếp 08.7–08.10 vào mạch 2, 4, 4, 3.
+Trên deck cuối: "Bài tập: …" cuối mạch 2 (`L08-2-15`, 08.3), mạch 3 (`L08-3-21`, 08.4), mạch 4 (`L08-4-07`, 08.5), bài tổng hợp có lời giải trên mặt trang cuối mạch 5 (`L08-5-07`–`L08-5-08`, 08.6). Trang "Bài tập về nhà" `L08-6-05` xếp bài theo mạch:
+
+| Mạch | Bài trong ghi chú | Bài trong `exercises.md` |
+|---|---|---|
+| 2. Mạng Q và hai nguồn bất ổn | 08.1, 08.2, 08.3 | 08.7, 08.8 |
+| 3. DQN | 08.4 | 08.10 |
+| 4. Bộ tối ưu thích nghi | 08.5 | 08.9 |
+| 5. Tiền xử lý quan sát Atari | 08.6 | — |
+
+Bài 08.6 dùng cả kiến thức mạch 3 (cột "Mạch" của mục 7.1 ghi "5 (và 3)"); deck xếp nó ở mạch 5.
 
 ## 8. Rủi ro và quyết định
 
