@@ -1,1134 +1,1599 @@
-# Storyboard Bài 08
+# Storyboard Bài 08: Mạng Q sâu (DQN)
 
-## Đợt sửa 2026-10-22: bản đồ bảy mạch
+- **Deck:** `2627-1/lecture-08-deep-q-learning.html` (dựng lại toàn bộ theo NT-RL-14; tên tệp giữ vì `index.html`, deck 09 và notebook dẫn tới nó, dàn ý mục 8, KN 1; `data-slide-id` cũ bỏ theo NT-RL-15(g)). Storyboard này thay storyboard của bản cũ (61 trang, bảy mạch); bản cũ còn trong lịch sử git.
+- **Nguồn nội dung duy nhất:** ghi chú `materials/lec-08/lecture-note.md` (commit `4813a34`) (NT3, P1). Số liệu: bảng mục 3 của dàn ý (kiểm độc lập ở `scratchpad/lec08/g1c/ket-qua.md`), số mới của ghi chú (`scratchpad/lec08/so-moi.md`). Số mới của storyboard (không có trong ghi chú) ghi ở mục 8, chờ vai độ chính xác kiểm. Bài tập: 08.1–08.6 ở "Bài tập củng cố" của ghi chú; 08.7–08.10 ở `exercises.md` (Sutton và Barto 9.7, 9.8, 2.7, 11.1; đang viết song song). Trang chiếu nêu đề 08.3 (`L08-2-15`), 08.4 (`L08-3-21`), 08.5 (`L08-4-07`) và bài tổng hợp 08.6 có lời giải trên mặt trang (`L08-5-07`, `L08-5-08`).
+- **Quy tắc:** NT1–NT34, P1–P11, NT-RL-7–20, TB1–TB33 của `NGUYEN-TAC-HOC-PHAN.md`; `CLAUDE.md` của học phần, mục "Deck structure and content"; `tools/courses/rl-plan/luat-co-dinh.md`; yêu cầu chung của tác giả 2026-12-26/27 (bìa không luận điểm, khóa mạch là kiến thức thu được, khung khái niệm NT-RL-19, câu đủ nghĩa NT-RL-20, không mã nội bộ, không huy hiệu số, mọi tên được giải thích ở lần dùng đầu trên mặt trang, nói rõ "trường hợp riêng"). Chữ mặt trang và ghi chú diễn giả viết theo `no-ai-slop`, chế độ Edit.
+- **Dàn ý:** `planning/lec-08/outline.md` (G1, commit `a509848`), với các chốt của điều phối viên (dàn ý mục 8; `review-log.md`, hàng G1) và các chốt sau rà ghi chú (`scratchpad/lec08/phan-loai-ra-v1.md`). Chỗ lệch dàn ý ở mục 7, bảng mã ở mục 7.1.
+- **Phiên bản:** v3, 2026-12-31, sau vòng chấm 2 (`nhan-xet-*-storyboard-*-vong2.md`, phân loại `scratchpad/lec08/xu-ly-sb-v2.md`): lấp chỗ hổng trong lời kể lại, cụm mẫu cũ chuyển ra sau mục tiêu DQN (mục 7, lệch 17); đóng băng cho G5.
+- **Số đếm:** cách đếm của `deck_lint.py` (âm tiết ngoài KaTeX, cộng 1 mỗi công thức nội dòng, cộng mọi âm tiết của nhãn hình dài hơn 5 âm tiết; tiêu đề, công thức hiển thị, chữ trong `<pre>`, số trong ô bảng, ghi chú diễn giả không tính). Số "đo" ở từng mục trang lấy từ `scratchpad/lec08/dem_mat_do8.py` (bản của `scratchpad/lec06/ra-sb/dem_mat_do.py` cho mã `L08-…`, thêm trần 50 cho tiêu đề "Tính đúng: …") trên các chuỗi mặt trang của storyboard; chưa cộng nhãn hình, nên mọi nhãn hình giữ ≤ 5 âm tiết. Người viết deck đo lại bằng `deck_lint.py` (bài học Bài 05–06: ước lượng bằng mắt thấp hơn 40–55 %). Trần theo NT-RL-20 (nới 2026-12-27) và `luat-co-dinh.md`: trang chữ và trang có hình trần 40 (nhắm 30, trang có hình nhắm 20–30); trang "Tính đúng: …", "Hội tụ: …", "Ý tưởng chứng minh: …" không hình trần 50, có hình trần 40; trang mục tiêu, nội dung, "So sánh …", tổng kết, tài liệu và trang "Bài tập: …" không lời giải trần 80; trung vị deck ≤ 35.
+- **Quy ước viết mục "Mặt trang":** chuỗi trong ngoặc kép lên mặt trang đúng chữ; ngoặc kép bên trong chuỗi viết “…”. Dòng đầu mỗi trang nội dung là câu nối ≤ 12 chữ (kết quả thừa hưởng, nhu cầu mới), tính vào mật độ. `hộp:` một hộp nhấn; `hiển thị:` công thức hiển thị; `chú giải:` dòng `.formula-legend`; `bảng:` một bảng; `hình:` một tệp SVG trong `img/lec-08/` với độ rộng đặt trên trang; `listing:` khối `pre.algo-listing` (thụt một TAB mỗi mức); "(hiện dần k)" là `fragment` với `data-fragment-index="k"`.
+- **Ký hiệu của bộ tối ưu:** moment bậc hai của RMSProp và Adam viết $\nu$, $\hat\nu$ (điều phối viên 2026-12-31), để không trùng $\hat v(s,w)$ và không trùng phần thưởng $r$; ghi chú đang được sửa theo.
+- **Số hiệu khối:** theo ghi chú (Định nghĩa 08.1 … Nhận xét 08.21; Ví dụ 08.1 … 08.16; Tình huống 08.1, 08.2). "(Định nghĩa 08.k)" hay "(Mệnh đề 08.k)" tối đa một lần mỗi trang. Số của bài trước (`06.k`, `07.k`) chỉ ở ghi chú diễn giả, trừ dòng "Nhắc lại:" và câu "trường hợp riêng" (ở đó viết "Bài 07").
 
-Căn cứ: kế hoạch sửa đã duyệt ngày 2026-10-22 và ba báo cáo rà soát (cấu trúc–mạch, sinh viên–mật độ, RL–toán), xem `review-log.md`, mục "Đợt sửa 2026-10-22". Bản đồ này thay bản đồ cũ ở cuối tệp.
+## 1. Câu hỏi, bìa, mục tiêu, khung chung
 
-**Vấn đề trung tâm.** Học $q_*$ với tập hành động hữu hạn khi quan sát là vector liên tục hoặc ảnh và không có mô hình môi trường (sửa ở R1; trước đó "quan sát là ảnh"). Ba thách thức của nguồn (tr. 12): tối ưu không lồi trên tham số mạng, mục tiêu bootstrap phụ thuộc chính tham số đang học, phân phối dữ liệu dịch chuyển theo chính sách hành vi.
+### 1.1 Câu hỏi trung tâm
 
-| mạch | loại | chức năng | đầu vào | đầu ra | đóng góp cho vấn đề trung tâm | trang tiêu đề mạch | thời lượng |
-|---|---|---|---|---|---|---|---:|
-| 1. Mở đầu | mở bài | Nhắc lại Q-learning bảng và Q-learning bán gradient tuyến tính, nêu ký hiệu, mục tiêu, nội dung và vấn đề trung tâm | Bài 06: Q-learning bảng, hành vi–chính sách đích, điều kiện hội tụ; Bài 07: $\hat q(s,a,w)=x(s,a)^\top w$, bán gradient, bộ ba bất ổn | Nhu cầu một hàm giá trị hành động học từ quan sát thô; ba thách thức làm khung cho mạch 2–6 | Phát biểu bài toán và câu trả lời có điều kiện của từng mạch | không có (bìa là trang tiêu đề của mạch mở đầu) | 10 |
-| 2. Mạng giá trị hành động và mục tiêu hồi quy | khái niệm | Định nghĩa giao diện $\mathbf q_\theta(o)$, chỉ ra mục tiêu di động khi một tham số vừa dự đoán vừa tạo mục tiêu, đưa mạng mục tiêu và mục tiêu có mặt nạ | Nhu cầu từ mạch 1; mục tiêu Q-learning (Nhắc lại) | Mục tiêu $y$ có mặt nạ $(1-Z)$ tính từ $Q_{\theta^-}$; bộ sáu thành phần $(O_t,A_t,R_{t+1},O_{t+1},Z_{t+1},U_{t+1})$ | Với $\theta^-$ cố định giữa hai lần đồng bộ, mỗi mẫu chuyển có một nhãn hồi quy cố định | `L08-M2T`, `id="mach-2"` | 25 |
-| 3. Bộ nhớ phát lại | khái niệm | Nêu tương quan của mẫu liền nhau (vấn đề), cơ chế lưu và lấy mẫu đều, dữ liệu khác chính sách, giới hạn | Bộ sáu thành phần của mạch 2 | Mini-batch $\{(O_i,A_i,R_i,O'_i,Z_i,U_i)\}_{i=1}^b$ lấy đều từ $\mathcal D$ | Lấy đều từ bộ nhớ làm giảm tương quan ngắn hạn; dữ liệu vẫn không i.i.d. theo một phân phối cố định | `L08-M3T`, `id="mach-3"` | 15 |
-| 4. Hàm mất mát và thuật toán DQN | thuật toán | Viết hàm mất mát với dừng gradient, tính tay một mini-batch, ghép thu thập, tối ưu và đồng bộ thành thuật toán với hai bộ đếm, kiểm kích thước tensor và lỗi cài đặt | $y_i$ (mạch 2), mini-batch (mạch 3) | Gradient $\nabla_\theta L_B$ cho bộ tối ưu; thuật toán DQN đầy đủ | Gradient chỉ đi qua $Q_\theta(O_i,A_i)$; $\theta^-\leftarrow\theta$ sau mỗi $C$ bước tối ưu | `L08-M4T`, `id="mach-4"` | 30 |
-| 5. Bộ tối ưu theo gradient | thuật toán (phụ trợ) | Viết SGD, RMSprop, Adam theo tọa độ và so sánh trạng thái phụ, siêu tham số | $g_j=\nabla_\theta L_{B_j}$ từ mạch 4 | Quy tắc cập nhật $\theta$ cùng giới hạn: lựa chọn bộ tối ưu không đổi công thức mục tiêu, cách thu thập dữ liệu hay lớp hàm, nên không loại được nguồn bất ổn (sửa ở R1) | Bộ tối ưu chỉ quyết định cách đổi gradient thành bước tham số; không bộ tối ưu nào loại được nguồn bất ổn ở mục tiêu, dữ liệu, lớp hàm | `L08-M5T`, `id="mach-5"` | 10 |
-| 6. Bất ổn và phạm vi bảo đảm của DQN | kết quả, giới hạn | Đặt hai cơ chế cạnh hai nguồn bất ổn, lượng hóa độ thay đổi của mục tiêu tại mốc đồng bộ, áp bộ ba bất ổn vào DQN, thiết kế thí nghiệm loại bỏ | Thuật toán (mạch 4), giới hạn bộ tối ưu (mạch 5), bộ ba bất ổn (Nhắc lại Bài 07) | Kết luận có điều kiện: hai cơ chế giảm hai nguồn bất ổn, không tạo bảo đảm hội tụ | Khi đủ xấp xỉ hàm, bootstrap và dữ liệu khác chính sách, không có bảo đảm hội tụ tổng quát | `L08-M6T`, `id="mach-6"` | 15 |
-| 7. Tổng kết và chuyển tiếp | kết bài | Bảng kết quả–giả thiết, bảng so sánh phương pháp, bài tổng hợp, trả lời vấn đề trung tâm, câu hỏi tự kiểm tra, bài tập về nhà và tài liệu đọc | Kết quả của mạch 2–6 | Câu trả lời có điều kiện cho vấn đề trung tâm; nối Bài 09 | Tổng hợp; không thêm khái niệm mới | `L08-M7T`, `id="mach-7"` | 15 |
+"Khi quan sát quá lớn để thiết kế đặc trưng, học giá trị hành động bằng mạng nơ-ron thế nào để quá trình học ổn định?" (đoạn dẫn của ghi chú; dàn ý 1.1). Hộp "Câu hỏi:" ở `L08-1-10`, sau trang bài toán và trang ứng dụng (TB33 dòng 329 của `NGUYEN-TAC-HOC-PHAN.md`: trang "Vấn đề trung tâm" đứng sau hiện tượng mở bài; như deck 04–07); nhắc lại ở `L08-6-03` cùng câu trả lời có điều kiện cho cả bài. Câu trả lời từng mạch chỉ ở ghi chú diễn giả của `L08-1-10` (NT11).
 
-Tổng: $10+25+15+30+10+15+15=120$ phút trên lớp; 30 phút chữa bài ngoài 120 phút. Từ 2026-11-13, bài trên lớp `X04` của mạch 5 dùng 3 phút trong 30 phút chữa bài (mạch 5: $10+3$ phút), còn 27 phút. Mã trang tiêu đề mạch dùng dạng `L08-MNT` vì mã trang của bài không có tiền tố mạch bằng chữ cái; quy ước `<tiền tố>T` của `AGENTS.md` áp dụng cho trường hợp này.
+### 1.2 Bìa (NT-RL-8, sửa 2026-12-26)
 
-### Danh sách trang theo mạch (mục tiêu của đợt sửa)
+Bìa không có dòng luận điểm: `h3` "Học tăng cường và lập kế hoạch · Bài 08", `h1` "Mạng Q sâu: bộ nhớ phát lại và mạng mục tiêu" (dàn ý 1.0; VP-RL-11, tiếng Việt trước), tên trường, năm học (khuôn bìa deck 05–07). Ý trung tâm ở trang "Vấn đề trung tâm" và ở ghi chú diễn giả của bìa.
 
-Ký hiệu cột "C0": vị trí sau bước C0 (chỉ di chuyển trang, bỏ CSS cục bộ, chưa thêm hay bỏ trang). "chưa có" là trang sẽ thêm ở bước sau.
+### 1.3 Mục tiêu học tập (NT-RL-13, NT34)
 
-| mạch | mã | tiêu đề dự kiến | quyết định | lý do | C0 |
-|---|---|---|---|---|---|
-| 1 | `L08-01` | Deep Q-Learning (bìa) | sửa | Bỏ phụ đề "Từ…đến…"; thêm câu luận đề, đơn vị, năm học | 1.1 |
-| 1 | `L08-01b`, `L08-01b2` | Tiên quyết và quy ước (hai trang cùng tiêu đề) | thêm (gộp `L08-04`, `L08-05`) | Dòng "Nhắc lại:" cho Q-learning bảng và giả thiết hội tụ (MDP hữu hạn, phần thưởng bị chặn, $\gamma<1$, mọi cặp cập nhật vô hạn lần, Robbins–Monro theo cặp), Q-learning bán gradient tuyến tính có đủ bộ ba bất ổn, mạng nhiều tầng và mạng tích chập học $\theta$ bằng lan truyền ngược | 1.2–1.3 (S2) |
-| 1 | `L08-04` | (gộp vào `L08-01b`) | gộp, bỏ trang riêng | Bài 06 đã dạy; $Z$ xuất hiện trước định nghĩa | đã bỏ ở S2 |
-| 1 | `L08-05` | (gộp vào `L08-01b`; ý khác chính sách sang `L08-05r`) | gộp, bỏ trang riêng | "replay" dùng trước khi giới thiệu; 82 âm tiết; lý do không cần tỉ số lấy mẫu quan trọng phải sửa | đã bỏ ở S2; ý dữ liệu khác chính sách trong bộ nhớ viết lại ở `L08-05r` |
-| 1 | `L08-01c` | Tiên quyết và quy ước (cùng tiêu đề) | thêm | Dòng "Ký hiệu:" và bảng: $O_t$, $S_t$, $\mathcal A$ hữu hạn, $R_{t+1}$, $\gamma$, $\theta$, $t$, $k_{\mathrm{opt}}$, $i$, $\epsilon_{\mathrm{exp}}$ ($\varepsilon$ của Bài 06), $\epsilon_{\mathrm{opt}}$; $q_i$ khai báo ở `L08-17` | 1.4 (S3) |
-| 1 | `L08-02` | Mục tiêu học tập | sửa | Sáu mục tiêu ứng mạch 2–7 (`outline.md`) | 1.5 (S4) |
-| 1 | `L08-02b` | Nội dung | thêm | Bảy mục khớp trang tiêu đề mạch và `#/N`; dòng đọc trước: Sutton và Barto (2018), §11.3, §16.5; Mnih và cộng sự (2015) | 1.6 (S5) |
-| 1 | `L08-02c` | Vấn đề trung tâm | thêm (gộp ý quy mô của `L08-06`) | Một dòng bài toán, một dòng trả lời có điều kiện cho mỗi mạch 2–6 | 1.7 (S6) |
-| 1 | `L08-06` | (gộp vào `L08-02c` và `L08-03`) | gộp, bỏ trang riêng | Cảnh báo phủ định cận mẫu chưa từng nêu trên mặt trang | đã bỏ ở S6; ý "số ô tăng theo $\lvert\mathcal S\rvert\lvert\mathcal A\rvert$" sang bước `L08-03`, ý "xấp xỉ hàm cần giả thiết cấu trúc mới có bảo đảm" sang bước `L08-30` |
-| 2 | `L08-M2T` | 2. Mạng giá trị hành động và mục tiêu hồi quy | thêm | Trang tiêu đề mạch, điểm vào mạch 2 | 2.0 (S7) |
-| 2 | `L08-03` | Giới hạn của bảng giá trị hành động | sửa | Nhu cầu; Lunar Lander rời rạc hóa $9\,216$ ô, $1\,935$ ô có mẫu sau $2\,000$ lượt (thực hành Bài 05; ghi chú bài giảng, Ví dụ 08.1; sửa 2026-11-13, trước đó $1\,896$); sửa nhãn SVG | 2.2 (S8) |
-| 2 | `L08-31` | Ví dụ: đầu vào bốn khung Atari | sửa, chuyển lên | Ví dụ cho giao diện; bốn khung phải có trước $[b,4,h,w]$ ở `L08-20` | 2.3 (S9) |
-| 2 | `L08-07` | Mạng giá trị hành động | tách | Chỉ giữ giao diện (Định nghĩa, hình vector đầu ra, dòng "Giả thiết:" Markov); phản ví dụ một mạng sang `L08-07b`, hai bản sao và $\theta^-\leftarrow\theta$ sang `L08-07c` | 2.4 (S10) |
-| 2 | `L08-32` | Bốn khung và tính Markov | sửa, chuyển lên | Hình một khung–bốn khung thay hai thẻ chữ; dòng điều kiện Markov; Câu hỏi và Lời giải; 44 âm tiết; `data-note-topic-id` đổi sang `lec-08-topic-02` (2026-11-13, theo mốc của ghi chú) | 2.5 (S11) |
-| 2 | `L08-07b` | Ví dụ: một tham số tạo cả dự đoán lẫn mục tiêu | thêm | $Q_\theta=\theta$, $R=1$, $\gamma=0{,}9$, $\theta_0=0$, $\alpha=0{,}5$: $y=1$, $\theta_1=0{,}5$, mục tiêu mới $1{,}45$; hình trục giá trị trước/sau | 2.6 (S12) |
-| 2 | `L08-07c` | Mạng mục tiêu | thêm (nhận hình của `L08-16`, vẽ lại) | Nhu cầu $y$: $1\to1{,}45$; định nghĩa $Q_{\theta^-}$; khởi tạo $\theta^-\leftarrow\theta$, đồng bộ khi $k_{\mathrm{opt}}\bmod C=0$; định nghĩa đồng bộ trước `L08-08` | 2.7 (S13) |
-| 2 | `L08-08` | Mục tiêu hồi quy | sửa | Dòng "Ký hiệu:" định nghĩa $Z$ trước khi dùng; Định nghĩa mục tiêu hồi quy; $q_t$, $\delta_t$; hồi quy với $\theta^-$ cố định | 2.8 (S14) |
-| 2 | `L08-09` | Ví dụ: mục tiêu tại mẫu chuyển kết thúc | sửa | Mẫu 2 của ví dụ xuyên suốt "mini-batch hai mẫu chuyển", viết theo chỉ số $t$; Câu hỏi bỏ mặt nạ | 2.9 (S15) |
-| 2 | `L08-12` | Kết thúc và cắt ngắn | sửa | $U=1,Z=0$ vẫn bootstrap; đặt lại khi $Z\lor U$; mặt nạ chỉ $1-Z$; hình hai nhánh; ví dụ mẫu 1 bị cắt ngắn; dòng tự đặt lại sang `L08-13` | 2.10 (S16) |
-| 2 | `L08-12b` | Ví dụ: mục tiêu tại mẫu chuyển bị cắt ngắn | thêm (tách từ `L08-12` ở R2) | Mẫu 1 của ví dụ xuyên suốt bị cắt ngắn: $y_t=4{,}6$; Câu hỏi mặt nạ gộp: $y_t=1$ | 2.11 (R2) |
-| 3 | `L08-M3T` | 3. Bộ nhớ phát lại | thêm | Trang tiêu đề mạch, điểm vào mạch 3; topic-18 | 3.0 (S17) |
-| 3 | `L08-28` | Tương quan giữa các mẫu chuyển liên tiếp | sửa, chuyển lên | Vấn đề đứng trước cơ chế; hình dải quỹ đạo; ví dụ cỡ mẫu hiệu dụng; topic-18 | 3.1 (S18) |
-| 3 | `L08-13` | Bộ nhớ phát lại | sửa | Nhu cầu:, định nghĩa $\mathcal D$ (bộ đệm vòng, ghi đè mẫu cũ nhất, $b$ lần rút đều), ví dụ $N=6$ sau $8$ bước; quan sát cuối khi tự đặt lại, không nêu tên trường API; hình vẽ lại | 3.2 (S19) |
-| 3 | `L08-05r` | Dữ liệu khác chính sách trong bộ nhớ | thêm (từ `L08-05`) | Hai nguồn khác chính sách; lý do không cần tỉ số lấy mẫu quan trọng đã sửa (Sutton và Barto 2018, §6.6, §7.3); hình hai phiên bản hành vi đổ vào bộ nhớ; topic-19 | 3.3 (S20) |
-| 3 | `L08-14` | Giới hạn của bộ nhớ phát lại | sửa | Bảng hai cột "Làm được" / "Còn lại" (2026-11-13; trước đó hai thẻ "Làm được" / "Không bảo đảm"); Câu hỏi $N=6$, $b=2$ không hoàn lại: $1/\binom62=1/15$ và cặp liền nhau $5/15=1/3$ | 3.4 (S21) |
-| 4 | `L08-M4T` | 4. Hàm mất mát và thuật toán DQN | thêm | Trang tiêu đề mạch, điểm vào mạch 4; topic-09 | 4.0 (S22) |
-| 4 | `L08-17` | Hàm mất mát trên mini-batch | sửa, chuyển lên đầu mạch | $q_i$, $y_i$, $L_B$ định nghĩa trước đồ thị tính; thêm dòng "Lưu ý: với $\theta^-$ và mini-batch cố định, $L_B$ vẫn không lồi theo $\theta$ vì $Q_\theta$ phi tuyến; bộ tối ưu không bảo đảm cực tiểu toàn cục." (giữ lời hứa của ghi chú `L08-02c` về khó khăn không lồi, quyết định R1 mục 5); $L_B$ viết không có $\operatorname{sg}$, mục tiêu là hằng theo $\theta$ | 4.1 (S23) |
-| 4 | `L08-10` | Dừng gradient ở mục tiêu | sửa (gộp `L08-15`) | "Nhắc lại:" bán gradient Bài 07; định nghĩa $\operatorname{sg}$ và phép chọn theo hành động; hình vẽ lại với nhãn hai đường tính (nhận từ `L08-15`); hết tràn khung | 4.2 (S24) |
-| 4 | `L08-10b` | Dừng gradient ở mục tiêu (cùng tiêu đề) | thêm (tách từ `L08-10`) | Dạng cài đặt $L_B$ với $\operatorname{sg}$, gradient; $\nabla_\theta y_i=0$ khi $\theta^-$ riêng; Câu hỏi một tham số: $-2$ so với $-0{,}2$ | 4.3 (S24) |
-| 4 | `L08-15` | (gộp vào `L08-10`) | gộp, bỏ trang riêng | Trùng hình và công thức của `L08-10`; hai thẻ thành nhãn "đường tạo mục tiêu / đường dự đoán" trên hình; trang xóa ở S24 | đã bỏ (S24) |
-| 4 | `X01` | Bài tập: một mini-batch | sửa | Đề bài: bảng cùng khuôn ví dụ xuyên suốt; Câu hỏi $y_i,\delta_i,L_B,\partial L_B/\partial q_i$; lời giải chuyển sang `L08-21`; "Gợi ý:" trong ghi chú | 4.4 (S25) |
-| 4 | `L08-21` | Bài tập: một mini-batch (lời giải) | sửa | Dữ liệu đặt lại trong dòng "Lời giải:"; bảng từng bước (mục tiêu có mặt nạ, sai số, đạo hàm theo $q_i$); $L_B=1{,}25$; Câu hỏi dấu cập nhật với giả thiết hai biến riêng | 4.5 (S26) |
-| 4 | `L08-11` | Vòng huấn luyện DQN | sửa | Nhu cầu:; dòng hai bộ đếm $t$, $k_{\mathrm{opt}}$; SVG vẽ lại thành hai vòng ($O'$, $\epsilon_{\mathrm{exp}}$-tham lam, mọi cạnh có nhãn, đồng bộ mỗi $C$ bước tối ưu) | 4.6 (S27) |
-| 4 | `L08-18a` | Thuật toán DQN: đầu vào và khởi tạo | thêm (tách từ `L08-18`) | Đầu vào ($\gamma\in[0,1)$, bộ tối ưu, ngân sách $T$), bảng năm số nguyên dương mỗi số một dòng nghĩa, Đầu ra, Khởi tạo | 4.7 (S28) |
-| 4 | `L08-18` | Thuật toán DQN: tương tác và lưu | sửa | "Lặp khi $t<T$"; bước 1–4 mỗi bước một dòng (thăm dò, thực hiện, lưu với quan sát cuối, đặt lại khi $Z\lor U$ rồi tăng $t$); đầu vào và khởi tạo đã chuyển sang `L08-18a` (S28) | 4.8 (S29) |
-| 4 | `L08-19` | Thuật toán DQN: tối ưu và đồng bộ | sửa | Điều kiện tối ưu; bước 5–9 (rút đều, phép chọn theo hành động, mục tiêu trong $\operatorname{sg}$, cập nhật rồi tăng $k_{\mathrm{opt}}$, kiểm $C$); "Quay lại bước 1", dừng khi $t=T$ | 4.9 (S30) |
-| 4 | `L08-19b` | Ví dụ: truy dấu hai bộ đếm | thêm (R4) | Dữ kiện $N=6$, $b=2$, $N_{\mathrm{start}}=3$, $F=2$, $C=2$, $T=10$; bảng bốn hàng; Câu hỏi thứ tự kiểm $C$ | 4.10 (R4) |
-| 4 | `L08-16` | (bỏ; hình sang `L08-07c`, thứ tự sang ghi chú `L08-19`) | bỏ | Trùng bước 8–9 của giả mã; xóa ở S30 | — (S30) |
-| 4 | `L08-20` | Kích thước tensor của mini-batch Atari | sửa | "Nhắc lại:" bốn khung $H\times W$, $H=W=84$; hình vẽ lại với $[b,4,H,W]$; dòng kiểu; dòng thiết bị tính | 4.11 (S31) |
-| 4 | `X02` | Bài tập: lỗi cài đặt mục tiêu DQN | sửa | Đề: dòng giải nghĩa `step`, `final_obs`; mã lỗi hai phần (thu thập, mini-batch); Câu hỏi năm lỗi | 4.12 (S32) |
-| 4 | `X02b` | Bài tập: lỗi cài đặt mục tiêu DQN | thêm (tách lời giải) | "Lời giải:" một dòng tóm năm sửa; mã đã sửa | 4.13 (S32) |
-| 5 | `L08-M5T` | 5. Bộ tối ưu theo gradient | thêm | Trang tiêu đề mạch, điểm vào mạch 5 | 5.0 (S33) |
-| 5 | `L08-22` | Vai trò của bộ tối ưu | sửa | "Nhu cầu:"; hình `optimizer-step.svg` (chuỗi $B_j\to L_{B_j}\to g_j\to$ Update $\to\theta_j$, $j=k_{\mathrm{opt}}$); công thức $g_j$, $\theta_j$; "Ký hiệu:"; câu R1-2; bỏ dẫn chiếu "bước 8 giả mã" | 5.1 (S34) |
-| 5 | `L08-23` | Hạ gradient ngẫu nhiên (SGD) | sửa | "Nhu cầu:"; công thức; dòng "Không có trạng thái phụ; mọi tọa độ cùng hệ số $\eta$" (R5 gộp hai thẻ); ví dụ $L=\tfrac12(100\theta_1^2+\theta_2^2)$, $g_j=(2;\,0{,}02)$, $\eta=0{,}1$; dòng hệ số mỗi bước (R5) | 5.2 (S35) |
-| 5 | `L08-24` | RMSprop | sửa | "Nhu cầu:" giới hạn SGD với $\eta<0{,}02$ trên $L=\tfrac12(100\theta_1^2+\theta_2^2)$ (R5); "Ký hiệu:" $\odot,\oslash$, căn, $v_0$, $\rho$; công thức; "Ví dụ." một bước; "Ý nghĩa:" | 5.3 (S36) |
-| 5 | `L08-25` | Adam | sửa | "Nhu cầu:" từ RMSprop; "Ký hiệu:" $m_0=v_0=0$, $\beta_1,\beta_2$; hai dòng công thức; "Ý nghĩa:" hiệu chỉnh lệch, bước đầu $\approx\eta$; sửa tràn phải | 5.4 (S37) |
-| 5 | `X04` | Bài tập: bước đầu của Adam | thêm (2026-11-13) | Cụm "Bộ tối ưu" chưa có bài với "Lời giải:" trên mặt trang; đề và kết quả theo Ví dụ 08.22 của ghi chú ($g_1=(2;\,0{,}02)$, $\eta=0{,}005$, $\beta_1=0{,}9$, $\beta_2=0{,}999$): có hiệu chỉnh bước $(-0{,}005;\,-0{,}005)$, không hiệu chỉnh bước lớn gấp $\approx3{,}16$ lần | 5.6 (2026-11-13) |
-| 5 | `L08-26` | So sánh ba bộ tối ưu | sửa | "Ký hiệu:" $m_j,v_j,\hat m_j,\hat v_j$; bảng `phương pháp | trạng thái phụ | siêu tham số cần chỉnh | lượng trừ khỏi θ_{j-1}`; thí nghiệm có kiểm soát; câu kết R1-2 | 5.5 (S38) |
-| 6 | `L08-M6T` | 6. Bất ổn và phạm vi bảo đảm của DQN | thêm | Trang tiêu đề mạch, điểm vào mạch 6 | 6.0 (S39) |
-| 6 | `L08-27` | Hai nguồn bất ổn và hai cơ chế giảm | sửa | "Nhu cầu:" (bảng hội tụ, mạng có thể phân kỳ); bảng `Nguồn bất ổn \| Ví dụ \| Cơ chế giảm \| Điều còn lại` hai hàng (tương quan / bộ nhớ phát lại; mục tiêu theo tham số / mạng mục tiêu) với số tự đủ nghĩa ($\approx1{,}1$ mẫu độc lập; mục tiêu $1\to1{,}45$); tương quan không thuộc bộ ba bất ổn | 6.1 (S40) |
-| 6 | `L08-29` | Ví dụ: mục tiêu của mẫu chuyển qua mốc đồng bộ | sửa | Dữ kiện mẫu 1 ($R_1=1$, $Z_1=0$, $\gamma=0{,}9$); hình bậc thang `target-sync-step.svg` (max $4\to5$, $y_1$: $4{,}6\to5{,}5$); dòng "Tính:"; công thức $\Delta y_i$; "Diễn giải:" $\Delta y_1=0{,}9$, sáu thành phần không đổi | 6.2 (S41) |
-| 6 | `L08-30` | Bộ ba bất ổn trong DQN | sửa | "Nhắc lại:" bộ ba bất ổn; hình `deadly-triad.svg` vẽ lại (ba hộp yếu tố với dạng trong DQN, hội về "DQN có đủ ba yếu tố"); dòng phạm vi bảo đảm (bỏ một yếu tố hoặc giả thiết mạnh; $q_*$ thuộc lớp hàm, dữ liệu bao phủ chưa đủ, sửa ở R6); "Kết luận:" | 6.3 (S42, R6) |
-| 6 | `L08-30b` | Ví dụ: hai trạng thái với mạng mục tiêu | thêm | Dữ kiện TD(0) dự đoán, chỉ cập nhật $s_1\to s_2$, $\gamma=0{,}9$, $\alpha=0{,}1$; hình `two-state-shared.svg` ($x(s_1)=1$, $x(s_2)=2$, $R=0$); $w_{n+1}=1{,}08\,w_n$; $w_C=(1{,}8-0{,}8\cdot0{,}9^C)\,w^-$; $C=10$: $1{,}521$ so với $2{,}159$; "Diễn giải:" hệ số $\ge1{,}08>1$ | 6.4 (S43) |
-| 6 | `X03` | Bài tập: thí nghiệm loại bỏ | sửa, chuyển từ mạch 7 cũ | Hai dòng (bỏ bộ nhớ phát lại; bỏ mạng mục tiêu, $C=1$; trước 2026-11-13 là hai thẻ), mỗi dòng ≤ 15 âm tiết; hộp "Câu hỏi:"; lời giải chuyển sang `X03b`; topic-12 | 6.5 (S44) |
-| 6 | `X03b` | Bài tập: thí nghiệm loại bỏ | thêm (tách từ `X03`) | "Lời giải:" sáu dòng: đổi một thành phần; giữ cố định; cùng tập hạt giống, ghép cặp; đo; báo trung bình hoặc trung vị và độ phân tán (dòng kết "Dự đoán cần đo; không suy ra hội tụ." thay ngày 2026-11-13 bằng "Kết luận: so hiệu theo từng hạt giống.") | 6.6 (S44) |
-| 7 | `L08-M7T` | 7. Tổng kết và chuyển tiếp | thêm | Trang tiêu đề mạch, điểm vào mạch 7 | 7.0 (S45) |
-| 7 | `L08-34` | Kết quả và giả thiết của bài | sửa | Bảng `Kết quả \| Giả thiết không được bỏ \| Công thức hoặc thuật toán`, bốn hàng: mạng giá trị hành động, mục tiêu hồi quy, gradient của hàm mất mát, bộ nhớ phát lại | 7.1 (S46) |
-| 7 | `L08-34b` | Kết quả và giả thiết của bài | thêm (tách từ `L08-34`) | Cùng bảng, ba hàng: bộ tối ưu, đồng bộ, phạm vi bảo đảm; một dòng kết | 7.2 (S46) |
-| 7 | `L08-K1` | So sánh Q-learning bảng, tuyến tính và DQN | thêm | "Nhắc lại:" mục tiêu chung $y=R+\gamma(1-Z)\max_{a'}\hat Q(O',a')$; bảng `Phương pháp \| Quy tắc cập nhật \| Dữ liệu dùng \| Điều kiện dừng` ba hàng; dòng hành vi $\epsilon_{\mathrm{exp}}$-tham lam ($\varepsilon$ của Bài 06), điều kiện dừng không phải tiêu chuẩn hội tụ | 7.3 (S47) |
-| 7 | `L08-K1b` | So sánh Q-learning bảng, tuyến tính và DQN | thêm (tách từ `L08-K1`) | Bảng `Phương pháp \| Giả thiết không được bỏ \| Kết luận` ba hàng | 7.4 (S47) |
-| 7 | `L08-K2` | Bài tập: một bước DQN trên CartPole | thêm | Bài tổng hợp (đề); dòng bối cảnh CartPole-v1 ($R=1$ mỗi bước, $Z=1$ khi cột đổ hay xe ra ngoài, $U=1$ ở bước $500$); dữ kiện $\gamma$, $b$, $C$, $k_{\mathrm{opt}}=999$; bảng cùng khuôn ví dụ xuyên suốt thêm cột $U_i$; "Câu hỏi:" (a)–(d); lời giải ở `L08-K3` | 7.5 (S48) |
-| 7 | `L08-K3` | Bài tập: một bước DQN trên CartPole | thêm | "Lời giải:" đặt lại dữ kiện $(R_i,Z_i,U_i,m_i,q_i)$; bảng `câu | mẫu 1 | mẫu 2`: $y=(10;\,1)$, $\delta=(1;\,-1)$ và $\partial L_B/\partial q=(-1;\,1)$, $L_B=1$, mặt nạ gộp $y_1=1$, $\delta_1=-8$ (sai vì cắt ngắn không kết thúc MDP); (d) $k_{\mathrm{opt}}=1000$ thì đồng bộ; "Kết luận:" | 7.6 (S49) |
-| 7 | `L08-K4` | Trả lời vấn đề trung tâm | thêm | Hộp bài toán như `L08-02c`; năm dòng đánh số 2–6, mỗi dòng một kết luận có điều kiện của phần tương ứng; dòng "Nguồn:" | 7.7 (S50) |
-| 7 | `L08-33` | Câu hỏi tự kiểm tra | sửa | Hộp "Câu hỏi: trả lời và nêu kết quả đã dùng." với bốn câu (bộ nhớ phát lại; mạng mục tiêu; mẫu bị cắt ngắn; bộ tối ưu thích nghi); bỏ hộp chỉ đường; lời giải trong ghi chú diễn giả | 7.8 (S51) |
-| 7 | `L08-K5` | Bài tập về nhà và tài liệu đọc | sửa | Trang thêm ở S52; sửa 2026-10-23 khi `exercises.md` có Bài tập 08.6–08.19; sửa 2026-11-13 theo `exercises.md` làm lại ngày 2026-11-12 (tệp gồm 08.8, 08.9; ghi chú có 08.1–08.7). Bảng `Mạch \| Bài tập` sáu hàng chép đúng bảng mở đầu của `exercises.md` (2: ghi chú 08.1, 08.4; 3: 08.9, ghi chú 08.6; 4: ghi chú 08.1, 08.2, 08.4, 08.7; 5: 08.8, ghi chú 08.5 (a); 6: ghi chú 08.3, 08.5 (b); 7: ghi chú 08.4); "Tài liệu đọc:" Sutton và Barto (2018) §11.3, §16.5, Mnih và cộng sự (2015); liên kết "Ghi chú bài giảng · Bài tập" tới viewer; dòng nối Bài 09 có liên kết; trang cuối deck | 7.10 (S52) |
+Trang `L08-1-03`: "Sau bài này, sinh viên có thể:" rồi năm dòng (NT-RL-13: 3–5 dòng; chốt 6 của điều phối viên, vòng 1). Ghi chú giữ sáu mục tiêu; dòng 3 gộp mục tiêu 3 (chạy tay DQN) và 4 (dùng lại mẫu cũ) của ghi chú, dòng 5 viết "bước tối ưu thích nghi" thay "bước Adam" vì tên Adam chỉ giải nghĩa ở `L08-4-03` (mục 7, lệch 1). Tính âm tiết: "TD" 2, "DQN" 3, "Q-learning" 3.
 
-Số trang sau đợt sửa dự kiến: 37 trang hiện có − 5 trang bỏ (`L08-04`, `L08-05`, `L08-06`, `L08-15`, `L08-16`) + 22 trang thêm (kể cả `L08-01b2`) = 54 trang, chưa tính `X02b` và các trang cùng tiêu đề được tách khi vượt trần mật độ.
+| # | Dòng trên trang | Âm tiết | Trang phục vụ | Bài tập của ghi chú | Bài tập của `exercises.md` |
+|---|---|---:|---|---|---|
+| 1 | Tính hàm mất mát TD của mạng Q trên một lô. | 12 | `L08-2-01`–`L08-2-07`, `L08-3-05`, `L08-3-08` | 08.1, 08.2(a) | 08.7 (gradient qua một nơ-ron), 08.8 (entropy chéo thay bình phương) |
+| 2 | Chạy tay Q-learning trực tuyến, đo hai nguồn bất ổn. | 12 | `L08-2-08`–`L08-2-15` | 08.2(b), 08.3 | — |
+| 3 | Chạy tay DQN, giải thích điều kiện dùng mẫu cũ. | 12 | `L08-3-01`–`L08-3-16`, `L08-3-21`, `L08-5-01`–`L08-5-03`, `L08-5-06` | 08.4, 08.6(a)–(d) | 08.10 (TD $n$ bước khác chính sách) |
+| 4 | Chứng tỏ mạng mục tiêu không ngăn phân kỳ. | 9 | `L08-3-17`–`L08-3-20` | 08.6(e) | — |
+| 5 | Tính bước thích nghi, đánh giá việc cắt phần thưởng. | 10 | `L08-4-01`–`L08-4-07`, `L08-5-04`, `L08-5-05`, `L08-5-07`, `L08-5-08` | 08.5, 08.6 | 08.9 |
 
-### Lệch khỏi trật tự nguồn (đợt sửa 2026-10-22)
+- Mỗi dòng có trang sinh viên làm đúng việc của động từ: dòng 1 ở `L08-2-05` (thay số $L_B$ trên $\tau_0$), `L08-2-07` (hướng bán gradient và gradient đầy đủ), `L08-3-08` (một bước trên lô hai mẫu); dòng 2 ở bảng chạy tay `L08-2-10`, hai trang đo `L08-2-11`, `L08-2-12`, "Câu hỏi:" `L08-2-14`; dòng 3 ở `L08-3-11`, `L08-3-12` (chạy), `L08-3-06`, `L08-3-07` (Mệnh đề 08.9 và ý tưởng chứng minh), `L08-5-01`, `L08-5-02` (giả thiết Markov bị vi phạm và chồng khung); dòng 4 ở `L08-3-18`, `L08-3-19` và "Câu hỏi:" `L08-3-20`; dòng 5 ở `L08-4-04` (ba bộ tối ưu), "Câu hỏi:" `L08-4-06`, `L08-5-04`, `L08-5-05` (cắt phần thưởng trên xe đua) và bài tổng hợp `L08-5-08`.
+- Dòng 1 bao cả việc đọc vector $\mathbf q_\theta(o)$ (Bài tập 08.1): đọc vector là bước đầu của mọi phép tính hàm mất mát.
+- Bài 08.7–08.10 của `exercises.md` theo bản bài tập đã rà (điều phối viên 2026-12-31): 08.7 mạch 2, 08.8 mạch 2, 08.9 mạch 4, 08.10 mạch 3. Bài 08.8 (entropy chéo thay bình phương) đổi hàm mất mát trên lô, nên xếp dòng 1; dàn ý 7.2 xếp nó ở mạch 4 (mục 7, lệch 10).
+- Trang khung (bìa, tiên quyết, mục tiêu, nội dung, vấn đề trung tâm, tiêu đề mạch, mạch "Tổng kết") phục vụ cả bài; các trang bài toán, ví dụ và ứng dụng của mạch 1 cho dữ liệu của mọi mục tiêu.
 
-1. Tr. 3–7 (tổng quan Q-learning) gộp vào "Tiên quyết và quy ước": Bài 06 đã dạy đầy đủ. Các ý chính giữ dưới dạng dòng "Nhắc lại:" (giá trị, phi mô hình, khác chính sách, cập nhật, $\epsilon_{\mathrm{exp}}$-tham lam, điều kiện hội tụ).
-2. Tr. 8–13 (độ phức tạp mẫu, khó mở rộng): bỏ hai cận theo `note-for-author.md`. Lý do (chuyển từ ghi chú diễn giả `L08-02c` ngày 2026-11-13): hai cận ở tr. 9 và 11 không nêu mô hình lấy mẫu và xác suất thành công, chỉ nêu định tính điều kiện khám phá, nên không dùng được như định lý. Ý quy mô vào "Vấn đề trung tâm" và `L08-03`. Ba thách thức tr. 12 làm khung "Vấn đề trung tâm". Kết luận tr. 13 về khoảng cách lý thuyết–thực hành vào `L08-30`.
-3. Tr. 35 (Atari) chuyển lên mạch 2 làm ví dụ cho giao diện: giao diện thiếu ví dụ cụ thể, và `L08-20` dùng $[b,4,h,w]$ trước khi bốn khung được giới thiệu. Tr. 17 của nguồn đã nêu CNN cho đầu vào ảnh.
-4. Tr. 30 (tương quan có hại) chuyển lên đầu mạch 3: hành trình khái niệm đặt vấn đề trước cơ chế. Tr. 19 của nguồn cũng mở bộ nhớ phát lại bằng "To remove correlations".
-5. Tr. 31 và 33 (mục tiêu di động, mạng mục tiêu) đặt ở mạch 2 như bản trước; mạch 6 chỉ lượng hóa và đánh giá.
-6. Tr. 36 (thảo luận) vào ghi chú diễn giả của "Câu hỏi tự kiểm tra", như bản trước.
+### 1.4 Khung lý thuyết chung
 
-### Ngoại lệ mật độ
+- **Bài toán:** điều khiển từ quan sát lớn (Định nghĩa 08.1): MDP có trạng thái kết thúc, $p$ không đổi và không được đọc; tác tử thấy quan sát $O_t$ (ảnh hay vector), $\mathcal O$ lớn đến mức phần lớn quan sát gặp không quá một lần; quan sát Markov; $\mathcal A$ hữu hạn; tìm $Q_\theta(o,a)$ không qua hàm đặc trưng chọn trước sao cho chính sách tham lam theo $Q_\theta$ có lợi tức kỳ vọng cao.
+- **Đối tượng:** mạng Q $\mathbf q_\theta(o)\in\mathbb R^{\lvert\mathcal A\rvert}$, $Q_\theta(o,a)$; mạng mục tiêu $Q_{\theta^-}$; mẫu chuyển $(O,A,R,O',Z,U)$; lô $B$, cỡ $\lvert B\rvert$; mục tiêu $y_i$, dự đoán $q_i$, sai số TD $\delta_i$; $\operatorname{sg}$; hàm mất mát $L_B$; bộ nhớ $\mathcal D$, dung lượng $N$; $t$, $k_{\mathrm{opt}}$, $N_{\mathrm{start}}$, $F$, $C$, $T$; bước học $\alpha$; $\varepsilon$; chính sách hành vi $b$; $g$, $m$, $\nu$, $\hat m$, $\hat\nu$, $\rho$, $\beta_1$, $\beta_2$, $\epsilon_{\mathrm{opt}}$; chồng khung $\varphi_t$, số khung $L$.
+- **Giả thiết:** $\lvert R_{t+1}\rvert\le R_{\max}$; $0\le\gamma<1$; quan sát Markov để viết mục tiêu theo $O_{t+1}$; $Q_\theta$ khả vi theo $\theta$ hầu khắp nơi. Không giả thiết lồi, không giả thiết $q_*$ thuộc lớp hàm.
+- **Chuỗi định nghĩa → kết quả → phương pháp:** mạng Q (Định nghĩa 08.2) → hàm tuyến tính và bảng là mạng không tầng ẩn (Hệ quả 08.3) → hàm mất mát TD với mục tiêu dừng gradient (Định nghĩa 08.4) → lô một mẫu cho cập nhật bán gradient (Mệnh đề 08.5) → Q-learning trực tuyến với mạng (Thuật toán 08.6) → hai nguồn bất ổn (Nhận xét 08.7) → bộ nhớ phát lại (Định nghĩa 08.8) và mục tiêu một bước trên mẫu cũ (Mệnh đề 08.9) → mạng mục tiêu (Định nghĩa 08.10), mục tiêu DQN (Định nghĩa 08.11) → DQN (Thuật toán 08.12) với trường hợp riêng Q-learning trực tuyến (Hệ quả 08.13) → bộ ba bất ổn trong DQN, mạng mục tiêu trên mảnh hai trạng thái (Mệnh đề 08.16) → SGD, RMSProp, Adam (Định nghĩa 08.18) không đổi mục tiêu, dữ liệu, lớp hàm (Nhận xét 08.19) → chồng khung (Định nghĩa 08.20), tiền xử lý của DQN (Nhận xét 08.21), cắt phần thưởng (Ví dụ 08.15).
+- **Giới hạn:** không có định lý hội tụ cho DQN; tác dụng của bộ nhớ phát lại và mạng mục tiêu chỉ đo bằng thí nghiệm; $N$, $\lvert B\rvert$, $C$ chọn bằng thử; chồng khung không bảo đảm Markov; cắt phần thưởng đổi bài toán được học; mục tiêu dùng phép cực đại (dòng "**Lưu ý:**" ở `L08-6-06`; mặt trang không nêu tên bài sau, `luat-co-dinh.md`).
 
-`L08-01` (bìa): câu luận đề một câu 36 âm tiết trong hộp, ba dòng hiển thị, mỗi dòng ≤ 15 âm tiết; `CLAUDE.md` đòi luận đề một câu. `L08-02b` (Nội dung): 8 dòng > 6 vì phải liệt kê đủ bảy mạch và dòng đọc trước; 54 âm tiết. `L08-02c` (Vấn đề trung tâm), sau R1: 85 âm tiết > 60 (1,42 lần trần, dưới 1,5 lần), một dòng bài toán 17 âm tiết và năm dòng trả lời có điều kiện 15, 15, 10, 15, 13; quyết định R1 của điều phối viên mở rộng phạm vi bài toán (vector liên tục hoặc ảnh) và đổi các dòng "X: Y" thành câu điều kiện, nên số âm tiết tăng từ 70. Sau khi đổi "đích" thành "mục tiêu" (2026-10-22): 88 âm tiết theo `dens2.py` (1,47 lần trần, dưới 1,5 lần); ba lần "mục tiêu" thêm ba âm tiết, bỏ "được" ở dòng 5 bù một. `L08-12b` (Ví dụ: mục tiêu tại mẫu chuyển bị cắt ngắn), R2: cùng khuôn `L08-09`, 5 dòng chữ cộng một bảng một hàng; 38 âm tiết. `L08-32`, R2: dòng "Giả thiết:" 24 âm tiết trên hai dòng hiển thị (câu do điều phối viên duyệt nguyên văn ở R2, mục TB2), mỗi dòng hiển thị dưới 20. `L08-09` (Ví dụ: mục tiêu tại mẫu chuyển kết thúc), duyệt ở S15: 6 dòng chữ (dữ liệu, hai dòng tính, câu hỏi, lời giải, diễn giải) cộng một bảng một hàng bốn cột; 41 âm tiết; bảng giữ khuôn chung của ví dụ xuyên suốt, tách ra thành trang khác sẽ cắt rời dữ liệu khỏi phép tính. `L08-14` (Giới hạn của bộ nhớ phát lại), S21: 7 dòng hiển thị > 6 vì giữ bảng so sánh hai cột "Làm được / Không bảo đảm" (4 hàng, mỗi mục ≤ 7 âm tiết) cùng hộp câu hỏi hai dòng và một dòng lời giải; 59 âm tiết. `L08-18a` (Thuật toán DQN: đầu vào và khởi tạo), S28: 3 dòng chữ (Đầu vào hai dòng hiển thị, Đầu ra, Khởi tạo) cộng bảng năm hàng `ký hiệu | nghĩa`, tổng 8 dòng hiển thị > 6; kế hoạch đã duyệt và yêu cầu của điều phối viên đòi mỗi siêu tham số một dòng nghĩa, và năm số cùng miền $\mathbb N_+$ của một thuật toán không tách được sang trang khác; 60 âm tiết (bằng trần), mỗi dòng ≤ 17 âm tiết; đáy 686 px. `L08-19b` (Ví dụ: truy dấu hai bộ đếm), R4: 8 dòng hiển thị > 6 (dòng dữ kiện hai dòng, bảng bốn hàng, hộp câu hỏi, dòng lời giải), cùng khuôn trang ví dụ `L08-09`, `L08-12b`; khoảng 45 âm tiết; bảng là kết quả truy dấu, tách ra sẽ rời dữ kiện khỏi phép tính; điều phối viên chấp nhận ở R4. `L08-26` (So sánh ba bộ tối ưu), S38: 68 âm tiết, sau R5 73 âm tiết (trần 80 của trang bảng so sánh; dòng "Ký hiệu:" hai dòng hiển thị); dòng kết 25 âm tiết trên hai dòng hiển thị (câu R1-2 do điều phối viên duyệt nguyên văn), mỗi dòng hiển thị dưới 20 âm tiết. `L08-27` (Hai nguồn bất ổn và hai cơ chế giảm), S40: khoảng 73 âm tiết (script 71, cộng 1 cho "nơ&#8209;ron" và 1 cho "mục&nbsp;tiêu"; trần 80 của trang bảng so sánh: hai nguồn bất ổn so trên cùng ba tiêu chí); một dòng "Nhu cầu:" 18 âm tiết cộng bảng bốn cột hai hàng, mỗi ô ≤ 10 âm tiết; cột "Ví dụ" do điều phối viên yêu cầu nhắc lại số ngay trên trang thay cho dẫn chiếu trang trước; đáy 593 px. `L08-34`, `L08-34b` (Kết quả và giả thiết của bài), S46: bảng tổng kết theo `CLAUDE.md` (trần 80): 69 và 68 âm tiết (sau R7: 70 và 72, `L08-34b` thành 4 hàng, đáy 640 và 664 px), bảng 4 và 3 hàng (mỗi hàng hai đến ba dòng hiển thị), nên số dòng hiển thị vượt 6; tách thêm sẽ cắt bảng tổng kết thành ba trang; đáy 683 và 654 px. `L08-19` (Thuật toán DQN: tối ưu và đồng bộ), S30: 7 dòng > 6 (dòng điều kiện, năm bước giả mã 5–9, dòng "Quay lại bước 1"); `CLAUDE.md` cho phép giả mã tới 8 dòng trên một trang, và tách dòng điều kiện hay dòng quay lại khỏi các bước sẽ làm mất phạm vi của điều kiện; 33 âm tiết; đáy 629 px. `X02`, `X02b` (Bài tập: lỗi cài đặt mục tiêu DQN), S32: khối mã 7 và 9 dòng (một dòng trống tách phần thu thập khỏi phần mini-batch) là nội dung của bài tập, không tách được; chữ ngoài khối mã 41 và 13 âm tiết, 2 và 1 khối chữ. `pre` giữ `style="font-size:.94em;width:100%"`: chủ đề `white.css` đặt `pre` ở $0{,}55$ em, `lecture-slide.css` không có lớp cho khối mã và quy ước của đợt sửa không thêm CSS; $0{,}94\times0{,}8$ em của trang cho khoảng $0{,}75$ em, đúng mức tối thiểu. `L08-K1`, `L08-K1b` (So sánh Q-learning bảng, tuyến tính và DQN), S47: hai bảng so sánh theo `CLAUDE.md` "Conclusion strand" (trần 80): 76 và 79 âm tiết; bảng ba hàng với mỗi hàng hai đến ba dòng hiển thị cộng một dòng "Nhắc lại:" và một dòng kết (`L08-K1`), nên số dòng hiển thị vượt 6; tách thêm sẽ cắt một bảng so sánh ra hai trang; đáy 699 và 622 px. `L08-K2` (Bài tập: một bước DQN trên CartPole), S48: 8 dòng hiển thị > 6 (dòng bối cảnh, dòng dữ kiện, bảng tiêu đề và hai hàng, ba dòng câu hỏi), cùng khuôn trang bài tập `X01` và trang ví dụ `L08-19b`; bảng là dữ kiện của cả bốn câu, tách ra sẽ rời dữ kiện khỏi câu hỏi; 41 âm tiết; đáy 683 px. `L08-K3` (Bài tập: một bước DQN trên CartPole, lời giải), S49: 8 dòng hiển thị > 6 (dòng "Lời giải:" hai dòng, bảng bốn hàng, dòng (d), dòng kết luận), cùng khuôn `L08-21`; dữ kiện đặt lại trên trang theo yêu cầu tự đủ nghĩa; 43 âm tiết; đáy 681 px. `L08-K4` (Trả lời vấn đề trung tâm), S50: 98 âm tiết (sau R7: 99; sau F2: 90, trong đó dòng "Nguồn:" 17 và phần nội dung 73, sau khi bỏ "ngắn hạn" ở dòng 3 và vế "đánh giá qua nhiều lần chạy" ở dòng 6, vế này còn ở ghi chú diễn giả; đáy 669 px) theo `dens2.py`, trong đó dòng "Nguồn:" bắt buộc của trang này (`CLAUDE.md` "Conclusion strand") chiếm 17 (tên riêng, năm, số mục); phần nội dung 81 âm tiết, 1,35 lần trần 60, dưới 1,5 lần; cùng khuôn và lý do với `L08-02c` (hộp bài toán và năm câu trả lời có điều kiện, một cho mỗi phần 2–6, không tách được mà không mất sự đối ứng với `L08-02c`); mỗi dòng ≤ 19 âm tiết; đáy 669 px. `L08-K5` (Bài tập về nhà và tài liệu đọc), S52 và R7: 80 âm tiết (trần 80 của trang tổng kết), 8 dòng hiển thị (bảng `Mạch | Bài tập` tiêu đề và bốn hàng ở cột trái; ba dòng tài liệu đọc, liên kết, nối Bài 09 ở cột phải); trang thuộc mạch tổng kết, bảng ánh xạ bài tập với mạch là nội dung bắt buộc của `CLAUDE.md` "Conclusion strand" và không tách được khỏi tài liệu đọc trên cùng trang; đáy 584 px. Sau khi có `exercises.md` (2026-10-23): 48 âm tiết không kể số hiệu bài tập và số mạch trong bảng (86 token kể cả số); cột trái là bảng tiêu đề và sáu hàng (mạch 2–7), hai hàng 4 và 6 xuống dòng, nên 9 dòng hiển thị; cột phải ba khối (tài liệu đọc hai dòng, liên kết một dòng, nối Bài 09 ba dòng); cùng lý do: bảng phải phủ đủ sáu mạch có bài tập; đáy 639 px. Bản một cột như trang `L07-36f` có đáy 710 px, chạm chân trang, nên giữ `grid2`. Khối chữ dài hơn 20 âm tiết nhưng hiển thị thành hai dòng, mỗi dòng dưới 20 âm tiết (F2): `L08-02` mục tiêu 5 (20 âm tiết, hai dòng), dòng "Không cần tỉ số lấy mẫu quan trọng…" của `L08-05r`, dòng "Lưu ý:" của `L08-17`, dòng phạm vi bảo đảm của `L08-30`, dòng ngữ cảnh của `X02`, hộp câu hỏi của `L08-K2`; mỗi khối là một câu, tách thành hai câu sẽ cắt rời điều kiện khỏi kết luận. Số âm tiết trước sửa của các trang vượt trần (đo ngày 2026-10-22): `L08-05` 82, `L08-18` 87, `L08-27` 70, `L08-28` 64, `L08-32` 68, `X03` 91; `L08-33` 73 (trần 80 của trang tự kiểm tra). Số sau sửa ghi vào mục của từng trang khi sửa.
+### 1.5 Ánh xạ NT-RL-14 (một bài toán; cách làm thô, thuật toán chính, hai cải tiến)
 
-**Cập nhật mật độ theo đợt sửa 2026-11-13** (đo bằng `deck_check.py`, âm tiết mặt trang không kể KaTeX). `L08-14`: hai thẻ thay bằng bảng hai cột "Làm được / Còn lại" ba hàng, nên trang còn một khung (hộp câu hỏi); 60 âm tiết (trước 54), 7 dòng hiển thị (bảng bốn hàng, hộp câu hỏi hai dòng, một dòng lời giải); ngoại lệ số dòng giữ lý do cũ (bảng so sánh hai cột cùng câu hỏi kiểm tra trên một trang). `L08-27`: 76 âm tiết (trước 67), dưới trần 80 của trang bảng so sánh; dòng "Nhu cầu:" mới 18 âm tiết. `L08-03`: 58 âm tiết (trước 57), dòng "Ví dụ." vừa một dòng hiển thị sau khi bỏ "(Bài 05)". `X04` (mới): 37 âm tiết, 6 dòng hiển thị (dữ kiện, hộp câu hỏi một dòng, bốn dòng lời giải), trong trần, không cần ngoại lệ. `X03`: 59 âm tiết, một khung (trước hai thẻ và hộp câu hỏi, ba khung). `X03b`: 60 âm tiết, 6 dòng (dòng kết "**Kết luận:** so hiệu theo từng hạt giống." thêm sau kiểm lại; trước đợt sửa 60 âm tiết, 6 dòng). `L08-07b`: 6 dòng (trước 7). `L08-K5`: 48 âm tiết. Trang mục tiêu `L08-02`: 79 âm tiết, không đổi.
-
-### Hành trình khái niệm (đợt sửa 2026-10-22)
-
-Bảng thay các bảng chu trình sáu bước của bản trước cho các mạch đã sửa (thêm ở bước R3; mạch 4–7 bổ sung khi sửa xong mạch tương ứng). Thời lượng tính trên 120 phút chính.
-
-##### Mạch 2, cụm "Mạng giá trị hành động" (khoảng 11 phút)
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
+| Bước | Cách làm thô: Q-learning trực tuyến với mạng (mạch 2, vòng rút gọn) | DQN (mạch 3, vòng đủ) | Cải tiến 1: bộ tối ưu thích nghi (mạch 4, vòng rút gọn) | Cải tiến 2: tiền xử lý quan sát (mạch 5, vòng rút gọn) |
 |---|---|---|---|---|
-| Vấn đề + ví dụ dẫn nhập | `L08-03` | Lunar Lander rời rạc hóa (Bài 05): $9\,216$ ô trạng thái, $1\,935$ ô có mẫu sau $2\,000$ lượt | Nêu được giới hạn của bảng: ô không có mẫu giữ giá trị khởi tạo | Ví dụ dẫn nhập đặt cùng vấn đề. |
-| Trực quan | `L08-03` | Tham số dùng chung | Một cập nhật đổi giá trị ở nhiều quan sát | Gộp với vấn đề ("Trực quan." trên cùng trang). |
-| Ví dụ | `L08-31` | Bốn khung xám $84\times84$, $4$ đến $18$ hành động | Đọc được giao diện vào/ra của mạng trên Atari | Không gộp. |
-| Hình thức | `L08-07` | $o\in\mathcal O$, $\mathcal A$ hữu hạn | Định nghĩa $\mathbf q_\theta(o)$, $Q_\theta(o,a)$; đọc vector $(0{,}8;2{,}5;-0{,}3;1{,}9)$ | Không gộp. |
-| Ứng dụng + kiểm tra | `L08-32` | Quả bóng trên một khung và bốn khung | Phân biệt quan sát đủ Markov với không đủ; Câu hỏi và Lời giải | Gộp ứng dụng với kiểm tra trên cùng ví dụ. |
-
-Dữ kiện truyền: $\mathbf q_\theta(o)$ của `L08-07` dùng lại ở Ví dụ 08.11 (ghi chú bài giảng); giả thiết Markov của `L08-32` dùng ở Mệnh đề 08.8.
-
-##### Mạch 2, cụm "Mục tiêu hồi quy và mạng mục tiêu" (khoảng 14 phút)
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề + ví dụ dẫn nhập | `L08-07b` | $Q_\theta=\theta$, $R=1$, $\gamma=0{,}9$, $\theta_0=0$, $\alpha=0{,}5$ | Thấy mục tiêu đổi $1\to1{,}45$ sau một bước, cùng mẫu chuyển | Ví dụ dẫn nhập là vấn đề. |
-| Trực quan + hình thức | `L08-07c` | "Nhu cầu:" tách tham số tạo mục tiêu | Định nghĩa mạng mục tiêu, khởi tạo $\theta^-\leftarrow\theta$, đồng bộ mỗi $C$ bước; hình dòng thời gian | Trực quan đọc từ hình trên cùng trang. |
-| Hình thức | `L08-08` | Cờ $Z_{t+1}$ | Định nghĩa mục tiêu $y_t$ có mặt nạ và sai số TD $\delta_t$ | Không gộp. |
-| Ví dụ + kiểm tra | `L08-09` | Mẫu 2: $R=-2$, $Z=1$, $\max=100$, $q=-1{,}5$ | $y_t=-2$, $\delta_t=-0{,}5$; bỏ mặt nạ: $88$, $89{,}5$ | Câu hỏi và Lời giải trên trang. |
-| Ứng dụng (hình thức mở rộng) | `L08-12` | Giới hạn số bước ngoài MDP | Cờ $U$; mặt nạ chỉ $1-Z$; đặt lại khi $Z\lor U$ | Không gộp. |
-| Ví dụ + kiểm tra | `L08-12b` | Mẫu 1: $R=1$, $Z=0$, $U=1$, $\max=4$ | $y_t=4{,}6$; mặt nạ gộp cho $1$ | Câu hỏi và Lời giải trên trang. |
-
-Dữ kiện truyền: hai mẫu của ví dụ xuyên suốt "mini-batch hai mẫu chuyển" (`L08-09`, `L08-12b`) dùng lại ở `X01`, `L08-21`, `L08-29`.
-
-##### Mạch 3, cụm "Bộ nhớ phát lại" (15 phút)
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề + ví dụ dẫn nhập | `L08-28` | Bốn gradient mẫu liền nhau, tương quan $0{,}9^\ell$ | $\operatorname{Var}\bar h\approx0{,}88\,\sigma^2$, cỡ mẫu hiệu dụng $\approx1{,}1$ | Ví dụ dẫn nhập đặt cùng vấn đề. |
-| Trực quan | `L08-28` (hàng "lấy rải" của hình), `L08-13` ("Nhu cầu:" mẫu rải theo thời gian) | Hình liên tiếp/lấy rải | Mẫu ở các thời điểm xa nhau mang thêm thông tin | Gộp vào hai trang trên. |
-| Hình thức + ví dụ | `L08-13` | Bộ đệm vòng dung lượng $N$, $b$ lần rút đều | Định nghĩa $\mathcal D$; $N=6$ sau $8$ bước: mẫu $3,\dots,8$, xác suất $1/6$ | Ví dụ $N=6$ đặt trong hình và một dòng. |
-| Ứng dụng | `L08-05r` | Hành vi $\epsilon_{\mathrm{exp}}$-tham lam, phiên bản $\theta$ cũ | Hai nguồn khác chính sách; mục tiêu một bước không cần tỉ số lấy mẫu quan trọng (giả thiết Markov, động lực không đổi) | Không gộp. |
-| Kiểm tra | `L08-14` | $N=6$, $\mathcal D$ chứa mẫu $3,\dots,8$, $b=2$ không hoàn lại | Xác suất $1/15$ cho cặp mẫu $4$, mẫu $5$; $1/3$ cho một cặp liền nhau; ba điều không bảo đảm | Không gộp. |
-
-Chuỗi truyền: Ví dụ 08.9 (cỡ mẫu hiệu dụng $\approx1{,}1$) → nhu cầu mẫu rải theo thời gian → Định nghĩa 08.7 → Mệnh đề 08.8 → Nhận xét 08.9, Ví dụ 08.12. Thời lượng: `L08-M3T` 0,5 phút, `L08-28` 3,5, `L08-13` 4, `L08-05r` 3,5, `L08-14` 3,5.
-
-##### Mạch 4, cụm "Hàm mất mát và dừng gradient" (khoảng 14 phút)
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L08-17` ("Nhu cầu:") | $b$ cặp $(q_i,y_i)$ của mini-batch | Cần một hàm vô hướng của $\theta$ | Không gộp. |
-| Ví dụ dẫn nhập | (gộp) | Hai mẫu của ví dụ xuyên suốt đã có mục tiêu ở `L08-09`, `L08-12b`; số đầy đủ ở `X01` | Hai sai số trái dấu $1{,}5$ và $-0{,}5$ (ghi chú bài giảng, đoạn trước Định nghĩa 08.10) | Gộp: hình thức đứng trước ví dụ có số trên trang chiếu vì hai mẫu và mục tiêu của chúng đã quen từ mạch 2; ví dụ số đầy đủ là bài tập `X01`/`L08-21`. |
-| Trực quan | `L08-10` ("Nhắc lại:" bán gradient Bài 07), ghi chú `L08-17` (hồi quy về nhãn) | Q-learning bán gradient coi mục tiêu là hằng | Mục tiêu là nhãn, gradient chỉ qua dự đoán | Gộp vào hai trang. |
-| Hình thức | `L08-17`, `L08-10` | $q_i$, $y_i$, $\operatorname{sg}$, phép chọn theo hành động | Định nghĩa 08.10 (MSE), Định nghĩa 08.12 ($\operatorname{sg}$, phép chọn), hình hai đường tính | Không gộp. |
-| Ứng dụng | `L08-10b` | Ví dụ một tham số $Q_\theta=\theta$, $\theta=0$ | Dạng cài đặt $L_B$, gradient chỉ qua $q_i$; $-2$ so với $-0{,}2$ | Không gộp. |
-| Kiểm tra | `X01`, `L08-21` | Mini-batch hai mẫu chuyển, $\gamma=0{,}9$ | $y=(4{,}6;\,-2)$, $L_B=1{,}25$, $\partial L_B/\partial q=(-1{,}5;\,0{,}5)$ | Không gộp. |
-
-##### Mạch 4, cụm "Thuật toán DQN" (khoảng 16 phút)
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề + trực quan | `L08-11` | Mỗi bước môi trường sinh một mẫu chuyển, mỗi bước tối ưu cần một mini-batch | Sơ đồ hai vòng, hai bộ đếm $t$, $k_{\mathrm{opt}}$ | Gộp trên một trang bằng hình. |
-| Hình thức | `L08-18a`, `L08-18`, `L08-19` | Đầu vào, năm số nguyên dương, bước 1–9 | Thuật toán 08.13 | Không gộp. |
-| Ví dụ + kiểm tra | `L08-19b` | $N=6$, $b=2$, $N_{\mathrm{start}}=3$, $F=2$, $C=2$, $T=10$ | Tối ưu tại $t=4,6,8,10$, đồng bộ tại $t=6,10$; thứ tự sai cho $t=4,8$ | Ví dụ và câu hỏi chung một trang. |
-| Ứng dụng | `L08-20` | Quan sát Atari bốn khung $84\times84$ | Kích thước và kiểu của mọi mảng trong một mini-batch | Không gộp. |
-| Kiểm tra | `X02`, `X02b` | Đoạn mã có năm lỗi | Mã đã sửa và lý do từng sửa | Không gộp. |
-
-Chuỗi truyền: Định nghĩa 08.10 → Định nghĩa 08.12 → Bài tập 08.1 → Thuật toán 08.13 → Ví dụ 08.15 → Nhận xét 08.14 → Bài tập 08.2. Thời lượng mạch 4 tổng 30 phút: `L08-M4T` 0,5; `L08-17` 3; `L08-10` 3; `L08-10b` 2,5; `X01`, `L08-21` 5; `L08-11` 2,5; `L08-18a` 2; `L08-18` 2; `L08-19` 2,5; `L08-19b` 2; `L08-20` 2; `X02`, `X02b` 3.
-
-##### Mạch 5, cụm "Bộ tối ưu" (khoảng 10 phút, cộng 3 phút cho `X04`)
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L08-M5T` (dòng dẫn), `L08-22` ("Nhu cầu:") | Gradient $\nabla_\theta L_B$ ở bước 8 của thuật toán | Cần quy tắc đổi gradient thành bước tham số | Không gộp. |
-| Trực quan | `L08-22` (hình chuỗi $B_j\to L_{B_j}\to g_j\to$ Update $\to\theta_j$) | Một bước tối ưu | Bộ tối ưu chỉ nhận $g_j$; không có mũi tên tới mục tiêu hay bộ nhớ | Gộp với vấn đề. |
-| Ví dụ dẫn nhập | `L08-23` | $g_j=(2;\,0{,}02)$, $\eta=0{,}1$ | Bước chênh $100$ lần giữa hai tọa độ | Đặt cùng trang hình thức của SGD. |
-| Hình thức | `L08-22`, `L08-23`, `L08-24`, `L08-25` | Dạng chung $\theta_j=\operatorname{Update}(\theta_{j-1},g_j)$ | SGD, RMSprop, Adam theo tọa độ | Không gộp. |
-| Ứng dụng | `L08-24`, `L08-25` | Cùng $g_1=(2;\,0{,}02)$ | Bước đầu $\approx\eta(3{,}16;\,3{,}16)$ (RMSprop), $\approx\eta$ theo dấu (Adam) | Ví dụ đặt trên trang của từng quy tắc. |
-| Kiểm tra | `X04`, `L08-26` | Cùng $g_1=(2;\,0{,}02)$, $\eta=0{,}005$; ba quy tắc | Bước đầu của Adam có và không có hiệu chỉnh lệch, "Lời giải:" trên mặt trang (Ví dụ 08.22, thêm 2026-11-13); bảng so sánh; giới hạn R1-2 | Câu hỏi tự kiểm tra 4 ở `L08-33`. |
-
-Chuỗi truyền: Định nghĩa 08.15 → 08.16 → 08.17 → 08.18 → bảng so sánh; Ví dụ 08.18 → 08.19 → 08.20 → 08.21 (hai bước ngược chiều, thêm ở R5) → 08.22. Thời lượng: `L08-M5T` 0,5; `L08-22` 2; `L08-23` 2; `L08-24` 2; `L08-25` 2; `X04` 3 (thêm 2026-11-13); `L08-26` 1,5. `L08-23`–`L08-25` là phần co giãn: khi thiếu giờ, `L08-26` tự đọc được nhờ dòng "Ký hiệu:".
-
-##### Mạch 6, cụm "Bất ổn và phạm vi bảo đảm" (15 phút)
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L08-M6T` (dòng dẫn), `L08-27` ("Nhu cầu:") | Q-learning với mạng nơ-ron có thể phân kỳ (nguồn tr. 29) | Cần biết hai cơ chế giảm nguồn bất ổn nào | Không gộp. |
-| Trực quan | `L08-27` (bảng hai nguồn, hai cơ chế, điều còn lại) | Bộ nhớ phát lại (mạch 3), mạng mục tiêu (mạch 2) | Mỗi cơ chế nhắm một nguồn và để lại một phần | Gộp với vấn đề. |
-| Ví dụ dẫn nhập | `L08-27` (cột Ví dụ), `L08-29` | Khoảng $1{,}1$ mẫu độc lập; mục tiêu $1\to1{,}45$; mẫu 1 qua mốc: $4{,}6\to5{,}5$ | Phần còn lại của nguồn thứ hai đo được: $\Delta y_1=0{,}9$ | Ví dụ nhắc lại số của mạch 2–3 trên trang. |
-| Hình thức | `L08-29` (công thức $\Delta y_i$), `L08-30` ("Nhắc lại:" bộ ba bất ổn, phạm vi bảo đảm) | Định nghĩa 07.38 | Nhận xét 08.20, Nhận xét 08.21 | Không gộp. |
-| Ứng dụng | `L08-30b` | Phản ví dụ hai trạng thái của Bài 07 | Mạng mục tiêu hạ hệ số tăng mỗi bước $1{,}08\to1{,}043$ ($C=10$), vẫn phân kỳ | Không gộp. |
-| Kiểm tra | `X03`, `X03b` | Hai nhánh bỏ một cơ chế | Thiết kế thí nghiệm loại bỏ công bằng; hai dự đoán rút từ Nhận xét 08.19 | Lời giải đầy đủ trong 30 phút chữa bài. |
-
-Chuỗi truyền: Nhận xét 08.19 → Ví dụ 08.23 → Nhận xét 08.20 → Định nghĩa 07.38 (nhắc lại) → Nhận xét 08.21 → Ví dụ 08.24 → Bài tập 08.3. Thời lượng mạch 6 tổng 15 phút: `L08-M6T` 0,5; `L08-27` 3; `L08-29` 2,5; `L08-30` 3; `L08-30b` 2,5; `X03` 1,5; `X03b` 2.
-
-##### Mạch 7, "Tổng kết và chuyển tiếp" (15 phút; thêm ở R7)
-
-Mạch kết bài không đưa khái niệm mới, nên sáu bước của hành trình khái niệm thay bằng các chức năng kết bài của `CLAUDE.md` "Conclusion strand".
-
-| chức năng | mã trang | đầu vào | sản phẩm học tập | ghi chú |
-|---|---|---|---|---|
-| Điểm vào mạch | `L08-M7T` | Kết luận có điều kiện của mạch 6 | Nhiệm vụ của mạch 7 | Trang tiêu đề mạch. |
-| Kết quả và giả thiết | `L08-34`, `L08-34b` | Định nghĩa, mệnh đề, nhận xét của mạch 2–6 | Bảng `Kết quả \| Giả thiết không được bỏ \| Công thức hoặc thuật toán`, bảy hàng | Hàng "Mục tiêu không cần tỉ số lấy mẫu quan trọng" thêm ở R7. |
-| So sánh phương pháp | `L08-K1`, `L08-K1b` | Thuật toán 06.16, 07.36, 08.13; Định lý 06.21; Mệnh đề 07.37 | Hai bảng so sánh ba phương pháp | DQN dừng khi $t=T$ (R7). |
-| Bài tổng hợp (ứng dụng và kiểm tra) | `L08-K2`, `L08-K3` | Mục tiêu có mặt nạ, hàm mất mát, quy tắc đồng bộ; CartPole-v1 | Một bước DQN có mẫu cắt ngắn và mẫu kết thúc; Bài tập 08.4 | Lời giải trên mặt trang. |
-| Trả lời vấn đề trung tâm | `L08-K4` | Câu trả lời dự kiến ở `L08-02c` | Năm kết luận có điều kiện, dòng "Nguồn:" | Ngoại lệ mật độ. |
-| Câu hỏi tự kiểm tra | `L08-33` | Nhận xét 08.9, 08.19–08.21; Định nghĩa 08.6, 08.15 | Bốn câu, lời giải ở ghi chú diễn giả | Không áp dụng bước ví dụ. |
-| Bài tập về nhà, tài liệu đọc, chuyển tiếp | `L08-K5` | Bài tập 08.1–08.7 của ghi chú; Bài tập 08.8, 08.9 của `exercises.md` (2026-11-13) | Bảng `Mạch \| Bài tập` cho mạch 2–7, tài liệu đọc, liên kết ghi chú bài giảng và bài tập, nối Bài 09 | Trang cuối deck. |
-
-Thời lượng mạch 7 tổng 15 phút: `L08-M7T` 0,5; `L08-34` 2; `L08-34b` 1,5; `L08-K1` 2; `L08-K1b` 1,5; `L08-K2` 1,5; `L08-K3` 2; `L08-K4` 1,5; `L08-33` 1,5; `L08-K5` 1.
-
-### Mục từng trang (đợt sửa 2026-10-22)
-
-#### `L08-01` Bìa: Deep Q-Learning (bước S1)
-
-- **Trang muốn nói gì:** tên bài và câu luận đề: mạng nơ-ron thay bảng và hàm tuyến tính để biểu diễn giá trị hành động; mạng mục tiêu và bộ nhớ phát lại giảm bất ổn, không bảo đảm hội tụ.
-- **Phục vụ mạch nào và thế nào:** trang tiêu đề của mạch 1 (Mở đầu). Câu luận đề nêu trước kết luận của mạch 6 và câu trả lời ở `L08-K4`, để mọi mạch sau được đọc như một phần của kết luận có điều kiện này.
-- **Vấn đề còn lại trước sửa:** phụ đề "Từ bảng giá trị hành động đến mạng nơ-ron sâu" dùng mẫu "Từ … đến …" bị cấm; không có câu luận đề, đơn vị, năm học (`review-structure.md` §2 và §3 `L08-01`; `review-student.md` bảng 2 và phát hiện "trung bình | L08-01"); ghi chú diễn giả 37 âm tiết, dưới 40, và có "Bài này" làm chủ ngữ.
-- **Quyết định:** sửa. Khuôn bìa theo deck 06: `h1` tên bài, `h3` "Bài 08 · Học tăng cường", câu luận đề trong `.box`, đơn vị, năm học. Câu luận đề là một câu (36 âm tiết, hiển thị trên ba dòng trong `.box`, mỗi dòng dưới 20 âm tiết ở 1280×720) như bìa deck 06; tên tiếng Anh của mạng mục tiêu và bộ nhớ phát lại đặt ở lần dùng đầu là trang này.
-- **Lý do tồn tại, nhu cầu, liên kết:** điểm vào bài và mạch 1; trang sau là "Tiên quyết và quy ước" (hiện tạm là `L08-04`). Ghi chú diễn giả nêu kết quả nhận từ Bài 07 (hàm tuyến tính, Q-learning bán gradient có đủ bộ ba bất ổn), các thành phần của DQN và phạm vi kết luận. Mục tiêu hỗ trợ: định hướng cho cả sáu mục tiêu.
-- **Mật độ:** trước sửa 19 âm tiết mặt trang, 2 dòng, ghi chú 37 âm tiết; sau sửa 58 âm tiết (không tính `h1`), 4 dòng nội dung, dòng hiển thị dài nhất dưới 20 âm tiết, 0 công thức hiển thị, 1 hộp chữ 1 câu, ghi chú 141 âm tiết.
-- **Ghi chú bài giảng:** đoạn mở đầu thay dòng giảng viên–học kỳ–thời lượng và đoạn mô tả tài liệu nguồn bằng một đoạn giới thiệu khớp câu luận đề.
-
-#### `L08-01b`, `L08-01b2` Tiên quyết và quy ước, phần Nhắc lại (bước S2)
-
-- **Trang muốn nói gì:** các kết quả của Bài 06–07 mà Bài 08 dùng: quy tắc Q-learning dạng bảng; học khác chính sách và lý do không cần tỉ số lấy mẫu quan trọng; giả thiết hội tụ tới $q_*$; Q-learning bán gradient tuyến tính có bộ ba bất ổn; mạng nhiều tầng và mạng tích chập học $\theta$ bằng lan truyền ngược.
-- **Phục vụ mạch nào và thế nào:** mạch 1. Cho mạch 2 mục tiêu Q-learning để biến thành mục tiêu hồi quy; cho mạch 3 khái niệm học khác chính sách; cho mạch 6 định nghĩa bộ ba bất ổn và giả thiết hội tụ dạng bảng để so sánh.
-- **Vấn đề còn lại trước sửa:** `L08-04` và `L08-05` dạy lại Bài 06 như nội dung mới, không có "Nhắc lại:" (`review-structure.md` §3, bảng phát hiện nghiêm trọng); $Z$ xuất hiện trước định nghĩa (`review-math.md`, `review-student.md`); lý do không cần tỉ số lấy mẫu quan trọng sai (`review-math.md`, nghiêm trọng 1); giả thiết hội tụ thiếu MDP hữu hạn, phần thưởng bị chặn, $\gamma<1$ (`review-math.md`, nghiêm trọng 4); `L08-05` dùng "replay" trước khi giới thiệu, 82 âm tiết; thiếu nhắc lại mạng nơ-ron (`review-student.md`, nghiêm trọng).
-- **Quyết định:** thêm hai trang cùng tiêu đề, gộp và bỏ `L08-04`, `L08-05`. Một trang không đủ chỗ (khoảng 95 âm tiết), nên trang đầu giữ quy tắc cập nhật và học khác chính sách (Bài 06), trang sau giữ hội tụ dạng bảng, Q-learning bán gradient và mạng nơ-ron (đi từ bảo đảm của bảng tới chỗ bảo đảm mất). Không dùng $Z$; quy ước $Q(s,\cdot)=0$ tại trạng thái kết thúc như Bài 06. Lý do không cần tỉ số lấy mẫu quan trọng rút còn một dòng trên mặt trang, lập luận đầy đủ trong ghi chú diễn giả. "Hầu chắc chắn" và vai trò của từng giả thiết nằm trong ghi chú diễn giả. Ý "bộ nhớ phát lại giữ mẫu của các chính sách cũ" của `L08-05` chuyển sang `L08-05r` ở mạch 3.
-- **Liên kết:** trước là bìa `L08-01`; sau là trang "Ký hiệu" `L08-01c` (chưa có; hiện là `L08-02`). Mục tiêu hỗ trợ: mục tiêu 2 (học khác chính sách), mục tiêu 5 (giả thiết hội tụ còn thiếu).
-- **Mật độ:** trước sửa `L08-04` 2 âm tiết + 2 công thức hiển thị; `L08-05` 82 âm tiết (vượt trần). Sau sửa `L08-01b` 55 âm tiết, 4 dòng (dài nhất 18 âm tiết), 1 công thức hiển thị (cỡ chữ thân, không `.math-large`, để vừa khung), 0 hộp chữ, ghi chú 121 âm tiết; `L08-01b2` 59 âm tiết, 5 dòng (dài nhất 20 âm tiết), 0 công thức hiển thị, 0 hộp chữ, ghi chú 148 âm tiết.
-- **Ghi chú bài giảng:** "Phần 1 — Cầu nối từ Q-learning dạng bảng" thành mục "Kiến thức tiên quyết" (sáu nhóm in đậm có số hiệu và phát biểu lại); lý do không cần tỉ số lấy mẫu quan trọng và giả thiết hội tụ sửa theo Bài 06 (Nhận xét 06.17, Định lý 06.21); đoạn "Về độ phức tạp mẫu" chuyển tạm xuống cuối mục "Vì sao cần Deep Q-learning", sẽ viết lại ở bước `L08-02c`; câu lý do sai trong mục bộ nhớ phát lại cũng sửa ở bước này.
-
-#### `L08-01c` Tiên quyết và quy ước, phần Ký hiệu (bước S3)
-
-- **Trang muốn nói gì:** ký hiệu dùng ở nhiều mạch: $\gamma\in[0,1)$, $\theta\in\mathbb R^d$, $O_t\in\mathcal O$, $A_t\in\mathcal A$ hữu hạn, $R_{t+1}$ nhận sau $A_t$, $S_t$ chỉ khi $O_t$ đủ Markov, hai bộ đếm $t$ và $k_{\mathrm{opt}}$, chỉ số mẫu $i=1,\dots,b$, hai chữ epsilon.
-- **Phục vụ mạch nào và thế nào:** mạch 1; cố định cách đọc chỉ số cho mạch 2 (quan sát, $R_{t+1}$), mạch 3–4 (chỉ số $i$, hai bộ đếm), mạch 5 ($\epsilon_{\mathrm{opt}}$).
-- **Vấn đề còn lại trước sửa:** chưa có trang Ký hiệu (`review-structure.md` §2 `L08-01c`); $o$, $\mathcal O$ chưa định nghĩa trên mặt trang và giả thiết Markov chỉ ở ghi chú `L08-07` (`review-student.md`, `review-math.md`); $\epsilon_{\mathrm{exp}}$ chưa nối với $\varepsilon$ của Bài 06 (`review-math.md`, thuật ngữ); chỉ số thời gian và chỉ số mini-batch dễ trộn.
-- **Quyết định:** thêm. Dòng "Ký hiệu:" cho $\gamma$, $\theta$; bảng hai cột `Ký hiệu | Nghĩa` bốn hàng. Không đưa $Z$, $U$, $\mathcal D$, $N$, $C$, $F$, $N_{\mathrm{start}}$ (riêng một mạch, giới thiệu tại chỗ). Không đưa $Q_\theta$, $q_i$: $Q_\theta$ là khái niệm trung tâm của mạch 2, không mở bằng ký hiệu; $q_i$ khai báo bằng dòng "Ký hiệu:" ở `L08-17` (khác $q_*$). Kỳ vọng không xuất hiện trên trang chiếu nên quy ước kỳ vọng chỉ ghi trong ghi chú bài giảng.
-- **Liên kết:** trước là `L08-01b2` (Nhắc lại); sau là `L08-02` Mục tiêu học tập. Mục tiêu hỗ trợ: mục tiêu 1 và 3 (đọc đúng chỉ số trong mục tiêu hồi quy và hàm mất mát).
-- **Mật độ:** trang mới. 58 âm tiết (dòng Ký hiệu 10, tiêu đề cột 3, bốn hàng 13, 7, 10, 15), 5 dòng nội dung, 0 công thức hiển thị, 0 hộp chữ, ghi chú diễn giả 123 âm tiết. Cỡ chữ bảng 0,752 em theo `lecture-slide.css`.
-- **Ghi chú bài giảng:** thêm mục "Bảng ký hiệu" (22 hàng, ba cột), đoạn "Quy ước đọc", đoạn về các chữ trùng với bài trước ($\epsilon_{\mathrm{exp}}$, $q_i$, $m_j$, $v_j$, $\rho$, $m$) và tương ứng với giáo trình *Học máy thống kê*. `outline.md` thêm $\mathcal O$, $\lvert\mathcal A\rvert$, $q_*$, $\theta$, $Q_\theta$, $\mathbf q_\theta$, $\delta$, $L_B$, $g_j$; $\gamma$ đổi thành $[0,1)$.
-
-#### `L08-02` Mục tiêu học tập (bước S4)
-
-- **Trang muốn nói gì:** sáu việc người học làm được sau bài, mỗi việc ứng một mạch từ 2 đến 7 và có một sản phẩm kiểm được.
-- **Phục vụ mạch nào và thế nào:** mạch 1; báo trước sản phẩm của từng mạch sau, để trang "Nội dung" và trang tiêu đề mỗi mạch đối chiếu được. Mục 6 là bài tổng hợp của mạch 7.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Kết quả học tập" lệch deck 06–07; bốn thẻ lệch sáu mục tiêu của `outline.md` (thiếu bộ tối ưu, bộ nhớ phát lại); thẻ "Mục tiêu" dễ hiểu nhầm; "mạng online", "đường dừng gradient" chưa giải nghĩa; ghi chú diễn giả có siêu dữ liệu biên soạn (`review-structure.md` §3 `L08-02`; `review-student.md`; `review-math.md` mục C).
-- **Quyết định:** sửa. Danh sách đánh số sáu mục, mỗi mục một dòng ≤ 15 âm tiết, mở bằng động từ học tập (Đọc, Tính, Nêu, Viết, Giải); diễn đạt bằng ý, không dùng ký hiệu chưa giới thiệu ($\mathbf q_\theta$, $Z$, $U$, $\theta^-$). Mặt trang rút gọn sáu mục tiêu của `outline.md`; ghi chú bài giảng giữ bản đầy đủ có sản phẩm. Thêm "(optimizer)" vào lần dùng đầu "bộ tối ưu" ở `L08-01c`.
-- **Liên kết:** trước là `L08-01c` (Ký hiệu); sau là trang "Nội dung" `L08-02b` (chưa có; hiện là `L08-06`).
-- **Mật độ:** trước sửa 64 âm tiết, 8 dòng (bốn tiêu đề thẻ, bốn câu), ghi chú 59 âm tiết. Sau sửa 79 âm tiết (trần 80 của trang mục tiêu), 6 dòng (14, 10, 12, 14, 15, 14), 0 công thức, 0 hộp chữ, ghi chú 150 âm tiết. `L08-01c` sau khi thêm "(optimizer)": 59 âm tiết.
-- **Ghi chú bài giảng:** đoạn "Sau bài này…" thành mục `## Mục tiêu học tập`, sáu mục cùng thứ tự với trang, mỗi mục nêu sản phẩm.
-
-#### `L08-02b` Nội dung (bước S5)
-
-- **Trang muốn nói gì:** bảy phần của bài theo đúng thứ tự, mỗi tên trùng tên trang tiêu đề mạch và trỏ tới `#/N`; tài liệu đọc trước.
-- **Phục vụ mạch nào và thế nào:** mạch 1; cho người học bản đồ bài và số mạch để đối chiếu với `#/N` khi điều hướng.
-- **Vấn đề còn lại trước sửa:** không có trang Nội dung (`review-structure.md` §2 `L08-02b`, bảng phát hiện nghiêm trọng "mở bài"; `review-student.md`: "sinh viên không có bản đồ bài").
-- **Quyết định:** thêm. Danh sách đánh số 1–7; mỗi mục là liên kết nội bộ `#/N` (đã thử: bấm mục $N$ mở trang đầu của section ngoài thứ $N$); dòng "Đọc trước:" không in đậm như deck 07, chỉ ghi các mục kế hoạch đã xác minh (Sutton và Barto, 2018, §11.3, §16.5; Mnih và cộng sự, 2015). Ghi chú diễn giả: một câu về sản phẩm của mỗi phần 2–7, không thời lượng.
-- **Liên kết:** trước là `L08-02` (Mục tiêu học tập); sau là trang "Vấn đề trung tâm" `L08-02c` (chưa có; hiện là `L08-06`).
-- **Mật độ và ngoại lệ:** 54 âm tiết (trần 80 của trang nội dung), 8 dòng (bảy mục và dòng đọc trước; mục dài nhất 9 âm tiết, dòng đọc trước 13), 0 công thức, 0 hộp chữ, ghi chú 137 âm tiết. Ngoại lệ số dòng (8 > 6): trang Nội dung phải liệt kê đủ bảy mạch (`AGENTS.md`, mạch mở đầu), như deck 06–07.
-- **Ghi chú bài giảng:** mục "Bảy mạch và thời lượng (120 phút)" thành "Bảy phần của chương" theo cấu trúc mới, mỗi phần kèm `note-topic-id`; bỏ thời lượng (mẫu `materials/_templates/lecture-note.md` không có mục thời lượng); thêm dòng "Đọc trước:".
-
-#### `L08-02c` Vấn đề trung tâm (bước S6)
-
-- **Trang muốn nói gì:** bài toán của bài (học $q_*$ khi quan sát là vector liên tục hoặc ảnh, hành động hữu hạn, không có mô hình; phạm vi mở rộng ở R1) và câu trả lời có điều kiện của mỗi phần 2–6.
-- **Phục vụ mạch nào và thế nào:** mạch 1; nêu trước kết luận của từng mạch, để trang tiêu đề mạch và trang trả lời vấn đề trung tâm `L08-K4` đối chiếu được.
-- **Vấn đề còn lại trước sửa:** không có trang Vấn đề trung tâm (`review-structure.md` §2 `L08-02c`); `L08-06` có tiêu đề mơ hồ, dòng cảnh báo phủ định một cận mẫu chưa từng nêu, ghi chú chứa lý do biên soạn và lời chuyển "Trang kế…" (`review-structure.md` §3 `L08-06`; `review-student.md`).
-- **Quyết định:** thêm `L08-02c`, xóa `L08-06`. Khuôn deck 07: hộp chứa dòng bài toán, danh sách đánh số từ 2 tới 6. Không dùng ký hiệu chưa giới thiệu: "bản sao mạng cố định" thay $\theta^-$, "dừng gradient" thay $\operatorname{sg}$. Ghi chú diễn giả: bốn khó khăn của nguồn tr. 12 (không lồi, bootstrap, dịch chuyển phân phối, bộ ba bất ổn) ứng với phần nào; lý do không trình bày hai cận độ phức tạp mẫu tr. 9, 11 (thiếu mô hình lấy mẫu, chuẩn sai số, xác suất thành công, điều kiện bao phủ). Ý "số ô tăng theo $\lvert\mathcal S\rvert\lvert\mathcal A\rvert$" của `L08-06` chuyển cho bước `L08-03`; ý "xấp xỉ hàm cần giả thiết cấu trúc mới có bảo đảm" chuyển cho bước `L08-30`.
-- **Liên kết:** trước là `L08-02b` (Nội dung); sau là `L08-03`, hiện là trang đầu mạch 2 (sẽ là `L08-M2T`).
-- **Mật độ và ngoại lệ:** `L08-06` trước sửa 58 âm tiết. `L08-02c` 70 âm tiết (hộp 13; dòng 14, 13, 9, 9, 12), 6 dòng, 0 công thức, 1 hộp chữ 1 câu, ghi chú 148 âm tiết. Ngoại lệ 70 > 60 (1,17 lần): trang Vấn đề trung tâm phải có dòng bài toán và một dòng trả lời cho mỗi phần 2–6 (`CLAUDE.md`, mạch mở đầu); rút thêm sẽ bỏ điều kiện của câu trả lời.
-- **Ghi chú bài giảng:** thêm mục "Bài toán trung tâm của chương" ở đầu Phần 2 (bài toán, bốn khó khăn của nguồn, năm câu trả lời có điều kiện khớp trang); đoạn "Về độ phức tạp mẫu" viết lại với chúng ta làm chủ ngữ, ghi hai cận của nguồn bằng $\varepsilon_{\mathrm{acc}}$ (theo `note-for-author.md`) và lý do không dùng, chuyển vào mục này.
-- **Sửa 2026-11-13 (bảng phát hiện 2026-11-13):** ghi chú diễn giả bỏ câu điều hướng "Dòng số $N$ là câu trả lời có điều kiện của phần $N$" và các chỉ dẫn "(phần 4–5)"; nhận xét về hai cận độ phức tạp mẫu chuyển sang mục "Lệch khỏi trật tự nguồn", ý 2; thêm ba giả thiết của bảo đảm cho xấp xỉ hàm theo ghi chú (tr. 11). Mặt trang không đổi (88 âm tiết, ngoại lệ cũ).
-
-#### `L08-M2T` Trang tiêu đề mạch 2 (bước S7), điểm vào mạch 2
-
-- **Trang muốn nói gì:** mạch 2 "Mạng giá trị hành động và mục tiêu hồi quy" có nhiệm vụ biến mục tiêu bootstrap của Q-learning thành nhãn hồi quy giữ cố định khi cập nhật một mạng.
-- **Phục vụ mạch nào và thế nào:** điểm vào mạch 2; số "2." khớp mục 2 của `L08-02b` và `#/2` (đã thử: `#/2` và liên kết mục 2 cùng mở `L08-M2T`). Dòng dẫn nêu đúng nhu cầu chung của mạch, không trùng nhu cầu riêng của `L08-03`, nên trang ghi "ngoài hành trình khái niệm".
-- **Vấn đề còn lại trước sửa:** không mạch nào có trang tiêu đề (`review-structure.md` bảng phát hiện nghiêm trọng; `review-student.md`).
-- **Quyết định:** thêm. Tên mạch, dòng dẫn và từ khóa theo `review-structure.md` §1 mạch 2. Tên khác tiêu đề trang nội dung đầu tiên (`L08-03`, sẽ là "Giới hạn của bảng giá trị hành động"). Năm từ khóa đều là khái niệm của mạch: vector giá trị hành động (`L08-07`), mạng trực tuyến và mạng mục tiêu (`L08-07c`), mục tiêu hồi quy (`L08-08`), mặt nạ kết thúc (`L08-09`, `L08-12`). Không định nghĩa, công thức, hình hay "Đầu vào/Đầu ra" trên mặt trang. `data-note-topic-id` là `lec-08-topic-01`, chủ đề của trang nội dung đầu mạch.
-- **Liên kết:** kế thừa: Q-learning bán gradient tuyến tính của Bài 07 (`L08-01b2`) và bài toán trung tâm (`L08-02c`, dòng 2). Giao cho mạch 3: mục tiêu hồi quy có mặt nạ kết thúc và bộ sáu thành phần của mẫu chuyển.
-- **Mật độ:** dòng dẫn 17 âm tiết (trần 25), dòng từ khóa 18 âm tiết, 5 cụm; ghi chú diễn giả 88 âm tiết (khoảng 40–100).
-- **Ghi chú bài giảng:** "Phần 2 — …" tách thành `## 1. Mở đầu` (chỉ gồm "Bài toán trung tâm của chương") và `## 2. Mạng giá trị hành động và mục tiêu hồi quy`; số mục bằng số mạch. Các mục con của mục 2 xếp theo thứ tự trang: "Vì sao cần Deep Q-learning" (`L08-03`), "Ví dụ: đầu vào bốn khung Atari" (`L08-31`, tách từ mục Atari của topic-15 thành chủ đề mới `lec-08-topic-16`, vì trình xem ghi chú yêu cầu mỗi `note-topic-id` xuất hiện một lần; `L08-31`, `L08-32` đổi `data-note-topic-id` sang `lec-08-topic-16`; `outline.md` cập nhật bảng ánh xạ), "Giao diện DQN và hai mạng" (`L08-07`; phần mạng mục tiêu sẽ tách cho `L08-07c`), "Bốn khung và tính Markov" (`L08-32`), topic-03 (`L08-08`), topic-04 (`L08-09`), topic-05 (`L08-12`). Nội dung từng mục chưa sửa. Các mục còn lại tạm nằm dưới tiêu đề không đánh số "Bộ nhớ phát lại, hàm mất mát, vòng huấn luyện và bất ổn" và "Kiểm tra tổng hợp và đọc thêm" cho tới bước trang tiêu đề mạch 3, 4, 6, 7. Lý do đặt "Bài toán trung tâm" ở mục 1: trang `L08-02c` thuộc mạch 1, và giữ số mục ghi chú bằng số mạch; phần mở đầu chung (mục tiêu, tiên quyết, ký hiệu, bản đồ chủ đề) giữ không đánh số theo mẫu ghi chú.
-
-#### `L08-03` Giới hạn của bảng giá trị hành động (bước S8)
-
-- **Trang muốn nói gì:** bảng giá trị hành động không dùng được khi quan sát là ảnh: số ô bằng $\lvert\mathcal S\rvert\lvert\mathcal A\rvert$ và phần lớn ô không có mẫu; hàm có tham số dùng chung cho giá trị ở ô chưa thăm.
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước vấn đề, ví dụ dẫn nhập và trực giác của khái niệm "mạng giá trị hành động" (`L08-07` là bước hình thức). Ví dụ dẫn nhập làm cụ thể vấn đề "bảng thiếu dữ liệu và phình theo $\lvert\mathcal S\rvert\lvert\mathcal A\rvert$".
-- **Vấn đề còn lại trước sửa:** không có "Nhu cầu:/Muốn …" và ví dụ có số; SVG ghi "o hoặc s", $Q(s,a)$, $q_{11}$ không giải thích, nhãn chạm viền; ghi chú mở bằng "Sau khi nhắc lại…, trang này chốt…" (`review-structure.md` §3 `L08-03`; `review-student.md`; `review-math.md` nhẹ). Ý "số ô tăng theo $\lvert\mathcal S\rvert\lvert\mathcal A\rvert$" nhận từ `L08-06` (đã bỏ ở S6).
-- **Quyết định:** sửa. Dòng "Muốn …"; "Ví dụ." Lunar Lander với số đặt ngay trên trang ($9\,216$ ô trạng thái, $2\,000$ lượt, $1\,896$ ô có mẫu); dòng $\lvert\mathcal S\rvert\lvert\mathcal A\rvert=9\,216\cdot4=36\,864$ (bốn hành động, Bài 06); hình vẽ lại; "Trực giác." một dòng. $9\,216$ là lưới trạng thái của bài dự đoán ở Bài 05/07, không phải số ô của bảng $Q$; trang ghi rõ "ô trạng thái" và tính riêng số ô của bảng $Q$. Nguồn số và tỉ lệ $20{,}6\%$ ở ghi chú diễn giả, không viết "như Bài 07".
-- **Hình:** `img/lec-08/table-vs-dqn.svg` vẽ lại: bên trái lưới minh họa 4×5 với 4 ô có chấm (tỉ lệ một phần năm, gần $20{,}6\%$), chú giải bằng ký hiệu chấm và ô trống (không chỉ màu); bên phải $o\to$ mạng $Q_\theta$ trả về $Q_\theta(o,a_1),\dots,Q_\theta(o,a_4)$, nhãn "tham số $\theta$ dùng chung". Phông sans-serif, nhãn 32–34 đơn vị trên khung 1000×310; hiển thị bằng `figure short` (cao 260 px) nên nhãn khoảng 27 px, trên mức 0,75 em (25,2 px). Không nhãn chạm viền, mũi tên không đè chữ.
-- **Liên kết:** trước là `L08-M2T`; sau là `L08-31` (ví dụ đầu vào Atari, quan sát là ảnh).
-- **Mật độ:** trước sửa 23 âm tiết, 1 dòng 23 âm tiết, 1 hộp chữ, ghi chú 46 âm tiết. Sau sửa 51 âm tiết, 4 dòng (11, 13, 8, 19), 0 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú 124 âm tiết.
-- **Ghi chú bài giảng:** mục "Vì sao cần Deep Q-learning" thành "Giới hạn của bảng giá trị hành động": vấn đề, Ví dụ 08.1 (khối `example`, đánh số đầu tiên của chương), đoạn về quan sát là ảnh, trực giác nối với mức lan của Bài 07, hình và đoạn đọc hình, lợi ích của dạng có tham số theo nguồn tr. 14–15, giới hạn, kiểm tra nhanh; "mạng neural" thành "mạng nơ-ron" (hai chỗ); hàng topic-01 của bản đồ chủ đề đổi tên.
-- **Sửa 2026-11-13 (bảng phát hiện 2026-11-13):** số liệu theo Ví dụ 08.1 của ghi chú: mặt trang "Lunar Lander rời rạc hóa: $9\,216$ ô trạng thái, $1\,935$ ô có mẫu sau $2\,000$ lượt" ("(Bài 05)" bỏ sau kiểm lại để dòng không mồ côi; nguồn ở ghi chú diễn giả); ghi chú diễn giả $1\,935/9\,216\approx0{,}210$, $7\,281$ ô (khoảng $79\%$) chỉ giữ giá trị khởi tạo; dòng nguồn dẫn notebook Lunar Lander của Bài 05, phần 5 và Ví dụ 08.1, bỏ Ví dụ 07.1 (ghi $1\,896$ ô trên $1\,958$ lượt, xem "Đề nghị sửa ghi chú" trong `review-log.md`). Hình giữ nguyên ($4/20=20\%$, gần $21{,}0\%$). Mật độ: 58 âm tiết, 4 khối chữ, ghi chú diễn giả 138.
-
-#### `L08-31` Ví dụ: đầu vào bốn khung Atari (bước S9)
-
-- **Trang muốn nói gì:** một trường hợp cụ thể của giao diện mạng: quan sát $O_t$ là bốn khung ảnh đã tiền xử lý xếp chồng ($4\times H\times W$), hành động là lệnh rời rạc, phần thưởng là thay đổi điểm số; mạng tích chập rồi tầng kết nối đầy đủ trả về $\lvert\mathcal A\rvert$ giá trị trong một lần tính.
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước ví dụ của khái niệm "mạng giá trị hành động", đứng trước bước hình thức `L08-07`; đặt sẵn $4\times H\times W$ cho `L08-20` (mạch 4) và câu hỏi Markov cho `L08-32`.
-- **Vấn đề còn lại trước sửa:** trang ở cuối bài, sau khi `L08-20` đã dùng $[b,4,h,w]$; CNN, "tiền xử lý" chưa giải nghĩa; dòng "Đây là hợp đồng tối thiểu…, không phải đặc tả tái lập…" là tương phản nhị phân; SVG vẽ "4 khung → tiền xử lý" ngược thứ tự, đầu ra $Q(a_k)$ thiếu $\theta$, $O_t$, hai dòng chú thích đè nhau (`review-structure.md` §3 `L08-31`; `review-student.md`; `review-math.md` nhẹ).
-- **Quyết định:** sửa (đã chuyển lên mạch 2 ở C0). Tiêu đề "Ví dụ: đầu vào bốn khung Atari"; ba dòng theo nguồn tr. 35 (chồng bốn khung, một giá trị cho mỗi hành động, phần thưởng là thay đổi điểm số, CNN rồi tầng kết nối đầy đủ). Kích thước viết $H\times W$ (nguồn không cho số); số $84\times84$ và $4$–$18$ hành động của Mnih và cộng sự (2015) chỉ nằm trong ghi chú diễn giả và ghi chú bài giảng, có trích nguồn. Câu về đặc tả tái lập chuyển vào ghi chú diễn giả dưới dạng khẳng định. Dùng "một lần tính" thay "một lượt" để không trùng thuật ngữ "lượt" (episode).
-- **Hình:** `img/lec-08/atari-pipeline.svg` vẽ lại theo thứ tự khung thô → tiền xử lý → xếp chồng $O_t: 4\times H\times W$ → tích chập, kết nối đầy đủ → $Q_\theta(O_t,a_1),\dots,Q_\theta(O_t,a_{\lvert\mathcal A\rvert})$, "$\lvert\mathcal A\rvert$ giá trị"; bỏ dòng "không bảo đảm Markov" (thuộc `L08-32`). Phông sans-serif, nhãn 28–30 đơn vị trên khung 1160×300; trên trang hiển thị khoảng 28–30 px ở khung 1280, trên 0,75 em. Mũi tên không đè chữ, nhãn không chạm viền.
-- **Liên kết:** trước là `L08-03` (với ảnh, không lập được bảng); sau là `L08-07` (giao diện tổng quát $\mathbf q_\theta(o)$).
-- **Mật độ:** trước sửa 45 âm tiết, 3 dòng, ghi chú 46. Sau sửa 37 âm tiết, 3 dòng (12, 9, 16), 0 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú 131 âm tiết.
-- **Ghi chú bài giảng:** mục "Ví dụ: đầu vào bốn khung Atari": câu dẫn, Ví dụ 08.2 (khối `example`: dữ kiện bốn mục, diễn giải), hình và đoạn đọc hình (gọi bốn khung là quan sát thay cho "đầu vào trạng thái" của nguồn), đoạn phạm vi tái lập viết với "chúng ta" làm chủ ngữ. Trình xem ghi chú đặt `min-width: 900px` cho hình `img/lec-*` nên hình rộng có thanh cuộn ngang trong cột hẹp; đây là thiết kế chung của `material-viewer.css`.
-
-#### Rà lại mạch 1 (bước R1)
-
-Áp dụng 15 quyết định của điều phối viên sau lượt rà chỉ đọc mạch 1 (xem `review-log.md`, mục "Rà lại mạch 1"). Số đo dưới đây thay số "sau sửa" trong mục của từng trang.
-
-| trang | âm tiết mặt trang | dòng | dài nhất | công thức hiển thị | hộp chữ | âm tiết ghi chú | thay đổi chính |
-|---|---:|---:|---:|---:|---|---:|---|
-| `L08-01` | 58 | 4 | 15 (dòng hiển thị) | 0 | 1 (1 câu) | 144 | ghi chú: "kết luận về hiệu quả của DQN gốc chủ yếu dựa trên thí nghiệm"; `data-note-topic-id` → topic-17 |
-| `L08-01b` | 58 | 4 | 20 | 1 | 0 | 121 | công thức $Q_{t+1}=Q_t+\alpha_t[\dots]$; "(off-policy)", "(importance sampling ratio)"; lý do: $A_t$ là đối số của ô cập nhật |
-| `L08-01b2` | 60 | 5 | 20 | 0 | 0 | 147 | thêm "mẫu từ chính MDP", Robbins–Monro viết bằng hai tổng; bỏ "(MLP)" trên mặt trang (giữ trong ghi chú); dòng mạng giữ câu cũ vì câu đề xuất làm trang vượt 60 |
-| `L08-01c` | 60 | 5 | 16 | 0 | 0 | 121 | "mini-batch cỡ $b$"; ghi chú: giả thiết $\gamma<1$ lấy từ định lý hội tụ dạng bảng |
-| `L08-02` | 80 (trần 80) | 6 | 16 | 0 | 0 | 150 | "độ thay đổi của mục tiêu"; ghi chú: "các phần 2 đến 7", lựa chọn bộ tối ưu không đổi công thức mục tiêu, cách thu thập dữ liệu, lớp hàm; topic-17 |
-| `L08-02b` | 54 | 8 | 13 | 0 | 0 | 136 | topic-17 |
-| `L08-02c` | 85 (ngoại lệ) | 6 | 17 | 0 | 1 (1 câu) | 148 | phạm vi "vector liên tục hoặc ảnh"; dòng 2, 3, 4, 6 thành câu điều kiện; dòng 5 về bộ tối ưu; lý do bác hai cận đúng với nguồn tr. 8–9; topic-17 |
-| `L08-03` | 55 | 4 | 19 | 0 | 0 | 124 | dòng mở "khi quan sát là vector liên tục hoặc ảnh" |
-
-Quyết định R1 mục 5 (khó khăn không lồi được hứa ở ghi chú `L08-02c`) ghi vào hàng `L08-17` của danh sách trang, làm ở bước `L08-17`. Quyết định mục 2 và 13 áp dụng tiếp cho `L08-22`, `L08-26` (bộ tối ưu) và `L08-29` ("độ thay đổi").
-
-#### `L08-07` Mạng giá trị hành động (bước S10)
-
-- **Trang muốn nói gì:** bước hình thức của khái niệm "mạng giá trị hành động": mạng nhận quan sát $o$ và trả về vector $\mathbf q_\theta(o)\in\mathbb R^{\lvert\mathcal A\rvert}$, $Q_\theta(o,a)=[\mathbf q_\theta(o)]_a$; một lần tính cho mọi hành động, $\max_a$ dùng trong mục tiêu và $\arg\max_a$ cho hành động tham lam đọc trên cùng vector; viết mục tiêu theo $O_t$ cần giả thiết $O_t$ đủ Markov.
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước hình thức sau vấn đề và trực giác (`L08-03`) và ví dụ (`L08-31`). Trang cố định đối tượng mà các trang sau của mạch dùng: phản ví dụ mục tiêu di động (`L08-07b`) tính mục tiêu bằng chính $Q_\theta$; mạng mục tiêu (`L08-07c`) là bản sao của cùng ánh xạ; mục tiêu hồi quy (`L08-08`) dùng $\max_{a'}$ trên vector của $Q_{\theta^-}$. Dòng "Giả thiết:" nhận câu hỏi Markov cho `L08-32`.
-- **Vấn đề còn lại trước sửa:** ba luận điểm trên một trang (giao diện, phản ví dụ một mạng, hai bản sao); phản ví dụ chỉ bằng lời; tiêu đề ẩn dụ "Một mạng tạo vòng phản hồi di động"; chuyển từ $\hat q(s,a,w)$ sang $Q_\theta(o,a)$ không có dòng nhắc; "$q$" trong thẻ lệch $\mathbf q_\theta$; giả thiết Markov chỉ ở ghi chú; ghi chú mở bằng siêu văn bản "Đây là quan hệ nhân quả cần thấy…" (`review-structure.md` §3 `L08-07` và bảng phát hiện; `review-student.md` bảng 2 và phát hiện trung bình; `review-math.md` trung bình "Đổi từ $S_t$ sang $O_t$" và mục (2)–(4) `L08-07`).
-- **Quyết định:** tách. Giữ ở `L08-07` phần giao diện: dòng "Nhắc lại:" $\hat q(s,a,w)=x(s,a)^\top w$ với đặc trưng chọn trước, $\theta$ thay $w$; "Định nghĩa." với $\mathcal A$ hữu hạn, $\mathbf q_\theta:\mathcal O\to\mathbb R^{\lvert\mathcal A\rvert}$, $Q_\theta(o,a)=[\mathbf q_\theta(o)]_a$ (công thức viết trong dòng, không hiển thị riêng, để trang vừa khung 16:9 cùng hình); hình vector đầu ra (nhãn "một lần tính"); một dòng "$\max_a$ cho mục tiêu; $\arg\max_a$ cho hành động tham lam" (ý một lần tính nằm trên hình và trong ghi chú diễn giả, không lặp trên dòng chữ); dòng "Giả thiết:" Markov. Bỏ khỏi trang hai thẻ "Phản ví dụ một mạng" và "Tách hai bản sao"; ý phản ví dụ chuyển sang `L08-07b` (ví dụ số $Q_\theta=\theta$), ý hai bản sao và khởi tạo $\theta^-\leftarrow\theta$ chuyển sang `L08-07c`. "Khả vi theo $\theta$" không đặt trên mặt trang vì mạng có hàm kích hoạt ReLU không khả vi tại mọi điểm; mặt trang chỉ nói "có tham số $\theta$". Dùng "mục tiêu" (như mục tiêu Q-learning ở `L08-01b`); định nghĩa "mục tiêu hồi quy" có mặt nạ đặt ở `L08-08`.
-- **Hình:** `img/lec-08/q-vector.svg` (mới): quan sát $o$ → hộp "mạng, tham số $\theta$" (nhãn "một lần tính") → bốn ô $a_1,\dots,a_4$ với giá trị minh họa $0{,}8$; $2{,}5$; $-0{,}3$; $1{,}9$; ô $a_2$ viền kép và dấu tam giác bên dưới (không chỉ màu), nhãn "max = 2,5; arg max = $a_2$" và "$\mathbf q_\theta(o)$, $\lvert\mathcal A\rvert=4$". Khung 1100×174, hiển thị bằng `figure short` rộng khoảng 1 232 px ở khung 1280, nên nhãn 28–32 đơn vị hiển thị khoảng 31–36 px, trên 0,75 em. Mũi tên không đè chữ, nhãn không chạm viền.
-- **Liên kết:** trước là `L08-31` (ví dụ đầu vào bốn khung Atari, một lần tính cho $\lvert\mathcal A\rvert$ giá trị); sau là `L08-32` (bốn khung có đủ Markov không, áp dòng "Giả thiết:" vào ví dụ Atari). Mục tiêu hỗ trợ: mục tiêu 1 (đọc đầu ra của mạng).
-- **Mật độ:** trước sửa 45 âm tiết, 5 dòng (10, 5, 18, 4, 8), 0 công thức hiển thị, ghi chú 54 âm tiết. Sau sửa 51 âm tiết (script đếm 50, cộng 1 cho "Bài&nbsp;07"), 4 dòng (10, 16, 8, 17), mỗi dòng hiển thị trên một dòng trừ dòng Định nghĩa (hai dòng), 0 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú diễn giả 139 âm tiết. Đáy nội dung 666 px (khung 702).
-- **Ghi chú bài giảng:** mục "Giao diện DQN và hai mạng" thành "Mạng giá trị hành động" (topic-02): đoạn nối Ví dụ 08.1–08.2, nhắc lại Định nghĩa 07.1 và hai chỗ thay đổi; Định nghĩa 08.1 (khối đánh số đầu tiên của chương: $\mathbf q_\theta$, $Q_\theta$, $\max$, tập hành động tham lam $\mathcal G_\theta(o)$); đoạn đọc định nghĩa (một lần tính, lý do kiến trúc theo Mnih và cộng sự, 2015, phá hòa chia đều như Bài 06); vai của giả thiết $\mathcal A$ hữu hạn; Ví dụ 08.3 (đọc vector, xác suất $\epsilon_{\mathrm{exp}}$-tham lam $0{,}925$ và $0{,}025$) và hình; Nhận xét 08.2 (giả thiết Markov, phản ví dụ một khung Atari); "Trong thực hành."; kiểm tra nhanh; đoạn kết nêu hai việc còn lại. Phần hai mạng của mục cũ chuyển thành mục tạm "Mục tiêu di động và mạng mục tiêu" đặt sau "Bốn khung và tính Markov" (đúng thứ tự trang `L08-32` → `L08-07b` → `L08-07c`), chỉ sửa thuật ngữ ("mạng trực tuyến (online network)", "hàm mất mát", bỏ gạch ngang); viết lại ở bước `L08-07b`, `L08-07c`. Bản đồ chủ đề: hàng topic-02 đổi tên "Mạng giá trị hành động, mục tiêu di động và mạng mục tiêu"; "Bảy phần của chương" mục 2 dùng "mạng giá trị hành động".
-
-#### `L08-32` Bốn khung và tính Markov (bước S11)
-
-- **Trang muốn nói gì:** chồng bốn khung cho thêm hướng và tốc độ mà một khung không có, nhưng không làm $O_t$ đủ Markov trong mọi trò chơi: thông tin không hiển thị hoặc có trước bốn khung có thể thiếu.
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước kiểm tra của khái niệm "mạng giá trị hành động" (quan sát đưa vào mạng). Trang áp điều kiện Markov của `L08-07` vào ví dụ Atari của `L08-31`, để người học biết khi nào mục tiêu Q-learning viết theo $O_t$ chỉ là xấp xỉ, trước khi nó thành mục tiêu hồi quy (`L08-08`).
-- **Vấn đề còn lại trước sửa:** 68 âm tiết, vượt trần; hai thẻ chữ chung chung ("vật thể", "nếu chỉ nhìn vị trí hiện tại"), không có tình huống cụ thể; lời giải "trong bài toán Atari cụ thể" mơ hồ; ghi chú diễn giả 35 âm tiết, dưới 40; định nghĩa Markov chỉ có trong ghi chú (`review-structure.md` §3 `L08-32`; `review-student.md` bảng 1–2 và phát hiện trung bình về mật độ và mở khái niệm bằng chữ; `review-math.md` mục `L08-32`).
-- **Quyết định:** sửa. Tiêu đề "Bốn khung và tính Markov". Hai thẻ thay bằng hình quả bóng: tiêu đề hai khung hình mang ý của hai thẻ ("Một khung: biết vị trí"; "Bốn khung: thêm hướng, tốc độ"). Một dòng tự đủ nghĩa nêu điều kiện Markov ("phân phối của $(R_{t+1},O_{t+1})$ theo cả lịch sử chỉ phụ thuộc $O_t,A_t$"), không dẫn chiếu dòng "Giả thiết:" của `L08-07`. "Câu hỏi:" trong `.check`, "Lời giải:" trong `.fragment` giữ "Không" kèm lý do (`review-math.md`: không được bỏ). Các ví dụ thông tin bị thiếu (vật bị che, bộ đếm ẩn, sự kiện trước cửa sổ bốn khung) đặt trong ghi chú diễn giả.
-- **Hình:** `img/lec-08/frame-stack-markov.svg` (mới), khung 1100×260, hiển thị bằng `figure short` (cao 260 px, tỉ lệ khoảng 1). Bên trái: một chấm đặc, hai mũi tên nét đứt ngược hướng kèm dấu hỏi. Bên phải: bốn vị trí cách đều tại $t-3,\dots,t$; ba vị trí cũ là vòng rỗng nét đứt, vị trí hiện tại tô đặc (phân biệt bằng hình dạng và nét, không chỉ màu); mũi tên liền chỉ hướng kế tiếp. Tiêu đề 30, nhãn thời điểm 27 đơn vị, hiển thị khoảng 27–30 px, trên 0,75 em. Không nhãn chạm viền, mũi tên không đè chữ.
-- **Liên kết:** trước là `L08-07` (định nghĩa mạng, giả thiết $O_t$ đủ Markov); sau là `L08-07b` (mục tiêu tính bằng chính $\theta$ đang học). Mục tiêu hỗ trợ: mục tiêu 1 (đọc đúng đầu vào và đầu ra của mạng).
-- **Mật độ:** trước sửa 68 âm tiết (script 55 cộng 13 trong `.check`), 6 dòng, ghi chú 35 âm tiết. Sau sửa 44 âm tiết (script 29 cộng 15 trong `.check`), 3 dòng (13, 15, 16), 0 công thức hiển thị, 1 hộp câu hỏi một câu, 1 hình, ghi chú diễn giả 137 âm tiết. Đáy nội dung 647 px.
-- **Ghi chú bài giảng:** mục "Bốn khung và tính Markov" viết lại: đoạn mở nhắc điều kiện của Nhận xét 08.2; Ví dụ 08.4 (tọa độ quả bóng $(10,40)$, $(14,37)$, $(18,34)$, $(22,31)$; vận tốc $(4,-3)$ không đổi; vị trí dự đoán $(26,28)$); hình và đoạn đọc hình (dẫn nguồn tr. 35); ba loại thông tin bốn khung có thể thiếu và hệ quả cho mục tiêu; "Trong thực hành." (quy ước đầu lượt cho hàng đợi khung; mạng hồi quy của Hausknecht và Stone, 2015, ngoài phạm vi); kiểm tra nhanh trùng câu hỏi trang; đoạn kết dẫn sang mục tiêu tính bằng $\theta$. Bỏ câu về đặc tả tái lập (đã có ở mục Atari) và câu "ghi chú này không bịa…".
-- **Sửa 2026-11-13 (bảng phát hiện 2026-11-13):** `data-note-topic-id` đổi từ `lec-08-topic-16` sang `lec-08-topic-02`: trong ghi chú, tiểu mục "Bốn khung và tính Markov" nằm sau mốc `lec-08-topic-02` (không có mốc riêng); `outline.md` sửa bảng ánh xạ. Mặt trang không đổi.
-
-#### `L08-07b` Ví dụ: một tham số tạo cả dự đoán lẫn mục tiêu (bước S12)
-
-- **Trang muốn nói gì:** khi cùng $\theta$ tạo dự đoán $q$ và mục tiêu $y$, một bước cập nhật trên cùng mẫu chuyển đổi cả hai: $q$: $0\to0{,}5$, $y$: $1\to1{,}45$; sai số chỉ giảm từ $1$ xuống $0{,}95$, trong khi với mục tiêu đứng yên ở $1$ sai số còn $0{,}5$.
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước vấn đề và ví dụ dẫn nhập của khái niệm "mạng mục tiêu" (`L08-07c` là bước hình thức). Ví dụ làm cụ thể vấn đề "mục tiêu bootstrap phụ thuộc chính tham số đang học" (thách thức thứ hai của nguồn tr. 12, dòng 2 của `L08-02c`) và tạo nhu cầu giữ mục tiêu cố định trong một số bước. Không dùng $\theta^-$ ở trang này.
-- **Vấn đề còn lại trước sửa:** trang mới. Thay thẻ "Phản ví dụ một mạng" chỉ bằng lời của `L08-07` cũ (`review-structure.md` §3 `L08-07`, đề xuất `L08-07b`; `review-student.md` "Phản ví dụ chỉ là câu chữ, không có số"; `review-math.md` mục `L08-07`).
-- **Quyết định:** thêm. Khuôn "Ví dụ:" của `CLAUDE.md`: dữ liệu có số → "Tính một bước bán gradient …" với $q$, $y$ trong một công thức hiển thị → ba dòng một bước ($q$, $y$ ban đầu; $\theta_1$; mục tiêu mới) → "Diễn giải:" so sánh với mục tiêu đứng yên. Dữ liệu theo kế hoạch (đã được điều phối viên kiểm). Dãy lặp $\theta_{n+1}=0{,}95\,\theta_n+0{,}5$ (hội tụ về $10$, rút $5\%$ mỗi bước) và nối với Mệnh đề 07.37 chỉ đặt trong ghi chú diễn giả và ghi chú bài giảng, vì trên mặt trang vượt trần dòng.
-- **Hình:** `img/lec-08/moving-target-step.svg` (mới), khung 590×340, đặt trong cột phải của `.grid2` bằng `figure short` (cao 260 px, tỉ lệ khoảng 0,76). Trục giá trị thẳng đứng $0$–$1{,}5$; cột "trước": $q=0$ (hình tròn), $y=1$ (hình vuông); cột "sau một bước": $q=0{,}5$, $y=1{,}45$; hai mũi tên nét đứt. Phân biệt $q$ và $y$ bằng hình dạng và nhãn chữ, không chỉ màu. Nhãn 32–34 đơn vị, hiển thị khoảng 25–26 px, đạt mức 0,75 em. Không nhãn bị mũi tên đè.
-- **Liên kết:** trước là `L08-32` (quan sát đã cố định; mục tiêu vẫn tính bằng $\theta$); sau là `L08-07c` (mạng mục tiêu giữ mục tiêu cố định $C$ bước tối ưu). Mục tiêu hỗ trợ: mục tiêu 1 (tính mục tiêu hồi quy) và mục tiêu 5 (độ thay đổi của mục tiêu hồi quy).
-- **Mật độ:** trang mới. 27 âm tiết, 6 dòng (2, 11, 0, 0, 2, 12; dòng chỉ có công thức đếm 0), 1 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú diễn giả 103 âm tiết (không tính KaTeX). Đáy nội dung 698 px (khung 702).
-- **Ghi chú bài giảng:** mục tạm "Mục tiêu di động và mạng mục tiêu": đoạn "Vấn đề." thay bằng đoạn mở (bảng không đổi ô ở $S_{t+1}$; mạng dùng chung $\theta$), Ví dụ 08.5 (dữ kiện, cập nhật bán gradient theo Định nghĩa 07.21 với $\nabla_\theta Q_\theta=1$, tính, diễn giải), hình và đoạn đọc hình, đoạn dãy lặp ($\theta_{n+1}-10=0{,}95(\theta_n-10)$ so với $\theta_{n+1}-c=0{,}5(\theta_n-c)$ khi mục tiêu cố định; Mệnh đề 07.37; nguồn tr. 31) kết bằng nhu cầu giữ mục tiêu cố định. Phần "Trực giác/Ví dụ/Hình thức/…" về hai mạng giữ cho bước `L08-07c`.
-- **Sửa 2026-11-13 (bảng phát hiện 2026-11-13):** gộp hai dòng "$q=0$; $y=1+0{,}9\cdot0=1$" và "$\theta_1=0+0{,}5\,(1-0)=0{,}5$" thành "$q=0$, $y=1$; $\theta_1=0+0{,}5\cdot1=0{,}5$" để trang còn 6 dòng (trước 7, vượt trần không có ngoại lệ); dòng gộp nằm gọn trên một dòng của cột trái ở 1600×900. 33 âm tiết, ghi chú diễn giả 142.
-
-#### `L08-07c` Mạng mục tiêu (bước S13)
-
-- **Trang muốn nói gì:** mạng mục tiêu $Q_{\theta^-}$ cùng kiến trúc với mạng trực tuyến $Q_\theta$, chỉ tính mục tiêu, không nhận gradient; khởi tạo $\theta^-\leftarrow\theta$, sau mỗi bước tối ưu đồng bộ $\theta^-\leftarrow\theta$ khi $k_{\mathrm{opt}}\bmod C=0$; giữa hai lần đồng bộ mục tiêu của một mẫu chuyển đứng yên (với ví dụ một tham số, $\theta^-=0$: mục tiêu $1$ trong $C$ bước).
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước trực giác và hình thức của khái niệm "mạng mục tiêu" (vấn đề và ví dụ ở `L08-07b`). Định nghĩa "đồng bộ" trước khi `L08-08` dùng $Q_{\theta^-}$ trong mục tiêu hồi quy; cho mạch 4 thứ tự cập nhật → tăng $k_{\mathrm{opt}}$ → kiểm $C$; cho mạch 6 hình bậc thang của $\theta^-$ (`L08-29`).
-- **Vấn đề còn lại trước sửa:** trang mới. Thay thẻ "Tách hai bản sao" của `L08-07` cũ (giới thiệu $\theta^-$ cùng lúc với giao diện); "đồng bộ" được dùng ở `L08-08` trước định nghĩa ở `L08-16`; `L08-16` trùng bước 9 giả mã, hình cũ thiếu trục, $\theta^-$ không vẽ dạng bậc thang, dùng "online" không chú thích (`review-structure.md` §3 `L08-07`, `L08-16`; `review-student.md` `L08-08`, `L08-16`; `review-math.md` mục `L08-07`, `L08-08`: không được bỏ $\theta^-\leftarrow\theta$ khi khởi tạo và "chỉ $Q_\theta$ nhận gradient").
-- **Quyết định:** thêm. Mở bằng "Nhu cầu:" một dòng tự đủ nghĩa có số ($1\to1{,}45$), không dẫn chiếu trang trước. "Định nghĩa." một dòng kèm "(online network)" ở lần dùng đầu trên mặt trang ("target network" đã có ở bìa). Dòng khởi tạo và điều kiện đồng bộ theo thứ tự cập nhật → tăng $k_{\mathrm{opt}}$ → kiểm $C$ (thứ tự đầy đủ trong ghi chú diễn giả). "Diễn giải:" dùng lại ví dụ một tham số với $\theta^-=0$. Ghi chú diễn giả nêu: mạng mục tiêu làm mục tiêu đổi chậm hơn, không bảo đảm hội tụ vì ba yếu tố của bộ ba bất ổn vẫn còn. Dòng "Giữa hai lần đồng bộ, $\theta^-$ cố định; chỉ $\theta$ nhận gradient" của bản nháp bỏ để vừa khung; ý "cố định" có trên hình, ý "không nhận gradient" gộp vào dòng Định nghĩa.
-- **Hình:** `img/lec-08/target-network-timeline.svg` vẽ lại (thay bản cũ, cũng đang dùng ở `L08-16` cho tới khi trang đó bị xóa ở mạch 4; `L08-16` vẫn hiển thị đúng, đáy 613 px). Khung 1100×214: trục $k_{\mathrm{opt}}$ với mốc $0$, $C$, $2C$, $3C$; $\theta$ là đường gấp khúc đổi sau mỗi bước; $\theta^-$ bậc thang, nhảy tại $C$ và $2C$, mũi tên nét đứt "$\theta^-\leftarrow\theta$"; nhãn "giữ cố định $C$ bước". Hai tham số phân biệt bằng nhãn chữ và dạng đường (gấp khúc so với bậc thang), không chỉ màu. Bỏ dòng chữ "mục tiêu đổi chậm hơn, không bảo đảm hội tụ" của hình cũ (ý đó nằm trong ghi chú diễn giả). Nhãn 26–34 đơn vị, hiển thị khoảng 27–36 px.
-- **Liên kết:** trước là `L08-07b` (mục tiêu đổi $1\to1{,}45$ khi dùng chung $\theta$); sau là `L08-08` (mục tiêu hồi quy tính bằng $Q_{\theta^-}$, có mặt nạ kết thúc). Mục tiêu hỗ trợ: mục tiêu 1 (tính mục tiêu hồi quy), mục tiêu 3 (truy dấu vòng DQN với hai bộ đếm), mục tiêu 5 (độ thay đổi của mục tiêu hồi quy khi đồng bộ).
-- **Mật độ:** trang mới. 51 âm tiết, 4 dòng (12, 20, 11, 8), 0 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú diễn giả 125 âm tiết. Đáy nội dung 687 px.
-- **Ghi chú bài giảng:** mục tạm "Mục tiêu di động và mạng mục tiêu" tách thành hai mục theo trang: "Một tham số tạo cả dự đoán lẫn mục tiêu" (Ví dụ 08.5, bước S12) và "Mạng mục tiêu": đoạn nhu cầu; Định nghĩa 08.3 (mạng mục tiêu, mạng trực tuyến, khởi tạo, bất biến khi cập nhật gradient, đồng bộ khi $k_{\mathrm{opt}}\bmod C=0$); đoạn đọc định nghĩa; vai của từng điều kiện (cùng kiến trúc, khởi tạo, $C=1$ trùng bán gradient, $C$ rất lớn); hình và đoạn đọc hình; Ví dụ 08.6 ($C=3$: $\theta$ = $0{,}5$; $0{,}75$; $0{,}875$; mục tiêu mới $1{,}7875$); đoạn so sánh tốc độ ($\theta^-_{\text{mới}}-10=(0{,}9+0{,}1\cdot0{,}5^C)(\theta^--10)$, $0{,}9125$ so với $0{,}95^3\approx0{,}857$ khi $C=3$: mạng mục tiêu không làm ví dụ này nhanh hơn) và nguồn tr. 33; "Trong thực hành." (sao chép toàn bộ tham số, bộ nhớ gấp đôi, $C=10\,000$ của Mnih và cộng sự 2015, Extended Data Table 1; cập nhật mềm với $\tau=0{,}001$ của Lillicrap và cộng sự 2016 chỉ nêu để phân biệt); kiểm tra nhanh ($C=1$); đoạn kết dẫn sang mục tiêu hồi quy. Bỏ các đoạn "Trực giác/Ví dụ/Hình thức/Ứng dụng và giới hạn/Kiểm tra nhanh" cũ.
-
-#### `L08-08` Mục tiêu hồi quy (bước S14)
-
-- **Trang muốn nói gì:** với cờ kết thúc $Z_{t+1}$, mục tiêu hồi quy (còn gọi là mục tiêu cập nhật) của một mẫu chuyển là $y_t=R_{t+1}+\gamma(1-Z_{t+1})\max_{a'}Q_{\theta^-}(O_{t+1},a')$; dự đoán $q_t=Q_\theta(O_t,A_t)$, sai số TD $\delta_t=y_t-q_t$; với $\theta^-$ cố định giữa hai lần đồng bộ, cập nhật $\theta$ là hồi quy $q_t$ về nhãn cố định $y_t$.
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước hình thức của khái niệm "mục tiêu hồi quy", ghép mạng giá trị hành động (`L08-07`) và mạng mục tiêu (`L08-07c`) thành nhãn cho từng mẫu chuyển; đầu ra chính của mạch 2 ($y$ có mặt nạ), dùng ở `L08-09` (ví dụ $Z=0$/$Z=1$), `L08-12` (cờ cắt ngắn) và hàm mất mát của mạch 4.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Bootstrap trở thành bài toán hồi quy"; câu mở kể tiến trình "Sau khi khởi tạo hai mạng…"; "mạng online" chưa chú thích; $Z_{t+1}$ dùng chưa định nghĩa; "đồng bộ" dùng trước định nghĩa; ghi chú "mục tiêu không đổi ở mọi bước tối ưu" mâu thuẫn câu sau; "mục tiêu hồi quy (còn gọi là mục tiêu cập nhật)" chưa có (`review-structure.md` §3 `L08-08`; `review-student.md` `L08-08`; `review-math.md` mục `L08-08`, phát hiện $Z$ dùng trước định nghĩa; quyết định S2 của điều phối viên).
-- **Quyết định:** sửa. Dòng "Ký hiệu:" cho $Z_{t+1}$ (bỏ "đang mô hình hóa" trên mặt trang để dòng không ngắt giữa $t+1$; phân biệt với cắt ngắn đặt trong ghi chú diễn giả); "Định nghĩa." với bộ năm thành phần của mẫu chuyển; công thức hiển thị; một dòng cho $q_t$ và "sai số sai phân thời gian (sai số TD)" (tên đầy đủ trước chữ viết tắt); một dòng kết luận hồi quy. "Đồng bộ" đã định nghĩa ở `L08-07c`. Ghi chú diễn giả: mục tiêu là ước lượng tạo từ phần thưởng và mạng mục tiêu, khác nhãn đo được của học có giám sát; cố định trong $C$ bước; $Z=1$ cho $y_t=R_{t+1}$, khớp quy ước $Q(s,\cdot)=0$; phép cực đại đọc trên $\mathbf q_{\theta^-}(O_{t+1})$; dấu của $\delta_t$.
-- **Liên kết:** trước là `L08-07c` (mạng mục tiêu, đồng bộ); sau là `L08-09` (ví dụ mục tiêu tại mẫu chuyển kết thúc). Mục tiêu hỗ trợ: mục tiêu 1 (tính mục tiêu hồi quy), mục tiêu 3 (hàm mất mát).
-- **Mật độ:** trước sửa 28 âm tiết, 2 dòng (22, 6), 1 công thức hiển thị, ghi chú 44 âm tiết. Sau sửa 53 âm tiết, 4 dòng (8, 16, 11, 18), 1 công thức hiển thị, 0 hộp chữ, ghi chú diễn giả 137 âm tiết. Đáy nội dung 619 px.
-- **Ghi chú bài giảng:** mục "Bootstrap trở thành bài toán hồi quy" (topic-03) viết lại thành "Mục tiêu hồi quy": đoạn nhu cầu (mạng không có ô riêng cho trạng thái kết thúc); Định nghĩa 08.4 (miền của từng thành phần, $\gamma\in[0,1)$, $y_t$, $q_t$, $\delta_t$); đoạn đọc; vai của từng điều kiện (cờ $Z$ khác cờ cắt ngắn, bỏ mặt nạ, $\gamma<1$, dùng $Q_{\theta^-}$, Markov); nối với hồi quy có giám sát (ba điểm khác) và với bước hạ gradient trên một ô của dạng bảng; Nhận xét 08.5 (hàm hồi quy tốt nhất là $\mathbb E[y_t\mid o,a]=\mathcal TQ_{\theta^-}$, giả thiết Markov, $\theta^-$ cố định, phân phối cố định, $\mathbb E[y_t^2]<\infty$; không nói gì về hội tụ); "Trong thực hành."; đoạn kết. Bỏ "Kiểm tra nhanh" trùng với trang. Bản đồ chủ đề: hàng topic-03 đổi tên "Mục tiêu hồi quy".
-
-#### `L08-09` Ví dụ: mục tiêu tại mẫu chuyển kết thúc (bước S15)
-
-- **Trang muốn nói gì:** tại mẫu chuyển kết thúc ($Z_{t+1}=1$), mặt nạ triệt tiêu phần bootstrap: $y_t=R_{t+1}=-2$, $\delta_t=-0{,}5$, dù mạng mục tiêu cho $100$ ở quan sát cuối lượt; bỏ mặt nạ cho $y_t=88$, $\delta_t=89{,}5$, mục tiêu lệch $90$ và sai số đổi dấu.
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước ví dụ và kiểm tra của khái niệm "mục tiêu hồi quy" (`L08-08` là bước hình thức). Đặt mẫu 2 của ví dụ xuyên suốt "mini-batch hai mẫu chuyển" (kế hoạch A.4) trước khi mạch 4 dùng lại. Chuẩn bị cho `L08-12`: mặt nạ chỉ dùng $Z$.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Kết thúc thật làm mất nhánh bootstrap"; $Z$ dùng trước định nghĩa (đã định nghĩa ở `L08-08`, S14); câu hỏi trả lời được ngay từ hai thẻ; lời giải không theo từng bước; không có $q_t$, $\delta_t$ nên không thấy hệ quả cho cập nhật; ghi chú diễn giả 27 âm tiết chỉ lặp mặt trang ("Không. Mặt nạ nhân nhánh bootstrap với không…"); số liệu lặp ngầm ở `X01` mà không có tên ví dụ xuyên suốt (`review-structure.md` §3 `L08-09` và bảng phát hiện ví dụ xuyên suốt; `review-student.md` `L08-09`; `review-math.md` mục `L08-09`: không được bỏ hai trường hợp $Z=0$/$Z=1$ và số 88/−2).
-- **Quyết định:** sửa theo khuôn "Ví dụ:": dữ liệu (dòng $\gamma$ và bảng một hàng) → "tính $y_t$, $\delta_t$" → hai dòng một bước → "Câu hỏi:" bỏ mặt nạ ($Z_{t+1}$ coi như $0$) → "Lời giải:" (fragment) → "Diễn giải:" (fragment). Chỉ số thời gian $t$ thay chỉ số mẫu $i$ vì $i$ và mini-batch chưa giới thiệu; bảng ở mạch 4 (`X01`, `L08-21`) dùng cùng số, cột đổi thành `i | R_i | Z_i | max_{a'} Q_{θ⁻}(O'_i,a') | q_i`. Thêm cột $q_t=-1{,}5$ (số của kế hoạch A.4) để tính $\delta_t$. Ghi chú diễn giả: lý do mặt nạ thay quy ước $Q(s,\cdot)=0$; lỗi thường gặp (quên mặt nạ, dùng sai cờ) và việc giá trị tùy ý ở cuối lượt lan ngược.
-- **Liên kết:** trước là `L08-08` (định nghĩa $Z$ và $y_t$); sau là `L08-12` (kết thúc và cắt ngắn: cờ $U$). Mục tiêu hỗ trợ: mục tiêu 1 (tính mục tiêu hồi quy; phân biệt kết thúc).
-- **Mật độ:** trước sửa 8 âm tiết trên trang cộng hộp câu hỏi (khoảng 21 âm tiết), 2 thẻ, 2 công thức trong thẻ, ghi chú 27 âm tiết. Sau sửa 41 âm tiết (script 29 cộng 12 trong `.check`), 6 dòng (9, 0, 0, 12, 2, 18) và bảng một hàng bốn cột (cỡ chữ bảng 0,752 em), 0 công thức hiển thị, 1 hộp câu hỏi, ghi chú diễn giả 111 âm tiết. Đáy nội dung 691 px.
-- **Ghi chú bài giảng:** mục topic-04 viết lại thành "Ví dụ: mục tiêu tại mẫu chuyển kết thúc": đoạn mở (mẫu 2 của mini-batch hai mẫu chuyển), Ví dụ 08.7 (bảng, tính có và không có mặt nạ, diễn giải), đoạn quy ước $Q(s,\cdot)=0$ và mặt nạ, đoạn lỗi lan ngược và cờ gộp, "Trong thực hành." (lưu $Z$ khi thu thập; kiểm tra cài đặt bằng phép tính tay). Bỏ khối cũ (Vấn đề/Trực giác/Ví dụ/Hình thức/Ứng dụng/Kiểm tra nhanh, chữ `done`). Bản đồ chủ đề: hàng topic-04 đổi tên.
-
-#### `L08-12` Kết thúc và cắt ngắn (bước S16), trang cuối mạch 2
-
-- **Trang muốn nói gì:** mẫu chuyển mang hai cờ: $Z_{t+1}=1$ khi MDP kết thúc (phần bootstrap bằng $0$), $U_{t+1}=1$ khi dừng thu thập vì giới hạn ngoài MDP; khi $U_{t+1}=1$, $Z_{t+1}=0$ mục tiêu vẫn bootstrap; mặt nạ chỉ dùng $1-Z_{t+1}$, đặt lại môi trường khi $Z_{t+1}\lor U_{t+1}=1$. Ví dụ: $y_t=4{,}6$, mặt nạ gộp cho sai $1$.
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước ứng dụng và kiểm tra của khái niệm "mục tiêu hồi quy" (trường hợp cắt ngắn); trao cho mạch 3 bộ sáu thành phần $(O_t,A_t,R_{t+1},O_{t+1},Z_{t+1},U_{t+1})$ được lưu vào bộ nhớ phát lại, đúng đầu ra mạch 2 trong bản đồ mạch.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Một chuyển tiếp cần hai cờ"; "chuyển tiếp" thay vì "mẫu chuyển"; "thường vẫn bootstrap" mơ hồ, không nêu điều kiện; không có ví dụ; dòng tự đặt lại và tên trường API (`final_observation`, `terminal_observation`) trên mặt trang và ghi chú; "không theo một biến done" là tương phản nhị phân (`review-structure.md` §3 `L08-12`; `review-student.md` `L08-12`; `review-math.md` mục `L08-12`: không được bỏ "$Z$ quyết định bootstrap, $U$ chỉ quyết định reset").
-- **Quyết định:** sửa. "Ký hiệu:" $U_{t+1}$ (miền $\{0,1\}$ ở ghi chú diễn giả để dòng không xuống dòng); bộ sáu viết trong dòng; hình mới thay hai thẻ; dòng quy tắc mặt nạ và đặt lại; "Ví dụ." mẫu 1 của ví dụ xuyên suốt ($R=1$, $\max=4$, $\gamma=0{,}9$) giả sử bị cắt ngắn, dữ liệu và phép tính ngay trên trang (hai dòng); phép tính mặt nạ gộp ở cùng dòng với đáp số đúng. Dòng tự đặt lại (quan sát cuối của mẫu chuyển) bỏ khỏi trang, chuyển sang `L08-13` theo kế hoạch; không nêu tên trường API. Ghi chú diễn giả: giới hạn bước không thuộc động lực MDP nên phần còn lại khác $0$; vai của hai cờ; lỗi gộp cờ; nguồn Pardo và cộng sự (2018).
-- **Hình:** `img/lec-08/termination-truncation.svg` (mới), khung 1100×206: $O_t\to O_{t+1}$ (nhãn $A_t$, $R_{t+1}$), hai nhánh: khung viền liền "$Z_{t+1}=1$: MDP kết thúc; mục tiêu $y_t=R_{t+1}$", khung viền nét đứt "$U_{t+1}=1$, $Z_{t+1}=0$: hết giới hạn bước; mục tiêu $y_t=R_{t+1}+\gamma\max Q_{\theta^-}(O_{t+1},\cdot)$". Phân biệt hai nhánh bằng kiểu viền và chữ, không chỉ màu. $\gamma$ dùng phông có chân để không lẫn với $y$. Nhãn 26–30 đơn vị, hiển thị khoảng 29–34 px.
-- **Liên kết:** trước là `L08-09` (mục tiêu tại mẫu chuyển kết thúc, $y_t=-2$); sau là `L08-M3T` (chưa có; hiện là `L08-28`, tương quan giữa các mẫu chuyển liên tiếp). Mục tiêu hỗ trợ: mục tiêu 1 (phân biệt kết thúc với cắt ngắn), mục tiêu 6 (bài tổng hợp có cả hai cờ).
-- **Mật độ:** trước sửa 31 âm tiết, 4 dòng, 1 công thức hiển thị, 2 thẻ, ghi chú 48 âm tiết. Sau sửa 36 âm tiết, 5 dòng (16, 5, 9, 2, 4), 0 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú diễn giả 123 âm tiết. Đáy nội dung 693 px.
-- **Ghi chú bài giảng:** mục topic-05 viết lại thành "Kết thúc và cắt ngắn": đoạn nhu cầu (hai lý do dừng lượt); Định nghĩa 08.6 (cờ cắt ngắn, bộ sáu, quy tắc mặt nạ và đặt lại); đoạn vai của hai cờ, nối cách xử lý cắt ngắn của Bài 07; hình và đoạn đọc hình; Ví dụ 08.8 (bảng một hàng, $y_t=4{,}6$, mặt nạ gộp cho $1$, diễn giải); giả thiết "giới hạn không thuộc nhiệm vụ" và hai trường hợp ngược lại (Pardo và cộng sự, 2018); "Trong thực hành."; đoạn kết phần 2 bằng văn xuôi (ba kết quả, điều còn thiếu: mẫu chuyển nào được dùng để cập nhật; phần 3 giải). Đoạn tự đặt lại chuyển lên đầu mục bộ nhớ phát lại (topic-06), bỏ tên trường API, sẽ viết lại ở bước `L08-13`. Bản đồ chủ đề: hàng topic-05 đổi tên.
-
-#### `L08-M3T` Trang tiêu đề mạch 3 (bước S17), điểm vào mạch 3
-
-- **Trang muốn nói gì:** mạch 3 "Bộ nhớ phát lại" có nhiệm vụ cung cấp mini-batch ít tương quan: lưu mẫu chuyển sáu thành phần rồi lấy mẫu đều từ bộ nhớ.
-- **Phục vụ mạch nào và thế nào:** điểm vào mạch 3; số "3." khớp mục 3 của `L08-02b` và `#/3` (đã thử: `#/3` mở `L08-M3T`; bấm mục 3 của `L08-02b` mở `L08-M3T`, hash `#/mach-3`). Ngoài hành trình khái niệm: dòng dẫn nêu nhu cầu chung của mạch, vấn đề cụ thể (tương quan) nằm ở `L08-28`.
-- **Vấn đề còn lại trước sửa:** không mạch nào có trang tiêu đề (`review-structure.md` bảng phát hiện nghiêm trọng; `review-student.md`); mạch 3 cũ mở thẳng bằng cơ chế.
-- **Quyết định:** thêm, theo `review-structure.md` §1 mạch 3. Tên "Bộ nhớ phát lại" khác tiêu đề trang nội dung đầu `L08-28` (hiện "Tương quan làm giảm thông tin mới", sẽ là "Tương quan giữa các mẫu chuyển liên tiếp"); trùng tên `L08-13` (trang thứ hai của mạch), không trái quy tắc. Bốn từ khóa là khái niệm của mạch: tương quan ngắn hạn (`L08-28`), bộ đệm vòng và lấy mẫu đều (`L08-13`), dữ liệu khác chính sách (`L08-05r`). "mẫu chuyển" thay "chuyển tiếp" theo kế hoạch A.2. `data-note-topic-id` là `lec-08-topic-18`, chủ đề mới của trang nội dung đầu mạch.
-- **Liên kết:** kế thừa từ phần 2: bộ sáu thành phần và mục tiêu hồi quy tính từ mạng mục tiêu (`L08-12`, `L08-08`). Giao cho phần 4: mini-batch lấy đều từ bộ nhớ.
-- **Mật độ:** dòng dẫn 17 âm tiết (trần 25), từ khóa 15 âm tiết, 4 cụm; ghi chú diễn giả 83 âm tiết (khoảng 40–100). Đáy nội dung 521 px.
-- **Ghi chú bài giảng:** tiêu đề tạm "## Bộ nhớ phát lại, hàm mất mát, vòng huấn luyện và bất ổn" tách thành `## 3. Bộ nhớ phát lại` và tiêu đề tạm "## Hàm mất mát, vòng huấn luyện và bất ổn" (topic-08…12, cho mạch 4 và 6). Các mục con của phần 3 xếp theo thứ tự trang: "Tương quan giữa các mẫu chuyển liên tiếp" (topic-18 mới, tách từ đoạn Vấn đề/Trực giác của topic-07; `L08-28` đổi `data-note-topic-id` sang topic-18 vì viewer không cho một mã xuất hiện hai lần và topic-07 còn phục vụ `L08-14` ở cuối mạch), "Bộ nhớ phát lại" (topic-06, `L08-13`), "Dữ liệu khác chính sách trong bộ nhớ" (tách từ topic-06, `L08-05r`), "Giới hạn của bộ nhớ phát lại" (topic-07 đổi tên, `L08-14`). Nội dung từng mục chưa viết lại. Bản đồ chủ đề thêm hàng topic-18, đổi tên topic-07; "Bảy phần" mục 3 thêm topic-18; `outline.md` cập nhật bảng ánh xạ (topic-18; topic-02 gồm `L08-07`, `L08-07b`, `L08-07c`; topic-07 chỉ còn `L08-14`).
-
-#### `L08-28` Tương quan giữa các mẫu chuyển liên tiếp (bước S18)
-
-- **Trang muốn nói gì:** các mẫu chuyển liền nhau đi qua quan sát gần nhau và cùng một phiên bản $\theta$, nên gradient của chúng tương quan; mini-batch liên tiếp có cỡ mẫu hiệu dụng nhỏ hơn số phần tử (bốn mẫu với tương quan $0{,}9^k$: $\operatorname{Var}\bar g\approx0{,}88\,\sigma^2$, như $1{,}1$ mẫu độc lập), và gradient dao động theo đoạn quỹ đạo gần nhất.
-- **Phục vụ mạch nào và thế nào:** mạch 3, bước vấn đề, ví dụ dẫn nhập và trực giác của khái niệm "bộ nhớ phát lại" (`L08-13` là cơ chế). Ví dụ làm cụ thể vấn đề "mẫu liền nhau không cho giảm phương sai như mẫu độc lập". Hình đặt sẵn so sánh "liên tiếp / lấy rải" mà `L08-13` dùng để giới thiệu lấy mẫu đều.
-- **Vấn đề còn lại trước sửa:** 64 âm tiết, vượt trần; "cỡ mẫu hiệu dụng" chưa định nghĩa; không có ví dụ có số; "mini-batch liên tiếp" mơ hồ; tiêu đề "Tương quan làm giảm thông tin mới"; đứng ở mạch 6 sau cơ chế (đã chuyển lên ở C0); dùng "replay", "chuyển tiếp" (`review-structure.md` §3 `L08-28` và phát hiện nghiêm trọng thứ tự; `review-student.md` `L08-28`; `review-math.md`).
-- **Quyết định:** sửa. "Nhu cầu:" một dòng; hình mới; "Ví dụ." hai dòng: dữ liệu (bốn gradient mẫu, phương sai $\sigma^2$, tương quan $0{,}9^k$) và kết quả ($\operatorname{Var}\bar g$, so sánh độc lập, cỡ mẫu hiệu dụng); một dòng hệ quả thứ hai. Không viết "tương quan luôn làm gradient chệch"; ghi chú diễn giả nói rõ không nhất thiết chệch, và chỉ nêu "quá khớp, quên vùng cũ" như ý của nguồn tr. 30 với chữ "có thể". Tương quan $0{,}9^k$ ghi là giả thiết minh họa trong ghi chú.
-- **Hình:** `img/lec-08/correlated-minibatch.svg` (mới), khung 1100×214: hai hàng 20 bước của cùng một quỹ đạo (chấm tròn rỗng); hàng "liên tiếp" đánh dấu $t=17,\dots,20$ bằng hình vuông đặc và ngoặc "cùng đoạn quỹ đạo, cùng $\theta$"; hàng "lấy rải" đánh dấu $t=3,8,12,19$ bằng tam giác đặc; trục $t$ với mốc 1, 5, 10, 15, 20. Phân biệt bằng hình dạng, không chỉ màu. Nhãn 26–30 đơn vị, hiển thị khoảng 29–34 px.
-- **Liên kết:** trước là `L08-M3T`; sau là `L08-13` (bộ nhớ phát lại: lưu và lấy mẫu đều). Mục tiêu hỗ trợ: mục tiêu 2 (tác dụng và giới hạn của bộ nhớ phát lại).
-- **Mật độ:** trước sửa 64 âm tiết, 4 dòng, ghi chú 30 âm tiết. Sau sửa 44 âm tiết, 4 dòng (12, 14, 9, 9), 0 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú diễn giả 87 âm tiết. Đáy nội dung 656 px.
-- **Ghi chú bài giảng:** mục topic-18 viết lại: nhu cầu (mini-batch như SGD, giả thiết i.i.d. cho phương sai $1/b$); trực giác và ba ý của nguồn tr. 30; Ví dụ 08.9 (phép tính đầy đủ $\operatorname{Var}\bar g=\tfrac{14{,}098}{16}\sigma^2$, cỡ mẫu hiệu dụng $\approx1{,}1$); hình và đoạn đọc hình; đoạn "không nhất thiết chệch", "lấy rải vẫn không i.i.d."; "Trong thực hành."; đoạn nối sang bộ nhớ phát lại.
-- **Sửa 2026-11-13 (bảng phát hiện 2026-11-13):** ký hiệu theo Ví dụ 08.9 của ghi chú: $h_1,\dots,h_4$ là một tọa độ của bốn gradient mẫu, độ trễ $\ell$ (tương quan $0{,}9^\ell$), trung bình $\bar h$; tránh trùng $k_{\mathrm{opt}}$ và $g_j$. Ghi chú diễn giả bỏ "giả thiết minh họa" và câu xuất xứ. 50 âm tiết, 4 dòng.
-
-#### `L08-13` Bộ nhớ phát lại (bước S19)
-
-- **Trang muốn nói gì:** bộ nhớ phát lại $\mathcal D$ là bộ đệm vòng chứa $N$ mẫu chuyển; đầy thì mẫu mới ghi đè mẫu cũ nhất; mini-batch gồm $b$ lần rút đều. Với $N=6$ sau $8$ bước, $\mathcal D$ giữ mẫu $3,\dots,8$ và mỗi lần rút chọn mỗi mẫu với xác suất $1/6$. Khi môi trường tự đặt lại, quan sát cuối của lượt được lưu làm $O_{t+1}$.
-- **Phục vụ mạch nào và thế nào:** mạch 3, bước trực quan, ví dụ và hình thức của khái niệm "bộ nhớ phát lại" (vấn đề và ví dụ dẫn nhập ở `L08-28`; ứng dụng và kiểm tra ở `L08-05r`, `L08-14`). Trang trả lời nhu cầu "mẫu rải trên dòng thời gian" của `L08-28` bằng cơ chế cụ thể, và giao cho mạch 4 mini-batch rút đều.
-- **Vấn đề còn lại trước sửa:** mở bằng ký hiệu ("$N\in\mathbb N_+$ là dung lượng") không có "Nhu cầu:"; $\mathcal D$ chưa định nghĩa; hình dùng $\tau_k$ không giải thích; không nêu ghi đè khi đầy; không có ví dụ số; dòng "Replay trộn cả hành vi khám phá…" dùng "replay", "khám phá" và đặt ý khác chính sách trước khi có trang riêng; ghi chú diễn giả nêu lý do sai về tỉ số lấy mẫu quan trọng ("Q-learning dùng phép sao lưu tối ưu nên không gắn importance ratio"); dòng tự đặt lại chưa có (nhận từ `L08-12`) (`review-structure.md` §3 `L08-13`; `review-student.md` `L08-13`; `review-math.md` phát hiện nghiêm trọng về tỉ số lấy mẫu quan trọng và phát hiện nhẹ về $\tau_k$, ghi đè).
-- **Quyết định:** sửa. "Nhu cầu:" một dòng ngắn (8 âm tiết) nối với hình "lấy rải" của `L08-28`; "Định nghĩa." $\mathcal D$; dòng quy tắc ghi đè và rút đều; hình mới thay hình cũ; "Ví dụ." $N=6$ sau $8$ bước với xác suất $1/6$ cho mỗi lần rút; "Lưu ý:" quan sát cuối khi tự đặt lại, không nêu tên trường API. Ý "rút có hay không hoàn lại" đặt trong ghi chú diễn giả (mặt trang chỉ nói "lần rút đều"; từng lần rút có phân phối biên đều trong cả hai cách). Ý khác chính sách bỏ khỏi mặt trang, để cho `L08-05r`; ghi chú diễn giả chỉ giữ một câu nối "$\mathcal D$ trộn dữ liệu của nhiều chính sách hành vi", bỏ lý do sai về tỉ số lấy mẫu quan trọng. Nửa câu "không lưu quan sát đầu lượt mới" chuyển vào ghi chú diễn giả để mặt trang ≤ 60 âm tiết. "(experience replay)" không lặp vì đã có ở bìa `L08-01`.
-- **Hình:** `img/lec-08/replay-buffer.svg` vẽ lại bằng script `gen/replay.py` (scratchpad), khung $1000\times204$ (gốc $x=-20$): sáu ô một dải chứa mẫu $7,8,3,4,5,6$; mũi tên vòng từ ô 6 về ô 1; con trỏ ghi chỉ ô chứa mẫu $3$ ("mẫu 9 sẽ ghi đè mẫu 3"); hai ô mẫu $7$, $8$ viền đậm, chữ đậm, chú thích "đã ghi đè mẫu 1, 2"; tam giác đặc dưới hai vị trí được rút ($b=2$), cùng ký hiệu tam giác của `correlated-minibatch.svg`. Phân biệt bằng viền, chữ đậm và hình dạng, không chỉ màu. Nhãn 26–28 đơn vị, hiển thị khoảng 32–34 px; không nhãn nào chạm nét.
-- **Liên kết:** trước là `L08-28` (bốn mẫu liền nhau như $\approx1{,}1$ mẫu độc lập; hàng "lấy rải"); sau là `L08-05r` (dữ liệu khác chính sách trong bộ nhớ). Mục tiêu hỗ trợ: mục tiêu 2 (tác dụng và giới hạn của bộ nhớ phát lại), mục tiêu 1 (mẫu chuyển sáu thành phần lưu đúng ở ranh giới lượt).
-- **Mật độ:** trước sửa 35 âm tiết, 3 dòng, ghi chú diễn giả 48 âm tiết, đáy 693 px. Sau sửa 60 âm tiết (script 59 cộng 1 cho "mini&#8209;batch"), 5 dòng (8, 13, 12, 12, 14), 0 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú diễn giả 141 âm tiết. Đáy nội dung 699 px.
-- **Ghi chú bài giảng:** mục topic-06 "Bộ nhớ phát lại (experience replay)" viết lại: đoạn nhu cầu (Ví dụ 08.9, ba việc: giữ mẫu, chọn không theo thứ tự, bỏ mẫu khi đầy; nguồn tr. 19, 32 và Mnih và cộng sự 2015, Methods); Định nghĩa 08.7 (dung lượng $N$, vị trí, con trỏ ghi, quy tắc ghi $((k-1)\bmod N)+1$, quy tắc rút đều có hoặc không hoàn lại); đoạn đọc (nội dung $\mathcal D$ sau $k\ge N$ lần ghi; xác suất hai lần rút trúng hai mẫu liền nhau $2(N-1)/N^2\approx2/N$; $N=10^6$, $b=32$ theo Extended Data Table 1); vai của ba quy tắc với phản ví dụ ($N=b=4$; ngừng ghi khi đầy; luôn rút $b$ mẫu mới nhất); Ví dụ 08.10 (bộ đệm vòng dung lượng 6); hình và đoạn đọc hình; đoạn "Môi trường tự đặt lại" viết lại (hai cách cài đặt tự đặt lại, không tên trường; lưu nhầm chỉ đổi mục tiêu của mẫu bị cắt ngắn); "Trong thực hành." (mảng cấp phát sẵn; $56\,448$ số mỗi mẫu Atari, khoảng $56$ GB với $N=10^6$, lưu mỗi khung một lần giảm khoảng tám lần; mục tiêu tính với $\theta^-$ tại lúc rút, nguồn tr. 20); kiểm tra nhanh sau $10$ bước; đoạn kết dẫn sang dữ liệu khác chính sách. Bỏ "phá vỡ tương quan" và "Giới hạn: xem topic-07". Bản đồ chủ đề: hàng topic-06 cập nhật nguồn trang và vai trò.
-
-#### `L08-05r` Dữ liệu khác chính sách trong bộ nhớ (bước S20)
-
-- **Trang muốn nói gì:** dữ liệu trong $\mathcal D$ khác chính sách đích theo hai nguồn: hành vi $\epsilon_{\mathrm{exp}}$-tham lam khác chính sách tham lam mà mục tiêu đánh giá, và $\mathcal D$ giữ mẫu của các phiên bản $\theta$ cũ. Mục tiêu một bước không cần tỉ số lấy mẫu quan trọng vì $A_i$ là đối số điều kiện của $Q_\theta(O_i,A_i)$ và tại $O'_i$ phép cực đại được tính trọn. Phân phối mẫu của $\mathcal D$ do các hành vi cũ và hiện tại quyết định.
-- **Phục vụ mạch nào và thế nào:** mạch 3, bước ứng dụng của khái niệm "bộ nhớ phát lại": nối cơ chế của `L08-13` với tính chất học khác chính sách nhắc ở `L08-01b`, và chuẩn bị cho `L08-14` (điều bộ nhớ không bảo đảm) và mạch 6 (học khác chính sách là một yếu tố của bộ ba bất ổn).
-- **Vấn đề còn lại trước sửa:** trang `L08-05` cũ (đã bỏ ở S2) nêu sai lý do không cần tỉ số lấy mẫu quan trọng ("không phải trung bình theo xác suất của chính sách đích"; `review-math.md`, nghiêm trọng), dùng "replay" trước khi giới thiệu, 82 âm tiết, thuật ngữ "sao lưu" (`review-student.md`, `review-structure.md` §3 `L08-05`).
-- **Quyết định:** thêm (giữ ý khác chính sách của `L08-05`, chuyển vào mạch 3 sau khi có $\mathcal D$). Mở bằng dòng dẫn "Hai nguồn làm dữ liệu khác chính sách đích:" thay cho "Nhu cầu:" vì trang không mở khái niệm hay phương pháp mới; học khác chính sách đã nhắc lại ở `L08-01b`. Danh sách hai nguồn; hình mới minh họa nguồn thứ hai; một dòng lý do (ngắt dòng bằng `<br>` để không tách "tại $O'_i$" khỏi "$\max_{a'}$"); dòng kết khẳng định về phân phối mẫu. Ghi chú diễn giả: $\epsilon_{\mathrm{exp}}>0$; mục tiêu ước lượng giá trị của cặp đã cho; giả thiết Markov và động lực không đổi làm mẫu cũ vẫn đúng; với giá trị hành động, tỉ số cần khi mục tiêu dùng hành động sau $A_i$ (mục tiêu nhiều bước); tần suất các cặp là yếu tố học khác chính sách của bộ ba bất ổn. Nguồn: Sutton và Barto (2018), §6.6, §7.3. `data-note-topic-id` là `lec-08-topic-19` (mới), vì mục note riêng cần marker riêng.
-- **Hình:** `img/lec-08/offpolicy-replay.svg` (mới, script `gen/offpol.py`), khung $1110\times154$: hai khung "hành vi theo $\theta$ cũ" (vòng tròn rỗng) và "hành vi theo $\theta$ hiện tại" (hình vuông đặc); hai mũi tên đổ vào dải sáu ô "bộ nhớ phát lại" (hai ô đầu hình vuông, bốn ô sau vòng tròn, như bộ đệm vòng vừa ghi đè hai mẫu cũ nhất); mũi tên sang "mini-batch" chứa một vòng tròn và một hình vuông. Phân biệt bằng hình dạng, không chỉ màu. Nhãn 28 đơn vị, hiển thị khoảng 31 px.
-- **Liên kết:** trước là `L08-13` (bộ đệm vòng, rút đều); sau là `L08-14` (giới hạn của bộ nhớ phát lại). Mục tiêu hỗ trợ: mục tiêu 2 (tác dụng và giới hạn của bộ nhớ phát lại; hai nguồn dữ liệu khác chính sách).
-- **Mật độ:** trang mới. 59 âm tiết, 5 khối (9, 11, 7, 18, 14), 6 dòng hiển thị (dòng lý do ngắt hai dòng), 0 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú diễn giả 143 âm tiết. Đáy nội dung 686 px.
-- **Ghi chú bài giảng:** mục "Dữ liệu khác chính sách trong bộ nhớ" viết lại dưới marker mới `lec-08-topic-19`: nhu cầu; nhắc lại lý do của Q-learning dạng bảng (phát biểu lại, không dẫn chiếu "xem mục trên"); hai nguồn có số ($0{,}925$ và $0{,}025$ với $\lvert\mathcal A\rvert=4$, $\epsilon_{\mathrm{exp}}=0{,}1$; $N=10^6$, cập nhật mỗi $4$ bước nên mẫu cũ nhất từ khoảng $2{,}5\cdot10^5$ bước tối ưu trước, Mnih và cộng sự 2015, Extended Data Table 1); hình và đoạn đọc hình; Mệnh đề 08.8 bốn phần (mục tiêu một bước có kỳ vọng $(\mathcal TQ_{\theta^-})(o,a)$ bất kể phiên bản hành vi) với chứng minh ba bước; vai của hai giả thiết có phản ví dụ (quan sát không Markov; động lực đổi); Ví dụ 08.11 (tỉ số tại $A_i$ bằng $0/0{,}025=0$ xóa mẫu của hành động thăm dò, mục tiêu $4{,}6$); "Trong thực hành." (mục tiêu $n$ bước cần tích các tỉ số, §7.3; trọng số các cặp và bộ ba bất ổn); kiểm tra nhanh; đoạn kết dẫn sang giới hạn. Bản đồ chủ đề thêm hàng topic-19; "Bảy phần" mục 3 thêm topic-19; `outline.md` thêm ánh xạ.
-
-#### `L08-14` Giới hạn của bộ nhớ phát lại (bước S21)
-
-- **Trang muốn nói gì:** bộ nhớ phát lại giảm tương quan ngắn hạn, tái sử dụng mẫu và trộn nhiều đoạn quỹ đạo; nó không bảo đảm mẫu độc lập cùng một phân phối cố định, không làm phân phối của $\mathcal D$ đứng yên, không bảo đảm hội tụ. Với $N=6$, $\mathcal D$ chứa mẫu $3,\dots,8$, rút không hoàn lại $b=2$: cặp mẫu $4$, mẫu $5$ có xác suất $1/15$, một cặp liền nhau có xác suất $5/15=1/3$.
-- **Phục vụ mạch nào và thế nào:** trang cuối mạch 3, bước kiểm tra của khái niệm "bộ nhớ phát lại": phát biểu đúng phạm vi và kiểm bằng một phép tính trên bộ đệm của `L08-13` (dữ kiện đặt lại trên trang). Giao cho mạch 4: mini-batch có mục tiêu cố định giữa hai lần đồng bộ, chưa có hàm mất mát.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Replay giảm tương quan, không tạo i.i.d." là tương phản nhị phân và dùng tiếng Anh; không có câu hỏi kiểm tra; ghi chú diễn giả có chỉ dẫn biên soạn ("Vì vậy dùng từ 'giảm'… Kết luận chốt:") (`review-structure.md` §3 `L08-14`); "mẫu lấy đều có hoàn lại là i.i.d. theo phân phối của bộ đệm hiện tại; cái thiếu là một phân phối cố định" (`review-math.md`, nhẹ).
-- **Quyết định:** sửa. Tiêu đề "Giới hạn của bộ nhớ phát lại"; giữ hai cột, gọn hơn (mỗi mục ≤ 7 âm tiết); mục đầu cột phải viết "Độc lập, cùng phân phối cố định." để đúng ý của phát hiện nhẹ trong `review-math.md` (dòng "Lưu ý:" riêng không còn chỗ; câu đầy đủ đặt trong ghi chú diễn giả và Nhận xét 08.9 của ghi chú bài giảng). "Câu hỏi:" mở rộng thêm vế "cặp liền nhau" để phép tính kiểm tra chính giới hạn "giảm, không loại bỏ" tương quan; "Lời giải:" một dòng trong `.fragment`. Ghi chú diễn giả viết lại thành giải thích học thuật: phép đếm, "liền nhau" theo thời gian (cặp mẫu $6$, $7$ ở vị trí $6$ và $1$), công thức $2/N$, i.i.d. theo phân phối thực nghiệm khi biết $\mathcal D$ nhưng không theo phân phối cố định, bộ ba bất ổn vẫn còn.
-- **Liên kết:** trước là `L08-05r` (dữ liệu khác chính sách trong bộ nhớ); sau là `L08-M4T` (trang tiêu đề mạch 4, thêm ở S22). Mục tiêu hỗ trợ: mục tiêu 2 (tác dụng và giới hạn của bộ nhớ phát lại).
-- **Mật độ:** trước sửa 46 âm tiết, 8 dòng (hai cột), ghi chú diễn giả 58 âm tiết. Sau sửa 59 âm tiết (script 41 cộng 18 trong `.check`), hai cột mỗi cột 4 hàng (tiêu đề cột và ba mục) cộng hộp câu hỏi (hai dòng hiển thị) và một dòng lời giải: 7 dòng hiển thị, vượt trần 6; ngoại lệ: hai cột là bảng so sánh "Làm được / Không bảo đảm" do điều phối viên yêu cầu giữ, mỗi hàng ≤ 7 âm tiết. 0 công thức hiển thị, ghi chú diễn giả 143 âm tiết. Đáy nội dung 653 px.
-- **Ghi chú bài giảng:** mục topic-07 viết lại: đoạn nhu cầu (nối Định nghĩa 08.7, Mệnh đề 08.8); ba việc làm được có số ($2/N$; mỗi mẫu được dùng trung bình $2{,}5\cdot10^5\cdot32\cdot10^{-6}=8$ lần với $N=10^6$, $F=4$, $b=32$ của Mnih và cộng sự 2015; nguồn tr. 32 viết "phá vỡ", ở đây viết "giảm" vì $2/N>0$); Nhận xét 08.9 (ba điều không bảo đảm, mục 1 nêu i.i.d. theo phân phối thực nghiệm khi biết $\mathcal D$); đoạn ba nguồn của ba giới hạn (không nhất thiết chệch; vòng lặp dữ liệu–tham số và Nhận xét 08.5; bộ ba bất ổn, Mệnh đề 07.37); Ví dụ 08.12 (trùng câu hỏi trên trang: $1/15$, $1/3$, tổng quát $2/N$); "Trong thực hành." (lựa chọn $N$; hai giới hạn của Mnih và cộng sự 2015, Methods: ghi đè theo thời gian, lấy mẫu đều coi mọi mẫu như nhau; hiệu quả là kết quả thực nghiệm); kiểm tra nhanh (mẫu $k$, $k+1$ dùng chung quan sát); đoạn kết phần 3 bằng văn xuôi (bốn kết quả, điều còn thiếu: biến mini-batch thành bước cập nhật; phần 4 làm gì). Số tiếp theo: Định nghĩa/Nhận xét 08.10, Ví dụ 08.13.
-- **Sửa 2026-11-13 (bảng phát hiện 2026-11-13):** hai thẻ "Làm được" / "Không bảo đảm" thay bằng bảng hai cột "Làm được" / "Còn lại" (bỏ danh sách treo trên phủ định; trang còn một khung): Giảm tương quan ngắn hạn / Mẫu cùng quỹ đạo vẫn tương quan; Tái sử dụng mẫu / Phân phối của $\mathcal D$ trôi theo hành vi; Trộn nhiều đoạn quỹ đạo / Đủ bộ ba bất ổn (theo Nhận xét 08.9). 60 âm tiết, 7 dòng hiển thị (ngoại lệ ở "Ngoại lệ mật độ"), ghi chú diễn giả 150.
-
-#### `L08-M4T` Trang tiêu đề mạch 4 (bước S22), điểm vào mạch 4
-
-- **Trang muốn nói gì:** mạch 4 "Hàm mất mát và thuật toán DQN" biến mục tiêu $y_i$ và mini-batch thành một bước cập nhật $\theta$: gradient chỉ đi qua dự đoán của mạng trực tuyến, rồi ghép thu thập, lưu, tối ưu và đồng bộ thành thuật toán.
-- **Phục vụ mạch nào và thế nào:** điểm vào mạch 4; số "4." khớp mục 4 của `L08-02b` và `#/4` (đã thử: `#/4` mở `L08-M4T`, hash `#/mach-4`; bấm mục 4 của `L08-02b` mở `L08-M4T`, hash `#/mach-4`). Ngoài hành trình khái niệm: dòng dẫn nêu nhu cầu chung của mạch; vấn đề cụ thể nằm ở `L08-17`.
-- **Vấn đề còn lại trước sửa:** mạch 4 chưa có trang tiêu đề (`review-structure.md` bảng phát hiện nghiêm trọng về trang tiêu đề mạch; `review-student.md`).
-- **Quyết định:** thêm, theo `review-structure.md` §1 mạch 4 với tên mạch đã sửa ở kế hoạch B ("Hàm mất mát và thuật toán DQN"). Tên khác tiêu đề trang nội dung đầu `L08-17` (hiện "Mục tiêu và loss hoàn chỉnh", kế hoạch đặt "Hàm mất mát trên mini-batch"). Dòng dẫn rút từ đề xuất của rà soát: "từ bộ nhớ" thành "từ mini-batch", "giá trị dự đoán" thành "dự đoán". Năm từ khóa là khái niệm của mạch, tiếng Việt: phép chọn theo hành động (`L08-10`), dừng gradient (`L08-10`), sai số bình phương trung bình (`L08-17`), hai bộ đếm (`L08-18`, `L08-19`), kích thước tensor (`L08-20`). Ghi chú diễn giả: kế thừa mục tiêu $y_i$ và mini-batch, nhiệm vụ của mạch, sản phẩm cho phần 5; không lấy "Phần N/Mạch này" làm chủ ngữ. `data-note-topic-id` là `lec-08-topic-09`, chủ đề của trang nội dung đầu mạch `L08-17`.
-- **Liên kết:** kế thừa từ phần 2 mục tiêu hồi quy $y_i$ có mặt nạ kết thúc và mạng mục tiêu; từ phần 3 mini-batch rút đều. Giao cho phần 5 gradient của hàm mất mát.
-- **Mật độ:** dòng dẫn 17 âm tiết (script 16 cộng 1 cho "mini&#8209;batch"; trần 25), từ khóa 19 âm tiết, 5 cụm; ghi chú diễn giả 90 âm tiết (khoảng 40–100). Đáy nội dung 582 px.
-- **Ghi chú bài giảng:** tiêu đề tạm "## Hàm mất mát, vòng huấn luyện và bất ổn" tách thành `## 4. Hàm mất mát và thuật toán DQN` và tiêu đề tạm "## Mạng mục tiêu và bất ổn" (topic-12, cho mạch 6). Các mục con của phần 4 xếp theo thứ tự trang: "Mất mát và gradient của batch" (topic-09, `L08-17`) đưa lên trước "Gather và dừng gradient ở mục tiêu" (topic-08, `L08-10`, nhận nội dung `L08-15`), rồi "Vòng DQN: hai đồng hồ" (topic-10, `L08-11`, giả mã `L08-18a`–`L08-19`), "Hợp đồng tensor của batch" (topic-11, `L08-20`). Nội dung từng mục chưa viết lại. Bài tập mini-batch (`X01`, `L08-21`) và bài tập sửa lỗi (`X02`) vẫn nằm ở mục "Ba bài tập" cuối ghi chú; chúng được chuyển hoặc đánh số lại ở bước của trang tương ứng hoặc ở bước bài tập. "Bảy phần" mục 4 sắp lại mã chủ đề theo thứ tự trang. `outline.md` thêm `L08-M4T` vào topic-09.
-
-#### `L08-17` Hàm mất mát trên mini-batch (bước S23)
-
-- **Trang muốn nói gì:** mini-batch rút từ $\mathcal D$ được viết theo chỉ số mẫu $i$, không theo thời gian; với dự đoán $q_i=Q_\theta(O_i,A_i)$ và mục tiêu $y_i=R_i+\gamma(1-Z_i)\max_{a'}Q_{\theta^-}(O'_i,a')$ là hằng theo $\theta$, hàm mất mát là sai số bình phương trung bình $L_B(\theta)=\tfrac1b\sum_i(y_i-q_i)^2$; $L_B$ không lồi theo $\theta$ khi $Q_\theta$ phi tuyến.
-- **Phục vụ mạch nào và thế nào:** trang nội dung đầu mạch 4, bước vấn đề ("Nhu cầu:") và hình thức của khái niệm "hàm mất mát". Ví dụ có số nằm ở `X01`/`L08-21` (mini-batch hai mẫu chuyển); bước nối với cài đặt (phép chọn theo hành động, dừng gradient) ở `L08-10`.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Mục tiêu và loss hoàn chỉnh" pha tiếng Anh; đứng sau `L08-10` đã có $L_B$ (đã đổi chỗ ở C0); hộp $Z/U$ lặp `L08-12`, và câu "$U_i$ … điều khiển reset" sai trong mini-batch (`review-structure.md` §3 `L08-17`; `review-student.md`; `review-math.md`, nhẹ); $q_i$ chưa có dòng "Ký hiệu:" phân biệt với $q_*$; lời hứa về khó khăn không lồi (quyết định R1 mục 5).
-- **Quyết định:** sửa. "Nhu cầu:" gộp $b$ cặp $(q_i,y_i)$ thành một hàm vô hướng của $\theta$. "Ký hiệu:" mẫu $i$ là $(O_i,A_i,R_i,O'_i,Z_i,U_i)$, $i$ không theo thời gian, $q_i$ khác $q_*$. Một công thức hiển thị cho $q_i$, $y_i$; "Định nghĩa." với "$y_i$ là hằng theo $\theta$" và tên "sai số bình phương trung bình (MSE)"; $L_B$ viết không có $\operatorname{sg}$. Lý do chọn cách này: với $\theta^-$ là vector riêng, $y_i$ không phụ thuộc $\theta$ nên đạo hàm qua mục tiêu bằng $0$ về mặt toán học; $\operatorname{sg}$ là thao tác cài đặt bảo đảm điều đó trong đồ thị tính, nên giới thiệu ở `L08-10` cùng phép chọn theo hành động. `L08-10` khi sửa sẽ viết $L_B$ dạng cài đặt với $\operatorname{sg}(y_i)$ và nói rõ hai cách viết cho cùng gradient. Bỏ hộp $Z/U$ (câu đúng về $U_i$ chuyển vào ghi chú diễn giả). "Lưu ý:" theo lời hứa R1 mục 5, rút "và mini-batch" để vừa hai dòng hiển thị. "(loss)" không đặt trên mặt trang vì dòng định nghĩa sẽ xuống dòng; tên tiếng Anh nằm trong Định nghĩa 08.10 của ghi chú bài giảng. Công thức $L_B$ dùng $\tfrac1b\textstyle\sum$ để trang vừa khung.
-- **Liên kết:** trước là `L08-M4T`; sau là `L08-10` (dừng gradient ở mục tiêu, phép chọn theo hành động, gradient). Mục tiêu hỗ trợ: mục tiêu 3 (tính hàm mất mát và gradient của nó).
-- **Mật độ:** trước sửa 40 âm tiết (theo `review-student.md`), 2 dòng, 2 công thức hiển thị, 1 hộp chữ hai câu, ghi chú diễn giả 30 âm tiết. Sau sửa 57 âm tiết, 4 khối chữ (10, 9, 17, 21; dòng "Định nghĩa." ngắt bằng `<br>` thành hai dòng hiển thị; dòng "Lưu ý:" 21 âm tiết trên hai dòng hiển thị, câu theo lời hứa R1), 2 công thức hiển thị, 0 hộp chữ, ghi chú diễn giả 134 âm tiết. Đáy nội dung 683 px.
-- **Ghi chú bài giảng:** mục topic-09 viết lại với tên "Hàm mất mát trên mini-batch" và đặt lên đầu phần 4: nhu cầu; đổi chỉ số $t\to i$ (không viết $R_{i+1}$, $O_{i+1}$); Định nghĩa 08.10 (đủ miền; $U_i$ không vào $L_B$); đoạn đọc ($L_B$ là trung bình bình phương sai số TD; đạo hàm hai dòng có lý do; dấu thay đổi của $q_i$ khi dùng chung $\theta$); vai của ba lựa chọn có phản ví dụ (mục tiêu không là hằng: ví dụ một tham số cho $-0{,}2$ so với $-2$, phương pháp gradient dư, Sutton và Barto 2018 §11.5; hệ số $1/b$; bình phương so với giá trị tuyệt đối, trung vị có điều kiện); Nhận xét 08.11 (không lồi theo $\theta$; lồi khi tuyến tính) với phản ví dụ $Q_\theta=\theta_1\theta_2$: gradient $0$, Hessian trị riêng $\pm2$ tại gốc, điểm yên ngựa (Goodfellow và cộng sự 2016, Chương 8); "Trong thực hành." (một lần tính xuôi cho mảng $[b,\lvert\mathcal A\rvert]$; Huber; Mnih và cộng sự 2015, Methods, cắt sai số vào $[-1,1]$); kiểm tra nhanh (lặp mini-batch, vai của $1/b$); đoạn kết dẫn sang phép chọn theo hành động và dừng gradient. Bản đồ chủ đề: hàng topic-09 đổi tên và vai trò, hàng topic-08 "Vào: topic-09". Số tiếp theo: Định nghĩa/Nhận xét 08.12, Ví dụ 08.13.
-
-#### `L08-10`, `L08-10b` Dừng gradient ở mục tiêu (bước S24; gộp và xóa `L08-15`)
-
-- **Trang muốn nói gì:** `L08-10`: bán gradient của Bài 07 coi mục tiêu là hằng khi lấy đạo hàm; trong cài đặt, quy ước này là toán tử $\operatorname{sg}$ (giá trị giữ nguyên, đạo hàm bằng $0$; `detach`, `no_grad`); $q_i$ lấy bằng phép chọn theo hành động $[\mathbf q_\theta(O_i)]_{A_i}$; hình hai đường tính. `L08-10b`: dạng cài đặt $L_B=\tfrac1b\sum(\operatorname{sg}(y_i)-q_i)^2$ và gradient $\tfrac2b\sum(q_i-y_i)\nabla_\theta q_i$ chỉ qua đường dự đoán; với $\theta^-$ riêng $\nabla_\theta y_i=0$ về toán, $\operatorname{sg}$ cần khi mục tiêu tính bằng chính $\theta$; câu hỏi một tham số ($-2$ so với $-0{,}2$).
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước nối hình thức (Định nghĩa 08.10 ở `L08-17`) với cài đặt; ví dụ và kiểm tra của "dừng gradient" là câu hỏi một tham số trên `L08-10b`; phép tính mini-batch ở `X01`/`L08-21`.
-- **Vấn đề còn lại trước sửa:** tràn khung 16:9, đáy 972 px (chặn bàn giao, `review-student.md`); $\operatorname{sg}$ và "Gather" chưa định nghĩa trên mặt trang; câu dài định nghĩa lại $Z_i$, $U_i$; ghi chú dẫn chiếu "đã giải thích ở phần trước"; chưa nối bán gradient Bài 07; `L08-15` trùng nội dung và ghi chú mở bằng "Trang này nối…"; hình cũ có nhãn "không gradient" và "int64 [b]" bị mũi tên đè (`review-structure.md` §3 `L08-10`, `L08-15`; `review-math.md` `L08-10`).
-- **Quyết định:** sửa và tách thành hai trang cùng tiêu đề; xóa `L08-15`. Một trang không đủ chỗ: ba dòng định nghĩa cộng hình $260$ px đã đưa đáy tới $664$ px, thêm công thức gradient và câu hỏi sẽ vượt khung (ước tính trên $760$ px). Trang đầu giữ nhắc lại, hai định nghĩa và hình; trang sau giữ dạng cài đặt, gradient, câu về $\theta^-$ riêng và câu hỏi. "int64 [b]" bỏ khỏi hình (kiểu dữ liệu thuộc `L08-20` và ghi chú bài giảng). Câu hỏi dùng ví dụ một tham số của `L08-07b` ($Q_\theta=\theta$, $\gamma=0{,}9$, $R=1$, $\theta=0$), dữ kiện đặt lại trên trang.
-- **Hình:** `img/lec-08/dqn-computation-graph.svg` vẽ lại bằng script `gen/cgraph.py` (scratchpad), khung $1120\times300$: hàng trên "đường tạo mục tiêu" ($O'_i\to Q_{\theta^-}\to\max_{a'}\to y_i\to\operatorname{sg}$, ô $R_i,Z_i$ vào $y_i$ từ dưới, nhãn "không gradient", ô sg viền nét đứt); hàng dưới "đường dự đoán" ($O_i\to Q_\theta\to$ gather $\to q_i$, ô $A_i$ vào gather từ trên, nhãn "nhận gradient"); hai mũi tên vào MSE. Nhãn 28–30 đơn vị, hiển thị khoảng 25–26 px; không nhãn nào chạm mũi tên.
-- **Liên kết:** trước là `L08-17` (Định nghĩa hàm mất mát, mục tiêu là hằng); sau là `X01` (bài tập mini-batch hai mẫu chuyển). Mục tiêu hỗ trợ: mục tiêu 3 (tính hàm mất mát và gradient của nó).
-- **Mật độ:** trước sửa `L08-10` 39 âm tiết, 1 dòng dài, 2 công thức hiển thị, đáy 972 px; `L08-15` 24 âm tiết (hai thẻ). Sau sửa `L08-10` 44 âm tiết (script 43 cộng 1 cho "Bài&nbsp;07"), 3 dòng (16, 16, 11), 0 công thức hiển thị, 1 hình, ghi chú diễn giả 102 âm tiết, đáy 664 px; `L08-10b` 44 âm tiết (script 27 cộng 17 trong `.check`), 3 dòng cộng hộp câu hỏi, 1 công thức hiển thị, ghi chú diễn giả 108 âm tiết, đáy 625 px.
-- **Ghi chú bài giảng:** mục topic-08 viết lại, tên "Phép chọn theo hành động và dừng gradient": nhu cầu (hai việc công thức không nói ra); nhắc lại bán gradient Bài 07 bằng công thức; Định nghĩa 08.12 (gather trên mảng $M\in\mathbb R^{b\times\lvert\mathcal A\rvert}$; $\operatorname{sg}$; dạng cài đặt $L_B$); đoạn đọc ($\operatorname{sg}$ là chỉ dẫn cho thủ tục lấy đạo hàm; tên trong PyTorch, TensorFlow, JAX; khi nào cần); gradient hai dòng có lý do và gradient qua phép chọn (chỉ ô $(i,A_i)$); vai của hai thao tác có phản ví dụ (cực đại thay phép chọn: $2{,}5$ thay $1{,}9$; bỏ $\operatorname{sg}$: $-0{,}2$ so với $-2$, gradient dư); hình và đoạn đọc hình; Ví dụ 08.13 (ma trận $2\times3$, $\partial L_B/\partial M$); "Trong thực hành." (dòng `gather`, `no_grad`, kiểu `int64`); kiểm tra nhanh (cực đại tại $O'_i$, phép chọn tại $O_i$); đoạn kết. Bản đồ chủ đề: hàng topic-08 đổi tên. Số tiếp theo: Định nghĩa/Nhận xét 08.13, Ví dụ 08.14.
-
-#### `X01` Bài tập: một mini-batch (bước S25)
-
-- **Trang muốn nói gì:** đề bài tính tay trên mini-batch hai mẫu chuyển ($\gamma=0{,}9$, $b=2$; mẫu 1: $R=1$, $Z=0$, $\max=4$, $q=3{,}1$; mẫu 2: $R=-2$, $Z=1$, $\max=100$, $q=-1{,}5$): tính $y_i$, $\delta_i$, $L_B$, $\partial L_B/\partial q_i$.
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước ví dụ có số và kiểm tra của cụm "hàm mất mát và dừng gradient" (`L08-17`, `L08-10`, `L08-10b`); lời giải ở `L08-21`. Dùng lại hai mẫu của ví dụ xuyên suốt (`L08-09`, `L08-12b`) với chỉ số mẫu $i$.
-- **Vấn đề còn lại trước sửa:** lời giải một dòng trong fragment, không theo bước (`review-student.md`); ghi chú "Yêu cầu người học…" là chỉ dẫn lớp, thiếu "Gợi ý:", và "mồi kiểm tra" ngầm trỏ `L08-09` (`review-structure.md` §3 `X01`); ghi chú dưới 40 âm tiết; cột bảng "$\max Q_{\theta^-}(O'_i,\cdot)$" và "$q_i=Q_\theta(O_i,A_i)$" khác khuôn chung.
-- **Quyết định:** sửa. Bảng theo khuôn `i | R_i | Z_i | max_{a'} Q_{θ⁻}(O'_i,a') | q_i`; "Câu hỏi:" bốn đại lượng; bỏ lời giải khỏi trang (chuyển sang `L08-21` ở bước sau). Ghi chú diễn giả: nhắc lại $y_i$ và $L_B$; "Gợi ý:" áp mặt nạ trước khi tính sai số, $Z_2=1$ nên $100$ không vào mục tiêu; $\partial L_B/\partial q_i=q_i-y_i$ khi $b=2$; mẫu 1 bootstrap từ $4$. Không dẫn chiếu trang trước.
-- **Liên kết:** trước là `L08-10b` (dạng cài đặt và gradient); sau là `L08-21` (lời giải). Mục tiêu hỗ trợ: mục tiêu 3 (tính hàm mất mát và gradient).
-- **Mật độ:** trước sửa 13 âm tiết (theo `dens.py`) cộng hộp câu hỏi và lời giải, ghi chú diễn giả 34 âm tiết. Sau sửa 12 âm tiết (script 6 cộng 1 cho "mini&#8209;batch" cộng 5 trong `.check`), 2 dòng chữ cộng bảng hai hàng, 0 công thức hiển thị, ghi chú diễn giả 53 âm tiết. Đáy nội dung 576 px.
-- **Ghi chú bài giảng:** mục bài tập cuối chương bỏ thời lượng khỏi tiêu đề ("## Ba bài tập"); "Bài tập 1 —" thành "Bài tập 08.1 (Mục tiêu, hàm mất mát và gradient trên một mini-batch)" (bộ đếm Bài tập riêng; chưa có Bài tập nào trước); đề bài dùng cột $q_i$ theo khuôn chung, $\partial L_B/\partial q_i$, và câu dấu cập nhật nêu giả thiết "xét $q_1$, $q_2$ như hai biến riêng"; gợi ý bỏ "mồi kiểm tra", "chuyển tiếp"; lời giải giữ số ($y=(4{,}6;-2)$, $\delta=(1{,}5;-0{,}5)$, $L_B=1{,}25$, gradient $(-1{,}5;0{,}5)$). Đoạn kết mục topic-08 dẫn "Bài tập 08.1". "Bài tập 2 —", "Bài tập 3 —" đổi số ở bước `X02`, `X03`.
-
-#### `L08-21` Bài tập: một mini-batch, lời giải (bước S26)
-
-- **Trang muốn nói gì:** lời giải của `X01` theo từng bước trên hai mẫu ($\gamma=0{,}9$, $b=2$): mục tiêu có mặt nạ $y=(4{,}6;-2)$, sai số $\delta=(1{,}5;-0{,}5)$, $L_B=\tfrac12(1{,}5^2+0{,}5^2)=1{,}25$, đạo hàm $\partial L_B/\partial q_i=q_i-y_i=(-1{,}5;0{,}5)$; khi xét $q_1$, $q_2$ như hai biến riêng, một bước hạ gradient nhỏ làm $q_1$ tăng, $q_2$ giảm.
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước kiểm tra của cụm hàm mất mát và dừng gradient; trang lời giải có lời giải trên mặt trang theo yêu cầu "mỗi cụm lớn có một bài tập có lời giải trên mặt trang".
-- **Vấn đề còn lại trước sửa:** tiêu đề "Kiểm tra một mini-batch" khác `X01`; bảng không lặp dữ liệu đầu vào nên phải nhớ `X01` (`review-student.md`); "gradient descent" tiếng Anh; câu "mẫu 1 làm $q$ tăng" chỉ đúng khi bỏ qua giao thoa qua $\theta$ dùng chung (`review-math.md`, nghiêm trọng); ghi chú dưới 40 âm tiết.
-- **Quyết định:** sửa, tiêu đề trùng `X01` ("Bài tập: một mini-batch") vì là trang lời giải của cùng bài. Dữ liệu đặt trong dòng "Lời giải:" dưới dạng bộ $(R_i,Z_i,\max,q_i)$ (ghi chú diễn giả giải nghĩa "$\max$"); bảng ba hàng bước (mục tiêu với mặt nạ $1-Z_i$, sai số, đạo hàm); một dòng $L_B$; "Câu hỏi:" có giả thiết hai biến riêng; "Lời giải:" trong `.fragment` cũng là dòng kết luận ngắn ($q_1$ tăng, $q_2$ giảm). Hàng dữ liệu riêng trong bảng và dòng "Diễn giải:" thêm vào làm trang tràn (đáy 718 px), nên dữ liệu gộp vào dòng đầu và không thêm dòng kết luận riêng. Ghi chú diễn giả: giải nghĩa bộ bốn; quên mặt nạ cho $y_2=88$; hệ số $\tfrac2b=1$; giới hạn khi dùng chung $\theta$: $\Delta q_1\approx\eta(1{,}5\lVert\nabla q_1\rVert^2-0{,}5\nabla q_1^\top\nabla q_2)$, $q_1$ giảm khi $\nabla q_1^\top\nabla q_2>3\lVert\nabla q_1\rVert^2$.
-- **Liên kết:** trước là `X01` (đề bài); sau là `L08-11` (vòng huấn luyện DQN). Mục tiêu hỗ trợ: mục tiêu 3.
-- **Mật độ:** trước sửa 25 âm tiết, bảng bốn hàng không có dữ liệu, ghi chú diễn giả 23 âm tiết. Sau sửa 38 âm tiết (script 23 cộng 15 trong `.check`), 3 dòng chữ cộng bảng ba hàng, 0 công thức hiển thị, ghi chú diễn giả 84 âm tiết. Đáy nội dung 678 px.
-- **Ghi chú bài giảng:** lời giải Bài tập 08.1 thêm đoạn giới hạn khi $q_1$, $q_2$ dùng chung $\theta$ (công thức $\Delta q_1$ và điều kiện $q_1$ giảm) và "**Kiểm tra lại.**" ba lỗi thường gặp: quên mặt nạ ($y_2=88$, $\delta_2=89{,}5$), dùng giá trị lớn nhất thay phép chọn theo hành động, quên hệ số $\tfrac2b$ hoặc dùng tổng (chỉ lộ khi $b\ne2$).
-
-#### `L08-11` Vòng huấn luyện DQN (bước S27)
-
-- **Trang muốn nói gì:** mỗi bước môi trường sinh một mẫu chuyển, mỗi bước tối ưu cần một mini-batch; DQN chạy xen kẽ hai vòng, vòng thu thập đếm bằng $t$ (mạng trực tuyến chọn $A$ theo $\epsilon_{\mathrm{exp}}$-tham lam, môi trường trả $O'$, mẫu chuyển $(O,A,R,O',Z,U)$ vào $\mathcal D$) và vòng tối ưu đếm bằng $k_{\mathrm{opt}}$ (rút đều $b$ mẫu, mạng mục tiêu cấp $y_i$, $\nabla_\theta L_B$ cập nhật mạng trực tuyến); $\theta^-\leftarrow\theta$ mỗi $C$ bước tối ưu.
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước vấn đề ("Nhu cầu:") và trực quan của khái niệm "thuật toán DQN": ghép bước tối ưu vừa có (`L08-17`, `L08-10`, `L08-10b`, `X01`, `L08-21`) với thu thập và bộ nhớ của mạch 3 thành một vòng, trước khi chốt thứ tự bằng giả mã (`L08-18a`, `L08-18`, `L08-19`). Ví dụ số của hai nhịp (Mnih và cộng sự 2015: $F=4$, $C=10\,000$, $\theta^-$ đứng yên $40\,000$ bước môi trường) nằm trong ghi chú diễn giả và Ví dụ 08.14 của ghi chú bài giảng; trên mặt trang không vừa khung (xem Mật độ).
-- **Vấn đề còn lại trước sửa:** thiếu dòng nhu cầu mở thuật toán (`review-structure.md` §3 `L08-11`); SVG dùng "r, s′, cờ" lệch ký hiệu $O'$, nhãn "a" lơ lửng, ba cạnh không nhãn, không thể hiện $\epsilon_{\mathrm{exp}}$-tham lam, chữ "Mạng mục tiêu" tràn khung, mũi tên che "lấy mẫu", phông có chân (`review-math.md` trung bình `L08-11`; `review-student.md` trung bình SVG, nhẹ cỡ chữ 0,71 em); ghi chú diễn giả 37 âm tiết với chỉ dẫn giảng viên "Tách hai luồng khi giảng", "chuyển tiếp", "mạng online" (`review-structure.md` bảng no-ai-slop; `review-student.md`); hộp kết luận 22 âm tiết một dòng (> 20). Đề xuất đưa sơ đồ lên đầu mạch 2 (`review-student.md`) không áp dụng: kế hoạch đã duyệt giữ `L08-11` ở mạch 4.
-- **Quyết định:** sửa. Mặt trang: "Nhu cầu:" một câu (mẫu chuyển theo bước môi trường, mini-batch theo bước tối ưu); dòng hai nhịp với hai bộ đếm; hình. Bỏ hộp cũ (ý "phân phối dữ liệu đổi theo chính sách hành vi" chuyển vào ghi chú diễn giả và ghi chú bài giảng dưới dạng vòng phản hồi qua $Q_\theta$). Dòng "Ví dụ." $F=4$, $C=10^4$ đã thử trên mặt trang (đáy 776 px, tràn) nên chuyển vào ghi chú diễn giả; có thể đặt lại trên `L08-18a` khi định nghĩa $F$, $C$. Ghi chú diễn giả: viết lại thành giải thích hai vòng với chỉ số thời gian, vòng phản hồi qua $Q_\theta$, mạng mục tiêu đổi theo $k_{\mathrm{opt}}$, ví dụ số kèm nguồn.
-- **Hình:** `img/lec-08/dqn-training-loop.svg` vẽ lại bằng script `gen/loop.py` (scratchpad), khung $1250\times388$, phông sans. Năm ô: Môi trường; Mạng trực tuyến $Q_\theta$; Bộ nhớ phát lại $\mathcal D$; Mạng mục tiêu $Q_{\theta^-}$; Mini-batch $B$. Vòng thu thập (mũi tên nâu): $Q_\theta\to$ môi trường "$A$, $\epsilon_{\mathrm{exp}}$-tham lam"; môi trường $\to Q_\theta$ "$O'$"; môi trường $\to\mathcal D$ "lưu $(O,A,R,O',Z,U)$". Vòng tối ưu (mũi tên xanh): $\mathcal D\to B$ "rút đều $b$ mẫu"; $Q_{\theta^-}\to B$ "$y_i$"; $B\to Q_\theta$ "$\nabla_\theta L_B$". Nét đứt $Q_\theta\to Q_{\theta^-}$ "$\theta^-\leftarrow\theta$" và "mỗi $C$ bước tối ưu". Hai chú thích đậm dưới hình "thu thập: mỗi bước tăng $t$" (trái), "tối ưu: mỗi bước tăng $k_{\mathrm{opt}}$" (phải): màu không là tín hiệu duy nhất (vị trí và chữ). Nhãn 26 đơn vị, chữ trong ô 29; hiển thị trên trang khoảng 25,6 px và 28,6 px; khung chữ của mọi nhãn không chạm mũi tên hay viền ô (đo bằng `svgshot.py`).
-- **Liên kết:** trước là `L08-21` (lời giải bài tập một mini-batch: một bước tối ưu tính tay); sau là `L08-18a` (đầu vào và khởi tạo của thuật toán: $N_{\mathrm{start}}$, $F$, $C$). Mục tiêu hỗ trợ: mục tiêu 3 (truy dấu một vòng DQN với hai bộ đếm $t$, $k_{\mathrm{opt}}$).
-- **Mật độ:** trước sửa 22 âm tiết (một hộp, một dòng 22 âm tiết), ghi chú diễn giả 37 âm tiết, đáy 662 px. Sau sửa 31 âm tiết (script 30 cộng 1 cho "mini&#8209;batch"), 2 dòng (18, 13; dòng "Nhu cầu:" hiển thị trên hai dòng), 0 công thức hiển thị, 0 hộp chữ, 1 hình, ghi chú diễn giả 128 âm tiết. Đáy nội dung 684 px.
-- **Ghi chú bài giảng:** phần mở của mục topic-10 viết lại, tên "Vòng huấn luyện DQN: hai bộ đếm $t$ và $k_{\mathrm{opt}}$" (bản đồ chủ đề đổi theo): đoạn nhu cầu (bước tối ưu cần dữ liệu; hai nhịp; $t,k_{\mathrm{opt}}\in\mathbb N_0$); đoạn hai vòng với chỉ số thời gian, định nghĩa bằng lời $N_{\mathrm{start}}$, $F$, $C$; hình và đoạn đọc hình (hai chỗ chạm: $\mathcal D$ và $Q_\theta$; vòng phản hồi làm phân phối của $\mathcal D$ trôi; Mệnh đề 08.8 vẫn áp dụng); Ví dụ 08.14 (Mnih và cộng sự 2015, Extended Data Table 1: $F\cdot C=40\,000$ bước môi trường giữa hai lần đồng bộ, $C\cdot b=320\,000$ lần rút, $b/F=8$ lần rút cho mỗi mẫu; đếm $C$ theo $t$ cho $2\,500$ bước tối ưu; kỳ vọng số lần rút $(N/F)\cdot b\cdot(1/N)=b/F$); "Trong thực hành." (hai biến đếm; trục $t$ khi so sánh hiệu quả mẫu); đoạn chuyển sang giả mã. Bỏ hai đoạn "Vấn đề." và "Trực quan." cũ. Phần "Hình thức — giả mã", "Ứng dụng và giới hạn" và "Kiểm tra nhanh" giữ cho các bước `L08-18a`, `L08-18`, `L08-19` (chỉ đổi "đồng hồ" thành "bộ đếm"). Số tiếp theo: Ví dụ 08.15; Định nghĩa/Nhận xét 08.13.
-
-#### `L08-18a` Thuật toán DQN: đầu vào và khởi tạo (bước S28, trang mới)
-
-- **Trang muốn nói gì:** thuật toán DQN nhận $\gamma\in[0,1)$, $\epsilon_{\mathrm{exp}}\in[0,1]$, một bộ tối ưu với tốc độ học $\eta>0$, ngân sách $T$ bước môi trường và năm số nguyên dương $N$ (dung lượng của $\mathcal D$), $b$ (cỡ mini-batch), $N_{\mathrm{start}}$ (số mẫu trước bước tối ưu đầu, $b\le N_{\mathrm{start}}\le N$), $F$ (bước môi trường giữa hai bước tối ưu), $C$ (bước tối ưu giữa hai lần đồng bộ); trả $\theta$ và chính sách tham lam theo $Q_\theta$; khởi tạo $\mathcal D\leftarrow\varnothing$, $\theta$ ngẫu nhiên, $\theta^-\leftarrow\theta$, $O_0$ từ đặt lại, $t\leftarrow0$, $k_{\mathrm{opt}}\leftarrow0$.
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước hình thức của khái niệm "thuật toán DQN" (phần đầu của giả mã, sau bước trực quan `L08-11`). Đặt tên và miền cho các số nhịp mà sơ đồ hai vòng chỉ nêu bằng lời, để `L08-18`, `L08-19` chỉ còn các bước lặp.
-- **Vấn đề còn lại trước sửa:** ở `L08-18` cũ, dòng "Đầu vào" dài hơn 20 âm tiết và trang 83–87 âm tiết; $N_{\mathrm{start}}$, $F$ không có nghĩa trên mặt trang; "optimizer" tiếng Anh xuất hiện trước phần 5; $\gamma\in[0,1]$ trái với giả thiết $\gamma<1$; không có ngân sách dừng (`review-structure.md` §3 `L08-18`; `review-student.md` bảng mật độ; bàn giao §8).
-- **Quyết định:** thêm (tách phần Đầu vào, Đầu ra, Khởi tạo khỏi `L08-18`; ở `L08-18` xóa hai đoạn đó, giữ nguyên bước 1–4 cho bước S29). Bảng `ký hiệu | nghĩa` không có hàng tiêu đề: hàng tiêu đề làm trang tràn (đáy 730 px), nên miền $\mathbb N_+$ đặt ở cuối dòng "Đầu vào:" ("năm số nguyên dương:"). "Bộ tối ưu" không kèm "(optimizer)" vì tên tiếng Anh đã ghi lần đầu ở `L08-01c`. Ràng buộc $b\le N_{\mathrm{start}}\le N$ đặt ở hàng $N_{\mathrm{start}}$. Dòng "Ví dụ." nhịp Mnih và cộng sự (2015) không vừa trần (trang đã 60 âm tiết, đáy 686 px), nên giữ trong ghi chú diễn giả theo chỉ dẫn của điều phối viên. Ghi chú diễn giả: vai của $\gamma<1$; lịch của $\epsilon_{\mathrm{exp}}$; bộ tối ưu chi tiết ở phần 5; ngân sách $T$ đếm theo $t$; lý do của $b\le N_{\mathrm{start}}\le N$; $F$ theo $t$, $C$ theo $k_{\mathrm{opt}}$, trường hợp $C=1$; ví dụ $N=10^6$, $b=32$, $N_{\mathrm{start}}=5\cdot10^4$, $F=4$, $C=10^4$, $\theta^-$ đứng yên $4\cdot10^4$ bước môi trường; chính sách đầu ra khác hành vi.
-- **Liên kết:** trước là `L08-11` (sơ đồ hai vòng, hai bộ đếm); sau là `L08-18` (bước 1–4: tương tác và lưu). Mục tiêu hỗ trợ: mục tiêu 3 (truy dấu một vòng DQN với hai bộ đếm).
-- **Mật độ:** 60 âm tiết (script 59 cộng 1 cho "mini&#8209;batch"), 3 dòng chữ (17, 7, 7) cộng bảng năm hàng (nghĩa 3, 3, 7, 8, 8 âm tiết), 0 công thức hiển thị, 0 hộp chữ, ghi chú diễn giả 123 âm tiết; ngoại lệ số dòng ghi ở "Ngoại lệ mật độ". Đáy nội dung 686 px. `L08-18` sau khi bỏ đầu vào: 57 âm tiết, đáy 574 px (bước 1–4 chưa sửa).
-- **Ghi chú bài giảng:** phần giả mã của mục topic-10 viết lại thành "Thuật toán 08.13 (DQN với bộ nhớ phát lại và mạng mục tiêu)" trong khối `algorithm`: Đầu vào (đủ miền, năm số nguyên dương có nghĩa, ngân sách $T$), Đầu ra (chính sách tham lam $\pi(o)\in\arg\max_aQ_\theta(o,a)$), Khởi tạo (bộ đệm vòng rỗng), "Lặp khi $t<T$" và sáu bước cũ giữ nguyên nội dung (chỉ đổi "greedy" thành "tham lam", bỏ bước 8 "dừng theo ngân sách" vì điều kiện lặp đã nêu), chờ bước S29, S30. Lý do bắt đầu khối Thuật toán ở bước này: một thuật toán là một khối đánh số duy nhất, đầu vào thuộc cùng khối với các bước; viết khối ngay bây giờ giữ số 08.13 và để S29, S30 chỉ sửa các bước bên trong. Sau khối: đoạn hai nhóm đầu vào; đoạn vai của từng điều kiện có phản ví dụ ($\gamma=1$ với phần thưởng $+1$ và cắt ngắn: $q=1+q$ vô nghiệm; $N_{\mathrm{start}}=1$, $b=32$: 32 bản sao; $N_{\mathrm{start}}>N$: không bao giờ tối ưu; $C=1$: mục tiêu tính bằng tham số đang học, Ví dụ 08.5); khởi tạo $\theta^-\leftarrow\theta$ và chính sách đầu ra; bảng giá trị của Mnih và cộng sự (2015, Extended Data Table 1: $\gamma=0{,}99$, $\eta=0{,}00025$ với RMSprop, $\epsilon_{\mathrm{exp}}$ giảm tuyến tính $1\to0{,}1$, $N=10^6$, $b=32$, $N_{\mathrm{start}}=5\cdot10^4$, $F=4$, $C=10^4$); lịch $\epsilon_{\mathrm{exp}}$ không làm hỏng Mệnh đề 08.8; kiểm tra nhanh ($N=6$, $b=2$, $N_{\mathrm{start}}=3$, $F=2$: bước tối ưu đầu ở $t=4$). Đoạn "Ứng dụng và giới hạn" và "Kiểm tra nhanh" cũ giữ cho S29, S30. Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.14; Ví dụ 08.15.
-
-#### `L08-18` Thuật toán DQN: tương tác và lưu (bước S29)
-
-- **Trang muốn nói gì:** vòng lặp chạy khi $t<T$; bốn bước của vòng thu thập: chọn $A_t$ theo $\epsilon_{\mathrm{exp}}$-tham lam từ $Q_\theta(O_t,\cdot)$; thực hiện $A_t$, nhận $R_{t+1}$, $Z_{t+1}$, $U_{t+1}$ và quan sát; lưu $(O_t,A_t,R_{t+1},O_{t+1},Z_{t+1},U_{t+1})$ vào $\mathcal D$ với $O_{t+1}$ là quan sát cuối của mẫu chuyển, lấy trước khi đặt lại; nếu $Z_{t+1}\lor U_{t+1}$ thì đặt lại và bước kế bắt đầu từ quan sát đầu lượt mới, rồi $t\leftarrow t+1$.
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước hình thức của khái niệm "thuật toán DQN", phần vòng thu thập của sơ đồ hai vòng (`L08-11`), dùng các đầu vào và khởi tạo của `L08-18a`; phần tối ưu và đồng bộ ở `L08-19`.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Giả mã DQN" khác hai trang cùng cụm; "greedy", "reset", "API", "final_observation", "chuyển tiếp" trên mặt trang; bước 3 gắn tên trường API cố định (kế hoạch B, `L08-13`, và bàn giao §8); bước 2 "hai cờ" không nêu $Z$, $U$; ghi chú diễn giả có chỉ dẫn lớp "Mời người học đối chiếu…" và siêu dữ liệu "note bổ sung…" (`review-structure.md` bảng no-ai-slop; `review-student.md`); ý $\gamma$, $N_{\mathrm{start}}$, $F$ trong ghi chú đã chuyển sang `L08-18a`.
-- **Quyết định:** sửa theo chỉ dẫn của điều phối viên. Dòng "**Lặp** khi $t<T$:" nối với ngân sách $T$ của `L08-18a` và với câu "quay lại bước 1" sẽ đặt ở `L08-19`. `ol` thường, mỗi bước một câu. Bước 3 đổi "với $O_{t+1}$ là quan sát cuối của mẫu chuyển" thành "; $O_{t+1}$ là quan sát cuối của mẫu chuyển, lấy trước khi đặt lại": bản đầu để một chữ "chuyển." trơ trọi ở dòng hiển thị thứ hai, và cụm "lấy trước khi đặt lại" nói rõ thứ tự với bước 4 mà không nêu tên trường API. Ghi chú diễn giả viết lại: quy tắc $\epsilon_{\mathrm{exp}}$-tham lam; nghĩa của $Z$, $U$; quan sát cuối khi môi trường tự đặt lại và vì sao lỗi chỉ lộ ở mẫu bị cắt ngắn; đặt lại theo $Z\lor U$, mục tiêu theo $1-Z$; quan sát hiện hành của bước kế sau khi đặt lại, không gán lại ký hiệu $O_{t+1}$ (quyết định của điều phối viên: tránh hai nghĩa ở ranh giới lượt, `review-math.md`); thứ tự lưu rồi tăng $t$, $\lvert\mathcal D\rvert=\min(t,N)$.
-- **Liên kết:** trước là `L08-18a` (đầu vào và khởi tạo); sau là `L08-19` (bước 5–6: tối ưu và đồng bộ). Mục tiêu hỗ trợ: mục tiêu 3 (truy dấu một vòng DQN với hai bộ đếm) và mục tiêu 1 (phân biệt kết thúc với cắt ngắn).
-- **Mật độ:** trước sửa 87 âm tiết (kể cả đầu vào; sau S28 còn 57), 4 bước, ghi chú diễn giả 107 âm tiết. Sau sửa 43 âm tiết, 5 dòng (2, 5, 8, 14, 14; bước 3 và bước 4 hiển thị trên hai dòng), 0 công thức hiển thị, ghi chú diễn giả 140 âm tiết. Đáy nội dung 612 px. Bước 4 dùng `<br>` trước "Tăng ${t\leftarrow t+1}$": viết liền thì công thức bị ngắt giữa hoặc, khi bỏ chữ "Tăng", phép tăng $t$ đọc như thuộc mệnh đề "Nếu", trong khi $t$ tăng ở mọi bước.
-- **Ghi chú bài giảng:** bước 1–4 của Thuật toán 08.13 viết lại khớp trang (bước 1 nêu đủ quy tắc $\epsilon_{\mathrm{exp}}$-tham lam; bước 3 nêu quan sát cuối lấy trước mọi lần đặt lại và việc ghi đè khi đầy; bước 1 gọi $O_t$ là quan sát hiện hành; bước 4 đặt lại khi $Z_{t+1}\lor U_{t+1}=1$, quan sát hiện hành của bước kế là quan sát đầu lượt mới hoặc $O_{t+1}$, tăng $t$); bỏ tên trường API khỏi khối thuật toán. Thêm đoạn đọc bốn bước trước "Kiểm tra nhanh": hành vi đổi theo bước tối ưu; quan sát cuối khi tự đặt lại (tên trường phụ thuộc thư viện); lỗi không lộ ở mẫu kết thúc, gây mục tiêu sai ở mẫu bị cắt ngắn; đặt lại theo $Z\lor U$, mục tiêu theo $1-Z$ (Pardo và cộng sự 2018); thứ tự tăng $t$. Bước 5–6, "Ứng dụng và giới hạn" và "Kiểm tra nhanh" cũ chờ S30.
-
-#### `L08-19` Thuật toán DQN: tối ưu và đồng bộ (bước S30; xóa `L08-16`)
-
-- **Trang muốn nói gì:** nếu $\lvert\mathcal D\rvert\ge N_{\mathrm{start}}$ và $t\bmod F=0$: rút đều $b$ mẫu; $q_i=[\mathbf q_\theta(O_i)]_{A_i}$; $y_i=\operatorname{sg}\bigl(R_i+\gamma(1-Z_i)\max_{a'}Q_{\theta^-}(O'_i,a')\bigr)$; bộ tối ưu cập nhật $\theta$ theo $\nabla_\theta L_B$ rồi tăng $k_{\mathrm{opt}}$; nếu $k_{\mathrm{opt}}\bmod C=0$ thì $\theta^-\leftarrow\theta$. Quay lại bước 1 (kể cả khi bỏ qua bước 5–9); khi $t=T$, dừng và trả $\theta$.
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước hình thức của khái niệm "thuật toán DQN", phần vòng tối ưu của sơ đồ hai vòng (`L08-11`); ghép hàm mất mát (`L08-17`), phép chọn theo hành động và dừng gradient (`L08-10`, `L08-10b`) và mạng mục tiêu (`L08-07c`) vào thuật toán. Ví dụ và kiểm tra của khái niệm: Ví dụ 08.15 trong ghi chú bài giảng (truy dấu hai bộ đếm) và bài tập sửa lỗi `X02`.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Giả mã DQN"; "Gather", "no-grad", "MSE" trần trên mặt trang; không có vòng lặp ngoài và điều kiện dừng nằm ngoài khối giả mã trong hộp riêng (`review-student.md` `L08-19`); thứ tự đồng bộ nằm ở trang riêng `L08-16` trùng bước của giả mã (`review-structure.md` §1 mạch 4, kế hoạch B); ghi chú diễn giả ngắn, "khám phá", "warmup".
-- **Quyết định:** sửa theo chỉ dẫn của điều phối viên; `ol start="5"` thường. Bước 7 viết đủ công thức mục tiêu trong $\operatorname{sg}$ thay cho "$y_i$ với $\operatorname{sg}$", vì công thức vừa một dòng và nối trực tiếp với `L08-10b`. Dòng cuối "Quay lại bước 1, kể cả khi bỏ qua bước 5–9; khi $t=T$, dừng và trả $\theta$." nối với "Lặp khi $t<T$" của `L08-18`. Xóa `L08-16`: hình `target-network-timeline.svg` đã dùng ở `L08-07c`; công thức và thứ tự "cập nhật → tăng $k_{\mathrm{opt}}$ → kiểm $C$" nằm ở bước 8–9 và ghi chú diễn giả của `L08-19`; ý "mục tiêu của một mẫu chỉ đổi tại mốc đồng bộ" chuyển vào ghi chú diễn giả. Ghi chú diễn giả: hai bộ đếm và hai nhịp; điều kiện kiểm sau khi tăng $t$; thứ tự bước 8–9 và hệ quả nếu kiểm trước khi tăng; mục tiêu cố định giữa hai mốc; $L_B$ là sai số bình phương trung bình; đánh giá bằng chính sách tham lam trên lượt riêng.
-- **Liên kết:** trước là `L08-18` (bước 1–4); sau là `L08-20` (kích thước tensor của mini-batch). Mục tiêu hỗ trợ: mục tiêu 3 (truy dấu một vòng DQN với hai bộ đếm).
-- **Mật độ:** trước sửa 34 âm tiết cộng hộp bước 10, chữ phông máy cho tên hàm, ghi chú diễn giả 34 âm tiết. Sau sửa 33 âm tiết, 7 dòng (2, 4, 5, 0, 6, 1, 15), 0 công thức hiển thị, ghi chú diễn giả 129 âm tiết; ngoại lệ số dòng ghi ở "Ngoại lệ mật độ". Đáy nội dung 629 px.
-- **Ghi chú bài giảng:** bước 5–9 của Thuật toán 08.13 viết lại khớp trang (dòng điều kiện trước bước 5; bước 6 dẫn Định nghĩa 08.12; bước 8 dẫn Định nghĩa 08.10; dòng "Quay lại bước 1", dừng khi $t=T$); ba chỗ "điều kiện ở bước 5" đổi thành "điều kiện tối ưu trước bước 5". Đoạn "Ứng dụng và giới hạn" và "Kiểm tra nhanh" cũ thay bằng: đoạn đọc bước 5–9 (kiểm sau khi tăng $t$; hai đường tính; thứ tự cập nhật, tăng, kiểm $C$; đồng bộ thứ $m$ sau bước tối ưu thứ $mC$; hệ quả khi kiểm trước khi tăng; mục tiêu chỉ đổi tại mốc); Ví dụ 08.15 "Truy dấu hai bộ đếm" ($N=6$, $b=2$, $N_{\mathrm{start}}=3$, $F=2$, $C=2$, $T=10$: tối ưu tại $t=4,6,8,10$, đồng bộ tại $t=6,10$; thứ tự sai cho đồng bộ tại $t=4,8$); "Trong thực hành." ($F=1$; lợi tức thu thập không đo chính sách đầu ra; đánh giá trên lượt riêng, Mnih và cộng sự 2015 dùng $\epsilon=0{,}05$); kiểm tra nhanh ($F=4$, $C=10^4$, $10^6$ bước: khoảng $250\,000$ bước tối ưu, $25$ lần đồng bộ); đoạn kết dẫn sang mục kích thước tensor. Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.14; Ví dụ 08.16.
-
-#### `L08-20` Kích thước tensor của mini-batch Atari (bước S31)
-
-- **Trang muốn nói gì:** với quan sát là bốn khung xám $H\times W$ ($H=W=84$), mini-batch có $O,O'$ kích thước $[b,4,H,W]$; hai mạng cho $[b,\lvert\mathcal A\rvert]$; phép chọn theo hành động (nhận $A$ $[b]$) cho $q$ $[b]$; phép cực đại theo chiều hành động cùng $R,Z$ $[b]$ cho $y$ $[b]$; $L_B$ vô hướng; $U$ không vào $L_B$. Kiểu: $O,O'$ `float32` (lưu `uint8`), $A$ `int64`, $R$ `float32`, $Z,U$ `bool`; mọi mảng của $L_B$ ở cùng một thiết bị tính.
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước ứng dụng của khái niệm "thuật toán DQN": đưa các phép tính theo từng mẫu của Thuật toán 08.13 về mảng của một mini-batch, chuẩn bị cho bài tập sửa lỗi `X02`.
-- **Vấn đề còn lại trước sửa:** tràn khung (đáy 729 px); tiêu đề ẩn dụ "Hợp đồng tensor"; $h,w$ khác $H,W$ của `L08-31` (R2 nhẹ 4); không nhắc lại bốn khung trên trang; hình cũ có nhãn "MSE", "scalar", "Q online", "U: bool [b], chỉ reset", phông có chân, $h,w$, chữ "float32 cùng thiết bị" dưới hình; ghi chú diễn giả viết tắt "b nhân một" và không nêu `max(1)` (`review-structure.md` §3 `L08-20`; `review-student.md` bảng mật độ và SVG; bàn giao §8).
-- **Quyết định:** sửa. Dòng "Nhắc lại:" tự đủ nghĩa thay cho dẫn chiếu `L08-31`; kích thước $[4,H,W]$ đọc trên hình. Ba gạch đầu dòng cũ thay bằng hình (kích thước), một dòng kiểu và một dòng thiết bị tính; nghĩa "thiết bị tính" nêu một lần trong ngoặc (CPU hoặc GPU). Ghi chú diễn giả: chiều đầu là $b$; phép chọn cần chỉ số `int64`; `max(1)` theo chiều hành động; lỗi $[b,1]$ lan truyền thành $[b,b]$ và cách bỏ chiều thừa (squeeze); `uint8` để tiết kiệm bộ nhớ; chuyển $Z$ sang kiểu số.
-- **Hình:** `img/lec-08/tensor-contract.svg` (giữ tên tệp) vẽ lại bằng script `gen/tensor.py` (scratchpad), khung $1250\times350$, phông sans: hàng trên $O$ $[b,4,H,W]\to Q_\theta$ $[b,\lvert\mathcal A\rvert]\to$ "chọn theo $A$" (ô $A$ $[b]$ từ dưới) $\to q$ $[b]$; hàng dưới $O'$ $[b,4,H,W]\to Q_{\theta^-}$ $[b,\lvert\mathcal A\rvert]\to$ "max theo $a'$" $\to y$ $[b]$ (ô $R,Z$ $[b]$ từ trên); hai mũi tên vào ô "$L_B$ vô hướng"; ghi chú "$U$ $[b]$: không vào $L_B$". Chữ trong ô 28 và 26 đơn vị, hiển thị khoảng 27 px và 25,6 px; không nhãn nào chạm mũi tên.
-- **Liên kết:** trước là `L08-19` (bước 5–9 tính theo từng mẫu $i$); sau là `X02` (bài tập sửa lỗi cài đặt). Mục tiêu hỗ trợ: mục tiêu 3 (hàm mất mát trên mini-batch, truy dấu một vòng DQN).
-- **Mật độ:** trước sửa 43 âm tiết, 3 dòng dài, đáy 729 px, ghi chú diễn giả 33 âm tiết. Sau sửa 27 âm tiết, 3 dòng (8, 7, 12), 0 công thức hiển thị, 1 hình, ghi chú diễn giả 134 âm tiết. Đáy nội dung 678 px.
-- **Ghi chú bài giảng:** mục topic-11 viết lại, tên "Kích thước tensor của mini-batch Atari" (bản đồ chủ đề đổi tên, "Vào: topic-10"): đoạn nhu cầu (không lặp câu kết của mục trước); nhắc lại $[4,H,W]$, $28\,224$ số, quy ước $[d_1,\dots,d_k]$; Nhận xét 08.14 (bảng mảng, kích thước, kiểu, vai trò; phép chọn, phép cực đại theo chiều thứ hai; thiết bị tính); hình và đoạn đọc hình; vai của từng dòng có phản ví dụ (cực đại không chỉ chiều, lan truyền kích thước, khác thiết bị); Ví dụ 08.16 ($b=32$: $903\,168$ số, $903\,168$ byte `uint8`, $3\,612\,672$ byte `float32`; $[32,18]$); Ví dụ 08.17 (lỗi lan truyền trên ví dụ xuyên suốt: ma trận $[2,2]$, $16{,}43$ thay cho $1{,}25$); "Trong thực hành." (lưu `uint8`: $56$ GB so với $7$ GB khi lưu mỗi khung một lần với $N=10^6$; $Z$ sang kiểu số; giao diện tối thiểu, không phải đặc tả tái lập); kiểm tra nhanh (cực đại không chỉ chiều cho một số vô hướng); đoạn kết phần 4 (thuật toán đầy đủ; bài tập sửa lỗi; bộ tối ưu ở phần 5). `outline.md` dòng `L08-20` đổi "hợp đồng tensor" thành "kích thước tensor". Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.15; Ví dụ 08.18.
-
-#### `X02`, `X02b` Bài tập: lỗi cài đặt mục tiêu DQN (bước S32; `X02b` mới)
-
-- **Trang muốn nói gì:** `X02`: một đoạn mã có hai dòng thu thập (`step`, `D.add`) và bốn dòng trên mini-batch (`D.sample`, mặt nạ, mục tiêu, hàm mất mát) chứa năm lỗi; "Câu hỏi:" sửa quan sát kế tiếp, mặt nạ, đường gradient, phép chọn theo hành động, chiều của `max`. `X02b`: mã đã sửa (lưu `final_obs` khi có; mặt nạ `1 - z.float()`; mục tiêu trong `torch.no_grad()`; `gather(1, a.unsqueeze(1)).squeeze(1)`; `max(1).values`).
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước kiểm tra của khái niệm "thuật toán DQN": chuyển Thuật toán 08.13 (`L08-18`, `L08-19`) và kích thước mảng (`L08-20`) thành mã đúng; dùng lại cờ $Z$, $U$ (`L08-12`, `L08-12b`), phép chọn và dừng gradient (`L08-10`, `L08-10b`).
-- **Vấn đề còn lại trước sửa:** trang tràn (đáy 755 px); tiêu đề "sửa bốn lỗi" trong khi kế hoạch thêm lỗi `.max()` không chiều; mã lỗi trộn dòng thu thập với dòng mini-batch, thiếu ngữ cảnh của `obs_after_step`, `info`; lời giải gắn tên trường API `"final_observation"`; chú thích tiếng Việt trong khối mã hiển thị dấu lệch (phông máy không có dấu tiếng Việt kết hợp); ghi chú diễn giả không có "Gợi ý:" (`review-structure.md` §3 `X02`; `review-student.md`; `review-math.md`; bàn giao §8).
-- **Quyết định:** sửa và tách: `X02` giữ đề, `X02b` (mới, cùng tiêu đề) giữ lời giải; hai trang đều dưới 702 px. Ngữ cảnh của biến nêu bằng một dòng chữ trên trang (`step` trả quan sát sau bước, $R$, $Z$, $U$ và `final_obs`, quan sát cuối khi môi trường vừa tự đặt lại, ngược lại `None`); khối mã không có chú thích, nên không còn chữ tiếng Việt trong phông máy. Một dòng trống trong khối mã tách hai dòng thu thập khỏi bốn dòng mini-batch. `final_obs` là tên giả định; ghi chú diễn giả nói tên trường phụ thuộc thư viện và phiên bản. Dòng "Lời giải:" của `X02b` tóm năm sửa trên một dòng hiển thị. Ghi chú diễn giả `X02`: phạm vi của hai phần mã, năng lực kiểm tra, "Gợi ý:" so với công thức $y_i$, $q_i$ và ghi kích thước với $b=2$, $\lvert\mathcal A\rvert=3$. Ghi chú `X02b`: giải thích ngắn từng sửa.
-- **Liên kết:** trước là `L08-20` (kích thước mảng); sau là `L08-M5T` (bộ tối ưu theo gradient). Mục tiêu hỗ trợ: mục tiêu 3 (tính hàm mất mát trên mini-batch, truy dấu một vòng DQN) và mục tiêu 1 (phân biệt kết thúc với cắt ngắn).
-- **Mật độ:** trước sửa đề và lời giải chung một trang, đáy 755 px, ghi chú diễn giả 60 âm tiết. Sau sửa `X02`: 41 âm tiết ngoài khối mã (dòng ngữ cảnh 21, hộp câu hỏi 20), khối mã 7 dòng, đáy 674 px, ghi chú diễn giả 67 âm tiết; `X02b`: 13 âm tiết ngoài khối mã, khối mã 9 dòng, đáy 608 px, ghi chú diễn giả 112 âm tiết. Ngoại lệ khối mã và `style` của `pre` ghi ở "Ngoại lệ mật độ".
-- **Ghi chú bài giảng:** "Bài tập 2 —" thành "Bài tập 08.2 (Lỗi cài đặt mục tiêu DQN)": đề nêu nghĩa của `step`, `final_obs`, `D`, kiểu của `a`, `z`, `u`, kích thước đầu ra của hai mạng; mã lỗi như trang; năm câu (a)–(e), mỗi câu nêu thêm kích thước hoặc giá trị sai khi $b=2$, $\lvert\mathcal A\rvert=3$; gợi ý dẫn Thuật toán 08.13 và Nhận xét 08.14; lời giải với mã đã sửa và "**Câu (a).**"…"**Câu (e).**" (mẫu bị cắt ngắn bootstrap từ quan sát sai; Ví dụ 08.8 hạ mục tiêu $4{,}6$ thành $1$; gradient thừa cho $\theta^-$ hoặc gradient dư khi dùng chung đối tượng; $[2]-[2,3]$ báo lỗi, $[b,b]$ khi $\lvert\mathcal A\rvert=b$; `.max()` lấy trên $6$ phần tử); "**Kiểm tra lại.**" (`1 - z` với `bool`; `.max(1)` quên `.values`; đặt `q` trong `no_grad`). Hai câu dẫn "bài tập sửa lỗi cài đặt" ở mục topic-08 và topic-11 đổi thành "Bài tập 08.2". Số tiếp theo: Bài tập 08.3.
-
-#### `L08-M5T` Trang tiêu đề mạch 5 (bước S33), điểm vào mạch 5
-
-- **Trang muốn nói gì:** mạch 5 "Bộ tối ưu theo gradient" đổi gradient $\nabla_\theta L_B$ của mỗi mini-batch thành bước tham số bằng một quy tắc cập nhật và các siêu tham số của nó.
-- **Phục vụ mạch nào và thế nào:** điểm vào mạch 5; số "5." khớp mục 5 của `L08-02b` và `#/5` (đã thử: `#/5` mở `L08-M5T`, hash `#/mach-5`; bấm mục 5 của `L08-02b` mở `L08-M5T`, hash `#/mach-5`). Dòng dẫn nêu nhu cầu của khái niệm đầu tiên trong mạch (vai trò của bộ tối ưu, `L08-22`), nên trang này là bước vấn đề của cụm "bộ tối ưu".
-- **Vấn đề còn lại trước sửa:** mạch 5 chưa có trang tiêu đề; M4 và M5 cũ là hai section ngoài, M5 cũ chỉ một trang dựng để điều hướng (`review-structure.md` §1 mạch 5 và bảng phát hiện nghiêm trọng `L08-26`); đã gộp thành một section ngoài ở C0.
-- **Quyết định:** thêm, theo `review-structure.md` §1 mạch 5: tên mạch, dòng dẫn (thêm `&#8209;` cho "mini-batch"), năm từ khóa tiếng Việt và tên riêng. Ghi chú diễn giả viết lại theo nguyên tắc R1-2: thay "bộ tối ưu không sửa mục tiêu bootstrap hay dữ liệu" bằng "lựa chọn bộ tối ưu không đổi công thức mục tiêu, cách thu thập dữ liệu hay lớp hàm"; không lấy "Mạch này/Phần N" làm chủ ngữ. `data-note-topic-id` là `lec-08-topic-14`, chủ đề của trang nội dung đầu mạch `L08-22`.
-- **Liên kết:** kế thừa từ phần 4 gradient $\nabla_\theta L_B$ trên mỗi mini-batch (bước 8 của thuật toán). Giao cho phần 6 quy tắc cập nhật cùng giới hạn: các nguồn bất ổn nằm ở mục tiêu, dữ liệu và lớp hàm, không ở bộ tối ưu.
-- **Mật độ:** dòng dẫn 19 âm tiết (script 18 cộng 1 cho "mini&#8209;batch"; trần 25), từ khóa 12 âm tiết, 5 cụm; ghi chú diễn giả 86 âm tiết (khoảng 40–100). Đáy nội dung 521 px.
-- **Ghi chú bài giảng:** "## Phần 3 — Bộ tối ưu" đổi thành `## 5. Bộ tối ưu theo gradient` và đặt ngay sau phần 4; mục tạm "## Mạng mục tiêu và bất ổn" (topic-12) dời xuống sau phần 5, chờ bước `L08-M6T`. Câu "nó không sửa mục tiêu hay dữ liệu sai" ở đoạn mở mục topic-14 sửa theo R1-2; phần còn lại của mục topic-14 viết lại ở các bước `L08-22`…`L08-26`. `outline.md`: topic-14 thêm `L08-M5T`.
-
-#### `L08-22` Vai trò của bộ tối ưu (bước S34)
-
-- **Trang muốn nói gì:** bộ tối ưu là quy tắc đổi gradient $g_j=\nabla_\theta L_{B_j}(\theta_{j-1})$ thành tham số mới $\theta_j=\operatorname{Update}(\theta_{j-1},g_j)$, với $j$ đếm bước tối ưu ($j=k_{\mathrm{opt}}$), tốc độ học $\eta>0$ và hằng $\epsilon_{\mathrm{opt}}>0$ khác $\epsilon_{\mathrm{exp}}$; lựa chọn bộ tối ưu không đổi công thức mục tiêu, cách thu thập dữ liệu hay lớp hàm.
-- **Phục vụ mạch nào và thế nào:** trang nội dung đầu mạch 5, bước vấn đề và hình thức chung của cụm "bộ tối ưu" (dòng dẫn `L08-M5T` là nhu cầu chung); ba quy tắc cụ thể ở `L08-23`, `L08-24`, `L08-25`, so sánh ở `L08-26`.
-- **Vấn đề còn lại trước sửa:** tiêu đề tiếng Anh "Optimizer chỉ nhận gradient của loss"; hộp dẫn chiếu "bước 8 giả mã"; câu "nó không sửa mục tiêu hoặc dữ liệu sai" trái nguyên tắc R1-2; miền $\rho,\beta_1,\beta_2$ đặt trước khi các quy tắc xuất hiện; ghi chú diễn giả ngắn (`review-structure.md` §3 `L08-22`; `review-student.md`; quyết định R1 mục 2).
-- **Quyết định:** sửa theo chỉ dẫn của điều phối viên. "Nhu cầu:" một dòng; hình mới thay hộp dẫn chiếu; một công thức hiển thị (bỏ `math-large` để trang vừa khung); "Ký hiệu:" $j$, $\eta$, $\epsilon_{\mathrm{opt}}$; câu R1-2 làm dòng kết. Miền $\rho,\beta_1,\beta_2$ chuyển sang `L08-24`, `L08-25` (làm ở các bước sau). Mệnh đề "nó đổi quỹ đạo của $\theta$" đã thử trên mặt trang (dòng 23 âm tiết, đáy 702 px) nên chuyển vào ghi chú diễn giả. Ghi chú diễn giả: $g_j$ tính tại $\theta_{j-1}$; $j=k_{\mathrm{opt}}$; vai của $\epsilon_{\mathrm{opt}}$; bộ tối ưu đổi quỹ đạo $\theta$ và gián tiếp đổi hành vi, dữ liệu, $\theta^-$ nhưng không loại được các nguồn bất ổn; hàm mất mát giảm trên mini-batch không đồng nghĩa lợi tức đánh giá tăng.
-- **Hình:** `img/lec-08/optimizer-step.svg` (mới) bằng script `gen/optchain.py` (scratchpad), khung $1250\times210$: năm ô "mini-batch $B_j$", "$L_{B_j}$", "$g_j$", "Update", "$\theta_j$" nối bằng mũi tên; "$\theta_{j-1}$" đi vào ô Update từ trên; mũi tên nét đứt quay lại "$j\leftarrow j+1$, với $j=k_{\mathrm{opt}}$". Chữ 26–29 đơn vị, hiển thị khoảng 25,6–28,6 px; không nhãn nào chạm nét.
-- **Liên kết:** trước là `L08-M5T`; sau là `L08-23` (hạ gradient ngẫu nhiên). Mục tiêu hỗ trợ: mục tiêu 4 (viết ba bộ tối ưu theo tọa độ; nêu điều chúng không sửa được).
-- **Mật độ:** trước sửa 33 âm tiết (theo `review-student.md`), một hộp dẫn chiếu, ghi chú diễn giả 28 âm tiết. Sau sửa 39 âm tiết, 3 dòng (11, 10, 18), 1 công thức hiển thị, 1 hình, ghi chú diễn giả 131 âm tiết. Đáy nội dung 653 px.
-- **Ghi chú bài giảng:** mục topic-14 đổi tên "Vai trò của bộ tối ưu và ba quy tắc cập nhật" (bản đồ chủ đề đổi theo, "Vào: topic-10"); phần mở viết lại: đoạn nhu cầu (bước 8 của Thuật toán 08.13); Định nghĩa 08.15 (bộ tối ưu theo gradient với trạng thái phụ $s_j$); đoạn đọc (trạng thái phụ của ba quy tắc; $\epsilon_{\mathrm{opt}}$); hình và đoạn đọc hình; đoạn giới hạn theo R1-2 (đổi quỹ đạo, gián tiếp đổi hành vi, dữ liệu, $\theta^-$; không loại được nguồn bất ổn); Ví dụ 08.18 (một bước hạ gradient trên ví dụ một tham số: $g_1=-2$, $\eta=0{,}25$, $\theta_1=0{,}5$, trùng bán gradient với $\alpha=2\eta$); "Trong thực hành." (hàm mất mát không đo chất lượng chính sách). Bỏ đoạn "Vấn đề." và "Hình thức chung." cũ. Đoạn "Giới hạn." và "Kiểm tra nhanh." cuối mục sửa theo R1-2. Phần SGD, RMSprop, Adam, so sánh giữ cho các bước sau. Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.16; Ví dụ 08.19.
-
-#### `L08-23` Hạ gradient ngẫu nhiên (SGD) (bước S35)
-
-- **Trang muốn nói gì:** SGD là dạng đơn giản nhất của Update, $\theta_j=\theta_{j-1}-\eta\,g_j$; không có trạng thái phụ; mọi tọa độ cùng hệ số $\eta$, nên với $\eta=0{,}1$, $g_j=(2;\,0{,}02)$ bước theo hai tọa độ là $(-0{,}2;\,-0{,}002)$, chênh $100$ lần.
-- **Phục vụ mạch nào và thế nào:** mạch 5, quy tắc thứ nhất của cụm "bộ tối ưu" (hình thức và ví dụ); ví dụ số chuẩn bị so sánh với RMSprop ở `L08-24`, nơi bước theo từng tọa độ được chuẩn hóa.
-- **Vấn đề còn lại trước sửa:** tiêu đề viết tắt "SGD" chưa giải nghĩa; công thức $g_j$ lặp `L08-22`; không có ví dụ số; ghi chú dùng "optimizer" (`review-structure.md` §3 `L08-23`; `review-student.md`).
-- **Quyết định:** sửa. Tiêu đề viết đủ tên tiếng Việt và viết tắt trong ngoặc; "Nhu cầu:" một dòng; một công thức hiển thị; hai thẻ "Trạng thái phụ" và "Bước theo tọa độ"; dòng "Ví dụ." đặt dữ liệu ngay trên trang (rút "hai tọa độ" để không có dòng mồ côi). Ghi chú diễn giả: nghĩa của "ngẫu nhiên" (kỳ vọng của $g_j$ theo phép rút); hàm $\tfrac12(100\theta_1^2+\theta_2^2)$ tại $(0{,}02;\,0{,}02)$ cho đúng gradient $(2;\,0{,}02)$, ngưỡng $\eta<0{,}02$, tọa độ thứ hai giảm chưa tới $2\%$ mỗi bước; lịch giảm tốc độ học; không suy ra SGD luôn kém hơn phương pháp thích nghi (bỏ câu "có thể cho kết quả tương đương" vì thiếu căn cứ).
-- **Liên kết:** trước là `L08-22` (dạng chung $\theta_j=\operatorname{Update}(\theta_{j-1},g_j)$); sau là `L08-24` (RMSprop: hệ số bước riêng cho từng tọa độ). Mục tiêu hỗ trợ: mục tiêu 4.
-- **Mật độ:** trước sửa 17 âm tiết (hai thẻ), 1 công thức hiển thị hai vế, ghi chú diễn giả 32 âm tiết. Sau sửa 38 âm tiết, 6 khối chữ (12; thẻ 3 + 5 và 4 + 6; ví dụ 8), 1 công thức hiển thị, ghi chú diễn giả 109 âm tiết. Đáy nội dung 600 px.
-- **Ghi chú bài giảng:** phần SGD của topic-14 viết lại thành tiểu mục "Hạ gradient ngẫu nhiên (SGD)": câu nhu cầu; Định nghĩa 08.16 (trạng thái phụ rỗng; $\eta_j$ khi đổi theo bước); đoạn đọc (kỳ vọng của $g_j$ là gradient của hàm mất mát trung bình trên $\mathcal D$; chi phí bộ nhớ; hệ số chung); Ví dụ 08.19 ($\tfrac12(100\theta_1^2+\theta_2^2)$, $\theta_{j-1}=(0{,}02;\,0{,}02)$, $\eta=0{,}1$: $\theta_j=(-0{,}18;\,0{,}018)$, hệ số $-9$ và $0{,}9$; ngưỡng $\eta<0{,}02$, $0{,}98^{100}\approx13\%$); "Trong thực hành." (lịch giảm; điều kiện $\sum\eta_j=\infty$, $\sum\eta_j^2<\infty$ không áp dụng trực tiếp cho DQN; dẫn sang RMSprop). Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.17; Ví dụ 08.20.
-
-#### `L08-19b` Ví dụ: truy dấu hai bộ đếm (bước R4, trang mới)
-
-- **Trang muốn nói gì:** với $N=6$, $b=2$, $N_{\mathrm{start}}=3$, $F=2$, $C=2$, $T=10$, bước tối ưu chạy tại $t=4,6,8,10$ ($\lvert\mathcal D\rvert=4,6,6,6$; $k_{\mathrm{opt}}=1,2,3,4$) và đồng bộ tại $t=6$, $t=10$; kiểm $C$ trước khi tăng $k_{\mathrm{opt}}$ thì đồng bộ tại $t=4$, $t=8$ và $\theta^-$ đầu tiên chỉ giữ một bước tối ưu.
-- **Phục vụ mạch nào và thế nào:** mạch 4, bước ví dụ và kiểm tra của cụm "Thuật toán DQN" ngay sau giả mã `L08-18a`–`L08-19`; trùng số với Ví dụ 08.15 của ghi chú bài giảng.
-- **Vấn đề còn lại trước sửa:** cụm thuật toán chưa có ví dụ số trên trang chiếu (rà lại mạch 4, mục 5; bảng hành trình mạch 4, mục 4).
-- **Quyết định:** thêm theo quyết định R4 mục 5: dòng dữ kiện, bảng `t | |D| | k_opt sau bước 8 | đồng bộ ở bước 9`, "Câu hỏi:" về thứ tự kiểm $C$, "Lời giải:" trong `.fragment`. Đề và lời giải vừa một trang (đáy 683 px) nên không tách. Ghi chú diễn giả: $\lvert\mathcal D\rvert=\min(t,6)$; bỏ $t=2$ vì $\lvert\mathcal D\rvert=2<3$; dừng tại $t=10$; giá trị $k_{\mathrm{opt}}$ khi kiểm sai thứ tự.
-- **Liên kết:** trước là `L08-19` (bước 5–9, thứ tự cập nhật → tăng $k_{\mathrm{opt}}$ → kiểm $C$); sau là `L08-20` (kích thước mảng). Mục tiêu hỗ trợ: mục tiêu 3 (truy dấu một vòng DQN với hai bộ đếm).
-- **Mật độ:** khoảng 45 âm tiết (script 34 cộng 11 trong `.check`), dòng dữ kiện hai dòng hiển thị, bảng bốn hàng, hộp câu hỏi một dòng, một dòng lời giải; 0 công thức hiển thị; ghi chú diễn giả 80 âm tiết. Đáy nội dung 683 px.
-
-#### Rà lại mạch 4 (bước R4)
-
-Áp dụng toàn bộ 20 quyết định của điều phối viên sau lượt rà chỉ đọc mạch 4 (xem `review-log.md`, mục "Rà lại mạch 4"). Số đo dưới đây thay số "sau sửa" trong mục của từng trang. Âm tiết theo `dens.py` (chưa cộng chữ trong hộp `.check`); đáy đo ở 1280×720.
-
-| trang | âm tiết trước → sau | ghi chú diễn giả trước → sau | đáy trước → sau (px) | thay đổi chính |
-|---|---:|---:|---:|---|
-| `L08-M4T` | 35 → 35 | 90 → 90 | 582 → 582 | ghi chú: "gradient không đi qua mục tiêu" (mục 7) |
-| `L08-17` | 57 → 59 | 136 → 136 | 683 → 683 | "Lưu ý:" mạng nhiều tầng, nói chung không lồi (mục 1); "Ký hiệu:" $i$ đánh số mẫu, không phải thời điểm (mục 10, câu viết lại để giữ một dòng) |
-| `L08-10` | 43 → 44 | 102 → 102 | 664 → 664 | "giá trị của hành động đã lưu" (mục 8); "trong PyTorch" (mục 9) |
-| `L08-21` | 23 → 28 | 84 → 100 | 678 → 688 | $m_i=\max_{a'}Q_{\theta^-}(O'_i,a')$ trong dòng "Lời giải:" (mục 11); dòng $L_B$ chuyển thành hàng cuối của bảng để trang vừa khung |
-| `L08-11` | 31 → 31 | 128 → 128 | 684 → 684 | hình: glyph $\epsilon$ (U+03F5) (mục 20) |
-| `L08-18a` | 59 → 59 | 123 → 137 | 686 → 686 | ghi chú: "có thể gồm $b$ mẫu khác nhau (bắt buộc khi rút không hoàn lại)", "quy tắc cập nhật cụ thể … ở phần 5" (mục 14, 15) |
-| `L08-18` | 43 → 48 | 140 → 140 | 612 → 612 | bước 1: "$O_t$ là quan sát hiện hành" (mục 12) |
-| `L08-19b` | mới → 34 | mới → 80 | mới → 683 | trang mới (mục 5) |
-| `L08-20` | 27 → 27 | 134 → 134 | 678 → 678 | ghi chú: `max(1).values` (mục 13) |
-| `X02` | 21 → 21 | 67 → 79 | 674 → 674 | mã: biến mini-batch `ob, ab, rb, ob2, zb, ub` (mục 3); ghi chú: ba khâu, hậu tố `b` (mục 16); topic-10 (mục 20) |
-| `X02b` | 12 → 11 | 112 → 157 | 608 → 608 | mã đổi biến (mục 3); "Lời giải:" `max(1).values`, bỏ "mục tiêu trong" để giữ một dòng (mục 13); ghi chú đường gradient (mục 2); topic-10 |
-
-Bảng hành trình mạch 4 (mục 4) ở mục "Hành trình khái niệm (đợt sửa 2026-10-22)"; hai bảng cũ "2. Mục tiêu bootstrap và loss DQN", "4. Vòng DQN hoàn chỉnh" ghi "bản trước". Ghi chú bài giảng: đoạn hai mẫu trước Định nghĩa 08.10 (mục 6); câu "Tính phi tuyến … chưa đủ" với phản ví dụ $Q_\theta=\theta^2$, $y<0$ (mục 1); bốn câu mở "… có vai trò riêng." ở phần 4 viết lại (mục 19); $N_{\mathrm{start}}\ge b$ (mục 14); câu dẫn Bài tập 08.2 ở mục topic-08 (mục 18); Bài tập 08.2 đổi tên biến mini-batch, đề nêu nghĩa sáu mảng, Câu (b), (d), (e) và "Kiểm tra lại." theo tên mới (mục 3, 17). `outline.md`: `X02`, `X02b`, `L08-19b` vào topic-10.
-
-#### `L08-24` RMSprop (bước S36)
-
-- **Trang muốn nói gì:** SGD cho mọi tọa độ cùng hệ số, nên với $g_j=(2;\,0{,}02)$ bước chênh $100$ lần; RMSprop giữ trung bình trượt $v_j=\rho v_{j-1}+(1-\rho)g_j\odot g_j$ ($v_0=0$, $\rho\in[0,1)$) và đi bước $\eta\,g_j\oslash(\sqrt{v_j}+\epsilon_{\mathrm{opt}})$ theo từng tọa độ; với $\rho=0{,}9$, $v_1=(0{,}4;\,0{,}00004)$ và bước $\approx-\eta(3{,}16;\,3{,}16)$.
-- **Phục vụ mạch nào và thế nào:** mạch 5, quy tắc thứ hai của cụm "bộ tối ưu" (vấn đề nối từ SGD, hình thức, ví dụ, ý nghĩa); dùng lại số của `L08-23`, đặt ngay trên trang.
-- **Vấn đề còn lại trước sửa:** thiếu dòng nối từ giới hạn của SGD; $\odot$, $\oslash$ chưa khai báo bằng "Ký hiệu:"; không có ví dụ số; dòng kết không có nhãn "Ý nghĩa:"; ghi chú "Bài dùng biến thể…" lấy bài làm chủ ngữ; miền $\rho$ nằm ở `L08-22` (kế hoạch B; `review-structure.md` §3 `L08-24`).
-- **Quyết định:** sửa theo chỉ dẫn của điều phối viên. Hai công thức trên một dòng hiển thị; "Ví dụ." tính lại: $v_1=0{,}1\cdot(4;\,0{,}0004)=(0{,}4;\,0{,}00004)$, $g_1\oslash\sqrt{v_1}=(\sqrt{10};\,\sqrt{10})\approx(3{,}162;\,3{,}162)$. Ghi chú diễn giả: $v_j$ là trạng thái phụ cùng kích thước $\theta$; bước theo tọa độ; bước đầu $\eta/\sqrt{1-\rho}$; $\epsilon_{\mathrm{opt}}$ ngoài căn và quy ước khác của thư viện; DQN gốc dùng một biến thể của RMSprop (Mnih và cộng sự 2015, Methods, Extended Data Table 1).
-- **Liên kết:** trước là `L08-23` (SGD, ví dụ $(2;\,0{,}02)$); sau là `L08-25` (Adam: thêm trung bình trượt của gradient và hiệu chỉnh lệch). Mục tiêu hỗ trợ: mục tiêu 4.
-- **Mật độ:** trước sửa 15 âm tiết, 2 công thức hiển thị (một khối `math-large`), ghi chú diễn giả 22 âm tiết. Sau sửa 48 âm tiết, 4 dòng (14, 9, 6, 19; dòng ví dụ hiển thị trên hai dòng), 1 khối công thức hiển thị, ghi chú diễn giả 96 âm tiết. Đáy nội dung 602 px.
-- **Ghi chú bài giảng:** phần RMSprop của topic-14 viết lại thành tiểu mục "RMSprop": đoạn nhu cầu (giới hạn của Ví dụ 08.19); Định nghĩa 08.17 (đủ miền, `aligned`); đoạn đọc ($v_{j,k}=(1-\rho)\sum\rho^{j-m}g_{m,k}^2$, độ dài trí nhớ $1/(1-\rho)$, bước chia cho độ lớn điển hình); vai của $\rho$ (với $\rho=0$ thành bước theo dấu) và $\epsilon_{\mathrm{opt}}$ (tọa độ có gradient $0$ cho $0/0$), quy ước ngoài hay trong căn; Ví dụ 08.20 (cùng hàm của Ví dụ 08.19, $\eta=0{,}005$: bước $\approx-0{,}0158$ mỗi tọa độ, $\theta_1\approx(0{,}0042;\,0{,}0042)$; SGD chỉ đưa tọa độ thứ hai đi $0{,}5\%$, RMSprop khoảng $79\%$); "Trong thực hành." (Mnih và cộng sự 2015: biến thể RMSprop, tốc độ học $0{,}00025$, mini-batch $32$; nguyên tắc R1-2). Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.18; Ví dụ 08.21.
-
-#### `L08-25` Adam (bước S37)
-
-- **Trang muốn nói gì:** RMSprop đi theo gradient tức thời; Adam lấy thêm trung bình trượt $m_j$ của gradient bên cạnh $v_j$ của bình phương gradient ($m_0=v_0=0$, $\beta_1,\beta_2\in[0,1)$), hiệu chỉnh lệch $\hat m_j=m_j/(1-\beta_1^{\,j})$, $\hat v_j=v_j/(1-\beta_2^{\,j})$, rồi $\theta_j=\theta_{j-1}-\eta\,\hat m_j\oslash(\sqrt{\hat v_j}+\epsilon_{\mathrm{opt}})$; hiệu chỉnh cho $\hat m_1=g_1$, $\hat v_1=g_1\odot g_1$, nên bước đầu $\approx\eta$ theo dấu gradient.
-- **Phục vụ mạch nào và thế nào:** mạch 5, quy tắc thứ ba của cụm "bộ tối ưu"; nối từ giới hạn của RMSprop; chuẩn bị bảng so sánh `L08-26`.
-- **Vấn đề còn lại trước sửa:** tràn phải (1285 px, công thức hai vế quá dài trên một dòng); thiếu dòng nối từ RMSprop; miền $\beta_1,\beta_2$ ở `L08-22`; không có "Ý nghĩa:"; ghi chú ngắn (`review-structure.md` §3 `L08-25`; `review-student.md`; bàn giao §8 "`L08-25`: đang tràn phải").
-- **Quyết định:** sửa theo chỉ dẫn của điều phối viên. Hai công thức hiển thị: $m_j$, $v_j$; $\hat m_j$, $\hat v_j$, $\theta_j$. "Nhu cầu:" rút "chính" để không có dòng mồ côi; "Ý nghĩa:" dùng `${…}$` để công thức không bị ngắt giữa dòng, và viết "hiệu chỉnh" thay "chia cho $1-\beta^{\,j}$" (ký hiệu $\beta$ không chỉ số chưa khai báo trên trang). Ghi chú diễn giả: vai của $m_j$, $v_j$; bước đầu với $\beta_1=0{,}9$; $\pm\eta$ theo dấu; hiệu chỉnh mất tác dụng khi $j$ lớn; công thức không tạo bảo đảm hội tụ cho DQN; nguồn sửa mẫu số $1-\beta^{\,j}$, Kingma và Ba (2015).
-- **Liên kết:** trước là `L08-24` (RMSprop); sau là `X04` (bài tập bước đầu của Adam, từ 2026-11-13; trước đó `L08-26`). Mục tiêu hỗ trợ: mục tiêu 4.
-- **Mật độ:** trước sửa 7 âm tiết, 2 công thức hiển thị dài, tràn phải 1285 px, ghi chú diễn giả 21 âm tiết. Sau sửa 38 âm tiết, 3 dòng (15, 8, 15), 2 công thức hiển thị, ghi chú diễn giả 85 âm tiết. Đáy nội dung 627 px, mép phải 1256 px.
-- **Ghi chú bài giảng:** phần Adam của topic-14 viết lại thành tiểu mục "Adam": đoạn nhu cầu (hướng bước theo gradient tức thời của RMSprop); Định nghĩa 08.18 (đủ miền, `aligned`); đoạn đọc ($m_j=(1-\beta_1)\sum\beta_1^{\,j-k}g_k$, tổng trọng số $1-\beta_1^{\,j}$, lệch về $0$, hiệu chỉnh; hai vector trạng thái phụ); vai của $\beta_1$ (với $\beta_1=0$ thành RMSprop có hiệu chỉnh) và của hiệu chỉnh lệch; Ví dụ 08.21 ($\beta_1=0{,}9$, $\beta_2=0{,}999$, $g_1=(2;\,0{,}02)$, $\eta=0{,}005$: có hiệu chỉnh bước $(-0{,}005;\,-0{,}005)$, $\theta_1=(0{,}015;\,0{,}015)$; không hiệu chỉnh $\approx3{,}16$ lần); "Trong thực hành." (DQN gốc dùng RMSprop; không bảo đảm hội tụ; nguyên tắc R1-2). Bỏ câu "thường giúp tăng tốc huấn luyện trong deep RL" (không có nguồn). Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.19; Ví dụ 08.22.
-
-#### `X04` Bài tập: bước đầu của Adam (thêm 2026-11-13)
-
-- **Trang muốn nói gì:** với $g_1=(2;\,0{,}02)$, $\eta=0{,}005$, $\beta_1=0{,}9$, $\beta_2=0{,}999$, $m_0=v_0=0$, bỏ qua $\epsilon_{\mathrm{opt}}$: $m_1=(0{,}2;\,0{,}002)$, $v_1=(0{,}004;\,4\cdot10^{-7})$; có hiệu chỉnh lệch, bước $(-0{,}005;\,-0{,}005)$; không hiệu chỉnh, $m_1\oslash\sqrt{v_1}\approx(3{,}16;\,3{,}16)$, bước $\approx(-0{,}0158;\,-0{,}0158)$, gấp $(1-\beta_1)/\sqrt{1-\beta_2}\approx3{,}16$ lần.
-- **Phục vụ mạch nào và thế nào:** mạch 5, bước kiểm tra của cụm "Bộ tối ưu"; bài trên lớp có "Lời giải:" trên mặt trang mà cụm còn thiếu (phát hiện nhẹ "Mạch 5" của bảng 2026-11-13). Đề và kết quả trùng Ví dụ 08.22 của ghi chú; dùng lại $g_1$ của `L08-23`, `L08-24`.
-- **Quyết định:** thêm, đặt sau `L08-25` và trước `L08-26` để trang so sánh giữ vai trò trang cuối mạch với dòng kết giao cho mạch 6. Mã `X04` theo dãy trang bài tập `X01`–`X03`. Mạch 5 không có liên kết sâu từ `exercises.md` ngoài `#/5/1`, nên thêm trang không đổi liên kết nào; `L08-26` chuyển từ `#/5/6` sang `#/5/7`.
-- **Liên kết:** trước là `L08-25` (Adam, định nghĩa và hai bước ngược chiều); sau là `L08-26` (so sánh ba bộ tối ưu). Mục tiêu hỗ trợ: mục tiêu 4.
-- **Mật độ:** 37 âm tiết; dữ kiện một dòng, hộp câu hỏi một dòng ("bỏ qua $\epsilon_{\mathrm{opt}}$" chuyển vào câu hỏi sau kiểm lại), bốn dòng lời giải (fragment): 6 dòng hiển thị, trong trần; 0 công thức hiển thị; ghi chú diễn giả 157 âm tiết (trang lời giải, có "Gợi ý:" và câu nêu năng lực bài kiểm tra). Cờ OVERFLOW của `deck_check` ở đuôi `\sqrt` là dương tính giả; ảnh 1600×900 và 390×844 không tràn.
-- **Phép tính lại:** $m_1=0{,}1\cdot(2;\,0{,}02)$; $v_1=0{,}001\cdot(4;\,0{,}0004)$; $0{,}2/\sqrt{0{,}004}=0{,}2/0{,}063246=3{,}1623$; $0{,}002/\sqrt{4\cdot10^{-7}}=0{,}002/0{,}00063246=3{,}1623$; $0{,}005\cdot3{,}1623=0{,}0158$; $0{,}1/\sqrt{0{,}001}=\sqrt{10}=3{,}1623$.
-
-#### `L08-26` So sánh ba bộ tối ưu (bước S38), trang cuối mạch 5
-
-- **Trang muốn nói gì:** SGD, RMSprop, Adam khác nhau ở trạng thái phụ (không; $v_j$; $m_j,v_j$), siêu tham số cần chỉnh và lượng trừ khỏi $\theta_{j-1}$; chọn bằng thí nghiệm có kiểm soát qua nhiều lần chạy độc lập; lựa chọn bộ tối ưu không đổi công thức mục tiêu, cách thu thập dữ liệu hay lớp hàm, nên không loại được nguồn bất ổn.
-- **Phục vụ mạch nào và thế nào:** mạch 5, bước kiểm tra và tổng hợp của cụm "bộ tối ưu"; câu kết theo R1-2 giao cho phần 6 các nguồn bất ổn nằm ở mục tiêu, dữ liệu, lớp hàm. Dòng "Ký hiệu:" giữ trang tự đọc được khi bỏ qua `L08-23`–`L08-25`.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Chọn optimizer theo thí nghiệm" pha tiếng Anh; bảng thiếu cột quy tắc; $m_j,v_j$ không khai báo; hộp chữ dài; ghi chú có "Trang kế quay lại…", "Nhấn mạnh:" và câu "không sửa xấp xỉ hàm, bootstrap hay dữ liệu lệch chính sách" trái R1-2; "Adam phổ biến trong nhiều cài đặt hiện nay" không nguồn (`review-structure.md` §3 `L08-26`, bảng no-ai-slop; `review-student.md`; quyết định R1 mục 2).
-- **Quyết định:** sửa theo chỉ dẫn của điều phối viên. Cột cuối đặt tên "lượng trừ khỏi $\theta_{j-1}$" thay "bước theo tọa độ" vì các ô ghi độ lớn không có dấu trừ. Câu "Adam phổ biến…" bỏ vì không có nguồn cụ thể. Ghi chú diễn giả: khác biệt ở trạng thái phụ và cách chia bước; $\eta$ không so sánh được giữa SGD và phương pháp thích nghi; nội dung thí nghiệm có kiểm soát; không có lựa chọn thắng tuyệt đối; DQN gốc dùng một biến thể của RMSprop.
-- **Liên kết:** trước là `X04` (từ 2026-11-13; trước đó `L08-25`); sau là `L08-M6T` (bất ổn và phạm vi bảo đảm của DQN). Mục tiêu hỗ trợ: mục tiêu 4 (nêu điều bộ tối ưu không sửa được).
-- **Mật độ:** trước sửa 26 âm tiết cộng hộp chữ một câu dài, ghi chú diễn giả 68 âm tiết. Sau sửa 68 âm tiết, dòng "Ký hiệu:" một dòng, bảng ba hàng bốn cột, hai dòng kết (13, 25), 0 công thức hiển thị, ghi chú diễn giả 128 âm tiết; ngoại lệ dòng kết ghi ở "Ngoại lệ mật độ". Đáy nội dung 643 px.
-- **Ghi chú bài giảng:** phần so sánh của topic-14 viết lại thành tiểu mục "So sánh ba bộ tối ưu": đoạn dẫn và ký hiệu; bảng bốn cột có dẫn Định nghĩa 08.16–08.18; đoạn đọc bảng (thang bước, $\eta$ không so sánh được, bộ nhớ của trạng thái phụ); đoạn thí nghiệm có kiểm soát (DQN gốc dùng biến thể RMSprop); "Giới hạn." theo R1-2 (bỏ câu "Replay memory và mạng mục tiêu vẫn là thiết yếu" không có căn cứ); "Kiểm tra nhanh."; đoạn kết phần 5 bằng văn xuôi (kết quả có số, điều còn thiếu: bộ ba bất ổn; phần 6 làm gì). Bỏ đường kẻ ngang trước mục tạm topic-12.
-
-#### `L08-M6T` Trang tiêu đề mạch 6 (bước S39), điểm vào mạch 6
-
-- **Trang muốn nói gì:** mạch 6 "Bất ổn và phạm vi bảo đảm của DQN" xác định DQN bảo đảm được gì bằng cách tách tác dụng của bộ nhớ phát lại và mạng mục tiêu khỏi bộ ba bất ổn còn lại trong thuật toán.
-- **Phục vụ mạch nào và thế nào:** điểm vào mạch 6; số "6." khớp mục 6 của `L08-02b` và `#/6` (đã thử: `#/6` mở `L08-M6T`, hash `#/mach-6`; bấm mục 6 của `L08-02b` mở `L08-M6T`, hash `#/mach-6`). Dòng dẫn nêu nhu cầu chung của mạch; năm từ khóa là năm khái niệm theo thứ tự trang: tương quan ngắn hạn và mục tiêu di động (`L08-27`), mốc đồng bộ (`L08-29`), bộ ba bất ổn (`L08-30`, `L08-30b`), thí nghiệm loại bỏ (`X03`, `X03b`).
-- **Vấn đề còn lại trước sửa:** mạch 6 chưa có trang tiêu đề; section ngoài thứ 6 mở thẳng bằng `L08-27` (`review-structure.md` §1 mạch 6; bàn giao §10).
-- **Quyết định:** thêm, theo `review-structure.md` §1 mạch 6, với ba điều chỉnh. Dòng dẫn gọi tên hai cơ chế (bộ nhớ phát lại, mạng mục tiêu) thay "hai cơ chế" để tự đọc được; giữ 25 âm tiết bằng cách viết "xác định bảo đảm" thay "đánh giá bảo đảm". Từ khóa "Tương quan" thành "Tương quan ngắn hạn" như `L08-M3T`. Ghi chú diễn giả theo nguyên tắc R1-2 ("lựa chọn bộ tối ưu không đổi công thức mục tiêu, cách thu thập dữ liệu hay lớp hàm") và "độ thay đổi" thay "độ nhảy"; không lấy "Mạch này/Phần N" làm chủ ngữ. Tên mạch giữ "của&nbsp;DQN" liền nhau để h2 xuống dòng thành "Bất ổn và phạm vi bảo đảm / của DQN" thay vì để "DQN" một mình ở dòng hai. `data-note-topic-id` là `lec-08-topic-12`, chủ đề của trang nội dung đầu mạch `L08-27`.
-- **Liên kết:** kế thừa thuật toán DQN đầy đủ (phần 4, có bộ nhớ phát lại và mạng mục tiêu) và giới hạn của bộ tối ưu (phần 5). Giao cho phần 7 kết luận có điều kiện: hai cơ chế giảm hai nguồn bất ổn, không tạo bảo đảm hội tụ. Trước là `L08-26`; sau là `L08-27`.
-- **Mật độ:** dòng dẫn 25 âm tiết (trần 25), từ khóa 18 âm tiết, 5 cụm; ghi chú diễn giả 99 âm tiết (khoảng 40–100; bản đầu 117 âm tiết đã rút). Đáy nội dung 557 px (1600×900), 525 px (390×844).
-- **Ghi chú bài giảng:** mục tạm "## Mạng mục tiêu và bất ổn" đổi thành `## 6. Bất ổn và phạm vi bảo đảm của DQN`, đứng ngay sau phần 5. Chỉ di chuyển, chưa sửa nội dung: tiểu mục "### Mạng mục tiêu và các nguồn bất ổn" tách thành hai tiểu mục theo thứ tự trang, "### Hai nguồn bất ổn và hai cơ chế giảm" (`L08-27`, đoạn "Ba nguồn bất ổn cần theo dõi" dời lên đầu) và "### Mục tiêu của một mẫu chuyển qua mốc đồng bộ" (`L08-29`, các đoạn Vấn đề … Kiểm tra nhanh). Tiểu mục cho `L08-30`, `L08-30b` thêm ở bước trang tương ứng; Bài tập 3 (`X03`) giữ trong mục bài tập cuối chương như quyết định ở S22. `outline.md`: topic-12 thêm `L08-M6T`.
-
-#### `L08-27` Hai nguồn bất ổn và hai cơ chế giảm (bước S40)
-
-- **Trang muốn nói gì:** Q-learning bảng hội tụ dưới giả thiết chuẩn, còn với mạng nơ-ron huấn luyện có thể phân kỳ (nguồn tr. 29). Nguồn gốc nêu hai nguyên nhân; mỗi nguyên nhân có một cơ chế giảm và một phần còn lại: tương quan giữa các mẫu liền nhau, giảm bằng bộ nhớ phát lại, còn lại mẫu không độc lập và phân phối đổi theo hành vi; mục tiêu phụ thuộc tham số đang học, giảm bằng mạng mục tiêu, còn lại mục tiêu đổi tại mốc đồng bộ.
-- **Phục vụ mạch nào và thế nào:** trang nội dung đầu mạch 6, bước vấn đề và tổng hợp của cụm "bất ổn": đặt hai cơ chế của mạch 2 và mạch 3 cạnh hai nguồn; cột "Điều còn lại" của hàng hai là nhu cầu của `L08-29` (độ thay đổi của mục tiêu tại mốc đồng bộ). Bộ ba bất ổn không xuất hiện trên mặt trang; ghi chú diễn giả chỉ nêu rằng hai cơ chế giữ nguyên ba thành phần xấp xỉ hàm, bootstrap, dữ liệu khác chính sách, và `L08-30` xét chúng.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Hai biểu hiện của bộ ba nguy hiểm" xếp tương quan mẫu vào bộ ba bất ổn (nghiêm trọng, `review-math.md` dòng 13: tương quan là vấn đề dữ liệu không i.i.d. của SGD, bộ ba nói về phân kỳ của cập nhật TD); "bộ ba nguy hiểm" lệch thuật ngữ Bài 07 và dùng trước `L08-30` (`review-structure.md` §3 `L08-27`, bảng trung bình; `review-student.md` dòng 90, 105); 70 âm tiết không có ngoại lệ; ghi chú mở bằng "Trang này nối…" và câu tương phản nhị phân "Mạng mục tiêu không tạo ra mục tiêu di động; nó giữ…" (`review-student.md` dòng 120, 140); "Chuyển tiếp", "replay", "Batch" chưa Việt hóa.
-- **Quyết định:** sửa theo chỉ dẫn của điều phối viên ở S40. Thay hai thẻ và hộp chữ bằng một dòng "Nhu cầu:" và một bảng. Bảng thêm cột "Ví dụ" (ngoài ba cột của kế hoạch) để nhắc lại hai số bằng nội dung tự đủ nghĩa ngay trên trang: bốn mẫu tương quan $0{,}9^k$ chỉ bằng $\approx1{,}1$ mẫu độc lập; với $Q_\theta=\theta$, một bước đưa mục tiêu từ $1$ lên $1{,}45$. "Nhu cầu:" viết "với mạng nơ&#8209;ron có thể phân kỳ" theo nguyên văn tr. 29 (bản đầu "dao động hoặc phân kỳ" xuống hai dòng; "dao động hoặc phân kỳ" có ở tr. 31 và được dùng trong ghi chú bài giảng). Ô "Mạng mục&nbsp;tiêu" giữ "mục tiêu" liền nhau khi ngắt dòng. Ghi chú diễn giả: đủ giả thiết hội tụ của Q-learning bảng; hai nguồn nằm ở dữ liệu và ở mục tiêu; tương quan là vấn đề của SGD trên dữ liệu không độc lập, có cả khi mục tiêu cố định; dữ kiện đầy đủ của hai ví dụ; mạng mục tiêu giữ tham số tạo mục tiêu cố định giữa hai lần đồng bộ (viết thẳng, không tương phản nhị phân); hai cơ chế không bỏ thành phần nào trong ba thành phần.
-- **Liên kết:** trước là `L08-M6T`; sau là `L08-29` (mục tiêu của một mẫu chuyển qua mốc đồng bộ). Kế thừa: bộ nhớ phát lại và tương quan (mạch 3, `L08-28`, `L08-13`), mạng mục tiêu và mục tiêu di động (mạch 2, `L08-07b`, `L08-07c`). Mục tiêu hỗ trợ: mục tiêu 5 (phạm vi bảo đảm).
-- **Mật độ:** trước sửa 70 âm tiết, hai thẻ và một hộp chữ hai câu, ghi chú diễn giả khoảng 47 âm tiết. Sau sửa khoảng 73 âm tiết (ngoại lệ trang bảng so sánh, ghi ở "Ngoại lệ mật độ"), một dòng chữ 18 âm tiết cộng bảng 4 cột × 2 hàng, 0 công thức hiển thị, ghi chú diễn giả 148 âm tiết. Đáy nội dung 593 px, mép phải 1256 px.
-- **Ghi chú bài giảng:** tiểu mục "Hai nguồn bất ổn và hai cơ chế giảm" viết lại: đoạn nhu cầu (giả thiết hội tụ của Q-learning bảng, tr. 29, Mnih và cộng sự 2015; hai nguyên nhân); Nhận xét 08.19 với bảng bốn cột, mỗi ô ví dụ nhắc lại đủ dữ kiện; đoạn đọc (hai nguồn ở dữ liệu và ở nhãn; tr. 31 "dao động hoặc phân kỳ"); đoạn tách tương quan khỏi bộ ba bất ổn với phản ví dụ Mệnh đề 07.37 (một mẫu chuyển lặp lại, không có tương quan giữa các mẫu, tham số vẫn tăng không chặn) và chiều ngược lại (hồi quy có giám sát); vai của từng cơ chế (bỏ bộ nhớ phát lại, đặt $C=1$); nhầm lẫn "mạng mục tiêu tạo ra mục tiêu di động"; "Trong thực hành." (siêu tham số $N,b,N_{\mathrm{start}},C$; Mnih và cộng sự 2015, Extended Data Table 3, bốn tổ hợp trên năm trò chơi; bằng chứng thực nghiệm, không phải bảo đảm hội tụ); "Kiểm tra nhanh."; đoạn kết dẫn sang mốc đồng bộ. Bỏ "bộ ba nguy hiểm", "chuyển tiếp", "lệch chính sách". Bản đồ chủ đề: dòng topic-12 đổi thành "Bất ổn và phạm vi bảo đảm của DQN", tr. 12–13, 29–34, vào topic-10, topic-14, ra kết luận có điều kiện cho phần 7. Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.20; Ví dụ 08.22.
-- **Sửa 2026-11-13 (bảng phát hiện 2026-11-13):** dòng "Nhu cầu:" đổi thành nhu cầu thật "biết bộ nhớ phát lại và mạng mục tiêu giảm nguồn bất ổn nào, còn lại gì" (trước: "với mạng nơ-ron, Q-learning có thể phân kỳ", một khẳng định); cột "Ví dụ" dùng $0{,}9^\ell$ theo Nhận xét 08.19. 76 âm tiết (trần 80 của trang bảng so sánh), ghi chú diễn giả 139.
-
-#### `L08-29` Ví dụ: mục tiêu của mẫu chuyển qua mốc đồng bộ (bước S41)
-
-- **Trang muốn nói gì:** giữa hai lần đồng bộ, mục tiêu của một mẫu chuyển đã lưu đứng yên; tại mốc $\theta^-\leftarrow\theta$, nó đổi một lượng $\Delta y_i=\gamma(1-Z_i)[\max_{a'}Q_\theta(O'_i,a')-\max_{a'}Q_{\theta^-}(O'_i,a')]$. Với mẫu 1 ($R_1=1$, $Z_1=0$, $\gamma=0{,}9$; cực đại $4$ trước mốc, $5$ tại mốc): $y_1$ từ $4{,}6$ thành $5{,}5$, $\Delta y_1=0{,}9$, dù sáu thành phần đã lưu không đổi.
-- **Phục vụ mạch nào và thế nào:** mạch 6, lượng hóa ô "Điều còn lại" của hàng hai trong bảng `L08-27` (mục tiêu đổi tại mốc đồng bộ). Bước ví dụ có số của cụm "bất ổn"; dùng lại mẫu 1 của ví dụ xuyên suốt, dữ kiện đặt ngay trên trang và trong hình.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Mạng mục tiêu làm chậm mục tiêu di động" lặp ý `L08-07c`; chỉ có công thức, không có số (`review-structure.md` §1 mạch 6: "sửa thành ví dụ số"; bàn giao §10); ghi chú dẫn chiếu "Phản ví dụ một mạng đã xuất hiện trước…", dùng "độ nhảy"; "chuyển tiếp", ký hiệu $y^{\mathrm{new}}$, $y^{\mathrm{old}}$ tiếng Anh.
-- **Quyết định:** sửa theo chỉ dẫn của điều phối viên ở S41. Hình mới `target-sync-step.svg` (bậc thang theo $k_{\mathrm{opt}}$, mốc $C$, ngoặc $\Delta y_1=0{,}9$, nhãn max $4$ và $5$; script `gen/sync.py`). Công thức tổng quát viết bằng $\Delta y_i$ thay $y^{\text{mới}}-y^{\text{cũ}}$: KaTeX báo lỗi ký tự "ớ" trong `\text{}`; nghĩa của $\theta^-$ (trước mốc) và $\theta$ (tại mốc) nêu ở dòng dữ kiện, hình và ghi chú diễn giả. Bản đầu có dòng "Tổng quát, ngay sau…" riêng và đáy 806 px; bỏ dòng đó, rút dòng dữ kiện, hạ chiều cao hình (viewBox $1100\times222$) để đáy còn 691 px. Ghi chú diễn giả: mục tiêu đứng yên giữa hai mốc; vai của $Q_\theta$, $Q_{\theta^-}$ trong công thức; mẫu kết thúc giữ mục tiêu; $C$ là đánh đổi thực nghiệm; mạng mục tiêu không làm mục tiêu cố định vĩnh viễn, không bảo đảm hội tụ. Bỏ câu dẫn chiếu và "độ nhảy".
-- **Liên kết:** trước là `L08-27` (hai nguồn, hai cơ chế); sau là `L08-30` (bộ ba bất ổn trong DQN). Mục tiêu hỗ trợ: mục tiêu 5 (tính độ thay đổi mục tiêu hồi quy của một mẫu khi đồng bộ).
-- **Mật độ:** trước sửa khoảng 25 âm tiết, 1 công thức hiển thị, ghi chú diễn giả khoảng 50 âm tiết. Sau sửa 25 âm tiết, 3 dòng chữ (7, 5, 13), 1 hình, 1 công thức hiển thị, ghi chú diễn giả 119 âm tiết. Đáy nội dung 691 px, mép phải 1256 px.
-- **Ghi chú bài giảng:** tiểu mục "Mục tiêu của một mẫu chuyển qua mốc đồng bộ" viết lại: đoạn nhu cầu (phần còn lại của Nhận xét 08.19; nhắc lại Định nghĩa 08.3, 08.4); Nhận xét 08.20 (độ thay đổi của mục tiêu tại mốc, đủ giả thiết); đoạn suy ra và đọc ba điểm ($Z_i=1$ cho $\Delta y_i=0$; $U_i$ không xuất hiện; độ lớn theo quãng đường của $\theta$ trong $C$ bước); Ví dụ 08.23 (mẫu 1: $4{,}6\to5{,}5$; mẫu 2 kết thúc giữ $-2$); hình và đoạn đọc hình; nhầm lẫn "mục tiêu là nhãn cố định" và đánh đổi $C$ (Mnih và cộng sự 2015: $C=10\,000$); "Trong thực hành." (mục tiêu tính lại khi rút mẫu, bước 7 của Thuật toán 08.13); "Kiểm tra nhanh." (mẫu cắt ngắn); đoạn kết dẫn sang bộ ba bất ổn. Bỏ "online", "replay", "nhảy", "chuyển tiếp". Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.21; Ví dụ 08.24.
-
-#### `L08-30` Bộ ba bất ổn trong DQN (bước S42)
-
-- **Trang muốn nói gì:** bộ ba bất ổn của Bài 07 (xấp xỉ hàm, bootstrap, học khác chính sách cùng có mặt) có đủ trong DQN: mạng $Q_\theta$ dùng chung $\theta$; mục tiêu $y_i$ chứa $Q_{\theta^-}$; hành vi $\epsilon_{\mathrm{exp}}$-tham lam và mẫu cũ trong $\mathcal D$. Bảo đảm cần bỏ một yếu tố hoặc giả thiết mạnh; $q_*$ thuộc lớp hàm và dữ liệu bao phủ chưa đủ (ví dụ của Baird; sửa ở R6, mục 1); đủ ba yếu tố thì không có bảo đảm hội tụ tổng quát, và hai cơ chế không loại yếu tố nào.
-- **Phục vụ mạch nào và thế nào:** mạch 6, bước kết quả và giới hạn của cụm "bất ổn": nối hai nguồn bất ổn (`L08-27`, `L08-29`) với khung lý thuyết của Bài 07; cho phần 7 kết luận có điều kiện. Ý "xấp xỉ hàm cần giả thiết cấu trúc" lấy từ `L08-06` cũ (`review-structure.md` §3 `L08-06`).
-- **Vấn đề còn lại trước sửa:** tiêu đề "Bộ ba nguy hiểm vẫn còn trong DQN" lệch thuật ngữ Bài 07; định nghĩa lại khái niệm Bài 07 không có "Nhắc lại:"; "$\epsilon$-greedy" thiếu chỉ số; hộp chữ hai câu dài; SVG ghi "lệch chính sách", nhãn đè nét vòng (`review-structure.md` §3 `L08-30`; `review-student.md` dòng 92, 110, 130, 160; `review-math.md` dòng 36); ghi chú có "Trang kế…", "ở các trang trước".
-- **Quyết định:** sửa theo chỉ dẫn S42. `deadly-triad.svg` vẽ lại bằng `gen/triad.py` (viewBox $1100\times258$): ba hộp "Xấp xỉ hàm / mạng $Q_\theta$ dùng chung $\theta$", "Bootstrap / mục tiêu $y_i$ chứa $Q_{\theta^-}$", "Học khác chính sách / $\epsilon_{\mathrm{exp}}$-tham lam; mẫu cũ trong $\mathcal D$" hội về hộp "DQN có đủ ba yếu tố"; ánh xạ đặt trên hình thay bảng để trang còn chỗ cho hai dòng kết. Màu ba hộp kèm tên yếu tố, không là tín hiệu duy nhất. Dòng "Nhắc lại:" bỏ "(Bài 07)" để không có dòng mồ côi; nguồn Bài 07 nêu trong ghi chú diễn giả. Dòng giả thiết cấu trúc ban đầu viết "Bảo đảm cần giả thiết cấu trúc, như $q_*$ thuộc lớp hàm, dữ liệu đủ bao phủ"; R6 (mục 1, nghiêm trọng) sửa thành "Bảo đảm cần bỏ một yếu tố hoặc giả thiết mạnh; $q_*$ thuộc lớp hàm, dữ liệu bao phủ chưa đủ", vì ví dụ của Baird có hai điều kiện đó mà vẫn phân kỳ. "Kết luận:" theo nguyên văn của điều phối viên.
-- **Liên kết:** trước là `L08-29` (mục tiêu qua mốc đồng bộ); sau là `L08-30b` (ví dụ hai trạng thái với mạng mục tiêu; tạm thời `X03`). Mục tiêu hỗ trợ: mục tiêu 5 (nêu giả thiết còn thiếu để có bảo đảm hội tụ khi DQN có đủ bộ ba bất ổn).
-- **Mật độ:** trước sửa 30 âm tiết (`review-student.md`), 1 hình, hộp chữ hai câu, ghi chú diễn giả 47 âm tiết. Sau sửa 59 âm tiết, 3 dòng chữ (18, 16, 25; "Kết luận:" hai dòng hiển thị), 1 hình, 0 công thức hiển thị, ghi chú diễn giả 150 âm tiết. Bản đầu 68 âm tiết và đáy 759 px; rút dòng "Nhắc lại:" và dòng giả thiết, hạ chiều cao hình từ 300 xuống 258 đơn vị. Đáy nội dung 662 px, mép phải 1256 px.
-- **Ghi chú bài giảng:** tiểu mục mới "Bộ ba bất ổn trong DQN" sau tiểu mục mốc đồng bộ: đoạn nhu cầu; Định nghĩa 07.38 nhắc lại nguyên văn với số hiệu Bài 07; phản ví dụ Mệnh đề 07.37 phát biểu lại đủ dữ kiện; bảng `yếu tố | dạng trong DQN | cơ chế của DQN có bỏ yếu tố này không`; Nhận xét 08.21 (Phạm vi bảo đảm của DQN) bốn phần Giả thiết, Kết luận, Điều kiện áp dụng, Phạm vi; đoạn vai của bốn phần và ba trường hợp bỏ một yếu tố (Q-learning bảng, Định lý 07.29, Monte Carlo); tr. 13 của nguồn (khoảng cách lý thuyết–thực hành); hai nhầm lẫn; "Trong thực hành." (dấu hiệu phân kỳ theo Nhận xét 07.39); "Kiểm tra nhanh."; đoạn kết dẫn sang ví dụ hai trạng thái với mạng mục tiêu. "bộ ba nguy hiểm" thay bằng "bộ ba bất ổn" ở ba chỗ còn lại (topic-15, Bài tập 3, Kết luận). Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.22; Ví dụ 08.24.
-
-#### `L08-30b` Ví dụ: hai trạng thái với mạng mục tiêu (bước S43, trang mới)
-
-- **Trang muốn nói gì:** trong phản ví dụ hai trạng thái (TD(0) dự đoán, $x(s_1)=1$, $x(s_2)=2$, $R=0$, $\gamma=0{,}9$, $\alpha=0{,}1$, chỉ cập nhật $s_1\to s_2$), không có mạng mục tiêu thì $w_{n+1}=1{,}08\,w_n$; giữ $w^-$ cố định $C$ bước thì $w_C=(1{,}8-0{,}8\cdot0{,}9^C)\,w^-$; với $C=10$ hệ số mỗi chu kỳ $1{,}521$ so với $1{,}08^{10}\approx2{,}159$. Mạng mục tiêu làm chậm nhưng không ngăn phân kỳ, vì hệ số $\ge1{,}08>1$ với mọi $C\ge1$.
-- **Phục vụ mạch nào và thế nào:** mạch 6, bước ứng dụng có số của cụm "bất ổn": kiểm Nhận xét 08.21 (mạng mục tiêu không bỏ yếu tố nào) trên phản ví dụ của Bài 07; dữ kiện đặt lại trên trang bằng hình nhỏ và dòng dữ kiện, không viết "như Bài 07".
-- **Vấn đề còn lại trước sửa:** chưa có trang; deck chỉ khẳng định mạng mục tiêu không bảo đảm hội tụ mà không có ví dụ (`review-math.md` dòng 54: phép tính $w_C$; kế hoạch mục B mạch 6; bàn giao §10).
-- **Quyết định:** thêm, theo chỉ dẫn S43. Tiêu đề rút thành "Ví dụ: hai trạng thái với mạng mục tiêu" (tên chỉ dẫn "… dùng chung tham số với mạng mục tiêu" xuống hai dòng, đẩy đáy tới 786 px); ý "dùng chung tham số" nằm trên hình ($\hat v(s_1)=w$, $\hat v(s_2)=2w$). Hình mới `two-state-shared.svg` (`gen/twostate.py`, viewBox $1100\times116$). Bảng các giá trị $C$ chỉ đặt trong ghi chú bài giảng; trang giữ một dòng $C=10$ để không vượt khung. "Diễn giải:" viết "hệ số ${\ge1{,}08>1}$" và ${C\ge1}$ trong ngoặc nhọn để công thức không bị ngắt dòng. Ghi chú diễn giả nói rõ loại thuật toán (TD(0) dự đoán, không phải Q-learning), phép suy ra $w_C$, hệ số tương đương mỗi bước $1{,}043$.
-- **Liên kết:** trước là `L08-30` (bộ ba bất ổn trong DQN); sau là `X03` (bài tập thí nghiệm loại bỏ). Mục tiêu hỗ trợ: mục tiêu 5.
-- **Mật độ:** 37 âm tiết, 5 dòng chữ (7, 5, 4, 8, 13), 1 hình, 0 công thức hiển thị, ghi chú diễn giả 92 âm tiết. Đáy nội dung 641 px, mép phải 1256 px.
-- **Ghi chú bài giảng:** tiểu mục mới "Ví dụ: hai trạng thái với mạng mục tiêu" sau "Bộ ba bất ổn trong DQN": đoạn dẫn (kiểm Nhận xét 08.21; loại thuật toán); Ví dụ 08.24 (dữ kiện phát biểu lại; hai cách tính; phép suy ra $w_C$ bằng `aligned`; bảng $C=1,5,10,100$ với hệ số mỗi chu kỳ, $1{,}08^C$ và hệ số tương đương mỗi bước; diễn giải); hình và đoạn đọc hình; cơ chế phân kỳ và trường hợp bỏ yếu tố khác chính sách (Định lý 07.29); nhầm lẫn so hệ số mỗi chu kỳ với mỗi bước; "Trong thực hành."; "Kiểm tra nhanh." ($C=2$: $1{,}152$); đoạn kết phần 6 (ba kết quả, dẫn sang Bài tập 08.3 và phần 7). Câu báo trước ở mục "Mạng mục tiêu" thêm "(Ví dụ 08.24)". Số tiếp theo: Định nghĩa/Nhận xét/Thuật toán 08.22; Ví dụ 08.25.
-
-#### `X03`, `X03b` Bài tập: thí nghiệm loại bỏ (bước S44; `X03b` mới)
-
-- **Trang muốn nói gì:** `X03` giao bài: dự đoán tác động của nhánh bỏ bộ nhớ phát lại (tương quan mini-batch, độ đa dạng mẫu, lợi tức) và nhánh bỏ mạng mục tiêu, $C=1$ (tốc độ đổi mục tiêu, sai số TD, dao động tham số); thiết kế thí nghiệm loại bỏ công bằng và cách tổng hợp nhiều lần chạy độc lập. `X03b` cho lời giải từng dòng: đổi một thành phần; giữ kiến trúc, ngân sách, bộ tối ưu, lịch thăm dò; cùng tập hạt giống, so sánh ghép cặp; đo lợi tức đánh giá, sai số TD, chuẩn gradient; báo trung bình hoặc trung vị và độ phân tán; dự đoán là giả thuyết, số đo quyết định.
-- **Phục vụ mạch nào và thế nào:** bài tập cuối mạch 6, bước kiểm tra của cụm "bất ổn": dùng hai nguồn bất ổn và hai cơ chế (`L08-27`, `L08-29`) và kết luận "không bảo đảm hội tụ" (`L08-30`, `L08-30b`) để đặt câu hỏi cần thí nghiệm trả lời. Chuyển từ topic-15 sang topic-12 vì nội dung thuộc mạch 6 và bài tập trong note dẫn Nhận xét 08.19–08.21.
-- **Vấn đề còn lại trước sửa:** 91–93 âm tiết trên một trang (nghiêm trọng, `review-student.md` bảng 1; `review-structure.md` §1 mạch 6); đề và lời giải chung một trang; "replay", "batch", "return", "TD error", "optimizer", "khám phá" chưa Việt hóa; ghi chú dẫn chiếu "đã học".
-- **Quyết định:** sửa `X03`, tách lời giải sang `X03b` cùng tiêu đề, theo chỉ dẫn S44. Bỏ dòng ngữ cảnh "So DQN đầy đủ với hai nhánh…" (tên thẻ đã nói nhánh); "Câu hỏi:" rút "của mỗi nhánh", "và cách" để giữ trần. `X03b` dùng sáu dòng văn bản không đánh số, nhãn "Lời giải:" ở dòng đầu, để giữ ≤ 6 dòng (bản `ol` năm mục cộng hai dòng là 7 dòng). Chi tiết "ngân sách bước môi trường", "chính sách tham lam trên lượt riêng" đặt trong ghi chú diễn giả của `X03b`.
-- **Liên kết:** trước là `L08-30b`; sau là `L08-M7T` (tạm thời `L08-34`). Mục tiêu hỗ trợ: mục tiêu 5 và mục tiêu 6 (đánh giá có kiểm soát).
-- **Mật độ:** trước sửa khoảng 91 âm tiết trên một trang. Sau sửa: `X03` 59 âm tiết (script 29, cộng 1 cho "mini&#8209;batch", cộng 29 trong `.check`), hai thẻ (5 + 10 và 4 + 11 âm tiết), đáy 576 px, ghi chú diễn giả 107 âm tiết; `X03b` 60 âm tiết, 6 dòng (12, 11, 9, 10, 9, 9), đáy 582 px, ghi chú diễn giả 195 âm tiết (trang lời giải, ≤ 250).
-- **Ghi chú bài giảng:** "Bài tập 3 —" thành "Bài tập 08.3 (Thiết kế thí nghiệm loại bỏ)": đề nêu hai nhánh và bốn câu (a)–(d); gợi ý dẫn Nhận xét 08.19, 08.20; lời giải "**Câu (a).**"…"**Câu (d).**" (Ví dụ 08.9: khoảng $1{,}1$ mẫu độc lập; Nhận xét 08.20; danh sách giữ cố định; đo lợi tức đánh giá trên lượt riêng; ghép cặp theo hạt giống; độ phân tán và số lần chạy phân kỳ), đoạn nối Nhận xét 08.21 và Mnih và cộng sự (2015, Extended Data Table 3), "**Kiểm tra lại.**" (ba lỗi). Bỏ "replay", "TD error", "return", "khám phá", "online". `outline.md`: `X03`, `X03b` sang topic-12. Số tiếp theo: Bài tập 08.4.
-- **Sửa 2026-11-13 (bảng phát hiện 2026-11-13):** `X03`: hai thẻ thành hai dòng "Bỏ bộ nhớ phát lại: …", "Bỏ mạng mục tiêu ($C=1$): …", trang còn một khung (hộp câu hỏi); 59 âm tiết. `X03b`: bỏ dòng kết "Dự đoán cần đo; không suy ra hội tụ." (câu tự nói trạng thái); dòng "Báo trung bình hoặc trung vị, độ phân tán." theo Bài tập 08.3 (d); sau kiểm lại thêm dòng kết "**Kết luận:** so hiệu theo từng hạt giống."; 60 âm tiết, 6 dòng. Ghi chú diễn giả dẫn "trùng Bài tập 08.3 của ghi chú bài giảng", bỏ câu "Đề không cho ngân sách tính toán…". Liên kết sâu `#/6/6`, `#/6/7` giữ nguyên.
-
-#### `L08-M7T` Trang tiêu đề mạch 7 (bước S45), điểm vào mạch 7
-
-- **Trang muốn nói gì:** mạch 7 "Tổng kết và chuyển tiếp" kiểm lại các kết quả của bài (mục tiêu, dữ liệu, đồng bộ, phạm vi kết luận), đặt mỗi kết quả cạnh giả thiết không được bỏ, và nối sang Bài 09.
-- **Phục vụ mạch nào và thế nào:** điểm vào mạch 7; số "7." khớp mục 7 của `L08-02b` và `#/7` (đã thử: `#/7` mở `L08-M7T`, hash `#/mach-7`; bấm mục 7 của `L08-02b` mở `L08-M7T`, hash `#/mach-7`). Bốn từ khóa ứng với các trang dự kiến: kết quả và giả thiết (`L08-34`), thuật toán DQN (`L08-K1`, `L08-K2`/`K3`), phạm vi bảo đảm (`L08-K4`), Bài 09 (`L08-K5`).
-- **Vấn đề còn lại trước sửa:** mạch 7 chưa có trang tiêu đề; section ngoài thứ 7 mở thẳng bằng `L08-34` (`review-structure.md` §1 mạch 7; bàn giao §10).
-- **Quyết định:** thêm, theo `review-structure.md` §1 mạch 7. Dòng dẫn viết "Muốn dùng DQN đúng, phải kiểm mục tiêu, dữ liệu, đồng bộ và phạm vi của kết luận" (bỏ "đúng nghĩa" của bản rà soát). Ghi chú diễn giả: kế thừa của phần 2–6 viết với chủ ngữ "chúng ta", nhiệm vụ của phần 7, nối Bài 09 chỉ nêu tên "độ chệch của phép cực đại trong mục tiêu" và Double DQN, không giải thích đánh giá quá cao (theo `note-for-author.md` dòng 57). `data-note-topic-id` là `lec-08-topic-15`, chủ đề của trang nội dung đầu mạch `L08-34`.
-- **Liên kết:** trước là `X03b`; sau là `L08-34`. Kế thừa từ phần 6 kết luận có điều kiện (hai cơ chế giảm hai nguồn bất ổn, không bảo đảm hội tụ). Giao cho Bài 09 câu hỏi về độ chệch của phép cực đại trong mục tiêu.
-- **Mật độ:** dòng dẫn 17 âm tiết (trần 25), từ khóa 14 âm tiết, 4 cụm; ghi chú diễn giả 97 âm tiết (khoảng 40–100). Đáy nội dung 521 px.
-- **Ghi chú bài giảng:** mục `## 7. Tổng kết và chuyển tiếp` đặt ngay sau phần 6 (topic-15). Chỉ di chuyển, chưa sửa nội dung: "## Kết luận" cũ thành tiểu mục "### Kết quả và giả thiết của bài" (ứng với `L08-34`), "## Kiểm tra tổng hợp và đọc thêm" cũ thành tiểu mục "### Kiểm tra tổng hợp, thảo luận và đọc thêm" (ứng với `L08-33`, `L08-K5`), theo thứ tự trang dự kiến. Mục "## Ba bài tập" giữ riêng sau phần 7; bỏ hai đường kẻ ngang thừa. Tiểu mục cho `L08-K1`, `L08-K2`/`K3`, `L08-K4` thêm ở bước trang. `outline.md`: topic-15 thành `L08-M7T`, `L08-34`, `L08-33`.
-
-#### `L08-34`, `L08-34b` Kết quả và giả thiết của bài (bước S46; `L08-34b` mới)
-
-- **Trang muốn nói gì:** mỗi kết quả chính của phần 2–6 đặt cạnh giả thiết không được bỏ và công thức của nó. `L08-34`: mạng giá trị hành động ($\mathcal A$ hữu hạn, quan sát đủ Markov), mục tiêu hồi quy ($Z_i$ là kết thúc MDP, $\theta^-$ cố định giữa hai lần đồng bộ), gradient của hàm mất mát (mục tiêu trong $\operatorname{sg}$, $q_i$ theo $A_i$ đã lưu), bộ nhớ phát lại (rút đều, $\lvert\mathcal D\rvert\ge N_{\mathrm{start}}$; giảm tương quan ngắn hạn, mẫu vẫn không độc lập). `L08-34b`: bộ tối ưu ($j=k_{\mathrm{opt}}$ sau khi tăng), đồng bộ ($k_{\mathrm{opt}}\bmod C=0$ sau bước tối ưu; $\Delta y_i$), phạm vi bảo đảm (đủ bộ ba bất ổn; không bảo đảm hội tụ tổng quát) và một dòng kết.
-- **Phục vụ mạch nào và thế nào:** trang nội dung đầu mạch 7, bảng tổng kết bắt buộc (`CLAUDE.md` "Conclusion strand"); không thêm khái niệm mới.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Hợp đồng của một bản DQN đúng", sáu thẻ không có giả thiết và công thức (`review-structure.md` §2 `L08-34`, bảng nghiêm trọng "kết bài"); ghi chú có mã trang "L08-02" (nghiêm trọng, `review-structure.md` dòng 702) và "Trang kết dùng như…"; "Chuyển tiếp", "Replay", "vector Q".
-- **Quyết định:** sửa và tách hai trang cùng tiêu đề theo chỉ dẫn S46 (bảy hàng trên một trang khoảng 94 âm tiết và tràn khung). Thêm hàng "Mạng giá trị hành động" (giả thiết Markov của quan sát) và hàng "Bộ tối ưu" (mạch 5) ngoài năm hàng của bản rà soát. Công thức dài trong bảng đặt trong `${…}$` để không ngắt dòng; $\Delta y_i$ viết gọn $\bigl[\max Q_\theta-\max Q_{\theta^-}\bigr](O'_i)$ để bảng `L08-34b` không đẩy cột đầu thành ba dòng; tên SGD, RMSprop, Adam chuyển vào ghi chú diễn giả. "được&nbsp;bỏ" giữ tiêu đề cột không ngắt giữa cụm. Ghi chú diễn giả: vì sao từng giả thiết không được bỏ; hàng cuối không nói DQN phân kỳ.
-- **Liên kết:** trước là `L08-M7T`; sau là `L08-K1` (so sánh Q-learning bảng, tuyến tính và DQN; tạm thời `L08-33`). Mục tiêu hỗ trợ: cả sáu mục tiêu (tổng kết).
-- **Mật độ:** trước sửa 6 thẻ, khoảng 50 âm tiết, ghi chú diễn giả khoảng 40 âm tiết. Sau sửa: `L08-34` 69 âm tiết (trần 80 của trang tổng kết; +1 cho "đã&nbsp;lưu", +1 cho "được&nbsp;bỏ" so với số script), bảng 4 hàng, đáy 683 px, ghi chú diễn giả 126 âm tiết; `L08-34b` 68 âm tiết, bảng 3 hàng và một dòng kết, đáy 654 px, ghi chú diễn giả 123 âm tiết. Số dòng vượt 6 vì là bảng tổng kết (ghi ở "Ngoại lệ mật độ").
-- **Ghi chú bài giảng:** tiểu mục "Kết quả và giả thiết của bài" viết lại: đoạn dẫn; bảng mười hàng có số hiệu định nghĩa, mệnh đề, nhận xét (thêm mạng mục tiêu, Mệnh đề 08.8, thuật toán DQN); đoạn đọc bảng và các lỗi cài đặt ở cột giả thiết; "**Tóm tắt chương.**" tám câu tường thuật có số (9 216 và 1 896 ô; $84\times84$; $4{,}6$, $-2$, $1{,}25$, $(-1{,}5;\,0{,}5)$; khoảng $1{,}1$ mẫu độc lập; $F=4$, $C=10^4$, $4\cdot10^4$ bước; $\Delta y_1=0{,}9$; $1{,}08$ và $1{,}043$); "**Công thức cần nhớ.**" (ba dòng `aligned`); "**Giả thiết hay bị quên.**". Bỏ "Hợp đồng", "reset", "replay", "i.i.d.". `outline.md`: topic-15 thêm `L08-34b`.
-
-#### `L08-K1`, `L08-K1b` So sánh Q-learning bảng, tuyến tính và DQN (bước S47; hai trang mới)
-
-- **Trang muốn nói gì:** `L08-K1`: ba phương pháp dùng cùng dạng mục tiêu $y=R+\gamma(1-Z)\max_{a'}\hat Q(O',a')$ và khác nhau ở chỗ đọc phép cực đại ($\hat Q$ là bảng $Q$ chưa cập nhật, $x^\top w$ với $w$ hiện tại, $Q_{\theta^-}$ cố định giữa hai lần đồng bộ), ở cách dùng dữ liệu (mẫu vừa thu dùng một lần, so với $b$ mẫu rút đều từ $\mathcal D$ mỗi $F$ bước) và đều dừng theo ngân sách ($H$ cập nhật, $K$ lượt, $T$ bước) hoặc ngưỡng lợi tức đánh giá, không theo tiêu chuẩn hội tụ. `L08-K1b`: chỉ Q-learning bảng có định lý hội tụ ($Q_t\to q_*$ hầu chắc chắn dưới MDP hữu hạn, phần thưởng bị chặn, $\gamma<1$, mẫu từ MDP, mọi cặp vô hạn lần, Robbins–Monro theo cặp); Q-learning bán gradient tuyến tính có đủ bộ ba bất ổn nên không có bảo đảm chung và có thể phân kỳ; DQN có cùng ba yếu tố, hai cơ chế không bỏ yếu tố nào, nên không có bảo đảm hội tụ tổng quát.
-- **Phục vụ mạch nào và thế nào:** mạch 7, sau bảng kết quả–giả thiết `L08-34`/`L08-34b`; hai bảng so sánh bắt buộc cho bài nhiều thuật toán (`CLAUDE.md` "Conclusion strand"). Đặt DQN vào dòng Q-learning của Bài 06–07 trên cùng tiêu chí, nên vấn đề trung tâm được trả lời bằng so sánh: DQN giữ dạng mục tiêu và hành vi, đổi lớp hàm và cách dùng dữ liệu, và mất định lý hội tụ. Không thêm khái niệm mới; $\hat Q$ chỉ là chữ giữ chỗ cho ba biểu diễn đã có.
-- **Vấn đề còn lại trước sửa:** kết bài chưa có bảng phương pháp; `review-structure.md` §2 chỉ đề xuất trang "tùy chọn". Sau sửa còn: `L08-K1` đáy 699 px, sát mức 702 px (không còn chỗ cho thêm chữ); "lợi tức đánh giá" mới được giải nghĩa trong ghi chú diễn giả của `X03b` và của chính trang; trong note, tiểu mục mới đứng sau "Tóm tắt chương", "Công thức cần nhớ", "Giả thiết hay bị quên" của tiểu mục "Kết quả và giả thiết của bài" (thứ tự tóm tắt chương xử lý ở bước sau của mạch 7).
-- **Quyết định:** thêm, hai trang cùng tiêu đề (`L08-K1`, `L08-K1b`): hai bảng trên một trang khoảng 155 âm tiết và tràn khung. Bảng 1 dùng một dòng "Nhắc lại:" cho mục tiêu chung để các ô quy tắc cập nhật ngắn; ô của bảng và tuyến tính viết đủ $y-Q(S,A)$, $y-x^\top w$ (không dùng $\delta$, vì với DQN dự đoán lấy từ $Q_\theta$ còn mục tiêu từ $Q_{\theta^-}$). Điều kiện dừng theo đúng thuật toán của từng bài (Thuật toán 06.16: $H$ cập nhật; Thuật toán 07.36: $K$ lượt; Thuật toán 08.13: $t=T$) cộng ngưỡng lợi tức đánh giá theo chỉ dẫn S47; dòng kết nói không điều kiện nào là tiêu chuẩn hội tụ. $\epsilon_{\mathrm{exp}}$ dùng cho cả ba hàng, dòng kết ghi "($\varepsilon$ của Bài&nbsp;06)". Bảng 2 rút gọn giả thiết của Định lý 06.21 cho vừa trần 80 ("mẫu từ MDP", "mọi cặp vô hạn lần"); "Robbins–Monro" giữ liền bằng ký tự nối không ngắt (U+2060). Phản ví dụ hai trạng thái ($1{,}08$; $C=10$: $\approx1{,}043$) chỉ ở ghi chú diễn giả và note, với dữ kiện đầy đủ, vì mặt trang đã ở 79 âm tiết.
-- **Liên kết:** trước là `L08-34b` (kết quả và giả thiết của bài); sau là `L08-33` (tạm thời; theo kế hoạch là `L08-K2`, bài tập CartPole dùng quy tắc của hàng DQN). Mục tiêu hỗ trợ: mục tiêu 3 (thuật toán DQN), mục tiêu 5 (giả thiết còn thiếu cho bảo đảm hội tụ).
-- **Mật độ:** trang mới. `L08-K1` 76 âm tiết (trần 80 của trang bảng so sánh), một dòng "Nhắc lại:" 6 âm tiết cộng ba công thức nội dòng, bảng bốn cột ba hàng (2, 3, 3 dòng hiển thị), dòng kết 17 âm tiết, 0 công thức hiển thị, đáy 699 px, ghi chú diễn giả 136 âm tiết. `L08-K1b` 79 âm tiết, bảng ba cột ba hàng (3, 3, 2 dòng hiển thị), 0 công thức hiển thị, đáy 622 px, ghi chú diễn giả 150 âm tiết. Số dòng hiển thị vượt 6 vì là bảng so sánh (ghi ở "Ngoại lệ mật độ").
-- **Ghi chú bài giảng:** tiểu mục mới "So sánh Q-learning bảng, tuyến tính và DQN" trong mục 7 (topic-15), trước "Kiểm tra tổng hợp, thảo luận và đọc thêm": đoạn nhu cầu; mục tiêu chung với $\hat Q$; bảng 1 đầy đủ (số hiệu thuật toán, bước học $\alpha_n$, $L_B$ với $\operatorname{sg}$, điều kiện $\lvert\mathcal D\rvert\ge N_{\mathrm{start}}$); ba đoạn đọc theo cột (phạm vi một cập nhật; dùng dữ liệu, $b/F=8$ theo Ví dụ 08.14; điều kiện dừng); bảng 2 đầy đủ (giả thiết Định lý 06.21 kể cả $H=\infty$, $Q_0$ hữu hạn); đoạn vai từng giả thiết với phản ví dụ (bỏ "mọi cặp vô hạn lần"; bỏ $\sum\alpha_n^2<\infty$, Sutton và Barto §2.5); đoạn hai hàng sau với phản ví dụ hai trạng thái phát biểu lại dữ kiện và thí nghiệm loại bỏ của Mnih và cộng sự (Extended Data Table 3); "**Trong thực hành.**" hai trường hợp riêng (đặc trưng chỉ thị cho lại bảng; $N=b=F=C=1$, SGD, mạng tuyến tính cho lại Q-learning bán gradient với $\alpha=2\eta$) làm phép kiểm cài đặt; đoạn kết văn xuôi. Không thêm số hiệu định nghĩa, ví dụ hay bài tập (bộ đếm giữ 08.22, 08.25, 08.4).
-
-#### `L08-K2` Bài tập: một bước DQN trên CartPole (bước S48, trang mới; đề)
-
-- **Trang muốn nói gì:** một mini-batch hai mẫu chuyển của CartPole-v1 buộc dùng cùng lúc bốn kết quả của bài: mục tiêu có mặt nạ chỉ theo $Z$ (mẫu 1 bị cắt ngắn ở bước $500$, $Z_1=0$, $U_1=1$; mẫu 2 cột đổ, $Z_2=1$), hàm mất mát và đạo hàm theo $q_i$, hậu quả của mặt nạ gộp $1-(Z_i\lor U_i)$, và quy tắc đồng bộ sau khi tăng $k_{\mathrm{opt}}$ ($999\to1000$, $C=1000$). Đề trên trang; lời giải ở `L08-K3`.
-- **Phục vụ mạch nào và thế nào:** mạch 7, bài tập tổng hợp bắt buộc của phần kết (`CLAUDE.md` "Conclusion strand": một bài tổng hợp có lời giải trên mặt trang); dùng hàng DQN của bảng `L08-K1` và các giả thiết của `L08-34`/`L08-34b` (mặt nạ chỉ $Z$; mục tiêu trong $\operatorname{sg}$; đồng bộ sau bước tối ưu khi $k_{\mathrm{opt}}\bmod C=0$). Môi trường CartPole là môi trường của notebook thực hành Bài 04, nên dữ kiện có nguồn kiểm được. Không thêm khái niệm mới.
-- **Vấn đề còn lại trước sửa:** kết bài chưa có bài tổng hợp (`review-structure.md` §2 `L08-K2`). Sau sửa còn: lời giải chưa có (bước `L08-K3`); "Câu hỏi:" viết ba dòng nối bằng `<br>` thay cho danh sách `ol type="a"` vì danh sách và hộp có lề làm đáy 762–845 px.
-- **Quyết định:** thêm. Dòng bối cảnh viết "$R=1$" thay cho "phần thưởng $+1$" và "hay" thay cho "hoặc" để vừa một dòng (bản hai dòng làm đáy 730 px và dấu chấm rơi xuống dòng riêng). Bảng cùng khuôn `X01` (`i | R_i | Z_i | max | q_i`) thêm cột $U_i$ đặt sau $Z_i$. Câu (d) hỏi có đồng bộ không, không nói thứ tự kiểm; thứ tự để trong "Gợi ý" của note và trong ghi chú diễn giả (dòng Nhắc lại). Ghi chú diễn giả: vai của bài, giải nghĩa hai mẫu, cận $1/(1-\gamma)=10$ cho giá trị $10$ trong bảng, ba công thức nhắc lại, "Gợi ý:" theo chỉ dẫn; nguồn Gymnasium CartPole-v1 và notebook Bài 04, phần 2 (đã kiểm trong notebook: phần thưởng $+1$ kể cả bước kết thúc; `terminated` khi $\lvert\phi\rvert>12^\circ$ hoặc $\lvert x\rvert>2{,}4$; `truncated` theo `max_episode_steps` $=500$).
-- **Liên kết:** trước là `L08-K1b` (giả thiết và kết luận của ba phương pháp); sau là `L08-33` (tạm thời; theo kế hoạch là `L08-K3`, lời giải cùng tiêu đề). Mục tiêu hỗ trợ: mục tiêu 6 (giải một bước DQN có cả mẫu kết thúc lẫn mẫu bị cắt ngắn), mục tiêu 1 và 3.
-- **Mật độ:** trang mới, 41 âm tiết, 8 dòng hiển thị (dòng bối cảnh 12 âm tiết, dòng dữ kiện 6, bảng tiêu đề và hai hàng, ba dòng câu hỏi 7, 6, 10), 0 công thức hiển thị, 1 hộp câu hỏi, đáy 683 px, ghi chú diễn giả 91 âm tiết. Ngoại lệ số dòng ghi ở "Ngoại lệ mật độ".
-- **Ghi chú bài giảng:** "## Ba bài tập" đổi thành "## Bốn bài tập"; thêm Bài tập 08.4 (Một bước DQN trên CartPole) sau Bài tập 08.3: bối cảnh CartPole-v1 đủ ngưỡng kết thúc và giới hạn $500$ bước (notebook Bài 04, phần 2), dữ kiện và bảng như trang, bốn câu (a)–(d) dẫn Định nghĩa 08.4, 08.6, 08.10, Thuật toán 08.13; câu (c) hỏi thêm chiều lệch, câu (d) hỏi thêm trường hợp kiểm $C$ trước khi tăng; khối "hint". Lời giải viết ở bước `L08-K3`. Bộ đếm Bài tập tiếp theo 08.5.
-
-#### `L08-K3` Bài tập: một bước DQN trên CartPole (bước S49, trang mới; lời giải)
-
-- **Trang muốn nói gì:** lời giải trên mặt trang của bài tổng hợp `L08-K2`, mỗi câu một bước: (a) $y_1=1+0{,}9\cdot1\cdot10=10$, $y_2=1+0{,}9\cdot0\cdot10=1$; (b) $\delta=(1;\,-1)$, $\partial L_B/\partial q_i=q_i-y_i=(-1;\,1)$ với $b=2$, $L_B=\tfrac12(1^2+1^2)=1$; (c) mặt nạ gộp cho $y_1=1$, $\delta_1=-8$, sai vì cắt ngắn không kết thúc MDP; (d) sau cập nhật $k_{\mathrm{opt}}=1000$, $1000\bmod1000=0$ nên $\theta^-\leftarrow\theta$. Kết luận: chỉ $Z$ che bootstrap; đồng bộ xét sau khi tăng $k_{\mathrm{opt}}$.
-- **Phục vụ mạch nào và thế nào:** mạch 7, lời giải trên mặt trang của bài tổng hợp (`CLAUDE.md` "Conclusion strand"); kiểm cùng lúc hai giả thiết của `L08-34`/`L08-34b` hay bị bỏ (mặt nạ chỉ $Z$; đồng bộ sau khi tăng $k_{\mathrm{opt}}$) trên số liệu CartPole.
-- **Vấn đề còn lại trước sửa:** chưa có lời giải. Sau sửa: lý do của câu (c) nằm trong ô bảng gộp hai cột thay cho một dòng riêng (bản có dòng riêng làm đáy 714–732 px); $y_2$ dưới mặt nạ gộp không ghi trên mặt trang (bằng $1$, nêu trong ghi chú diễn giả).
-- **Quyết định:** thêm, cùng tiêu đề với `L08-K2`. Khuôn bảng `câu | mẫu 1 | mẫu 2` theo `L08-21` (lời giải một mini-batch), dòng "Lời giải:" đặt lại dữ kiện bằng bộ $(R_i,Z_i,U_i,m_i,q_i)$ với $m_i=\max_{a'}Q_{\theta^-}(O'_i,a')$ để trang tự đủ nghĩa. Câu (d) và "Kết luận:" là hai dòng dưới bảng. Ghi chú diễn giả: giải thích từng câu, vì sao mặt nạ gộp ảnh hưởng tới mọi quan sát giống quan sát ở bước $500$ (quan sát CartPole không chứa số bước; Pardo và cộng sự, 2018), bốn lỗi thường gặp (mặt nạ gộp; quên mặt nạ mẫu 2: $y_2=10$, $\delta_2=8$; phép cực đại thay phép chọn theo hành động; kiểm $C$ trước khi tăng).
-- **Liên kết:** trước là `L08-K2` (đề); sau là `L08-33` (tạm thời; theo kế hoạch là `L08-K4`, trả lời vấn đề trung tâm). Mục tiêu hỗ trợ: mục tiêu 6, mục tiêu 1 và 3.
-- **Mật độ:** trang mới, 43 âm tiết, 8 dòng hiển thị (dòng "Lời giải:" hai dòng, bảng tiêu đề và bốn hàng, dòng (d), dòng kết luận), 0 công thức hiển thị, đáy 681 px, ghi chú diễn giả 193 âm tiết (trần 250 của trang lời giải). Ngoại lệ số dòng ghi ở "Ngoại lệ mật độ".
-- **Ghi chú bài giảng:** lời giải Bài tập 08.4 trong khối "solution": "**Câu (a).**"…"**Câu (d).**" cùng số với trang; phần mở rộng của note: câu (c) chiều lệch (đánh giá thấp, $\partial L_B/\partial q_1=8$; quan sát không chứa số bước nên lệch lan sang các quan sát gần; Pardo và cộng sự, 2018), câu (d) trường hợp kiểm $C$ trước khi tăng (đồng bộ sau cập nhật thứ $1001$, dẫn Ví dụ 08.15); "**Kiểm tra lại.**" bốn lỗi ($L_B=32{,}5$ khi quên mặt nạ mẫu 2; $L_B=2$, đạo hàm $(-2;\,2)$ khi dùng tổng; đếm $C$ theo $t$).
-
-#### `L08-K4` Trả lời vấn đề trung tâm (bước S50, trang mới)
-
-- **Trang muốn nói gì:** bài toán của bài (học $q_*$ khi quan sát là vector liên tục hoặc ảnh, hành động hữu hạn, không có mô hình) được trả lời bằng năm kết luận có điều kiện, đánh số 2–6 theo phần: với $\theta^-$ cố định giữa hai lần đồng bộ, nhãn hồi quy cố định; với rút đều từ $\mathcal D$, tương quan ngắn hạn giảm, mẫu chưa độc lập; với $\operatorname{sg}(y_i)$ và chọn theo $A_i$, gradient chỉ đi qua $Q_\theta(O_i,A_i)$; không bộ tối ưu nào loại được nguồn bất ổn; khi đủ bộ ba bất ổn, không bảo đảm hội tụ tổng quát, đánh giá qua nhiều lần chạy.
-- **Phục vụ mạch nào và thế nào:** mạch 7, trang trả lời vấn đề trung tâm bắt buộc (`CLAUDE.md` "Conclusion strand", có dòng "Nguồn:"); đóng vòng với `L08-02c` (cùng hộp bài toán, cùng số dòng 2–6) nhưng mỗi dòng nêu điều kiện ở dạng "Với …"/"Khi …" bằng ký hiệu đã định nghĩa. Ghi chú diễn giả gắn mỗi dòng với số đã tính ($4{,}6$ và $0{,}9$; khoảng $1{,}1$ mẫu độc lập; $(-1{,}5;\,0{,}5)$; $1{,}08$ và khoảng $1{,}043$; thí nghiệm loại bỏ của Mnih và cộng sự).
-- **Vấn đề còn lại trước sửa:** kết bài chưa có trang trả lời vấn đề trung tâm. Sau sửa: mật độ vượt trần 60 (ngoại lệ dưới đây), cùng lý do với `L08-02c`.
-- **Quyết định:** thêm. Hộp bài toán chép đúng `L08-02c` ("mô&nbsp;hình" giữ liền). Dòng 4 viết "gradient chỉ đi qua $Q_\theta(O_i,A_i)$" thay cho "chỉ cập nhật $Q_\theta(O_i,A_i)$" của chỉ dẫn, vì gradient theo $\theta$ đổi mọi thành phần của $\theta$, nên mọi giá trị đều có thể đổi; chỉ đường gradient là đi qua giá trị của hành động đã lưu. Dòng 5 viết "Không bộ tối ưu nào loại được nguồn bất ổn" (ngắn hơn câu R1-2 của `L08-02c`; phần lý do ở ghi chú diễn giả và note). Dòng 6 bỏ "độc lập" sau "nhiều lần chạy" để giữ ≤ 20 âm tiết mỗi dòng. Dòng "Nguồn:" ghi "bài giảng gốc, tr. 12–34" (không ghi năm vì năm của bài giảng gốc đã ở ghi chú diễn giả).
-- **Liên kết:** trước là `L08-K3` (lời giải bài tổng hợp); sau là `L08-33` (câu hỏi tự kiểm tra). Mục tiêu hỗ trợ: cả sáu mục tiêu (tổng kết theo vấn đề trung tâm).
-- **Mật độ:** trang mới, 98 âm tiết theo `dens2.py`, gồm hộp bài toán 18, năm dòng 13, 13, 8, 10, 19 và dòng "Nguồn:" 17 (tên riêng, năm, số mục); không tính dòng "Nguồn:" là 81 âm tiết (1,35 lần trần 60, dưới 1,5 lần). 7 dòng nội dung cộng dòng nguồn, 0 công thức hiển thị, 1 hộp, đáy 669 px, ghi chú diễn giả 147 âm tiết. Ngoại lệ ghi ở "Ngoại lệ mật độ".
-- **Ghi chú bài giảng:** tiểu mục mới "Trả lời vấn đề trung tâm" trong mục 7, sau "So sánh Q-learning bảng, tuyến tính và DQN" và trước "Kiểm tra tổng hợp, thảo luận và đọc thêm": đoạn bài toán; năm đoạn văn xuôi khớp dòng 2–6 (mỗi đoạn có điều kiện, kết quả có số hiệu và số liệu phát biểu lại: mẫu 1 $4{,}6\to5{,}5$; xác suất $2/N$ và $1{,}1$ mẫu độc lập; Mệnh đề 08.8; mục tiêu $(4{,}6;\,-2)$, dự đoán $(3{,}1;\,-1{,}5)$, đạo hàm $(-1{,}5;\,0{,}5)$; bộ tối ưu; $1{,}08\to1{,}043$, Mnih và cộng sự, Bài tập 08.3); đoạn kết có điều kiện và nối Bài 09 (chỉ nêu tên độ chệch của phép cực đại và Double DQN). Dời "Tóm tắt chương" (bỏ nhãn đậm, thành tiểu mục `### Tóm tắt chương`), "Công thức cần nhớ", "Giả thiết hay bị quên" xuống cuối mục 7, sau "Kiểm tra tổng hợp…" (đã hứa ở S47); nội dung ba khối giữ nguyên.
-
-#### `L08-33` Câu hỏi tự kiểm tra (bước S51)
-
-- **Trang muốn nói gì:** bốn câu hỏi ngắn, mỗi câu buộc nêu một kết quả của bài: bộ nhớ phát lại giảm tương quan giữa các mẫu liền nhau và để lại mẫu không độc lập, phân phối đổi theo hành vi (Nhận xét 08.19, 08.9); mạng mục tiêu làm chậm sự thay đổi của mục tiêu, không loại yếu tố nào của bộ ba bất ổn (Nhận xét 08.20, 08.21); mẫu bị cắt ngắn giữ phần bootstrap khi $U=1$, $Z=0$ (Định nghĩa 08.6); bộ tối ưu thích nghi không loại được bộ ba bất ổn (Định nghĩa 08.15).
-- **Phục vụ mạch nào và thế nào:** mạch 7, trang "Câu hỏi tự kiểm tra" theo `CLAUDE.md` "Conclusion strand" (mở bằng "Câu hỏi: trả lời và nêu kết quả đã dùng.", 2–4 câu ngắn); bốn câu lấy lại bốn giới hạn chính của phần 3, 2/6, 2 và 5, không thêm khái niệm mới.
-- **Vấn đề còn lại trước sửa:** tiêu đề "Kiểm tra tổng hợp"; "replay", "optimizer", "bộ ba nguy hiểm"; hộp chỉ đường "Bài tập kế là một ablation…; sau đó trang kết thu hồi…"; ghi chú mở bằng "Đáp án mong đợi", "iid", "khám phá", nguồn "tổ chức thành kiểm tra tổng hợp" (`review-structure.md` §2 `L08-33`). Sau sửa: không còn.
-- **Quyết định:** sửa theo khuôn `L06-G08` (hộp `.check` có dòng mở và danh sách đánh số). Ghi chú diễn giả mở bằng "Lời giải:" với một lời giải ngắn cho mỗi câu kèm số hiệu kết quả, và ba hướng thảo luận của nguồn tr. 36; ghi chú 178 âm tiết, trên 150 nhưng dưới 250 vì là lời giải.
-- **Liên kết:** trước là `L08-K4` (trả lời vấn đề trung tâm); sau là `L08-K5` (bài tập về nhà và tài liệu đọc; hiện là trang cuối). Mục tiêu hỗ trợ: mục tiêu 1, 2, 4, 5.
-- **Mật độ:** trước sửa 73 âm tiết, 4 câu hỏi cộng hộp chỉ đường hai câu, ghi chú diễn giả khoảng 60 âm tiết. Sau sửa 65 âm tiết (trần 80 của trang tự kiểm tra), 5 dòng (dòng mở 7, bốn câu 14, 14, 11, 14), 0 công thức hiển thị, 1 hộp, đáy 586 px, ghi chú diễn giả 178 âm tiết.
-- **Ghi chú bài giảng:** tiểu mục "Kiểm tra tổng hợp, thảo luận và đọc thêm" viết lại thành `### Câu hỏi tự kiểm tra` (đoạn dẫn, bốn câu hỏi cùng lời giải ngắn có số hiệu, đoạn ba hướng thảo luận của nguồn tr. 36) và `### Đọc thêm` (đối chiếu giả mã nguồn tr. 21 với Thuật toán 08.13; đầu vào Atari, Ví dụ 08.2), để bước `L08-K5` hoàn thiện. Bỏ "Hợp đồng", "replay", "i.i.d.", "nhảy", "Optimizer", "khám phá", "terminal", "autoreset", "topic-10" khỏi mục 7 ("experience replay" chỉ còn trong tên giả mã của nguồn). Bản đồ chủ đề: hàng topic-15 đổi chủ đề, nguồn trang và Vào → Ra.
-
-#### `L08-K5` Bài tập về nhà và tài liệu đọc (bước S52, trang mới; trang cuối)
-
-- **Trang muốn nói gì:** bốn bài tập của ghi chú gắn với mạch dùng chúng (mạch 4: Bài tập 08.1 một mini-batch, 08.2 lỗi cài đặt mục tiêu; mạch 6: 08.3 thí nghiệm loại bỏ; mạch 7: 08.4 một bước DQN trên CartPole); tài liệu đọc Sutton và Barto (2018) §11.3, §16.5 và Mnih và cộng sự (2015); liên kết tới ghi chú bài giảng trong viewer; tệp bài tập riêng chưa có; Bài 09 xét độ chệch của phép cực đại trong mục tiêu và Double DQN.
-- **Phục vụ mạch nào và thế nào:** trang cuối của mạch 7 và của deck, theo `CLAUDE.md` "Conclusion strand" và khuôn `L06-G04` (`grid2`: bảng bên trái, tài liệu đọc, liên kết và dòng nối bên phải). Không thêm khái niệm mới; dòng nối Bài 09 chỉ nêu tên (`note-for-author.md` dòng 57).
-- **Vấn đề còn lại trước sửa:** deck chưa có trang bài tập về nhà, tài liệu đọc và nối bài sau (`review-structure.md` §2 `L08-K5`). Sau sửa: mục "Bài tập" ghi trạng thái "chưa có", không liên kết tới `exercises.md` (tệp chưa tồn tại); khi có tệp, thêm liên kết và cột "Bài tập" của bảng có thể ánh xạ sang số mới.
-- **Quyết định:** thêm. Liên kết ghi chú `material-viewer.html?doc=materials/lec-08/lecture-note.md&amp;deck=lecture-08-deep-q-learning.html` và liên kết Bài 09 `lecture-09-double-dqn-va-gradient-chinh-sach.html` (cả hai trả 200 trên server tĩnh). Dòng nối viết "Bài 09 xét …" (bỏ dạng "Bài 09: …"). Ghi chú diễn giả: nội dung từng bài tập và nơi có lời giải trên trang chiếu, vai của hai tài liệu đọc, tên chủ đề Bài 09.
-- **Liên kết:** trước là `L08-33` (câu hỏi tự kiểm tra); sau: hết deck; nối Bài 09. Mục tiêu hỗ trợ: cả sáu mục tiêu (luyện tập).
-- **Mật độ:** trang mới, 62 âm tiết (trần 80 của trang tổng kết), bảng ba hàng cộng ba dòng ở cột phải, 0 công thức hiển thị, đáy 556 px, ghi chú diễn giả 149 âm tiết.
-- **Ghi chú bài giảng:** tiểu mục "Đọc thêm" của mục 7 thành `### Bài tập về nhà và tài liệu đọc` (đoạn ánh xạ bài tập với phần, tệp bài tập riêng chưa có; đoạn tài liệu đọc; đoạn đối chiếu giả mã nguồn trang 21 giữ nguyên; câu nối Bài 09). "## Bốn bài tập" thành `## Bài tập củng cố` theo khuôn ghi chú Bài 05–07, với ba tiểu mục mức: "Mức nhận biết" (một câu trỏ tới bốn câu hỏi tự kiểm tra ở phần 7, không thêm bài), "Mức tính toán hoặc chứng minh" (Bài tập 08.1), "Mức vận dụng" (Bài tập 08.2–08.4); số bài giữ nguyên thứ tự. Thêm `## Tài liệu tham khảo` cuối tệp, danh sách lấy bằng grep các nguồn đã trích trong ghi chú và deck: bài giảng gốc (trang theo từng phần), Sutton và Barto (2018) §2.5, §6.5, §6.6, §7.3, §9.3, §11.2, §11.3, §11.5, §13.7, §16.5, Mnih và cộng sự (2015), Kingma và Ba (2015), Goodfellow, Bengio và Courville (2016), Pardo và cộng sự (2018), Hausknecht và Stone (2015), Lillicrap và cộng sự (2016), tài liệu Gymnasium CartPole-v1, ghi chú Bài 06–07 (số hiệu đã dẫn), notebook Bài 04 và Bài 07, giáo trình *Học máy thống kê*.
-
-- **Sửa khi có tệp bài tập (2026-10-23):** `exercises.md` (Bài tập 08.6–08.19) đã có, nên bảng `Mạch | Bài tập` lấy theo bảng `Mạch | Mở phần | Bài tập` ở đầu tệp: sáu hàng cho mạch 2–7, số bài của tệp bài tập đứng trước, bài của ghi chú viết sau chữ "ghi chú:" như trang `L07-36f` của Bài 07; bỏ phần mô tả trong ngoặc của từng bài để giữ mật độ. "Bài tập: chưa có" thành liên kết "Bài tập" tới `material-viewer.html?doc=materials/lec-08/exercises.md&amp;deck=lecture-08-deep-q-learning.html` (200 trên server tĩnh). Giữ `grid2`: bản một cột theo khuôn `L07-36f` làm dòng nối Bài 09 chạm chân trang (đáy 710 px). Ghi chú diễn giả: ba mức của tệp bài tập, nghĩa của "ghi chú:" trong bảng, Bài tập 08.1–08.5 và nơi có lời giải, vai của hai tài liệu đọc, tên chủ đề Bài 09. Chưa nhắc notebook thực hành (chưa có). Quyết định: sửa.
-- **Mật độ sau sửa (2026-10-23):** 48 âm tiết không kể số hiệu bài tập và số mạch (80 trước sửa theo `dens2.py`, khi các ô còn mô tả bằng chữ); 9 dòng hiển thị ở cột trái, 6 ở cột phải (ngoại lệ ghi ở "Ngoại lệ mật độ"); 0 công thức hiển thị; đáy 639 px ở 1600×900 quy về khung 720; cỡ chữ nhỏ nhất 26,3 px trên 28 px của trang (ô bảng); ghi chú diễn giả 148 token (143 trước sửa).
-- **Sửa 2026-11-13 (bảng phát hiện 2026-11-13):** bảng `Mạch | Bài tập` chép đúng bảng mở đầu của `exercises.md` làm lại ngày 2026-11-12: 2: ghi chú 08.1, 08.4; 3: 08.9, ghi chú 08.6; 4: ghi chú 08.1, 08.2, 08.4, 08.7; 5: 08.8, ghi chú 08.5 (a); 6: ghi chú 08.3, 08.5 (b); 7: ghi chú 08.4. Ghi chú diễn giả theo đoạn mở của `exercises.md`: tệp gồm Bài tập 08.8 (trung bình trượt không lệch, liên hệ hiệu chỉnh lệch của Adam) và 08.9 (TD $n$ bước khác chính sách dạng bán gradient) lấy từ Sutton và Barto (2018); ghi chú có 08.1–08.7, trong đó 08.1–08.4 có trang đề và trang lời giải. 48 âm tiết, ghi chú diễn giả 137.
-
-#### Đổi thuật ngữ "đích" thành "mục tiêu" (2026-10-22)
-
-Theo yêu cầu của tác giả, nhãn hồi quy $y$ ($y_i$, $y_t$) gọi là "mục tiêu" ("mục tiêu hồi quy", "mục tiêu bootstrap", "mục tiêu di động"), khớp "mục tiêu TD", "mục tiêu Q-learning" của Bài 05–07. "Chính sách đích" (target policy) giữ nguyên; "mạng mục tiêu" giữ nguyên. Phạm vi: deck, bảy hình SVG (`deadly-triad`, `tensor-contract`, `dqn-computation-graph`, `dqn-training-loop`, `moving-target-step`, `termination-truncation`, `target-sync-step`), ghi chú bài giảng, `outline.md`, `storyboard.md`, `note-for-author.md`. Trên trang `L08-02` (Mục tiêu học tập), mục 1 viết "mục tiêu hồi quy" để không lẫn với mục tiêu học tập; `L08-07b` dùng "mục tiêu $y$ (target)" thay "(còn gọi là mục tiêu cập nhật)"; ghi chú diễn giả `L08-08` phân biệt mục tiêu $y_t$ (nhãn hồi quy), "chính sách đích" và mạng mục tiêu $Q_{\theta^-}$.
-
-| trang | âm tiết trước → sau (`dens2.py`) | đáy sau (px) | thay đổi ngoài phép đổi từ |
-|---|---:|---:|---|
-| `L08-02` | 79 → 80 | 595 | mục 1 "tính mục tiêu hồi quy, tách kết thúc khỏi cắt ngắn"; mục 5 "Tính độ thay đổi mục tiêu khi đồng bộ; nêu vì sao DQN thiếu bảo đảm hội tụ tổng quát" (20 âm tiết); ghi chú "Sáu mục tiêu học tập", "mục tiêu hồi quy" ở Mục 1, "khi đồng bộ mạng mục tiêu" ở Mục 5 |
-| `L08-02c` | 86 → 88 | 609 | dòng 5 "Bộ tối ưu không loại nguồn bất ổn ở mục tiêu, dữ liệu, lớp hàm" (bỏ "được") |
-| `L08-07b` | 38 → 33 | 698 | "mục tiêu $y$ (target)"; dòng tính thứ ba "Với $\theta_1$: $y=1+0{,}9\cdot0{,}5=1{,}45$" để dòng không xuống hàng trong cột trái |
-| `L08-07c` | 49 → 51 | 695 | định nghĩa "tính mục tiêu, không nhận gradient" (bỏ "chỉ") để dòng giữ 20 âm tiết |
-| `L08-08` | 60 → 60 | 658 | dòng cuối "cập nhật $\theta$ hồi quy $q_t$ về $y_t$" (bỏ "là"); ghi chú diễn giả như trên |
-| `L08-29` | 21 → 21 | 691 | tiêu đề "Ví dụ: mục tiêu của mẫu chuyển qua mốc đồng bộ" (bỏ "một") để tiêu đề giữ một dòng |
-| `X03b` | 60 → 60 | 582 | dòng cuối "Dự đoán cần đo; không suy ra hội tụ" để giữ trần 60 |
-| `L08-K5` | 80 → 80 | 584 | dòng nối Bài 09 bỏ "trong mục tiêu" sau "(maximization bias)" để giữ trần 80 |
-
-Các trang còn lại chỉ đổi từ: `L08-02b` 54 → 55, `L08-M2T` 35 → 37, `L08-09` 41 → 42, `L08-12` 41 → 42, `L08-12b` 38 → 39, `L08-10` 44 → 45, `L08-10b` 43 → 45, `L08-21` 43 → 44, `L08-22` 39 → 40, `L08-26` 60 → 61 (dòng kết 26 âm tiết trên hai dòng hiển thị), `L08-M6T` 43 → 44, `L08-27` 71 → 74, `X03` 59 → 60, `L08-M7T` 34 → 35, `L08-34` 70 → 72, `L08-34b` 72 → 74; `L08-11`, `L08-20`, `X02`, `X02b`, `L08-30` không đổi số âm tiết (thay đổi ở chữ thay thế của hình hoặc ở khối mã). Không trang nào vượt trần mới; `L08-02c` ghi ở "Ngoại lệ mật độ".
-
-#### Rà cuối từ góc nhìn sinh viên (bước F)
-
-Áp dụng mục 1–16 của lượt rà cuối (tệp `recheck/F-student-decisions.md` trong scratchpad phiên; mục 8 đã làm ở R7, chỉ kiểm; mục 17 bác). Số đo trước/sau (âm tiết theo `dens2.py`, ghi chú diễn giả theo `notes_count.py`, đáy ở 1600×900 quy về khung 720):
-
-| trang | âm tiết | ghi chú diễn giả | đáy sau | thay đổi |
-|---|---|---|---|---|
-| `L08-01b` | 59 → 39 | 121 → 124 | 591 px | dòng tỉ số lấy mẫu quan trọng chuyển vào ghi chú, thuật ngữ tiếng Anh ở ghi chú (mục 12) |
-| `L08-02b` | 54 → 54 | 136 → 111 | 630 px | ghi chú: một câu liệt kê các phần 2–7 thay sáu câu lấy "Phần N" làm chủ ngữ (việc mở a) |
-| `L08-08` | 53 → 60 | 146 → 146 | 658 px | "thừa số $(1-Z_{t+1})$ là mặt nạ kết thúc" (mục 1) |
-| `L08-05r` | 57 → 60 | 143 → 143 | 688 px | chỉ số thời gian $t$; "(importance sampling ratio)" ở lần dùng đầu trên mặt trang; ghi chú đổi theo (mục 2, 12) |
-| `L08-07c` | 49 → 49 | 134 → 134 | 695 px | "Nhu cầu:" có đủ dữ kiện (mục 3); "$C\in\mathbb N_+$" chuyển vào ghi chú để giữ đáy (bản có cả hai làm đáy 740 px) |
-| `L08-13` | 60 → 46 | 150 → 140 | 662 px | dòng "Lưu ý:" về quan sát cuối lượt chuyển vào ghi chú (mục 11) |
-| `L08-10` | 45 → 44 | 102 → 102 | 664 px | "coi mục tiêu là hằng" (mục 13) |
-| `L08-10b` | 43 → 43 | 108 → 108 | 651 px | "Lời giải:" có $y-q$ và đạo hàm hai trường hợp (mục 14) |
-| `L08-19b` | 45 → 42 | 80 → 80 | 683 px | tiêu đề cột "$k_{\mathrm{opt}}$ sau cập nhật", "đồng bộ $\theta^-\leftarrow\theta$" (mục 10) |
-| `L08-23` | 39 → 43 | 141 → 141 | 626 px | hệ số $-9$, $0{,}9$ ghi bằng số (mục 5) |
-| `L08-25` | 42 → 47 | 97 → 97 | 693 px | "Ví dụ." hai bước Adam và RMSprop; "Ý nghĩa:" rút gọn (mục 6) |
-| `L08-26` | 73 → 60 | 137 → 137 | 637 px | gộp hai dòng kết (mục 15) |
-| `L08-27` | 79 → 71 | 147 → 147 | 640 px | "Nhu cầu:" và hai ô Ví dụ có đủ dữ kiện (mục 4) |
-| `L08-29` | 22 → 21 | 119 → 119 | 691 px | "Mẫu chuyển $i=1$ đã lưu"; "Diễn giải:" (mục 9) |
-| `L08-30` | 60 → 57 | 149 → 146 | 663 px | câu phạm vi bảo đảm (mục 7); "hai cơ chế không loại yếu tố nào" chuyển vào ghi chú để giữ trần 60 (bản có cả hai câu: 65) |
-| `L08-K4` | 99 → 98 | 120 → 120 | 669 px | dòng 2 "Với $\theta^-$ cố định giữa hai lần đồng bộ, nhãn hồi quy đứng yên." (chỉ dẫn F) |
-| `L08-M5T` | 31 → 31 | 86 → 84 | 521 px | ghi chú giọng khách quan (mục 16) |
-| `L08-M6T` | 43 → 43 | 99 → 102 | 557 px | ghi chú giọng khách quan (mục 16) |
-| `L08-M7T` | 34 → 34 | 97 → 94 | 521 px | ghi chú giọng khách quan (mục 16) |
-
-Ghi chú bài giảng: mục Kiến thức tiên quyết, cập nhật Q-learning viết `aligned` bốn hàng với $\delta_t$ (hai hàng vẫn rộng 381 px trong khung 277 px ở viewport 390); câu "mặt nạ kết thúc" ở đoạn sau Định nghĩa 08.4; tiêu đề cột của Ví dụ 08.15. Kiểm toàn deck: 60 trang, hai cỡ, không cờ tràn hay lỗi.
-
-#### Rà lại mạch 7 (bước R7)
-
-Áp dụng 24 mục của rà lại mạch 7 (điều phối viên duyệt; tệp `recheck/R7-decisions.md` trong scratchpad phiên). Số đo trước/sau trên các trang đổi (âm tiết theo `dens2.py`; ghi chú diễn giả theo `notes_count.py`; đáy ở 1600×900 quy về khung 720):
-
-| trang | âm tiết trước → sau | ghi chú diễn giả trước → sau | đáy sau | thay đổi |
-|---|---|---|---|---|
-| `L08-02` | 80 → 79 | 150 → 145 | 595 px | mục tiêu 5 "nêu vì sao DQN không có bảo đảm hội tụ tổng quát" (mục 24); rút mục tiêu 3, 4, 6 để giữ trần 80 ("giới hạn chung"; "một bước DQN trên CartPole"); ghi chú mục 5 |
-| `L08-M7T` | — | 97 → 97 | 521 px | từ khóa "Kết quả và giả thiết · So sánh ba phương pháp · Một bước DQN trên CartPole · Bài 09" (mục 12) |
-| `L08-34` | 69 → 70 | 126 → 126 | 640 px | "quan sát (Atari: bốn khung) đủ Markov" (mục 14); công thức mục tiêu chia hai khối KaTeX để cột giả thiết rộng hơn (trước sửa đáy 703 px) |
-| `L08-34b` | 68 → 72 | 123 → 130 | 664 px | hàng mới "Mục tiêu không cần tỉ số lấy mẫu quan trọng" (mục 6); hàng "Đồng bộ" thêm "$\theta^-$ trước mốc" (mục 7); hàng phạm vi viết "đủ bộ ba bất ổn"; dòng kết chuyển vào ghi chú |
-| `L08-K1` | 76 → 73 | 136 → 131 | 699 px | hàng DQN chỉ "$t=T$", ghi chú dừng sớm (mục 4); "Q-learning tuyến tính" (mục 5); "sau số cập nhật định trước", "sau số lượt định trước" (mục 11) |
-| `L08-K1b` | 79 → 77 | 150 → 142 | 622 px | "Q-learning tuyến tính" (thống nhất với `L08-K1`); ghi chú thêm câu Q-learning trùng TD(0) khi mỗi trạng thái một hành động (mục 9), rút gọn (mục 21) |
-| `L08-K4` | 98 → 99 | 147 → 120 | 670 px | dòng 2 và dòng 5 theo mục 13; ghi chú rút (mục 21) |
-| `L08-33` | 65 → 58 | 178 → 187 | 586 px | câu 1, câu 4 rút (mục 20); ghi chú (1) "với mini-batch hai mẫu" (mục 3), (4) câu đề xuất (mục 2) |
-| `L08-K5` | 62 → 80 | 149 → 143 | 584 px | bảng thêm hàng mạch 5 (08.5) và 08.5 ở mạch 6 (mục 10); dòng nối Bài 09 (mục 15); ghi chú bỏ câu tệp bài tập riêng (mục 16), thêm Bài tập 08.5 |
-
-Ghi chú bài giảng: mục 1 (`## Tình huống áp dụng và ứng dụng` với Tình huống 08.1 CartPole-v1, Tình huống 08.2 Atari một khung, danh mục Ứng dụng; `## Tóm tắt chương` thành mục riêng; thứ tự: mục 7 → Tình huống → Tóm tắt chương → Bài tập củng cố → Hướng dẫn đọc thêm và tài liệu tham khảo, theo ghi chú Bài 07), mục 3, 4, 8, 9, 10 (Bài tập 08.5 ở mức tính toán, đặt sau Bài tập 08.1), 11, 15, 16, 17, 18, 19, 22, 23, 24. Đối chiếu nguồn: mọi mục trong danh sách tham khảo được trích trong thân và ngược lại (kiểm bằng script). `outline.md`: mục tiêu 5.
-
-#### Rà lại mạch 6 (bước R6)
-
-Áp dụng toàn bộ 18 quyết định của điều phối viên sau lượt rà chỉ đọc mạch 6 (xem `review-log.md`, mục "Rà lại mạch 6"). Số đo dưới đây thay số "sau sửa" trong mục của từng trang. Âm tiết đếm sau khi đổi `&nbsp;`, `&#8209;` thành khoảng trắng, gồm cả chữ trong hộp `.check`; đáy đo ở 1280×720.
-
-| trang | âm tiết trước → sau | ghi chú diễn giả trước → sau | đáy trước → sau (px) | thay đổi chính |
-|---|---:|---:|---:|---|
-| `L08-27` | 73 → 79 | 148 → 147 | 593 → 635 | "Nhu cầu:" mới (mục 8); ô ví dụ "4 mẫu liền nhau…" (mục 9, bỏ "tương đương" để giữ trần 80); ô "Mục tiêu bootstrap theo tham số đang học" và câu ghi chú "Nguồn thứ hai là bootstrap…" (mục 7); `&nbsp;` giữ "có thể phân kỳ", "tương quan", "đồng bộ" không ngắt |
-| `L08-29` | 25 → 22 | 119 → 119 | 691 → 691 | dòng dữ kiện "$\theta^-$ ngay trước mốc, $\theta$ tại mốc" (mục 2); "Diễn giải:" ghi $(O_1,\dots,U_1)$ đã lưu (mục 10; dạng sáu thành phần đầy đủ đẩy đáy tới 725 px); hình: nhãn phải $\max_{a'}Q_\theta(O'_1,a')=5$, `desc` và alt sửa theo |
-| `L08-30` | 59 → 60 | 150 → 149 | 662 → 684 | dòng phạm vi bảo đảm sửa lỗi nghiêm trọng (mục 1; "và" thành dấu phẩy để giữ trần 60); "Kết luận:" một dấu hai chấm (mục 3); "Nhắc lại:" bỏ "là"; ghi chú: ví dụ của Baird; hình: "hành vi $\epsilon_{\mathrm{exp}}$-tham lam" (mục 13) |
-| `L08-30b` | 37 → 44 | 92 → 98 | 641 → 666 | "TD(0) dự đoán khác chính sách" (mục 11); "Diễn giải:" khi $w^-\ne0$, hệ số mỗi chu kỳ (mục 12); ghi chú mở bằng câu của mục 16 |
-| `X03` | 58 → 59 | 107 → 107 | 576 → 576 | "Câu hỏi:" "các đại lượng của mỗi nhánh" (mục 17) |
-| `X03b` | 60 → 60 | 195 → 195 | 582 → 582 | sáu dòng theo mục 4, rút để giữ 60: "tương quan tăng", "Đổi một thành phần; giữ kiến trúc, ngân sách, bộ tối ưu, thăm dò", "Cùng hạt giống (seed), ghép cặp", "Báo trung bình, trung vị, độ phân tán", "Dự đoán cần số đo; không suy ra hội tụ" |
-
-Ghi chú bài giảng: Phạm vi của Nhận xét 08.21 và đoạn trang 9–11 ở mục 1 (mục 1); đoạn Mệnh đề 07.37 (mục 5); Bài tập 08.3 Câu (a), Câu (b) (mục 14, 6); hai trong bốn đoạn mở bằng "Một nhầm lẫn thường gặp là" đổi cách mở (mục 15); alt hình mốc đồng bộ. `outline.md` dòng nguồn tr. 12–13 và tr. 29 (mục 18). Bảng `L08-34b` hàng "Phạm vi bảo đảm" và note "Kết quả và giả thiết của bài", "Giả thiết hay bị quên" không có câu cùng lỗi của mục 1, nên giữ nguyên.
-
-#### Rà lại mạch 5 (bước R5)
-
-Áp dụng toàn bộ 21 quyết định của điều phối viên sau lượt rà chỉ đọc mạch 5 (xem `review-log.md`, mục "Rà lại mạch 5"). Số đo dưới đây thay số "sau sửa" trong mục của từng trang. Âm tiết theo script, cộng 1 cho mỗi `&#8209;`; đáy đo ở 1280×720.
-
-| trang | âm tiết trước → sau | khối chữ sau | ghi chú diễn giả trước → sau | đáy trước → sau (px) | thay đổi chính |
-|---|---:|---:|---:|---:|---|
-| `L08-22` | 39 → 39 | 3 | 131 → 150 | 653 → 673 | "Ký hiệu:" $j$ bằng $k_{\mathrm{opt}}$ sau khi tăng; hình mới (nhánh $\theta_{j-1}$ vào $L_{B_j}$ và Update, vòng về $\theta_{j-1}$); ghi chú: $j\ge1$, trạng thái phụ (mục 1, 12, 17) |
-| `L08-23` | 35 → 39 | 4 (12, 11, ví dụ hai dòng hiển thị, hệ số hai dòng hiển thị qua `<br>`) | 109 → 141 | 600 → 626 | dòng ví dụ có $L$, $\theta_{j-1}$; dòng hệ số $1-100\eta$, $1-\eta$, $\eta<0{,}02$; hai thẻ gộp thành một dòng "Không có trạng thái phụ; mọi tọa độ cùng hệ số $\eta$" để giữ ≤ 6 dòng; ghi chú: "hội tụ", SGD là bán gradient với $\alpha=2\eta$ (mục 2, 8, 9, 13) |
-| `L08-24` | 48 → 44 | 4 ("Nhu cầu:" hai dòng hiển thị qua `<br>`) | 96 → 96 | 602 → 632 | "Nhu cầu:" $\eta<0{,}02$; "Ký hiệu:" $\odot$, $\oslash$; "Ý nghĩa:" hệ số bước; dòng Nguồn (mục 2, 5, 9, 10, 11) |
-| `L08-25` | 39 → 42 | 3 ("Nhu cầu:" hai dòng hiển thị qua `<br>`) | 85 → 97 | 627 → 657 | "Nhu cầu:" $g_1=2$, $g_2=-1$; ghi chú: RMSprop $-3{,}16\eta$, $+1{,}47\eta$, Adam $-\eta$, $-0{,}27\eta$; dòng Nguồn (mục 3, 9) |
-| `L08-26` | 68 → 73 | 3 (bảng ba hàng) | 128 → 137 | 643 → 669 | "Ký hiệu:" $\odot$, $\oslash$, hệ số của trung bình trượt; ô SGD còn $\eta$, lịch giảm chuyển vào ghi chú (mục 4, 18) |
-
-Hình `optimizer-step.svg` vẽ lại bằng `gen/optchain.py` (viewBox $1250\times250$): nhãn $\theta_{j-1}$ ở trên có hai nhánh xuống $L_{B_j}$ và Update; mũi tên nét đứt từ $\theta_j$ lên rồi sang trái, kết thúc ở nhãn $\theta_{j-1}$, ghi "$\theta_j$ thành $\theta_{j-1}$ của bước sau" và "$j\leftarrow j+1$, với $j=k_{\mathrm{opt}}$ sau khi tăng"; nhãn 26–29 px, không nét nào đè chữ.
-
-#### Rà lại mạch 3 (bước R3)
-
-Áp dụng toàn bộ 18 quyết định của điều phối viên sau lượt rà chỉ đọc mạch 3 (xem `review-log.md`, mục "Rà lại mạch 3"). Số đo dưới đây thay số "sau sửa" trong mục của từng trang. Âm tiết gồm cả chữ trong hộp `.check` và cộng 1 cho mỗi "mini&#8209;batch"; đáy đo ở 1280×720.
-
-| trang | âm tiết trước → sau | khối chữ sau | ghi chú diễn giả trước → sau | đáy trước → sau (px) | thay đổi chính |
-|---|---:|---:|---:|---:|---|
-| `L08-M3T` | 31 → 31 | 2 | 89 → 100 | 521 → 521 | ghi chú: hai nguồn khác chính sách, không tạo mẫu i.i.d. theo phân phối cố định, không bảo đảm hội tụ (mục 18) |
-| `L08-28` | 45 → 47 | 4 (12, 13, 6, 15; mỗi khối một dòng hiển thị) | 90 → 115 | 656 → 659 | ví dụ ba dòng ngắn theo yêu cầu điều phối viên sau R3: dữ kiện ("Bốn gradient liền nhau"; "một tọa độ" chuyển vào ghi chú diễn giả vì dòng xuống hai dòng), công thức $\operatorname{Var}\bar g$ trên một dòng (thêm "Trung bình $\bar g$ có" để định nghĩa $\bar g$), "Diễn giải:" cỡ mẫu hiệu dụng ${\approx1{,}1}$; định nghĩa $\sigma^2/\operatorname{Var}\bar g$ chỉ ở ghi chú diễn giả và ghi chú bài giảng (mục 4, 15) |
-| `L08-13` | 60 → 60 | 5 | 141 → 150 | 699 → 699 | "dung lượng $N$ mẫu chuyển" (mục 16); "Nhu cầu:" rút thành "mẫu rải theo thời gian" để giữ trần; ghi chú: "bộ đệm vòng (ring buffer)" |
-| `L08-05r` | 59 → 57 | 5 | 143 → 143 | 686 → 688 | dòng dẫn "Hai nguồn khác chính sách đích:"; "Giả thiết:" thay dòng kết (mục 2); mục 1 "chính sách đích tham lam theo $Q_{\theta^-}$" (mục 17) |
-| `L08-14` | 59 → 60 | 7 dòng hiển thị (ngoại lệ đã ghi) | 143 → 148 | 653 → 653 | "Phân phối của $\mathcal D$ đứng yên." (mục 18); ghi chú "các đoạn liền của những quỹ đạo do chính tác tử thu thập" (mục 9) |
-
-
-#### Rà lại mạch 2 (bước R2)
-
-Áp dụng toàn bộ quyết định của điều phối viên sau lượt rà chỉ đọc mạch 2 (TB1–TB5, nhẹ 1–16; xem `review-log.md`, mục "Rà lại mạch 2"). Số đo dưới đây thay số "sau sửa" trong mục của từng trang. Âm tiết gồm cả chữ trong hộp `.check`; đáy đo ở 1280×720.
-
-| trang | âm tiết trước → sau | dòng sau | công thức hiển thị | ghi chú diễn giả trước → sau | đáy sau (px) | thay đổi chính |
-|---|---:|---:|---:|---:|---:|---|
-| `L08-M2T` | 35 → 35 | 2 | 0 | 88 → 92 | 557 | ghi chú bỏ "Phần này/Phần 3" làm chủ ngữ (nhẹ 16) |
-| `L08-03` | 55 → 58 | 4 | 0 | 124 → 131 | 661 | "Lunar Lander rời rạc hóa (Bài 07)", "Bảng $Q$, $4$ hành động", "Trực quan." (nhẹ 1, 2); bỏ "sau $2\,000$ lượt" trên mặt trang để không xuống dòng, đưa vào ghi chú cùng "chính sách cố định" (nhẹ 15) |
-| `L08-31` | 37 → 30 | 3 | 0 | 131 → 142 | 660 | $H=W=84$, $4\cdot84\cdot84=28\,224$ số; $4$ đến $18$ hành động; nguồn Mnih và cộng sự (2015) trong ghi chú; hình giữ $4\times H\times W$ (nhẹ 3) |
-| `L08-07` | 51 → 34 | 3 | 0 | 139 → 143 | 631 | bỏ dòng "Giả thiết:" (ý ở ghi chú và chuyển sang `L08-32`, TB2); ghi chú thêm xác suất $\epsilon_{\mathrm{exp}}$-tham lam $0{,}925$/$0{,}025$ (nhẹ 14) |
-| `L08-32` | 44 → 55 | 3 | 0 | 137 → 137 | 673 | dòng "Giả thiết:" đầy đủ (TB2, nhẹ 5); hình `frame-stack-markov.svg` dời nhãn $t-3$, $t-2$, $t-1$, $t$ lên trên vòng tròn (nhẹ 6) |
-| `L08-07b` | 27 → 38 | 6 | 1 | 103 → 116 | 698 | "mục tiêu $y$ (còn gọi là mục tiêu cập nhật)" ở lần dùng đầu (TB3); $\theta\leftarrow\theta+\alpha(y-q)$ vào công thức hiển thị; "Diễn giải:" trung tính (TB1); ghi chú kết bằng nhu cầu tách tham số tạo mục tiêu. Nhẹ 9 (gộp hai dòng tính) thử rồi bỏ: trong cột hẹp của `.grid2` dòng gộp bị ngắt giữa công thức, nên giữ hai dòng; đáy vẫn 698 |
-| `L08-07c` | 51 → 49 | 4 | 0 | 125 → 134 | 699 | "($C\in\mathbb N_+$)" trong dòng đồng bộ (nhẹ 8); ghi chú: mạng mục tiêu không đưa $\theta$ tới $10$ nhanh hơn ($0{,}9125$ so với $0{,}857$), $C=1$ trùng bán gradient (TB1, nhẹ 8); hình `target-network-timeline.svg` vẽ lại trên một trục giá trị: $\theta^-$ bằng $\theta$ tại các mốc $0$, $C$, $2C$ (nhẹ 7) |
-| `L08-08` | 53 → 53 | 5 | 1 | 137 → 146 | 633 | "Nhu cầu:" thay "Ký hiệu:" (TB5), tách thành hai dòng để mỗi dòng ≤ 20 âm tiết; bỏ "(còn gọi là …)" (TB3); dòng cuối rút gọn (TB5); ghi chú: "mục tiêu" khác "chính sách đích", $y_t$ là mẫu có kỳ vọng $(\mathcal TQ_{\theta^-})(O_t,A_t)$, $q_t$ khác $q_*$ (TB3, nhẹ 11) |
-| `L08-12` | 36 → 41 | 3 | 0 | 123 → 99 | 643 | "Nhu cầu:" (TB4, rút "cho phép", "khác nhau" để ≤ 20 âm tiết); bộ sáu gộp vào dòng "Ký hiệu:"; ví dụ chuyển sang `L08-12b` |
-| `L08-12b` | (mới) → 38 | 5 + bảng | 0 | — → 101 | 653 | trang mới (TB4) |
-| `L08-M3T` | 31 → 31 | 2 | 0 | 83 → 89 | 521 | ghi chú bỏ "Phần 2/Phần này/Phần 4" làm chủ ngữ (nhẹ 16) |
-
-Ghi nhớ cho mạch 4 (nhẹ 4): `L08-20` dùng $[b,4,H,W]$ với $H=W=84$, khớp `L08-31`.
-
-#### `L08-12b` Ví dụ: mục tiêu tại mẫu chuyển bị cắt ngắn (bước R2)
-
-- **Trang muốn nói gì:** mẫu chuyển chạm giới hạn số bước khi MDP chưa kết thúc ($R_{t+1}=1$, $Z_{t+1}=0$, $U_{t+1}=1$, $\max=4$, $\gamma=0{,}9$) vẫn bootstrap: $y_t=4{,}6$; mặt nạ gộp $1-(Z\lor U)$ cho $y_t=1$, hạ mục tiêu $3{,}6$ ở mọi mẫu chuyển chạm giới hạn.
-- **Phục vụ mạch nào và thế nào:** mạch 2, bước ví dụ và kiểm tra của trường hợp cắt ngắn (`L08-12` là bước hình thức), cùng khuôn với `L08-09` (bảng một hàng, một dòng tính, "Câu hỏi:", "Lời giải:", "Diễn giải:"). Đặt mẫu 1 của ví dụ xuyên suốt "mini-batch hai mẫu chuyển" (giả sử bị cắt ngắn) trước mạch 4.
-- **Vấn đề còn lại trước sửa:** `L08-12` sau S16 dồn định nghĩa, hình và ví dụ trên một trang, ví dụ nằm ở hai dòng cuối không có câu hỏi kiểm tra (rà lại mạch 2, TB4).
-- **Quyết định:** thêm (tách từ `L08-12`). Dữ liệu và câu chữ theo quyết định TB4 của điều phối viên; `data-note-topic-id` là `lec-08-topic-05`; ghi chú bài giảng giữ Ví dụ 08.8 (cùng số). Ghi chú diễn giả: phép tính mặt nạ gộp, hệ quả cho các quan sát gần cuối lượt, lỗi gộp cờ, nguồn Pardo và cộng sự (2018).
-- **Liên kết:** trước là `L08-12` (hai cờ, quy tắc mặt nạ); sau là `L08-M3T`. Mục tiêu hỗ trợ: mục tiêu 1 (phân biệt kết thúc với cắt ngắn).
-- **Mật độ:** 38 âm tiết (script 29 cộng 9 trong `.check`), 5 dòng chữ cộng bảng một hàng bốn cột (ngoại lệ ghi ở mục Ngoại lệ mật độ), 0 công thức hiển thị, 1 hộp câu hỏi, ghi chú diễn giả 101 âm tiết. Đáy nội dung 653 px.
-
-### Bản trước đợt sửa 2026-10-22
-
-Các mục dưới đây mô tả bản trước đợt sửa. Bản đồ bảy mạch cũ đã được thay ở bước C0; các bảng hành trình khái niệm, thời lượng và mục từng trang được thay khi sửa trang tương ứng.
-
-#### Bản đồ bảy mạch ngoài (đã thay ở C0)
-
-| mạch | range | chức năng | kết nối vào | đầu ra |
-|---|---|---|---|---|
-| M1 | `L08-01`, `L08-02`, `L08-04`, `L08-05`, `L08-03`, `L08-06` | Cầu nối từ bảng Q sang DQN; mốc 7+13 phút giữa `L08-03`/`L08-04` | Từ Bài 07; `L08-06` có câu nối sang giao diện mạng | Nhận ra cần tham số dùng chung và giới hạn của bảng |
-| M2 | `L08-07`–`L08-09`, `L08-12`–`L08-14` | Giao diện mạng, mục tiêu bootstrap, hai cờ và replay | Vào từ `L08-06`; mục tiêu có mặt nạ dẫn sang schema chuyển tiếp và nguồn batch | Hai mạng, bộ sáu thành phần và giới hạn của replay |
-| M3 | `L08-10`, `L08-15`, `L08-17`, `X01`, `L08-21`, `L08-11`, `L08-18`–`L08-20`, `L08-16`, `X02` | Đồ thị tính, loss, kiểm tra, vòng DQN, giả mã, tensor, đồng bộ và bài tập | Vào từ replay ở `L08-14`; hai đường tính đứng trước loss và hai trang kiểm tra đứng trước vòng hoàn chỉnh | Thuật toán hoàn chỉnh, gradient chỉ qua mạng online và kiểm cài đặt |
-| M4 | `L08-22`–`L08-25` | Gradient và ba bộ tối ưu (nhánh dọc linh hoạt) | Vào ngang từ `L08-22` sau M3 | Quy tắc cập nhật SGD/RMSprop/Adam theo tọa độ |
-| M5 | `L08-26` | Bảng so sánh và phạm vi chọn optimizer | Vào ngang từ `L08-22`; câu nối quay lại bất ổn cấu trúc | Chọn optimizer bằng thí nghiệm có kiểm soát |
-| M6 | `L08-28`, `L08-27`, `L08-29`, `L08-30` | Tương quan, replay, mạng mục tiêu và bộ ba nguy hiểm | Vào từ `L08-26`; tương quan dữ liệu đứng trước trang tổng hợp hai biểu hiện | Quan hệ nhân quả đúng: hai cơ chế giảm bất ổn, không bảo đảm hội tụ |
-| M7 | `L08-31`–`L08-34` + `X03` | Pipeline Atari, kiểm tra tổng hợp, ablation, hợp đồng DQN | Vào từ `L08-30`; `X03` là bài ablation dùng lại hai cơ chế; `L08-34` thu hồi bốn kết quả `L08-02` | Danh sách kiểm hợp đồng DQN |
-
-Ranh giới hai phía đã rà: M1↔M2 (`L08-06`→`L08-07`), M2↔M3 (`L08-14`→`L08-10`), M3↔M4 (`X02`→`L08-22`), M4↔M5 (`L08-25`→`L08-26`), M5↔M6 (`L08-26`→`L08-28`), M6↔M7 (`L08-30`→`L08-31`).
-
-#### Trang dùng chung giữa các mạch
-
-`L08-11` và `L08-20` được dùng chung trong bảng chu trình sáu bước dưới đây (xuất hiện ở nhiều cụm khái niệm) nhưng mỗi trang chỉ chiếm một vị trí vật lý và thời lượng của nó chỉ được tính một lần trong mạch M3; không tính hai lần.
-
-#### X03 gộp ứng dụng + kiểm tra
-
-`X03` gộp hai vai trò: ứng dụng (thiết kế ablation loại bỏ đúng một trong hai cơ chế replay/mạng mục tiêu) và kiểm tra (phân biệt dự đoán cơ chế với kết luận thực nghiệm qua các lần chạy độc lập). Gộp để không thêm trang mới và giữ 30 phút chữa bài đúng chuẩn.
-
-#### Hành trình khái niệm và thời lượng
-
-| cụm | chu trình | trang | đầu vào → sản phẩm | tuyến chính | linh hoạt |
-|---|---|---|---|---:|---:|
-| Mở bài | vấn đề → trực giác | `L08-01`–`L08-03` | Bảng Q → nhu cầu tham số dùng chung | 7 phút | 0 |
-| Q-learning làm cầu nối | hình thức → giới hạn | `L08-04`–`L08-06` | Cập nhật bảng → hành vi/chính sách đích và phạm vi kết luận | 13 phút | 0 |
-| Giao diện, mục tiêu và dữ liệu | vấn đề → trực giác → ví dụ → hình thức → ứng dụng → kiểm tra | `L08-07`–`L08-09`, `L08-12`–`L08-14` | Hai mạng đã khởi tạo → mục tiêu có mặt nạ, bộ sáu thành phần và replay | 25 phút | 0 |
-| Phép tính và vòng DQN | vấn đề → trực giác → ví dụ → hình thức → ứng dụng → kiểm tra | `L08-10`, `L08-15`, `L08-17`, `X01`, `L08-21`, `L08-11`, `L08-18`–`L08-20`, `L08-16`, `X02` | Batch từ replay → hai đường tính, loss, kiểm tra số, giả mã, tensor, đồng bộ và kiểm cài đặt | 35 phút | 0 |
-| Bộ tối ưu phụ trợ | chu trình rút gọn | `L08-22`–`L08-26` | Gradient loss → quy tắc cập nhật có phạm vi | 7 phút | 10 phút |
-| Bất ổn | vấn đề → trực giác → ví dụ → hình thức → ứng dụng → kiểm tra | `L08-28`, `L08-27`, `L08-29`, `L08-30`, `X03` | Tương quan và bootstrap đang học → mục tiêu di động, replay và bộ ba nguy hiểm | 13 phút | 0 |
-| Atari và tổng hợp | ứng dụng → kiểm tra | `L08-31`–`L08-34` | Lịch sử bốn khung → kiểm hợp đồng DQN | 10 phút | 0 |
-
-Tuyến chính có 110 phút, cộng 10 phút linh hoạt = 120 phút chính. Ba bài tập dọc có 30 phút chữa bài ngoài 120 phút chính: `X01`, `X02`, `X03`, mỗi bài 10 phút; đây không phải vượt giờ. Từ `L08-22`, đi ngang sang `L08-26` để giữ tuyến cốt lõi; đi xuống `L08-23`–`L08-25` cho 10 phút linh hoạt về SGD, RMSprop và Adam. Optimizer là công cụ phụ nên không chiếm một chu trình trọng tâm riêng.
-
-#### Chu trình sáu bước cho các khái niệm trọng tâm
-
-##### 1. Từ bảng Q sang biểu diễn DQN
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L08-03` | Bảng có một ô cho mỗi $(s,a)$ | Nêu được giới hạn không chia sẻ thông tin | Gộp với trực giác vì cùng một hình so sánh. |
-| Trực giác | `L08-03` | Tham số dùng chung | Giải thích được khái quát và giao thoa | Gộp với vấn đề; hai hệ quả đi cùng một phép thay thế. |
-| Ví dụ | `L08-06` | $|\mathcal S||\mathcal A|$ và không gian liên tục | So sánh được chi phí bảng với xấp xỉ hàm | Ví dụ định tính; không dùng cận mẫu thiếu giả thiết. |
-| Hình thức / thuật toán | `L08-07` | $o\in\mathcal O$, $a\in\mathcal A$ | Đọc được giao diện vector Q và lý do tách hai mạng | Cùng trang đặt phản ví dụ một mạng trước $\theta^-\leftarrow\theta$. |
-| Ứng dụng | `L08-20`, `L08-31` | Giao diện vector Q | Truy được đầu vào ảnh $[b,4,h,w]$ đến đầu ra $[b,|\mathcal A|]$ | Hai trang: hợp đồng tensor trước, pipeline Atari sau. |
-| Kiểm tra | `L08-32` | Lịch sử bốn khung | Phân biệt biểu diễn giàu thông tin với bảo đảm Markov | Không gộp. |
-
-Dữ kiện truyền xuyên cụm: $o$, $\mathcal A$ và $\mathbf q_\theta(o)$ từ `L08-07` được giữ nguyên ở `L08-20`, `L08-31` và `L08-32`.
-
-##### 2. Mục tiêu bootstrap và loss DQN (bản trước, thay bằng bảng mạch 4 của đợt sửa)
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L08-04`, `L08-07` | Phép sao lưu tối ưu Bellman và tham số dùng chung | Nhận ra một mạng đang học có thể làm đổi cả dự đoán lẫn mục tiêu | `L08-04` khôi phục mục tiêu bảng; `L08-07` đặt phản ví dụ trước giải pháp hai mạng. |
-| Trực giác | `L08-08` | $Q_\theta$, $Q_{\theta^-}$ đã khởi tạo | Xem bootstrap như nhãn hồi quy tạm thời | Không gộp. |
-| Ví dụ | `L08-09` | $R=-2$, $\gamma=0{,}9$, giá trị bootstrap 100 | Tính được hai mục tiêu khi $Z=0$ và $Z=1$ | Không gộp. |
-| Hình thức / thuật toán | `L08-10`, `L08-15`–`L08-17` | Batch $\{(O_i,A_i,R_i,O'_i,Z_i,U_i)\}_{i=1}^b$ | Viết đúng $y_i$, MSE, gather, $\operatorname{sg}$ và thứ tự đồng bộ | `L08-15` nối hai đường tính; `L08-16` đồng bộ sau cập nhật. |
-| Ứng dụng | `L08-20` | $b$, bốn khung Atari, $|\mathcal A|$ | Truy đủ $O,O'$, online/target, gather/max, $R,Z,U$ và loss | Không gộp với kiểm tra để người học thấy hợp đồng tensor trước khi tính. |
-| Kiểm tra | `X01`, `L08-21` | Batch hai mẫu, $y=(4{,}6,-2)$ | Tính loss và kiểm đúng dấu gradient | Bài dọc tính đủ; trang chính kiểm dấu cập nhật. |
-
-Dữ kiện truyền xuyên cụm: quy ước batch $(O_i,A_i,R_i,O'_i,Z_i,U_i)$, $i=1,\ldots,b$, bắt đầu ở `L08-10`, được dùng lại nguyên dạng ở `L08-17`, `L08-19`, `L08-20` và `L08-29`.
-
-##### 3. Bộ nhớ phát lại
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L08-11` | Chuyển tiếp liên tiếp từ một quỹ đạo | Nhận ra thu thập và tối ưu dùng hai nhịp khác nhau | Gộp với trực giác qua sơ đồ vòng huấn luyện. |
-| Trực giác | `L08-11` | Hai luồng tương tác và tối ưu | Giải thích vì sao cần nơi lưu rồi lấy lại dữ liệu | Gộp với vấn đề. |
-| Ví dụ | `L08-13` | Dòng thời gian các chuyển tiếp | Chỉ được các vị trí rải ra trong một mini-batch | Hình replay đồng thời minh họa cơ chế. |
-| Hình thức / thuật toán | `L08-12`–`L08-14` | Schema thời gian và final observation | Mô tả hai cờ, autoreset, bộ đệm vòng và giới hạn không i.i.d. | `L08-12` là tiên quyết schema; `L08-13` gộp ví dụ với hình thức. |
-| Ứng dụng | `L08-18`–`L08-19` | $\mathcal D$, $N$, $N_{\mathrm{start}}$, $b$, $F$ | Truy dấu lưu, làm nóng và lấy batch theo tần suất | Không gộp. |
-| Kiểm tra | `X02`, `L08-33` | Hai cờ, final observation và batch lấy lại | Sửa bốn lỗi: quan sát, mask, dừng gradient, gather | `X02` kiểm cài đặt; `L08-33` kiểm giải thích. |
-
-Dữ kiện truyền xuyên cụm: chuyển tiếp theo thời gian ở `L08-12` được lưu tại `L08-13`, rồi sau khi lấy batch đổi tên chỉ số sang $(O_i,A_i,R_i,O'_i,Z_i,U_i)$ ở `L08-19`.
-
-##### 4. Vòng DQN hoàn chỉnh (bản trước, thay bằng bảng mạch 4 của đợt sửa)
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L08-11` | Mạng cần vừa tương tác vừa học từ dữ liệu cũ | Xác định hai luồng phải ghép trong một vòng | Gộp với trực giác. |
-| Trực giác | `L08-11` | Vòng môi trường–replay–hai mạng | Kể được hướng đi của dữ liệu và gradient | Gộp với vấn đề bằng sơ đồ. |
-| Ví dụ | `L08-12` | Một chuyển tiếp có $Z$, $U$ và API tự reset | Phân biệt final observation, reset và mask bootstrap | Dùng một schema kiểm được thay cho ví dụ số mới. |
-| Hình thức / thuật toán | `L08-17`–`L08-19` | Loss batch, $N_{\mathrm{start}}$, $F$, $C$, $t$, $k_{\mathrm{opt}}$ | Truy dấu chọn, lưu, warmup, update, sync sau update và dừng | Giả mã tách hai trang để giữ cỡ chữ ít nhất 0,77 em. |
-| Ứng dụng | `L08-20`, `L08-31` | Batch và giao diện mạng | Áp dụng vòng vào ảnh Atari và hành động rời rạc | `L08-20` đặt trước kiểm tra số theo yêu cầu sư phạm. |
-| Kiểm tra | `L08-21`, `X02`, `L08-34` | Dấu gradient, mask, detach và sáu điều kiện | Phát hiện được cài đặt sai nghĩa DQN | Ba mức: số, code, danh sách kiểm. |
-
-Dữ kiện truyền xuyên cụm: $Z$ che bootstrap theo MDP đang mô hình hóa; $U$ điều khiển reset; $O_{t+1}$ là final observation nếu autoreset; $t$ đếm bước môi trường; $k_{\mathrm{opt}}$ tăng sau update rồi mới kiểm tra chu kỳ $C$.
-
-##### 5. Bất ổn, mạng mục tiêu và bộ ba nguy hiểm
-
-| bước | mã trang | kiến thức hoặc dữ kiện đầu vào | sản phẩm học tập | gộp / không áp dụng |
-|---|---|---|---|---|
-| Vấn đề | `L08-07`, `L08-27` | Một mạng vừa đổi dự đoán vừa đổi mục tiêu; dữ liệu phụ thuộc hành vi | Thấy phản ví dụ trước mạng mục tiêu và nối hai biểu hiện với deadly triad | `L08-07` đặt nguyên nhân sớm; `L08-27` quay lại ánh xạ cấu trúc. |
-| Trực giác | `L08-28` | Các quan sát gần nhau và chính sách thay đổi | Giải thích cỡ mẫu hiệu dụng và giới hạn replay | Không gộp. |
-| Ví dụ | `L08-29` | Một chuyển tiếp cố định qua mốc đồng bộ | Chỉ ra mục tiêu có thể đổi dù dữ liệu không đổi | Gộp với hình thức bằng hiệu $y_i^{\mathrm{new}}-y_i^{\mathrm{old}}$. |
-| Hình thức / thuật toán | `L08-29`–`L08-30` | $\theta^-\leftarrow\theta$, xấp xỉ hàm, bootstrap, khác chính sách | Nêu đúng quan hệ nhân quả và phạm vi deadly triad | `L08-29` gộp ví dụ–hình thức; `L08-30` tổng quát hóa. |
-| Ứng dụng | `X03` | Hai cơ chế replay và mạng mục tiêu | Thiết kế phép loại bỏ đúng một thành phần | Gộp với kiểm tra vì sản phẩm là một thiết kế thí nghiệm. |
-| Kiểm tra | `X03`, `L08-33` | Thước đo và nhiều lần chạy độc lập | Phân biệt dự đoán cơ chế với kết luận thực nghiệm | Không yêu cầu một số seed cố định; phải nêu cách tổng hợp độ phân tán. |
-
-Dữ kiện truyền xuyên cụm: cùng chuyển tiếp batch ở `L08-29` giữ nguyên $(O_i,A_i,R_i,O'_i,Z_i,U_i)$; chỉ tham số tạo phần bootstrap đổi tại mốc đồng bộ.
-
-##### Chu trình rút gọn: bộ tối ưu
-
-Optimizer không phải khái niệm trọng tâm của DQN trong bài này. `L08-22` nêu vai trò, miền siêu tham số và giới hạn; tuyến ngang đi sang `L08-26`. `L08-23`–`L08-25` là nhánh dọc 10 phút cho ba quy tắc. Bước “ví dụ tính số” và “kiểm tra riêng” ghi `không áp dụng`: nguồn không có ví dụ optimizer, còn việc thêm một bài tính mới sẽ lấy thời gian khỏi replay, mạng mục tiêu và loss.
-
-#### Bản đồ truyền dữ kiện
-
-- Chuyển tiếp $(O_t,A_t,R_{t+1},O_{t+1},Z_{t+1},U_{t+1})$ được định nghĩa ở `L08-12`; $O_{t+1}$ lấy từ final observation trước autoreset. Khi lấy batch, đổi tên thành $(O_i,A_i,R_i,O'_i,Z_i,U_i)$, $i=1,\ldots,b$, ở `L08-10`, `L08-17`, `L08-19`, `L08-20` và `L08-29`.
-- $b,N_{\mathrm{start}},N,F,C,t,k_{\mathrm{opt}}$ đi từ miền khai báo ở `L08-13`, `L08-16`, `L08-18` vào điều kiện tối ưu và đồng bộ ở `L08-19`.
-- Giao diện $\mathbf q_\theta(O)\in\mathbb R^{|\mathcal A|}$ ở `L08-07` đi vào `gather` ở `L08-19`–`L08-20` và pipeline Atari ở `L08-31`.
-- Ví dụ hai mẫu ở `X01` được tóm lại ở `L08-21`; cùng dấu sai số được dùng để kiểm hướng gradient.
-- Replay và mạng mục tiêu được tách ở `L08-13`–`L08-16`, hợp nhất trong công thức `L08-17`, rồi quay lại như hai cơ chế ở `L08-27`–`L08-30`.
-
-#### Ánh xạ lecture note → deck
-
-Mỗi trang có đúng một `data-note-topic-id`; một chủ đề có thể trải trên nhiều trang.
-
-| `note-topic-id` | `data-slide-id` |
-|---|---|
-| `lec-08-topic-01` | `L08-01`, `L08-02`, `L08-03`, `L08-06` |
-| `lec-08-topic-02` | `L08-07` |
-| `lec-08-topic-03` | `L08-08` |
-| `lec-08-topic-04` | `L08-09` |
-| `lec-08-topic-05` | `L08-12`, `X02` |
-| `lec-08-topic-06` | `L08-13` |
-| `lec-08-topic-07` | `L08-14`, `L08-28` |
-| `lec-08-topic-08` | `L08-10`, `L08-15` |
-| `lec-08-topic-09` | `X01`, `L08-17`, `L08-21` |
-| `lec-08-topic-10` | `L08-11`, `L08-18`, `L08-19` |
-| `lec-08-topic-11` | `L08-20` |
-| `lec-08-topic-12` | `L08-16`, `L08-27`, `L08-29`, `L08-30` |
-| `lec-08-topic-13` | `L08-04`, `L08-05` |
-| `lec-08-topic-14` | `L08-22`–`L08-26` |
-| `lec-08-topic-15` | `L08-31`–`L08-34`, `X03` |
-
-#### Từng trang chiếu
-
-| mã | luận điểm trung tâm | bước học tập | câu nối / lý do |
+| 1 bài toán | `L08-1-05` (quan sát Atari, bảng không lưu được), `L08-1-06` (Định nghĩa 08.1) | — | — | — |
+| 2 ví dụ | `L08-1-07` (xe đua với quan sát mức nóng, phi ví dụ của bài toán; mốc của Bài 07 ở `L08-2-10`) | — | — | — |
+| 3 ứng dụng có nguồn | `L08-1-09` | — | — | — |
+| 4 tính chất | `L08-2-01`–`L08-2-07` (mạng Q, trường hợp riêng, hàm mất mát TD, Mệnh đề 08.5, dừng gradient) | — | — | — |
+| 9 giới hạn có số | `L08-1-08`: với đặc trưng mức nóng, hiệu $o\,(w_{\mathrm{nh}}-w_{\mathrm{ch}})$ cùng dấu ở hai trạng thái | `L08-2-13`: $\delta(\tau_0)$ giữ $2$; sáu chuyển ở Mát đổi hành động ở Nóng | `L08-4-01`: $g=(-1;10)$, SGD đi $(\tfrac14;-\tfrac52)$ | `L08-5-01`: hai trạng thái cùng một khung, cùng $\mathbf q_\theta$ |
+| 5 ý tưởng + cập nhật tính tay | `L08-2-08`: $\tau_0$ từ $\theta=0$: $\theta=(0;\tfrac12)$ | `L08-3-01`–`L08-3-08` (bộ nhớ, Mệnh đề 08.9, mạng mục tiêu, mục tiêu DQN); `L08-3-08`: lô $\{\tau_0,\tau_1\}$, $\theta=(\tfrac14;\tfrac14)$ | `L08-4-01`: RMSProp một bước, $(\tfrac12;-\tfrac12)$ | `L08-5-01`, `L08-5-02`: hai khung chồng cho hai đầu vào khác nhau |
+| 6 listing + chạy tay | `L08-2-09` (dòng đổi so với Thuật toán 07.27 tô); `L08-2-10` | `L08-3-09`, `L08-3-10` (thân chính, hàm con); `L08-3-11`, `L08-3-12` | `L08-4-03` (dòng đổi của `BƯỚC-GRADIENT` tô, `adam_step`); `L08-4-04` (hàng SGD cạnh bên) | `L08-5-03` (dòng đổi của `DQN` tô, `stack_frames`, `clip_reward`); `L08-5-04` (chồng khung dịch một ô, `clip_reward` trên lượt 1) |
+| 7 cài đặt | ghi chú diễn giả `L08-2-09` | `L08-3-13`, `L08-3-14` | `L08-4-03` | ghi chú (dòng chú thích ▷) `L08-5-03` |
+| 8 đánh giá | `L08-2-11`–`L08-2-13` (mục tiêu di động, mẫu liền nhau, hai nguồn) | `L08-3-15`–`L08-3-19` (chi phí, 49 trò, phép thử loại bỏ, bộ ba bất ổn, Mệnh đề 08.16, ý tưởng chứng minh) | `L08-4-05` (bộ tối ưu không đổi bài toán học) | `L08-5-05` (cắt phần thưởng đổi bài toán; chồng khung không bảo đảm Markov) |
+| 10 câu hỏi, bài tập | `L08-2-14`, `L08-2-15` (Bài tập 08.3) | `L08-3-20`, `L08-3-21` (Bài tập 08.4) | `L08-4-06`, `L08-4-07` (Bài tập 08.5) | `L08-5-06`; bài tổng hợp `L08-5-07`, `L08-5-08` (Bài tập 08.6, lời giải trên mặt trang) |
+
+- **Vòng đủ** (DQN): hai cơ chế, mỗi cơ chế đi khung NT-RL-19 (nhu cầu từ `L08-2-12`, `L08-2-11`; trực quan; định nghĩa; ví dụ và phi ví dụ có số; liên hệ thực tế) → ý tưởng với câu "tương tự … nhưng khác ở …" và một cập nhật tính tay → listing thân chính và hàm con (hai trang tiếp nối) → chạy tay hiện dần trên lượt 1, rồi so với cách làm thô, cùng trường hợp riêng → "Cài đặt" (không khối mã; tên hàm của ghi chú ở dạng `code`) và cấu hình Atari → đánh giá: chi phí, kết quả có nguồn, phép thử loại bỏ, phạm vi bảo đảm (Mệnh đề 08.16, ý tưởng chứng minh ngay sau).
+- **Vòng rút gọn** (cách làm thô, hai cải tiến): giới hạn có số của công cụ trước → ý tưởng với một cập nhật tính tay → listing chỉ tô dòng đổi → chạy tay trên cùng dữ liệu, cột của công cụ trước cạnh bên → đánh giá. Điểm cài đặt của cách làm thô ở ghi chú diễn giả của listing; của tiền xử lý ở dòng chú thích ▷ của listing.
+- **Quan hệ tổng quát–riêng nói rõ trên mặt trang** (yêu cầu tác giả; mỗi câu viết "… là trường hợp riêng …"):
+  - hàm giá trị hành động tuyến tính của Bài 07 là trường hợp riêng của mạng Q không tầng ẩn; bảng $Q$ là trường hợp riêng với đầu vào chỉ thị (Hệ quả 08.3): `L08-2-04`;
+  - với lô một mẫu và mạng không tầng ẩn, cập nhật Q-learning bán gradient của Bài 07 là trường hợp riêng của bước gradient trên $L_B$ (Mệnh đề 08.5): `L08-2-06`; bảng chạy tay `L08-2-10` cho lại đúng số của Bài 07;
+  - Q-learning trực tuyến là trường hợp riêng của DQN với $N=1$, $\lvert B\rvert=1$, $N_{\mathrm{start}}=1$, $F=1$, $C=1$ (Hệ quả 08.13): `L08-3-12`; $C=1$ là trường hợp không có mạng mục tiêu: `L08-3-04` và Mệnh đề 08.16 (`L08-3-18`);
+  - RMSProp với $\rho=\beta_2$ là trường hợp riêng của Adam với $\beta_1=0$ và bỏ hiệu chỉnh độ chệch: `L08-4-03`.
+
+### 1.6 Màu (NT32)
+
+| Macro | Lớp | Đại lượng | Màu |
 |---|---|---|---|
-| `L08-01` | DQN thay bảng Q bằng mạng sâu. | mở vấn đề | Nối từ Bài 07. |
-| `L08-02` | Bốn sản phẩm học tập kiểm chứng được. | định hướng | Chuyển sang giới hạn của bảng. |
-| `L08-03` | Tham số chung tạo khái quát và giao thoa. | vấn đề, trực giác | Chuẩn bị cập nhật Q. |
-| `L08-04` | Q-learning dạng bảng khai báo mặt nạ, $\alpha_t>0$ và điều kiện biên của $\gamma$. | hình thức | Xác định mục tiêu và miền trước chính sách. |
-| `L08-05` | Hành vi khám phá khác phép tối ưu Bellman; phép cực đại không cần importance sampling. | hình thức, giới hạn | Nêu nguồn lệch hành vi thứ nhất. |
-| `L08-06` | Cận mẫu cần thiết lập, không chỉ chiều biểu diễn. | giới hạn | Dẫn sang giao diện mạng thay vì định lý thiếu giả thiết. |
-| `L08-07` | Phản ví dụ một mạng đặt mục tiêu di động trước giải pháp hai mạng. | vấn đề, hình thức | Khởi tạo $\theta^-\leftarrow\theta$ sau khi nguyên nhân đã rõ. |
-| `L08-08` | Bootstrap tạo nhãn hồi quy tạm thời từ mạng mục tiêu cố định theo đoạn. | trực giác | Dẫn tới ca kết thúc. |
-| `L08-09` | Kết thúc thật loại nhánh bootstrap. | ví dụ | Chuẩn bị mặt nạ trong loss. |
-| `L08-10` | Gather chọn hành động lưu; MSE chỉ truyền gradient qua mạng online. | hình thức | Dẫn tới bài tính. |
-| `X01` | Tính target, TD error, MSE và gradient. | kiểm tra | Hoàn tất cụm mục tiêu DQN. |
-| `L08-11` | Huấn luyện xen kẽ tương tác và tối ưu. | trực giác | Mở cụm thuật toán. |
-| `L08-12` | Kết thúc, cắt ngắn và autoreset có nghĩa khác nhau. | hình thức | Chốt schema và final observation trước khi lưu. |
-| `L08-13` | Replay có dung lượng, batch và hai nguồn lệch hành vi. | cơ chế | Dẫn tới giới hạn. |
-| `L08-14` | Replay không tạo mẫu i.i.d. | giới hạn | Chuyển sang mạng mục tiêu. |
-| `L08-15` | Đường dự đoán và đường tạo mục tiêu không nhận cùng gradient. | cơ chế | Nối hai mạng đã giới thiệu với lịch đồng bộ. |
-| `L08-16` | Đồng bộ dùng $k_{\mathrm{opt}}$ sau bước cập nhật. | hình thức | Hợp nhất thành loss. |
-| `L08-17` | Công thức đầy đủ dùng $(O_i,A_i,R_i,O'_i,Z_i,U_i)$, $i=1,\ldots,b$. | hình thức | Chuẩn bị giả mã. |
-| `L08-18` | Thu thập lưu final observation; khai báo warmup và tần suất. | thuật toán | Chuyển sang tối ưu. |
-| `L08-19` | Tối ưu sau warmup theo $F$; đồng bộ sau update theo $C$. | thuật toán | Chuyển sang tensor. |
-| `L08-20` | Batch Atari truy đủ hai mạng, gather, max, cờ, dtype và thiết bị. | ứng dụng | Đặt hợp đồng tensor trước kiểm tra số. |
-| `L08-21` | Dấu gradient khớp sai số của hai mẫu. | kiểm tra | Dẫn tới sửa giả mã. |
-| `X02` | Sửa final observation, mask MDP, dừng gradient và gather. | kiểm tra | Hoàn tất cụm thuật toán. |
-| `L08-22` | Optimizer chỉ biến gradient thành bước tham số; miền siêu tham số được khai báo. | vấn đề phụ | Trang ngang cốt lõi; đi xuống để xem chi tiết. |
-| `L08-23` | SGD dùng gradient hiện tại. | hình thức phụ | Nhánh dọc linh hoạt. |
-| `L08-24` | RMSprop chuẩn hóa theo moment bậc hai. | hình thức phụ | Phần linh hoạt. |
-| `L08-25` | Adam kết hợp moment bậc nhất và bậc hai. | hình thức phụ | Phần linh hoạt; đã sửa dấu `\quad`. |
-| `L08-26` | Chọn optimizer bằng thí nghiệm có kiểm soát. | ứng dụng, giới hạn | Trang ngang tiếp theo; quay lại bất ổn cấu trúc. |
-| `L08-27` | Hai biểu hiện bất ổn được ánh xạ vào deadly triad. | vấn đề | Tách nguyên nhân khỏi biện pháp giảm nhẹ. |
-| `L08-28` | Tương quan làm giảm thông tin mới trong batch. | trực giác | Nối lại replay. |
-| `L08-29` | Mạng mục tiêu làm chậm, không tạo ra, mục tiêu di động. | ví dụ, hình thức | Nối đúng quan hệ nhân quả với đồng bộ. |
-| `L08-30` | DQN vẫn chứa deadly triad. | giới hạn | Chuyển sang ứng dụng Atari. |
-| `L08-31` | Atari có giao diện quan sát–hành động–phần thưởng tối thiểu, không phải đặc tả tái lập. | ứng dụng | Kiểm tra giả thiết Markov. |
-| `L08-32` | Bốn khung không bảo đảm Markov. | kiểm tra | Chuẩn bị tổng hợp. |
-| `L08-33` | Bốn câu phân biệt cơ chế và phạm vi. | kiểm tra | Dẫn tới bài phân tích loại bỏ. |
-| `X03` | Thí nghiệm loại bỏ đổi đúng một thành phần và dùng cùng kế hoạch chạy cho mọi nhánh. | ứng dụng, kiểm tra | Không áp đặt một số seed cụ thể khi chưa có ngân sách. |
-| `L08-34` | Sáu điều kiện tạo hợp đồng DQN đúng nghĩa. | tổng hợp | Kết thúc bằng danh sách kiểm. |
+| `\tA` | `term-a` | phần thưởng $R$, $R_i$, $R_{t+1}$, $r$ | #B15A2B |
+| `\tB` | `term-b` | $\gamma$ | #1565C0 |
+| `\tC` | `term-c` | mục tiêu $y$, $y_i$; tham số mạng mục tiêu $\theta^-$ khi viết riêng; nhãn $2\gamma w^-$ của mảnh hai trạng thái | #7B5EA7 |
+| `\tD` | `term-d` | giá trị $Q_\theta$, $\mathbf q_\theta$, dự đoán $q$, $q_i$, $q_*$ | #00796B |
+
+- Màu khớp bộ hình (`scratchpad/lec08/hinh/danh-sach.md`: phần thưởng #B15A2B, mục tiêu và $\theta^-$ #7B5EA7, giá trị #00796B, nền đổi #FFE9A8) và Bài 05–07.
+- $\theta$, $\alpha$, $\delta_i$, $\nabla q_i$, $g$, $\nu$, $m$, $\kappa_C$ không tô; chúng được đánh dấu bằng `\underbrace` và dòng chú giải. Màu không bao giờ là kênh duy nhất: mỗi số hạng có nhãn hay chú giải bằng chữ.
+- Trong mục tiêu, $\tfrac12$ là $\gamma$ (xanh); trong quy tắc cập nhật, $\tfrac14$ là $\alpha$ (đen); trên mảnh hai trạng thái $\gamma=\tfrac34$ (xanh).
+- KaTeX: không `\tag`, không chữ Việt trong `\text{}` (NT26); trạng thái và hành động chữ đứng: $\mathrm M$, $\mathrm N$, $\mathrm Q$, $\mathrm{ch}$, $\mathrm{nh}$, $\theta_{\mathrm{ch}}$, $\theta_{\mathrm{nh}}$, $k_{\mathrm{opt}}$, $N_{\mathrm{start}}$, $\epsilon_{\mathrm{opt}}$. Nhãn `\underbrace` viết `_{(1)}`, chữ của nhãn ở dòng chú giải.
+
+### 1.7 Công thức trung tâm mỗi mạch (NT31, NT32)
+
+| Mạch | Công thức | Số hạng có nhãn | Dòng thay số (ví dụ của mạch) | Trang |
+|---|---|---|---|---|
+| 2 | $L_B(\theta)=\tfrac1{2\lvert B\rvert}\sum_i\bigl(\underbrace{\operatorname{sg}(\tC{y_i})}_{(1)}-\underbrace{\tD{q_i}}_{(2)}\bigr)^2$, $\tC{y_i}=\tA{R_i}+\tB\gamma(1-Z_i)\max_{a'}\tD{Q_\theta(O'_i,a')}$ | (1) mục tiêu, không nhận gradient; (2) dự đoán $Q_\theta(O_i,A_i)$, nhận gradient | $\tau_0$, $\theta=0$: $y=\tA2+\tB{\tfrac12}\cdot0=2$, $q=0$, $L_B=\tfrac12\cdot2^2=2$ | `L08-2-05` |
+| 2 | $-\nabla L_B=\tfrac1{\lvert B\rvert}\sum_i\underbrace{\delta_i}_{(1)}\underbrace{\nabla q_i}_{(2)}$ | (1) sai số TD của mẫu; (2) hướng chỉ qua đầu ra của hành động đã làm | $\tau_2$: $\delta=\tfrac{17}8$, $\nabla q=(0;1)$, hướng $(0;\tfrac{17}8)$ | `L08-2-06`, `L08-2-07` |
+| 3 | $\tC{y_i}=\underbrace{\tA{R_i}}_{(1)}+\tB\gamma\,\underbrace{(1-Z_i)}_{(2)}\,\underbrace{\max_{a'}Q_{\tC{\theta^-}}(O'_i,a')}_{(3)}$ | (1) thưởng một bước; (2) mặt nạ kết thúc; (3) giá trị tốt nhất ở quan sát kế, đọc trên mạng mục tiêu | $\tau_0$, $\theta^-=0$: $y=\tA2+\tB{\tfrac12}\cdot1\cdot0=2$; $\tau_3$, $Z=1$: $y=-10$ | `L08-3-05` |
+| 3 | $\kappa_C=\underbrace{2\tB\gamma}_{(1)}-\underbrace{(2\tB\gamma-1)(1-\alpha)^C}_{(2)}$ | (1) hệ số của nhãn đứng yên $2\gamma w^-$; (2) phần khoảng cách còn lại sau $C$ bước | $\tB\gamma=\tfrac34$, $\alpha=\tfrac14$, $C=2$: $\tfrac32-\tfrac12\cdot\tfrac9{16}=\tfrac{39}{32}$ | `L08-3-18` |
+| 4 | $\theta_j\leftarrow\theta_j-\alpha\,\dfrac{\overbrace{g_j}^{(1)}}{\underbrace{\sqrt{\nu_j}}_{(2)}+\epsilon_{\mathrm{opt}}}$, $\nu_j\leftarrow\rho\nu_j+(1-\rho)g_j^2$ | (1) gradient của tọa độ $j$; (2) độ lớn gradient trung bình của tọa độ đó | $\rho=\tfrac34$: $\nu=(\tfrac14;25)$, $\sqrt\nu=(\tfrac12;5)$, bước $(\tfrac12;-\tfrac12)$ | `L08-4-02` |
+| 5 | $\varphi_t=\bigl(\underbrace{x_{t-L+1}}_{(1)},\dots,\underbrace{x_t}_{(2)}\bigr)$ | (1) khung cũ nhất được giữ; (2) khung hiện tại | $L=4$: $(x_{t-3},x_{t-2},x_{t-1},x_t)$, $84\cdot84\cdot4=28\,224$ số | `L08-5-02` |
+
+- Mỗi trang có công thức trung tâm có một dòng "Trực quan." (NT31). Dòng thay số viết một phép tính mỗi dòng và kết thúc ở một số dùng lại ở trang sau.
+- Mỗi kết quả chính có dòng "vì" hay trang "Ý tưởng chứng minh" ngay sau: Hệ quả 08.3 (`L08-2-04`, "vì hai công thức trùng nhau từng chữ"), Mệnh đề 08.5 (`L08-2-06`, dòng đầu của khối hiển thị đạo hàm qua $\operatorname{sg}$), Mệnh đề 08.9 (`L08-3-07` "Ý tưởng chứng minh"), Hệ quả 08.13 (`L08-3-12`, câu mở trang; lý do ở ghi chú diễn giả), Mệnh đề 08.16 (`L08-3-18`; `L08-3-19` "Ý tưởng chứng minh"), Nhận xét 08.19 (`L08-4-05`, quy nạp theo dấu), Ví dụ 08.15 (`L08-5-05`, thế $v=(2;2)$ vào phương trình Bellman tối ưu).
+
+### 1.8 Ký hiệu và thuật ngữ
+
+- Ký hiệu theo Bảng ký hiệu của ghi chú. Vector viết $(a;b)$. Trên xe đua: $\theta=(\theta_{\mathrm{ch}};\theta_{\mathrm{nh}})$, $\mathbf q_\theta(o)=(Q_\theta(o,\mathrm{ch});Q_\theta(o,\mathrm{nh}))$; mạng chạy tay là mạng không tầng ẩn $\mathbf q_\theta(o)=o\,(\theta_{\mathrm{ch}};\theta_{\mathrm{nh}})$; mẫu chuyển viết $(\mathrm M,\mathrm{nh},2,\mathrm N)$ theo thứ tự quan sát, hành động, phần thưởng, quan sát kế.
+- Tên được giải thích ở lần dùng đầu trên mặt trang (yêu cầu tác giả 2026-12-27):
+  - DQN "mạng Q sâu (Deep Q-Network)", $\theta$ thay $w$: dòng "Ký hiệu:" `L08-1-02`; TD "sai phân thời gian (TD)": chú giải công thức `L08-1-02` (v3, theo nhận xét vòng 2: mỗi tên ở nơi sinh viên cần dùng);
+  - $O_t$ (quan sát): hình và hộp định nghĩa `L08-1-06`; $Q_\theta(o,a)$: hộp định nghĩa `L08-1-06`; mạng Q, $\mathbf q_\theta(o)$: định nghĩa `L08-2-01`;
+  - Mát (M), Nóng (N), Quá nhiệt (Q), chậm (ch), nhanh (nh), quan sát $o=1$, $o=2$: hình và dòng đầu `L08-1-07`; lượt 1 và $\tau_0,\dots,\tau_3$: dòng "Lượt 1, với ch: chậm, nh: nhanh:" `L08-1-07`, dùng lại ở mọi bảng chạy tay; $q_*$, $\pi_*$: `L08-1-07`;
+  - $\mathcal O$, $\mathcal A$: `L08-1-06`; $h(o)$, $u_a$ (tầng ẩn, hàng của tầng ra): `L08-2-02`; $\hat v(o,\theta)$: `L08-2-03`; $x(o)$, $e_a$: `L08-2-04`;
+  - lô $B$, cỡ lô $\lvert B\rvert$, $y_i$, $q_i$, $\delta_i$, $Z_i$, $\operatorname{sg}$, $L_B$: `L08-2-05`; $\nabla q_i$: `L08-2-06`;
+  - $\mathcal D$, dung lượng $N$: `L08-3-01`; $\theta^-$: định nghĩa `L08-3-03` (v3: cụm mẫu cũ chuyển ra sau mục tiêu DQN, nên $\theta^-$ có trước khi dùng); $C$: `L08-3-03`; $k_{\mathrm{opt}}$, $t$: `L08-3-08`; $U$: `L08-3-05`; $T$, $N_{\mathrm{start}}$, $F$: bảng `L08-3-09`; $\kappa_C$, $w$, $w^-$, $s_1$, $s_2$: `L08-3-18`;
+  - $g$: `L08-4-01`; $\nu$, $\rho$, $\epsilon_{\mathrm{opt}}$: `L08-4-02`; $m$, $\beta_1$, $\beta_2$, $\hat m$, $\hat\nu$: `L08-4-03`;
+  - $x_t$ (khung), $L$, $\varphi_t$: `L08-5-02`.
+- Thuật ngữ (VP-RL-11): tiếng Việt trước, tiếng Anh trong ngoặc ở lần đầu trên trang nội dung. Lần đầu: mạng Q (Q-network) `L08-2-01`; tầng ẩn (hidden layer), tầng ra (output layer) `L08-2-01`; lô (minibatch), phép dừng gradient (stop-gradient), hàm mất mát TD `L08-2-05`; phép chọn theo hành động `L08-2-07`; bộ nhớ phát lại (experience replay), bộ đệm vòng `L08-3-01`; tỉ số lấy mẫu quan trọng (importance sampling ratio) `L08-3-07`; mạng mục tiêu (target network), đồng bộ `L08-3-03`; cờ kết thúc, cờ cắt ngắn `L08-3-05`; phép thử loại bỏ (ablation) `L08-3-16`; bộ ba bất ổn (deadly triad) `L08-1-02`; bộ tối ưu thích nghi `L08-4-01`; SGD "hạ gradient ngẫu nhiên (stochastic gradient descent, SGD)" `L08-4-01`; hiệu chỉnh độ chệch (bias correction) `L08-4-03`; chồng khung hình (frame stacking) `L08-5-02`; cắt phần thưởng (reward clipping) `L08-5-03`.
+- Tên thuật toán và thủ tục viết hoa theo ghi chú: Q-HỌC-TRỰC-TUYẾN, DQN; CHỌN-ε-THAM-LAM, MỤC-TIÊU-CỰC-ĐẠI, BƯỚC-GRADIENT, LƯU-MẪU, RÚT-LÔ, MỤC-TIÊU-DQN, ĐỒNG-BỘ (Thuật toán 08.6, 08.12, Định nghĩa 08.8). Listing của mạch 4, 5 dùng tên hàm của ghi chú `adam_step`, `stack_frames`, `clip_reward` (chốt 11), không đặt tên thủ tục mới.
+- Tên hàm Python (ghi chú §2.3, §3.3, §4.1, §5): `q_net`, `grad_q`, `td_loss`, `gradient_step_batch`, `max_target`, `epsilon_greedy_action`, `online_q_learning`, `Replay` (`add`, `sample`), `dqn_target`, `train_dqn`, `rmsprop_step`, `adam_step`, `stack_frames`, `clip_reward`; notebook: `dqn_loss`, `gather`, `torch.no_grad()`.
+
+### 1.9 Câu hỏi mỗi mạch và hiểu nhầm (NT33, TB22)
+
+| Mạch | Trang | Câu hỏi | Đáp án đúng | Phương án sai ↔ hiểu nhầm (nguồn) |
+|---|---|---|---|---|
+| 1 | `L08-1-08` | Với $w_{\mathrm{ch}}\ne w_{\mathrm{nh}}$, chính sách tham lam nào đạt được? | B. luôn chậm hoặc luôn nhanh | A. cả bốn chính sách ↔ hai tham số cho hai trạng thái (đếm tham số thay cho xét dấu); C. chỉ $\pi_*$ ↔ Q-learning luôn tới $q_*$ (Bài 06 chỉ chứng minh cho bảng); D. không chính sách nào ↔ nhầm "không biểu diễn được $q_*$" với "không chọn được hành động" |
+| 2 | `L08-2-14` | Từ $\theta=(0;0)$, bước học $\tfrac18$, một bước Q-learning trực tuyến trên $\tau_0=(\mathrm M,\mathrm{nh},2,\mathrm N)$; sau bước, $\delta(\tau_0)$ bằng bao nhiêu? | C. $2$ ($q=\tfrac14$, $y=\tfrac94$) | A. $0$ ↔ hồi quy có nhãn cố định, bước đưa dự đoán tới nhãn (Sutton và Barto tr. in 202: bán gradient bỏ ảnh hưởng của tham số lên mục tiêu); B. $\tfrac74$ ↔ coi mục tiêu giữ $2$ (đúng khi có mạng mục tiêu, dùng lại ở `L08-3-04`); D. $\tfrac94$ ↔ lấy mục tiêu mới làm sai số, quên trừ dự đoán mới |
+| 3 | `L08-3-20` | Mảnh hai trạng thái, $\gamma=\tfrac34$, $\alpha=\tfrac14$, mạng mục tiêu với $C=2$, $w_0=1$; sau bốn cập nhật, $w$ bằng bao nhiêu? | C. $(\tfrac{39}{32})^2\approx1{,}49$ | A. $(\tfrac98)^4$ ↔ bỏ qua mạng mục tiêu, dùng hệ số một bước của Bài 07; B. $\tfrac{39}{32}$ ↔ đếm bốn cập nhật là một chu kỳ; D. $\tfrac32$ ↔ nhầm giới hạn $2\gamma$ của $\kappa_C$ với giá trị của $w$. Hiểu nhầm chung "mạng mục tiêu ngăn phân kỳ" (deck nguồn tr. 28 "replay memory và target network vẫn là thiết yếu"; Mnih và cộng sự 2013, tr. 6: không có bảo đảm) bị bác vì cả bốn phương án đều lớn hơn 1 |
+| 4 | `L08-4-06` | Notebook bỏ hệ số $\tfrac12$ của $L_B$, nên $g=(-2;20)$; bước đầu của Adam với $\alpha=\tfrac14$? | C. $(\tfrac14;-\tfrac14)$ | A. $(\tfrac12;-5)$ ↔ bước tỉ lệ với gradient như SGD trên $g$ mới; D. $(\tfrac14;-\tfrac52)$ ↔ bước SGD trên $g$ cũ; B. $(\tfrac18;-\tfrac18)$ ↔ coi bước tỉ lệ nghịch với gradient. Tính chất kiểm: bước Adam không đổi khi gradient nhân hằng dương (ghi chú §4.1, "Trong thực hành") |
+| 5 | `L08-5-06` | Bóng ở cột 3 bay xuống qua hàng 2, 3, 4, 5, bay lên qua 5, 4, 3, 2; đầu vào nào phân biệt hai trường hợp? (câu tự kiểm tra 1, §5.1) | C. bốn khung theo thứ tự | A. ảnh trung bình bốn khung ↔ "nhiều khung" đủ, quên thứ tự (ghi chú §5.1); B. bốn khung không thứ tự ↔ cùng ý; D. khung đầu và cuối, bỏ thứ tự ↔ chỉ cần hai mốc. Hai dãy qua cùng bốn ô nên A, B, D trùng nhau |
+
+- Mỗi câu đứng sau ý chính cuối của mạch (NT33, TB22), trước trang "Bài tập: …". Lời giải trên mặt trang (fragment) phân biệt đáp án đúng với từng phương án nhiễu (bài học Bài 05), và hình hay bảng lời giải là fragment hiện cùng "Lời giải:".
+- Câu hỏi của mạch 1 (`L08-1-08`, dàn ý A08) đứng ngay sau ví dụ xe đua, như `L07-1-08` của Bài 07; nó chỉ ra giới hạn mở mạch 2.
+
+### 1.10 Quy ước markup (`order_check.py`)
+
+- Mạch 1 `data-mach="mo-dau"`; mạch 2 `data-mach="chinh" data-bai-toan="1"`; mạch 3 `data-mach="chinh" data-bai-toan="1"`; mạch 4 và 5 `data-mach="cai-tien" data-bai-toan="1"`; mạch 6 `data-mach="tong-ket"`. Một bài toán (dàn ý mục 2).
+- Bài toán 1: `bai-toan` `L08-1-05` (đầu tiên), `vi-du` `L08-1-07`, `bai-toan` `L08-1-06` (Định nghĩa 08.1), `ung-dung` `L08-1-09`, `tinh-chat` đầu tiên `L08-2-01`; các trang này mang `data-bai-toan="1"`. Thứ tự lần đầu bai-toan → vi-du → ung-dung → tinh-chat đúng.
+- `data-thuat-toan` và `data-vai`:
+  - `q-hoc-truc-tuyen` (`L08-2-08`–`L08-2-15`), `data-vai="cai-tien"` ở `L08-2-09`: `y-tuong` `L08-2-08` trước listing, `chay-tay` `L08-2-10` ngay sau, `danh-gia` `L08-2-11`–`L08-2-13`;
+  - `dqn` (`L08-3-01`–`L08-3-21`), `data-vai="chinh"` ở `L08-3-09`, `L08-3-10` (listing hai trang tiếp nối): `y-tuong` `L08-3-01`, `L08-3-02`, `L08-3-03`–`L08-3-08`; `tinh-chat` `L08-3-06`; `y-tuong-chung-minh` `L08-3-07` (giữa ý tưởng và listing, không chen giữa listing và chạy tay); `chay-tay` `L08-3-11` (có `.fragment`), `L08-3-12`; `cai-dat` `L08-3-13`, `L08-3-14`; `danh-gia` `L08-3-15`–`L08-3-18`; `y-tuong-chung-minh` `L08-3-19`;
+  - `bo-toi-uu-thich-nghi` (`L08-4-01`–`L08-4-07`), `data-vai="cai-tien"` ở `L08-4-03`: `y-tuong` `L08-4-01`, `L08-4-02`, `chay-tay` `L08-4-04`, `danh-gia` `L08-4-05` (cài đặt ở ghi chú diễn giả `L08-4-03`);
+  - `tien-xu-ly` (`L08-5-01`–`L08-5-08`), `data-vai="cai-tien"` ở `L08-5-03`: `y-tuong` `L08-5-01`, `L08-5-02`; `chay-tay` `L08-5-04`; `danh-gia` `L08-5-05`.
+- Mỗi mạch `chinh`/`cai-tien` có `cau-hoi` và `bai-tap`: `L08-2-14`/`L08-2-15`, `L08-3-20`/`L08-3-21`, `L08-4-06`/`L08-4-07`, `L08-5-06`/`L08-5-07`, `L08-5-08`. Ghi chú diễn giả của `L08-1-09` có năm và "Nguồn".
+- Listing: `div.algo-listing-cols` (hai cột, `code-left`), `pre.algo-listing` > `code.hljs.nohighlight[data-noescape data-trim]`, `span.algo-name`, `span.line-changed` (dòng đổi), `span.algo-comment` ("▷ …"), một TAB mỗi mức thụt. Mỗi thủ tục ≤ 20 dòng, mỗi cột ≤ 14 dòng.
+- Chạy tay: `table.trace.calc`, mỗi lượt bấm một hàng `tr.trace-step.fragment[data-fragment-index]` ứng một lần chạy các dòng của listing (ghi ở ghi chú diễn giả); ô đổi `td.trace-cell-changed`; fragment chỉ thêm, không xóa.
+- Mã trang `L08-k-mm` (NGUYEN-TAC-HOC-PHAN §5): bìa `L08-1-01`; trang tiêu đề mạch `L08-k-00`, `id="mach-k"`, `section.strand-title`. Ánh xạ từ mã dàn ý ở mục 7.1.
+- Không có "Bước <số>" trên mặt trang hay trong ghi chú diễn giả; không mã trang, không huy hiệu số ngoài danh sách đánh số trên cùng trang; không nêu tên hay số hiệu bài sau trên mặt trang (`luat-co-dinh.md`).
+
+### 1.11 Sơ đồ neo (TB2, NT-RL-14)
+
+- `anchor-chain-deck.svg` (khối bài toán "Điều khiển từ quan sát lớn" → "Q-learning trực tuyến với mạng" → "DQN: bộ nhớ phát lại, mạng mục tiêu" → "Bộ tối ưu thích nghi" → "Tiền xử lý ảnh Atari" → "Tổng kết"; dưới mũi tên là giới hạn mở khối sau) ở `L08-1-04`.
+- `anchor-chain-l6.svg` (cùng chuỗi, dưới mỗi khối một giới hạn định tính, TB32) ở `L08-6-01`, sau khi bỏ nhãn "Bài 09: chệch cực đại" (H1 ở mục "Hình cần vẽ"; `luat-co-dinh.md`: không nêu tên bài sau trên mặt trang).
+- Trang tiêu đề mạch không có bản thu nhỏ: NT-RL-18 chỉ cho `h2` và `p.strand-keys`, như deck 04–07. Bản thu nhỏ `anchor-chain-l2…l5.svg` không dùng (mục 7, lệch 2; mục 8, điểm 1).
+
+## 2. Bản đồ mạch
+
+| Mạch | `data-mach` | Trang tiêu đề mạch | Chức năng | Đầu vào | Đầu ra | Đóng góp cho câu hỏi trung tâm | Trang | Phút |
+|---|---|---|---|---|---|---|---:|---:|
+| 1. Mở đầu | `mo-dau` | không (bìa `L08-1-01`) | quan sát Atari quá lớn cho bảng; xe đua với quan sát mức nóng và mốc của Bài 07; câu hỏi về chính sách đạt được; Định nghĩa 08.1; ứng dụng; câu hỏi trung tâm | Bài 07: $\hat q(s,a,w)=w_a^\top x(s)$ trên đặc trưng chọn tay, Q-learning bán gradient có đủ bộ ba bất ổn | $28\,224$ số mỗi quan sát Atari; trên xe đua, mọi $w$ chỉ cho "luôn chậm" hay "luôn nhanh" | nêu câu hỏi; cho thấy cần một hàm tự học đặc trưng | 10 | 12 |
+| 2. Mạng Q và hai nguồn bất ổn của Q-learning trực tuyến | `chinh`, bài toán 1 | `L08-2-00` (`#/2`) | mạng Q, trường hợp riêng; hàm mất mát TD, dừng gradient, Mệnh đề 08.5; cách làm thô Q-HỌC-TRỰC-TUYẾN (vòng rút gọn); hai nguồn bất ổn có số | mạng thay đặc trưng tay; cần cách học nó từ mẫu chuyển | $\theta=(\tfrac58;-5)$ sau lượt 1, trùng Bài 07; $\delta(\tau_0)$ giữ $2$; sáu chuyển ở Mát đổi hành động ở Nóng | học mạng bằng bước gradient trên mục tiêu Q-learning, và hai lý do việc học đó bất ổn | 16 | 27 |
+| 3. DQN: bộ nhớ phát lại và mạng mục tiêu | `chinh`, bài toán 1 | `L08-3-00` (`#/3`) | bộ nhớ phát lại, Mệnh đề 08.9; mạng mục tiêu; mục tiêu DQN; DQN vòng đủ; Hệ quả 08.13; cài đặt, cấu hình Atari; chi phí, 49 trò, phép thử loại bỏ; bộ ba bất ổn, Mệnh đề 08.16 | cần mục tiêu đứng yên và mẫu không liền nhau | $\theta=(\tfrac38;-\tfrac{129}{64})$ sau lượt 1; trường hợp riêng cho lại $(\tfrac58;-5)$; $\kappa_C>1$ với mọi $C$ | hai cơ chế ổn định có bằng chứng thực nghiệm; không bảo đảm hội tụ | 22 | 42 |
+| 4. Bộ tối ưu thích nghi | `cai-tien`, bài toán 1 | `L08-4-00` (`#/4`) | giới hạn: một bước học chung; RMSProp; Adam (vòng rút gọn, cấu hình thực ở ghi chú diễn giả); bộ tối ưu không đổi bài toán học | trên lô $\{\tau_1,\tau_3\}$, $g=(-1;10)$ | SGD $(\tfrac14;-\tfrac52)$, RMSProp $(\tfrac12;-\tfrac12)$, Adam $(\tfrac14;-\tfrac14)$; $w$ của mảnh hai trạng thái vẫn tăng | bước đều hơn giữa các tọa độ, không thêm bảo đảm | 8 | 13 |
+| 5. Tiền xử lý quan sát Atari | `cai-tien`, bài toán 1 | `L08-5-00` (`#/5`) | giới hạn: một khung không Markov; chồng khung; tiền xử lý của DQN (vòng rút gọn); chạy tay chồng khung; so sánh cắt phần thưởng; bài tổng hợp | mục tiêu theo $O_{t+1}$ cần quan sát Markov; một khung không cho hướng bay | chồng khung phân biệt hai hướng bay; $q_*$ sau cắt $(2;2;2;-1)$; bài tổng hợp $\theta=(\tfrac58;\tfrac{25}{64})$ | chồng khung giữ thông tin chuyển động, không bảo đảm Markov; cắt phần thưởng cho một bước học chung, với cái giá đổi bài toán | 9 | 15 |
+| 6. Tổng kết | `tong-ket` | `L08-6-00` (`#/6`) | kết quả chính; bốn phương pháp trên sơ đồ neo; câu trả lời có điều kiện; câu hỏi tự kiểm tra; bài tập về nhà; tài liệu | mạch 1–5 | câu trả lời của bài; giới hạn: không bảo đảm hội tụ, quan sát chỉ gần Markov | trả lời câu hỏi trung tâm kèm giả thiết | 7 | 11 |
+| **Tổng** | | | | | | | **72** | **120** |
+
+**Liên kết giữa các mạch.**
+
+- 1 → 2: với đặc trưng mức nóng, hiệu $o\,(w_{\mathrm{nh}}-w_{\mathrm{ch}})$ cùng dấu ở Mát và Nóng, nên cần một hàm học đặc trưng từ mức nóng (mặt trang: `L08-1-08`, câu nối `L08-2-01`).
+- 2 → 3: $\delta(\tau_0)$ giữ $2$ sau mọi bước, và sáu mẫu liền nhau ở Mát đổi hành động ở Nóng; cần mục tiêu cố định một thời gian và lô trộn mẫu cũ với mới (mặt trang: `L08-2-13`; câu nối `L08-3-03`; ghi chú diễn giả `L08-3-01`).
+- 3 → 4: mỗi bước tối ưu của DQN dùng một bước học $\alpha$ chung, trong khi trên lô $\{\tau_1,\tau_3\}$ hai tọa độ gradient lệch mười lần (mặt trang: `L08-4-01`).
+- 4 → 5: bộ tối ưu đổi bước, nhưng mục tiêu theo $O_{t+1}$ vẫn cần quan sát Markov, mà một khung Atari không cho vận tốc (mặt trang: `L08-4-05`, `L08-5-01`).
+- 5 → 6: mọi cải tiến giữ mục tiêu Q-learning một bước và đủ ba yếu tố của bộ ba bất ổn; bằng chứng ổn định là thực nghiệm (mặt trang: `L08-5-05`, `L08-6-01`, `L08-6-02`).
+
+Số trang: 72 ≤ 72 (mục 6). Dàn ý có 66 trang; chênh lệch ở mục 7 (lệch 4–9). Danh sách 72 mã trang ở mục 7.1 là chuẩn.
+
+## 3. Mục từng trang
+
+### Mạch 1. Mở đầu
+
+`#/1`, `data-mach="mo-dau"`, `L08-1-01`–`L08-1-10`, 10 trang, 12 phút; ghi chú phần mở chương, tiên quyết, §1.1–§1.3.
+
+**Dòng dẫn (cho người viết, không lên trang).** Từ quan sát Atari quá lớn cho một bảng, phát biểu bài toán điều khiển từ quan sát lớn; xe đua là bản tính tay của bài toán và cho thấy đặc trưng chọn tay của Bài 07 giới hạn các chính sách tham lam đạt được.
+
+**Câu chuyện.** Bài 07 thay bảng bằng hàm tuyến tính trên đặc trưng chọn trước, và cách học đó có đủ bộ ba bất ổn. Trên Atari, một quan sát có $28\,224$ số, nên không bảng nào lưu được, và đặc trưng chọn tay phụ thuộc từng trò. Bài toán điều khiển từ quan sát lớn đòi học $Q_\theta(o,a)$ từ tương tác, với quan sát Markov và tập hành động hữu hạn. Xe đua thỏa mọi giả thiết trừ quan sát lớn; với đặc trưng mức nóng, hiệu nhanh trừ chậm ở Nóng gấp đôi ở Mát, nên chỉ "luôn chậm" và "luôn nhanh" đạt được, không đạt $\pi_*$. DQN trên Atari là ứng dụng xuyên bài; câu hỏi trung tâm hỏi cách học mạng Q cho ổn định.
+
+**Thứ tự trên deck.** bìa → tiên quyết → mục tiêu → nội dung → quan sát Atari (`bai-toan`) → bài toán điều khiển từ quan sát lớn (`bai-toan`, Định nghĩa 08.1) → xe đua (`vi-du`, phi ví dụ của bài toán) → câu hỏi về chính sách đạt được → ứng dụng (`ung-dung`) → vấn đề trung tâm. Thứ tự theo góp ý mạch 1 vòng 1, §6: bài toán phát biểu trước, xe đua làm phi ví dụ ngay sau định nghĩa. `order_check.py` chỉ xét lần đầu của mỗi bước: `bai-toan` `L08-1-05` → `vi-du` `L08-1-07` → `ung-dung` `L08-1-09` → `tinh-chat` `L08-2-01`.
+
+**Cụm khái niệm.** Mạch 1 không có khái niệm cốt lõi mới. Bài toán (Định nghĩa 08.1) là khung của bài (mục 1.4); phi ví dụ của nó (xe đua, chỉ hai quan sát) ở mặt trang `L08-1-07`. Giới hạn của đặc trưng chọn tay (`L08-1-08`) là đầu vào của mạng Q (`L08-2-01`).
+
+#### `L08-1-01` Mạng Q sâu: bộ nhớ phát lại và mạng mục tiêu
+- **Dữ liệu:** `data-buoc="bia"`; section ngoài `data-mach="mo-dau"`. Mã dàn ý A01.
+- **Mặt trang:**
+  - h3: "Học tăng cường và lập kế hoạch · Bài 08"
+  - h1: "Mạng Q sâu: bộ nhớ phát lại và mạng mục tiêu"
+  - "Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội"
+  - "Năm học 2026–2027, học kỳ 1"
+- **Số đếm:** không đếm (bìa). Không dòng luận điểm (NT-RL-8, sửa 2026-12-26).
+- **Ghi chú diễn giả:** Bài 07 học giá trị hành động bằng hàm tuyến tính trên đặc trưng chọn trước. Bài này thay hàm đó bằng một mạng nơ-ron nhận thẳng quan sát, gọi là mạng Q. Học mạng Q từng chuyển một thì bất ổn vì hai lý do; DQN thêm bộ nhớ phát lại và mạng mục tiêu để giảm hai lý do đó. Cuối bài là bộ tối ưu thích nghi và cách xử lý ảnh Atari. (≈ 95 âm tiết)
+- **Lý do:** NT11, NT-RL-8. **Mục tiêu:** khung. **Liên kết:** → tiên quyết.
+- **Quyết định:** sửa (bìa cũ `L08-01` mang tên tiếng Anh "Deep Q-Learning"; tên tiếng Việt trước theo VP-RL-11, dàn ý 1.0; không dòng luận điểm, NT-RL-8).
+
+#### `L08-1-02` Tiên quyết: Q-learning bán gradient
+- **Dữ liệu:** `data-buoc="tien-quyet"`. Mã dàn ý A02.
+- **Mặt trang:**
+  - "**Nhắc lại:**"
+  - hiển thị: $$w\leftarrow w+\alpha\,\underbrace{\bigl[\tC{Y_t}-\tD{\hat q(S_t,A_t,w)}\bigr]}_{(1)}\,\underbrace{\nabla_w\tD{\hat q(S_t,A_t,w)}}_{(2)},\qquad \tC{Y_t}=\tA{R_{t+1}}+\tB\gamma\max_a\tD{\hat q(S_{t+1},a,w)}$$
+  - chú giải: "(1) sai số sai phân thời gian (TD) · (2) hướng tăng"
+  - "Bộ ba bất ổn (deadly triad) vẫn đủ khi dùng mạng."
+  - "**Ký hiệu:** DQN, mạng Q sâu (Deep Q-Network); $\theta$ thay $w$."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** TD là sai phân thời gian: hiệu giữa mục tiêu một bước và dự đoán. Mục tiêu $Y_t$ phụ thuộc $w$, nhưng Bài 07 coi nó là hằng khi lấy đạo hàm, nên cập nhật gọi là bán gradient. Bộ ba bất ổn gồm xấp xỉ hàm, bootstrap và học khác chính sách; khi cả ba có mặt, tham số có thể phân kỳ, như trên mảnh hai trạng thái của Bài 07, nơi mỗi bước nhân $w$ với $1+\alpha(2\gamma-1)$. Trong bài này, tác tử nhận quan sát $O_t$ của trạng thái $S_t$; mạng Q sâu thay hàm tuyến tính và vẫn giữ đủ ba yếu tố. Bài cũng dùng mạng nhiều tầng với hàm kích hoạt ReLU, $\max(0;z)$, và lan truyền ngược để tính gradient theo mọi tham số. Mặt trang nói thẳng: thay hàm tuyến tính bằng mạng thì cả ba yếu tố vẫn còn, nên việc học vẫn có thể phân kỳ. Bài này viết $O_t$ cho quan sát của trạng thái $S_t$ và $\theta$ cho tham số thay $w$. (≈ 170 âm tiết)
+- **Lý do:** NT11 ("Nhắc lại:" theo mục tiên quyết của ghi chú); DQN, TD có tên đầy đủ trước trang mục tiêu (yêu cầu tác giả 2026-12-27); bộ ba bất ổn trên mặt trang để chữ "ổn định" của câu hỏi trung tâm có lý do (góp ý mạch 1, §3.4). **Mục tiêu:** khung, 1, 2. **Liên kết:** ← bìa; → mục tiêu.
+- **Quyết định:** sửa (ba trang tiên quyết cũ `L08-01b`, `L08-01b2`, `L08-01c` gộp thành một; mạng nhiều tầng sang ghi chú diễn giả để giữ trần 40).
+
+#### `L08-1-03` Mục tiêu học tập
+- **Dữ liệu:** `data-buoc="muc-tieu"`. Mã dàn ý A03.
+- **Mặt trang:**
+  - "Sau bài này, sinh viên có thể:"
+  - `ol`, mỗi mục hiện dần: năm dòng của bảng mục 1.3, đúng chữ.
+- **Số đếm:** ≈ 64 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Dòng một: viết mục tiêu, dự đoán và hàm mất mát trên một lô mẫu, rồi tính gradient. Dòng hai: chạy tay Q-learning với mạng trên lượt 1 và đo mục tiêu di động cùng mẫu liền nhau. Dòng ba: chạy tay DQN với bộ nhớ bốn mẫu và mạng mục tiêu đồng bộ mỗi hai bước, và nêu các giả thiết để mẫu cũ cho đúng kỳ vọng của mục tiêu. Dòng bốn: tính hệ số chu kỳ trên mảnh hai trạng thái. Dòng năm: tính một bước SGD, RMSProp, Adam, và tác động của cắt phần thưởng lên giá trị tối ưu của xe đua. (≈ 145 âm tiết)
+- **Lý do:** NT11, NT-RL-13 (3–5 dòng), NT34 (bảng ở mục 1.3). **Mục tiêu:** cả năm. **Liên kết:** ← tiên quyết; → nội dung.
+- **Quyết định:** sửa `A03` của dàn ý (năm dòng gộp sáu mục tiêu của ghi chú: mục tiêu 3 và 4 của ghi chú thành dòng 3; mục 7, lệch 1).
+
+#### `L08-1-04` Nội dung
+- **Dữ liệu:** `data-buoc="noi-dung"`. Mã dàn ý A04.
+- **Mặt trang:**
+  - `ol`:
+    - "Mở đầu"
+    - "Mạng Q và hai nguồn bất ổn của Q-learning trực tuyến"
+    - "DQN: bộ nhớ phát lại và mạng mục tiêu"
+    - "Bộ tối ưu thích nghi"
+    - "Tiền xử lý quan sát Atari"
+    - "Tổng kết"
+  - hình: `anchor-chain-deck.svg` (rộng 820 px); alt: "Sơ đồ của bài, sáu khối nối bằng mũi tên. Bài toán: điều khiển từ quan sát lớn, ảnh Atari và xe đua. Cách làm thô: Q-learning trực tuyến với mạng, học từng chuyển. Thuật toán: DQN với bộ nhớ phát lại và mạng mục tiêu, lô rút từ bộ nhớ. Cải tiến: bộ tối ưu thích nghi, bước theo tọa độ. Cải tiến: tiền xử lý ảnh Atari, chồng bốn khung. Tổng kết: kết quả, bài tập. Dưới các mũi tên là giới hạn mở khối sau: hai nguồn bất ổn, một bước học chung, một khung thiếu vận tốc."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Mạch 2 dựng mạng Q, viết hàm mất mát TD và chạy cách làm thô: Q-learning trực tuyến với mạng, học từng chuyển. Cách đó bất ổn vì hai lý do có số đo trên xe đua. Mạch 3 sửa hai lý do bằng bộ nhớ phát lại và mạng mục tiêu, được DQN, rồi xét DQN còn thiếu bảo đảm gì. Mạch 4 đổi bộ tối ưu, mạch 5 xử lý ảnh Atari và phần thưởng. Mỗi mũi tên giữ phần trước và thêm đúng một cơ chế. (≈ 115 âm tiết)
+- **Lý do:** NT11, TB2 (sơ đồ neo). **Mục tiêu:** khung. **Liên kết:** ← mục tiêu; → quan sát Atari.
+- **Quyết định:** sửa (bảy mạch của bản cũ thành sáu; hình neo mới `anchor-chain-deck.svg`).
+
+#### `L08-1-05` Quan sát Atari quá lớn cho một bảng
+- **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`. Mã dàn ý A06 (Ví dụ 08.1).
+- **Mặt trang:**
+  - "Một quan sát Atari gồm bốn khung ảnh $84\times84$."
+  - hiển thị: $$84\cdot84\cdot4=28\,224,\qquad 2^{28\,224}\approx1{,}86\cdot10^{8\,496}$$
+  - "Dù mỗi số chỉ nhận hai giá trị, bảng $\tD Q$ vẫn quá lớn."
+  - hình: `representation-three-deck.svg` (rộng 820 px; hình mới, H4); alt: "Ba cột cùng nhận một quan sát. Bảng Q: hàng là quan sát, cột là hành động, ô vừa cập nhật tô đậm, các hàng chưa gặp để trắng. Hàm tuyến tính: quan sát đi qua khối đặc trưng chọn trước có biểu tượng khóa, rồi tới các trọng số học được. Mạng Q: quan sát đi qua khối đặc trưng học được, rồi tới các giá trị hành động; cả hai khối có tham số học."
+  - "Đặc trưng chọn tay phụ thuộc từng trò."
+- **Số đếm:** ≈ 30 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Máy Atari 2600 trả khung $210\times160$ điểm ảnh, $128$ màu, $60$ khung mỗi giây; DQN thu nhỏ mỗi khung còn $84\times84$ và ghép bốn khung gần nhất. Dòng hiển thị: số các số của một quan sát, và số quan sát khác nhau nếu mỗi số chỉ nhận hai giá trị; phần lớn quan sát vì thế chỉ gặp một lần. Trước DQN, các phương pháp học tăng cường trên Atari học hàm tuyến tính trên đặc trưng thiết kế theo hiểu biết về trò chơi. Hình đặt ba cách biểu diễn cạnh nhau: bảng lưu riêng từng ô, hàm tuyến tính học trọng số trên đặc trưng cố định, mạng Q học cả đặc trưng. Ở hai cột sau, một cập nhật có thể đổi dự đoán ở quan sát chưa gặp. (≈ 175 âm tiết)
+- **Lý do:** NT-RL-14 bước 1 (bài toán: quan sát lớn, bảng và đặc trưng tay không dùng được); số liệu Ví dụ 08.1; NT30 (hình ba cột thay câu về tham số dùng chung, góp ý mạch 1, §3.1). **Mục tiêu:** khung. **Liên kết:** ← nội dung; → bài toán.
+- **Quyết định:** sửa (trang cũ `L08-03`, hình `table-vs-dqn.svg`; hình mới ba cột H4; kết quả 43/49 trò chuyển về trang đánh giá `L08-3-15` để không nêu đánh giá trước thuật toán; mục 7, lệch 7).
+
+#### `L08-1-06` Bài toán điều khiển từ quan sát lớn
+- **Dữ liệu:** `data-buoc="bai-toan"`, `data-bai-toan="1"`. Mã dàn ý A08 (Định nghĩa 08.1).
+- **Mặt trang:**
+  - "$p$ cố định, chưa biết; $\mathcal A$ hữu hạn."
+  - hình: `markov-observation-deck.svg` (rộng 640 px; hình mới, H5); alt: "Ô (O_t, A_t) nối tới cụm ba ô có nhãn phân phối: phần thưởng, quan sát kế, cờ kết thúc. Một đường nét đứt từ ô lịch sử cũ tới cụm ba ô, gạch chéo, ghi không cần lịch sử."
+  - hộp: "**Định nghĩa.** Khi hầu hết $O_t$ chỉ gặp một lần, học $\tD{Q_\theta(o,a)}$ từ tương tác để chính sách tham lam có lợi tức kỳ vọng cao."
+- **Số đếm:** ≈ 34 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Hàm động lực $p$ không đổi theo thời gian và tác tử không đọc nó; phần thưởng bị chặn và $\gamma$ nhỏ hơn 1. Hình nói rằng biết quan sát và hành động hiện tại thì phân phối của phần thưởng, quan sát kế và cờ kết thúc không phụ thuộc lịch sử cũ hơn; nhờ đó mục tiêu Q-learning viết được theo quan sát kế như ở Bài 06. Bài toán không cấm tiền xử lý ảnh: nó chỉ bỏ giả định có sẵn đặc trưng chọn tay. Phi ví dụ ở trang sau: xe đua thỏa mọi giả thiết trừ quan sát lớn. Atari không thỏa giả thiết Markov với một khung; mạch 5 xét chồng khung, không bảo đảm Markov. (≈ 165 âm tiết)
+- **Lý do:** NT-RL-14 bước 1 (bài toán: có gì, cần gì); hình giả thiết Markov thay bảng cụm cụt (góp ý mạch 1, §3.5; NT30); thứ tự Atari → bài toán → xe đua theo góp ý mạch 1, §6. **Mục tiêu:** khung. **Liên kết:** ← Atari; → xe đua.
+- **Quyết định:** sửa `A08` của dàn ý (hình và một hộp thay các dòng "Đầu vào:", "Đầu ra:"; câu hỏi của A08 tách sang `L08-1-08`; dời lên trước xe đua, mục 7, lệch 13).
+
+#### `L08-1-07` Xe đua với quan sát mức nóng
+- **Dữ liệu:** `data-buoc="vi-du"`, `data-bai-toan="1"`. Mã dàn ý A07 (Ví dụ 08.2).
+- **Mặt trang:**
+  - "Tác tử chỉ thấy mức nóng $o$; $\tB\gamma=\tfrac12$."
+  - hai cột (`grid2 fig-left`):
+    - hình: `racing-observation-deck.svg` (rộng 600 px); alt: "Xe đua. Ba nút Mát (M), Nóng (N), Quá nhiệt (Q) ghi kết thúc, giá trị 0. Mỗi cạnh ghi hành động chậm hay nhanh, dấu hỏi cho xác suất bị che, và phần thưởng: từ Mát, chậm +1 về Mát, nhanh +2 sang Mát hay Nóng; từ Nóng, chậm +1 sang Mát hay Nóng, nhanh −10 vào Quá nhiệt. Dưới Mát ghi o = 1, dưới Nóng ghi o = 2."
+    - bảng (ô lớn nhất mỗi hàng viền đậm):
+
+      | $\tD{q_*}$ đã biết | chậm | nhanh |
+      |---|---:|---:|
+      | Mát | $\tfrac{11}4$ | $\tfrac72$ |
+      | Nóng | $\tfrac52$ | $-10$ |
+
+  - "Lượt 1, với ch: chậm, nh: nhanh:"
+  - hiển thị: $$\mathrm M\xrightarrow[\tau_0]{\mathrm{nh},\,+2}\mathrm N\xrightarrow[\tau_1]{\mathrm{ch},\,+1}\mathrm M\xrightarrow[\tau_2]{\mathrm{nh},\,+2}\mathrm N\xrightarrow[\tau_3]{\mathrm{nh},\,-10}\mathrm Q$$
+  - "Phi ví dụ của bài toán: thiếu quan sát lớn. Chạy tay dùng $\tD{Q_\theta(o,a)}=o\,\theta_a$."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Đây là xe đua của các bài trước: chậm ở Mát cho một điểm và giữ Mát; nhanh ở Mát cho hai điểm và sang Nóng với xác suất một nửa; nhanh ở Nóng cho âm mười và vào Quá nhiệt. Bảng $q_*$ tính từ $v_*=(\tfrac72;\tfrac52)$ của Bài 03; tác tử không được biết bảng này, ta chỉ dùng nó để đối chiếu. Ô viền đậm là hành động tối ưu: nhanh ở Mát, chậm ở Nóng. Mỗi chuyển $\tau_i$ viết theo thứ tự quan sát, hành động, phần thưởng, quan sát kế, như $\tau_0=(\mathrm M,\mathrm{nh},2,\mathrm N)$; bốn tên $\tau_0$ đến $\tau_3$ dùng lại ở mọi bảng chạy tay. Xe đua thỏa mọi giả thiết của bài toán trừ quan sát lớn: chỉ hai quan sát, bảng bốn ô lưu được $q_*$; nó là bản tính tay của bài toán. Lượt 2 gồm $(\mathrm M,\mathrm{ch},1,\mathrm M)$, $(\mathrm M,\mathrm{nh},2,\mathrm N)$, $(\mathrm N,\mathrm{nh},-10,\mathrm Q)$. Các bảng chạy tay của mạch 2 và 3 dùng mạng không tầng ẩn $Q_\theta(o,a)=o\,\theta_a$ với $\theta=(\theta_{\mathrm{ch}};\theta_{\mathrm{nh}})$, $\theta_0=(0;0)$, $\alpha=\tfrac14$: mạng có tầng ẩn minh họa việc học đặc trưng, mạng không tầng ẩn cho phép đối chiếu từng cập nhật với Bài 07. (≈ 190 âm tiết)
+- **Lý do:** NT-RL-14 bước 2 (ví dụ chung của bài, TB25); NT23; NT-RL-19 (phi ví dụ của bài toán trên mặt trang, góp ý mạch 1, §7); dải đường đi thay bảng bốn bộ số (góp ý mạch 1, §3.2). **Mục tiêu:** 1, 2 (dữ liệu của mọi bảng chạy tay). **Liên kết:** ← bài toán; → câu hỏi về chính sách đạt được.
+- **Quyết định:** thêm (bản cũ không dùng xe đua; dữ liệu theo Ví dụ 08.2; mốc $w=(\tfrac58;-5)$ của Bài 07 chuyển sang `L08-2-10`).
+
+#### `L08-1-08` Câu hỏi: chính sách nào đạt được với mức nóng
+- **Dữ liệu:** `data-buoc="cau-hoi"`. Mã dàn ý A08, tách (câu hỏi của mạch 1).
+- **Mặt trang:**
+  - hiển thị: $$\tD{\hat q(s,a,w)}=o(s)\,w_a,\qquad \Delta(s)=\hat q(s,\mathrm{nh},w)-\hat q(s,\mathrm{ch},w)=o(s)\,(w_{\mathrm{nh}}-w_{\mathrm{ch}})$$
+  - hộp:
+    - "**Câu hỏi:** Với $w_{\mathrm{ch}}\ne w_{\mathrm{nh}}$, chính sách tham lam nào đạt được?"
+  - `ol type="A"`:
+    - "cả bốn"
+    - "luôn chậm hoặc luôn nhanh"
+    - "chỉ $\pi_*$"
+    - "không có"
+  - (hiện dần 1) "**Lời giải:** B. Hiệu ở Nóng gấp đôi hiệu ở Mát; $\pi_*$ cần hai dấu trái nhau."
+  - (hiện dần 1) hiển thị: $$\Delta(\mathrm N)=2\,\Delta(\mathrm M);\qquad \Delta_*(\mathrm M)=\tfrac72-\tfrac{11}4=\tfrac34,\qquad \Delta_*(\mathrm N)=-10-\tfrac52=-\tfrac{25}2$$
+- **Số đếm:** ≈ 39 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Một phút cho mỗi người chọn. Đây là mạng không tầng ẩn của Bài 07 trên đặc trưng mức nóng; $\Delta(s)$ là giá trị nhanh trừ giá trị chậm ở trạng thái $s$. Phương án A đếm tham số: hai tham số, hai trạng thái, tưởng đủ để chọn riêng ở mỗi trạng thái. Nhưng $o(s)$ dương ở cả hai trạng thái, nên $\Delta$ ở Nóng gấp đôi $\Delta$ ở Mát và cùng dấu: hai trạng thái chọn cùng hành động. $\pi_*$ cần $\Delta$ dương ở Mát, âm ở Nóng. Phương án D sai vì $w=(0;1)$ cho luôn nhanh, $w=(1;0)$ cho luôn chậm. Giả thiết hai trọng số khác nhau loại trường hợp hòa: khi hòa, mọi hành động đều cực đại. Bảng bốn ô thì lưu được $q_*$; giới hạn ở đây do đặc trưng, không do kích thước bài toán. (≈ 200 âm tiết)
+- **Lý do:** NT33 (dự đoán trên ví dụ của mạch; phương án sai theo hiểu nhầm ở mục 1.9; điều kiện hòa theo góp ý mạch 1, §3.3); nêu giới hạn có số của đặc trưng chọn tay. **Mục tiêu:** khung (giới hạn mở mạch 2). **Liên kết:** ← xe đua; → ứng dụng.
+- **Quyết định:** tách từ `A08` của dàn ý (câu hỏi của mạch 1 ghi ở A08 thành trang riêng, câu tự kiểm tra 2 của ghi chú §1.3; mục 7, lệch 4).
+
+#### `L08-1-09` Ứng dụng: DQN trên Atari
+- **Dữ liệu:** `data-buoc="ung-dung"`, `data-bai-toan="1"`. Mã dàn ý A09.
+- **Mặt trang:**
+  - "Mnih và cộng sự (2015) huấn luyện riêng DQN cho từng trò Atari từ điểm ảnh."
+  - hình: `atari-pipeline.svg` (rộng 820 px; sửa nhãn, H3); alt: "Từ trái sang phải: bốn khung thô, tiền xử lý, mạng tích chập, rồi một giá trị cho mỗi hành động hợp lệ; giá trị lớn nhất viền đậm là hành động được chọn."
+  - "Cùng kiến trúc và bộ siêu tham số cho 49 trò; bốn khung chưa bảo đảm Markov."
+- **Số đếm:** ≈ 33 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Nguồn: Mnih và cộng sự (2015, tr. 529–530): một kiến trúc, một bộ siêu tham số, học riêng từng trò trong 49 trò từ điểm ảnh; tác tử chọn hành động có giá trị lớn nhất. Mạng tích chập là mạng có các tầng quét cùng một bộ trọng số nhỏ trên khắp ảnh. Các ứng dụng khác của cùng ý: TD-Gammon của Tesauro (1992–1995), mạng một tầng ẩn học giá trị thế cờ bằng TD (Sutton và Barto 2018, tr. 436–437); notebook của bài dùng mạng hai tầng ẩn trên CartPole, Lunar Lander, Flappy Bird với quan sát 4, 8 và 12 số. Hình: bốn khung đầu vào là bốn khung đã xử lý $84\times84$, không là bốn khung thô liên tiếp; ô lớn nhất là hành động tham lam, còn chính sách hành vi có khám phá. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 3 (ứng dụng có nguồn, năm ở ghi chú diễn giả theo `order_check.py`); một ứng dụng dùng xuyên bài thay bảng ba hệ thống (góp ý mạch 1, §3.6). **Mục tiêu:** khung. **Liên kết:** ← câu hỏi; → vấn đề trung tâm.
+- **Quyết định:** sửa `A09` của dàn ý (hình `atari-pipeline.svg` của bản cũ thay bảng ba hệ thống; TD-Gammon và notebook sang ghi chú diễn giả; kết quả "29 trò từ 75 %" để ở `L08-3-15`).
+
+#### `L08-1-10` Vấn đề trung tâm
+- **Dữ liệu:** `data-buoc="van-de"`. Mã dàn ý A05 (vấn đề trung tâm của dàn ý 1.1).
+- **Mặt trang:**
+  - hộp:
+    - "**Câu hỏi:** Khi quan sát quá lớn để thiết kế đặc trưng, học giá trị hành động bằng mạng nơ-ron thế nào để việc học ổn định?"
+- **Số đếm:** ≈ 27 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Bài trả lời theo bốn bước. Mạch 2 học mạng Q bằng bước gradient trên hàm mất mát TD và chỉ ra hai nguồn bất ổn khi học từng chuyển: mục tiêu đi theo dự đoán, và mẫu liền nhau. Mạch 3 thêm bộ nhớ phát lại và mạng mục tiêu, được DQN; cả hai có bằng chứng thực nghiệm nhưng không bảo đảm hội tụ. Mạch 4 đổi bộ tối ưu để bước đều giữa các tọa độ. Mạch 5 chồng khung ảnh cho quan sát gần Markov hơn và cắt phần thưởng về một thang. (≈ 130 âm tiết)
+- **Lý do:** NT11 (một hộp "Câu hỏi:"; câu trả lời từng mạch chỉ ở ghi chú diễn giả). **Mục tiêu:** khung. **Liên kết:** ← ứng dụng; → mạch 2 thừa hưởng "cần một hàm tự học đặc trưng".
+- **Quyết định:** giữ (vị trí cuối mạch 1 như deck 04–07; mục 7, lệch 3).
+
+Thời lượng mạch 1: 12 phút (bìa đến nội dung 3, Atari và bài toán 3, xe đua 2, câu hỏi 2, ứng dụng 1, vấn đề trung tâm 1).
+
+### Mạch 2. Mạng Q và hai nguồn bất ổn của Q-learning trực tuyến
+
+`#/2`, `data-mach="chinh" data-bai-toan="1"`, `L08-2-00`–`L08-2-15`, 16 trang, 27 phút; ghi chú §2.1–§2.4.
+
+**Dòng dẫn (cho người viết, không lên trang).** Mạng Q thay đặc trưng chọn tay; viết mục tiêu Q-learning thành hàm mất mát có dừng gradient; học từng chuyển như Bài 07 cho đúng số của Bài 07, rồi đo trên xe đua hai lý do việc học đó bất ổn.
+
+**Câu chuyện.** Mức nóng không đạt $\pi_*$, nên chúng ta để mạng tự học đặc trưng: mạng Q nhận quan sát, trả một giá trị cho mỗi hành động, dùng chung tham số. Hai nơ-ron ẩn ReLU đã cho đúng $q_*$ của xe đua; bỏ tầng ẩn thì được đúng hàm tuyến tính của Bài 07. Hàm mất mát TD giữ mục tiêu bằng phép dừng gradient, và với lô một mẫu, bước gradient của nó là cập nhật bán gradient của Bài 07. Cách làm thô học từng chuyển một: trên lượt 1 nó cho $\theta=(\tfrac58;-5)$, đúng mốc của Bài 07. Hai phép đo cho thấy cái giá: sai số của $\tau_0$ giữ $2$ vì mục tiêu đi theo dự đoán, và sáu mẫu liền nhau ở Mát đổi hành động ở Nóng.
+
+**Thứ tự trên deck.** tiêu đề mạch → định nghĩa mạng Q (`tinh-chat` đầu tiên của bài toán 1) → mạng Q trên xe đua (ví dụ có số) → mạng nhận cặp và mạng giá trị trạng thái (ví dụ khác kiến trúc, phi ví dụ) → trường hợp riêng không tầng ẩn → hàm mất mát TD (công thức trung tâm) → gradient của hàm mất mát, Mệnh đề 08.5 với thay số trên $\tau_0$ → bán gradient và gradient đầy đủ trên $\tau_2$ → ý tưởng cách làm thô với một cập nhật tính tay → listing → chạy tay trên lượt 1 → mục tiêu đi theo dự đoán → mẫu liền nhau → hai nguồn bất ổn → câu hỏi → bài tập.
+
+**Cụm khái niệm (NT-RL-19).**
+
+- *Mạng Q* (cốt lõi): nhu cầu `L08-1-08` và câu nối `L08-2-01`; trực quan: hình `q-network-deck.svg` (tầng ẩn thay vector đặc trưng) `L08-2-01`; định nghĩa `L08-2-01`; ví dụ có số `L08-2-02` ($h(1)=(1;0)$, $\mathbf q_\theta(1)=(\tfrac{11}4;\tfrac72)$); ví dụ khác kiến trúc và phi ví dụ `L08-2-03` (mạng nhận cặp cần $\lvert\mathcal A\rvert$ lần tính; $\hat v(o,\theta)$ vi phạm "giá trị cho mọi hành động"); trường hợp riêng `L08-2-04`; liên hệ thực tế: mạng tích chập của DQN, ghi chú diễn giả `L08-2-03`.
+- *Hàm mất mát TD với dừng gradient* (cốt lõi): nhu cầu ở câu nối `L08-2-05`; trực quan dòng "Trực quan." `L08-2-05`; định nghĩa `L08-2-05`; ví dụ có số $\tau_0$ `L08-2-06`; phi ví dụ có số: gradient đầy đủ trên $\tau_2$, hướng $(-\tfrac{17}8;\tfrac{17}8)$ hạ cả mục tiêu, `L08-2-07`; liên hệ thực tế: `F.mse_loss` không có $\tfrac12$, `torch.no_grad()`, ghi chú diễn giả `L08-2-05`, `L08-2-07`.
+
+#### `L08-2-00` Mạng Q và hai nguồn bất ổn của Q-learning trực tuyến (điểm vào mạch 2)
+- **Dữ liệu:** `section.strand-title`, `id="mach-2"`, `data-buoc="tieu-de-mach"`. Mã dàn ý B00.
+- **Mặt trang:**
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "2." + "Mạng Q và hai nguồn bất ổn của Q-learning trực tuyến"
+    - `p.strand-keys strand-keys-list`, 5 `span.key`:
+      - "mạng Q ước lượng giá trị từng hành động từ quan sát"
+      - "hàm tuyến tính và bảng Q là trường hợp riêng không tầng ẩn"
+      - "hàm mất mát TD không lấy gradient qua mục tiêu"
+      - "học từng chuyển với mạng không tầng ẩn cho lại số của Bài 07"
+      - "mẫu liền nhau và mục tiêu di động đã có ở Bài 07"
+- **Số đếm:** không đếm (trang tiêu đề mạch).
+- **Ghi chú diễn giả:** Thừa hưởng: đặc trưng mức nóng chỉ cho "luôn chậm" hay "luôn nhanh". Việc của mạch: định nghĩa mạng Q, viết hàm mất mát TD, chạy cách làm thô là Q-learning với mạng học từng chuyển, rồi đo hai lý do nó bất ổn. Đầu ra: hai nguồn bất ổn có số, mỗi nguồn gợi một cơ chế mà mạch 3 thêm vào. (≈ 85 âm tiết)
+- **Lý do:** NT-RL-18 (h2 và khóa là kiến thức thu được). **Mục tiêu:** 1, 2. **Liên kết:** ← vấn đề trung tâm; → định nghĩa mạng Q.
+- **Quyết định:** sửa `B00` của dàn ý (không bản thu nhỏ; mục 7, lệch 2).
+
+#### `L08-2-01` Mạng Q (Q-network)
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B01 (Định nghĩa 08.2).
+- **Mặt trang:**
+  - "Mạng học đặc trưng từ mức nóng."
+  - hai cột (`grid2 fig-left`):
+    - hình: `q-network-deck.svg` (rộng 720 px); alt: "Sơ đồ mạng Q: quan sát o vào các tầng ẩn, ghi đặc trưng học được; tầng ra tuyến tính cho hai giá trị Q theta của o với chậm và với nhanh; ghi một lần tính cho mọi hành động, tham số theta dùng chung."
+    - hộp:
+      - "**Định nghĩa.** Mạng Q $\tD{Q_\theta(o,a)}$ có ba thuộc tính:"
+      - `ul`:
+        - "nhận thẳng quan sát $o$;"
+        - "cho giá trị $\tD{\mathbf q_\theta(o)}$ của mọi hành động;"
+        - "một bộ tham số chung, khả vi hầu khắp nơi."
+- **Số đếm:** ≈ 39 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Tầng ẩn đóng vai vector đặc trưng $x(s)$ của Bài 07, nhưng tham số của nó được học cùng tầng ra. Thuộc tính thứ nhất: giá trị chỉ phụ thuộc quan sát, hành động và $\theta$, không qua hàm đặc trưng chọn tay. Thuộc tính thứ hai: một lần tính xuôi cho cả vector, nên phép cực đại trong mục tiêu và hành động tham lam đều đọc trên một vector. Thuộc tính thứ ba: cùng $\theta$ cho mọi quan sát, và khả vi theo $\theta$ hầu khắp nơi, đủ để dùng lan truyền ngược. Dạng thường gặp: $\mathbf q_\theta(o)=W\,h_\phi(o)+c$. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-19 (nhu cầu, trực quan bằng hình, định nghĩa); NT-RL-14 bước 4 (tính chất đầu tiên của bài toán 1). **Mục tiêu:** 1. **Liên kết:** ← vấn đề trung tâm (giới hạn của mức nóng); → mạng Q trên xe đua.
+- **Quyết định:** sửa (trang cũ `L08-07` chỉ vẽ vector đầu ra; thêm ba thuộc tính theo Định nghĩa 08.2).
+
+#### `L08-2-02` Mạng Q trên xe đua
+- **Dữ liệu:** `data-buoc="vi-du"`, `data-bai-toan="1"`. Mã dàn ý B02 (Ví dụ 08.3).
+- **Mặt trang:**
+  - "Ví dụ. Tầng ẩn (hidden layer) ReLU lấy phần dương: mức nóng thành chỉ thị."
+  - hiển thị: $$h(o)=\bigl(\max(0;2-o);\ \max(0;o-1)\bigr),\qquad \tD{Q_\theta(o,a)}=u_a^\top h(o)$$
+  - hai cột (`grid2 fig-left`):
+    - hình: `q-network-racing-deck.svg` (rộng 720 px); alt: "Mạng hai nơ-ron ẩn ReLU. Quan sát o vào hai nơ-ron max(0; 2 − o) và max(0; o − 1), rồi tầng ra cho Q chậm và Q nhanh; số trên cạnh là trọng số 11/4, 5/2, 7/2, −10. Bảng dưới: Mát, o = 1, tầng ẩn (1; 0), giá trị 11/4 và 7/2, tham lam nhanh; Nóng, o = 2, tầng ẩn (0; 1), giá trị 5/2 và −10, tham lam chậm; ghi bốn số đúng bằng q*."
+    - "Tầng ra (output layer) có hai hàng $u_{\mathrm{ch}}$, $u_{\mathrm{nh}}$."
+    - "Tám tham số biểu diễn đúng $\tD{q_*}$; tham lam là $\pi_*$."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Nơ-ron thứ nhất bằng 1 ở Mát và 0 ở Nóng, nơ-ron thứ hai ngược lại; trọng số vào tầng ẩn là âm 1 và 1, độ lệch là 2 và âm 1. Tầng ra không độ lệch, hàng của chậm là $(\tfrac{11}4;\tfrac52)$, hàng của nhanh là $(\tfrac72;-10)$. Thế $o=1$ được $h=(1;0)$ và hai giá trị $\tfrac{11}4$, $\tfrac72$; thế $o=2$ được $h=(0;1)$ và $\tfrac52$, âm 10. Đặc trưng mức nóng của Bài 07 không làm được điều này, vì nó bắt hai trạng thái chọn cùng hành động. Đây là mạng được dựng tay để có số tròn; mạng học từ dữ liệu không nhất thiết ra đúng các trọng số này. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-19 (ví dụ có số); NT23. **Mục tiêu:** 1 (đọc vector $\mathbf q_\theta$, Bài tập 08.1). **Liên kết:** ← định nghĩa; → các dạng mạng khác.
+- **Quyết định:** thêm (bản cũ không có mạng Q tính tay).
+
+#### `L08-2-03` Mạng nhận cặp và mạng giá trị trạng thái
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B02, tách (Ví dụ 08.3, hai đoạn cuối).
+- **Mặt trang:**
+  - hình: `q-network-forms-deck.svg` (rộng 820 px); alt: "Hai sơ đồ cùng khung. Trái, ghi ví dụ: mạng nhận cặp (o, a), trả một đầu ra Q theta của o, a; một số mỗi lần tính, phép cực đại cần |A| lần tính. Phải, ghi phi ví dụ: mạng giá trị trạng thái nhận o, trả một đầu ra v mũ của o, theta; không so được hành động khi không có mô hình."
+  - "Mạng nhận cặp $(o,a)$: phép cực đại cần $\lvert\mathcal A\rvert$ lần tính."
+  - "$\hat v(o,\theta)$ không là mạng Q: thiếu giá trị từng hành động."
+  - "Mạng tích chập của DQN: mỗi hành động một đầu ra."
+- **Số đếm:** ≈ 33 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mạng nhận cặp thỏa cả ba thuộc tính: đầu vào là quan sát và mã của hành động, có giá trị cho mọi hành động, tham số dùng chung. Nó chỉ khác ở chi phí: muốn có cả vector thì tính xuôi một lần cho mỗi hành động. Mạng giá trị trạng thái có một đầu ra, vi phạm thuộc tính thứ hai; không có mô hình $p$ thì không so được chậm với nhanh. DQN dùng mạng tích chập một lần tính: đầu vào là bốn khung ảnh, mỗi hành động hợp lệ một đầu ra (Mnih và cộng sự 2015, Methods); lan truyền ngược chỉ đi qua đầu ra của hành động đã làm (Sutton và Barto 2018, tr. 439). (≈ 150 âm tiết)
+- **Lý do:** NT-RL-19 (ví dụ khác kiến trúc, phi ví dụ nêu đối tượng, thuộc tính vi phạm và lý do; liên hệ thực tế). **Mục tiêu:** 1. **Liên kết:** ← mạng Q trên xe đua; → trường hợp riêng.
+- **Quyết định:** thêm (hình `q-network-forms-deck.svg` thay đoạn chữ của ghi chú).
+
+#### `L08-2-04` Hàm tuyến tính và bảng Q là trường hợp riêng
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B03 (Hệ quả 08.3).
+- **Mặt trang:**
+  - "Chạy tay: mạng không tầng ẩn đã đủ hai nguồn bất ổn."
+  - hai cột (`grid2 fig-left`):
+    - hình: `nested-classes-deck.svg` (rộng 720 px); alt: "Ba khung lồng nhau. Ngoài cùng: mạng Q, có tầng ẩn, ví dụ hai nơ-ron ẩn. Giữa: hàm tuyến tính của Bài 07, không tầng ẩn, trên xe đua o nhân (theta chậm; theta nhanh). Trong cùng: bảng Q, đầu vào chỉ thị, mỗi cặp một tham số. Ghi khung trong là trường hợp riêng."
+    - hộp:
+      - "**Hệ quả.** Hàm tuyến tính Bài 07: mạng Q không tầng ẩn, đầu vào $x(o)$ cố định; bảng $\tD Q$ dùng chỉ thị $e_o$."
+    - hiển thị: $$\tD{Q_\theta(o,a)}=\theta_a^\top x(o)\ \overset{\theta=w}{=}\ w_a^\top x(s),\qquad x(o)=e_o:\ \tD{Q_\theta(o,a)}=\theta_{(o,a)}$$
+    - hiển thị: $$\tD{\mathbf q_\theta(o)}=o\,(\theta_{\mathrm{ch}};\theta_{\mathrm{nh}})$$
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mạng không tầng ẩn là $Q_\theta(o,a)=\theta_a^\top x(o)$ với $x$ cố định. Khi quan sát là trạng thái, đây đúng là $\hat q(s,a,w)$ của Bài 07, và gradient theo $\theta$ là đặc trưng cặp: khối của hành động $a$ bằng $x(s)$, các khối khác bằng 0. Thế đặc trưng chỉ thị, mỗi cặp có một tham số riêng, đó là bảng. Mọi lượt chạy tay của bài dùng mạng không tầng ẩn với $x(o)=o$: $\mathbf q_\theta(o)=o\,(\theta_{\mathrm{ch}};\theta_{\mathrm{nh}})$, bắt đầu từ $\theta=(0;0)$. Hai nguồn bất ổn đã có trong Q-learning bán gradient tuyến tính của Bài 07; mạng sâu không tạo ra chúng (Nhận xét 08.7), nên chạy tay trên mạng không tầng ẩn vẫn đo đúng hai nguồn ấy. (≈ 125 âm tiết)
+- **Lý do:** yêu cầu tác giả (nói rõ "trường hợp riêng"); kết quả có dòng "vì" ngay sau. **Mục tiêu:** 1. **Liên kết:** ← các dạng mạng; → hàm mất mát.
+- **Quyết định:** thêm (bản cũ không nối mạng Q với Bài 07).
+
+#### `L08-2-05` Hàm mất mát TD với mục tiêu dừng gradient
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B04 (Định nghĩa 08.4).
+- **Mặt trang:**
+  - "Lan truyền ngược (backpropagation) cần hàm mất mát trên lô."
+  - hiển thị: $$\tC{y_i}=\tA{R_i}+\tB\gamma\,(1-Z_i)\max_{a'}\tD{Q_\theta(O'_i,a')},\qquad \tD{q_i}=\bigl[\tD{\mathbf q_\theta(O_i)}\bigr]_{A_i}$$
+  - hiển thị: $$L_B(\theta)=\frac1{2\lvert B\rvert}\sum_{i\in B}\Bigl(\underbrace{\operatorname{sg}(\tC{y_i})}_{(1)}-\underbrace{\tD{q_i}}_{(2)}\Bigr)^2$$
+  - chú giải: "(1) mục tiêu · (2) dự đoán"
+  - "Lô (minibatch) $B$; dừng gradient (stop-gradient) $\operatorname{sg}$ giữ giá trị, đạo hàm 0."
+  - "**Trực quan.** Mục tiêu là hằng khi lấy đạo hàm."
+- **Số đếm:** ≈ 39 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mỗi mẫu là quan sát, hành động, phần thưởng, quan sát kế và cờ kết thúc. Mục tiêu là mục tiêu Q-learning, bằng phần thưởng khi lượt kết thúc. Dự đoán lấy thành phần của hành động đã làm trong vector giá trị; phép lấy đó là phép chọn theo hành động. Phép dừng gradient, viết sg, không đổi giá trị nhưng có đạo hàm 0, nên mục tiêu được tính bằng $\theta$ mà không nhận gradient. Với một mẫu, $L_B$ là một nửa bình phương sai số của hồi quy, nhưng nhãn đổi mỗi khi $\theta$ đổi. Mnih và cộng sự (2015) và hàm `F.mse_loss` của PyTorch không có hệ số một nửa, nên bước học ở đó bằng một nửa bước học ở đây. $Z_i=1$: quan sát $O'_i$ kết thúc, phần tương lai bị tắt. Mục tiêu là hằng khi lấy đạo hàm, nhưng đổi sau mỗi cập nhật vì cùng $\theta$ tạo ra nó. (≈ 150 âm tiết)
+- **Lý do:** NT31, NT32 (công thức trung tâm mạch 2, hai số hạng có nhãn, "Trực quan."); NT-RL-19 (định nghĩa, nhu cầu ở câu nối). **Mục tiêu:** 1. **Liên kết:** ← trường hợp riêng; → gradient của hàm mất mát.
+- **Quyết định:** sửa (trang cũ `L08-08`, `L08-17` tách mục tiêu và hàm mất mát; KN 1: bình phương có $\tfrac12$, mục tiêu dừng gradient).
+
+#### `L08-2-06` Gradient của hàm mất mát TD
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B04, tách (Mệnh đề 08.5).
+- **Mặt trang:**
+  - "Ví dụ trên $\tau_0$:"
+  - hiển thị: $$\theta=(0;0):\quad \tC y=\tA2+\tB{\tfrac12}\cdot0=2,\quad \tD q=0,\quad \delta=2,\quad L_B=\tfrac12\cdot2^2=2$$
+  - (hiện dần 1) hộp:
+    - "**Mệnh đề.** (a)"
+    - hiển thị: $$\begin{aligned}-\nabla_\theta L_B&=\frac1{\lvert B\rvert}\sum_{i\in B}-\nabla_\theta\tfrac12\bigl(\operatorname{sg}(\tC{y_i})-\tD{q_i}\bigr)^2\\&=\frac1{\lvert B\rvert}\sum_{i\in B}-\bigl(\tC{y_i}-\tD{q_i}\bigr)\bigl(0-\nabla_\theta\tD{q_i}\bigr)\\&=\frac1{\lvert B\rvert}\sum_{i\in B}\underbrace{\delta_i}_{(1)}\,\underbrace{\nabla_\theta\tD{q_i}}_{(2)}\end{aligned}$$
+    - chú giải: "(1) sai số TD $\delta_i=\tC{y_i}-\tD{q_i}$ · (2) qua đầu ra $A_i$"
+    - "(b) Lô một mẫu, mạng không tầng ẩn: bước này là Q-learning bán gradient."
+- **Số đếm:** ≈ 31 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Đạo hàm của một nửa bình phương $(\operatorname{sg}(y_i)-q_i)$ là sai số nhân với đạo hàm của hiệu; đạo hàm của $\operatorname{sg}(y_i)$ bằng 0, nên còn âm $\delta_i$ nhân $\nabla_\theta q_i$. Lấy trung bình theo lô được (a): bước gradient là trung bình các hướng bán gradient của từng mẫu. Với một mẫu và mạng không tầng ẩn, $\nabla_\theta q$ là đặc trưng cặp, và mục tiêu là mục tiêu Q-learning của Bài 07; đó là (b). Dòng cuối thay số trên $\tau_0$: Nóng có giá trị 0 ở cả hai hành động, nên mục tiêu là phần thưởng 2. (≈ 135 âm tiết)
+- **Lý do:** NT-RL-14 bước 4; kết quả có dòng "vì" ngay sau; dòng thay số của công thức trung tâm (NT31). **Mục tiêu:** 1. **Liên kết:** ← hàm mất mát; → ví dụ dừng gradient.
+- **Quyết định:** thêm (bản cũ không có mệnh đề gradient; yêu cầu tác giả: nói rõ "trường hợp riêng").
+
+#### `L08-2-07` Ví dụ: bán gradient và gradient đầy đủ trên $\tau_2$
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`. Mã dàn ý B05 (Ví dụ 08.4).
+- **Mặt trang:**
+  - "Ví dụ. $\theta=(\tfrac58;\tfrac12)$ sau hai chuyển đầu của lượt 1; chuyển $\tau_2$ ở Mát."
+  - hiển thị: $$\tD{\mathbf q_\theta(2)}=(\tfrac54;1),\quad \tC y=\tA2+\tB{\tfrac12}\cdot\tfrac54=\tfrac{21}8,\quad \tD q=\tfrac12,\quad \delta=\tfrac{17}8$$
+  - hiển thị: $$\nabla_\theta\tD q=(0;1),\quad \tC y=\tA2+\tB{\tfrac12}\cdot2\theta_{\mathrm{ch}}\Rightarrow\nabla_\theta\tC y=(1;0),\quad \delta\,(\nabla_\theta\tD q-\nabla_\theta\tC y)=(-\tfrac{17}8;\tfrac{17}8)$$
+  - hai cột (`grid2 fig-left`):
+    - hình: `stop-gradient-deck.svg` (rộng 720 px); alt: "Mặt phẳng theta chậm, theta nhanh, điểm theta = (5/8; 1/2); chuyển (Mát, nhanh, 2, Nóng), sai số TD 17/8. Mũi tên bán gradient (0; 17/8), ghi chỉ đổi theta nhanh. Mũi tên gradient đầy đủ (−17/8; 17/8), ghi giảm nhánh chậm; mũi tên nét đứt nằm ngang (−17/8; 0) từ đầu mũi tên bán gradient tới đầu mũi tên gradient đầy đủ, ghi qua mục tiêu. Ghi bước học chưa nhân."
+    - "**Nhận xét.** Bỏ dừng gradient: gradient đầy đủ còn đổi $\tD{Q_\theta(2,\mathrm{ch})}$, dù mẫu chỉ ghi nhanh ở Mát."
+- **Số đếm:** ≈ 32 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Ở Nóng, chậm có giá trị $\tfrac54$, nhanh có 1, nên phép cực đại lấy chậm và mục tiêu là $\tfrac{21}8$. Bán gradient nhân sai số với gradient của dự đoán, $(0;1)$, được $(0;\tfrac{17}8)$. Gradient đầy đủ coi mục tiêu cũng là hàm của $\theta$: $\nabla_\theta y=\tfrac12\cdot2\cdot(1;0)=(1;0)$, nên hướng giảm là $\tfrac{17}8\bigl((0;1)-(1;0)\bigr)$, hạ $\theta_{\mathrm{ch}}$ để kéo mục tiêu về phía dự đoán. Đó không là hàm mất mát TD của định nghĩa. Trong PyTorch, mục tiêu tính trong `torch.no_grad()`, và dự đoán lấy bằng `gather` theo hành động. Bán gradient chỉ đổi $\theta_{\mathrm{nh}}$, tham số của hành động đã làm. Phi ví dụ: bỏ phép dừng gradient, giữ mọi thứ khác. (≈ 145 âm tiết)
+- **Lý do:** NT-RL-19 (phi ví dụ có số của hàm mất mát TD); NT30 (hình hai hướng thay đoạn chữ). **Mục tiêu:** 1. **Liên kết:** ← mệnh đề; → ý tưởng cách làm thô.
+- **Quyết định:** thêm (trang cũ `L08-10`, `L08-10b` vẽ đồ thị tính toán `dqn-computation-graph.svg`; nay so hai hướng bằng số theo Ví dụ 08.4).
+
+#### `L08-2-08` Ý tưởng: học từng chuyển với mạng Q
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="q-hoc-truc-tuyen"`. Mã dàn ý B06 (§2.3, đoạn đầu).
+- **Mặt trang:**
+  - "Tương tự Q-learning bán gradient, nhưng $\tD{Q_\theta}$ là mạng và cập nhật là bước gradient."
+  - hiển thị: $$B_t=\{(O_t,A_t,\tA{R_{t+1}},O_{t+1},Z_{t+1})\},\qquad \theta\leftarrow\theta-\alpha\,\nabla_\theta L_{B_t}(\theta)$$
+  - "Một cập nhật trên $\tau_0$, từ $\theta=(0;0)$, $\alpha=\tfrac14$:"
+  - hiển thị: $$-\nabla_\theta L_B=\delta\,\nabla_\theta\tD q=2\cdot(0;1)=(0;2),\qquad \theta\leftarrow(0;0)+\tfrac14(0;2)=(0;\tfrac12)$$
+  - "Mỗi chuyển: hai lần tính xuôi, một lần lan truyền ngược."
+- **Số đếm:** ≈ 34 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Cách làm thô giữ nguyên Q-learning bán gradient của Bài 07: mỗi chuyển vừa thu được dùng một lần, ngay khi thu, theo đúng thứ tự thời gian. Chỉ đổi hai chỗ: giá trị do mạng Q tính, và cập nhật là một bước gradient của hàm mất mát trên lô chỉ có chuyển đó. Ở $\tau_0$, $\nabla_\theta q$ là $(0;1)$ vì hành động là nhanh và quan sát ở Mát bằng 1. Hai lần tính xuôi là tại quan sát hiện tại để chọn hành động và tại quan sát kế để lấy mục tiêu. Hai lần tính xuôi: một cho mục tiêu ở $O_{t+1}$, một cho dự đoán ở $O_t$. (≈ 120 âm tiết)
+- **Lý do:** NT-RL-14 bước 5 (ý tưởng với câu "tương tự … nhưng …" và một cập nhật tính tay). **Mục tiêu:** 2. **Liên kết:** ← ví dụ dừng gradient; → listing.
+- **Quyết định:** thêm (bản cũ không có cách làm thô).
+
+#### `L08-2-09` Thuật toán Q-learning trực tuyến với mạng
+- **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="1"`, `data-thuat-toan="q-hoc-truc-tuyen"`, `data-vai="cai-tien"`. Mã dàn ý B07 (Thuật toán 08.6).
+- **Mặt trang:**
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`), thân chính:
+      ```
+      Q-HỌC-TRỰC-TUYẾN(γ, K)   ▷ K: số lượt; θ0, εk, α cho trước
+      1  θ ← θ0
+      2  với k = 1, …, K:
+      2.1    quan sát O0; t ← 0
+      2.2    At ← CHỌN-ε-THAM-LAM(qθ(Ot), εk); thực hiện At
+               quan sát Rt+1, Ot+1, Zt+1, Ut+1
+      2.3    y ← MỤC-TIÊU-CỰC-ĐẠI(Rt+1, qθ(Ot+1), Zt+1, γ)      [đổi]
+      2.4    Bt ← {(Ot, At, Rt+1, Ot+1, Zt+1)}
+               θ ← BƯỚC-GRADIENT(θ, Bt, y, α)                    [đổi]
+      2.5    nếu Zt+1 = 1 hay Ut+1 = 1: sang lượt mới
+               ngược lại: t ← t+1, về dòng 2.2
+      3  trả θ
+      ```
+    - listing (`algo-listing`), hàm con:
+      ```
+      MỤC-TIÊU-CỰC-ĐẠI(r, q′, z, γ)
+      1  nếu z = 1: trả r
+      2  trả r + γ · maxa q′a
+
+      BƯỚC-GRADIENT(θ, B, y, α)
+      1  với mỗi mẫu i của B: δi ← yi − [qθ(Oi)]Ai
+      2  trả θ + α/|B| · Σi δi ∇θ Qθ(Oi, Ai)
+      ```
+  - "$Z$: cờ kết thúc, tắt phần tương lai; $U$: cờ cắt ngắn, chỉ dừng lượt."
+  - "Dòng tô khác Bài 07: cực đại trên vector, bước gradient của mạng."
+- **Số đếm:** ≈ 28 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Thân chính đi theo lượt; mỗi lần qua dòng 2.2 đến 2.5 là một chuyển. Dòng 2.3 đọc phép cực đại trên vector giá trị tại quan sát kế; cờ $Z$ thay câu hỏi "trạng thái kế có kết thúc không". Dòng 2.4 lập lô một mẫu và gọi bước gradient của Mệnh đề 08.5. Cờ cắt ngắn $U$ bật khi lượt bị dừng vì hết giờ; nó chỉ kết thúc lượt, không làm mục tiêu bằng phần thưởng. Cài đặt của ghi chú: `q_net`, `grad_q`, `td_loss`, `gradient_step_batch`, `max_target`, `epsilon_greedy_action`, `online_q_learning`; với mạng có tầng ẩn, `q_net` và `grad_q` thay bằng mạng của notebook và đạo hàm tự động. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 6 (listing chỉ tô dòng đổi; vòng rút gọn); bước 7 của cách làm thô ở ghi chú diễn giả. **Mục tiêu:** 2. **Liên kết:** ← ý tưởng; → chạy tay.
+- **Quyết định:** thêm (bản cũ không có thuật toán trực tuyến; thân chính 12 dòng, hàm con 6 dòng).
+
+#### `L08-2-10` Chạy tay Q-learning trực tuyến trên lượt 1
+- **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="q-hoc-truc-tuyen"`. Mã dàn ý B08 (Ví dụ 08.5).
+- **Mặt trang:**
+  - "Lượt 1, $\theta_0=(0;0)$, $\alpha=\tfrac14$; mỗi hàng chạy dòng 2.2–2.5 một lần."
+  - hiển thị: $$\theta_{A_t}\leftarrow\theta_{A_t}+\alpha\,\delta_t\,o_t,\qquad \delta_t=\tC{y_t}-\tD{q_t}$$
+  - bảng `trace calc` (hàng 2–5 hiện dần 1–4; tọa độ vừa cập nhật in đậm):
+
+    | Chuyển | $o$ | $\tC y$ | $\tD q$ | $\delta$ | $\theta$ mới | $\tC y(\tau_0)$ sau |
+    |---|---:|---|---:|---:|---|---:|
+    | $\tau_0$ | $1$ | $\tA2+\tfrac12\cdot0$ | $0$ | $2$ | $(0;\boldsymbol{\tfrac12})$ | $\tfrac52$ |
+    | $\tau_1$ | $2$ | $\tA1+\tfrac12\cdot\tfrac12$ | $0$ | $\tfrac54$ | $(\boldsymbol{\tfrac58};\tfrac12)$ | $\tfrac{21}8$ |
+    | $\tau_2$ | $1$ | $\tA2+\tfrac12\cdot\tfrac54$ | $\tfrac12$ | $\tfrac{17}8$ | $(\tfrac58;\boldsymbol{\tfrac{33}{32}})$ | $\tfrac{97}{32}$ |
+    | $\tau_3$ | $2$ | $\tA{-10}$ | $\tfrac{33}{16}$ | $-\tfrac{193}{16}$ | $(\tfrac58;\boldsymbol{-5})$ | $\tfrac{21}8$ |
+
+  - (hiện dần 5) "Sau lượt 1, $\theta=(\tfrac58;-5)$, đúng mốc Bài 07; tham lam chọn chậm ở cả hai trạng thái."
+- **Số đếm:** ≈ 31 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Hàng hai: ở Nóng chọn chậm, quan sát kế là Mát với giá trị $(0;\tfrac12)$, nên cực đại là một nửa và mục tiêu 5 phần 4; quan sát Nóng bằng 2, nên $\theta_{\mathrm{ch}}$ tăng một phần tư nhân 5 phần 4 nhân 2. Hàng ba: ở Nóng, chậm có $\tfrac54$ lớn hơn nhanh có 1. Hàng bốn: $Z=1$, mục tiêu chỉ là âm 10; ở Nóng bước học nhân bình phương quan sát bằng 1, nên giá trị đặt đúng bằng mục tiêu, $2\cdot(-5)=-10$. Cột $o$ nhắc rằng gradient theo tọa độ vừa cập nhật bằng quan sát: ở Nóng, bước nhân 2, như $\tfrac14\cdot\tfrac54\cdot2=\tfrac58$. Cột cuối là mục tiêu của $\tau_0$ tính lại bằng $\theta$ mới của hàng: $\tfrac52$, $\tfrac{21}8$, $\tfrac{97}{32}$, $\tfrac{21}8$; nó đổi sau mọi bước, kể cả các bước không dùng $\tau_0$. Kết quả trùng Bài 07 vì mỗi bước là một bước Q-learning bán gradient. (≈ 170 âm tiết)
+- **Lý do:** NT23 (ví dụ duy nhất của mạch, một hàng mỗi bước, phép tính trong ô); NT-RL-14 bước 6; trường hợp riêng cho lại số của Bài 07; cột $o$, cột dự đoán và mục tiêu của $\tau_0$ sau cập nhật theo góp ý mạch 2, §3.5. **Mục tiêu:** 2. **Liên kết:** ← listing; → mục tiêu đi theo dự đoán (cột cuối).
+- **Quyết định:** thêm (bản cũ không có chạy tay trực tuyến).
+
+#### `L08-2-11` Mục tiêu đi theo dự đoán
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="q-hoc-truc-tuyen"`. Mã dàn ý B09 (Ví dụ 08.6).
+- **Mặt trang:**
+  - "Mục tiêu của $\tau_0$ đổi sau mọi bước chạy tay. Tách riêng: lặp $\tau_0$ từ $\theta=0$."
+  - hai cột (`grid2 fig-left`):
+    - hình: `moving-target-deck.svg` (rộng 720 px); alt: "Ba cột trên trục giá trị, trước bước 1, 2, 3: dự đoán q bằng 0, 1/2, 1; mục tiêu y bằng 2, 5/2, 3; khoảng cách δ = 2 ở cả ba cột. Ghi cùng tham số theta; chuyển lặp lại (Mát, nhanh, 2, Nóng); bước học 1/4."
+    - hiển thị: $$\theta_{\mathrm{ch}}=0\le\theta_{\mathrm{nh}}:\quad \tC y=\tA2+\tB{\tfrac12}\cdot2\theta_{\mathrm{nh}}=2+\theta_{\mathrm{nh}},\quad \tD q=\theta_{\mathrm{nh}},\quad \delta=2$$
+    - "Dự đoán tăng bao nhiêu, mục tiêu tăng bấy nhiêu."
+    - "Mỗi bước tăng một nửa, không chặn, dù $\tD{q_*}=\tfrac72$."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Khi $\theta_{\mathrm{ch}}=0$ không lớn hơn $\theta_{\mathrm{nh}}$, phép cực đại ở Nóng lấy nhanh, bằng $2\theta_{\mathrm{nh}}$; nhân $\gamma$ một nửa được $\theta_{\mathrm{nh}}$. Hệ số của $\theta_{\mathrm{nh}}$ trong mục tiêu là $\gamma$ nhân mức nóng ở Nóng, bằng 1, đúng bằng hệ số của nó trong dự đoán là mức nóng ở Mát. Vì vậy sai số giữ 2 sau mọi bước, và giảm bước học cũng không đổi điều đó. Nguyên nhân: mục tiêu và dự đoán dùng chung $\theta$. Chuỗi lặp này là dữ liệu dựng để tách hiện tượng; nó không là một lượt của xe đua. (≈ 135 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (đánh giá cách làm thô: giới hạn có số); NT30. **Mục tiêu:** 2. **Liên kết:** ← chạy tay (cột cuối); → mẫu liền nhau.
+- **Quyết định:** sửa (trang cũ `L08-07b`, hình `moving-target-step.svg`; hình `moving-target-deck.svg` và số theo Ví dụ 08.6).
+
+#### `L08-2-12` Mẫu liền nhau đổi hành động ở trạng thái khác
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="q-hoc-truc-tuyen"`. Mã dàn ý B10 (Ví dụ 08.7).
+- **Mặt trang:**
+  - "Sau lượt 1, giả sử sáu chuyển liền là $(\mathrm M,\mathrm{nh},\tA2,\mathrm M)$: 6/6 mẫu ở Mát."
+  - hai cột (`grid2 fig-left`):
+    - hình: `correlated-drift-deck.svg` (rộng 720 px); alt: "Đường theta nhanh theo số chuyển liền nhau ở Mát, n từ 0 đến 6: −5; −3,17; −1,80; −0,77; −0,001; 0,58; 1,01. Theta chậm giữ 5/8, không đổi. Đường cắt mức 5/8 giữa n = 5 và n = 6; từ đó ở Nóng chọn nhanh. Ghi chuyển (Mát, nhanh, 2, Mát), từ theta = (5/8; −5)."
+    - hiển thị: $$\theta_{\mathrm{nh}}\le\tfrac58:\quad \tC y=\tA2+\tB{\tfrac12}\cdot\tfrac58=\tfrac{37}{16},\qquad \theta_{\mathrm{nh}}\leftarrow\theta_{\mathrm{nh}}+\tfrac14\bigl(\tC{\tfrac{37}{16}}-\tD{\theta_{\mathrm{nh}}}\bigr)$$
+    - hiển thị: $$\tD{Q_\theta(2,\mathrm{nh})}=2\theta_{\mathrm{nh}}:\quad 1{,}15<\tfrac54\ (n=5),\qquad 2{,}02>\tfrac54\ (n=6)$$
+    - "Tham số nhanh chung cho Mát, Nóng: tham lam ở Nóng thành nhanh."
+    - "Bảng $\tD Q$ chỉ đổi ô $(\mathrm M,\mathrm{nh})$."
+- **Số đếm:** ≈ 33 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Lấy $\theta=(\tfrac58;-5)$ sau lượt 1: ở Nóng, chậm có $\tfrac54$, nhanh có âm 10. Một lượt khác bắt đầu bằng sáu lần chạy nhanh mà xe vẫn Mát; mỗi lần có xác suất một nửa, nên quỹ đạo này có xác suất dương. Mỗi bước chỉ dùng mẫu ở Mát, kéo $\theta_{\mathrm{nh}}$ một phần tư đường về $\tfrac{37}{16}$. Sau sáu bước $\theta_{\mathrm{nh}}$ khoảng 1,01, nên giá trị nhanh ở Nóng là khoảng 2,02, lớn hơn chậm: giá trị âm 10 học từ $\tau_3$ bị xóa dù không mẫu nào ở Nóng được dùng. Với bảng, sáu mẫu chỉ đổi một ô. Mnih và cộng sự (2015, tr. 529) gọi hiện tượng này là tương quan trong chuỗi quan sát; trên xe đua ta chỉ đếm 6/6 mẫu ở Mát, không tính hệ số tương quan. Dạng đóng: $\theta_{\mathrm{nh}}^{(n)}=\tfrac{37}{16}-\tfrac{117}{16}(\tfrac34)^n$. (≈ 190 âm tiết)
+- **Lý do:** NT-RL-14 bước 8; "Giả sử" theo ghi chú (quỹ đạo dựng). **Mục tiêu:** 2. **Liên kết:** ← mục tiêu di động; → bảng hai nguồn.
+- **Quyết định:** thêm (trang cũ `L08-28`, hình `correlated-minibatch.svg`; hình `correlated-drift-deck.svg` và số theo Ví dụ 08.7).
+
+#### `L08-2-13` Hai nguồn bất ổn của Q-learning trực tuyến
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="q-hoc-truc-tuyen"`. Mã dàn ý B11 (Nhận xét 08.7).
+- **Mặt trang:**
+  - bảng:
+
+    | Nguồn | Trên xe đua | Điều cần thêm |
+    |---|---|---|
+    | mẫu liền nhau tương quan | 6/6 ở Mát; $\theta_{\mathrm{nh}}$ chung đổi Nóng | trộn mẫu cũ |
+    | mục tiêu di động | cùng $\theta$ cho mục tiêu, dự đoán | giữ mục tiêu cố định |
+
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Hàng một: mục tiêu và dự đoán dùng chung $\theta$, nên bước nào đẩy dự đoán lên cũng đẩy mục tiêu lên; cần giữ mục tiêu cố định một thời gian. Hàng hai: các mẫu gần đây thuộc cùng một vùng quan sát, nên kéo tham số chung về vùng đó; cần trộn mẫu cũ với mẫu mới trong mỗi bước. Hàm tuyến tính của Bài 07 đã có cả hai nguồn; mạng sâu không tạo ra chúng. Mnih và cộng sự (2015, tr. 529) nêu ba nguyên nhân: tương quan trong chuỗi quan sát, phân phối dữ liệu đổi theo chính sách, và tương quan giữa giá trị và mục tiêu. Hai phép đo cho hai điều cần thêm; tham số nhanh dùng chung cho Mát và Nóng nên mẫu ở Mát đổi hành động ở Nóng. Ở mục tiêu di động, sai số của $\tau_0$ giữ 2 ở mọi bước. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 bước 9 (giới hạn có số mở mạch 3); NT30 (bảng thay đoạn). **Mục tiêu:** 2. **Liên kết:** ← mẫu liền nhau; → câu hỏi.
+- **Quyết định:** sửa (trang cũ `L08-27` nêu hai nguồn cùng hai cơ chế; bảng theo Nhận xét 08.7, cơ chế để mạch 3).
+
+#### `L08-2-14` Câu hỏi: giảm bước học có bỏ được mục tiêu di động
+- **Dữ liệu:** `data-buoc="cau-hoi"`, `data-bai-toan="1"`, `data-thuat-toan="q-hoc-truc-tuyen"`. Mã dàn ý B12.
+- **Mặt trang:**
+  - hộp:
+    - "**Câu hỏi:** Sau một bước học $\tfrac18$ trên $\tau_0$ từ $\theta=(0;0)$, $\delta(\tau_0)$ bằng bao nhiêu?"
+  - hiển thị: $$\text{A. }0\qquad\text{B. }\tfrac74\qquad\text{C. }2\qquad\text{D. }\tfrac94$$
+  - (hiện dần 1) hiển thị: $$\tD{q'}=\tfrac14,\quad \tC{y'}=\tfrac94,\quad \delta'=2$$
+  - (hiện dần 1) "**Lời giải:** C. Mục tiêu, dự đoán tăng bằng nhau. A: dự đoán chạm mục tiêu; B: mục tiêu cũ; D: mục tiêu mới."
+- **Số đếm:** ≈ 39 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Một phút cho mỗi người chọn. Phương án A là cách nghĩ của hồi quy: nhãn cố định, bước đưa dự đoán về nhãn; nhưng bước học một phần tám không đi hết đường, và nhãn cũng đổi. Phương án B giữ mục tiêu bằng 2 như trước bước: đó là số ta có nếu mục tiêu được giữ cố định, và mạch 3 dùng đúng ý này. Phương án D lấy mục tiêu mới làm sai số. Bước tăng dự đoán và mục tiêu cùng một lượng, bằng bước học nhân sai số, nên sai số giữ 2 với mọi bước học: giảm bước học không bỏ được mục tiêu di động. Bước nhỏ hơn vẫn tăng mục tiêu và dự đoán bằng nhau, nên sai số giữ 2. A coi một bước đưa dự đoán tới mục tiêu; B giữ mục tiêu cũ; D lấy mục tiêu mới làm sai số. (≈ 145 âm tiết)
+- **Lý do:** NT33 (một câu hỏi sau ý chính cuối; phương án sai theo hiểu nhầm ở mục 1.9; lời giải phân biệt từng phương án). **Mục tiêu:** 2. **Liên kết:** ← hai nguồn; → bài tập.
+- **Quyết định:** sửa (câu hỏi của dàn ý B12 hỏi $\delta$ với $\alpha=\tfrac14$, trùng `L08-2-11`; đổi sang $\alpha=\tfrac18$ theo câu tự kiểm tra 3 của ghi chú §2.4; mục 7, lệch 5).
+
+#### `L08-2-15` Bài tập: mục tiêu di động trên chuyển ở Nóng
+- **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="1"`, `data-thuat-toan="q-hoc-truc-tuyen"`. Mã dàn ý B13 (Bài tập 08.3).
+- **Mặt trang:**
+  - "Chuyển $\tau_1=(\mathrm N,\mathrm{ch},\tA1,\mathrm M)$ được dùng nhiều lần liền, từ $\theta=(0;0)$, $\alpha=\tfrac14$."
+  - `ol type="a"`:
+    - "Mục tiêu theo $\theta$ hiện hành: tính $\theta_{\mathrm{ch}}$ sau ba bước và giới hạn của nó."
+    - "Mục tiêu theo $\theta^-=(0;0)$ cố định: tính $\theta_{\mathrm{ch}}$ sau một và hai bước."
+    - "Với $\tau_0$ lặp lại, $\theta_{\mathrm{nh}}$ tăng $\tfrac12$ mỗi bước, không chặn. Giải thích vì sao ở (a) $\theta_{\mathrm{ch}}$ có giới hạn."
+- **Số đếm:** ≈ 60 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Bài này làm ở nhà, lời giải ở ghi chú. Ý (b) dùng một tham số mục tiêu cố định, khái niệm mà mạch 3 định nghĩa; ở đây chỉ cần tính mục tiêu bằng $\theta=(0;0)$ ở mọi bước. Gợi ý cho (c): so hệ số của $\theta_{\mathrm{ch}}$ trong mục tiêu, là $\gamma$ nhân mức nóng ở Mát, với hệ số của nó trong dự đoán, là mức nóng ở Nóng. (≈ 95 âm tiết)
+- **Lý do:** NT-RL-14 bước 10 (bài tập của mạch). **Mục tiêu:** 2. **Liên kết:** ← câu hỏi; → mạch 3.
+- **Quyết định:** giữ `B13` của dàn ý (Bài tập 08.3; ý (b) nêu $\theta^-$ là tham số cố định, không cần định nghĩa của mạch 3).
+
+Thời lượng mạch 2: 27 phút (tiêu đề 1, mạng Q và hai dạng 6, trường hợp riêng 2, hàm mất mát và gradient 6, ý tưởng và listing 4, chạy tay 3, hai phép đo và bảng 4, câu hỏi và bài tập 1; phần làm câu hỏi tính vào 30 phút bài tập).
+
+### Mạch 3. DQN: bộ nhớ phát lại và mạng mục tiêu
+
+`#/3`, `data-mach="chinh" data-bai-toan="1"`, `L08-3-00`–`L08-3-21`, 22 trang, 42 phút; ghi chú §3.1–§3.4.
+
+**Dòng dẫn (cho người viết, không lên trang).** Mỗi nguồn bất ổn của mạch 2 được sửa bằng một cơ chế: bộ nhớ phát lại trộn mẫu, mạng mục tiêu giữ nhãn. Ghép hai cơ chế vào cách làm thô được DQN; chạy tay DQN trên lượt 1, nối với cách làm thô bằng trường hợp riêng, rồi đánh giá: cài đặt, cấu hình Atari, chi phí, kết quả thực nghiệm, và giới hạn trên mảnh hai trạng thái.
+
+**Câu chuyện.** Mẫu liền nhau kéo tham số về một vùng; bộ nhớ phát lại giữ $N$ chuyển gần nhất và rút đều một lô, nên lô có mẫu ở Quá nhiệt đưa hành động ở Nóng về chậm, còn lô hai chuyển mới nhất thì không. Dưới bốn giả thiết (Markov và $p$ cố định; hành vi chọn $A_i$ từ lịch sử và ngẫu nhiên độc lập; rút đều; $\theta^-$ không phụ thuộc phần tiếp nối), kỳ vọng có điều kiện của mục tiêu trên mẫu cũ không phụ thuộc hành vi; với mẫu ghi trước lần đồng bộ gần nhất, kết luận chỉ gần đúng. Mạng mục tiêu giữ nhãn của từng mẫu trong một chu kỳ $C$ bước tối ưu: sai số của $\tau_0$ giảm $2$, $\tfrac32$, $\tfrac98$ thay vì giữ $2$. DQN ghép hai cơ chế, có hai bộ đếm; trên lượt 1 nó cho $\theta=(\tfrac38;-\tfrac{129}{64})$, và với bộ nhớ một ô, đồng bộ mỗi bước, nó trở về cách làm thô. Thực nghiệm trên Atari cho thấy cả hai cơ chế đều cần, nhưng DQN vẫn đủ bộ ba bất ổn, và trên mảnh hai trạng thái mạng mục tiêu làm chậm nhưng không ngăn phân kỳ.
+
+**Thứ tự trên deck.** tiêu đề mạch → bộ nhớ phát lại → lô rút đều và lô mới nhất (ví dụ, phi ví dụ) → mục tiêu trên mẫu cũ (Mệnh đề 08.9) → ý tưởng chứng minh → mạng mục tiêu → mục tiêu cố định (ví dụ, trường hợp riêng $C=1$, phi ví dụ) → mục tiêu DQN (công thức trung tâm) → ý tưởng DQN với một bước tính tay → listing thân chính → listing hàm con → chạy tay lượt 1 → trường hợp riêng (Hệ quả 08.13) → cài đặt → cấu hình Atari → chi phí và kết quả → phép thử loại bỏ → bộ ba bất ổn trong DQN → Mệnh đề 08.16 → ý tưởng chứng minh → câu hỏi → bài tập. Hai cơ chế là phần "ý tưởng" của DQN (`y-tuong`, `tinh-chat`), đứng trước listing; không trang đánh giá nào chen giữa ý tưởng, listing và chạy tay.
+
+**Cụm khái niệm (NT-RL-19).**
+
+- *Bộ nhớ phát lại* (cốt lõi): nhu cầu `L08-2-12`, `L08-2-13` và câu nối `L08-3-01`; trực quan hình bộ đệm vòng `L08-3-01`; định nghĩa `L08-3-01`; ví dụ có số (lô rút đều, $\theta_{\mathrm{nh}}=-\tfrac{111}{64}$) và phi ví dụ có số (lô hai chuyển mới nhất, $\theta=(\tfrac{177}{256};\tfrac{41}{32})$) `L08-3-02`; trường hợp riêng $N=1$ ở `L08-3-12`; liên hệ thực tế: Atari $N=10^6$, $\lvert B\rvert=32$ (`L08-3-14`), notebook rút có hoàn lại (ghi chú diễn giả `L08-3-10`).
+- *Mạng mục tiêu* (cốt lõi): nhu cầu `L08-2-11` và câu nối `L08-3-03`; trực quan hình bậc thang `L08-3-03`; định nghĩa `L08-3-03`; ví dụ có số (bảng $\delta$: $2$, $\tfrac32$, $\tfrac98$) và phi ví dụ (mạng khác kiến trúc) `L08-3-04`; trường hợp riêng $C=1$ `L08-3-04`; liên hệ thực tế: Atari $C=10^4$ (`L08-3-14`), phép thử loại bỏ (`L08-3-16`).
+- *Mục tiêu DQN với hai cờ*: định nghĩa và thay số `L08-3-05`; phi ví dụ $1-\max(Z,U)$ ở ghi chú diễn giả `L08-3-13` và Bài tập 08.4(b).
+
+#### `L08-3-00` DQN: bộ nhớ phát lại và mạng mục tiêu (điểm vào mạch 3)
+- **Dữ liệu:** `section.strand-title`, `id="mach-3"`, `data-buoc="tieu-de-mach"`. Mã dàn ý C00.
+- **Mặt trang:**
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "3." + "DQN: bộ nhớ phát lại và mạng mục tiêu"
+    - `p.strand-keys strand-keys-list`, 5 `span.key`:
+      - "rút đều giảm việc học từ các chuyển liền nhau"
+      - "mẫu cũ dùng được dưới các giả thiết xác định"
+      - "mạng mục tiêu giữ nhãn của từng mẫu trong một chu kỳ"
+      - "Q-learning trực tuyến là trường hợp riêng của DQN"
+      - "DQN không có bảo đảm hội tụ tổng quát"
+- **Số đếm:** không đếm (trang tiêu đề mạch).
+- **Ghi chú diễn giả:** Thừa hưởng: hai nguồn bất ổn đo trên xe đua, mục tiêu di động và mẫu liền nhau. Việc của mạch: thêm hai cơ chế, bộ nhớ phát lại và mạng mục tiêu, ghép thành DQN, chạy tay, rồi đánh giá trên Atari và trên mảnh hai trạng thái. Đầu ra: DQN có bằng chứng thực nghiệm nhưng không có bảo đảm hội tụ, và mỗi bước tối ưu vẫn dùng một bước học chung. (≈ 95 âm tiết)
+- **Lý do:** NT-RL-18. **Mục tiêu:** 3, 4. **Liên kết:** ← bài tập mạch 2; → bộ nhớ phát lại.
+- **Quyết định:** sửa `C00` của dàn ý (không bản thu nhỏ; khóa cuối nêu giới hạn).
+
+#### `L08-3-01` Bộ nhớ phát lại (experience replay)
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C01 (Định nghĩa 08.8).
+- **Mặt trang:**
+  - "Sáu chuyển ở Mát đổi hành động ở Nóng."
+  - hai cột (`grid2 fig-left`):
+    - hình: `replay-ring-deck.svg` (rộng 720 px); alt: "Bộ đệm vòng dung lượng N = 4 sau lượt 1: bốn ô tau 0 (M, nhanh, 2, N), tau 1 (N, chậm, 1, M), tau 2 (M, nhanh, 2, N), tau 3 (N, nhanh, −10, Q); con trỏ ghi đè chỉ vào ô tau 0, mẫu cũ nhất. Bên dưới, lô hai mẫu rút đều: sáu lô {tau 0, tau 1}, {tau 0, tau 2}, {tau 0, tau 3}, {tau 1, tau 2}, {tau 1, tau 3}, {tau 2, tau 3}, mỗi lô xác suất 1/6."
+    - hộp:
+      - "**Định nghĩa.** Bộ nhớ phát lại $\mathcal D$ giữ $N$ chuyển gần nhất; lô gồm $\lvert B\rvert$ vị trí khác nhau, chọn đều."
+  - "Nửa số lô vẫn liền nhau: không độc lập."
+- **Số đếm:** ≈ 39 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Bộ nhớ là một bộ đệm vòng: thêm mẫu cho tới khi đủ $N$, sau đó mỗi mẫu mới ghi đè mẫu cũ nhất. Phép rút chọn đều một tập con cỡ $\lvert B\rvert$, mỗi tập con có xác suất một chia số tổ hợp; nó chỉ dùng vị trí, không dùng nội dung mẫu. Với $N=4$ sau lượt 1 có sáu lô hai mẫu, mỗi lô xác suất một phần sáu; chuyển đầu của lượt 2 ghi đè $\tau_0$. Với $N=6$, chuyển cuối của lượt 2 mới ghi đè $\tau_0$: dung lượng chỉ đổi thời gian một mẫu ở lại. Bộ nhớ không làm các mẫu độc lập cùng phân phối; nó chỉ làm các mẫu trong một lô ít liền nhau hơn. Mở trang bằng kết quả của mạch 2: sáu chuyển ở Mát đã làm xe chọn sai ở Nóng. Trong sáu lô, ba lô gồm hai chuyển liền nhau, $\{\tau_0,\tau_1\}$, $\{\tau_1,\tau_2\}$, $\{\tau_2,\tau_3\}$, nên xác suất lấy hai chuyển kề nhau là $\tfrac36=\tfrac12$: rút đều giảm khả năng học liền các chuyển kề nhau, nhưng dữ liệu vẫn có thể phụ thuộc nhau. `LƯU-MẪU` ghi đè mẫu cũ nhất khi bộ nhớ đầy; `RÚT-LÔ` chọn đều các vị trí khác nhau. Trực tuyến, mọi lô đều liền nhau; ở đây còn một nửa: bộ nhớ không tạo dữ liệu độc lập cùng phân phối. (≈ 160 âm tiết)
+- **Lý do:** NT-RL-19 (nhu cầu ở câu nối, trực quan bằng hình, định nghĩa); NT-RL-14 bước 5 (ý tưởng thứ nhất của DQN). **Mục tiêu:** 3. **Liên kết:** ← bài tập mạch 2 (nguồn "mẫu liền nhau"); → hai lô trên cùng bộ nhớ.
+- **Quyết định:** sửa (trang cũ `L08-13`, hình `replay-buffer.svg`, không có số; hình `replay-ring-deck.svg` theo Ví dụ 08.8).
+
+#### `L08-3-02` Lô rút đều và lô hai chuyển mới nhất
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C02 (Ví dụ 08.8, hai đoạn cuối).
+- **Mặt trang:**
+  - "Sau ba chuyển đầu, mạng chọn nhanh ở Nóng."
+  - hai cột (`grid2 fig-left`):
+    - hình: `replay-batches-deck.svg` (rộng 720 px); alt: "Hai bộ đệm bốn ô cùng θ = (5/8; 33/32), xếp từ cũ nhất tới mới nhất: (N, nhanh, −10, Q), (M, nhanh, 2, N), (N, chậm, 1, M), (M, nhanh, 2, N). Trái, một lô rút đều gồm (M, nhanh, 2, N) và (N, nhanh, −10, Q): θ mới = (5/8; −111/64), ở Nóng về chậm. Phải, lô hai chuyển mới nhất (N, chậm, 1, M) và (M, nhanh, 2, N): θ mới = (177/256; 41/32), ở Nóng vẫn chọn nhanh."
+    - hiển thị: $$\begin{aligned}\theta&=(\tfrac58;\tfrac{33}{32})\\ \delta_1&=\tC{\tfrac{97}{32}}-\tD{\tfrac{33}{32}}=2\\ \delta_2&=\tA{-10}-\tD{\tfrac{33}{16}}=-\tfrac{193}{16}\\ \theta_{\mathrm{nh}}&\leftarrow\tfrac{33}{32}+\tfrac14\cdot\tfrac12\bigl(2\cdot\underbrace{1}_{o}-\tfrac{193}{16}\cdot\underbrace{2}_{o}\bigr)=-\tfrac{111}{64}\end{aligned}$$
+    - "Ví dụ: lô rút đều có mẫu Quá nhiệt cũ; mạng chọn lại chậm."
+    - "Phi ví dụ: hai chuyển mới nhất; mạng vẫn chọn nhanh."
+- **Số đếm:** ≈ 34 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Giả sử bộ nhớ chứa, theo thứ tự lưu, một chuyển Nóng–nhanh vào Quá nhiệt có từ trước, rồi $\tau_0$, $\tau_1$, $\tau_2$; mục tiêu tính bằng chính $\theta$. Mẫu Mát–nhanh có mục tiêu 2 cộng một nửa của $\tfrac{33}{16}$, sai số 2. Mẫu kết thúc có mục tiêu âm 10, sai số âm $\tfrac{193}{16}$. Cả hai mẫu đều là hành động nhanh nên chỉ $\theta_{\mathrm{nh}}$ đổi; giá trị nhanh ở Nóng về âm $\tfrac{111}{32}$, nhỏ hơn $\tfrac54$. Lô hai chuyển mới nhất luôn là một đoạn liền nhau, nên nó không là phép rút đều; sai số của Nóng–chậm là $\tfrac{17}{64}$, của Mát–nhanh là 2, và $\theta_{\mathrm{nh}}$ tiếp tục tăng lên $\tfrac{41}{32}$. Ô đầu bộ nhớ là mẫu Quá nhiệt thu ở lượt trước, trước lượt 1; ba ô sau là $\tau_0,\tau_1,\tau_2$. Cả hai nhánh tính mục tiêu bằng chính mạng hiện hành, như Ví dụ 08.8, nên chỉ cách lấy lô thay đổi. Lô hai chuyển mới nhất vẫn có thể là kết quả của một lần rút đều; phi ví dụ là quy tắc luôn lấy chúng. $\theta=(\tfrac58;\tfrac{33}{32})$ là tham số sau ba chuyển đầu của cách làm thô trên lượt 1 (bảng chạy tay mạch 2). (≈ 160 âm tiết)
+- **Lý do:** NT-RL-19 (ví dụ và phi ví dụ có số, phi ví dụ nêu thuộc tính vi phạm: rút đều); NT30. **Mục tiêu:** 3. **Liên kết:** ← định nghĩa; → mẫu cũ có dùng được không.
+- **Quyết định:** thêm (trang cũ `L08-28` chỉ có lô liền nhau; ví dụ và phi ví dụ có số theo Ví dụ 08.8).
+
+#### `L08-3-03` Mạng mục tiêu (target network)
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C04 (Định nghĩa 08.10).
+- **Mặt trang:**
+  - "Trộn mẫu, mục tiêu vẫn đổi theo mạng."
+  - hộp:
+    - "**Định nghĩa.** Mạng mục tiêu $Q_{\tC{\theta^-}}$ cùng kiến trúc $\tD{Q_\theta}$:"
+    - `ul`:
+      - "khởi tạo $\tC{\theta^-}\leftarrow\theta$;"
+      - "giữ yên khi mạng chính học;"
+      - "đồng bộ $\tC{\theta^-}\leftarrow\theta$ mỗi $C$ bước tối ưu."
+  - hình: `target-network-timeline.svg` (rộng 820 px); alt: "Hai đường theo bộ đếm bước tối ưu k opt, với các mốc 0, C, 2C, 3C. Mạng trực tuyến theta đổi ở mọi bước. Mạng mục tiêu theta trừ là đường bậc thang, giữ cố định C bước rồi nhảy lên bằng theta ở mỗi mốc đồng bộ."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mạng mục tiêu tính phần bootstrap của mục tiêu. $k_{\mathrm{opt}}$ đếm số bước tối ưu đã làm; sau mỗi bước làm $k_{\mathrm{opt}}$ chia hết cho $C$, tham số mục tiêu được gán bằng tham số trực tuyến. Giữa hai mốc, mạng trực tuyến giải một bài toán hồi quy với nhãn cố định; tại mỗi mốc, nhãn của mọi mẫu đổi cùng lúc. Đường bậc thang trong hình là mục tiêu của DQN. (≈ 105 âm tiết)
+- **Lý do:** NT-RL-19 (nhu cầu ở câu nối, trực quan bằng hình, định nghĩa); NT-RL-14 bước 5 (ý tưởng thứ hai của DQN). **Mục tiêu:** 3. **Liên kết:** ← hai lô (trộn mẫu vẫn để mục tiêu đổi); → ví dụ mục tiêu cố định.
+- **Quyết định:** sửa (trang cũ `L08-07c` giữ hình bậc thang, thêm ba quy tắc của Định nghĩa 08.10).
+
+#### `L08-3-04` Ví dụ: mục tiêu cố định trên $\tau_0$
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C04, tách (Ví dụ 08.9).
+- **Mặt trang:**
+  - "Ví dụ. Dùng $\tau_0$ ba lần liền, $\tC{\theta^-}=(0;0)$ giữ yên."
+  - hai cột (`grid2 fig-left`):
+    - hình: `fixed-vs-moving-deck.svg` (rộng 720 px; hình mới, H7); alt: "Hai ô đồ thị cùng trục: lần cập nhật trên tau 0 và giá trị. Ô trái, học trực tuyến: dự đoán 0, 1/2, 1; mục tiêu 2, 5/2, 3; đoạn sai số bằng 2 ở cả ba lần. Ô phải, mạng mục tiêu: dự đoán 0, 1/2, 7/8; mục tiêu nằm ngang ở 2; đoạn sai số 2, 3/2, 9/8. Dự đoán nét liền, mục tiêu nét đứt."
+    - hiển thị: $$\tC 2-\theta_{\mathrm{nh}}'=\bigl(1-\tfrac14\bigr)\bigl(\tC 2-\theta_{\mathrm{nh}}\bigr)$$
+    - "Sai số giữ 2 khi học trực tuyến, giảm khi giữ nhãn."
+  - "$C=1$: không có mạng mục tiêu. Mạng nhỏ hơn tính mục tiêu không là mạng mục tiêu."
+- **Số đếm:** ≈ 39 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mục tiêu là 2 cộng một nửa giá trị cực đại ở Nóng theo $\theta^-=0$, tức 2, ở mọi bước. Mỗi bước kéo $\theta_{\mathrm{nh}}$ một phần tư đường về 2, nên khoảng cách tới 2 nhân ba phần tư. Ở trang mục tiêu đi theo dự đoán, sai số giữ 2; ở đây nó giảm còn $\tfrac32$ rồi $\tfrac98$. Với $C=1$, $\theta^-$ bằng $\theta$ trước mỗi bước, các số trùng trang đó. Một mạng nhỏ hơn dùng để tính mục tiêu không là mạng mục tiêu, vì phép gán $\theta^-\leftarrow\theta$ không xác định khi hai mạng khác kiến trúc. Phi ví dụ: một bản sao cùng kiến trúc nhưng được gán lại $\theta$ sau mỗi bước giữa chu kỳ không giữ nhãn yên; đó là cách làm thô. Một mạng khác kiến trúc, khác số tham số, không gán trực tiếp được $\theta^-\leftarrow\theta$. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-19 (ví dụ có số, trường hợp riêng, phi ví dụ). **Mục tiêu:** 3. **Liên kết:** ← định nghĩa; → mục tiêu DQN.
+- **Quyết định:** sửa (trang cũ `L08-29`, hình `target-sync-step.svg`; bảng số theo Ví dụ 08.9).
+
+#### `L08-3-05` Mục tiêu DQN với cờ kết thúc và cờ cắt ngắn
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý mới (Định nghĩa 08.11).
+- **Mặt trang:**
+  - "Mẫu có thêm cờ kết thúc $Z$ và cờ cắt ngắn $U$."
+  - hiển thị: $$\tC{y_i}=\underbrace{\tA{R_i}}_{(1)}+\tB\gamma\,\underbrace{(1-Z_i)}_{(2)}\,\underbrace{\max_{a'}Q_{\tC{\theta^-}}(O'_i,a')}_{(3)}$$
+  - chú giải: "(1) thưởng · (2) mặt nạ kết thúc · (3) cực đại kế theo $\tC{\theta^-}$"
+  - hiển thị: $$\tau_0,\ \tC{\theta^-}=0:\ \tC y=\tA2+\tB{\tfrac12}\cdot1\cdot0=2;\qquad \tau_3,\ Z=1:\ \tC y=\tA{-10}$$
+  - "**Trực quan.** Cờ kết thúc tắt phần tương lai, cờ cắt ngắn thì không."
+- **Số đếm:** ≈ 39 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** $Z$ bằng 1 khi quan sát kế là của trạng thái kết thúc của MDP; $U$ bằng 1 khi lượt dừng vì giới hạn số bước mà quan sát kế chưa kết thúc. Lượt mới bắt đầu khi một trong hai cờ bật. Mặt nạ $1-Z$ đặt giá trị phần tiếp nối bằng 0 chỉ khi lượt thật sự kết thúc; khi lượt bị cắt ngắn, mục tiêu vẫn bootstrap tại quan sát kế. Với $\theta^-=\theta$, đây là mục tiêu của hàm mất mát TD. Trên xe đua chỉ $\tau_3$ có $Z=1$, nên mục tiêu của nó là âm 10 với mọi $\theta^-$. (≈ 135 âm tiết)
+- **Lý do:** NT31, NT32 (công thức trung tâm mạch 3, ba số hạng có nhãn, thay số, "Trực quan."). **Mục tiêu:** 3. **Liên kết:** ← mục tiêu cố định; → mẫu cũ (cần $\theta^-$ và lần đồng bộ đã định nghĩa).
+- **Quyết định:** thêm (trang cũ `L08-12`, `L08-12b` tách hai cờ khỏi công thức; nay công thức có nhãn và thay số, theo Định nghĩa 08.11).
+
+#### `L08-3-06` Mục tiêu trên mẫu cũ
+- **Dữ liệu:** `data-buoc="tinh-chat"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C03 (Mệnh đề 08.9).
+- **Mặt trang:**
+  - "Mẫu cũ do tham số cũ chọn hành động."
+  - hộp:
+    - "**Mệnh đề.** Nếu:"
+    - `ul`:
+      - "$p$ cố định;"
+      - "$A_i$ chỉ dựa vào lịch sử, ngẫu nhiên riêng;"
+      - "rút đều; $\tC{\theta^-}$ độc lập với phần tiếp nối $(\tA{R_i},O'_i,Z_i)$."
+    - hiển thị: $$\mathbb E\bigl[\tC{y_i}\mid O_i=o,A_i=a\bigr]=\mathbb E_{p(\cdot\mid o,a)}\Bigl[\tA R+\tB\gamma(1-Z)\max_{a'}Q_{\tC{\theta^-}}(O',a')\Bigr]$$
+    - "Kỳ vọng không chứa hành vi."
+- **Số đếm:** ≈ 40 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mỗi mẫu trong bộ nhớ do hành vi của một phiên bản tham số cũ sinh ra, còn mục tiêu đánh giá chính sách tham lam hiện hành. Mệnh đề nói kỳ vọng của mục tiêu, khi biết quan sát và hành động của mẫu, chỉ phụ thuộc hàm động lực và $\theta^-$. Phần tiếp nối là phần thưởng, quan sát kế và cờ kết thúc của mẫu. Ở cách làm thô, $\theta^-$ chính là $\theta$; trong DQN, $\theta^-$ là một bản sao đứng yên. Giả thiết về $\theta^-$ thỏa cho mẫu ghi sau lần đồng bộ gần nhất; với mẫu ghi trước đó, mệnh đề là một xấp xỉ. Kỳ vọng có điều kiện không chứa chính sách hành vi, nhưng từng $y_i$ vẫn ngẫu nhiên. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 bước 4 (tính chất được thuật toán khai thác). **Mục tiêu:** 3. **Liên kết:** ← mục tiêu DQN; → ý tưởng chứng minh.
+- **Quyết định:** sửa (trang cũ `L08-05r`, hình `offpolicy-replay.svg`; mệnh đề có giả thiết theo Mệnh đề 08.9).
+
+#### `L08-3-07` Ý tưởng chứng minh: mẫu cũ không cần tỉ số lấy mẫu quan trọng
+- **Dữ liệu:** `data-buoc="y-tuong-chung-minh"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý mới.
+- **Mặt trang:**
+  - `ol`, mỗi mục hiện dần:
+    - "**Khi ghi:** $A_i$ chọn trước, phần tiếp nối theo $p(\cdot\mid o,a)$."
+    - "**Khi rút:** theo vị trí, không theo nội dung."
+    - "**Kỳ vọng:** biết $\tC{\theta^-}$, $\tC{y_i}$ là hàm của phần tiếp nối."
+  - (hiện dần 4) "Mẫu ghi trước lần đồng bộ gần nhất đã góp vào $\tC{\theta^-}$, nên kết luận chỉ gần đúng."
+- **Số đếm:** ≈ 48 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 50.
+- **Ghi chú diễn giả:** Bước một: hành động của mẫu được chọn từ lịch sử và một nguồn ngẫu nhiên riêng, không dùng phần thưởng hay quan sát kế chưa xảy ra; theo tính Markov, phần tiếp nối có cùng phân phối với mọi tham số cũ. Bước hai: phép rút đều không nhìn nội dung, nên điều kiện theo quan sát và hành động không đổi phân phối đó. Bước ba: mục tiêu là hàm xác định của phần tiếp nối khi biết $\theta^-$. Trên xe đua, $\tau_2$ do hành vi theo $\theta=(\tfrac58;\tfrac12)$ sinh ra; khi được rút về sau, mục tiêu của nó tính lại theo $\theta^-$ hiện hành. Hành vi vẫn quyết định tần suất của từng cặp trong bộ nhớ: đó là thành phần học khác chính sách. Khi quan sát không Markov, như một khung ảnh Atari, mệnh đề không áp. Theo ghi chú: giả thiết về $\theta^-$ thỏa cho mọi mẫu ghi sau lần đồng bộ gần nhất, vì phần tiếp nối của mẫu đó xảy ra khi $\theta^-$ đã cố định; với mẫu ghi trước đó, $\theta^-$ có thể đã học trên chính mẫu này, và Mệnh đề 08.9 chỉ là một xấp xỉ. Trên bảng chạy tay, $\tau_0$ có mục tiêu 2 ở lần học đầu và $\tfrac{79}{32}$ sau đồng bộ. (≈ 190 âm tiết)
+- **Lý do:** NT6 (ý tưởng chứng minh trên trang riêng, ba bước theo chứng minh của ghi chú). **Mục tiêu:** 3. **Liên kết:** ← mệnh đề; → ý tưởng DQN.
+- **Quyết định:** thêm (bản cũ không chứng minh).
+
+#### `L08-3-08` Ý tưởng DQN: hai vòng, hai bộ đếm
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C05 (§3.3, Ví dụ 08.10).
+- **Mặt trang:**
+  - "Tương tự Q-learning trực tuyến, nhưng lô rút từ $\mathcal D$ và mục tiêu theo $\tC{\theta^-}$."
+  - hình: `dqn-training-loop.svg` (rộng 820 px); alt: "Hai vòng của DQN. Vòng thu thập, tăng t: môi trường trả quan sát O′ cho mạng trực tuyến theta, mạng chọn hành động A ε-tham lam; mẫu (O, A, R, O′, Z, U) được lưu vào bộ nhớ phát lại D. Vòng tối ưu, tăng k opt: rút đều |B| mẫu thành lô B, mạng mục tiêu theta trừ cho mục tiêu y_i, bước gradient theo L_B cập nhật theta; mũi tên theta trừ ← theta ghi mỗi C bước tối ưu."
+  - hiển thị: $$\{\tau_0,\tau_1\},\ \theta=\tC{\theta^-}=0:\quad \tC y=(2;1),\quad \delta=(2;1),\quad \theta\leftarrow\tfrac14\cdot\tfrac12\bigl[2\underbrace{(0;1)}_{\mathrm M,\,\mathrm{nh}}+1\underbrace{(2;0)}_{\mathrm N,\,\mathrm{ch}}\bigr]=(\tfrac14;\tfrac14)$$
+  - "$t$ đếm bước môi trường, $k_{\mathrm{opt}}$ đếm bước tối ưu."
+- **Số đếm:** ≈ 25 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** DQN giữ mục tiêu Q-learning và mạng Q, và thêm hai chỗ đổi: lô của mỗi bước tối ưu rút từ bộ nhớ thay cho chuyển vừa thu, và mục tiêu dùng mạng mục tiêu thay cho mạng trực tuyến. Vòng thu thập chạy mỗi bước môi trường và thêm một mẫu; vòng tối ưu chạy khi bộ nhớ đủ mẫu, đổi $\theta$ và có thể đồng bộ $\theta^-$. Dòng tính tay: gradient của dự đoán là $(0;1)$ cho $\tau_0$, nhanh ở Mát, và $(2;0)$ cho $\tau_1$, chậm ở Nóng; một phần hai là trung bình theo lô. (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 bước 5 (câu "tương tự … nhưng …", một cập nhật tính tay); NT30. **Mục tiêu:** 3. **Liên kết:** ← ý tưởng chứng minh; → listing.
+- **Quyết định:** sửa (trang cũ `L08-11` có hình vòng huấn luyện, không có bước tính tay; thêm dòng tính tay theo Ví dụ 08.10).
+
+#### `L08-3-09` Thuật toán DQN
+- **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`, `data-vai="chinh"`. Mã dàn ý C06 (Thuật toán 08.12, thân chính).
+- **Mặt trang:**
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`):
+      ```
+      DQN(T)   ▷ γ, εt, α, N, |B|, Nstart, F, C cho trước
+      1  θ ← θ0; θ⁻ ← θ; D ← ∅; kopt ← 0; quan sát O     [đổi]
+      2  với t = 1, …, T:
+      2.1    A ← CHỌN-ε-THAM-LAM(qθ(O), εt); thực hiện A
+               quan sát R, O′, Z, U
+      2.2    LƯU-MẪU(D, (O, A, R, O′, Z, U), N)                [đổi]
+      2.3    nếu Z = 1 hay U = 1: O ← quan sát đầu lượt mới
+               ngược lại: O ← O′
+      2.4    nếu |D| ≥ Nstart và t mod F = 0:                 [đổi]
+      2.4.1      B ← RÚT-LÔ(D, |B|)                             [đổi]
+      2.4.2      yi ← MỤC-TIÊU-DQN(Ri, O′i, Zi, θ⁻, γ), i ∈ B   [đổi]
+      2.4.3      θ ← BƯỚC-GRADIENT(θ, B, y, α); kopt ← kopt + 1   [đổi]
+      2.4.4      ĐỒNG-BỘ(θ⁻, θ, kopt, C)                        [đổi]
+      3  trả θ
+      ```
+    - bảng:
+
+      | Ký hiệu | Nghĩa |
+      |---|---|
+      | $T$ | số bước môi trường |
+      | $N_{\mathrm{start}}$ | số mẫu trước bước tối ưu đầu, để lô đầu không toàn mẫu đầu |
+      | $F$ | số bước môi trường mỗi bước tối ưu |
+
+  - "Dòng tô là dòng đổi; $\lvert B\rvert\le N_{\mathrm{start}}\le N$."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Dòng 2.1 đến 2.3 là vòng thu thập: chọn hành động ε-tham lam theo mạng trực tuyến, lưu mẫu sáu thành phần, và đặt lại môi trường khi một trong hai cờ bật. Mẫu lưu quan sát kế trước khi đặt lại, vì quan sát đầu của lượt mới không là quan sát kế của chuyển cuối. Dòng 2.4 là vòng tối ưu, chỉ chạy khi bộ nhớ có ít nhất $N_{\mathrm{start}}$ mẫu và $t$ chia hết cho $F$. $N_{\mathrm{start}}$ không nhỏ hơn cỡ lô; trên Atari, các mẫu đầu thu bằng chính sách đều ngẫu nhiên. Lịch khám phá giảm theo $t$. (≈ 135 âm tiết)
+- **Lý do:** NT-RL-14 bước 6 (thuật toán chính, listing tách thân chính và hàm con, dòng đổi tô). **Mục tiêu:** 3. **Liên kết:** ← ý tưởng; → hàm con.
+- **Quyết định:** sửa (trang cũ `L08-18a`, `L08-18`, `L08-19` chia listing theo pha; nay thân chính 13 dòng, hàm con ở trang sau).
+
+#### `L08-3-10` Thuật toán DQN: các hàm con
+- **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`, `data-vai="chinh"`. Mã dàn ý C07 (Định nghĩa 08.8, Thuật toán 08.12, hàm con).
+- **Mặt trang:**
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`):
+      ```
+      LƯU-MẪU(D, τ, N)
+      1  nếu |D| = N: xóa mẫu cũ nhất của D
+      2  thêm τ vào D
+
+      RÚT-LÔ(D, |B|)
+      1  chọn đều |B| vị trí khác nhau của D
+      2  trả các mẫu ở các vị trí đó
+      ```
+    - listing (`algo-listing`):
+      ```
+      MỤC-TIÊU-DQN(r, o′, z, θ⁻, γ)
+      1  trả MỤC-TIÊU-CỰC-ĐẠI(r, qθ⁻(o′), z, γ)
+
+      ĐỒNG-BỘ(θ⁻, θ, kopt, C)
+      1  nếu kopt mod C = 0: θ⁻ ← θ
+      ```
+  - "`BƯỚC-GRADIENT`, `MỤC-TIÊU-CỰC-ĐẠI` giữ như Q-HỌC-TRỰC-TUYẾN."
+  - "Mỗi bước tối ưu: cập nhật $\theta$, tăng $k_{\mathrm{opt}}$, rồi kiểm đồng bộ."
+- **Số đếm:** ≈ 18 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Lưu mẫu là phép ghi của bộ đệm vòng. Rút lô chọn đều các vị trí, không hoàn lại; lớp `Replay` của notebook rút có hoàn lại, khác biệt nhỏ khi bộ nhớ lớn. Mục tiêu DQN gọi lại hàm mục tiêu cực đại của cách làm thô, nhưng đọc vector giá trị trên mạng mục tiêu. Đồng bộ dùng bộ đếm bước tối ưu, không dùng bộ đếm bước môi trường. Thứ tự trong một bước tối ưu quyết định lần đồng bộ đầu: với $C=2$, lần đồng bộ đầu xảy ra ngay sau bước tối ưu thứ hai. (≈ 125 âm tiết)
+- **Lý do:** NT-RL-14 bước 6 (hàm con tách riêng, mỗi thủ tục ≤ 3 dòng); bài học Bài 05–07 (listing tách thân chính và hàm con). **Mục tiêu:** 3. **Liên kết:** ← thân chính; → chạy tay.
+- **Quyết định:** thêm (bản cũ gộp hàm con vào thân chính).
+
+#### `L08-3-11` Chạy tay DQN trên lượt 1
+- **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C08 (Ví dụ 08.11).
+- **Mặt trang:**
+  - hiển thị: $$N=4,\quad \lvert B\rvert=2,\quad N_{\mathrm{start}}=2,\quad F=1,\quad C=2,\quad \theta_0=(0;0)$$
+  - bảng `trace calc` (hàng 2–5 hiện dần 1–4):
+
+    | $t$ | $\tC{\theta^-}$ trước | Lô | $\tC y$ | $\tD q$ | $\delta$ | $\theta$ sau | $k_{\mathrm{opt}}$ |
+    |---:|---|---|---|---|---|---|---|
+    | $1$ | — | chưa tối ưu | | | | $(0;0)$ | $0$ |
+    | $2$ | $(0;0)$ | $\{\tau_0,\tau_1\}$ | $(2;1)$ | $(0;0)$ | $(2;1)$ | $(\tfrac14;\tfrac14)$ | $1$ |
+    | $3$ | $(0;0)$ | $\{\tau_1,\tau_2\}$ | $(1;2)$ | $(\tfrac12;\tfrac14)$ | $(\tfrac12;\tfrac74)$ | $(\tfrac38;\tfrac{15}{32})$ | $2$, đồng bộ |
+    | $4$ | $(\tfrac38;\tfrac{15}{32})$ | $\{\tau_0,\tau_3\}$ | $(\boldsymbol{\tfrac{79}{32}};-10)$ | $(\tfrac{15}{32};\tfrac{15}{16})$ | $(2;-\tfrac{175}{16})$ | $(\tfrac38;\boldsymbol{-\tfrac{129}{64}})$ | $3$ |
+
+  - (hiện dần 5) hiển thị: $$t=4:\quad \tC{y(\tau_0)}=\tA2+\tB{\tfrac12}\max(\tfrac34;\tfrac{15}{16})=\tfrac{79}{32}$$
+  - (hiện dần 5) "Mẫu Quá nhiệt chỉ chiếm nửa lô, nên $\theta_{\mathrm{nh}}$ dừng ở $-\tfrac{129}{64}$, không về $-5$. DQN và cách làm thô vẫn chọn chậm ở hai trạng thái."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mỗi hàng chạy dòng 2.1 đến 2.4 một lần; ở bước $t$, lưu mẫu thêm $\tau_{t-1}$. Hàng một: bộ nhớ mới có một mẫu, chưa tối ưu. Hàng hai là bước tính tay của trang ý tưởng. Hàng ba: mục tiêu vẫn dùng $\theta^-=0$, nên là $(1;2)$; sau bước, $k_{\mathrm{opt}}=2$ chia hết cho $C$, nên $\theta^-$ được gán bằng $(\tfrac38;\tfrac{15}{32})$. Hàng bốn: theo $\theta^-$ mới, giá trị ở Nóng là $(\tfrac34;\tfrac{15}{16})$, nên mục tiêu của $\tau_0$ là 2 cộng một nửa của $\tfrac{15}{16}$; bước theo $\theta_{\mathrm{nh}}$ là một phần tám nhân $(2-\tfrac{175}8)$, bằng âm $\tfrac{159}{64}$. Cả hai thuật toán đều cho tham lam chọn chậm ở cả hai trạng thái. Cột thứ hai là tham số mục tiêu trước bước: $(0;0)$ ở $t=2$ và $t=3$, rồi bản sao $(\tfrac38;\tfrac{15}{32})$ sau đồng bộ ở $t=3$. Ô $\tfrac{79}{32}$ cho thấy mục tiêu của cùng $\tau_0$ chỉ cố định giữa hai lần đồng bộ. Trong DQN, mẫu Quá nhiệt chỉ chiếm nửa lô, nên $\theta_{\mathrm{nh}}$ giảm ít hơn cách làm thô. (≈ 175 âm tiết)
+- **Lý do:** NT23 (ví dụ duy nhất của mạch, một hàng mỗi bước); NT-RL-14 bước 6. **Mục tiêu:** 3. **Liên kết:** ← hàm con; → trường hợp riêng.
+- **Quyết định:** sửa (thay trang cũ `L08-19b`, truy dấu hai bộ đếm; số theo Ví dụ 08.11).
+
+#### `L08-3-12` Trường hợp riêng: bộ nhớ một ô, đồng bộ mỗi bước
+- **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C09 (Hệ quả 08.13).
+- **Mặt trang:**
+  - "Vì $N=1$, lô là chuyển vừa thu; vì $C=1$, mạng mục tiêu bằng mạng chính trước mỗi bước."
+  - hộp:
+    - "**Hệ quả.** Với cùng mạng, $\theta_0$, $\varepsilon$ và nguồn ngẫu nhiên, Q-learning trực tuyến là trường hợp riêng của DQN khi"
+    - hiển thị: $$N=\lvert B\rvert=N_{\mathrm{start}}=F=C=1;\qquad \tau_0,\dots,\tau_3:\ \theta=(\tfrac58;-5)$$
+- **Số đếm:** ≈ 39 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Với bộ nhớ một ô, sau khi lưu, bộ nhớ chỉ chứa chuyển vừa thu; $N_{\mathrm{start}}=1$ và $F=1$ làm mỗi bước môi trường có đúng một bước tối ưu. Với $C=1$, sau mỗi bước tối ưu $\theta^-$ được gán bằng $\theta$, nên mục tiêu DQN đúng là mục tiêu của cách làm thô. Quy nạp theo $t$: cùng $\theta$ cho cùng hành động, cùng mục tiêu và cùng bước. Trên xe đua, cấu hình này cho $(\tfrac58;-5)$ sau lượt 1 và $(\tfrac{51}{64};-5)$ sau lượt 2, trùng mốc của Bài 07, nên ba thuật toán nằm trên một chuỗi trường hợp riêng: Q-learning bán gradient của Bài 07, Q-learning trực tuyến với mạng, DQN. Lý do: lô là chuyển vừa thu, và $\theta^-=\theta$ trước mỗi bước. (≈ 140 âm tiết)
+- **Lý do:** yêu cầu tác giả (trường hợp riêng nói rõ); kết quả có dòng "vì" ngay sau; nối thuật toán chính với cách làm thô. **Mục tiêu:** 3. **Liên kết:** ← chạy tay; → cài đặt.
+- **Quyết định:** thêm (bản cũ không có hệ quả này).
+
+#### `L08-3-13` Cài đặt DQN
+- **Dữ liệu:** `data-buoc="cai-dat"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C10 (Nhận xét 08.14).
+- **Mặt trang:**
+  - bảng:
+
+    | Việc | Nếu sai |
+    |---|---|
+    | nhân $1-Z$ (`terminated`) | $1-\max(Z,U)$ tắt cả lượt hết giờ |
+    | lưu $O'$ trước khi đặt lại | nhãn theo đầu lượt mới |
+    | `gather` theo $A$ | gradient vào mọi hành động |
+    | mục tiêu trong `torch.no_grad()` | gradient qua mục tiêu |
+
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Gymnasium trả hai cờ `terminated` và `truncated`, tức $Z$ và $U$; dùng $1-\max(Z,U)$ trong mục tiêu là đặt giá trị 0 cho một quan sát chưa kết thúc. Dự đoán lấy bằng `gather` theo hành động; mục tiêu tính trong `torch.no_grad()` bằng mạng mục tiêu. Lịch khám phá và điều kiện chia hết cho $F$ dùng $t$; đồng bộ dùng $k_{\mathrm{opt}}$, nên $C$ bước tối ưu ứng với $C$ nhân $F$ bước môi trường. Chính sách được đánh giá trên các lượt riêng, không cập nhật, với $\varepsilon=0{,}05$, trên nhiều hạt giống. Hàm `dqn_loss` của notebook không có một nửa, và `Replay` rút có hoàn lại. Các hàm của ghi chú: `Replay` với `add` và `sample`, `dqn_target`, `train_dqn`. Hàng một: dùng $1-\max(Z,U)$ là đặt giá trị 0 cho một quan sát chưa kết thúc (lượt hết giờ). Mọi ý theo Nhận xét 08.14. (≈ 165 âm tiết)
+- **Lý do:** NT-RL-14 bước 7 (cài đặt: tên hàm của ghi chú, không khối mã); Nhận xét 08.14. **Mục tiêu:** 3. **Liên kết:** ← trường hợp riêng; → cấu hình Atari.
+- **Quyết định:** sửa (trang cũ `X02`, `X02b` là bài tập lỗi cài đặt mục tiêu, `L08-20` là cỡ tensor; nay bảng việc–tên hàm theo Nhận xét 08.14, cỡ tensor sang `L08-5-03`).
+
+#### `L08-3-14` Cấu hình DQN trên Atari
+- **Dữ liệu:** `data-buoc="cai-dat"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C11 (Ví dụ 08.12).
+- **Mặt trang:**
+  - "Mnih và cộng sự (2015); một bước môi trường gồm 4 khung thô."
+  - hai cột (`grid2`):
+    - bảng:
+
+      | Ký hiệu | Giá trị |
+      |---|---|
+      | $\tB\gamma$ | $0{,}99$ |
+      | $T$ | $5\cdot10^7$ |
+      | $N$ | $10^6$ |
+      | $\lvert B\rvert$ | $32$ |
+      | $N_{\mathrm{start}}$ | $5\cdot10^4$ |
+      | $F$ | $4$ |
+      | $C$ | $10^4$ |
+      | $\varepsilon_t$ | $1\to0{,}1$ trong $10^6$ bước |
+
+    - `ul`:
+      - "Khoảng $T/F=1{,}25\cdot10^7$ bước tối ưu."
+      - "Khoảng $1\,250$ lần đồng bộ."
+      - "Bộ nhớ đầy: mỗi mẫu được rút trung bình $\lvert B\rvert/F=8$ lần."
+- **Số đếm:** ≈ 40 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Nguồn: Mnih và cộng sự (2015), Methods và Extended Data Table 1. Bài báo ghi $T$, $N$, $N_{\mathrm{start}}$ và lịch khám phá theo "khung", nghĩa là khung tác tử thấy; mỗi khung là một bước môi trường gồm bốn khung thô, vì mỗi hành động được lặp bốn khung. Kiểm tra: $5\cdot10^7$ nhân 4 khung thô ở 60 khung mỗi giây là khoảng 38,6 ngày chơi, khớp con số khoảng 38 ngày của bài báo. Giữa hai lần đồng bộ có $C$ nhân $F$ bằng $4\cdot10^4$ bước môi trường. Mỗi bước môi trường thêm một mẫu và rút trung bình 8 mẫu, nên khi bộ nhớ đầy, một mẫu được rút khoảng 8 lần trước khi bị ghi đè. (≈ 160 âm tiết)
+- **Lý do:** NT-RL-14 bước 7 (cấu hình thực); liên hệ thực tế của hai khái niệm. **Mục tiêu:** 3. **Liên kết:** ← cài đặt; → chi phí và kết quả.
+- **Quyết định:** giữ `C11` của dàn ý, sửa số: dàn ý ghi số bước tối ưu sai đơn vị; dùng đơn vị của Ví dụ 08.12, $1{,}25\cdot10^7$ bước tối ưu và $1\,250$ lần đồng bộ (mục 7, lệch 6).
+
+#### `L08-3-15` Chi phí và kết quả trên 49 trò Atari
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C12 gộp C13 (Nhận xét 08.15, hai đoạn đầu).
+- **Mặt trang:**
+  - bảng:
+
+    | Bước | Tính |
+    |---|---|
+    | môi trường | 1 lần xuôi |
+    | tối ưu | xuôi $\theta$, $\tC{\theta^-}$ trên $\lvert B\rvert$ mẫu; 1 lần ngược |
+
+  - "Mnih và cộng sự (2015), 49 trò: hơn phương pháp đặc trưng chọn tay tốt nhất ở 43; Montezuma's Revenge 0 điểm."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mỗi bước môi trường cần một lần tính xuôi trên một quan sát để chọn hành động. Mỗi bước tối ưu tính xuôi cả mạng trực tuyến và mạng mục tiêu trên cỡ lô quan sát, rồi lan truyền ngược qua mạng trực tuyến. Bộ nhớ gồm hai bộ tham số và $N$ mẫu chuyển. Với cùng kiến trúc và siêu tham số cho mọi trò, DQN đạt từ 75 phần trăm điểm người chơi chuyên nghiệp ở 29 trò. Montezuma's Revenge cần khám phá dài trước phần thưởng đầu; DQN không học được trò này. Nguồn: Mnih và cộng sự (2015), tr. 529–530 và Extended Data Table 2. (≈ 145 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (chi phí và kết quả có nguồn); kết quả đánh giá chỉ đứng sau chạy tay và cài đặt. **Mục tiêu:** 3. **Liên kết:** ← cấu hình; → phép thử loại bỏ.
+- **Quyết định:** gộp `C12`, `C13` của dàn ý (chi phí và kết quả 49 trò trên một trang; 43/49 dời từ mạch 1 về đây, mục 7, lệch 7; phép thử loại bỏ tách sang `L08-3-16`).
+
+#### `L08-3-16` So sánh: bỏ bộ nhớ hay bỏ mạng mục tiêu
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C13, tách (Nhận xét 08.15, phép thử loại bỏ).
+- **Mặt trang:**
+  - "Phép thử loại bỏ (ablation): năm trò, $10^7$ khung, ba bước học; điểm lượt trung bình cao nhất qua các lần kiểm định."
+  - bảng:
+
+    | Trò | Cả hai | Chỉ bộ nhớ | Chỉ mạng mục tiêu | Không cả hai |
+    |---|---:|---:|---:|---:|
+    | Breakout | $316{,}8$ | $240{,}7$ | $10{,}2$ | $3{,}2$ |
+    | Enduro | $1\,006{,}3$ | $831{,}4$ | $141{,}9$ | $29{,}1$ |
+    | River Raid | $7\,446{,}6$ | $4\,102{,}8$ | $2\,867{,}7$ | $1\,453{,}0$ |
+    | Seaquest | $2\,894{,}4$ | $822{,}6$ | $1\,003{,}0$ | $275{,}8$ |
+    | Space Invaders | $1\,088{,}9$ | $826{,}3$ | $373{,}2$ | $302{,}0$ |
+
+  - "Bỏ bộ nhớ hại hơn bỏ mạng mục tiêu ở bốn trò; Seaquest ngược lại. Bảng không cho độ phân tán."
+- **Số đếm:** ≈ 64 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Nguồn: Mnih và cộng sự (2015), Extended Data Table 3. Mỗi tổ hợp huấn luyện năm trò với $10^7$ khung và ba bước học; mỗi ô là điểm lượt trung bình cao nhất qua các lần kiểm định, lấy ở bước học tốt nhất. Cột "Chỉ bộ nhớ" là có bộ nhớ, không mạng mục tiêu; cột "Chỉ mạng mục tiêu" là không bộ nhớ, có mạng mục tiêu. Ở Breakout, bỏ bộ nhớ làm điểm từ 316,8 còn 10,2, bỏ mạng mục tiêu còn 240,7. Mỗi ô là điểm tốt nhất trong nhiều lần đo, không phải trung bình nhiều lần chạy, nên không so được độ chênh với nhiễu. (≈ 150 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (kết quả thực nghiệm có điều kiện đo, KN 4 của dàn ý); NT30 (bảng). **Mục tiêu:** 3. **Liên kết:** ← chi phí và kết quả; → bộ ba bất ổn.
+- **Quyết định:** tách từ `C13` của dàn ý (tiêu đề "So sánh: …", điều kiện đo trên mặt trang theo KN 4; thay bài tập cũ `X03`, `X03b`).
+
+#### `L08-3-17` Bộ ba bất ổn (deadly triad) trong DQN: đủ ba yếu tố
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C14 (§3.4, bảng ba yếu tố).
+- **Mặt trang:**
+  - "Đủ ba yếu tố: định lý hội tụ không áp."
+  - bảng:
+
+    | Yếu tố | Trong DQN |
+    |---|---|
+    | xấp xỉ hàm | mạng Q, $\theta$ chung |
+    | bootstrap | cực đại theo $\tC{\theta^-}$ |
+    | khác chính sách | ε-tham lam, mẫu của $\theta$ cũ |
+
+  - "Ổn định chỉ có bằng chứng thực nghiệm."
+
+- **Số đếm:** ≈ 40 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Nhắc lại Bài 07: bộ ba bất ổn là xấp xỉ hàm, bootstrap và học khác chính sách cùng có mặt; đủ ba yếu tố thì tham số có thể phân kỳ, không buộc phân kỳ. DQN có đủ cả ba: mạng Q dùng chung tham số cho mọi quan sát; mục tiêu chứa giá trị cực đại ở quan sát kế theo mạng mục tiêu; hành vi ε-tham lam và dữ liệu của các phiên bản tham số cũ khác chính sách đích tham lam. Mạng mục tiêu tách mục tiêu khỏi $\theta$ trong mỗi chu kỳ; mảnh hai trạng thái của Bài 07 cho biết như thế đã đủ chưa. Các định lý hội tụ của Bài 06–07 không áp cho DQN vì cả ba yếu tố cùng có mặt; bằng chứng ổn định là thực nghiệm: 49 trò Atari và phép thử loại bỏ (Nhận xét 08.17). (≈ 140 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (phạm vi bảo đảm); tên đầy đủ trên tiêu đề. **Mục tiêu:** 4. **Liên kết:** ← phép thử loại bỏ; → Mệnh đề 08.16.
+- **Quyết định:** sửa (trang cũ `L08-30`, hình `deadly-triad.svg`; bảng theo §3.4 của ghi chú).
+
+#### `L08-3-18` Mạng mục tiêu trên mảnh hai trạng thái
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C15, tách (Mệnh đề 08.16).
+- **Mặt trang:**
+  - hai cột (`grid2 fig-left`):
+    - hình: `two-state-target-deck.svg` (rộng 600 px; hình mới, H2); alt: "Hai nút: s_1 với v̂ = w, s_2 với v̂ = 2w; mũi tên từ s_1 sang s_2 ghi thưởng 0; mũi tên cập nhật về s_1 ghi mục tiêu γ·2w⁻, màu tím; dưới hai nút ghi w⁻ đồng bộ mỗi C bước."
+    - hộp:
+      - "**Mệnh đề.** Chỉ học $s_1\to s_2$, thưởng 0; $\tC{w^-}\leftarrow w$ mỗi $C$ bước. Mỗi chu kỳ nhân $w$ với"
+      - hiển thị: $$\begin{aligned}\kappa_C&=\underbrace{2\tB\gamma}_{(1)}-\underbrace{(2\tB\gamma-1)(1-\alpha)^C}_{(2)},\qquad \tB\gamma>\tfrac12\ \Rightarrow\ \kappa_C>1\\ \kappa_2&=\tfrac32-\tfrac12\cdot\tfrac9{16}=\tfrac{39}{32}\quad(\tB\gamma=\tfrac34,\ \alpha=\tfrac14)\\ &0<\alpha<1,\quad w_0\ne0\end{aligned}$$
+      - chú giải: "(1) hệ số nhãn $2\tB\gamma\tC{w^-}$ · (2) khoảng còn lại tới nhãn"
+  - "**Trực quan.** $w$ đuổi nhãn đứng yên; đồng bộ đẩy nhãn lên."
+- **Số đếm:** ≈ 40 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mảnh của Bài 07: hai trạng thái có giá trị $w$ và $2w$, chỉ cập nhật chuyển từ $s_1$ sang $s_2$ với phần thưởng 0. Không có mạng mục tiêu, mỗi cập nhật nhân $w$ với một cộng $\alpha$ nhân $(2\gamma-1)$. Nay sai số là $\gamma$ nhân $2w^-$ trừ $w$, với $w^-$ đứng yên $C$ cập nhật rồi được gán bằng $w$. Số hạng (1) là hệ số của nhãn: nếu khớp hết, $w$ tới $2\gamma w^-$. Số hạng (2) là phần còn thiếu, giảm theo $(1-\alpha)^C$. Khi $\gamma>\tfrac12$, nhãn lớn hơn $w^-$, nên mỗi chu kỳ đẩy $w$ ra xa 0. Với $C=1$, $\kappa_1=\tfrac98$, đúng hệ số của Bài 07. Đây là mảnh hai trạng thái của Bài 07, thêm $w^-$; $\gamma=\tfrac34$ thuộc riêng phản ví dụ này, xe đua vẫn dùng $\gamma=\tfrac12$. Mạng mục tiêu làm chậm vòng phản hồi nhưng không cắt nó. Đây là bài toán dự đoán: nguy cơ của bộ ba không do điều khiển gây ra. Trong chu kỳ, $w$ đuổi nhãn đứng yên $2\gamma w^-$; đồng bộ đẩy nhãn lên theo $w$, nên mạng mục tiêu chỉ làm chậm vòng phản hồi. (≈ 160 âm tiết)
+- **Lý do:** NT31, NT32 (công thức có nhãn, thay số, "Trực quan."); NT-RL-14 bước 8; Mệnh đề 08.16 có giả thiết trên mặt trang; đề xuất tác giả Bài 07 (`planning/lec-07/de-xuat-tac-gia-2026-12-31.md` §4: $\kappa$ có nghĩa không vòng, có hình quá trình). **Mục tiêu:** 4. **Liên kết:** ← bộ ba bất ổn; → ý tưởng chứng minh.
+- **Quyết định:** tách từ `C15` của dàn ý (phát biểu Mệnh đề 08.16 trên trang riêng, trước ý tưởng chứng minh; thay trang cũ `L08-30b`, hình `two-state-shared.svg`, bằng hình mới H2 có $w^-$).
+
+#### `L08-3-19` Ý tưởng chứng minh: $\kappa_C>1$ với mọi $C$
+- **Dữ liệu:** `data-buoc="y-tuong-chung-minh"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C15.
+- **Mặt trang:**
+  - `ol`, mỗi mục hiện dần:
+    - "**Trong chu kỳ:** nhãn $2\tB\gamma\tC{w^-}$ đứng yên, mỗi bước hồi quy về nó:"
+    - "**Cuối chu kỳ:** $w_C=\kappa_C\tC{w^-}$, vì chu kỳ bắt đầu ở $\tC{w^-}$."
+    - "**Dấu:** dương khi $\tB\gamma>\tfrac12$."
+  - hiển thị (cùng mục 1): $$w_{n+1}-2\tB\gamma\tC{w^-}=(1-\alpha)\bigl(w_n-2\tB\gamma\tC{w^-}\bigr)$$
+  - hiển thị (cùng mục 3): $$\kappa_C-1=(2\tB\gamma-1)\bigl[1-(1-\alpha)^C\bigr]>0$$
+  - (hiện dần 4) bảng ($\tB\gamma=\tfrac34$, $\alpha=\tfrac14$):
+
+    | $C$ | $1$ | $2$ | $4$ | $10$ |
+    |---|---:|---:|---:|---:|
+    | có mạng mục tiêu | $\tfrac98$ | $\tfrac{39}{32}$ | $\tfrac{687}{512}$ | $\approx1{,}47$ |
+    | không mạng mục tiêu | $\tfrac98$ | $\tfrac{81}{64}$ | $\approx1{,}60$ | $\approx3{,}25$ |
+
+  - (hiện dần 4) "Mỗi lần đồng bộ nhân $w$ với hệ số lớn hơn 1."
+- **Số đếm:** ≈ 48 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 50.
+- **Ghi chú diễn giả:** Bước một: với $w^-$ cố định, mỗi cập nhật là $w$ cộng $\alpha$ nhân nhãn trừ $w$, nên khoảng cách tới nhãn nhân $1-\alpha$. Bước hai: chu kỳ bắt đầu ngay sau đồng bộ, nên $w$ bằng $w^-$; khoảng cách ban đầu là $(1-2\gamma)w^-$, sau $C$ bước còn $(1-\alpha)^C$ lần, cho $w_C=\kappa_C w^-$. Bước ba: cả hai thừa số dương khi $\gamma>\tfrac12$. Đồng bộ đặt $w^-$ bằng $w_C$, nên sau $j$ chu kỳ $w$ bằng $\kappa_C^j w_0$. Hàng dưới của bảng là hệ số sau cùng số bước khi không có mạng mục tiêu: mạng mục tiêu làm $w$ tăng chậm hơn, và $\kappa_C$ tiến về $2\gamma=\tfrac32$ khi $C$ lớn. Sutton và Barto (2018, tr. 264–265): nguy cơ của bộ ba không do bài toán điều khiển gây ra. (≈ 185 âm tiết)
+- **Lý do:** NT6 (ý tưởng chứng minh trên trang riêng); đề xuất tác giả Bài 07 §4 (vẽ quá trình phân kỳ: bảng hai hàng). **Mục tiêu:** 4. **Liên kết:** ← mệnh đề; → câu hỏi.
+- **Quyết định:** giữ `C15` của dàn ý (ba bước của chứng minh Mệnh đề 08.16, bảng hệ số chu kỳ).
+
+#### `L08-3-20` Câu hỏi: $w$ sau hai chu kỳ
+- **Dữ liệu:** `data-buoc="cau-hoi"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C16.
+- **Mặt trang:**
+  - hộp:
+    - "**Câu hỏi:** Trên mảnh hai trạng thái, sau bốn cập nhật, $w$ bằng bao nhiêu?"
+    - hiển thị: $$\tB\gamma=\tfrac34,\quad \alpha=\tfrac14,\quad C=2,\quad w_0=1$$
+  - `ol type="A"`:
+    - "$(\tfrac98)^4\approx1{,}60$"
+    - "$\tfrac{39}{32}\approx1{,}22$"
+    - "$(\tfrac{39}{32})^2\approx1{,}49$"
+    - "$\tfrac32$"
+  - (hiện dần 1) "**Lời giải:** C, hai chu kỳ $\kappa_2$. A: không mạng mục tiêu; B: một chu kỳ; D: giới hạn của $\kappa_C$."
+- **Số đếm:** ≈ 40 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Một phút cho mỗi người chọn, vẫn với $\gamma=\tfrac34$, $\alpha=\tfrac14$. Bốn cập nhật với $C=2$ là hai chu kỳ đủ, nên $w=\kappa_2^2=\tfrac{1521}{1024}$, khoảng 1,485. Phương án A là $w$ khi không có mạng mục tiêu: mỗi cập nhật nhân $\tfrac98$. Phương án B dừng sau một chu kỳ. Phương án D nhầm giới hạn của hệ số chu kỳ khi $C$ lớn với giá trị của $w$; thực ra $w$ tăng không chặn. Cả bốn phương án đều lớn hơn 1: không cách đọc nào cho thấy mạng mục tiêu ngăn được phân kỳ trên mảnh này. (≈ 135 âm tiết)
+- **Lý do:** NT33 (câu hỏi sau ý chính cuối; phương án sai theo hiểu nhầm ở mục 1.9; lời giải phân biệt từng phương án). **Mục tiêu:** 4. **Liên kết:** ← ý tưởng chứng minh; → bài tập.
+- **Quyết định:** sửa (dàn ý C16 hỏi $C=10$, mà bảng `L08-3-19` đã cho $\kappa_{10}$; đổi sang câu tự kiểm tra 3 của ghi chú §3.4; mục 7, lệch 5).
+
+#### `L08-3-21` Bài tập: DQN với một chuỗi lô khác
+- **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="1"`, `data-thuat-toan="dqn"`. Mã dàn ý C17 (Bài tập 08.4).
+- **Mặt trang:**
+  - "DQN trên lượt 1, bộ nhớ rỗng lúc đầu, cấu hình như trang chạy tay; các lô lần lượt là $\{\tau_0,\tau_1\}$, $\{\tau_0,\tau_2\}$, $\{\tau_0,\tau_3\}$."
+  - hiển thị: $$\theta_0=(0;0),\quad N=4,\quad \lvert B\rvert=2,\quad N_{\mathrm{start}}=2,\quad F=1,\quad C=2$$
+  - `ol type="a"`:
+    - "Lập bảng $t$, lô, $\tC y$, $\tD q$, $\delta$, $\theta$ sau bước, $k_{\mathrm{opt}}$ và đồng bộ."
+    - "Giả sử, khác (a), lượt bị cắt ngắn ngay sau $\tau_2$: $U=1$, $Z=0$. Với $\tC{\theta^-}=(\tfrac14;\tfrac{11}{16})$, mục tiêu của $\tau_2$ bằng bao nhiêu? Cài đặt dùng $1-\max(Z,U)$ cho số nào?"
+- **Số đếm:** ≈ 66 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Bài này làm ở nhà, lời giải ở ghi chú. Khác trang chạy tay ở lô thứ hai, nên $\theta$ ở bước ba và $\theta^-$ sau đồng bộ đều khác. Ý (b) kiểm đúng chỗ cài đặt hay sai ở trang cài đặt: cờ cắt ngắn không vào mục tiêu. (≈ 70 âm tiết)
+- **Lý do:** NT-RL-14 bước 10. **Mục tiêu:** 3. **Liên kết:** ← câu hỏi; → mạch 4.
+- **Quyết định:** giữ `C17` của dàn ý (Bài tập 08.4).
+
+Thời lượng mạch 3: 42 phút (tiêu đề 1, bộ nhớ và hai lô 5, mẫu cũ và ý tưởng chứng minh 5, mạng mục tiêu và ví dụ 4, mục tiêu DQN 2, ý tưởng 3, listing 5, chạy tay và trường hợp riêng 5, cài đặt và cấu hình 4, chi phí và loại bỏ 3, bộ ba bất ổn và Mệnh đề 08.16 5; câu hỏi và bài tập tính vào 30 phút bài tập).
+
+### Mạch 4. Bộ tối ưu thích nghi
+
+`#/4`, `data-mach="cai-tien" data-bai-toan="1"`, `L08-4-00`–`L08-4-07`, 8 trang, 13 phút; ghi chú §4.1–§4.2. Vòng rút gọn (NT-RL-14): giới hạn có số → ý tưởng (RMSProp) → listing chỉ dòng đổi, cấu hình thực ở ghi chú diễn giả → chạy tay cạnh SGD → đánh giá → câu hỏi → bài tập.
+
+**Câu chuyện.** Trên lô $\{\tau_1,\tau_3\}$ hai tọa độ gradient lệch nhau mười lần, nên một bước học chung buộc chọn giữa bước quá ngắn ở $\theta_{\mathrm{ch}}$ và bước quá dài ở $\theta_{\mathrm{nh}}$. RMSProp chia bước của từng tọa độ cho căn trung bình bình phương gradient của tọa độ đó; Adam thêm trung bình trượt của gradient và hiệu chỉnh độ chệch, và RMSProp là trường hợp riêng của nó. Trên cùng lô, hai bộ tối ưu thích nghi cho hai tọa độ bước cùng độ dài. Bộ tối ưu chỉ đổi bước: mục tiêu, dữ liệu, lớp hàm và hành vi giữ nguyên, nên trên mảnh hai trạng thái cả ba bộ tối ưu đều đẩy $w$ ra xa 0.
+
+**Cụm khái niệm (NT-RL-19).** *Bộ tối ưu thích nghi* (bổ sung, không cốt lõi): nhu cầu có số `L08-4-01`; định nghĩa RMSProp `L08-4-02`, Adam `L08-4-03`; ví dụ có số `L08-4-04`; trường hợp riêng (RMSProp của Adam, SGD khi bỏ phép chia) `L08-4-03`; phi ví dụ: chia mọi tọa độ cho cùng một số `L08-4-02`; Adam bỏ hiệu chỉnh: hàng RMSProp của `L08-4-04` (số ở Bài tập 08.5(c)), giải thích ở mảnh hiện dần 4 và ghi chú diễn giả `L08-4-04`; liên hệ thực tế: cấu hình RMSProp của Mnih và cộng sự (2015) và Adam của notebook `L08-4-03`.
+
+#### `L08-4-00` Bộ tối ưu thích nghi (điểm vào mạch 4)
+- **Dữ liệu:** `section.strand-title`, `id="mach-4"`, `data-buoc="tieu-de-mach"`. Mã dàn ý D00.
+- **Mặt trang:**
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "4." + "Bộ tối ưu thích nghi"
+    - `p.strand-keys strand-keys-list`, 4 `span.key`:
+      - "một bước học chung không hợp hai tọa độ gradient lệch mười lần"
+      - "RMSProp chia bước từng tọa độ cho độ lớn gradient của nó"
+      - "RMSProp là trường hợp riêng của Adam"
+      - "bộ tối ưu đổi bước, không đổi mục tiêu hay dữ liệu"
+- **Số đếm:** không đếm (trang tiêu đề mạch).
+- **Ghi chú diễn giả:** Thừa hưởng: DQN với một bước gradient dùng bước học chung cho mọi tọa độ, và trên mảnh hai trạng thái mạng mục tiêu không ngăn phân kỳ. Việc của mạch: thay dòng bước gradient bằng một bộ tối ưu thích nghi và đo tác dụng trên cùng một lô. Đầu ra: bước có độ dài theo từng tọa độ, và kết luận rằng bộ tối ưu không bỏ được yếu tố nào của bộ ba bất ổn. (≈ 85 âm tiết)
+- **Lý do:** NT-RL-18. **Mục tiêu:** 5. **Liên kết:** ← bài tập mạch 3; → giới hạn một bước học chung.
+- **Quyết định:** sửa `D00` của dàn ý (không bản thu nhỏ).
+
+#### `L08-4-01` Một bước học chung cho hai tọa độ lệch mười lần
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="bo-toi-uu-thich-nghi"`. Mã dàn ý D01, tách (§4 mở đầu).
+- **Mặt trang:**
+  - "Ví dụ. Lô $\{\tau_1,\tau_3\}$, cả hai mẫu ở Nóng: $\delta=(1;-10)$."
+  - hiển thị: $$\theta=\tC{\theta^-}=0:\quad g=-\tfrac12\Bigl[\underbrace{1\cdot(2;0)}_{\delta_1\nabla q_1}+\underbrace{(-10)\cdot(0;2)}_{\delta_3\nabla q_3}\Bigr]=(-1;10)$$
+  - hiển thị: $$\text{SGD},\ \alpha=\tfrac14:\qquad -\alpha g=-\tfrac14(-1;10)=(\tfrac14;-\tfrac52)$$
+  - hình: `optimizer-steps-deck.svg`, chỉ lớp mũi tên SGD (rộng 520 px; hiện dần từng mũi tên, H3); alt: "Mặt phẳng theta chậm, theta nhanh; một mũi tên SGD từ gốc tới (1/4; âm 5/2), gần song song trục theta nhanh."
+  - "Hạ gradient ngẫu nhiên (stochastic gradient descent, SGD) nhân $g$ với một $\alpha$ chung."
+  - "Tăng $\alpha$ cho tọa độ chậm thì tọa độ nhanh cũng đi xa gấp mười."
+- **Số đếm:** ≈ 39 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Gradient tính theo Mệnh đề 08.5: ở $\theta=0$ mọi giá trị bằng 0, nên sai số là phần thưởng, 1 cho $\tau_1$ và âm 10 cho $\tau_3$; cả hai mẫu ở Nóng, mức nóng 2, nên gradient theo tọa độ đã chọn là 2. Trung bình theo lô chia hai. Với bước học chung, hai tọa độ của bước giữ đúng tỉ lệ của gradient: lệch mười lần. Một bước học vừa cho tọa độ nhanh thì quá nhỏ cho tọa độ chậm, và ngược lại. Ta cần một bước có độ dài chỉnh riêng cho từng tọa độ. $\tau_1=(\mathrm N,\mathrm{ch},1,\mathrm M)$, $\tau_3=(\mathrm N,\mathrm{nh},-10,\mathrm Q)$ kết thúc; với $\theta=\theta^-=0$, sai số là $(1;-10)$. (≈ 130 âm tiết)
+- **Lý do:** NT-RL-14 bước 9 (giới hạn có số của DQN với SGD mở cải tiến); tách khỏi RMSProp theo cổng NT và góp ý mạch 4, §3.1. **Mục tiêu:** 5. **Liên kết:** ← tiêu đề mạch; → RMSProp.
+- **Quyết định:** tách `D01` của dàn ý (giới hạn SGD một trang, RMSProp trang sau; chỗ trống lấy từ trang cài đặt cũ `L08-4-04`, gộp vào listing và ghi chú diễn giả).
+
+#### `L08-4-02` RMSProp: chia bước cho độ lớn gradient của từng tọa độ
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="bo-toi-uu-thich-nghi"`. Mã dàn ý D01 (Định nghĩa 08.18 hàng RMSProp).
+- **Mặt trang:**
+  - "Mỗi tọa độ giữ trung bình trượt của $g_j^2$."
+  - hiển thị: $$\nu_j\leftarrow\rho\,\nu_j+(1-\rho)g_j^2,\qquad \theta_j\leftarrow\theta_j-\alpha\,\frac{\overbrace{g_j}^{(1)}}{\underbrace{\sqrt{\nu_j}}_{(2)}+\epsilon_{\mathrm{opt}}}$$
+  - chú giải: "(1) gradient · (2) căn của $\nu_j$"
+  - hiển thị: $$\rho=\tfrac34,\ \epsilon_{\mathrm{opt}}\approx0:\quad \nu=\tfrac14(1;100)=(\tfrac14;25),\quad \sqrt\nu=(\tfrac12;5),\quad -\alpha\,\frac{g}{\sqrt\nu}=(\tfrac12;-\tfrac12)$$
+  - "**Trực quan.** Gradient lệch mười lần, bước vẫn bằng nhau."
+  - "Chia mọi tọa độ cùng một số: chỉ đổi $\alpha$."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** RMSProp, viết tắt của root mean square propagation. $\rho$ là hệ số giữ lại của trung bình trượt: phần cũ giữ ba phần tư, bình phương mới góp một phần tư. $\epsilon_{\mathrm{opt}}$ là hằng nhỏ cộng vào mẫu số để không chia cho 0; ở đây bỏ qua. Bước đầu, $\nu$ là một phần tư bình phương gradient, căn là một nửa độ lớn gradient, nên mỗi tọa độ đi đúng một nửa đơn vị, theo chiều ngược dấu gradient. Phi ví dụ: nếu chia cả hai tọa độ cho cùng một số, chẳng hạn căn của trung bình mọi bình phương, thì bước vẫn lệch mười lần như SGD với một bước học khác. (≈ 160 âm tiết)
+- **Lý do:** NT31, NT32 (công thức trung tâm của mạch, hai số hạng có nhãn, dòng thay số, "Trực quan."); khởi tạo $\nu=0$ và bỏ qua $\epsilon_{\mathrm{opt}}$ trên mặt trang (góp ý mạch 4, §3.2); phi ví dụ cô lập phép chia theo từng tọa độ (góp ý mạch 4, §3.5). **Mục tiêu:** 5. **Liên kết:** ← giới hạn SGD; → Adam.
+- **Quyết định:** sửa (trang cũ `L08-22`–`L08-24` trình bày SGD, RMSProp từng trang không có số; bước tính tay theo Ví dụ 08.13).
+
+#### `L08-4-03` Thuật toán: bước của Adam trong DQN
+- **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="1"`, `data-thuat-toan="bo-toi-uu-thich-nghi"`, `data-vai="cai-tien"`. Mã dàn ý D02 (Định nghĩa 08.18 hàng Adam, hàm `adam_step` của ghi chú).
+- **Mặt trang:**
+  - "Adam (adaptive moment estimation) thêm trung bình trượt $m$."
+  - listing hai cột (`algo-listing-cols code-left`):
+    - listing (`algo-listing`):
+      ```
+      BƯỚC-GRADIENT(θ, B, y, α)          ▷ bản dùng Adam; m, ν, kopt là trạng thái của DQN
+      1  với mỗi mẫu i của B: δi ← yi − [qθ(Oi)]Ai
+      2  g ← −1/|B| · Σi δi ∇θ Qθ(Oi, Ai)                 [đổi]
+      3  θ, m, ν ← adam_step(θ, g, m, ν, kopt + 1, α)     [đổi]
+      4  trả θ
+
+      adam_step(θ, g, m, ν, k, α)   ▷ m, ν lưu qua các lần gọi; m = ν = 0 lúc đầu
+                                    ▷ bình phương, căn, chia: theo từng tọa độ
+      1  m ← β1·m + (1 − β1)·g;   ν ← β2·ν + (1 − β2)·g²
+      2  m̂ ← m / (1 − β1^k);      ν̂ ← ν / (1 − β2^k)      ▷ hiệu chỉnh độ chệch
+      3  trả θ − α · m̂ / (√ν̂ + εopt), m, ν
+      ```
+    - `ul`:
+      - "Hai trung bình từ 0 kéo bước đầu về 0; hiệu chỉnh độ chệch (bias correction) bù lại."
+      - "RMSProp với $\rho=\beta_2$ là Adam với $\beta_1=0$, bỏ hiệu chỉnh."
+- **Số đếm:** ≈ 37 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Chỉ hai dòng của `BƯỚC-GRADIENT` đổi: thủ tục tính gradient $g$ rồi giao cho bộ tối ưu, thay cho dòng $\theta-\alpha g$. Adam giữ hai đại lượng giữa các lần gọi: trung bình trượt $m$ của gradient và $\nu$ của bình phương gradient, gọi là moment bậc một và bậc hai; nếu khởi tạo lại chúng ở mỗi lần gọi, mọi bước đều thành bước đầu. Đối số thứ năm là số thứ tự của bước tối ưu này, $k_{\mathrm{opt}}+1$, vì DQN tăng $k_{\mathrm{opt}}$ sau khi gọi `BƯỚC-GRADIENT`; Adam không giữ bộ đếm riêng. Phép chia cho $1-\beta^k$ là hiệu chỉnh độ chệch (bias correction). Hai hàm `rmsprop_step`, `adam_step` của ghi chú cài đặt đúng các dòng này. Cấu hình công bố: Mnih và cộng sự (2015, Extended Data Table 1) dùng RMSProp với bước học 0,00025, hệ số giữ lại 0,95 cho trung bình bình phương gradient và hằng 0,01 cộng vào mẫu số; họ còn cắt sai số TD vào khoảng âm một đến một. Notebook dùng Adam với bước học 0,001 trên CartPole; hàm `dqn_loss` của notebook không có hệ số một nửa, nên gradient gấp đôi gradient của $L_B$. (≈ 250 âm tiết)
+- **Lý do:** NT-RL-14 bước 6 và 7, vòng rút gọn (listing chỉ thủ tục đổi, dòng đổi tô; cấu hình thực ở ghi chú diễn giả, gồm "CartPole: Adam, $\alpha=10^{-3}$" của cổng NT, vì trang cài đặt cũ gộp vào đây); quyết định 11 của điều phối viên: tên hàm `adam_step` của ghi chú thay tên mới `BƯỚC-TỐI-ƯU`; quyết định 13: `data-vai="cai-tien"` như `L07-3-04`, `L07-5-02`. **Mục tiêu:** 5. **Liên kết:** ← RMSProp; → chạy tay ba bộ tối ưu.
+- **Quyết định:** sửa (trang cũ `L08-25` có công thức Adam, không listing; trang cài đặt `L08-4-04` của bản v1 gộp vào đây; mục 7, lệch 11).
+
+#### `L08-4-04` Chạy tay: SGD, RMSProp, Adam trên cùng một lô
+- **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="bo-toi-uu-thich-nghi"`. Mã dàn ý D03 (Ví dụ 08.13).
+- **Mặt trang:**
+  - "Cùng $g=(-1;10)$, $\alpha=\tfrac14$."
+  - hai cột (`grid2 fig-right`):
+    - bảng `trace calc` (hàng 2–4 hiện dần 1–3, mỗi hàng cùng mũi tên của nó trên hình):
+
+      | Bộ tối ưu | Đại lượng | Chia cho | Bước |
+      |---|---|---|---|
+      | SGD | — | $1$ | $(\tfrac14;-\tfrac52)$ |
+      | RMSProp, $\rho=\tfrac34$ | $\nu=(\tfrac14;25)$ | $(\tfrac12;5)$ | $(\tfrac12;-\tfrac12)$ |
+      | Adam, $k_{\mathrm{opt}}=1$ | $\hat m=\frac{(1-\beta_1)g}{1-\beta_1}=g$, $\hat\nu=g^2$ | $(1;10)$ | $(\tfrac14;-\tfrac14)$ |
+
+    - hình: `optimizer-steps-deck.svg` (rộng 520 px; sửa nhãn, H3); alt: "Mặt phẳng tham số theta chậm, theta nhanh; ba mũi tên từ gốc, hiện lần lượt: SGD (1/4; âm 5/2) dài theo trục theta nhanh; RMSProp (1/2; âm 1/2) và Adam (1/4; âm 1/4) cùng hướng chéo, ghi cùng độ dài."
+  - (hiện dần 4) "Bước thích nghi khác SGD cả hướng lẫn độ dài; RMSProp là Adam bỏ hiệu chỉnh, bước gấp đôi."
+- **Số đếm:** ≈ 33 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Hàng SGD là giới hạn của trang đầu mạch. Hàng RMSProp chia tọa độ chậm cho một nửa và tọa độ nhanh cho 5, nên hai tọa độ đi cùng một nửa đơn vị. Hàng Adam dùng bước đầu: $m$ bằng $(1-\beta_1)g$ và $\nu$ bằng $(1-\beta_2)g^2$; hiệu chỉnh với $k_{\mathrm{opt}}=1$ chia đúng cho $1-\beta_1$ và $1-\beta_2$, cho lại $g$ và $g^2$, nên tỉ số là dấu của $g$ ở từng tọa độ. Bỏ hiệu chỉnh, hai trung bình còn nhỏ và tỉ số $m/\sqrt\nu$ khác dấu của $g$ một hệ số; con số cụ thể là việc của bài tập cuối mạch. Trong hình, mũi tên SGD gần song song trục tham số nhanh; hai mũi tên thích nghi nằm trên đường chéo. Hàng RMSProp với $\rho=\tfrac34$ là Adam với $\beta_1=0$, $\beta_2=\tfrac34$ bỏ hiệu chỉnh: $\nu=\tfrac14g^2$, $\sqrt\nu=\tfrac12\lvert g\rvert$, nên bước dài gấp đôi bước Adam. Bỏ qua $\epsilon_{\mathrm{opt}}$ trong mọi hàng. (≈ 170 âm tiết)
+- **Lý do:** NT23 (ví dụ duy nhất của mạch, một hàng mỗi bộ tối ưu, cột SGD để so); NT30; phép hiệu chỉnh hiện trong ô Adam (góp ý mạch 4, §3.4); phi ví dụ "bỏ hiệu chỉnh" nêu trên mặt trang, số để bài tập (góp ý mạch 4, §3.5). **Mục tiêu:** 5. **Liên kết:** ← listing; → giới hạn của bộ tối ưu.
+- **Quyết định:** sửa (thay trang cũ `L08-26`, so sánh ba bộ tối ưu, và `X04`, bước đầu của Adam; bảng theo Ví dụ 08.13; hàng "không hiệu chỉnh" của góp ý cả bài không thêm, vì Bài tập 08.5(c) hỏi đúng số này, mục 7).
+
+#### `L08-4-05` Bộ tối ưu không đổi bài toán học
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="bo-toi-uu-thich-nghi"`. Mã dàn ý D05 (Nhận xét 08.19).
+- **Mặt trang:**
+  - "Bộ tối ưu không đổi mục tiêu, dữ liệu, hành vi: bộ ba bất ổn còn nguyên."
+  - "Mảnh hai trạng thái, $w_0>0$, mục tiêu theo $w$:"
+  - hiển thị: $$\delta=\tB{\tfrac34}\cdot2w-w=\tfrac12w>0,\qquad g=-\delta<0$$
+  - hiển thị: $$w_k>0\ \Rightarrow\ g_k<0,\ m_k<0\ \Rightarrow\ w_{k+1}>w_k>0$$
+  - "DQN trên Atari dùng RMSProp; notebook dùng Adam."
+- **Số đếm:** ≈ 34 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Bộ tối ưu chỉ đổi cách đi từ gradient tới bước, có thể đổi cả hướng lẫn độ dài. Nó không đổi nhãn, không đổi mẫu trong bộ nhớ, không đổi mạng và không đổi chính sách hành vi, nên ba yếu tố xấp xỉ hàm, bootstrap và khác chính sách còn đủ. Trên mảnh hai trạng thái, chỉ học chuyển $s_1\to s_2$ với thưởng 0, mục tiêu tính bằng $w$ hiện hành, tức đồng bộ mỗi bước. Với $w_0$ dương: $w$ dương nên sai số dương, gradient âm; mọi gradient trước đó âm nên $m$ âm và $\nu$ dương; bước của cả ba bộ tối ưu dương, và $w$ tăng ở mọi bước. Bộ tối ưu thích nghi chỉ có thể đổi tốc độ tăng; bộ ba bất ổn còn nguyên. Mnih và cộng sự (2015) dùng một bản RMSProp có thêm trung bình gradient; Định nghĩa 08.18 là bản giản lược. (≈ 170 âm tiết)
+- **Lý do:** NT-RL-14 bước 8 (đánh giá: phạm vi của cải tiến, có số); giả thiết của phản ví dụ và bước quy nạp trên mặt trang (góp ý mạch 4, §4.4; triage: trường hợp đồng bộ mỗi bước). **Mục tiêu:** 5. **Liên kết:** ← chạy tay; → câu hỏi.
+- **Quyết định:** giữ `D05` của dàn ý (dạng câu thay bảng yếu tố, theo Nhận xét 08.19).
+
+#### `L08-4-06` Câu hỏi: bước Adam khi gradient gấp đôi
+- **Dữ liệu:** `data-buoc="cau-hoi"`, `data-bai-toan="1"`, `data-thuat-toan="bo-toi-uu-thich-nghi"`. Mã dàn ý D06.
+- **Mặt trang:**
+  - hộp:
+    - "**Câu hỏi:** Notebook bỏ hệ số $\tfrac12$ của $L_B$, nên $g=(-2;20)$. Bước đầu của Adam bằng bao nhiêu?"
+  - hiển thị: $$\text{A. }(\tfrac12;-5)\qquad\text{B. }(\tfrac18;-\tfrac18)\qquad\text{C. }(\tfrac14;-\tfrac14)\qquad\text{D. }(\tfrac14;-\tfrac52)$$
+  - (hiện dần 1) "**Lời giải:** C. $g$ nhân hằng dương, bước Adam không đổi. A, D: SGD trên $g$ mới, cũ; B: tỉ lệ nghịch."
+- **Số đếm:** ≈ 40 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Một phút cho mỗi người chọn. Gradient gấp đôi xuất hiện khi dùng hàm mất mát không có một nửa, như `dqn_loss` của notebook. Phương án A là bước SGD trên gradient mới, gấp đôi bước cũ. Phương án B nghĩ rằng chia cho độ lớn gradient gấp đôi thì bước giảm một nửa; thực ra $\hat m$ cũng gấp đôi. Phương án D là bước SGD trên gradient cũ $(-1;10)$, quên cả phép chuẩn hóa lẫn hệ số 2. Với hiệu chỉnh độ chệch ở bước đầu, tỉ số là dấu của từng tọa độ, nên bước vẫn là một phần tư theo mỗi tọa độ. Dữ kiện giữ $\alpha=\tfrac14$, bỏ qua $\epsilon_{\mathrm{opt}}$. Bước Adam không đổi khi gradient nhân với một hằng dương, nên hệ số 2 giữa `dqn_loss` và $L_B$ không đổi bước (ghi chú §4.1). (≈ 120 âm tiết)
+- **Lý do:** NT33 (câu hỏi sau ý chính cuối; phương án sai theo hiểu nhầm ở mục 1.9). **Mục tiêu:** 5. **Liên kết:** ← đánh giá; → bài tập.
+- **Quyết định:** giữ câu hỏi `D06` của dàn ý (câu tự kiểm tra 1 của ghi chú §4.2).
+
+#### `L08-4-07` Bài tập: hiệu chỉnh độ chệch của Adam
+- **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="1"`, `data-thuat-toan="bo-toi-uu-thich-nghi"`. Mã dàn ý D07 (Bài tập 08.5).
+- **Mặt trang:**
+  - "Lô $\{\tau_1,\tau_3\}$, $g=(-1;10)$, $\alpha=\tfrac14$; bỏ qua $\epsilon_{\mathrm{opt}}$."
+  - hiển thị: $$\beta_1=0{,}9,\qquad \beta_2=0{,}999$$
+  - `ol type="a"`:
+    - "Tính bước SGD."
+    - "Tính $m$, $\nu$, $\hat m$, $\hat\nu$ và bước đầu của Adam."
+    - "Bỏ hiệu chỉnh độ chệch, dùng $m/\sqrt\nu$. Tính bước."
+    - "Gradient gấp đôi. Bước đầu của Adam có hiệu chỉnh đổi thế nào?"
+- **Số đếm:** ≈ 42 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Bài này làm ở nhà, lời giải ở ghi chú. Ý (c) cho thấy vì sao cần hiệu chỉnh: ở bước đầu, $m$ chỉ bằng một phần mười gradient và $\nu$ một phần nghìn bình phương, nên tỉ số lệch khỏi dấu của gradient. Ý (d) là câu hỏi của trang trước, nay với hệ số của bài. (≈ 85 âm tiết)
+- **Lý do:** NT-RL-14 bước 10. **Mục tiêu:** 5. **Liên kết:** ← câu hỏi; → mạch 5.
+- **Quyết định:** giữ `D07` của dàn ý (Bài tập 08.5).
+
+Thời lượng mạch 4: 13 phút (tiêu đề 1, giới hạn và RMSProp 4, Adam và listing 4, chạy tay 2, đánh giá 2; câu hỏi và bài tập tính vào 30 phút bài tập).
+
+### Mạch 5. Tiền xử lý quan sát Atari
+
+`#/5`, `data-mach="cai-tien" data-bai-toan="1"`, `L08-5-00`–`L08-5-08`, 9 trang, 15 phút; ghi chú §5.1–§5.2 và Tình huống 08.2. Vòng rút gọn (NT-RL-14): giới hạn có số → ý tưởng (chồng khung) → listing chỉ dòng đổi, tên hàm `stack_frames`, `clip_reward` của ghi chú → chạy tay (chồng khung dịch một ô, `clip_reward` trên lượt 1) → so sánh và đánh giá (cắt phần thưởng trên xe đua) → câu hỏi → bài tập tổng hợp và lời giải.
+
+**Câu chuyện.** Kết quả về mẫu cũ cần quan sát Markov, mà một khung Atari không cho hướng bay của vật: hai trạng thái cùng khung nhận cùng vector giá trị. Chồng bốn khung gần nhất theo thứ tự cho cả vị trí lẫn hướng; ảnh trung bình của bốn khung thì không, vì nó bỏ thứ tự. DQN đổi đầu vào từ $O$ sang $\varphi$ và lưu phần thưởng đã cắt (`stack_frames`, `clip_reward`); chạy tay cho chồng $[2,3,4,5]$ thành $[3,4,5,6]$. Trên xe đua, cắt phần thưởng làm hai hành động ở Mát ngang giá trị: chính sách luôn chậm tối ưu cho bài toán đã cắt nhưng kém $\tfrac32$ ở Mát theo phần thưởng gốc. Chỉ cắt phần thưởng và $Z=1$ khi mất mạng chơi đổi bài toán được học; chồng khung không bảo đảm Markov.
+
+**Cụm khái niệm (NT-RL-19).** *Chồng khung hình* (bổ sung): nhu cầu có số `L08-5-01`; trực quan bằng hình và định nghĩa `L08-5-02`; ví dụ (bốn khung theo thứ tự) và phi ví dụ có lý do (ảnh trung bình bỏ thứ tự, hình hàng dưới) `L08-5-02`; chạy tay `L08-5-04`; trường hợp riêng $L=1$ là một khung `L08-5-02`; liên hệ thực tế: $84\times84\times4$ của Mnih và cộng sự (2015) `L08-5-02`, `L08-5-03`. *Cắt phần thưởng*: định nghĩa ở listing `L08-5-03` (`clip_reward`); ví dụ có số `L08-5-04` (lượt 1), `L08-5-05` ($q_*$ sau cắt); phi ví dụ: lấy dấu của cả mục tiêu thay vì chỉ phần thưởng (ghi chú diễn giả `L08-5-08`, Bài tập 08.6).
+
+#### `L08-5-00` Tiền xử lý quan sát Atari (điểm vào mạch 5)
+- **Dữ liệu:** `section.strand-title`, `id="mach-5"`, `data-buoc="tieu-de-mach"`. Mã dàn ý E00.
+- **Mặt trang:**
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "5." + "Tiền xử lý quan sát Atari"
+    - `p.strand-keys strand-keys-list`, 4 `span.key`:
+      - "một khung có thể thiếu hướng bay"
+      - "chồng khung giữ thông tin chuyển động"
+      - "chồng khung không bảo đảm tính Markov"
+      - "cắt phần thưởng có thể đổi chính sách tối ưu"
+- **Số đếm:** không đếm (trang tiêu đề mạch).
+- **Ghi chú diễn giả:** Thừa hưởng: DQN với bộ tối ưu thích nghi, và Mệnh đề về mẫu cũ cần quan sát Markov. Việc của mạch: chỉ ra rằng một khung Atari vi phạm giả thiết đó, xây đầu vào bốn khung chồng, rồi thêm cắt phần thưởng để dùng một cấu hình cho mọi trò. Đầu ra: thuật toán DQN đúng như trên Atari, cùng hai chỗ nó đổi bài toán được học. (≈ 90 âm tiết)
+- **Lý do:** NT-RL-18. **Mục tiêu:** 3, 5. **Liên kết:** ← bài tập mạch 4; → một khung không cho hướng bay.
+- **Quyết định:** sửa `E00` của dàn ý (không bản thu nhỏ).
+
+#### `L08-5-01` Một khung không cho hướng bay của quả bóng
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="tien-xu-ly"`. Mã dàn ý E01 (Ví dụ 08.14, Tình huống 08.2).
+- **Mặt trang:**
+  - hai cột (`grid2 fig-left`):
+    - hình: `frame-ambiguity-deck.svg` (rộng 640 px; sửa nhãn, H3); alt: "Hai khung ảnh giống hệt nhau, quả bóng ở cùng ô (5; 3); mũi tên nét đứt ngoài khung cho thấy bên trái bóng bay lên, bên phải bay xuống; khung kế bên phải mỗi hàng có bóng ở ô (4; 3) và ô (6; 3). Ngoặc nối hai khung giữa với cùng một đầu ra của mạng Q, ghi khung x và q theta của x."
+    - `ul`:
+      - "Hai trạng thái cùng khung $x$, nên cùng $\tD{\mathbf q_\theta(x)}$."
+      - "Vợt chỉ đỡ bóng bay xuống: không $\tD{\mathbf q_\theta(x)}$ nào đúng cả hai."
+      - "Tỉ lệ hai trạng thái sau $x$ tùy hành vi: kỳ vọng mục tiêu có thể tùy hành vi."
+- **Số đếm:** ≈ 40 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Ở trạng thái $s$, bóng ở ô $(5;3)$ và bay lên; ở $s'$, bóng ở cùng ô và bay xuống. Một khung ảnh chụp vị trí, không chụp hướng, nên hai trạng thái cho cùng khung $x$ và mạng trả cùng một vector. Ở bước kế, bóng ở ô $(4;3)$ hay ô $(6;3)$: phân phối của khung kế phụ thuộc hướng bay, thông tin không có trong khung. Giả thiết Markov của Định nghĩa 08.1 vì thế bị vi phạm, và Mệnh đề 08.9 không còn áp dụng: kỳ vọng của mục tiêu trên mẫu cũ có thể phụ thuộc hành vi đã ghi mẫu, vì hành vi quyết định trạng thái nào thường đứng sau một khung. Khi vợt chỉ đỡ được bóng bay xuống, hai trạng thái có giá trị hành động khác nhau, và không một vector nào đúng cho cả hai. (≈ 190 âm tiết)
+- **Lý do:** NT-RL-14 bước 9 (giới hạn có số của DQN trên Atari mở cải tiến); ba câu ngắn theo góp ý mạch 5, `L08-5-01`; ký hiệu khung $x$ thống nhất với $\varphi$ (cổng NT). **Mục tiêu:** 3. **Liên kết:** ← tiêu đề mạch; → chồng khung.
+- **Quyết định:** sửa (trang cũ `L08-32`, hình `frame-stack-markov.svg`, gộp giới hạn với cách sửa; tách giới hạn ra trang riêng với hình `frame-ambiguity-deck.svg`; câu "Mệnh đề về mẫu cũ cần quan sát Markov" thay bằng hệ quả trên mẫu).
+
+#### `L08-5-02` Chồng khung hình (frame stacking)
+- **Dữ liệu:** `data-buoc="y-tuong"`, `data-bai-toan="1"`, `data-thuat-toan="tien-xu-ly"`. Mã dàn ý E02 (Định nghĩa 08.20).
+- **Mặt trang:**
+  - hiển thị: $$\varphi_t=\bigl(\underbrace{x_{t-L+1}}_{(1)},\dots,\underbrace{x_t}_{(2)}\bigr),\qquad L=4:\ 84\cdot84\cdot4=28\,224$$
+  - chú giải: "(1) cũ nhất · (2) hiện tại"
+  - hai cột (`grid2 fig-left`):
+    - hình: `frame-stack-deck.svg` (rộng 640 px; sửa nhãn và thêm hàng phi ví dụ, H3); alt: "Hàng trên: bốn khung theo thời gian, bóng ở hàng 2, 3, 4, 5 của cột 3. Hàng dưới: cùng bốn khung theo thứ tự ngược, bóng ở hàng 5, 4, 3, 2. Bên phải mỗi hàng là ảnh trung bình với bốn vị trí bóng cùng độ đậm 1/4; hai chồng khung nối bằng dấu khác, hai ảnh trung bình nối bằng dấu bằng. Góc hình ghi L = 1: một khung."
+    - `ul`:
+      - "$L$ khung đã xử lý gần nhất, theo thứ tự."
+      - "Thông tin cũ hơn có thể ẩn: chưa bảo đảm Markov."
+  - "**Trực quan.** Thứ tự cho hướng bay; ảnh trung bình bỏ thứ tự."
+- **Số đếm:** ≈ 40 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Với hai khung chồng, $\varphi$ của $s$ có bóng ở ô dưới rồi ô $(5;3)$, còn $\varphi$ của $s'$ có bóng ở ô trên rồi ô $(5;3)$: hai đầu vào khác nhau, nên mạng có thể trả hai vector khác nhau. DQN chọn bốn khung cho Atari; bốn không là số tối thiểu, cũng không luôn đủ để khôi phục trạng thái. Hình dưới: bay xuống qua bốn ô và bay lên qua đúng bốn ô ấy cho cùng một ảnh trung bình, vì phép trung bình bỏ thứ tự thời gian. Theo Sutton và Barto (2018, tr. 438), chồng khung làm nhiều trò gần Markov hơn, nhưng thông tin từ quá khứ xa hơn bốn khung vẫn có thể thiếu. Chồng khung không bảo đảm Markov: bốn khung chỉ cho vị trí các vật trong bốn khung gần nhất, trạng thái của trò có thể phụ thuộc thông tin cũ hơn (lời giải câu tự kiểm tra 2, §5.2). (≈ 160 âm tiết)
+- **Lý do:** NT-RL-19 (định nghĩa, phi ví dụ bằng hình, trường hợp riêng); NT31 (công thức có nhãn, "Trực quan."); triage quyết định 3: chồng khung "không bảo đảm Markov", không gọi là phép đổi bài toán. **Mục tiêu:** 3. **Liên kết:** ← một khung; → listing.
+- **Quyết định:** sửa (trang cũ `L08-31`, hình `atari-pipeline.svg`, và `L08-32`; phi ví dụ ảnh trung bình theo §5.1 và câu tự kiểm tra 1 của §5, vẽ thành hàng thứ hai của hình).
+
+#### `L08-5-03` Thuật toán: DQN với tiền xử lý Atari
+- **Dữ liệu:** `data-buoc="thuat-toan"`, `data-bai-toan="1"`, `data-thuat-toan="tien-xu-ly"`, `data-vai="cai-tien"`. Mã dàn ý E03 (Nhận xét 08.21, §5.2).
+- **Mặt trang:**
+  - "Điểm thưởng giữa các trò khác thang, nên DQN cắt phần thưởng (reward clipping): dương về 1, âm về $-1$, 0 giữ nguyên."
+  - listing (`algo-listing`), dòng đổi của `DQN`:
+    ```
+    1    … ; x ← khung đầu đã xử lý; φ ← chồng khung của lượt mới   [đổi]
+    2.1  A ← CHỌN-ε-THAM-LAM(qθ(φ), εt)                            [đổi]
+           giữ A trong 4 khung thô    ▷ giảm số lần chọn hành động  [đổi]
+           quan sát R, Z, U           ▷ Z = 1 cả khi mất một lượt chơi
+    2.1b x′ ← cực đại hai khung thô cuối  ▷ giữ vật chỉ hiện ở khung chẵn hay khung lẻ  [đổi]
+           x′ ← kênh độ sáng Y của x′, thu về 84 × 84   ▷ giảm số đầu vào  [đổi]
+           φ′ ← stack_frames(các khung đã xử lý tới x′, L = 4)   [đổi]
+    2.2  LƯU-MẪU(D, (φ, A, clip_reward(R), φ′, Z, U), N)            [đổi]
+    2.3  nếu Z = 1 hay U = 1: φ ← chồng khung của lượt mới            [đổi]
+           ngược lại: φ ← φ′
+    ```
+  - "DQN nhận chồng khung $\varphi$ thay $O$."
+- **Số đếm:** ≈ 30 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Hai con số bốn khác nhau: bốn khung thô trong lúc giữ một hành động cho một khung đã xử lý; bốn khung đã xử lý gần nhất tạo một quan sát của mạng. Dòng 1 và dòng 2.3: chồng khung của một lượt chỉ dùng khung của lượt đó; khung của lượt trước không lọt sang lượt sau. Bảng sáu bước của Nhận xét 08.21 cho lý do của từng thao tác; khởi đầu ngẫu nhiên với tối đa 30 hành động "không làm gì" chỉ nêu ở Methods khi đánh giá. Hàm `clip_reward` của ghi chú giữ dấu của phần thưởng. Dòng kích thước: lô 32 quan sát, mỗi quan sát bốn khung $84\times84$; mạng Q trả một giá trị cho mỗi hành động; phép chọn theo hành động đã làm cho một số mỗi mẫu. Một lô: $[32,4,84,84]\to[32,\lvert\mathcal A\rvert]\to[32]$. Mnih và cộng sự đặt $Z=1$ mỗi khi tác tử mất một lượt chơi (Nhận xét 08.21). (≈ 180 âm tiết)
+- **Lý do:** NT-RL-14 bước 6 (listing chỉ dòng đổi, chú thích ▷ cho lý do của từng thao tác theo Nhận xét 08.21, góp ý mạch 5, `L08-5-03`); quyết định 11 của điều phối viên: tên `stack_frames`, `clip_reward` của ghi chú thay `TIỀN-XỬ-LÝ`, `CẮT-PHẦN-THƯỞNG`; cổng NT: $\varphi$ ở dòng 2.3 và dòng khởi tạo $\varphi$. **Mục tiêu:** 3, 5. **Liên kết:** ← chồng khung; → chạy tay.
+- **Quyết định:** sửa `E03` của dàn ý (dàn ý dùng bảng sáu bước; listing thay bảng, bảng sang ghi chú diễn giả; dòng `2.1b` là số dòng mới; cách tạo chồng khung đầu lượt không có trong ghi chú, ghi ở mục 8).
+
+#### `L08-5-04` Chạy tay: chồng khung và cắt phần thưởng
+- **Dữ liệu:** `data-buoc="chay-tay"`, `data-bai-toan="1"`, `data-thuat-toan="tien-xu-ly"`. Mã dàn ý E04, sửa (Định nghĩa 08.20, câu tự kiểm tra 1 của §5; Ví dụ 08.15, dữ kiện).
+- **Mặt trang:**
+  - "Ví dụ. Bóng bay xuống ở cột 3; chồng mới khác chồng của bóng bay lên."
+  - hình: `stack-shift-deck.svg` (rộng 820 px; hình mới, H8); alt: "Ba lần hiện. Một: chồng cũ bốn khung, bóng ở hàng 2, 3, 4, 5. Hai: khung mới x′ có bóng ở hàng 6; khung cũ nhất bị gạch. Ba: chồng mới, bóng ở hàng 3, 4, 5, 6."
+  - (hiện dần 1–3) theo hình.
+  - (hiện dần 4) "Lượt 1 xe đua, dòng 2.2: `clip_reward` đổi $\tA2,\tA1,\tA2,\tA{-10}$ thành $\tA1,\tA1,\tA1,\tA{-1}$; phần bootstrap giữ nguyên."
+- **Số đếm:** ≈ 31 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Mỗi bước, dòng 2.1b bỏ khung cũ nhất và thêm khung vừa xử lý: chồng $[2,3,4,5]$ thành $[3,4,5,6]$. Thứ tự giữ nguyên, nên mạng đọc được bóng đang đi xuống. Dòng 2.2 lưu phần thưởng đã cắt: trên lượt 1, phần thưởng 2 của hai lần chạy nhanh ở Mát về 1, phần thưởng âm 10 của Quá nhiệt về âm 1; phần thưởng 1 giữ nguyên. Phần bootstrap của mục tiêu không bị cắt. (≈ 110 âm tiết)
+- **Lý do:** NT-RL-14 bước 6 (chạy tay ngay sau listing, trên chính các dòng đổi; triage quyết định 4: chạy tay dòng chồng khung, cắt phần thưởng thành phép so sánh riêng ở trang sau); `order_check.py` (trang sau listing là `chay-tay` có `.fragment`). **Mục tiêu:** 3, 5. **Liên kết:** ← listing; → so sánh trên xe đua.
+- **Quyết định:** sửa `E04` của dàn ý (chạy tay chồng khung theo câu tự kiểm tra 1 của §5 và dòng 2.2 trên lượt 1; phép thử Bellman của Ví dụ 08.15 sang `L08-5-05`).
+
+#### `L08-5-05` So sánh: cắt phần thưởng trên xe đua
+- **Dữ liệu:** `data-buoc="danh-gia"`, `data-bai-toan="1"`, `data-thuat-toan="tien-xu-ly"`. Mã dàn ý E04, E05 (Ví dụ 08.15, Nhận xét 08.21, §5.2).
+- **Mặt trang:**
+  - "Thưởng đã cắt, $\tB\gamma=\tfrac12$:"
+  - hiển thị: $$v=(2;2):\quad q(\cdot,\mathrm{ch})=\tA1+\tB{\tfrac12}\cdot2=2,\quad q(\mathrm M,\mathrm{nh})=\tA1+\tB{\tfrac12}\bigl(\tfrac12\cdot2+\tfrac12\cdot2\bigr)=2,\quad q(\mathrm N,\mathrm{nh})=\tA{-1};\qquad \bigl(\max(2;2);\max(2;-1)\bigr)=(2;2)$$
+  - "**Kết luận:** $(2;2)$ là nghiệm của phương trình Bellman tối ưu, tức $v_*$ của bài toán đã cắt."
+  - bảng `trace calc` (hàng 2 hiện dần 1):
+
+    | $q_*$ | $(\mathrm M,\mathrm{ch})$ | $(\mathrm M,\mathrm{nh})$ | $(\mathrm N,\mathrm{ch})$ | $(\mathrm N,\mathrm{nh})$ |
+    |---|---:|---:|---:|---:|
+    | thưởng gốc | $\tfrac{11}4$ | $\tfrac72$ | $\tfrac52$ | $-10$ |
+    | sau cắt | $2$ | $2$ | $2$ | $-1$ |
+
+  - (hiện dần 2) "Sau cắt, luôn chậm cũng tối ưu. Theo thưởng gốc, chỉ đổi hành động đầu ở Mát mất $\tfrac34$; luôn chậm mất nhiều hơn:"
+  - (hiện dần 2) hiển thị: $$v_*(\mathrm M)-v_{\pi_{\mathrm{ch}}}(\mathrm M)=\tfrac72-\frac{\tA1}{1-\tB{\tfrac12}}=\tfrac32$$
+  - (hiện dần 2) chú giải: "$\pi_{\mathrm{ch}}$: luôn chậm"
+  - (hiện dần 3) "Khi huấn luyện, $Z=1$ cả lúc mất một lượt chơi: bài toán được học cũng đổi. Đánh giá vẫn dùng điểm gốc."
+- **Số đếm:** ≈ 75 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Mnih và cộng sự (2015, Methods) cắt phần thưởng khi huấn luyện để dùng một bước học cho mọi trò. Phép thử: thay $v=(2;2)$ vào phương trình Bellman tối ưu với thưởng đã cắt; ở mỗi trạng thái cực đại lại bằng 2, nên $v$ là nghiệm. Hai khoảng cách khác nhau: $\tfrac34$ là $q_*(\mathrm M,\mathrm{nh})-q_*(\mathrm M,\mathrm{ch})$, khi chỉ hành động đầu là chậm rồi tiếp tục tối ưu; $\tfrac32$ là khi luôn chậm, giá trị $1/(1-\tfrac12)=2$. Chính sách tối ưu của bài toán đã cắt có thể không tối ưu cho phần thưởng gốc. Đặt $Z=1$ khi mất một mạng chơi làm mục tiêu dừng bootstrap khi huấn luyện, còn điểm đánh giá tính trên cả trò. Chồng khung không đổi bài toán; nó chỉ không bảo đảm Markov. (≈ 200 âm tiết)
+- **Lý do:** triage quyết định 3 và 4 (chỉ cắt phần thưởng và $Z=1$ khi mất mạng chơi đổi bài toán; cắt phần thưởng thành phép so sánh riêng); góp ý mạch 5, `L08-5-04`, `L08-5-05` (lý do cắt trên mặt trang, kiểm tra $(2;2)$, phân biệt $\tfrac34$ với $\tfrac32$); tiêu đề "So sánh: …" cho trần 80 (NT-RL-20). **Mục tiêu:** 5. **Liên kết:** ← chạy tay; → câu hỏi.
+- **Quyết định:** sửa `E04`, `E05` của dàn ý (phép thử Bellman của Ví dụ 08.15 và bảng ba phép đổi gộp thành một trang so sánh; chồng khung rời khỏi danh sách phép đổi bài toán; tiêu đề "Tiền xử lý đổi bài toán được học" bỏ).
+
+#### `L08-5-06` Câu hỏi: đầu vào nào phân biệt được hướng bay
+- **Dữ liệu:** `data-buoc="cau-hoi"`, `data-bai-toan="1"`, `data-thuat-toan="tien-xu-ly"`. Mã dàn ý E06.
+- **Mặt trang:**
+  - hộp:
+    - "**Câu hỏi:** Đầu vào nào phân biệt?"
+    - hiển thị: $$\downarrow:\ 2,3,4,5\qquad \uparrow:\ 5,4,3,2$$
+  - `ol type="A"`:
+    - "trung bình bốn khung"
+    - "bốn khung không thứ tự"
+    - "bốn khung theo thứ tự"
+    - "đầu, cuối, bỏ thứ tự"
+  - (hiện dần 1) "**Lời giải:** C. Hai dãy chỉ khác thứ tự."
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Một phút cho mỗi người chọn. Bay xuống, bóng qua các ô $(2;3)$, $(3;3)$, $(4;3)$, $(5;3)$; bay lên, qua bốn ô ấy theo thứ tự ngược. Phương án A thay thiếu thông tin thời gian bằng thiếu chi tiết ảnh. Phương án B dùng nhiều khung nhưng bỏ thứ tự: ảnh trung bình có mức một phần tư ở cả bốn ô trong hai trường hợp. Phương án D cho rằng phần thưởng mang hướng bay; ở đây phần thưởng như nhau. Chồng khung có bóng ở bốn ô theo hai thứ tự khác nhau, nên hai đầu vào khác nhau ở cả bốn khung. Dữ liệu theo câu tự kiểm tra 1 của §5.1: bóng ở cột 3; bay xuống qua hàng 2, 3, 4, 5, bay lên qua đúng bốn ô ấy theo thứ tự ngược lại. Ảnh trung bình, tập bốn khung và cặp khung đầu–cuối không thứ tự trùng nhau; chỉ chồng khung theo thứ tự phân biệt được. (≈ 115 âm tiết)
+- **Lý do:** NT33 (câu hỏi sau ý chính cuối; phương án sai theo hiểu nhầm ở mục 1.9, dữ liệu theo câu tự kiểm tra 1 của ghi chú §5.2). **Mục tiêu:** 3. **Liên kết:** ← đánh giá; → bài tập tổng hợp.
+- **Quyết định:** sửa câu hỏi `E06` của dàn ý (thêm dữ liệu bốn ô để câu hỏi có một kết quả cụ thể).
+
+#### `L08-5-07` Bài tập: một bước DQN có cắt phần thưởng
+- **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="1"`, `data-thuat-toan="tien-xu-ly"`. Mã dàn ý E07 (Bài tập 08.6).
+- **Mặt trang:**
+  - "Lô rút đều $\{(\mathrm M,\mathrm{nh},2,\mathrm N),(\mathrm N,\mathrm{nh},-10,\mathrm Q)\}$, phần thưởng được cắt."
+  - hiển thị: $$\theta=\tC{\theta^-}=(\tfrac58;\tfrac{33}{32}),\quad \alpha=\tfrac14,\quad \tB\gamma=\tfrac12,\qquad o(\mathrm M)=1,\ o(\mathrm N)=2,\ \tD{Q_\theta(o,a)}=o\,\theta_a$$
+  - hiển thị: $$\tB\gamma=\tfrac34,\quad \alpha=\tfrac14,\quad C=2$$
+  - `ol type="a"`:
+    - "Tính mục tiêu, dự đoán và sai số của hai mẫu."
+    - "Tính $\theta$ sau một bước và hành động tham lam ở Nóng."
+    - "So sánh độ dài bước cập nhật khi giữ phần thưởng gốc."
+    - "Trên mảnh hai trạng thái với dữ kiện ở dòng trên, tính hệ số chu kỳ và so với $(\tfrac98)^2$: mạng mục tiêu có ngăn phân kỳ không?"
+- **Số đếm:** ≈ 71 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Bài tổng hợp của bài giảng: ý (a) đến (c) dùng bộ nhớ phát lại, mạng mục tiêu và cắt phần thưởng trên cùng lô của trang lô rút đều; ý (d) dùng Mệnh đề về mạng mục tiêu trên mảnh hai trạng thái. Mười phút làm tại lớp; lời giải ở trang sau. Các ý (a)–(d) trên mặt trang gộp năm ý của Bài tập 08.6 trong ghi chú: (a)+(b), (c)+(d) đầu, (d) cuối, (e). (≈ 105 âm tiết)
+- **Lý do:** quy tắc mạch tổng kết của học phần (một bài tổng hợp có lời giải trên mặt); NT-RL-14 bước 10. **Mục tiêu:** 1, 3, 4, 5. **Liên kết:** ← câu hỏi; → lời giải.
+- **Quyết định:** giữ `E07` của dàn ý (Bài tập 08.6), gộp năm ý thành bốn trên mặt trang để giữ ≤ 4 mục (TB13).
+
+#### `L08-5-08` Lời giải: một bước DQN có cắt phần thưởng
+- **Dữ liệu:** `data-buoc="bai-tap"`, `data-bai-toan="1"`, `data-thuat-toan="tien-xu-ly"`. Mã dàn ý E08 (lời giải Bài tập 08.6).
+- **Mặt trang:**
+  - "**Lời giải:**"
+  - hiển thị (mỗi dòng hiện dần 1–3): $$\begin{aligned}\tC y&=\bigl(\tA1+\tB{\tfrac12}\max(\tfrac54;\tfrac{33}{16});\ \tA{-1}\bigr)=(\tfrac{65}{32};-1),\quad \tD q=(\tfrac{33}{32};\tfrac{33}{16}),\quad \delta=(1;-\tfrac{49}{16})\\ \theta_{\mathrm{nh}}&\leftarrow\tfrac{33}{32}+\underbrace{\tfrac14\cdot\tfrac12}_{(1)}\bigl(1\cdot1-\tfrac{49}{16}\cdot2\bigr)=\tfrac{33}{32}-\tfrac{41}{64}=\tfrac{25}{64}\\ \kappa_2&=2\tB\gamma-(2\tB\gamma-1)(1-\alpha)^2=\tfrac32-\tfrac12\cdot\tfrac9{16}=\tfrac{39}{32}<\tfrac{81}{64}\end{aligned}$$
+  - chú giải: "(1) bước học chia cỡ lô · 1, 2: mức nóng"
+  - (hiện dần 4) "(b) $\tD{Q_\theta(\mathrm N,\mathrm{nh})}=\tfrac{25}{32}<\tfrac54$: tham lam ở Nóng là chậm. (c) Không cắt, bước dài hơn:"
+  - (hiện dần 4) hiển thị: $$\tfrac14\cdot\tfrac12\bigl(2\cdot1-\tfrac{193}{16}\cdot2\bigr)=-\tfrac{177}{64}$$
+  - (hiện dần 5) "(d) $\kappa_2>1$: $w$ vẫn phân kỳ, chậm hơn."
+- **Số đếm:** ≈ 34 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 40.
+- **Ghi chú diễn giả:** Chỉ phần thưởng bị cắt: phần bootstrap một nửa nhân $\tfrac{33}{16}$ giữ nguyên, nên mục tiêu của mẫu đầu là $\tfrac{65}{32}$; mẫu kết thúc có mục tiêu âm một thay cho âm mười. Cả hai mẫu là hành động nhanh nên chỉ $\theta_{\mathrm{nh}}$ đổi; mẫu ở Nóng có mức nóng 2. Hành động tham lam ở Nóng về chậm như ở lô không cắt, nhưng bước kéo xuống chỉ âm $\tfrac{41}{64}$ thay cho âm $\tfrac{177}{64}$. Ở ý (d), hệ số chu kỳ nhỏ hơn hệ số sau hai bước không có mạng mục tiêu nhưng vẫn lớn hơn một. Câu (b): cả hai mẫu có hành động nhanh, nên $\theta_{\mathrm{ch}}$ giữ $\tfrac58$. Câu (c): không cắt, $\delta=(2;-\tfrac{193}{16})$ và $\theta_{\mathrm{nh}}=-\tfrac{111}{64}$. Câu (d): trên mảnh hai trạng thái, mạng mục tiêu làm chậm sự tăng của tham số nhưng vẫn để tham số phân kỳ. Phi ví dụ của phép cắt: lấy dấu của cả mục tiêu sau khi cộng phần bootstrap cho $1$ thay cho $\tfrac{65}{32}$ ở mẫu đầu; DQN chỉ cắt phần thưởng. (≈ 150 âm tiết)
+- **Lý do:** quy tắc mạch tổng kết của học phần (lời giải trên mặt trang, một bước lập luận mỗi dòng, kết luận ngắn). **Mục tiêu:** 1, 3, 4, 5. **Liên kết:** ← bài tập; → mạch 6.
+- **Quyết định:** giữ `E08` của dàn ý.
+
+Thời lượng mạch 5: 15 phút (tiêu đề 1, một khung 2, chồng khung 3, listing 3, chạy tay 3, đánh giá 3; câu hỏi và bài tổng hợp tính vào 30 phút bài tập).
+
+### Mạch 6. Tổng kết
+
+`#/6`, `data-mach="tong-ket"`, `L08-6-00`–`L08-6-06`, 7 trang, 11 phút; ghi chú "Tóm tắt chương", "Câu hỏi ôn cuối chương", "Hướng dẫn đọc thêm và tài liệu tham khảo". Không khái niệm mới (NT15); mọi trang trần 80 theo loại trang (NT-RL-20); hình định tính, không số.
+
+#### `L08-6-00` Tổng kết (điểm vào mạch 6)
+- **Dữ liệu:** `section.strand-title`, `id="mach-6"`, `data-buoc="tieu-de-mach"`. Mã dàn ý F00.
+- **Mặt trang:**
+  - khối `div.strand-title-body`:
+    - h2: `span.strand-number` "6." + "Tổng kết"
+    - `p.strand-keys strand-keys-list`, 5 `span.key`:
+      - "hai nguồn bất ổn và cách DQN xử lý"
+      - "chuỗi trường hợp riêng từ bảng Q đến DQN"
+      - "điều kiện dùng lại mẫu cũ"
+      - "việc bộ tối ưu và chồng khung làm và không làm"
+      - "giới hạn hội tụ của DQN"
+- **Số đếm:** không đếm (trang tiêu đề mạch).
+- **Ghi chú diễn giả:** Thừa hưởng: bốn phương pháp của bài, từ Q-learning trực tuyến với mạng đến DQN với tiền xử lý Atari. Việc của mạch: gom kết quả với giả thiết của chúng, đặt bốn phương pháp lên chuỗi chung, và trả lời câu hỏi của bài có điều kiện. Đầu ra: bảng để ôn và danh sách bài tập. (≈ 75 âm tiết)
+- **Lý do:** NT15, NT-RL-18. **Mục tiêu:** tất cả. **Liên kết:** ← lời giải bài tổng hợp; → kết quả chính.
+- **Quyết định:** sửa `F00` của dàn ý (hình neo chuyển sang `L08-6-02`, trang tiêu đề không có hình).
+
+#### `L08-6-01` Tổng kết: bốn phương pháp
+- **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F01.
+- **Mặt trang:**
+  - hình: `anchor-chain-l6.svg` (rộng 1 000 px; sửa nhãn, H1, H3); alt: "Chuỗi khối: bài toán quan sát lớn → Q-learning trực tuyến → DQN → bộ tối ưu thích nghi → tiền xử lý ảnh Atari. Dưới mỗi khối, nét đứt, giới hạn dẫn sang khối sau: hai nguồn bất ổn; một bước học chung; một khung thiếu vận tốc."
+  - bảng:
+
+    | Phương pháp | Cập nhật | Dữ liệu | Bảo đảm | Giới hạn |
+    |---|---|---|---|---|
+    | Q-learning trực tuyến | mục tiêu theo chính $\theta$ | chuyển vừa thu | không | mục tiêu di động; mẫu liền nhau |
+    | DQN | mục tiêu theo $\tC{\theta^-}$ | lô rút đều từ bộ nhớ | mẫu cũ dùng được | một bước học chung |
+    | RMSProp, Adam | bước riêng từng tọa độ | như trên | không thêm | một khung thiếu vận tốc |
+    | tiền xử lý | như trên | bốn khung chồng, thưởng cắt | không thêm | chưa Markov; đổi bài toán |
+
+- **Số đếm:** ≈ 79 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Năm hàng theo thứ tự của bài: Hệ quả 08.3, Mệnh đề 08.5, Mệnh đề 08.9, Hệ quả 08.13, Mệnh đề 08.16. Cột giữa là giả thiết mà bỏ đi thì kết luận sai: với mạng có tầng ẩn, mạng Q không còn là hàm tuyến tính của tham số; không dừng gradient ở mục tiêu thì bước là gradient đầy đủ; khi quan sát không Markov, kỳ vọng của mục tiêu phụ thuộc hành vi; mạng mục tiêu chỉ làm hệ số chu kỳ nhỏ hơn hệ số không có mạng mục tiêu, vẫn lớn hơn một. Không hàng nào là định lý hội tụ cho DQN. (≈ 150 âm tiết)
+- **Lý do:** quy tắc mạch tổng kết của học phần; NT15. **Mục tiêu:** 1, 2, 3, 4. **Liên kết:** ← tiêu đề mạch; → bốn phương pháp.
+- **Quyết định:** giữ `F01` của dàn ý.
+
+#### `L08-6-02` Tổng kết: kết quả chính
+- **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F02.
+- **Mặt trang:**
+  - "Trường hợp riêng: bảng Q, hàm tuyến tính của mạng Q; Q-learning trực tuyến của DQN."
+  - bảng:
+
+    | Kết quả | Giả thiết | Lý do |
+    |---|---|---|
+    | kỳ vọng mục tiêu mẫu cũ không tùy hành vi | Markov, động lực cố định; hành động chọn trước kết quả; rút đều; $\tC{\theta^-}$ độc lập với phần tiếp nối | hành động là đối số; bước kế lấy cực đại |
+    | mạng mục tiêu không ngăn phân kỳ | mảnh hai trạng thái, $\tB\gamma>\tfrac12$, $w_0\ne0$ | hệ số chu kỳ lớn hơn 1 |
+
+- **Số đếm:** ≈ 78 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Mỗi phương pháp giữ mục tiêu Q-learning một bước của phương pháp trước và đổi một chỗ: Q-learning trực tuyến thay bảng bằng mạng; DQN đổi dữ liệu và mục tiêu; bộ tối ưu đổi bước; tiền xử lý đổi đầu vào và phần thưởng. Q-learning trực tuyến là trường hợp riêng của DQN, và DQN với SGD là trường hợp riêng của DQN với RMSProp khi bỏ phép chia. Cột giới hạn là lý do của phương pháp sau ở ba hàng đầu; hàng cuối giữ đủ ba yếu tố của bộ ba bất ổn. (≈ 140 âm tiết)
+- **Lý do:** quy tắc mạch tổng kết của học phần (bảng `Phương pháp | Quy tắc cập nhật | Dữ liệu dùng | …` cho bài nhiều thuật toán; cột cuối "Giới hạn" thay "Điều kiện dừng" vì bốn phương pháp cùng dừng theo số bước $T$, mục 7); NT-RL-14 (sơ đồ neo cuối bài, TB32). **Mục tiêu:** 3, 5. **Liên kết:** ← kết quả chính; → vấn đề trung tâm.
+- **Quyết định:** sửa `F00`, `F02` của dàn ý (gộp hình neo với bảng phương pháp; hàng cuối không nêu chệch dương của phép cực đại để không đưa khái niệm mới, mục 7).
+
+#### `L08-6-03` Tổng kết: vấn đề trung tâm
+- **Dữ liệu:** `data-buoc="tong-ket"` (như `L07-6-04`; tiêu đề "Tổng kết: …" cho trần 80 của `deck_lint.py`). Mã dàn ý F03.
+- **Mặt trang:**
+  - hộp:
+    - "**Câu hỏi:** Khi quan sát quá lớn để thiết kế đặc trưng, học giá trị hành động bằng mạng nơ-ron thế nào để việc học ổn định?"
+  - `ul`:
+    - "Mạng có tầng ẩn học đặc trưng từ bốn khung chồng, gần Markov."
+    - "Rút đều từ bộ nhớ giảm học liền chuyển kề nhau."
+    - "Mạng mục tiêu giữ mục tiêu cố định giữa hai lần đồng bộ."
+    - "Phép thử loại bỏ ủng hộ hai cơ chế; DQN vẫn không bảo đảm hội tụ."
+- **Số đếm:** ≈ 80 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Câu trả lời có điều kiện cho cả bài. Mạng Q cho mọi hành động từ một lần tính và tự học đặc trưng từ quan sát lớn. Học từng chuyển không ổn định vì hai nguồn: mục tiêu đi theo dự đoán và mẫu liền nhau. DQN sửa nguồn thứ hai bằng bộ nhớ phát lại, hợp lệ theo Mệnh đề 08.9 khi quan sát Markov, mà trên Atari chỉ gần đúng nhờ chồng khung; sửa nguồn thứ nhất bằng mạng mục tiêu, nhưng Mệnh đề 08.16 cho thấy nó không ngăn được phân kỳ. Bộ tối ưu thích nghi và cắt phần thưởng làm bước đều hơn mà không đổi bộ ba bất ổn. Bằng chứng ổn định là 43 trên 49 trò và phép thử loại bỏ của Mnih và cộng sự (2015); không có định lý hội tụ. (≈ 190 âm tiết)
+- **Lý do:** NT11, quy tắc mạch tổng kết của học phần (câu trả lời có điều kiện cho cả bài, nguồn ở ghi chú diễn giả). **Mục tiêu:** tất cả. **Liên kết:** ← bốn phương pháp; → câu hỏi tự kiểm tra.
+- **Quyết định:** giữ `F03` của dàn ý.
+
+#### `L08-6-04` Tổng kết: câu hỏi tự kiểm tra
+- **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F04 (câu hỏi ôn cuối chương 1, 2, 3).
+- **Mặt trang:**
+  - `ol`:
+    - "Vì sao Q-learning trực tuyến là trường hợp riêng của DQN?"
+    - "Nếu động lực $p$ đổi sau khi ghi mẫu, mẫu cũ còn cho đúng kỳ vọng của mục tiêu không?"
+    - "Bộ nhớ chỉ lưu từng khung ảnh đơn. Kết quả về mẫu cũ còn áp được không?"
+    - "Đồng bộ mạng mục tiêu thật thưa có ngăn được phân kỳ trên mảnh hai trạng thái không?"
+- **Số đếm:** ≈ 66 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Lời giải ở ghi chú, phần câu hỏi ôn cuối chương. Câu một: Q-learning trực tuyến với mạng, theo Hệ quả về trường hợp riêng; $\theta=(\tfrac58;-5)$. Câu hai: mục tiêu một bước dùng hành động của mẫu làm đối số và tính trọn phép cực đại ở quan sát kế; cần quan sát Markov, động lực không đổi và $\theta^-$ không phụ thuộc phần tiếp nối. Câu ba: không; $\kappa_{10}$ khoảng 1,47, lớn hơn một, nhỏ hơn $(\tfrac98)^{10}$ khoảng 3,25. (≈ 140 âm tiết)
+- **Lý do:** quy tắc mạch tổng kết của học phần (mở bằng "Câu hỏi: trả lời và nêu kết quả đã dùng.", 2–4 câu ngắn). **Mục tiêu:** 3, 4. **Liên kết:** ← vấn đề trung tâm; → bài tập về nhà.
+- **Quyết định:** giữ `F04` của dàn ý.
+
+#### `L08-6-05` Bài tập về nhà
+- **Dữ liệu:** `data-buoc="tong-ket"`. Mã dàn ý F05.
+- **Mặt trang:**
+  - bảng:
+
+    | Mạch | Bài trong ghi chú | Bài trong tệp bài tập |
+    |---|---|---|
+    | 2. Mạng Q và hai nguồn bất ổn | 08.1, 08.2, 08.3 | 08.7, 08.8 |
+    | 3. DQN | 08.4 | 08.10 |
+    | 4. Bộ tối ưu thích nghi | 08.5 | 08.9 |
+    | 5. Tiền xử lý quan sát Atari | 08.6 | — |
+
+  - liên kết: "Ghi chú bài giảng · Bài tập" (`material-viewer.html?doc=materials/lec-08/lecture-note.md&deck=lecture-08-deep-q-learning.html`, `…/exercises.md…`)
+- **Số đếm:** ≈ 35 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Mỗi bài đặt ở mạch cấp kiến thức cuối cùng nó cần. Bài 08.7 và 08.8 về một nơ-ron logistic cần mạng Q và hàm mất mát của mạch 2; bài 08.10 về TD nhiều bước khác chính sách dùng mục tiêu theo mạng mục tiêu của mạch 3; bài 08.9 về bước học hằng không có độ chệch khởi tạo cần trung bình trượt của mạch 4. Bài 08.6 là bài tổng hợp đã giải ở cuối mạch 5. (≈ 120 âm tiết)
+- **Lý do:** quy tắc mạch tổng kết của học phần (bảng xếp mỗi bài vào mạch, liên kết trình xem). **Mục tiêu:** tất cả. **Liên kết:** ← câu hỏi tự kiểm tra; → tài liệu.
+- **Quyết định:** sửa `F05` của dàn ý (08.8 ở mạch 2 theo bài tập đã rà, điều phối viên 2026-12-31; dàn ý 7.2 xếp ở mạch 4; mục 7, lệch 10).
+
+#### `L08-6-06` Tài liệu tham khảo
+- **Dữ liệu:** `data-buoc="tai-lieu"`. Mã dàn ý F06.
+- **Mặt trang:**
+  - `ul`:
+    - "V. Mnih và cộng sự, Playing Atari with Deep Reinforcement Learning, NIPS Deep Learning Workshop, 2013."
+    - "V. Mnih và cộng sự, Human-level control through deep reinforcement learning, Nature 518, 2015."
+    - "R. S. Sutton, A. G. Barto, Reinforcement Learning: An Introduction, ấn bản 2, 2018, §7.3, §9.7, §11.2–11.3, §16.5."
+    - "Notebook: DQN trên CartPole, Lunar Lander, Flappy Bird."
+  - "**Lưu ý:** Phép cực đại trong mục tiêu DQN có thể làm mục tiêu chệch lên (độ chệch dương)."
+- **Số đếm:** ≈ 75 (đo v3, `dem_mat_do_l08.py`, gồm nhãn hình); trần 80.
+- **Ghi chú diễn giả:** Bài báo năm 2015 là nguồn của cấu hình Atari, tiền xử lý, kết quả trên 49 trò và phép thử loại bỏ, ở phần Methods và các bảng Extended Data. Bài năm 2013 có lập luận về bộ nhớ phát lại ở trang 4 và 5. Sutton và Barto tóm tắt DQN ở mục 16.5, mạng nhiều tầng ở mục 9.7 và bộ ba bất ổn ở mục 11.3. Notebook cài đặt DQN bằng PyTorch với một hàm huấn luyện cho ba môi trường. (≈ 115 âm tiết)
+- **Lý do:** quy tắc mạch tổng kết của học phần (trang cuối, một dòng nối bài sau); yêu cầu tác giả (không nêu tên bài sau trên mặt trang). **Mục tiêu:** —. **Liên kết:** ← bài tập về nhà; → hết.
+- **Quyết định:** sửa `F06` của dàn ý (dòng nối không nêu "Bài 09"; mục 7, lệch 9).
+
+Thời lượng mạch 6: 11 phút (tiêu đề và kết quả chính 3, bốn phương pháp 3, vấn đề trung tâm 2, câu hỏi tự kiểm tra 2, bài tập và tài liệu 1).
+
+## 4. Mật độ (NT17, NT-RL-20)
+
+Đo bằng `ra-sb/dem_mat_do_l08.py` của điều phối viên trên bản v3, với các tệp hình đã vẽ lại theo H1–H8 (`hinh/danh-sach.md`, 2026-12-31): chữ trong chuỗi mặt trang, chữ ô bảng, một cho mỗi công thức nội dòng, cộng âm tiết nhãn SVG dài hơn 5 âm tiết. Tiêu đề, công thức hiển thị, `<pre>` và ghi chú diễn giả không tính.
+
+| Nhóm | Trang và số đếm |
+|---|---|
+| có hình, trần 40 | `L08-1-05` 30, `L08-1-06` 34, `L08-1-07` 35, `L08-1-09` 33, `L08-2-01` 39, `L08-2-02` 35, `L08-2-03` 33, `L08-2-04` 35, `L08-2-07` 32, `L08-2-11` 35, `L08-2-12` 33, `L08-3-01` 39, `L08-3-02` 34, `L08-3-03` 35, `L08-3-04` 39, `L08-3-08` 25, `L08-3-18` 40, `L08-4-01` 39, `L08-4-04` 33, `L08-5-01` 40, `L08-5-02` 40, `L08-5-04` 31 |
+| chữ, không hình, trần 40 | `L08-1-02` 35, `L08-1-08` 39, `L08-1-10` 27, `L08-2-05` 39, `L08-2-06` 31, `L08-2-08` 34, `L08-2-09` 28, `L08-2-10` 31, `L08-2-13` 35, `L08-2-14` 39, `L08-3-05` 39, `L08-3-06` 40, `L08-3-09` 35, `L08-3-10` 18, `L08-3-11` 35, `L08-3-12` 39, `L08-3-13` 35, `L08-3-14` 40, `L08-3-15` 35, `L08-3-17` 40, `L08-3-20` 40, `L08-4-02` 35, `L08-4-03` 37, `L08-4-05` 34, `L08-4-06` 40, `L08-5-03` 30, `L08-5-06` 35, `L08-5-08` 34 |
+| ý tưởng chứng minh, trần 50 | `L08-3-07` 48, `L08-3-19` 48 |
+| trần 80 | `L08-1-03` 64, `L08-1-04` 35, `L08-2-15` 60, `L08-3-16` 64, `L08-3-21` 66, `L08-4-07` 42, `L08-5-05` 75, `L08-5-07` 71, `L08-6-01` 79, `L08-6-02` 78, `L08-6-03` 80, `L08-6-04` 66, `L08-6-05` 35, `L08-6-06` 75 |
+
+- Trung vị 66 trang: 35 (trần deck 35), tính cả nhãn hình hiện có. Không trang nào vượt trần; không nhãn hình nào dài hơn 5 âm tiết được tính.
+- Trang ở đúng trần: `L08-3-06`, `L08-3-14`, `L08-3-17`, `L08-3-18`, `L08-3-20`, `L08-4-06`, `L08-5-01`, `L08-5-02`, `L08-6-03`. Người dựng không thêm chữ ở các trang này; chữ thêm khi dựng bù bằng cách bớt ở trang cùng mạch.
+- Trung vị đúng trần: 34 trang ≤ 35, trong đó 15 trang ở 35. Chữ thêm ở trang từ 35 trở xuống phải bù ở trang khác.
+- Công thức nội dòng còn trên 4 (TB): `L08-3-03` 5, `L08-3-07` 5, `L08-3-18` 6, `L08-3-19` 5, `L08-3-20` 7, `L08-4-01` 5, `L08-4-06` 5 (trần 40–50); `L08-2-15`, `L08-3-21`, `L08-4-07`, `L08-5-05` (bài tập, so sánh, trần 80). Bản v2 có 20 trang như vậy.
+
+## 5. Hình theo trang
+
+| Trang | Hình | Rộng (px) | Trạng thái |
+|---|---|---:|---|
+| `L08-1-04` | `anchor-chain-deck.svg` | 820 | có; sửa nhãn (H3) |
+| `L08-1-05` | `representation-three-deck.svg` | 820 | mới (H4) |
+| `L08-1-06` | `markov-observation-deck.svg` | 640 | mới (H5) |
+| `L08-1-07` | `racing-observation-deck.svg` | 600 | có |
+| `L08-1-09` | `atari-pipeline.svg` | 820 | có; sửa nhãn (H3) |
+| `L08-2-01` | `q-network-deck.svg` | 720 | có; sửa nhãn (H3) |
+| `L08-2-02` | `q-network-racing-deck.svg` | 720 | có; tách hai nhóm tham số (H3) |
+| `L08-2-03` | `q-network-forms-deck.svg` | 820 | có; vẽ lại hai lần tính (H3) |
+| `L08-2-04` | `nested-classes-deck.svg` | 720 | có; đổi nhãn ba khung (H3) |
+| `L08-2-07` | `stop-gradient-deck.svg` | 720 | có; thêm mũi tên nét đứt (H3) |
+| `L08-2-11` | `moving-target-deck.svg` | 720 | có |
+| `L08-2-12` | `correlated-drift-deck.svg` | 720 | có; sửa nhãn (H3) |
+| `L08-3-01` | `replay-ring-deck.svg` | 720 | có; sửa nhãn, nhóm lô kề nhau (H3) |
+| `L08-3-02` | `replay-batches-deck.svg` | 720 | có; sửa nhãn (H3) |
+| `L08-3-03` | `target-network-timeline.svg` | 820 | có |
+| `L08-3-04` | `fixed-vs-moving-deck.svg` | 720 | mới (H7) |
+| `L08-3-08` | `dqn-training-loop.svg` | 820 | có; sửa nhãn (H3) |
+| `L08-3-18` | `two-state-target-deck.svg` | 600 | mới (H2) |
+| `L08-4-01` | `optimizer-steps-deck.svg`, lớp SGD | 520 | có; hiện dần từng mũi tên (H3) |
+| `L08-4-04` | `optimizer-steps-deck.svg` | 520 | có; sửa nhãn (H3) |
+| `L08-5-01` | `frame-ambiguity-deck.svg` | 640 | có; sửa nhãn, thêm khung kế (H3) |
+| `L08-5-02` | `frame-stack-deck.svg` | 640 | có; thêm hàng phi ví dụ (H3) |
+| `L08-5-04` | `stack-shift-deck.svg` | 820 | mới (H8) |
+| `L08-6-01` | `anchor-chain-l6.svg` | 1 000 | có; sửa nhãn (H1, H3) |
+
+- Độ rộng lấy theo mục từng trang; người dựng đo lại ở 1600×900 và 390×844.
+- Bảng HTML (không vẽ hình): `L08-2-10`, `L08-2-13`, `L08-3-09` (ký hiệu), `L08-3-11`, `L08-3-13`–`L08-3-17`, `L08-3-19`, `L08-4-04`, `L08-5-05`, `L08-6-01`, `L08-6-02`, `L08-6-05`.
+- Mỗi mạch nội dung có ít nhất một hình (NT29): mạch 1 năm hình, mạch 2 bảy, mạch 3 sáu, mạch 4 hai (cùng một tệp), mạch 5 ba.
+- Hình của bản cũ không dùng: `correlated-minibatch.svg`, `deadly-triad.svg`, `dqn-computation-graph.svg`, `frame-stack-markov.svg`, `moving-target-step.svg`, `offpolicy-replay.svg`, `optimizer-step.svg`, `q-vector.svg`, `replay-buffer.svg`, `table-vs-dqn.svg` (thay bằng H4), `target-sync-step.svg`, `tensor-contract.svg`, `termination-truncation.svg`, `two-state-shared.svg`, `anchor-chain-l2…l5.svg`. Không xóa tệp (deck cũ còn tham chiếu cho tới khi deck mới thay).
+
+## 6. Số trang và thời lượng
+
+| Mạch | Trang | Phút |
+|---|---:|---:|
+| 1. Mở đầu | 10 | 12 |
+| 2. Mạng Q và hai nguồn bất ổn | 16 | 27 |
+| 3. DQN | 22 | 42 |
+| 4. Bộ tối ưu thích nghi | 8 | 13 |
+| 5. Tiền xử lý quan sát Atari | 9 | 15 |
+| 6. Tổng kết | 7 | 11 |
+| **Tổng** | **72** | **120** |
+
+72 trang, đúng trần 72 (NT-RL-14). 30 phút còn lại của ba tiết: câu hỏi mỗi mạch, các trang "Bài tập: …" và bài tổng hợp `L08-5-07`, `L08-5-08`.
+
+## 7. Lệch so với dàn ý
+
+1. **Mục tiêu:** năm dòng (NT-RL-13, chốt 6 của điều phối viên, vòng 1) thay bảy dòng của dàn ý 1.3; ghi chú giữ sáu mục tiêu, dòng 3 gộp mục tiêu 3 và 4 của ghi chú (mục 1.3).
+2. **Bản thu nhỏ:** dàn ý đặt `anchor-chain-l2…l5.svg` trên trang tiêu đề mạch; NT-RL-18 chỉ cho `h2` và `p.strand-keys`, như deck 04–07. Bỏ bản thu nhỏ (mục 8, điểm 1).
+3. **Vấn đề trung tâm và khung chung:** "Vấn đề trung tâm" (A05) dời về cuối mạch 1, sau trang bài toán và ứng dụng (TB33, như deck 04–07); bỏ trang khung chung A10, nội dung của nó nằm ở trang bài toán `L08-1-06` và ghi chú diễn giả `L08-1-10`.
+4. **Số trang 66 → 72:** tách câu hỏi mạch 1 khỏi A08 (`L08-1-08`); tách B02 (`L08-2-03`), B04 (`L08-2-06`); thêm `L08-3-07` (ý tưởng chứng minh Mệnh đề 08.9), `L08-3-04` (tách C04, Ví dụ 08.9), `L08-3-05` (mục tiêu DQN, Định nghĩa 08.11), `L08-3-16` (tách C13, phép thử loại bỏ), `L08-3-18` (tách C15, phát biểu Mệnh đề 08.16); gộp C12 với C13 (`L08-3-15`); bỏ A10. Hiệu: +1 −1 ở mạch 1, +2 ở mạch 2, +4 ở mạch 3.
+5. **Câu hỏi:** B12 ($\alpha=\tfrac14$, trùng `L08-2-11`) đổi sang $\alpha=\tfrac18$ (`L08-2-14`); C16 ($C=10$, trùng bảng `L08-3-19`) đổi sang $w$ sau bốn cập nhật với $C=2$ (`L08-3-20`); E06 thêm dữ liệu trong ghi chú diễn giả.
+6. **Đơn vị Atari:** C11 ghi $3{,}1\cdot10^6$ bước tối ưu và 312 lần đồng bộ; Ví dụ 08.12 của ghi chú cho $T/F=1{,}25\cdot10^7$ bước tối ưu và $1\,250$ lần đồng bộ (`L08-3-14`).
+7. **Kết quả 43/49 và 29 trò:** dàn ý đặt ở A06, A09; dời về `L08-3-15` để không nêu đánh giá trước thuật toán (NT-RL-14 bước 8).
+8. **Cài đặt:** C10 không khối mã; trang cài đặt dùng bảng việc–tên hàm của ghi chú (`L08-3-13`); D04 (bảng hai cấu hình) gộp vào ghi chú diễn giả của listing `L08-4-03` để tách giới hạn SGD khỏi RMSProp (cổng NT); cỡ tensor ở `L08-5-03`.
+9. **Bài sau:** F02 và F06 nêu "Bài 09" và chệch dương của phép cực đại; mặt trang không nêu tên bài sau (`luat-co-dinh.md`); `L08-6-06` có một dòng "**Lưu ý:** Phép cực đại trong mục tiêu DQN có thể làm mục tiêu chệch lên (độ chệch dương)." (chốt 9), theo câu cuối của ghi chú, không số hiệu bài.
+10. **Bài 08.8:** dàn ý 7.2 xếp ở mạch 4; theo bài tập đã rà (điều phối viên 2026-12-31) xếp ở mạch 2 (`L08-6-05`, mục 1.3).
+11. **Tên thủ tục:** bản v1 đặt tên mới `BƯỚC-TỐI-ƯU`, `TIỀN-XỬ-LÝ`, `CẮT-PHẦN-THƯỞNG`; theo chốt 11 dùng tên hàm của ghi chú: `adam_step` (`L08-4-03`), `stack_frames`, `clip_reward` (`L08-5-03`, `L08-5-04`); các bước cực đại hai khung, kênh độ sáng, thu nhỏ viết thẳng trong listing với chú thích ▷ theo Nhận xét 08.21.
+12. **Hình neo cuối bài:** F00 đặt `anchor-chain-l6.svg` trên trang tiêu đề mạch 6; nay ở `L08-6-01` cùng bảng phương pháp có cột "Bảo đảm" (F02, chốt của điều phối viên); kết quả chính và giả thiết sang `L08-6-02` (F01). Cột cuối là "Giới hạn" thay "Điều kiện dừng" vì bốn phương pháp cùng dừng theo $T$.
+13. **Thứ tự mạch 1:** Atari → bài toán → xe đua → câu hỏi → ứng dụng (góp ý mạch 1, §6): Định nghĩa 08.1 (A08) đứng trước xe đua (A07), xe đua là phi ví dụ của bài toán; mã `L08-1-06`/`L08-1-07`/`L08-1-08` đổi theo.
+14. **Mạch 4:** D01 tách thành `L08-4-01` (giới hạn SGD) và `L08-4-02` (RMSProp); D02–D03 thành `L08-4-03`, `L08-4-04`; D04 gộp (mục 7, lệch 8).
+15. **Mạch 5:** E04 thành chạy tay dòng chồng khung và `clip_reward` (`L08-5-04`); phép thử Bellman của Ví dụ 08.15 và bảng E05 gộp thành trang so sánh `L08-5-05` (chốt 3, 4); chồng khung không còn trong danh sách phép đổi bài toán.
+16. **Góp ý không áp dụng, kèm lý do:**
+    - thêm một lượt chạy tay cập nhật mạng có tầng ẩn (góp ý mạch 2): bị bác ở bảng phân loại; ví dụ duy nhất của mạch là mạng không tầng ẩn (NT23);
+    - trang cài đặt riêng cho Q-learning trực tuyến: bị bác ở bảng phân loại;
+    - hàng "Adam không hiệu chỉnh" có số trong bảng `L08-4-04` (góp ý cả bài): Bài tập 08.5(c) hỏi đúng số này; mặt trang chỉ nêu "bỏ hiệu chỉnh thì bước Adam đổi" (góp ý mạch 4, §3.5 cũng đề nghị giữ số cho bài tập);
+    - hình hai nguồn hành vi cho `L08-3-07` (góp ý mạch 3, §4.3): hình làm trang có trần 40 thay 50, không còn chỗ cho câu giới hạn đồng bộ; câu giới hạn được giữ, hình bỏ;
+    - cảnh báo "mạng mục tiêu đã học từ mẫu cũ" trên `L08-3-11` (góp ý mạch 3, §4.3): đặt ở `L08-3-07` (hiện dần 5) và ghi chú diễn giả `L08-3-11`, vì `L08-3-11` ở 35;
+    - hình hai nhánh tính toán thay công thức mục tiêu ở `L08-2-05` (góp ý mạch 2, §3.4): trang ở 38, hình mới cộng nhãn; dòng "Trực quan." mới nói đúng ý mục tiêu đứng yên khi lấy đạo hàm; đề xuất vẽ ở vòng sau nếu Codex còn trừ điểm;
+    - dải bảy giá trị $	heta_{\mathrm{nh}}$ và hai dấu quyết định trên `correlated-drift-deck.svg` (góp ý mạch 2, §3.7): hình hiện có đã vẽ đường và mốc cắt; giá trị $1{,}15$ và $2{,}02$ lên mặt trang;
+    - bộ dãy bóng $4,5,6,5$ và $6,5,4,5$ cho câu hỏi `L08-5-06` (góp ý mạch 5): dữ liệu không có trong ghi chú (P1); mục 8, điểm 10;
+    - "chệch–phương sai" và "điểm bất động Bellman" ở `L08-3-15`, `L08-3-17` (góp ý mạch 3, §4.7): ghi chú không có hai ý này ở phần đánh giá DQN (chốt 8); mục 8, điểm 9;
+    - nhịp kiểm định 250 000 khung, 135 000 khung trên `L08-3-16` (góp ý cả bài): ghi chú không có các số này (P1); `L08-3-16` giữ "năm trò, $10^7$ khung, ba bước học".
+    - (v3) hình hai nhánh tính toán cho `L08-2-05`, `L08-2-08` (góp ý mạch 2 vòng 2, §3.1): hình mới cần nhãn và trang đã ở 39; câu nối "Lan truyền ngược (backpropagation) cần hàm mất mát trên lô" và lượt $\tau_0$ ở `L08-2-06` nói cùng ý; storyboard đóng băng sau vòng này;
+    - (v3) lý do mới cho mạch 4 "bước SGD tỉ lệ thang gradient; trên lô này bước thích nghi không giảm $L_B$ hơn SGD" (góp ý mạch 4, §3.1): con số $L_B$ sau một bước không có trong ghi chú (P1); mặt trang giữ động cơ của ghi chú §4 ("một bước học chung"), thêm tên SGD, câu "RMSProp là Adam bỏ hiệu chỉnh" và câu hỏi `L08-4-06` kiểm tính bất biến theo thang (ghi chú §4.1, "Trong thực hành"); mục 8, điểm 14;
+    - (v3) vai trò của $m$ trong Adam (góp ý mạch 4, §3.4; cả bài): ghi chú không nêu; mặt trang chỉ nói Adam thêm trung bình trượt $m$; mục 8, điểm 14;
+    - (v3) sơ đồ luồng Adam thay cột chữ `L08-4-03`, sơ đồ bộ tối ưu trong dòng xử lý `L08-4-05`, hình ba thanh ở `L08-5-05`, hình đường $w$ theo chu kỳ ở `L08-3-18`, hình `special-cases-l6.svg` ở `L08-6-02` (góp ý mạch 3–6 vòng 2): hình mới chưa vẽ, storyboard đóng băng; ý của từng hình đã lên mặt trang bằng chữ (câu "RMSProp là Adam với $\beta_1=0$", "bộ ba bất ổn còn nguyên", kết luận phép thử Bellman, dòng "Trực quan." của Mệnh đề 08.16, câu trường hợp riêng ở `L08-6-02`);
+    - (v3) tên RMSProp "căn trung bình bình phương" trên `L08-4-02`: ghi chú không giải nghĩa tên; giữ ở ghi chú diễn giả (mục 8, điểm 7);
+    - (v3) câu "Bốn mẫu liền nhau chỉ đáng khoảng một mẫu độc lập" ở `L08-3-15` và $2/N$ ở `L08-3-14` (góp ý mạch 3, cả bài): chỉ có ở mục Đọc thêm của ghi chú; mục 8, điểm 9 và 16;
+    - (v3) "$w=0$ là điểm bất động" ở `L08-3-19` (góp ý cả bài): ghi chú không nêu cho mảnh hai trạng thái; câu cuối giữ "Mỗi lần đồng bộ nhân $w$ với hệ số lớn hơn 1";
+    - (v3) câu giải thích độ chệch dương "cực đại của các ước lượng có nhiễu lớn hơn giá trị thật" ở `L08-6-06` (góp ý mạch 6): ghi chú chỉ có một câu ở cuối bài; mặt trang nói "làm mục tiêu chệch lên"; mục 8, điểm 19;
+    - (v3) dòng "**Câu hỏi:** Trả lời và nêu kết quả đã dùng." ở `L08-6-04` (góp ý mạch 6): câu là chỉ dẫn cho sinh viên (VP); trang có bốn câu hỏi, câu 3 và 4 mới kiểm giả thiết Markov và giới hạn hội tụ;
+    - (v3) "mạng sống (life)" thay "lượt chơi" (góp ý mạch 5): ghi chú viết "mất một lượt chơi"; mặt trang theo ghi chú; mục 8, điểm 18.
+17. **Bản v3 (sau vòng 2):** cụm mẫu cũ (`L08-3-06` Mệnh đề 08.9, `L08-3-07` ý tưởng chứng minh) chuyển ra sau mạng mục tiêu và mục tiêu DQN (`L08-3-03`–`L08-3-05`), để $\theta^-$ và "lần đồng bộ" có trước khi dùng (góp ý mạch 3, §4.1); mã trang đổi theo vị trí (cũ 3-05, 3-06, 3-07, 3-03, 3-04 → mới 3-03, 3-04, 3-05, 3-06, 3-07), cấu trúc mạch giữ nguyên. Câu hỏi `L08-5-06` đổi phương án theo dữ liệu câu tự kiểm tra 1 của ghi chú §5.1 để chỉ C đúng. Định nghĩa cắt phần thưởng lên `L08-5-03`, trước listing.
+
+### 7.1 Ánh xạ mã dàn ý → mã trang
+
+A01 `L08-1-01`; A02 `L08-1-02`; A03 `L08-1-03`; A04 `L08-1-04`; A05 `L08-1-10`; A06 `L08-1-05`; A07 `L08-1-07`; A08 `L08-1-06` (câu hỏi tách sang `L08-1-08`); A09 `L08-1-09`; A10 bỏ.
+B00 `L08-2-00`; B01 `L08-2-01`; B02 `L08-2-02`, `L08-2-03`; B03 `L08-2-04`; B04 `L08-2-05`, `L08-2-06`; B05 `L08-2-07`; B06 `L08-2-08`; B07 `L08-2-09`; B08 `L08-2-10`; B09 `L08-2-11`; B10 `L08-2-12`; B11 `L08-2-13`; B12 `L08-2-14`; B13 `L08-2-15`.
+C00 `L08-3-00`; C01 `L08-3-01`; C02 `L08-3-02`; C03 `L08-3-06`; mới `L08-3-07`; C04 `L08-3-03`, `L08-3-04`; mới `L08-3-05`; C05 `L08-3-08`; C06 `L08-3-09`; C07 `L08-3-10`; C08 `L08-3-11`; C09 `L08-3-12`; C10 `L08-3-13`; C11 `L08-3-14`; C12 và C13 `L08-3-15`; C13 `L08-3-16`; C14 `L08-3-17`; C15 `L08-3-18`, `L08-3-19`; C16 `L08-3-20`; C17 `L08-3-21`.
+D00 `L08-4-00`; D01 `L08-4-01`, `L08-4-02`; D02 `L08-4-03`; D03 `L08-4-04`; D04 gộp vào `L08-4-03` (ghi chú diễn giả); D05–D07 `L08-4-05`–`L08-4-07`.
+E00–E03 `L08-5-00`–`L08-5-03`; E04 `L08-5-04`, `L08-5-05`; E05 `L08-5-05`; E06–E08 `L08-5-06`–`L08-5-08`.
+F00 `L08-6-00`; F01 `L08-6-02`; F02 `L08-6-01`; F03–F06 `L08-6-03`–`L08-6-06`.
+
+## 8. Điểm chưa chắc
+
+1. **Bản thu nhỏ trên trang tiêu đề mạch:** không dùng (chốt 12 của điều phối viên), như deck 04–07.
+2. **`data-vai="cai-tien"` cho Q-HỌC-TRỰC-TUYẾN và bộ tối ưu:** theo chốt 13, dùng giá trị của Bài 07 cho thuật toán phụ (`L07-3-04`, `L07-5-02`); deck 07 không dùng "tho". `order_check.py` đòi `y-tuong` trước và `danh-gia` sau listing, không đòi `cai-dat`.
+3. **Dòng `1` và `2.1b` ở `L08-5-03`:** ghi chú không nói cách tạo chồng khung đầu lượt; listing ghi "chồng khung của lượt mới", không lấy khung của lượt trước. Đề xuất cho tác giả: thêm một câu vào Nhận xét 08.21.
+4. **`L08-3-07` mang `y-tuong-chung-minh` giữa các trang ý tưởng và listing:** `order_check.py` chỉ cấm trang chen giữa listing và chạy tay; người dựng chạy kiểm tra sớm.
+5. **Trung vị 35 đúng trần (v3, đo trên hình đã vẽ lại):** 34 trang ≤ 35, 9 trang ở đúng trần (mục 4); người dựng không thêm chữ.
+6. **Ký hiệu moment bậc hai $\nu$, $\hat\nu$:** theo ghi chú hiện hành (commit `4813a34`); tên biến của notebook không lên mặt trang.
+7. **Tên tiếng Anh RMSProp, Adam:** RMSProp giải nghĩa ở ghi chú diễn giả `L08-4-02` (root mean square propagation), Adam ở mặt trang `L08-4-03` (adaptive moment estimation).
+8. **`L08-3-12` (v3):** câu mở là dòng "vì" ("Vì $N=1$, lô là chuyển vừa thu; vì $C=1$, mạng mục tiêu bằng mạng chính trước mỗi bước"), hộp Hệ quả viết "là trường hợp riêng của DQN", hiển thị cho lại $(\tfrac58;-5)$.
+9. **Đề xuất cho tác giả (chốt 8):** ghi chú chưa có "chệch–phương sai" của trung bình lô với mẫu tương quan (phần cỡ mẫu hiệu dụng chỉ ở mục Đọc thêm) và "$q_*$ là điểm bất động Bellman tối ưu, DQN không bảo đảm hội tụ tới nó" ở phần đánh giá. Nếu tác giả thêm vào §3.4 của ghi chú, `L08-3-17` nhận một dòng.
+10. **Câu hỏi `L08-5-06` (v3):** dùng dữ liệu câu tự kiểm tra 1 của ghi chú §5.1 (hàng 2, 3, 4, 5 và 5, 4, 3, 2); phương án A, B, D đều bỏ thứ tự nên chỉ C đúng. Dãy $4,5,6,5$ / $6,5,4,5$ (góp ý mạch 5) không cần nữa.
+11. **`L08-1-06` có hình mới `markov-observation-deck.svg`:** thay bảng bốn hàng để giữ trần 40 với câu Markov đủ nghĩa; nếu người vẽ không kịp, dùng bảng hai hàng "Quan sát", "Markov" và bỏ dòng động lực lên ghi chú diễn giả.
+
+12. **Câu hỏi cho tác giả, vòng 2 (mạch 3):** phản ví dụ mảnh hai trạng thái ($\gamma=\tfrac34$, cách tham số hóa thứ hai) có được ghi thành ngoại lệ của TB25 trong quy ước không?
+13. **Câu hỏi cho tác giả, vòng 2 (mạch 3, 4):** có thêm nhãn "Phi ví dụ:" vào danh sách nhãn được phép không? Bản v3 giữ nhãn này ở `L08-1-07`, `L08-3-02`; ở các trang khác phi ví dụ viết thành câu.
+14. **Câu hỏi cho tác giả, vòng 2 (mạch 4):** ghi chú §4 có bổ sung (a) một câu: trên lô $\{\tau_1,\tau_3\}$ bước thích nghi không giảm $L_B$ hơn SGD, lợi ích của nó là bất biến theo thang gradient; (b) lý do của trung bình $m$ trong Adam? Sau đó mạch 4 mới đổi động cơ trên mặt trang.
+15. **Câu hỏi cho tác giả, vòng 2 (cả bài, mạch 2):** Định nghĩa 08.2 đòi "không qua hàm đặc trưng chọn tay", Hệ quả 08.3 coi $\theta_a^\top x(o)$ với $x$ cố định là mạng Q. Bản v3 viết "mạng Q không tầng ẩn, đầu vào $x(o)$ cố định" ở `L08-2-04`; tác giả có sửa ghi chú theo cùng cách hiểu không?
+16. **Câu hỏi cho tác giả, vòng 2 (cả bài):** (a) có đưa một dòng kết quả học của mạng hai nơ-ron ẩn (DQN đạt $\pi_*$) vào ghi chú không; (b) phần định lượng của mục Đọc thêm (cỡ mẫu hiệu dụng, $2/N$) có được dùng trên mặt trang không; (c) "tệp bài tập" ở NT-RL-14 là bài trong ghi chú (08.3–08.5) hay `exercises.md`? `L08-2-15`, `L08-3-21`, `L08-4-07` hiện dùng bài trong ghi chú.
+17. **Câu hỏi cho tác giả, vòng 2 (mạch 4, 5):** luật "tiếp theo một mạch cải tiến" đọc là "ít nhất một"? Các bước cực đại hai khung, kênh độ sáng, thu nhỏ, lặp hành động ở `L08-5-03` có được coi là chú thích cài đặt, không phải phần tử mới?
+18. **Câu hỏi cho tác giả, vòng 2 (mạch 5):** ghi chú viết "mất một lượt chơi", deck dùng "lượt" cho cả một episode; tác giả chốt "lượt chơi", "mạng sống (life)" hay từ khác cho cả ghi chú và deck?
+19. **Câu hỏi cho tác giả, vòng 2 (mạch 6):** (a) khung bảy trang của mạch Tổng kết có cố định không (nếu bảng năm cột ở `L08-6-01` vượt 80 khi dựng); (b) câu giải thích độ chệch dương có bị coi là khái niệm mới ở mạch Tổng kết không?
+
+## 9. Khung khái niệm (NT-RL-19)
+
+| Khái niệm | Tầng | Trang | Ví dụ | Phi ví dụ | Quan hệ | Nguồn liên hệ thực tế |
+|---|---|---|---|---|---|---|
+| mạng Q | cốt lõi | `L08-2-01`–`L08-2-04` | hai nơ-ron ẩn ReLU biểu diễn đúng $q_*$ (`L08-2-02`); mạng nhận cặp (`L08-2-03`) | mạng giá trị trạng thái (`L08-2-03`) | hàm tuyến tính trên $x$ cố định và bảng $Q$ là mạng không tầng ẩn (`L08-2-04`) | Mnih và cộng sự (2015); notebook |
+| hàm mất mát TD với mục tiêu dừng gradient | cốt lõi | `L08-2-05`–`L08-2-07` | $\tau_0$, $\theta=0$: $L_B=2$ (`L08-2-05`) | gradient đầy đủ trên $\tau_2$ (`L08-2-07`) | Q-learning bán gradient là trường hợp riêng $\lvert B\rvert=1$ (`L08-2-06`) | `smooth_l1_loss`, `dqn_loss` của notebook |
+| bộ nhớ phát lại | cốt lõi | `L08-3-01`–`L08-3-07` | lô rút đều có mẫu Quá nhiệt của lượt trước (`L08-3-02`) | lấy hai chuyển mới nhất (`L08-3-02`) | $N=1$: Q-learning trực tuyến (`L08-3-12`) | Atari $N=10^6$, $\lvert B\rvert=32$ (`L08-3-14`) |
+| mạng mục tiêu | cốt lõi | `L08-3-03`–`L08-3-05`, `L08-3-18` | $\tau_0$ ba lần, $\delta$: $2$, $\tfrac32$, $\tfrac98$ (`L08-3-04`) | mạng nhỏ hơn dùng tính mục tiêu (`L08-3-04`, Ví dụ 08.9) | $C=1$: không có mạng mục tiêu (`L08-3-04`, `L08-3-19`) | Atari $C=10^4$ (`L08-3-14`); phép thử loại bỏ (`L08-3-16`) |
+| bộ tối ưu thích nghi | bổ sung | `L08-4-01`–`L08-4-05` | ba bước trên $\{\tau_1,\tau_3\}$ (`L08-4-04`) | chia mọi tọa độ cho cùng một số (`L08-4-02`); Adam bỏ hiệu chỉnh (`L08-4-04`, Bài tập 08.5(c)) | RMSProp là trường hợp riêng của Adam (`L08-4-03`) | RMSProp của Mnih và cộng sự (2015); Adam của notebook (ghi chú diễn giả `L08-4-03`) |
+| chồng khung hình | bổ sung | `L08-5-01`–`L08-5-04` | bốn khung theo thứ tự (`L08-5-02`, `L08-5-04`) | ảnh trung bình bốn khung (`L08-5-02` dòng "Trực quan.", hình hàng dưới; `L08-5-06`) | $L=1$: một khung (`L08-5-02`); không bảo đảm Markov | $84\times84\times4$ (Mnih và cộng sự 2015, Methods) |
+| cắt phần thưởng | bổ sung | `L08-5-03`–`L08-5-05` | `clip_reward` trên lượt 1 (`L08-5-04`); $q_*$ xe đua thành $(2;2;2;-1)$ (`L08-5-05`) | lấy dấu của cả mục tiêu: phần bootstrap giữ nguyên (`L08-5-04`) | định nghĩa và động cơ `L08-5-03`; đổi bài toán được học, cùng $Z=1$ khi mất một lượt chơi (`L08-5-05`) | Mnih và cộng sự (2015, Methods) |
+
+## Hình cần vẽ
+
+Quy ước chung: nhãn ≤ 5 âm tiết, đặt trên phần tử; nhãn xếp chồng cùng $x$ bị bộ đếm gộp, nên rút chữ chứ không tách dòng; màu theo `\tA`…`\tD` (`\tC` tím `#7B5EA7` cho mục tiêu, $\theta^-$, $w^-$); chữ hình ≥ cỡ tối thiểu của học phần; `role="img"`, `<title>`, `<desc>`. Bảng nhãn dự kiến dùng để đo nằm ở `v2/h3.json` trong thư mục tạm của bài.
+
+- **H1** `anchor-chain-l6.svg` (sửa, `L08-6-01`): bỏ nhãn "Bài 09: chệch cực đại" và mũi tên tới nó; "Điều khiển từ quan sát lớn" thành "Bài toán quan sát lớn"; giữ năm khối và các dòng giới hạn nét đứt.
+- **H2** `two-state-target-deck.svg` (mới, `L08-3-18`, hiển thị 600 px): nút $s_1$ ghi "$s_1$: $\hat v=w$", nút $s_2$ ghi "$s_2$: $\hat v=2w$"; mũi tên $s_1\to s_2$ ghi "thưởng 0" và "chỉ cập nhật $s_1$"; mũi tên cập nhật nét đứt quay về $s_1$ ghi "mục tiêu $\gamma\cdot2w^-$" màu `\tC`; dòng dưới "đồng bộ mỗi $C$ bước", mốc "$w^-=w_0$".
+- **H3** sửa nhãn và chi tiết của hình có sẵn:
+  - `anchor-chain-deck.svg` (`L08-1-04`): "Điều khiển từ quan sát lớn" thành "Bài toán quan sát lớn"; "kết quả, bài tập" thành "kết quả chính".
+  - `atari-pipeline.svg` (`L08-1-09`): "tích chập, kết nối đầy đủ" thành "mạng tích chập"; viền đậm ô giá trị lớn nhất.
+  - `q-network-deck.svg` (`L08-2-01`): "một lần tính cho mọi hành động" thành "một lần tính", đặt riêng trên kiến trúc nhiều đầu ra.
+  - `q-network-racing-deck.svg` (`L08-2-02`): đường bao hai nhóm tham số (hai trọng số vào và hai độ lệch của tầng ẩn; bốn trọng số ra); hiện dần đường truyền của Mát rồi Nóng, làm mờ nhánh có tín hiệu 0.
+  - `q-network-forms-deck.svg` (`L08-2-03`): vẽ lại bên trái thành hai lần tính của cùng một mạng nhận cặp, "Mát, chậm" cho $\tfrac{11}4$ và "Mát, nhanh" cho $\tfrac72$, gặp nhau ở "cực đại"; "một số mỗi lần tính" thành "hai lần tính"; bỏ "khi không có mô hình"; bên phải giữ mạng giá trị trạng thái một đầu ra, ghi phi ví dụ.
+  - `nested-classes-deck.svg` (`L08-2-04`): ba khung ghi "Mạng Q" (ngoài), "Mạng không tầng ẩn" (giữa), "Bảng Q" (trong); mạng hai nơ-ron ẩn ở vùng ngoài khung giữa; mạng mức nóng ở vùng giữa, ngoài khung bảng; khung trong ghi đầu vào chỉ thị "(1; 0), (0; 1)"; bỏ "có tầng ẩn", "không tầng ẩn", "khung trong: trường hợp riêng".
+  - `stop-gradient-deck.svg` (`L08-2-07`): "bán gradient" và "(0; 17/8)" gộp thành một nhãn; "hạ cả mục tiêu" thành "giảm nhánh chậm"; thêm mũi tên nét đứt nằm ngang $(-\tfrac{17}8;0)$ từ đầu mũi tên bán gradient tới đầu mũi tên gradient đầy đủ, ghi "qua mục tiêu"; "sai số TD δ = 17/8" thành "δ = 17/8"; "chuyển (Mát, nhanh, 2, Nóng)" bỏ chữ "chuyển".
+  - `correlated-drift-deck.svg` (`L08-2-12`): "ở Nóng: chọn nhanh" thành "Nóng: chọn nhanh"; "số chuyển liền nhau ở Mát" thành "số chuyển ở Mát"; "chuyển (Mát, nhanh, 2, Mát), từ θ = (5/8; −5)" thành "lặp Mát–nhanh–Mát"; thêm dải sáu ô "M" phía trên trục.
+  - `replay-ring-deck.svg` (`L08-3-01`): "dung lượng N = 4, sau lượt 1" thành "N = 4"; chú giải "M: Mát, N: Nóng, Q: Quá nhiệt" thành ba nhãn cạnh nhau theo chiều ngang; sáu lô chia hai nhóm bằng viền, ba lô kề nhau $\{\tau_0,\tau_1\}$, $\{\tau_1,\tau_2\}$, $\{\tau_2,\tau_3\}$ chung một kiểu viền, ghi "3/6".
+  - `replay-batches-deck.svg` (`L08-3-02`): chú giải tách ba nhãn ngang như trên; "ô tô vàng: mẫu trong lô" thành "mẫu trong lô"; ô đầu ghi "lượt trước".
+  - `dqn-training-loop.svg` (`L08-3-08`): "lưu (O, A, R, O′, Z, U)" thành "lưu mẫu"; vẽ hai đầu vào: $(O,A)$ tới mạng trực tuyến, $(R,O′,Z)$ tới mạng mục tiêu.
+  - `optimizer-steps-deck.svg` (`L08-4-01`, `L08-4-04`): bỏ "lô hai mẫu, từ θ = 0:", "(N, chậm, 1, M)…", chú giải M/N/Q và "Adam, RMSProp: cùng hướng"; "thích nghi: hai tọa độ bước cùng độ dài" thành "cùng độ dài"; mỗi mũi tên một lớp `fragment` để `L08-4-01` chỉ hiện mũi tên SGD và `L08-4-04` hiện từng mũi tên cùng hàng của nó.
+  - `frame-ambiguity-deck.svg` (`L08-5-01`): "ảnh không chứa hướng bay" thành "cùng khung x"; "cùng" thành "cùng qθ(x)"; "hai trạng thái, cùng giá trị" thành "hai trạng thái"; "nét đứt: hướng bay thật" thành "hướng bay ẩn"; thêm cột khung kế với bóng ở ô (4; 3) và (6; 3).
+  - `frame-stack-deck.svg` (`L08-5-02`): bỏ "φt = (xt−3, …, xt)", "84 × 84 × 4", "đầu vào DQN" (đã ở mặt trang), giữ "theo thứ tự"; "nét đứt: vị trí cũ" thành "vị trí cũ"; "đủ để biết hướng bay" thành "đủ biết hướng bay"; thêm hàng dưới: cùng bốn khung theo thứ tự ngược và hai ảnh trung bình nối bằng dấu bằng; góc hình ghi "L = 1: một khung".
+- **H4** `representation-three-deck.svg` (mới, `L08-1-05`, 820 px): ba cột "Bảng Q", "Hàm tuyến tính", "Mạng Q" cùng nhận "quan sát"; cột 1 ô "vừa cập nhật" tô đậm, hàng "chưa gặp" để trắng; cột 2 khối "đặc trưng chọn trước" có khóa rồi "trọng số học"; cột 3 khối "đặc trưng học được" rồi đầu ra. Thay `table-vs-dqn.svg`.
+- **H5** `markov-observation-deck.svg` (mới, `L08-1-06`, 640 px): ô "(Oₜ, Aₜ)" nối tới cụm ba ô "phần thưởng", "quan sát kế", "cờ kết thúc" có nhãn "phân phối"; ô "lịch sử cũ" nối nét đứt bị gạch, ghi "không cần lịch sử".
+- **H6** (không dùng; hình hai nguồn hành vi cho `L08-3-07` bị bỏ, mục 7, lệch 16).
+- **H7** `fixed-vs-moving-deck.svg` (mới, `L08-3-04`, 720 px): hai ô đồ thị cùng trục "lần cập nhật" và giá trị; ô "trực tuyến": dự đoán $0,\tfrac12,1$, mục tiêu $2,\tfrac52,3$, đoạn "δ = 2" ở cả ba lần; ô "mạng mục tiêu": dự đoán $0,\tfrac12,\tfrac78$, mục tiêu nằm ngang ở 2, đoạn sai số $2,\tfrac32,\tfrac98$; dự đoán nét liền màu `\tD`, mục tiêu nét đứt màu `\tC`; mỗi lần cập nhật một `fragment`.
+- **H8** `stack-shift-deck.svg` (mới, `L08-5-04`, 820 px): ba lần hiện: "chồng cũ" bốn khung, bóng ở hàng 2, 3, 4, 5 của cột 3; "khung mới x′" có bóng ở hàng 6 và khung cũ nhất gạch, ghi "bỏ khung cũ nhất"; "chồng mới", bóng ở hàng 3, 4, 5, 6; trục "thời gian".
+- **H9** sửa thêm sau vòng 2 (2026-12-31; nhãn ≤ 5 âm tiết, không đổi số đếm):
+  - `atari-pipeline.svg` (`L08-1-09`, góp ý Codex mạch 1): "lớn nhất: được chọn" thành "hành động tham lam"; đầu vào vẽ theo thứ tự "khung thô" → khối "tiền xử lý" → bốn khung $84\times84$ theo thời gian (cùng cách vẽ bốn khung của `L08-1-05`, `L08-5-02`).
+  - `anchor-chain-deck.svg` (`L08-1-04`, góp ý Codex mạch 1): mũi tên Q-learning trực tuyến → DQN tách hai nhãn: "mẫu liền nhau" chỉ vào "bộ nhớ phát lại", "mục tiêu di động" chỉ vào "mạng mục tiêu".
+  - `replay-ring-deck.svg` (`L08-3-01`, góp ý cả bài): cạnh nhóm "3/6" thêm dải nhỏ "trực tuyến: luôn kề" với tỉ lệ 1.
+  - `stack-shift-deck.svg` (`L08-5-04`, góp ý mạch 5, ưu tiên 3): thêm dải trên cùng hiện ở lượt bấm 1: bốn khung thô, hai khung cuối tô; mũi tên "cực đại" tới một khung; mũi tên "84 × 84" tới khung $x'$; ngoặc dưới bốn khung thô ghi "một hành động".
+  - `frame-ambiguity-deck.svg` (`L08-5-01`): trên mũi tên sang khung kế của hai hàng ghi "cùng hành động".
+  - Tùy chọn (không bắt buộc cho G5): `optimizer-steps-deck.svg` lớp RMSProp nối dài nét đứt từ đầu mũi tên Adam, nhãn "chệch về 0"; `frame-stack-deck.svg` nhãn góc "$L=1$: một khung"; `anchor-chain-l6.svg` dải xám "bộ ba còn nguyên" dưới năm khối.
