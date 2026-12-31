@@ -1179,3 +1179,19 @@ Quyết định chung của đợt: G1–G11, D01–D10 (tệp quyết định c
 **Đề nghị sửa ghi chú (chờ người dùng quyết định; không sửa `materials/` trong đợt này).** Ví dụ 08.1 dẫn Ví dụ 07.1 làm nguồn cho $1\,935$ ô, trong khi Ví dụ 07.1 ghi $1\,896$ ô trên $1\,958$ lượt; thống nhất hai ghi chú, nguồn là notebook Bài 05 phần 5. Bảng `Phần | Bài tập` của ghi chú thiếu hàng 7 ("08.4"). Mục tiêu 4 (RMSprop, Adam) chưa có bài tập tính một bước trong ghi chú; X04 trên deck dùng Ví dụ 08.22.
 
 **Quyết định của điều phối viên:** **chấp nhận** deck và các tệp kế hoạch; mọi phát hiện `nghiêm trọng` và `trung bình` của bảng 2026-11-13 và của lượt kiểm lại đã xử lý; phát hiện không sửa có lý do ghi ở bảng xử lý.
+
+## Dựng lại 2026-12-31 (NT-RL-17, ngân sách 12 giờ, bắt đầu 10:19)
+
+| Giai đoạn / vai | Loại | Mô hình | Effort | Kết quả / quyết định |
+|---|---|---|---|---|
+| G1 người lập kế hoạch (a31c…) | general-purpose | opus | high | viết lại outline.md |
+| G1 người phân tích nguồn (acc4…) | general-purpose | opus | high | scratchpad/lec08/phan-tich-nguon.md |
+| G1 phân tích nguồn (acc4…) | — | — | — | 9 mục; ví dụ chung: xe đua, q̂ tuyến tính đặc trưng cặp, α=¼, γ=½ (nối Ví dụ 07.17): trực tuyến δ=2 lặp, w_nh không chặn; w⁻ cố định δ 2, 3/2, 9/8; Huber/cắt sai số. Mảnh w→2w với mạng đích: hệ số 1+½(1−(3/4)^C)>1 → vẫn phân kỳ, chỉ dùng ở bước giới hạn. Lỗi nguồn tr. 19, 35; ghi chú cũ dẫn "Bài 11 (DDPG)" sai. Số hiệu Bài 07 trong brief lệch → đính chính cho người lập kế hoạch (07.27 listing Q-learning, 07.29 bộ ba). |
+| G1 outline v1 (a31c…) | — | — | — | 8 mục, 70 trang (10/14/18/12/9/7); ví dụ chung xe đua, mạng không tầng ẩn (trùng Ví dụ 07.17), DQN lượt 1 (3/8; −129/64); cắt 28 052 → thân ≈12 800, Đọc thêm ≈2 800. Điều phối viên chốt: KN 1–5, 7–10, 13–20 chấp nhận; KN 6 giữ k_opt, ϵ_opt theo note-for-author, đổi ε_exp→ε, η→α (khớp Bài 06–07); KN 11 không sửa notebook; KN 12(a) giữ quyết định tác giả (bình phương, Huber chỉ nhắc) → phương án 66 trang. Phương án đủ → đề xuất tác giả. |
+| G1c kiểm số độc lập (adaa…) | general-purpose | opus | high | dựng lại mục 3, 7 trong scratchpad/lec08/g1c/ |
+| G1c kiểm số (adaa…) | — | — | — | 43 đại lượng mục 3, 7 khớp outline và hai bộ script; dữ kiện xe đua trùng Ví dụ 06.1, 07.2, 07.17. Cần viết rõ: B10 công thức đúng tới n=6, giới hạn thật 4; D01 11/32 chỉ khi cắt ở t=4 (cắt mọi bước: (3/8;1/8)) → người lập kế hoạch. |
+| G1 outline v2 (a31c…) | — | — | — | áp KN chốt: 66 trang (10/14/18/8/9/7), mạch 4 "Bộ tối ưu thích nghi", bình phương; cắt sai số một câu có nguồn; Huber ở Đọc thêm; B10 n≤6, giới hạn 4. Chấp nhận; G1c kiểm lần 2 (08.5, 08.6, D06, B10). |
+| G2 người viết ghi chú (ab2c…) | general-purpose | opus | high | lecture-note.md |
+| G2 người vẽ hình (adc7…) | general-purpose | opus | high | img/lec-08/ |
+| G2 người viết mã (a6db…) | general-purpose | opus | high | scratchpad/lec08/code/ |
+| G1c lần 2 (adaa…) | — | — | — | 17 số mới khớp; sửa câu "(3/8;1/8) chỉ cho DQN Ví dụ 08.11", Q-learning trực tuyến cắt mọi bước (1/2;0) → người lập kế hoạch sửa 3 chỗ. Outline chấp nhận, commit. |
