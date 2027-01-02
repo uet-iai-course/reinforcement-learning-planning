@@ -38,7 +38,7 @@
 
 .reveal .slides section.strand-title .strand-title-body {
     /* Khối không giới hạn bề rộng để dòng từ khóa dài vừa một dòng;
-       h2 và câu dẫn giữ độ dài dòng 26em (theo cỡ chữ của khối) như trước. */
+       h2 dùng hết bề rộng khung, câu dẫn giữ độ dài dòng 26em. */
     margin: 0;
     padding: .2em 0 .2em .9em;
     border-left: .2em solid #B15A2B;
@@ -51,7 +51,7 @@
 
 .reveal .slides section.strand-title h2 {
     font-size: 1.9em;
-    max-width: calc(26em / 1.9);
+    max-width: none; /* tên mạch chỉ xuống dòng khi hết bề rộng khung (tác giả 2027-01-03) */
     line-height: 1.15;
     margin: 0 0 .45em;
     padding: 0;
@@ -339,3 +339,8 @@
     text-indent: 0;
     color: #B15A2B;
 }
+
+/* Hình đứng riêng, căn giữa trang (tác giả 2027-01-02, Bài 01 "Vấn đề trung tâm"). */
+.reveal.lecture-deck img.fig-center { display: block; margin-left: auto; margin-right: auto; }
+/* Hai cột canh theo mép trên thay vì giữa (tác giả 2027-01-02, Bài 01 "Môi trường và vòng tương tác"). */
+.reveal.lecture-deck .grid2.align-top { align-items: start; }
