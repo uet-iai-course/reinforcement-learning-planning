@@ -14,7 +14,7 @@ Sau chương này, sinh viên có thể:
 
 1. Mô tả một bài toán ra quyết định bằng tác tử, môi trường, trạng thái, quan sát, hành động; chỉ ra ranh giới tác tử–môi trường.
 2. Phân biệt phần thưởng với nhãn của học có giám sát và với dữ liệu không nhãn.
-3. Viết phần thưởng của từng chuyển; tính lợi tức của một lượt hữu hạn bằng hệ thức truy hồi.
+3. Viết phần thưởng của từng bước; tính lợi tức của một phiên hữu hạn bằng hệ thức truy hồi.
 4. Kiểm một quy tắc chọn hành động có phải chính sách không; viết chính sách tất định dưới dạng phân phối.
 5. Tính giá trị của một trạng thái dưới một chính sách bằng liệt kê; phân biệt giá trị với phần thưởng.
 6. Phân biệt mô hình với hàm giá trị và chính sách; giải thích vì sao mô hình sai dẫn tới lựa chọn sai.
@@ -44,22 +44,23 @@ Sau chương này, sinh viên có thể:
 
 | Ký hiệu | Ý nghĩa | Miền hoặc kiểu |
 |---|---|---|
-| $t$ | bước quyết định; trong Tic-tac-toe, số nước X đã đi từ đầu lượt | $\{0,1,2,\dots\}$ |
-| $T$, $L$ | thời điểm kết thúc lượt; số hành động tối đa của một lượt | số nguyên dương, $T\le L$ |
+| $t$ | bước quyết định; trong Tic-tac-toe, số nước X đã đi từ đầu ván | $\{0,1,2,\dots\}$ |
+| $T$, $L$ | thời điểm kết thúc phiên; số hành động tối đa của một phiên | số nguyên dương, $T\le L$ |
 | $S_t$, $O_t$, $A_t$ | trạng thái, quan sát, hành động ở bước $t$ | biến ngẫu nhiên |
 | $\mathcal O$ | tập quan sát | tập hữu hạn |
 | $\mathcal S$, $\mathcal A(s)$ | tập trạng thái; tập hành động hợp lệ ở trạng thái $s$ | tập hữu hạn; tập hữu hạn khác rỗng |
 | $H_t$ | lịch sử đến bước $t$ | dãy hữu hạn |
-| $R_{t+1}$, $R_{\max}$ | phần thưởng của chuyển từ bước $t$ sang bước $t+1$; cận của phần thưởng | số thực, $\lvert R_{t+1}\rvert\le R_{\max}$ |
+| $R_{t+1}$, $R_{\max}$ | phần thưởng của bước $t$, tức lần chuyển từ bước $t$ sang bước $t+1$; cận của phần thưởng | số thực, $\lvert R_{t+1}\rvert\le R_{\max}$ |
 | $G_t$ | lợi tức từ bước $t$ | biến ngẫu nhiên thực, $G_T=0$ |
 | $\pi(a\mid s)$; $\pi(s)$ | chính sách; chính sách tất định | phân phối trên $\mathcal A(s)$; phần tử của $\mathcal A(s)$ |
 | $\pi_r$ | chính sách của robot đi thẳng tới rác rồi hút | chính sách của robot |
 | $\pi_u$, $\pi_w$, $\pi_d$ | ba chính sách của X: chọn đều; thắng ngay nếu được; thắng, chặn, ô nhỏ nhất | chính sách trên thế cờ |
 | $\sigma$, $\hat\sigma$ | cách chơi thật của O (chọn đều); một giả thiết sai về O (ô trống nhỏ nhất) | phân phối trên các ô trống |
 | $v_\pi(s)$ | giá trị của trạng thái $s$ dưới chính sách $\pi$ | $\mathbb R$ |
-| $p$, $q$, $p'$, $p''$ | bốn thế cờ cố định của chương | thế cờ đến phiên X |
-| $\tilde s$ | thế cờ sau nước đi của X, đến phiên O | thế cờ |
-| $P_w$, $P_d$, $P_l$; $(r_w,r_d,r_l)$ | xác suất thắng, hòa, thua; phần thưởng ở chuyển cuối khi thắng, hòa, thua | $[0,1]$; $\mathbb R^3$ |
+| $\pi\succ\pi'$ | $\pi$ tốt hơn $\pi'$ theo mục tiêu | quan hệ giữa hai chính sách |
+| $p$, $q$, $p'$, $p''$ | bốn thế cờ cố định của chương | thế cờ đến lượt X đi |
+| $\tilde s$ | thế cờ sau nước đi của X, đến lượt O đi | thế cờ |
+| $P_w$, $P_d$, $P_l$; $(r_w,r_d,r_l)$ | xác suất thắng, hòa, thua; phần thưởng ở bước cuối khi thắng, hòa, thua | $[0,1]$; $\mathbb R^3$ |
 | $\hat p$ | xác suất chuyển do mô hình của tác tử dự báo | $[0,1]$ |
 | $c$ | chi phí một lần di chuyển của robot | số thực không âm |
 
@@ -75,9 +76,11 @@ Trong một ván Tic-tac-toe, người chơi X đứng trước bốn ô trống
 
 Bài toán có ba đặc điểm đó gọi là **bài toán quyết định tuần tự** (sequential decision problem). Học tăng cường (reinforcement learning) giải bài toán quyết định tuần tự từ dữ liệu do các quyết định sinh ra.
 
+Phân loại ảnh không có ba đặc điểm đó: mỗi ảnh được gán nhãn một lần, nhãn đúng có sẵn, và nhãn đã gán không đổi ảnh tiếp theo.
+
 ![Vòng tương tác: hành động đi từ tác tử sang môi trường; quan sát và phần thưởng đi về tác tử; trạng thái nằm trong môi trường. Trong tác tử có chính sách, giá trị, mô hình; bên dưới là dòng thời gian các phần thưởng.](img/lec-01/vong-tuong-tac-deck.svg)
 
-Tác tử gửi hành động $A_t$; môi trường giữ trạng thái $S_t$, trả quan sát $O_t$ và phần thưởng; dòng thời gian bên dưới cộng các phần thưởng của một lượt thành lợi tức. Bên trong tác tử có chính sách để chọn hành động, giá trị để đánh giá tình huống, và mô hình là bản sao nhỏ của môi trường.
+Tác tử gửi hành động $A_t$; môi trường giữ trạng thái $S_t$, trả quan sát $O_t$ và phần thưởng; dòng thời gian bên dưới cộng các phần thưởng của một phiên thành lợi tức. Bên trong tác tử có chính sách để chọn hành động, giá trị để đánh giá tình huống, và mô hình là bản sao nhỏ của môi trường.
 
 <!-- note-topic-id: lec-01-topic-01 -->
 ### 1.1 Ví dụ: Tic-tac-toe
@@ -96,15 +99,15 @@ Một bàn cờ có tám đường thẳng hàng: ba hàng 1–2–3, 4–5–6,
 Hình trên là thế cờ $p$: các ô đã có quân không mang số, bốn ô trống mang số 1, 4, 6, 9 là bốn nước X có thể đi. Trong chương, nước $a$ là nước đánh ô $a$, và ván "X 4, O 1, X 6" là ván trong đó X đánh ô 4, O đánh ô 1, rồi X đánh ô 6.
 
 ::: example Ví dụ 01.1 (Thế cờ $p$ và bốn nước)
-**Dữ kiện.** Thế cờ $p$: X ở ô 3 và 5; O ở ô 2, 7 và 8; các ô 1, 4, 6, 9 trống; đến phiên X. Bàn có ba quân O và hai quân X, nên ván này do O đi trước. Luật chơi như trên.
+**Dữ kiện.** Thế cờ $p$: X ở ô 3 và 5; O ở ô 2, 7 và 8; các ô 1, 4, 6, 9 trống; đến lượt X đi. Bàn có ba quân O và hai quân X, nên ván này do O đi trước. Luật chơi như trên.
 
-**Đe dọa có sẵn.** X không có nước thắng ngay. O đe dọa đường 7–8–9: nếu ô 9 còn trống ở phiên O, O đánh ô 9 thì thắng.
+**Đe dọa có sẵn.** X không có nước thắng ngay. O đe dọa đường 7–8–9: nếu đến lượt O đi mà ô 9 còn trống, O đánh ô 9 thì thắng.
 
 **Hệ quả của từng nước.**
 
-- X đánh ô 1: X đe dọa đường 1–5–9 ở ô 9, nhưng ô 9 vẫn trống ở phiên O.
-- X đánh ô 4: X đe dọa đường 4–5–6 ở ô 6; ô 9 vẫn trống ở phiên O.
-- X đánh ô 6: X đe dọa đường 3–6–9 và 4–5–6; ô 9 vẫn trống ở phiên O.
+- X đánh ô 1: X đe dọa đường 1–5–9 ở ô 9, nhưng ô 9 vẫn trống khi đến lượt O đi.
+- X đánh ô 4: X đe dọa đường 4–5–6 ở ô 6; ô 9 vẫn trống khi đến lượt O đi.
+- X đánh ô 6: X đe dọa đường 3–6–9 và 4–5–6; ô 9 vẫn trống khi đến lượt O đi.
 - X đánh ô 9: X chặn đường 7–8–9 và đe dọa hai đường 1–5–9 và 3–6–9, ở ô 1 và ô 6. O chỉ chặn được một ô, nên X thắng ở nước sau.
 
 **Diễn giải.** Sau nước 9, X thắng chắc, dù không nước nào kết thúc ván ngay; sau ba nước còn lại, kết quả tùy nước của O.
@@ -115,11 +118,11 @@ Hình trên là thế cờ $p$: các ô đã có quân không mang số, bốn �
 <!-- note-topic-id: lec-01-topic-02 -->
 ### 1.2 Cây trò chơi cần biết cách chơi của đối thủ
 
-Cách làm trực tiếp là liệt kê mọi diễn biến từ $p$. **Cây trò chơi** (game tree) từ một thế cờ là cây có gốc là thế cờ đó, mỗi nút là một thế cờ, mỗi cạnh là một nước hợp lệ của người đến phiên, và mỗi lá là một thế cờ kết thúc ván.
+Cách làm trực tiếp là liệt kê mọi diễn biến từ $p$. **Cây trò chơi** (game tree) từ một thế cờ là cây có gốc là thế cờ đó, mỗi nút là một thế cờ, mỗi cạnh là một nước hợp lệ của người đến lượt đi, và mỗi lá là một thế cờ kết thúc ván.
 
 ![Cây trò chơi hai mức từ p: bốn nước của X, mỗi nước ba nước trả lời của O, kèm xác suất X thắng.](img/lec-01/cay-tro-choi-p.svg)
 
-Hình trên vẽ hai mức đầu của cây từ $p$. Giả sử O chọn đều trên các ô trống, còn X đánh nước thắng ngay mỗi khi có. Sau nước 1, 4 hoặc 6, O đánh ô 9 thì thắng, và X thắng sau hai, một và hai trong ba nước trả lời (sau X 4, O 6, X hết đường thắng). Sau nước 9, mọi nước của O để lại một đường thắng cho X. Xác suất X thắng là $\tfrac23,\tfrac13,\tfrac23,1$.
+Hình trên vẽ hai mức đầu của cây từ $p$. Giả sử O chọn đều trong các ô trống, còn X đánh nước thắng ngay mỗi khi có. Sau nước 1, 4 hoặc 6, O đánh ô 9 thì thắng, và X thắng sau hai, một và hai trong ba nước trả lời (sau X 4, O 6, X hết đường thắng). Sau nước 9, mọi nước của O để lại một đường thắng cho X. Xác suất X thắng là $\tfrac23,\tfrac13,\tfrac23,1$.
 
 Bốn con số xếp nước 9 đứng đầu như Ví dụ 01.1, nhưng cần một giả thiết về cách chơi của O.
 
@@ -190,7 +193,7 @@ Ba ô trong khối tác tử của sơ đồ ở mục 1 (chính sách, giá tr�
 
 - Dãy bốn ô đánh số 1 đến 4; robot bắt đầu ở ô 1; chỉ ô 4 có rác.
 - Hành động $\text{trái}$ và $\text{phải}$ dịch robot một ô, robot đứng yên nếu đi ra ngoài dãy; $\text{hút}$ giữ nguyên vị trí và làm sạch ô đang đứng.
-- Hút ở ô 4 khi còn rác cho phần thưởng $+1$ và kết thúc lượt; mọi bước khác cho $0$; lượt bị cắt sau $L=4$ hành động.
+- Hút ở ô 4 khi còn rác cho phần thưởng $+1$ và kết thúc phiên; mọi bước khác cho $0$; phiên bị cắt sau $L=4$ hành động.
 - Cảm biến chỉ báo $\text{sạch}$ hoặc $\text{bẩn}$ cho ô đang đứng, không báo vị trí.
 - Robot lần lượt chọn $\text{phải}$, $\text{phải}$, $\text{phải}$, $\text{hút}$.
 
@@ -203,13 +206,13 @@ Ba ô trong khối tác tử của sơ đồ ở mục 1 (chính sách, giá tr�
 | $2$ | ô 3 | $\text{sạch}$ | $\text{phải}$ | $0$ |
 | $3$ | ô 4 | $\text{bẩn}$ | $\text{hút}$ | $1$ |
 
-Lượt kết thúc ở $T=4$. Ở ô 1, ô 2 và ô 3 robot nhận cùng quan sát $\text{sạch}$, dù số lần $\text{phải}$ còn cần để tới rác lần lượt là ba, hai và một.
+Phiên kết thúc ở $T=4$. Ở ô 1, ô 2 và ô 3 robot nhận cùng quan sát $\text{sạch}$, dù số lần $\text{phải}$ còn cần để tới rác lần lượt là ba, hai và một.
 :::
 
-Robot chỉ phân biệt được ba vị trí đó qua những gì nó đã làm và đã thấy từ đầu lượt, nên cần tách cấu hình của môi trường khỏi phần tác tử nhìn thấy.
+Robot chỉ phân biệt được ba vị trí đó qua những gì nó đã làm và đã thấy từ đầu phiên, nên cần tách cấu hình của môi trường khỏi phần tác tử nhìn thấy.
 
 ::: definition Định nghĩa 01.3 (Trạng thái, quan sát, lịch sử)
-**Luật của môi trường** (environment dynamics) là quy tắc, có thể ngẫu nhiên, cho biết phần thưởng và cấu hình kế tiếp của môi trường khi biết cấu hình hiện tại và hành động.
+**Luật của môi trường** (environment dynamics), gọi tắt là **động lực**, là quy tắc, có thể ngẫu nhiên, cho biết phần thưởng và cấu hình kế tiếp của môi trường khi biết cấu hình hiện tại và hành động.
 
 **Trạng thái** (state) của môi trường tại bước $t$ là biến ngẫu nhiên $S_t$ nhận giá trị trong một tập hữu hạn $\mathcal S$. Giá trị của $S_t$ mô tả cấu hình của môi trường mà luật của môi trường dùng tới: biết $S_t$ và $A_t$ thì xác định được phân phối của phần thưởng $R_{t+1}$ và trạng thái $S_{t+1}$, không cần phần còn lại của lịch sử.
 
@@ -221,7 +224,7 @@ $$
 H_t=(O_0,A_0,R_1,O_1,\dots,A_{t-1},R_t,O_t),\qquad H_0=(O_0),
 $$
 
-gồm mọi quan sát, hành động và phần thưởng từ đầu lượt tới bước $t$.
+gồm mọi quan sát, hành động và phần thưởng từ đầu phiên tới bước $t$.
 
 **Tập hành động hợp lệ** $\mathcal A(s)$ là tập hữu hạn khác rỗng các hành động được phép ở trạng thái $s$, và $A_t\in\mathcal A(S_t)$. Trong các ví dụ của chương, hoặc $\mathcal A(s)$ không phụ thuộc $s$, hoặc tác tử quan sát đầy đủ, nên tác tử luôn biết tập này.
 :::
@@ -231,14 +234,21 @@ Một thành phần thuộc môi trường khi thỏa cả hai điều sau:
 - **nằm ngoài tác tử:** tác tử không đổi tùy ý được nó;
 - **trả phản hồi theo luật:** từ trạng thái và hành động, luật của môi trường cho phần thưởng và trạng thái kế tiếp.
 
-Trong Tic-tac-toe, khi O chọn nước chỉ theo thế cờ hiện tại, trạng thái là thế cờ khi đến phiên X, tác tử quan sát đầy đủ, và $\mathcal A(p)=\{1,4,6,9\}$ là tập các ô trống. Luật này ngẫu nhiên, vì nước trả lời của O ngẫu nhiên.
+Trong Tic-tac-toe, khi O chọn nước chỉ theo thế cờ hiện tại, trạng thái là thế cờ khi đến lượt X đi, tác tử quan sát đầy đủ, và $\mathcal A(p)=\{1,4,6,9\}$ là tập các ô trống. Luật này ngẫu nhiên, vì nước trả lời của O ngẫu nhiên.
 
-Lượt của robot bị cắt sau $L$ hành động, nên luật của môi trường dùng cả số bước $t$. Trạng thái là bộ ba (vị trí, tình trạng ô 4, $t$) trong $\{1,2,3,4\}\times\{\text{còn rác},\text{hết rác}\}\times\{0,\dots,L\}$, chẳng hạn $S_0=(1,\text{còn rác},0)$; biết $t$ thì biết số hành động còn lại $L-t$. Quan sát $O_t=\text{bẩn}$ khi và chỉ khi robot ở ô 4 và ô 4 còn rác. Luật này tất định và robot chỉ quan sát một phần, trái với Tic-tac-toe ở cả hai điểm, mà môi trường vẫn thỏa hai điều trên.
+Phiên của robot bị cắt sau $L$ hành động, nên luật của môi trường dùng cả số bước $t$. Trạng thái là bộ ba (vị trí, tình trạng ô 4, $t$) trong $\{1,2,3,4\}\times\{\text{còn rác},\text{hết rác}\}\times\{0,\dots,L\}$, chẳng hạn $S_0=(1,\text{còn rác},0)$; biết $t$ thì biết số hành động còn lại $L-t$. Quan sát $O_t=\text{bẩn}$ khi và chỉ khi robot ở ô 4 và ô 4 còn rác. Luật này tất định và robot chỉ quan sát một phần, trái với Tic-tac-toe ở cả hai điểm, mà môi trường vẫn thỏa hai điều trên.
+
+Luật là tất định khi $(S_{t+1},R_{t+1})$ là một hàm của $(S_t,A_t)$, và ngẫu nhiên khi $(S_t,A_t)$ chỉ xác định phân phối của cặp đó. Bảng sau ghép tính chất này với mức quan sát.
+
+| | Luật tất định | Luật ngẫu nhiên |
+|---|---|---|
+| **Quan sát đầy đủ** | robot thấy vị trí, tình trạng ô 4 và số bước $t$ | Tic-tac-toe khi O chọn đều |
+| **Quan sát một phần** | robot chỉ thấy ô đang đứng | robot chỉ thấy ô đang đứng, và bánh xe đôi khi trượt |
 
 Cuốn sổ trong đó X ghi xác suất thắng ước lượng cho từng thế cờ không thuộc môi trường: X tự viết và tự sửa nó, nên nó không nằm ngoài tác tử.
 
 ::: example Ví dụ 01.3 (Dãy tương tác của ván X 4, O 1, X 6)
-**Dữ kiện.** Thế cờ $p$: X ở ô 3, 5; O ở ô 2, 7, 8; đến phiên X. Phần thưởng của X là $1$ ở chuyển X thắng và $0$ ở mọi chuyển khác. X đánh ô 4; O trả lời ô 1, cho thế cờ $q$ (X ở ô 3, 4, 5; O ở ô 1, 2, 7, 8; trống ô 6, 9); X đánh ô 6 và thắng bằng hàng 4–5–6.
+**Dữ kiện.** Thế cờ $p$: X ở ô 3, 5; O ở ô 2, 7, 8; đến lượt X đi. Phần thưởng của X là $1$ ở bước X thắng và $0$ ở mọi bước khác. X đánh ô 4; O trả lời ô 1, cho thế cờ $q$ (X ở ô 3, 4, 5; O ở ô 1, 2, 7, 8; trống ô 6, 9); X đánh ô 6 và thắng bằng hàng 4–5–6.
 
 **Ghi từng bước.**
 
@@ -247,7 +257,7 @@ Cuốn sổ trong đó X ghi xác suất thắng ước lượng cho từng th�
 | $0$ | $p$ | $4$ | O đánh ô 1, ván chưa kết thúc, $O_1=q$ | $0$ |
 | $1$ | $q$ | $6$ | X có hàng 4–5–6, ván kết thúc | $1$ |
 
-Lượt kết thúc ở $T=2$, và dãy tương tác là $O_0=p$, $A_0=4$, $R_1=0$, $O_1=q$, $A_1=6$, $R_2=1$. Lịch sử sau bước đầu là $H_1=(p,4,0,q)$.
+Ván kết thúc ở $T=2$, và dãy tương tác là $O_0=p$, $A_0=4$, $R_1=0$, $O_1=q$, $A_1=6$, $R_2=1$. Lịch sử sau bước đầu là $H_1=(p,4,0,q)$.
 
 **Diễn giải.** Nước O đánh ô 1 không có chỉ số riêng: nó nằm bên trong phản hồi của môi trường, giữa bước $0$ và bước $1$.
 :::
@@ -275,7 +285,7 @@ Trạng thái là bộ ba (vị trí, tình trạng ô 4, $t$). Quan sát chỉ 
 ::: solution
 **Câu (a).** $S_0=(3,\text{còn rác},0)$, $O_0=\text{sạch}$ vì ô 3 sạch, và tập hành động hợp lệ là $\{\text{trái},\text{phải},\text{hút}\}$.
 
-**Câu (b).** Sang phải từ ô 3 đưa robot tới ô 4, chưa hút nên $R_1=0$ và lượt chưa kết thúc. Do đó $S_1=(4,\text{còn rác},1)$, $O_1=\text{bẩn}$, và $H_1=(\text{sạch},\text{phải},0,\text{bẩn})$.
+**Câu (b).** Sang phải từ ô 3 đưa robot tới ô 4, chưa hút nên $R_1=0$ và phiên chưa kết thúc. Do đó $S_1=(4,\text{còn rác},1)$, $O_1=\text{bẩn}$, và $H_1=(\text{sạch},\text{phải},0,\text{bẩn})$.
 
 **Câu (c).** Ở bước $0$, quan sát $\text{sạch}$ xuất hiện khi robot đứng ở ô 1, 2 hoặc 3 lúc ô 4 còn rác: các trạng thái $(1,\text{còn rác},0)$, $(2,\text{còn rác},0)$, $(3,\text{còn rác},0)$, cần lần lượt ba, hai và một lần $\text{phải}$. Vì $H_0=(\text{sạch})$, robot không biết mình cần bao nhiêu lần $\text{phải}$.
 :::
@@ -312,7 +322,7 @@ Phần thưởng là phản hồi đánh giá (evaluative feedback), phụ thu�
 Trên các ván từ thế cờ $p$, Học tăng cường khác hai dạng học còn lại ở bốn điểm:
 
 - **Chỉ có phần thưởng**, không có nhãn.
-- **Phản hồi bị trễ** (delayed reward). Trong ván X 4, O 1, X 6, phần thưởng $1$ đến ở chuyển thứ hai.
+- **Phản hồi bị trễ** (delayed reward). Trong ván X 4, O 1, X 6, phần thưởng $1$ đến ở bước thứ hai.
 - **Dữ liệu không độc lập, thứ tự có vai trò.** X đánh ô 4 ở $p$ thì $O_1$ chắc chắn có quân X ở ô 4; dãy đảo thứ tự $(q,6)$, $(p,4)$ không thể xảy ra.
 - **Hành động quyết định dữ liệu về sau.** X luôn đánh ô 1 ở $p$ thì không bao giờ thấy $q$.
 
@@ -353,7 +363,7 @@ Dữ liệu có sẵn trước hay do người học sinh ra? Tín hiệu có ch
 3. Một bảng ghi nước của kiện tướng ở mỗi thế cờ, kèm kết quả ván kiện tướng đã chơi, là nhãn hay phần thưởng đối với X? Vì sao?
 
 ::: solution Lời giải câu hỏi tự kiểm tra
-1. Của môi trường, vì X không chọn nước của O. Nếu O thắng ngay sau $A_t$, kết quả được ghi bằng phần thưởng $R_{t+1}$ của chuyển đó cùng việc lượt kết thúc.
+1. Của môi trường, vì X không chọn nước của O. Nếu O thắng ngay sau $A_t$, kết quả được ghi bằng phần thưởng $R_{t+1}$ của bước $t$ cùng việc ván kết thúc.
 2. Môi trường. Chương trình của robot không đổi tùy ý được điều cảm biến báo, nên cảm biến trái điều "chỉ gồm phần điều khiển được" của tác tử; cái tác tử nhận là quan sát $O_t$ do cảm biến tạo ra.
 3. Nhãn. Nước trong bảng là nước của kiện tướng, không phải nước X đã chọn; kết quả ván đánh giá cách chơi của kiện tướng, không đánh giá hành động của X.
 :::
@@ -367,31 +377,35 @@ Nước 4 của ván thắng nhận phần thưởng $0$: phần thưởng một
 <!-- note-topic-id: lec-01-topic-06 -->
 ### 3.1 Phần thưởng
 
-Sau mỗi nước của X và nước trả lời của O, môi trường chấm chuyển vừa xảy ra bằng một số. Trong chương, X nhận $1$ khi thắng, $0$ khi hòa, $0$ khi thua ở chuyển cuối, viết gọn là mã hóa $(1,0,0)$, và mọi chuyển khác nhận $0$.
+Sau mỗi nước của X và nước trả lời của O, môi trường chấm bước vừa xảy ra bằng một số. Trong chương, X nhận $1$ khi thắng, $0$ khi hòa, $0$ khi thua ở bước cuối, viết gọn là mã hóa $(1,0,0)$, và mọi bước khác nhận $0$.
 
 ![Hai ván từ p: ván thắng X 4, O 1, X 6 với R 1 bằng 0, R 2 bằng 1; ván thua X 1, O 9 với R 1 bằng 0.](img/lec-01/delayed-reward.svg)
 
-Mỗi mũi tên của hình là một chuyển. Ở ván thắng, chỉ chuyển cuối có phần thưởng khác $0$, dù nước 4 đã mở hàng 4–5–6; ở ván thua, chuyển duy nhất có phần thưởng $0$.
+Mỗi mũi tên của hình là một bước. Ở ván thắng, chỉ bước cuối có phần thưởng khác $0$, dù nước 4 đã mở hàng 4–5–6; ở ván thua, bước duy nhất có phần thưởng $0$.
 
-::: definition Định nghĩa 01.7 (Phần thưởng, lượt, thời điểm kết thúc)
-**Phần thưởng** $R_{t+1}\in\mathbb R$ là số thực môi trường trả sau hành động $A_t$; nó đánh giá chuyển (transition) từ bước $t$ sang bước $t+1$. Phần thưởng bị chặn: $\lvert R_{t+1}\rvert\le R_{\max}$ với một hằng số $R_{\max}$.
+::: definition Định nghĩa 01.7 (Phần thưởng, phiên, thời điểm kết thúc)
+**Phần thưởng** $R_{t+1}\in\mathbb R$ là số thực môi trường trả sau hành động $A_t$; nó đánh giá bước $t$, tức lần chuyển (transition) từ bước $t$ sang bước $t+1$. Phần thưởng bị chặn: $\lvert R_{t+1}\rvert\le R_{\max}$ với một hằng số $R_{\max}$.
 
-**Lượt** (episode) là một dãy tương tác từ bước $0$ tới một bước kết thúc. Lượt kết thúc khi xảy ra một sự kiện kết thúc do luật của môi trường quy định, như ván cờ có kết quả hay robot hút được rác, hoặc khi đã thực hiện $L$ hành động, gọi là cắt lượt (truncation).
+**Phiên** (episode) là một dãy tương tác từ bước $0$ tới một bước kết thúc. Phiên kết thúc khi xảy ra một sự kiện kết thúc do luật của môi trường quy định, như ván cờ có kết quả hay robot hút được rác, hoặc khi đã thực hiện $L$ hành động, gọi là cắt phiên (truncation). Trong Tic-tac-toe, một ván là một phiên.
 
-**Thời điểm kết thúc** (terminal time) $T$ là số hành động đã thực hiện khi lượt dừng. $T$ là biến ngẫu nhiên nhận giá trị nguyên dương với $T\le L$; sau bước $T$ không còn hành động hay phần thưởng nào. Khi lượt dừng do sự kiện kết thúc, $S_T$ gọi là trạng thái kết thúc (terminal state).
+**Thời điểm kết thúc** (terminal time) $T$ là số hành động đã thực hiện khi phiên dừng. $T$ là biến ngẫu nhiên nhận giá trị nguyên dương với $T\le L$; sau bước $T$ không còn hành động hay phần thưởng nào. Khi phiên dừng do sự kiện kết thúc, $S_T$ gọi là trạng thái kết thúc (terminal state).
 :::
 
 Định nghĩa đòi ở phần thưởng ba điều:
 
 - **một số thực;**
-- **mỗi chuyển một số:** $R_{t+1}$ gắn với đúng một chuyển, từ bước $t$ sang bước $t+1$;
+- **mỗi bước một số:** $R_{t+1}$ gắn với đúng một bước, lần chuyển từ bước $t$ sang bước $t+1$;
 - **do bài toán quy định:** luật của môi trường tính nó, tác tử không đổi được.
 
 Ván X 4, O 1, X 6 cho $(R_1,R_2)=(0,1)$ và $T=2$; ván X 1, O 9 cho $R_1=0$ và $T=1$. Robot dọn dãy bốn ô có thể nhận $-0{,}1$ cho mỗi lần di chuyển và $+1$ khi hút được rác; cách đặt có phần thưởng âm này vẫn thỏa Định nghĩa 01.7.
 
-Câu "nước đúng là ô 9" không phải một số, nên không phải phần thưởng. Điểm tổng kết của cả ván, ghi một lần mà không gắn với chuyển nào, vi phạm điều "mỗi chuyển một số"; muốn dùng nó, ta phải gán nó vào một chuyển, như mã hóa $(1,0,0)$ gán kết quả vào chuyển cuối.
+Tác tử không đổi được phần thưởng, nhưng người đặt bài toán có thể đổi cách tính nó. Để tác tử học nhanh hơn, người đặt bài toán có thể thưởng thêm cho những bước tiến gần đích, và việc thêm phần thưởng như vậy được gọi là định hình phần thưởng (reward shaping). Với cách đặt của robot ở trên, thưởng thêm $+0{,}1$ mỗi lần robot sang phải về phía rác làm mỗi bước tiến về ô 4 nhận $-0{,}1+0{,}1=0$ thay vì $-0{,}1$. Khoản thưởng thêm cũng có thể khiến hành vi tốt nhất thay đổi, nên phải được chọn cẩn thận (Sutton và Barto 2018, §17.4).
 
-Như Định nghĩa 01.5, phần thưởng đánh giá chuyển vừa xảy ra, không chỉ ra hành động nào tốt hơn. Trong Tic-tac-toe, mọi chuyển trước chuyển cuối có phần thưởng $0$: hậu quả của một nước chỉ hiện ra muộn, nên ta nói phần thưởng bị trễ.
+Câu "nước đúng là ô 9" không phải một số, nên không phải phần thưởng. Điểm tổng kết của cả ván, ghi một lần mà không gắn với bước nào, vi phạm điều "mỗi bước một số"; muốn dùng nó, ta phải gán nó vào một bước, như mã hóa $(1,0,0)$ gán kết quả vào bước cuối.
+
+Như Định nghĩa 01.5, phần thưởng đánh giá bước vừa xảy ra, không chỉ ra hành động nào tốt hơn. Trong Tic-tac-toe, mọi bước trước bước cuối có phần thưởng $0$: hậu quả của một nước chỉ hiện ra muộn, nên ta nói phần thưởng bị trễ.
+
+Lần ngược từ phần thưởng cuối ván về các nước trước nó, như nước 4 của ván thắng X 4, O 1, X 6, để biết nước nào góp phần là bài toán gán công (credit assignment).
 
 Trong DQN, hệ thống học chơi trò chơi Atari, phần thưởng là thay đổi điểm số giữa hai bước.
 
@@ -412,7 +426,7 @@ Cộng các phần thưởng về sau thì phân biệt được nước 1 với
 :::
 
 ::: definition Định nghĩa 01.8 (Lợi tức)
-Với một lượt kết thúc tại $T$, lợi tức (return) từ bước $t$, với $t=0,1,\dots,T$, là tổng các phần thưởng đến sau bước $t$:
+Với một phiên kết thúc tại $T$, lợi tức (return) từ bước $t$, với $t=0,1,\dots,T$, là tổng các phần thưởng đến sau bước $t$:
 
 $$
 G_t=\sum_{k=t+1}^{T}R_k=R_{t+1}+R_{t+2}+\dots+R_T .\tag{3.1}
@@ -423,15 +437,15 @@ Tại $t=T$, tổng không có số hạng nào, nên $G_T=0$.
 
 Lợi tức được xác định bởi hai điều:
 
-- **gồm mọi phần thưởng sau bước $t$**, tới hết lượt, mỗi phần thưởng trọng số $1$;
-- **tính trên một lượt cụ thể:** mỗi lượt cho một dãy $G_0,\dots,G_T$.
+- **gồm mọi phần thưởng sau bước $t$**, tới hết phiên, mỗi phần thưởng trọng số $1$;
+- **tính trên một phiên cụ thể:** mỗi phiên cho một dãy $G_0,\dots,G_T$.
 
-Ở ván thắng của Ví dụ 01.4, $G_0=G_1=1$ và $G_2=0$; ở ván thua, $G_0=G_1=0$. Phần thưởng $R_{t+1}$ đứng riêng không phải lợi tức khi lượt còn chuyển sau bước $t+1$: ở ván thắng, $R_1=0$ còn $G_0=1$. Tổng $R_1+\dots+R_t$ cũng không phải lợi tức: nó đo các phần thưởng trước bước $t$, không đo hậu quả của $A_t$.
+Ở ván thắng của Ví dụ 01.4, $G_0=G_1=1$ và $G_2=0$; ở ván thua, $G_0=G_1=0$. Phần thưởng $R_{t+1}$ đứng riêng không phải lợi tức khi phiên chưa kết thúc ở bước $t+1$: ở ván thắng, $R_1=0$ còn $G_0=1$. Tổng $R_1+\dots+R_t$ cũng không phải lợi tức: nó đo các phần thưởng trước bước $t$, không đo hậu quả của $A_t$.
 
-Trong Ví dụ 01.4, mỗi tổng bằng phần thưởng kế tiếp cộng tổng ở bước sau: ở ván thắng, $1=0+1$ và $1=1+0$. Hệ thức này đúng cho mọi lượt hữu hạn.
+Trong Ví dụ 01.4, mỗi tổng bằng phần thưởng kế tiếp cộng tổng ở bước sau: ở ván thắng, $1=0+1$ và $1=1+0$. Hệ thức này đúng cho mọi phiên hữu hạn.
 
 ::: proposition Mệnh đề 01.9 (Hệ thức truy hồi của lợi tức)
-**Giả thiết.** Một lượt kết thúc tại $T$ hữu hạn, với các phần thưởng $R_1,\dots,R_T$ và lợi tức $G_t$ cho bởi (3.1).
+**Giả thiết.** Một phiên kết thúc tại $T$ hữu hạn, với các phần thưởng $R_1,\dots,R_T$ và lợi tức $G_t$ cho bởi (3.1).
 
 **Kết luận.** Với mọi $t=0,1,\dots,T-1$,
 
@@ -439,7 +453,7 @@ $$
 G_t=R_{t+1}+G_{t+1},\qquad G_T=0 .\tag{3.2}
 $$
 
-Hệ thức đúng trên từng lượt cụ thể, với mọi giá trị của phần thưởng, mọi cách chọn hành động và mọi luật của môi trường.
+Hệ thức đúng trên từng phiên cụ thể, với mọi giá trị của phần thưởng, mọi cách chọn hành động và mọi luật của môi trường.
 :::
 
 ::: proof Chứng minh Mệnh đề 01.9
@@ -456,10 +470,10 @@ $$
 Khi $t=T-1$, tổng ở dòng thứ hai là tổng rỗng, bằng $0=G_T$, nên đẳng thức vẫn đúng. $\square$
 :::
 
-Hệ thức (3.2) tính mọi $G_t$ của một lượt đã ghi bằng cách đi ngược từ $G_T=0$. Trong ví dụ sau, phần thưởng khác $0$ ở nhiều bước.
+Hệ thức (3.2) tính mọi $G_t$ của một phiên đã ghi bằng cách đi ngược từ $G_T=0$. Trong ví dụ sau, phần thưởng khác $0$ ở nhiều bước.
 
 ::: example Ví dụ 01.5 (Tính lợi tức ngược khi di chuyển có chi phí)
-**Dữ kiện.** Robot dọn dãy bốn ô bắt đầu ở ô 1, chỉ ô 4 có rác, lượt bị cắt sau $L=4$ hành động. Với chi phí di chuyển $c=0{,}1$, phần thưởng là $-c$ cho mỗi lần $\text{trái}$ hoặc $\text{phải}$, $0$ cho lần hút ở ô sạch, $+1$ cho lần hút rác ở ô 4; hút được rác thì lượt kết thúc. Robot chọn $\text{phải},\text{phải},\text{phải},\text{hút}$.
+**Dữ kiện.** Robot dọn dãy bốn ô bắt đầu ở ô 1, chỉ ô 4 có rác, phiên bị cắt sau $L=4$ hành động. Với chi phí di chuyển $c=0{,}1$, phần thưởng là $-c$ cho mỗi lần $\text{trái}$ hoặc $\text{phải}$, $0$ cho lần hút ở ô sạch, $+1$ cho lần hút rác ở ô 4; hút được rác thì phiên kết thúc. Robot chọn $\text{phải},\text{phải},\text{phải},\text{hút}$.
 
 **Dãy phần thưởng.** Ba lần di chuyển rồi một lần hút được rác, nên $T=4$ và $(R_1,R_2,R_3,R_4)=(-0{,}1;\,-0{,}1;\,-0{,}1;\,1)$.
 
@@ -478,10 +492,12 @@ Hệ thức (3.2) tính mọi $G_t$ của một lượt đã ghi bằng cách đ
 **Kiểm tra lại.** Cộng trực tiếp theo (3.1): $G_0=3\cdot(-0{,}1)+1=0{,}7$.
 :::
 
-Ví dụ 01.5 có phần thưởng khác $0$ ở cả bốn bước, Ví dụ 01.4 chỉ ở bước cuối, và (3.1) tính cả hai như nhau. Vì $\lvert R_{t+1}\rvert\le R_{\max}$ và lượt có nhiều nhất $L$ chuyển, mọi lợi tức thỏa $\lvert G_t\rvert\le LR_{\max}$; với robot, $\lvert G_0\rvert\le4\cdot1=4$, và $G_0=0{,}7$ nằm trong cận đó. Cùng nước 4 ở $p$, ván có thể cho $G_0=1$ hoặc $G_0=0$, vì nước của O ngẫu nhiên. Trong TD-Gammon, lợi tức từ đầu ván bằng $1$ ở ván thắng và $0$ ở ván còn lại.
+Ví dụ 01.5 có phần thưởng khác $0$ ở cả bốn bước, Ví dụ 01.4 chỉ ở bước cuối, và (3.1) tính cả hai như nhau. Vì $\lvert R_{t+1}\rvert\le R_{\max}$ và phiên có nhiều nhất $L$ bước, mọi lợi tức thỏa $\lvert G_t\rvert\le LR_{\max}$; với robot, $\lvert G_0\rvert\le4\cdot1=4$, và $G_0=0{,}7$ nằm trong cận đó. Cùng nước 4 ở $p$, ván có thể cho $G_0=1$ hoặc $G_0=0$, vì nước của O ngẫu nhiên. Trong TD-Gammon, lợi tức từ đầu ván bằng $1$ ở ván thắng và $0$ ở ván còn lại.
+
+Cận trên cần $L$ hữu hạn. Nếu robot dọn dãy bốn ô có chi phí $c=0{,}1$ không bị cắt phiên và ở ô 1 luôn chọn $\text{trái}$, robot đứng yên ở mép trái, phiên không kết thúc, và tổng $n$ phần thưởng đầu bằng $-0{,}1\,n$, giảm không chặn khi $n$ tăng.
 
 ::: exercise Bài tập 01.3 (Lợi tức trên dãy bốn ô có ghế)
-Robot dọn dãy bốn ô bắt đầu ở ô 1, chỉ ô 4 có rác. Cách đặt phần thưởng có thêm $-1$ cho bước robot va vào một chiếc ghế; va ghế không cản robot sang ô kế tiếp. Trong một lượt, robot nhận dãy phần thưởng $(R_1,R_2,R_3,R_4)=(0,-1,0,1)$ và lượt kết thúc ở $T=4$.
+Robot dọn dãy bốn ô bắt đầu ở ô 1, chỉ ô 4 có rác. Cách đặt phần thưởng có thêm $-1$ cho bước robot va vào một chiếc ghế; va ghế không cản robot sang ô kế tiếp. Trong một phiên, robot nhận dãy phần thưởng $(R_1,R_2,R_3,R_4)=(0,-1,0,1)$ và phiên kết thúc ở $T=4$.
 
 - (a) Tính $G_4,G_3,G_2,G_1,G_0$ theo chiều ngược bằng (3.2), rồi kiểm tra $G_0$ bằng (3.1).
 - (b) Trong các bước $t=0,1,2,3$, bước nào có lợi tức nhỏ hơn phần thưởng cuối $R_4$, và vì sao.
@@ -498,7 +514,7 @@ $G_t$ cộng các phần thưởng có chỉ số từ $t+1$ đến $T$; $G_T=0$
 :::
 
 ::: exercise Bài tập 01.4 (Lợi tức tích lũy)
-Một lượt kết thúc tại $T$ hữu hạn với các phần thưởng $R_1,\dots,R_T$; lợi tức $G_t$ cho bởi (3.1).
+Một phiên kết thúc tại $T$ hữu hạn với các phần thưởng $R_1,\dots,R_T$; lợi tức $G_t$ cho bởi (3.1).
 
 Chứng minh $G_0=\sum_{k=1}^{t}R_k+G_t$ với mọi $t=0,1,\dots,T$, trong đó tổng rỗng bằng $0$.
 :::
@@ -527,20 +543,20 @@ $$
 Các định nghĩa từ đầu chương ghép lại thành một phát biểu đầy đủ của bài toán chọn nước.
 
 ::: definition Định nghĩa 01.10 (Bài toán Tic-tac-toe)
-**Tác tử** là người chơi X. **Môi trường** gồm bàn cờ, luật chơi và người chơi O. Thế cờ ngay sau nước của X, đến phiên O, gọi là **thế cờ sau nước đi** (afterstate), ký hiệu $\tilde s$. Người chơi O chọn nước theo một quy tắc ngẫu nhiên cố định $\sigma(\cdot\mid\tilde s)$, một phân phối trên các ô trống của $\tilde s$; trong các ví dụ của chương, $\sigma$ chọn đều trên các ô trống.
+**Tác tử** là người chơi X. **Môi trường** gồm bàn cờ, luật chơi và người chơi O. Thế cờ ngay sau nước của X, đến lượt O đi, gọi là **thế cờ sau nước đi** (afterstate), ký hiệu $\tilde s$. Người chơi O chọn nước theo một quy tắc ngẫu nhiên cố định $\sigma(\cdot\mid\tilde s)$, một phân phối trên các ô trống của $\tilde s$; trong các ví dụ của chương, $\sigma$ chọn đều trong các ô trống.
 
-**Bước** $t=0,1,2,\dots$ đếm số nước X đã đi từ đầu lượt. Nước của O nằm giữa bước $t$ và bước $t+1$.
+**Bước** $t=0,1,2,\dots$ đếm số nước X đã đi từ đầu ván. Nước của O nằm giữa bước $t$ và bước $t+1$.
 
-**Trạng thái** $S_t$ là thế cờ khi đến phiên X, hoặc thế cờ kết thúc ván (X thắng, O thắng, hòa), một phần tử của $\{\mathrm X,\mathrm O,\text{trống}\}^9$. Các thế cờ kết thúc là trạng thái kết thúc (Định nghĩa 01.7). Tác tử quan sát đầy đủ: $O_t=S_t$.
+**Trạng thái** $S_t$ là thế cờ khi đến lượt X đi, hoặc thế cờ kết thúc ván (X thắng, O thắng, hòa), một phần tử của $\{\mathrm X,\mathrm O,\text{trống}\}^9$. Các thế cờ kết thúc là trạng thái kết thúc (Định nghĩa 01.7). Tác tử quan sát đầy đủ: $O_t=S_t$.
 
 **Hành động.** $\mathcal A(s)$, với $s$ chưa kết thúc, là tập các ô trống của $s$, và $A_t\in\mathcal A(S_t)$.
 
 **Luật một bước.** Từ $S_t$ và $A_t$:
 
 1. đặt quân X vào ô $A_t$;
-2. nếu X có ba quân thẳng hàng: $R_{t+1}=1$ và lượt kết thúc;
-3. nếu không và bàn đầy: $R_{t+1}=0$ và lượt kết thúc với kết quả hòa;
-4. nếu không, O chọn một ô trống của thế cờ sau nước đi theo $\sigma$; nếu O có ba quân thẳng hàng hoặc bàn đầy: $R_{t+1}=0$ và lượt kết thúc; còn lại: $R_{t+1}=0$ và $S_{t+1}$ là thế cờ mới, đến phiên X.
+2. nếu X có ba quân thẳng hàng: $R_{t+1}=1$ và ván kết thúc;
+3. nếu không và bàn đầy: $R_{t+1}=0$ và ván kết thúc với kết quả hòa;
+4. nếu không, O chọn một ô trống của thế cờ sau nước đi theo $\sigma$; nếu O có ba quân thẳng hàng hoặc bàn đầy: $R_{t+1}=0$ và ván kết thúc; còn lại: $R_{t+1}=0$ và $S_{t+1}$ là thế cờ mới, đến lượt X đi.
 
 X đi nhiều nhất $5$ nước trong một ván, nên $L=5$.
 :::
@@ -554,9 +570,9 @@ X đi nhiều nhất $5$ nước trong một ván, nên $L=5$.
 3. Trên ván thắng X 4, O 1, X 6, đại lượng $R_1+R_2$ tính ở bước $t=2$ có phải lợi tức $G_2$ không? Nêu thuộc tính quyết định.
 
 ::: solution Lời giải câu hỏi tự kiểm tra
-1. Có: đó là một số thực, gắn với đúng một chuyển, do bài toán quy định. Nó có dẫn X tới mục tiêu thắng ván hay không là một câu hỏi khác.
+1. Có: đó là một số thực, gắn với đúng một bước, do bài toán quy định. Nó có dẫn X tới mục tiêu thắng ván hay không là một câu hỏi khác.
 2. Theo (3.2) từ $G_4=0$: $G_3=1$, $G_2=-0{,}2+1=0{,}8$, $G_1=0{,}6$, $G_0=-0{,}2+0{,}6=0{,}4$; cộng trực tiếp cũng cho $G_0=3\cdot(-0{,}2)+1=0{,}4$. Tổng quát $G_0=1-3c$, nên $G_0=0$ khi $c=\tfrac13$.
-3. Không. $R_1+R_2=1$ là tổng các phần thưởng trước bước $2$, trái điều "gồm mọi phần thưởng sau bước $t$"; lợi tức đúng là $G_2=0$, vì lượt đã kết thúc ở $T=2$.
+3. Không. $R_1+R_2=1$ là tổng các phần thưởng trước bước $2$, trái điều "gồm mọi phần thưởng sau bước $t$"; lợi tức đúng là $G_2=0$, vì ván đã kết thúc ở $T=2$.
 :::
 
 Lợi tức là con số của một ván cụ thể, còn X phải chọn nước trước khi ván diễn ra và trước khi biết O trả lời ra sao.
@@ -575,10 +591,10 @@ Lợi tức là con số của một ván cụ thể, còn X phải chọn nư�
 Ở $q$, ô 6 hoàn thành hàng 4–5–6, còn ô 9 chặn đường 7–8–9 của O nhưng không thắng ngay. Một cách chơi của X phải cho biết X đánh ô nào ở $q$ và ở mọi thế cờ khác X có thể gặp: nhận thế cờ, trả về một nước, có thể kèm một lần tung đồng xu.
 
 ::: example Ví dụ 01.6 (Ba quy tắc chọn nước ở $q$)
-**Dữ kiện.** Thế cờ $q$: X ở ô 3, 4, 5; O ở ô 1, 2, 7, 8; các ô 6, 9 trống; đến phiên X. Ba quy tắc chọn nước, xác định ở mọi thế cờ đến phiên X:
+**Dữ kiện.** Thế cờ $q$: X ở ô 3, 4, 5; O ở ô 1, 2, 7, 8; các ô 6, 9 trống; đến lượt X đi. Ba quy tắc chọn nước, xác định ở mọi thế cờ đến lượt X đi:
 
-- $\pi_u$: chọn đều trên các ô trống;
-- $\pi_w$: nếu có nước làm X thắng ngay thì chọn đều giữa các nước như vậy; nếu không có thì chọn đều trên các ô trống;
+- $\pi_u$: chọn đều trong các ô trống;
+- $\pi_w$: nếu có nước làm X thắng ngay thì chọn đều giữa các nước như vậy; nếu không có thì chọn đều trong các ô trống;
 - $\pi_d$: nếu có nước làm X thắng ngay thì đánh nước đó; nếu không, mà O có một ô để thắng ở nước sau, thì đánh ô đó để chặn; nếu không nữa thì đánh ô trống số nhỏ nhất; khi nhiều ô cùng thỏa một quy tắc, chọn ô số nhỏ nhất.
 
 **Ở $q$.** Ô 6 là nước thắng duy nhất. Quy tắc $\pi_u$ chọn ô 6 và ô 9, mỗi ô với xác suất $\tfrac12$; $\pi_w$ và $\pi_d$ chọn ô 6 với xác suất $1$.
@@ -636,7 +652,7 @@ Dạng ngẫu nhiên cần có vì hai lý do.
 
 Trong Tic-tac-toe, ngẫu nhiên hóa không làm X chơi tốt hơn: với $\sigma$ cố định, cũng như khi O là đối thủ xấu nhất, luôn có một chính sách tất định tốt nhất. Chính sách đó không phải $\pi_d$. Ở oẳn tù tì thì khác, vì hai bên ra nước cùng lúc. Với thắng $+1$, hòa $0$, thua $-1$, đối thủ biết trước một chính sách tất định thì ra nước khắc chế, và X nhận $-1$; chọn đều búa, kéo, bao cho kỳ vọng $\tfrac13(1+0-1)=0$ với mọi nước của đối thủ.
 
-Chính sách cùng luật của môi trường xác định xác suất của mọi diễn biến trong lượt. Trong AlphaGo, mạng chính sách trả về một phân phối xác suất trên các nước hợp lệ của một thế cờ vây, tức một chính sách ngẫu nhiên (Silver và cộng sự 2016).
+Chính sách cùng luật của môi trường xác định xác suất của mọi diễn biến trong phiên. Trong AlphaGo, mạng chính sách trả về một phân phối xác suất trên các nước hợp lệ của một thế cờ vây, tức một chính sách ngẫu nhiên (Silver và cộng sự 2016).
 
 ::: exercise Bài tập 01.5 (Chính sách tất định và ngẫu nhiên ở $q$)
 Thế cờ $q$ như Ví dụ 01.6, với $\mathcal A(q)=\{6,9\}$. Ba bảng sau gán xác suất cho hai nước ở $q$:
@@ -675,7 +691,7 @@ Cây trên có hai nhánh, mỗi nhánh một diễn biến trọn vẹn: từ $
 
 **Liệt kê diễn biến.**
 
-- X đánh ô 6: X thắng bằng hàng 4–5–6, $R_{t+1}=1$, lượt kết thúc, lợi tức $G_t=1$.
+- X đánh ô 6: X thắng bằng hàng 4–5–6, $R_{t+1}=1$, ván kết thúc, lợi tức $G_t=1$.
 - X đánh ô 9: O đánh ô trống cuối là ô 6, bàn đầy và không ai có ba quân thẳng hàng, nên hòa, $G_t=0$.
 
 **Kỳ vọng của lợi tức.**
@@ -706,14 +722,14 @@ Theo Định nghĩa 01.3, khi đã biết $S_t$, phân phối của diễn biế
 Định nghĩa đòi ở hàm giá trị hai điều:
 
 - **gắn với một chính sách:** chỉ số $\pi$ cố định cách chọn hành động về sau;
-- **đo lợi tức, không đo phần thưởng một bước:** kỳ vọng lấy trên tổng mọi phần thưởng tới hết lượt.
+- **đo lợi tức, không đo phần thưởng một bước:** kỳ vọng lấy trên tổng mọi phần thưởng tới hết phiên.
 
-Trên lượt hữu hạn, $v_\pi(s)$ tính được bằng cách liệt kê: với mỗi diễn biến từ $s$ tới cuối lượt, nhân xác suất của diễn biến với lợi tức của nó, rồi cộng lại; vì $\lvert G_t\rvert\le LR_{\max}$, kỳ vọng luôn tồn tại.
+Trên phiên hữu hạn, $v_\pi(s)$ tính được bằng cách liệt kê: với mỗi diễn biến từ $s$ tới cuối phiên, nhân xác suất của diễn biến với lợi tức của nó, rồi cộng lại; vì $\lvert G_t\rvert\le LR_{\max}$, kỳ vọng luôn tồn tại. Khi X theo $\pi$ chơi nhiều ván độc lập từ $s$, trung bình lợi tức của các ván gần $v_\pi(s)$.
 
 ::: example Ví dụ 01.8 (Giá trị của robot khi di chuyển có chi phí)
-**Dữ kiện.** Robot dọn dãy bốn ô như Ví dụ 01.5: chi phí $c=0{,}1$ mỗi lần di chuyển, $+1$ khi hút được rác ở ô 4, lượt bị cắt sau $L=4$ hành động. Chính sách $\pi_r$: thấy $\text{sạch}$ thì $\text{phải}$, thấy $\text{bẩn}$ thì $\text{hút}$. Trạng thái đầu là $(k,\text{còn rác},0)$, $k=1,2,3,4$.
+**Dữ kiện.** Robot dọn dãy bốn ô như Ví dụ 01.5: chi phí $c=0{,}1$ mỗi lần di chuyển, $+1$ khi hút được rác ở ô 4, phiên bị cắt sau $L=4$ hành động. Chính sách $\pi_r$: thấy $\text{sạch}$ thì $\text{phải}$, thấy $\text{bẩn}$ thì $\text{hút}$. Trạng thái đầu là $(k,\text{còn rác},0)$, $k=1,2,3,4$.
 
-**Diễn biến.** Từ ô $k$, robot sang phải $4-k$ lần rồi hút, tổng $5-k\le4$ hành động, nên lượt kết thúc trước khi bị cắt.
+**Diễn biến.** Từ ô $k$, robot sang phải $4-k$ lần rồi hút, tổng $5-k\le4$ hành động, nên phiên kết thúc trước khi bị cắt.
 
 **Giá trị.** Mỗi trạng thái có đúng một diễn biến, nên giá trị bằng lợi tức của diễn biến đó: $v_{\pi_r}\big((k,\text{còn rác},0)\big)=1-0{,}1\,(4-k)$.
 
@@ -728,9 +744,9 @@ Môi trường của Ví dụ 01.8 tất định và cho phần thưởng khác 
 
 Câu "giá trị của $q$ là $\tfrac12$" không phải một giá trị theo Định nghĩa 01.13, vì nó không gắn với chính sách nào: dưới $\pi_u$ con số đúng, dưới $\pi_w$ con số là $1$. Phần thưởng $R_1=0$ của nước 4 ở $p$ cũng không phải kỳ vọng của lợi tức sau nước đó: nó chỉ là phần thưởng một bước.
 
-::: remark Nhận xét 01.14 (Giá trị khác phần thưởng và khác lợi tức của một lượt)
-- **Giá trị khác phần thưởng.** Phần thưởng đánh giá một chuyển; giá trị đánh giá mọi phần thưởng về sau theo kỳ vọng. Một trạng thái có thể luôn cho phần thưởng tức thời thấp mà vẫn có giá trị cao, vì các trạng thái theo sau nó cho phần thưởng cao, như $p$ dưới $\pi_d$.
-- **Giá trị khác lợi tức của một lượt.** Dưới $\pi_u$, mỗi ván từ $q$ cho lợi tức $1$ hoặc $0$, còn giá trị là $\tfrac12$.
+::: remark Nhận xét 01.14 (Giá trị khác phần thưởng và khác lợi tức của một phiên)
+- **Giá trị khác phần thưởng.** Phần thưởng đánh giá một bước; giá trị đánh giá mọi phần thưởng về sau theo kỳ vọng. Một trạng thái có thể luôn cho phần thưởng tức thời thấp mà vẫn có giá trị cao, vì các trạng thái theo sau nó cho phần thưởng cao, như $p$ dưới $\pi_d$.
+- **Giá trị khác lợi tức của một phiên.** Dưới $\pi_u$, mỗi ván từ $q$ cho lợi tức $1$ hoặc $0$, còn giá trị là $\tfrac12$.
 :::
 
 Với mã hóa $(1,0,0)$, lợi tức của một ván bằng $1$ khi X thắng và $0$ khi không, nên $v_\pi(s)$ là xác suất X thắng từ $s$ khi chơi theo $\pi$. Ở $p$, liệt kê cây trò chơi cho xác suất thắng sau nước 1, 4, 6, 9 khi X theo $\pi_u$ là $\tfrac13,\tfrac16,\tfrac12,\tfrac23$, nên $v_{\pi_u}(p)=\tfrac14\big(\tfrac13+\tfrac16+\tfrac12+\tfrac23\big)=\tfrac5{12}$; tương tự $v_{\pi_w}(p)=\tfrac23$ và $v_{\pi_d}(p)=1$. Với $\pi_d$, X chặn ô 9 và mọi nước trả lời của O để lại cho X một nước thắng. Giá trị đổi khi chính sách đổi, nên so sánh được hai chính sách ở cùng một trạng thái.
@@ -750,7 +766,7 @@ Phần thưởng khác $0$ chỉ có thể đến ở một bước. Đếm các
 :::
 
 ::: solution
-**Câu (a).** Phần thưởng khác $0$ duy nhất là $+1$ ở bước hút được rác, sau đó lượt kết thúc; nên $G_0\in\{0,1\}$.
+**Câu (a).** Phần thưởng khác $0$ duy nhất là $+1$ ở bước hút được rác, sau đó phiên kết thúc; nên $G_0\in\{0,1\}$.
 
 **Câu (b).** Với $L=4$, dãy duy nhất cho $G_0=1$ là $\text{phải},\text{phải},\text{phải},\text{hút}$; mỗi hành động được chọn độc lập với xác suất $\frac12$, nên
 
@@ -770,7 +786,7 @@ $$
 Bốn con số $\tfrac23,\tfrac13,\tfrac23,1$ của mục 1.2 là kỳ vọng của lợi tức sau mỗi nước ở $p$. X tính được chúng trước khi đánh chỉ khi X mang theo một bản dự báo của môi trường, gồm luật chơi, để biết nước nào thắng hay kết thúc ván, và cách chơi $\sigma$ của O, để biết xác suất của từng nước trả lời.
 
 ::: example Ví dụ 01.9 (Kỳ vọng sau bốn nước ở $p$ khi biết luật và $\sigma$)
-**Dữ kiện.** Thế cờ $p$; luật một bước theo Định nghĩa 01.10; O chọn đều trên các ô trống; sau nước đầu tiên, X theo $\pi_w$. Mỗi nước trả lời của O có xác suất $\tfrac13$; mọi chuyển chưa kết thúc có phần thưởng $0$.
+**Dữ kiện.** Thế cờ $p$; luật một bước theo Định nghĩa 01.10; O theo $\sigma$ (chọn đều); sau nước đầu tiên, X theo $\pi_w$. Mỗi nước trả lời của O có xác suất $\tfrac13$; mọi bước chưa kết thúc ván có phần thưởng $0$.
 
 **Liệt kê.**
 
@@ -784,7 +800,25 @@ Bốn con số $\tfrac23,\tfrac13,\tfrac23,1$ của mục 1.2 là kỳ vọng c�
 **Kỳ vọng.** $\mathbb E_{\pi_w}[G_t\mid S_t=p,A_t=a]$ bằng $\tfrac13(1+1+0)=\tfrac23$ với $a=1$, $\tfrac13(1+0+0)=\tfrac13$ với $a=4$, $\tfrac23$ với $a=6$, $\tfrac13(1+1+1)=1$ với $a=9$.
 
 **Kiểm tra lại.** Ở $p$, $\pi_w$ chọn đều bốn nước, nên $v_{\pi_w}(p)=\tfrac14\big(\tfrac23+\tfrac13+\tfrac23+1\big)=\tfrac23$, trùng con số của mục 4.2.
+
+**Đổi luật của O.** Gọi cách chọn $\sigma$ của O ở trên là luật A. Giữ $p$, luật chơi và $\pi_w$, và xét luật B: O đánh nước thắng ngay nếu có; nếu không, O chặn một ô mà X đánh vào thì thắng ngay, chọn đều khi có hai ô như vậy.
+
+- Sau nước 1, 4 hay 6, O thắng đường 7–8–9 bằng ô 9. Lợi tức bằng $0$.
+- Sau nước 9, O không có nước thắng ngay, còn X đe dọa ô 1 (đường 1–5–9) và ô 6 (đường 3–6–9). O chặn một ô, X đánh ô còn lại và thắng. Lợi tức bằng $1$.
+
+**Kỳ vọng dưới hai luật.** Bốn cột giữa của bảng là $\mathbb E_{\pi_w}[G_t\mid S_t=p,A_t=a]$.
+
+| Luật | $a=1$ | $a=4$ | $a=6$ | $a=9$ | $v_{\pi_w}(p)$ |
+|---|---:|---:|---:|---:|---:|
+| A | $\tfrac23$ | $\tfrac13$ | $\tfrac23$ | $1$ | $\tfrac23$ |
+| B | $0$ | $0$ | $0$ | $1$ | $\tfrac14$ |
+
+Dưới luật B, $v_{\pi_w}(p)=\tfrac14(0+0+0+1)=\tfrac14$. Chính sách $\pi_d$ đánh ô 9 ở $p$, sau đó X thắng dưới cả hai luật, nên $v_{\pi_d}(p)=1$.
+
+**Diễn giải.** Chỉ cách chơi của O đổi, mà $v_{\pi_w}(p)$ giảm từ $\tfrac23$ xuống $\tfrac14$: giá trị phụ thuộc cả chính sách lẫn luật của môi trường.
 :::
+
+Vì vậy Định nghĩa 01.13 cố định luật của môi trường, và muốn tính trước giá trị, X cần biết luật đó hoặc một bản dự báo của nó.
 
 ::: definition Định nghĩa 01.15 (Mô hình, lập kế hoạch, có mô hình và phi mô hình)
 **Mô hình** (model) của môi trường là một mô tả, do người thiết kế cung cấp hoặc do tác tử học từ dữ liệu, cho phép dự báo phản hồi của môi trường: với một trạng thái $S_t$ và một hành động $A_t$, mô hình cho một dự báo hoặc một phân phối xác suất của trạng thái kế tiếp $S_{t+1}$ và phần thưởng kế tiếp $R_{t+1}$.
@@ -804,7 +838,7 @@ Mô hình cho cả phân phối gọi là mô hình phân phối (distribution m
 ![Kỳ vọng sau nước 1, 4, 6, 9 ở p: theo giả thiết sai đều bằng 1, chọn ô 1; theo O thật là hai phần ba, một phần ba, hai phần ba, 1, tốt nhất là ô 9.](img/lec-01/mo-hinh-sai-deck.svg)
 
 ::: example Ví dụ 01.10 (Mô hình sai của đối thủ)
-**Dữ kiện.** Thế cờ $p$ như Ví dụ 01.9; O thật chọn đều trên các ô trống. X tính bằng một giả thiết sai $\hat\sigma$: "O luôn đánh ô trống có số nhỏ nhất". Sau nước đầu tiên, X theo $\pi_w$; khi nhiều nước có cùng kỳ vọng, X chọn ô số nhỏ nhất.
+**Dữ kiện.** Thế cờ $p$ như Ví dụ 01.9; O thật theo $\sigma$ (chọn đều). X tính bằng một giả thiết sai $\hat\sigma$: "O luôn đánh ô trống có số nhỏ nhất". Sau nước đầu tiên, X theo $\pi_w$; khi nhiều nước có cùng kỳ vọng, X chọn ô số nhỏ nhất.
 
 **Tính theo $\hat\sigma$.** Mỗi nước của X có đúng một nước trả lời theo $\hat\sigma$:
 
@@ -828,14 +862,14 @@ Cột theo $\hat\sigma$ trên hình không phân biệt bốn nước, cột the
 **Diễn giải.** Bảng tần suất này dự báo trạng thái kế tiếp từ trạng thái và hành động, nên là một mô hình do tác tử học.
 :::
 
-Hàm giá trị $v_\pi$ không phải mô hình: nó dự báo lợi tức của cả phần lượt còn lại, không dự báo trạng thái kế tiếp. Chính sách cũng không: nó trả về hành động của X, không trả về phản hồi của môi trường.
+Hàm giá trị $v_\pi$ không phải mô hình: nó dự báo lợi tức của cả phần phiên còn lại, không dự báo trạng thái kế tiếp. Chính sách cũng không: nó trả về hành động của X, không trả về phản hồi của môi trường.
 
 ::: remark Nhận xét 01.16 (Vai trò của mô hình)
 - **Dự báo có thể sai.** Nước tốt nhất theo mô hình chỉ tốt trên môi trường khi dự báo khớp môi trường, như Ví dụ 01.10 với $\hat\sigma$.
 - **Mô hình là tùy chọn.** Một tác tử phi mô hình vẫn có chính sách, và thường có hàm giá trị, nhưng để trống ô "mô hình" của sơ đồ ở mục 1.
 :::
 
-AlphaGo mô phỏng nhiều diễn biến theo luật cờ vây trước mỗi nước, bằng tìm kiếm cây Monte Carlo (Monte Carlo tree search), nên là phương pháp có mô hình (Sutton và Barto 2018, §16.6). DQN không mô phỏng trước, nên là phương pháp phi mô hình.
+Trước mỗi nước, AlphaGo mô phỏng nhiều diễn biến bằng tìm kiếm cây Monte Carlo (Monte Carlo tree search). Mô hình của nó gồm luật cờ vây, cho thế cờ sau mỗi nước và kết quả khi hết ván, và phép đoán nước của đối thủ bằng chính mạng chính sách của AlphaGo, nên AlphaGo là phương pháp có mô hình (Silver và cộng sự 2016; Sutton và Barto 2018, §16.6). DQN ước lượng lợi tức kỳ vọng của từng lệnh rồi chọn lệnh có ước lượng cao nhất, không mô phỏng trước, nên là phương pháp phi mô hình.
 
 ::: exercise Bài tập 01.7 (Có mô hình hay không)
 - (a) Người chơi X biết luật Tic-tac-toe nhưng không biết O chọn nước thế nào. X có mô hình theo Định nghĩa 01.15 không? Nếu thiếu, X thiếu phần nào để tính được bốn kỳ vọng của Ví dụ 01.9?
@@ -868,7 +902,7 @@ Theo $\hat\sigma$, bốn kỳ vọng vẫn bằng $1$, nên X chọn ô 9, có k
 
 **Câu hỏi tự kiểm tra.**
 
-1. Chính sách chọn ô 6 ở $q$ và chọn đều trên các ô trống ở mọi thế cờ khác có tất định không? Vì sao?
+1. Chính sách chọn ô 6 ở $q$ và theo $\pi_u$ ở mọi thế cờ khác có tất định không? Vì sao?
 2. Dưới $\pi_u$, mỗi ván từ $q$ cho lợi tức $0$ hoặc $1$, còn $v_{\pi_u}(q)=\tfrac12$. Vì sao hai điều này không mâu thuẫn?
 3. Một bảng ghi xác suất X thắng từ mỗi thế cờ có phải một mô hình không? Nêu thuộc tính quyết định.
 
@@ -880,10 +914,100 @@ Theo $\hat\sigma$, bốn kỳ vọng vẫn bằng $1$, nên X chọn ô 9, có k
 
 Ba khái niệm trên chỉ được kiểm trên hai môi trường do chương dựng, nơi mọi diễn biến liệt kê được; backgammon có khoảng $10^{20}$ thế cờ.
 
-<!-- note-topic-id: lec-01-topic-12 -->
-## 5. Ứng dụng của Học tăng cường
+## 5. Giả thuyết phần thưởng và ứng dụng của Học tăng cường
 
-Năm hệ thống sau được mô tả bằng cùng bốn thành phần: tác tử, môi trường, hành động và phần thưởng.
+Định nghĩa 01.5 và mọi phép tính của mục 4 lấy mục tiêu là kỳ vọng của tổng phần thưởng, còn mục tiêu của người thiết kế thường viết bằng lời: chơi giỏi, lái an toàn, trả lời hữu ích. Chúng ta cần biết khi nào mục tiêu bằng lời quy được về con số đó, và các hệ thống thật đã đặt con số đó thế nào.
+
+<!-- note-topic-id: lec-01-topic-13 -->
+### 5.1 Phát biểu
+
+::: remark Nhận xét 01.17 (Giả thuyết phần thưởng)
+Sutton và Barto (2018, §3.2, tr. 53) phát biểu giả thuyết phần thưởng (reward hypothesis) như sau:
+
+> "That all of what we mean by goals and purposes can be well thought of as the maximization of the expected value of the cumulative sum of a received scalar signal (called reward)."
+
+Dịch: mọi điều chúng ta muốn nói khi nói tới mục tiêu và mục đích đều có thể được hiểu thỏa đáng là việc làm lớn nhất kỳ vọng của tổng tích lũy của một tín hiệu vô hướng (scalar signal) nhận được, gọi là phần thưởng.
+:::
+
+Phát biểu gồm ba thành phần:
+
+- **một tín hiệu vô hướng:** mỗi bước nhận một số thực, do môi trường gửi (Định nghĩa 01.7);
+- **tổng tích lũy:** mục tiêu tính trên tổng các số đó, tức lợi tức (Định nghĩa 01.8);
+- **kỳ vọng:** các diễn biến ngẫu nhiên được gộp bằng kỳ vọng, tức giá trị (Định nghĩa 01.13).
+
+Với phiên kết thúc ở $T$, mục tiêu là
+
+$$
+\max_\pi\ \mathbb E_\pi\big[R_1+R_2+\dots+R_T\big]=\max_\pi\ \mathbb E_\pi\big[G_0\big].
+$$
+
+Giả thuyết là một khẳng định về mô hình hóa, không suy ra được từ các định nghĩa; mỗi mục tiêu được kiểm riêng bằng cách tìm một phần thưởng làm kỳ vọng của lợi tức xếp các chính sách đúng thứ tự mà mục tiêu xếp chúng: với mọi cặp chính sách $\pi,\pi'$,
+
+$$
+\pi\succ\pi'\iff\mathbb E_\pi[G_0]>\mathbb E_{\pi'}[G_0],
+$$
+
+trong đó $\pi\succ\pi'$ nghĩa là $\pi$ tốt hơn $\pi'$ theo mục tiêu.
+
+### 5.2 Khi giả thuyết hợp lý
+
+Sutton và Barto (2018, §3.2) nêu bốn mục tiêu viết được thành phần thưởng:
+
+| Mục tiêu | Phần thưởng | Lợi tức |
+|---|---|---|
+| robot học đi | mỗi bước, tỉ lệ với quãng tiến về phía trước | tỉ lệ với quãng đường |
+| robot thoát mê cung | $-1$ mỗi bước trước khi thoát | $G_0=-T$: thoát càng nhanh càng lớn |
+| robot nhặt lon rỗng | $0$ hầu hết thời gian, $+1$ mỗi lon; có thể thêm phần thưởng âm khi va vào vật | số lon, khi không phạt va chạm |
+| cờ đam hoặc cờ vua | $+1$ thắng, $-1$ thua, $0$ khi hòa và ở mọi thế cờ chưa kết thúc | $1$, $-1$ hoặc $0$ theo kết quả ván |
+
+Ở cả bốn mục tiêu, lợi tức lớn hơn nghĩa là mục tiêu đạt tốt hơn.
+
+Muốn tác tử làm điều gì cho mình, người thiết kế phải đặt phần thưởng sao cho khi làm lớn chúng, tác tử cũng đạt mục tiêu của mình. Trong Tic-tac-toe, mã hóa $(1,0,0)$ làm kỳ vọng của lợi tức bằng xác suất thắng, nên mục tiêu "thắng nhiều nhất" viết được thành phần thưởng.
+
+Một mục tiêu bằng lời có thể ứng với nhiều cách đặt số. "Chơi tốt" có thể là "thắng nhiều nhất", mã hóa $(1,0,0)$, hay "thắng nhiều và thua ít", mã hóa $(1,0,-1)$. Hai mã hóa là hai bài toán khác nhau. Ở $p$, nước 9 không bao giờ thua và có xác suất thắng lớn nhất, nên đứng đầu dưới cả hai; ở thế cờ $p'$, nước an toàn nhất và nước dễ thắng nhất khác nhau.
+
+![Thế cờ p phẩy: X ở ô 3, 5; O ở ô 1, 2, 7; ô trống 4, 6, 8, 9; ô 4 tô vì O đe dọa đường 1–4–7.](img/lec-01/ban-co-p-phay.svg)
+
+::: example Ví dụ 01.12 (Đổi mã hóa kết quả ở thế cờ $p'$)
+**Dữ kiện.** Thế cờ $p'$: X ở ô 3, 5; O ở ô 1, 2, 7; các ô 4, 6, 8, 9 trống; đến lượt X đi. O đe dọa đường 1–4–7 ở ô 4 và chơi theo $\sigma$ (chọn đều). Sau nước đầu tiên, X theo $\pi_u$.
+
+**Một hàng làm mẫu.** Sau X 6, X đe dọa ô 4 và ô 9. O 4 thắng đường 1–4–7; O 8 để X thắng ở ô 4 hoặc ô 9; O 9 để X thắng nếu X đánh ô 4, thua nếu X đánh ô 8, mỗi khả năng $\tfrac12$. Xác suất thắng là $\tfrac13+\tfrac13\cdot\tfrac12=\tfrac12$, thua là $\tfrac13+\tfrac16=\tfrac12$. Các hàng khác liệt kê cây trò chơi như vậy.
+
+**Kỳ vọng của lợi tức.** Với mã hóa $(1,0,r_l)$, kỳ vọng sau một nước là $P_w+r_l\,P_l$, với $P_w$ là xác suất thắng và $P_l$ là xác suất thua.
+
+| Nước | $(P_w,P_d,P_l)$ | $r_l=0$ | $r_l=-1$ |
+|---|---|---:|---:|
+| $4$ | $(\tfrac13,\tfrac23,0)$ | $\tfrac13$ | $\tfrac13$ |
+| $6$ | $(\tfrac12,0,\tfrac12)$ | $\tfrac12$ | $0$ |
+| $8$ | $(0,\tfrac13,\tfrac23)$ | $0$ | $-\tfrac23$ |
+| $9$ | $(\tfrac16,\tfrac13,\tfrac12)$ | $\tfrac16$ | $-\tfrac13$ |
+
+**Nước có kỳ vọng lớn nhất.** Với $(1,0,0)$ là ô 6 ($\tfrac12$); với $(1,0,-1)$ là ô 4 ($\tfrac13$).
+
+**Diễn giải.** Ô 6 tạo hai đe dọa ở ô 4 và ô 9 nhưng để O thắng ở ô 4 với xác suất $\tfrac12$; ô 4 chặn đường của O và hòa với xác suất $\tfrac23$. Mã hóa $(1,0,0)$ coi hòa như thua nên ưu tiên nước liều; mã hóa $(1,0,-1)$ phạt thua nên ưu tiên nước chặn.
+:::
+
+::: exercise Bài tập 01.9 (Hai mã hóa khác ở thế cờ $p$)
+Ở thế cờ $p$, O theo $\sigma$ (chọn đều), và sau nước đầu tiên X theo $\pi_u$. Xác suất (thắng, hòa, thua) sau nước 1, 4, 6, 9 lần lượt là $(\tfrac13,0,\tfrac23)$, $(\tfrac16,\tfrac13,\tfrac12)$, $(\tfrac12,0,\tfrac12)$, $(\tfrac23,\tfrac13,0)$.
+
+- (a) Tính kỳ vọng của lợi tức sau mỗi nước với mã hóa $(1,0,-2)$ và với mã hóa $(1,\tfrac12,0)$.
+- (b) Nêu nước có kỳ vọng lớn nhất dưới mỗi mã hóa, và so với Ví dụ 01.12.
+:::
+
+::: hint
+Với mã hóa $(r_w,r_d,r_l)$ và xác suất (thắng, hòa, thua) là $(P_w,P_d,P_l)$, kỳ vọng là $r_wP_w+r_dP_d+r_lP_l$.
+:::
+
+::: solution
+**Câu (a).** Với $(1,0,-2)$: nước 1 cho $\tfrac13-\tfrac43=-1$; nước 4 cho $\tfrac16-1=-\tfrac56$; nước 6 cho $\tfrac12-1=-\tfrac12$; nước 9 cho $\tfrac23$. Với $(1,\tfrac12,0)$: nước 1 cho $\tfrac13$; nước 4 cho $\tfrac16+\tfrac16=\tfrac13$; nước 6 cho $\tfrac12$; nước 9 cho $\tfrac23+\tfrac16=\tfrac56$.
+
+**Câu (b).** Ô 9 đứng đầu dưới cả hai mã hóa, vì nước 9 không bao giờ thua và có xác suất thắng lớn nhất. Ở $p$, đổi mã hóa chỉ đổi thứ tự giữa các nước kém hơn (nước 4 vượt nước 1 với $(1,0,-2)$); ở $p'$, nó đổi cả nước đứng đầu.
+:::
+
+<!-- note-topic-id: lec-01-topic-12 -->
+### 5.3 Các ứng dụng của Học tăng cường
+
+Các hệ thống sau đều viết mục tiêu thành phần thưởng, dù ở DQN và InstructGPT con số được tối ưu chỉ thay cho mục tiêu thật. Mỗi hệ thống được mô tả bằng cùng bốn thành phần: tác tử, môi trường, hành động và phần thưởng.
 
 ::: application Tình huống 01.1 (TD-Gammon)
 **Tác tử.** Chương trình chơi backgammon.
@@ -915,6 +1039,8 @@ Như mã hóa $(1,0,0)$, giá trị của một thế cờ là xác suất thắ
 **Hành động.** Một lệnh tay cầm, từ $4$ đến $18$ lệnh tùy trò.
 
 **Phần thưởng.** Thay đổi điểm số giữa hai bước; khi huấn luyện, giá trị dương cắt về $+1$, giá trị âm về $-1$, nên tác tử không phân biệt được phần thưởng lớn với nhỏ; khi đánh giá, điểm số không sửa (Mnih và cộng sự 2015, Methods).
+
+Khi đánh giá, lợi tức từ đầu phiên là tổng các thay đổi điểm số, tức điểm cuối trừ điểm đầu.
 :::
 
 ::: application Tình huống 01.4 (Quảng cáo cá nhân hóa)
@@ -929,149 +1055,138 @@ Như mã hóa $(1,0,0)$, giá trị của một thế cờ là xác suất thắ
 Mục tiêu là tổng số lần bấm qua nhiều lần ghé, tức lợi tức, không phải tỉ lệ bấm ở từng lần ghé.
 :::
 
-::: application Tình huống 01.5 (InstructGPT)
+::: application Tình huống 01.5 (Robot bốn chân ANYmal)
+**Tác tử.** Bộ điều khiển của robot bốn chân ANYmal.
+
+**Môi trường.** Thân robot và mặt đất, khi học thay bằng một trình mô phỏng; chính sách học xong chạy trên robot thật.
+
+**Hành động.** Vị trí đích của các khớp.
+
+**Phần thưởng.** Lớn khi thân robot đi đúng vận tốc được lệnh, trừ phạt khi mô-men của khớp lớn (Hwangbo và cộng sự 2019).
+:::
+
+::: application Tình huống 01.6 (Xe tự hành học bám làn)
+**Tác tử.** Bộ điều khiển xe, nhận ảnh của một camera.
+
+**Môi trường.** Xe thật, mặt đường và người lái giám sát trên xe.
+
+**Hành động.** Góc lái và tốc độ.
+
+**Phần thưởng.** Tỉ lệ với quãng đường đi được ở mỗi bước; phiên dừng khi người lái giám sát can thiệp, nên lợi tức là quãng đường xe tự lái (Kendall và cộng sự 2019).
+:::
+
+::: application Tình huống 01.7 (InstructGPT)
 **Tác tử.** Một mô hình ngôn ngữ.
 
-**Môi trường.** Đưa ra một câu lệnh ngẫu nhiên, nhận câu trả lời, trả về điểm rồi kết thúc lượt.
+**Môi trường.** Đưa ra một câu lệnh ngẫu nhiên, nhận câu trả lời, trả về điểm rồi kết thúc phiên.
 
 **Hành động.** Câu trả lời cho câu lệnh.
 
 **Phần thưởng.** Điểm của một mô hình phần thưởng (reward model), mạng học từ so sánh câu trả lời của người gán nhãn; nó chấm điểm thay môi trường, không phải mô hình theo Định nghĩa 01.15. Mục tiêu trừ thêm một phạt phụ thuộc chính sách khi câu trả lời lệch xa mô hình xuất phát của bước học tăng cường (Ouyang và cộng sự 2022, §3.5).
 
-Mỗi lượt chỉ có một hành động, và phần thưởng được học từ sở thích của con người.
+Mỗi phiên chỉ có một hành động, và phần thưởng được học từ sở thích của con người.
 :::
 
-**Câu hỏi tự kiểm tra.**
+::: application Tình huống 01.8 (DeepSeek-R1-Zero)
+**Tác tử.** Một mô hình ngôn ngữ lớn.
 
-1. Trong Tình huống 01.5, mô hình phần thưởng thuộc tác tử hay môi trường? Nêu thuộc tính quyết định.
-2. Ở Tình huống 01.4, vì sao mục tiêu "tổng số lần bấm qua nhiều lần ghé" khác mục tiêu "tỉ lệ bấm cao nhất ở lần ghé này"?
+**Môi trường.** Đưa ra một bài toán hay bài lập trình có kết quả kiểm được, nhận lời giải, trả về điểm rồi kết thúc phiên.
 
-::: solution Lời giải câu hỏi tự kiểm tra
-1. Môi trường. Mô hình ngôn ngữ không đổi được cách mô hình phần thưởng chấm điểm trong lúc học, nên mô hình phần thưởng nằm ngoài phần tác tử điều khiển được (Định nghĩa 01.2).
-2. Mục tiêu thứ nhất là lợi tức qua nhiều lần ghé, và quảng cáo hôm nay ảnh hưởng tới các lần ghé sau; mục tiêu thứ hai chỉ là phần thưởng một bước.
+**Hành động.** Lời giải, gồm các bước suy luận và kết quả cuối.
+
+**Phần thưởng.** Ở bước học suy luận, thưởng khi kết quả cuối đúng, kiểm bằng quy tắc như so đáp số hay chạy bộ kiểm thử, cộng thưởng khi viết đúng định dạng. Bước này không dùng mô hình phần thưởng học được, vì mô hình đó có thể bị khai thác kẽ hở (DeepSeek-AI 2025, §2.2).
 :::
 
-Ở cả năm hệ thống, người thiết kế chọn con số phần thưởng, nhưng chưa có tiêu chí cho biết con số đó có đúng mục tiêu không.
+### 5.4 Khi phần thưởng đặt sai hoặc giả thuyết không hợp lý
 
-## 6. Giả thuyết phần thưởng và các phần của học phần
-
-Định nghĩa 01.5 và mọi phép tính của mục 4 lấy mục tiêu là kỳ vọng của tổng phần thưởng, còn mục tiêu của người thiết kế thường viết bằng lời: chơi giỏi, lái an toàn, trả lời hữu ích. Chúng ta cần biết khi nào mục tiêu bằng lời quy được về con số đó, và khi đó bài toán còn lại gồm những phần nào.
-
-<!-- note-topic-id: lec-01-topic-13 -->
-### 6.1 Phát biểu
-
-::: remark Nhận xét 01.17 (Giả thuyết phần thưởng)
-Sutton và Barto (2018, §3.2, tr. 53) phát biểu giả thuyết phần thưởng (reward hypothesis) như sau:
-
-> "That all of what we mean by goals and purposes can be well thought of as the maximization of the expected value of the cumulative sum of a received scalar signal (called reward)."
-
-Dịch: mọi điều chúng ta muốn nói khi nói tới mục tiêu và mục đích đều có thể được hiểu thỏa đáng là việc làm lớn nhất kỳ vọng của tổng tích lũy của một tín hiệu vô hướng (scalar signal) nhận được, gọi là phần thưởng.
-:::
-
-Phát biểu gồm ba thành phần:
-
-- **một tín hiệu vô hướng:** mỗi chuyển nhận một số thực, do môi trường gửi (Định nghĩa 01.7);
-- **tổng tích lũy:** mục tiêu tính trên tổng các số đó, tức lợi tức (Định nghĩa 01.8);
-- **kỳ vọng:** các diễn biến ngẫu nhiên được gộp bằng kỳ vọng, tức giá trị (Định nghĩa 01.13).
-
-Giả thuyết là một khẳng định về mô hình hóa, không suy ra được từ các định nghĩa; mỗi mục tiêu được kiểm riêng bằng cách tìm một phần thưởng làm kỳ vọng của lợi tức xếp các chính sách đúng thứ tự mà mục tiêu xếp chúng.
-
-### 6.2 Khi giả thuyết áp dụng được
-
-Sutton và Barto (2018, §3.2) nêu bốn mục tiêu viết được thành phần thưởng:
-
-| Mục tiêu | Phần thưởng |
-|---|---|
-| robot học đi | mỗi bước, tỉ lệ với quãng tiến về phía trước |
-| robot thoát mê cung | $-1$ mỗi bước trước khi thoát, nên thoát càng nhanh lợi tức càng lớn |
-| robot nhặt lon rỗng | $0$ hầu hết thời gian, $+1$ mỗi lon; có thể thêm phần thưởng âm khi va vào vật |
-| cờ đam hoặc cờ vua | $+1$ thắng, $-1$ thua, $0$ khi hòa và ở mọi thế cờ chưa kết thúc |
-
-Muốn tác tử làm điều gì cho mình, người thiết kế phải đặt phần thưởng sao cho khi làm lớn chúng, tác tử cũng đạt mục tiêu của mình. Trong Tic-tac-toe, mã hóa $(1,0,0)$ làm kỳ vọng của lợi tức bằng xác suất thắng, nên mục tiêu "thắng nhiều nhất" viết được thành phần thưởng. Năm hệ thống của mục 5 cũng vậy, dù ở DQN và InstructGPT con số được tối ưu chỉ thay cho mục tiêu thật.
-
-Một mục tiêu bằng lời có thể ứng với nhiều cách đặt số. "Chơi tốt" có thể là "thắng nhiều nhất", mã hóa $(1,0,0)$, hay "thắng nhiều và thua ít", mã hóa $(1,0,-1)$. Hai mã hóa là hai bài toán khác nhau. Ở $p$, nước 9 không bao giờ thua và có xác suất thắng lớn nhất, nên đứng đầu dưới cả hai; ở thế cờ $p'$, nước an toàn nhất và nước dễ thắng nhất khác nhau.
-
-![Thế cờ p phẩy: X ở ô 3, 5; O ở ô 1, 2, 7; ô trống 4, 6, 8, 9; ô 4 tô vì O đe dọa đường 1–4–7.](img/lec-01/ban-co-p-phay.svg)
-
-::: example Ví dụ 01.12 (Đổi mã hóa kết quả ở thế cờ $p'$)
-**Dữ kiện.** Thế cờ $p'$: X ở ô 3, 5; O ở ô 1, 2, 7; các ô 4, 6, 8, 9 trống; đến phiên X. O đe dọa đường 1–4–7 ở ô 4 và chọn đều trên các ô trống. Sau nước đầu tiên, X theo $\pi_u$ như phép tính $v_{\pi_u}(p)$ ở mục 4.2.
-
-**Một hàng làm mẫu.** Sau X 6, X đe dọa ô 4 và ô 9. O 4 thắng đường 1–4–7; O 8 để X thắng ở ô 4 hoặc ô 9; O 9 để X thắng nếu X đánh ô 4, thua nếu X đánh ô 8, mỗi khả năng $\tfrac12$. Xác suất thắng là $\tfrac13+\tfrac13\cdot\tfrac12=\tfrac12$, thua là $\tfrac13+\tfrac16=\tfrac12$. Các hàng khác liệt kê cây trò chơi như vậy.
-
-**Kỳ vọng của lợi tức.** Với mã hóa $(1,0,r_l)$, kỳ vọng sau một nước là $P_w+r_l\,P_l$, với $P_w$ là xác suất thắng và $P_l$ là xác suất thua.
-
-| Nước | $(P_w,P_d,P_l)$ | $r_l=0$ | $r_l=-1$ |
-|---|---|---:|---:|
-| $4$ | $(\tfrac13,\tfrac23,0)$ | $\tfrac13$ | $\tfrac13$ |
-| $6$ | $(\tfrac12,0,\tfrac12)$ | $\tfrac12$ | $0$ |
-| $8$ | $(0,\tfrac13,\tfrac23)$ | $0$ | $-\tfrac23$ |
-| $9$ | $(\tfrac16,\tfrac13,\tfrac12)$ | $\tfrac16$ | $-\tfrac13$ |
-
-**Nước có kỳ vọng lớn nhất.** Với $(1,0,0)$ là ô 6 ($\tfrac12$); với $(1,0,-1)$ là ô 4 ($\tfrac13$).
-
-**Diễn giải.** Ô 6 tạo hai đe dọa ở ô 4 và ô 9 nhưng để O thắng ở ô 4 với xác suất $\tfrac12$; ô 4 chặn đường của O và hòa với xác suất $\tfrac23$. Mã hóa $(1,0,0)$ coi hòa như thua nên ưu tiên nước liều; mã hóa $(1,0,-1)$ phạt thua nên ưu tiên nước chặn.
-:::
-
-::: exercise Bài tập 01.9 (Hai mã hóa khác ở thế cờ $p$)
-Ở thế cờ $p$, O chọn đều trên các ô trống, và sau nước đầu tiên X theo $\pi_u$. Xác suất (thắng, hòa, thua) sau nước 1, 4, 6, 9 lần lượt là $(\tfrac13,0,\tfrac23)$, $(\tfrac16,\tfrac13,\tfrac12)$, $(\tfrac12,0,\tfrac12)$, $(\tfrac23,\tfrac13,0)$.
-
-- (a) Tính kỳ vọng của lợi tức sau mỗi nước với mã hóa $(1,0,-2)$ và với mã hóa $(1,\tfrac12,0)$.
-- (b) Nêu nước có kỳ vọng lớn nhất dưới mỗi mã hóa, và so với Ví dụ 01.12.
-:::
-
-::: hint
-Với mã hóa $(r_w,r_d,r_l)$ và xác suất (thắng, hòa, thua) là $(P_w,P_d,P_l)$, kỳ vọng là $r_wP_w+r_dP_d+r_lP_l$.
-:::
-
-::: solution
-**Câu (a).** Với $(1,0,-2)$: nước 1 cho $\tfrac13-\tfrac43=-1$; nước 4 cho $\tfrac16-1=-\tfrac56$; nước 6 cho $\tfrac12-1=-\tfrac12$; nước 9 cho $\tfrac23$. Với $(1,\tfrac12,0)$: nước 1 cho $\tfrac13$; nước 4 cho $\tfrac16+\tfrac16=\tfrac13$; nước 6 cho $\tfrac12$; nước 9 cho $\tfrac23+\tfrac16=\tfrac56$.
-
-**Câu (b).** Ô 9 đứng đầu dưới cả hai mã hóa, vì nước 9 không bao giờ thua và có xác suất thắng lớn nhất. Ở $p$, đổi mã hóa chỉ đổi thứ tự giữa các nước kém hơn (nước 4 vượt nước 1 với $(1,0,-2)$); ở $p'$, nó đổi cả nước đứng đầu.
-:::
-
-### 6.3 Khi giả thuyết gặp khó
-
-Có hai loại thất bại. Ở loại thứ nhất, phần thưởng đặt sai: có một phần thưởng đúng cho mục tiêu, nhưng người thiết kế chọn con số khác, và giả thuyết vẫn có thể đúng. Ở loại thứ hai, giả thuyết không đúng cho mục tiêu trên các trạng thái đã chọn: không phần thưởng nào chỉ phụ thuộc chuyển vừa xảy ra làm kỳ vọng của tổng xếp các chính sách như mục tiêu.
+Có hai loại thất bại. Ở loại thứ nhất, phần thưởng đặt sai: có một phần thưởng đúng cho mục tiêu, nhưng người thiết kế chọn con số khác, và giả thuyết vẫn có thể đúng. Ở loại thứ hai, giả thuyết không đúng cho mục tiêu trên các trạng thái đã chọn: không phần thưởng nào chỉ phụ thuộc bước vừa xảy ra làm kỳ vọng của tổng xếp các chính sách như mục tiêu.
 
 ::: example Ví dụ 01.13 (Cờ vua thưởng việc ăn quân)
-Một tác tử chơi cờ vua được thưởng khi ăn quân đối phương, thay vì chỉ khi thắng ván, có thể tìm cách ăn quân ngay cả khi phải thua ván (Sutton và Barto 2018, §3.2, tr. 54). Mục tiêu "thắng ván" viết được bằng phần thưởng $+1$ thắng, $-1$ thua của mục 6.2; phần thưởng ăn quân đặt sai, giả thuyết không bị bác bỏ. Phần thưởng nói cho tác tử điều cần đạt, không nói cách đạt.
+Một tác tử chơi cờ vua được thưởng khi ăn quân đối phương, thay vì chỉ khi thắng ván, có thể tìm cách ăn quân ngay cả khi phải thua ván (Sutton và Barto 2018, §3.2, tr. 54). Mục tiêu "thắng ván" viết được bằng phần thưởng $+1$ thắng, $-1$ thua của mục 5.2; phần thưởng ăn quân đặt sai, giả thuyết không bị bác bỏ. Phần thưởng nói cho tác tử điều cần đạt, không nói cách đạt.
 :::
 
-Trong trò chơi đua thuyền CoastRunners, tác tử được thưởng theo điểm của trò chơi. Nó tìm ra một vũng nước tách biệt và chạy vòng tròn đâm vào các mục tiêu xuất hiện lại, thay vì đi hết đường đua (Clark và Amodei 2016). Hiện tượng này gọi là khai thác kẽ hở của phần thưởng (reward hacking): làm lớn một phần thưởng thay thế chưa hoàn chỉnh dẫn tới kết quả kém theo phần thưởng thật (Skalse và cộng sự 2022). Khi mục tiêu khó viết thành số bằng tay, phần thưởng có thể học từ so sánh của con người, như mô hình phần thưởng của Tình huống 01.5; phần thưởng học được vẫn là một số vô hướng, vẫn chỉ thay cho mục tiêu thật và vẫn có thể bị khai thác.
+Trong trò chơi đua thuyền CoastRunners, tác tử được thưởng theo điểm của trò chơi. Nó tìm ra một vũng nước tách biệt và chạy vòng tròn đâm vào các mục tiêu xuất hiện lại, thay vì đi hết đường đua (Clark và Amodei 2016). Hiện tượng này gọi là khai thác kẽ hở của phần thưởng (reward hacking): làm lớn một phần thưởng thay thế chưa hoàn chỉnh dẫn tới kết quả kém theo phần thưởng thật (Skalse và cộng sự 2022). Khi mục tiêu khó viết thành số bằng tay, phần thưởng có thể học từ so sánh của con người; phần thưởng học được vẫn là một số vô hướng, vẫn chỉ thay cho mục tiêu thật và vẫn có thể bị khai thác.
 
-Bowling và cộng sự (2023) chỉ ra rằng, dưới các giả thiết của bài báo, giả thuyết với phần thưởng chỉ phụ thuộc chuyển vừa xảy ra đúng cho một mục tiêu khi và chỉ khi thứ tự ưu tiên của mục tiêu giữa các phân phối của diễn biến thỏa bốn tiên đề von Neumann–Morgenstern (đầy đủ, bắc cầu, độc lập, liên tục) cùng một tiên đề về thời gian. Tiên đề độc lập đòi: nếu $\mu$ hơn $\nu$, trộn cả hai với cùng một $\rho$ theo cùng tỉ lệ không đổi thứ tự. Tiên đề liên tục đòi: nếu $\mu$ hơn $\nu$ và $\nu$ hơn $\rho$, có một hỗn hợp của $\mu$ và $\rho$ ngang $\nu$. Các trường hợp sau thuộc loại thứ hai.
+Bowling và cộng sự (2023) chỉ ra rằng, dưới các giả thiết của bài báo, giả thuyết với phần thưởng chỉ phụ thuộc bước vừa xảy ra đúng cho một mục tiêu khi và chỉ khi thứ tự ưu tiên của mục tiêu giữa các phân phối của diễn biến thỏa bốn tiên đề von Neumann–Morgenstern (đầy đủ, bắc cầu, độc lập, liên tục) cùng một tiên đề về thời gian. Tiên đề độc lập đòi: nếu $\mu$ hơn $\nu$, trộn cả hai với cùng một $\rho$ theo cùng tỉ lệ không đổi thứ tự. Tiên đề liên tục đòi: nếu $\mu$ hơn $\nu$ và $\nu$ hơn $\rho$, có một hỗn hợp của $\mu$ và $\rho$ ngang $\nu$. Các trường hợp sau thuộc loại thứ hai.
 
-| Trường hợp | Vì sao không phần thưởng nào trên chuyển đủ | Nguồn |
+| Trường hợp | Vì sao không phần thưởng nào trên từng bước đủ | Nguồn |
 |---|---|---|
 | nhiều mục tiêu xếp theo thứ tự từ điển (lexicographic ordering), như an toàn trước, thời gian sau | phạt va chạm lớn đến đâu, tổng vẫn đổi một xác suất va chạm đủ nhỏ lấy thời gian, còn thứ tự "an toàn trước" thì không; Bowling và cộng sự gắn trường hợp này với việc bỏ tiên đề liên tục | Vamplew và cộng sự (2022); Bowling và cộng sự (2023, §7.2) |
 | mục tiêu nhạy rủi ro, như làm lớn lợi tức kỳ vọng trừ một phạt theo phương sai | chính sách tốt nhất có thể phải chọn theo phần thưởng đã nhận ở các bước trước, nên mục tiêu vi phạm tiên đề về thời gian; ghi thêm phần thưởng đã nhận vào trạng thái thì vượt được | Bowling và cộng sự (2023, §7.2) |
 | ràng buộc an toàn, như "xác suất va chạm không quá một ngưỡng" | trộn hai chính sách với cùng một chính sách thứ ba làm đảo thứ tự ưu tiên giữa chúng, trái tiên đề độc lập; chính sách tốt nhất có thể phải ngẫu nhiên hóa | Bowling và cộng sự (2023, §7.2); Altman (1999) |
-| nhiệm vụ cho bằng tập hành vi chấp nhận được, như "luôn đi cùng một hướng" trên lưới | khi trạng thái chỉ là vị trí, không phần thưởng nào trên chuyển làm các chính sách đi một hướng có giá trị cao hơn mọi chính sách khác; khi trạng thái ghi thêm hướng vừa đi, phần thưởng $1$ cho mỗi bước đi cùng hướng bước trước làm được điều đó | Abel và cộng sự (2021, Định lý 4.1) |
+| nhiệm vụ cho bằng tập hành vi chấp nhận được, như "luôn đi cùng một hướng" trên lưới | khi trạng thái chỉ là vị trí, không phần thưởng nào trên từng bước làm các chính sách đi một hướng có giá trị cao hơn mọi chính sách khác; khi trạng thái ghi thêm hướng vừa đi, phần thưởng $1$ cho mỗi bước đi cùng hướng bước trước làm được điều đó | Abel và cộng sự (2021, Định lý 4.1) |
+
+Ràng buộc an toàn có một trường hợp ngay ở thế cờ $p'$ của Ví dụ 01.12. Với mục tiêu "thắng nhiều nhất mà xác suất thua không quá $\tfrac14$", trong bốn nước chỉ ô 4 thỏa ngưỡng, với $P_w=\tfrac13$. Chính sách trộn $\pi_{\text{trộn}}$ chọn ô 4 hoặc ô 6 với xác suất $\tfrac12$ mỗi ô, rồi theo $\pi_u$; nó cho
+
+$$
+P_l=\tfrac12\cdot0+\tfrac12\cdot\tfrac12=\tfrac14,\qquad P_w=\tfrac12\cdot\tfrac13+\tfrac12\cdot\tfrac12=\tfrac5{12}>\tfrac13,
+$$
+
+nên theo mục tiêu nó tốt hơn cả hai nước. Với mọi phần thưởng, kỳ vọng của lợi tức dưới chính sách trộn là trung bình của hai kỳ vọng sau ô 4 và sau ô 6:
+
+$$
+\mathbb E_{\pi_{\text{trộn}}}[G_0]=\tfrac12\,\mathbb E_{\pi_u}[G_0\mid 4]+\tfrac12\,\mathbb E_{\pi_u}[G_0\mid 6],
+$$
+
+trong đó $\mathbb E_{\pi_u}[G_0\mid a]$ là lợi tức kỳ vọng khi X đi ô $a$ rồi hai bên chọn đều. Trung bình của hai số không lớn hơn cả hai số, nên không phần thưởng nào xếp ba chính sách như mục tiêu. Bảng sau kiểm với hai cách mã hóa của Ví dụ 01.12.
+
+| Phần thưởng (thắng, hòa, thua) | X đi ô 4 | X đi ô 6 | Chính sách trộn |
+|---|---|---|---|
+| $(1,0,0)$ | $\tfrac13$ | $\tfrac12$ | $\tfrac12\cdot\tfrac13+\tfrac12\cdot\tfrac12=\tfrac5{12}$ |
+| $(1,0,-1)$ | $\tfrac13$ | $0$ | $\tfrac12\cdot\tfrac13+\tfrac12\cdot 0=\tfrac16$ |
 
 Với mục tiêu nhạy rủi ro và nhiệm vụ "luôn đi cùng một hướng", mở rộng trạng thái là đủ. Với thứ tự từ điển và ràng buộc an toàn, chúng ta phải hoặc đổi mục tiêu, hoặc dùng một khung khác: phần thưởng nhiều chiều, hay ràng buộc tường minh.
 
+**Câu hỏi tự kiểm tra.**
+
+1. Với mỗi mục tiêu sau, giả thuyết hợp lý, phần thưởng đặt sai, hay giả thuyết không hợp lý (mục 5.4)? Vì sao?
+   - (a) Một tác tử chơi cờ vua được thưởng $+1$ mỗi khi chiếu tướng và thua phần lớn các ván.
+   - (b) Đến đích nhanh nhất mà xác suất va chạm không vượt một ngưỡng cho trước.
+   - (c) Một robot giao hàng cần giao nhiều đơn nhất trong một ca, và được thưởng $1$ mỗi đơn giao xong.
+2. Trong Tình huống 01.7, mô hình phần thưởng thuộc tác tử hay môi trường? Nêu thuộc tính quyết định.
+
+::: solution Lời giải câu hỏi tự kiểm tra
+1. (a) Phần thưởng đặt sai, như Ví dụ 01.13: mục tiêu "thắng ván" viết được bằng phần thưởng $+1$ thắng, $-1$ thua, nhưng phần thưởng chiếu tướng thưởng một cách đạt chứ không thưởng điều cần đạt. (b) Giả thuyết không hợp lý. Đây là một ràng buộc an toàn: thứ tự ưu tiên của mục tiêu đảo chiều khi trộn hai chính sách với cùng một chính sách thứ ba, nên vi phạm tiên đề độc lập (Bowling và cộng sự 2023, §7.2). (c) Giả thuyết hợp lý: lợi tức là số đơn đã giao trong ca, nên chính sách có lợi tức kỳ vọng lớn hơn giao được nhiều đơn hơn theo kỳ vọng.
+2. Môi trường. Mô hình ngôn ngữ không đổi được cách mô hình phần thưởng chấm điểm trong lúc học, nên mô hình phần thưởng nằm ngoài phần tác tử điều khiển được (Định nghĩa 01.2).
+:::
+
+Mỗi hệ thống trên tìm một chính sách có lợi tức kỳ vọng lớn nhất, còn các phép tính của chương chỉ cho giá trị của một chính sách cho sẵn trên các trạng thái liệt kê được.
+
+<!-- note-topic-id: lec-01-topic-15 -->
+## Tình huống áp dụng và ứng dụng
+
+::: application Tình huống 01.9 (Bay lượn theo cột khí nóng)
+**Bài toán.** Một tàu lượn mô phỏng trong luồng khí nóng hỗn loạn cần học cách lượn lên cao, như chim bay theo cột khí nóng (Reddy và cộng sự 2016).
+
+**Mô hình hóa và giả thiết.** Tác tử là bộ điều khiển góc nghiêng và góc tấn của tàu lượn; môi trường là luồng khí và chuyển động của tàu. Phần thưởng đơn giản nhất ghi đúng mục tiêu: cuối mỗi phiên thưởng theo độ cao thu được, phạt lớn nếu chạm đất, mọi bước khác $0$.
+
+**Kết quả.** Với phiên có độ dài thực tế, việc học không thành công với phần thưởng đó. Phần thưởng học tốt nhất là, ở mỗi bước, một tổ hợp tuyến tính của vận tốc và gia tốc gió thẳng đứng ở bước trước (Sutton và Barto 2018, §16.8, tr. 455).
+
+**Giới hạn.** Trường hợp này không thuộc hai loại của mục 5.4: phần thưởng đơn giản đúng mục tiêu và giả thuyết vẫn đúng, nhưng phần thưởng đến quá trễ trên phiên dài, đúng bài toán gán công của mục 3.1.
+:::
+
 <!-- note-topic-id: lec-01-topic-14 -->
-### 6.4 Các hệ quả và các phần của học phần
+## Các hệ quả của giả thuyết và các phần của học phần
 
 Khi chấp nhận giả thuyết, mục tiêu là kỳ vọng của lợi tức, và mỗi hệ quả dưới đây đặt ra một câu hỏi.
 
 ::: remark Nhận xét 01.18 (Các hệ quả của giả thuyết phần thưởng)
-- **H1.** Vì cận $\lvert G_t\rvert\le LR_{\max}$ của mục 3.2 cần $L$ hữu hạn, nên khi lượt không giới hạn độ dài, lợi tức và chính sách tốt nhất phải được định nghĩa lại.
+- **H1.** Vì cận $\lvert G_t\rvert\le LR_{\max}$ của mục 3.2 cần $L$ hữu hạn, nên khi phiên không giới hạn độ dài, lợi tức và chính sách tốt nhất phải được định nghĩa lại.
 - **H2.** Vì giá trị là kỳ vọng dưới luật của môi trường, nên biết mô hình thì giá trị tính được bằng phép tính, không cần thử, như Ví dụ 01.9.
 - **H3.** Vì phần thưởng đến trễ và chỉ đánh giá hành động đã chọn (Nhận xét 01.6), nên khi không có mô hình, tác tử phải học từ kinh nghiệm: gán công (credit assignment) cho các nước trước một phần thưởng, như nước 4 của ván thắng, và cân bằng thăm dò với khai thác (exploitation), tức chọn hành động đang tốt nhất.
 - **H4.** Vì mục tiêu đo qua giá trị của từng trạng thái, nên khi số trạng thái lớn, như $10^{20}$ thế cờ của backgammon (Nhận xét 01.1), giá trị phải tổng quát hóa sang trạng thái chưa gặp.
 - **H5.** Vì mục tiêu là một số phụ thuộc chính sách, nên có thể chỉnh chính sách trực tiếp để số đó tăng, như mạng chính sách của AlphaGo (mục 4.1).
 - **H6.** Vì giá trị là kỳ vọng dưới luật của môi trường, nên một ước lượng của luật đó, học từ dữ liệu như Ví dụ 01.11, đủ để tính giá trị bằng lập kế hoạch.
-- **H7.** Vì giả thuyết xét một tác tử với một phần thưởng cho sẵn, nên phải học được khi nới hai điều đó: khi có nhiều tác tử, mỗi tác tử một phần thưởng, các tác tử khác làm môi trường đổi theo thời gian, như khi O cũng học và $\sigma$ đổi dần (Sutton và Barto 2018, Bài tập 1.1); khi mục tiêu khó viết thành số, phần thưởng phải học từ sở thích của con người, như Tình huống 01.5.
+- **H7.** Vì giả thuyết xét một tác tử với một phần thưởng cho sẵn, nên phải học được khi nới hai điều đó: khi có nhiều tác tử, mỗi tác tử một phần thưởng, các tác tử khác làm môi trường đổi theo thời gian, như khi O cũng học và $\sigma$ đổi dần (Sutton và Barto 2018, Bài tập 1.1); khi mục tiêu khó viết thành số, phần thưởng phải học từ sở thích của con người, như Tình huống 01.7.
 :::
 
 Hệ quả H3 có một dạng đơn giản nhất.
 
 ::: definition Định nghĩa 01.19 (Bài toán chọn lặp lại một bước)
-**Bài toán chọn lặp lại một bước** (multi-armed bandit) là trường hợp mỗi lượt chỉ gồm một hành động, chọn trong một tập hữu hạn cố định; mọi lượt bắt đầu từ cùng một tình huống; phần thưởng của mỗi hành động có một phân phối cố định chưa biết, độc lập giữa các lượt. Lợi tức của một lượt bằng phần thưởng của hành động đó, và giá trị của một hành động là kỳ vọng của phần thưởng ấy.
+**Bài toán chọn lặp lại một bước** (multi-armed bandit) là trường hợp mỗi phiên chỉ gồm một hành động, chọn trong một tập hữu hạn cố định; mọi phiên bắt đầu từ cùng một tình huống; phần thưởng của mỗi hành động có một phân phối cố định chưa biết, độc lập giữa các phiên. Lợi tức của một phiên bằng phần thưởng của hành động đó, và giá trị của một hành động là kỳ vọng của phần thưởng ấy.
 :::
 
-Một hệ thống chọn một trong ba mẫu quảng cáo cho mỗi người dùng mới, không dùng thông tin về người dùng, xác suất nhấp của mỗi mẫu không đổi theo thời gian, nhận $1$ nếu người dùng nhấp và $0$ nếu không: mỗi lượt là một lần chọn từ cùng một tình huống. Khác Tình huống 01.4, mỗi người dùng chỉ được chọn một lần. Không có phần thưởng trễ, không cần gán công; chỉ còn cân bằng thăm dò với khai thác của hệ quả H3. Tình huống 01.5 không thuộc dạng này: mỗi lượt bắt đầu từ một câu lệnh mới.
+Một hệ thống chọn một trong ba mẫu quảng cáo cho mỗi người dùng mới, không dùng thông tin về người dùng, xác suất nhấp của mỗi mẫu không đổi theo thời gian, nhận $1$ nếu người dùng nhấp và $0$ nếu không: mỗi phiên là một lần chọn từ cùng một tình huống. Khác Tình huống 01.4, mỗi người dùng chỉ được chọn một lần. Không có phần thưởng trễ, không cần gán công; chỉ còn cân bằng thăm dò với khai thác của hệ quả H3. Tình huống 01.7 không thuộc dạng này: mỗi phiên bắt đầu từ một câu lệnh mới.
 
 ![Sơ đồ ba cột nối bằng mũi tên: cột hệ quả H1 đến H7, cột bảy phần I đến VII, cột các bài 02 đến 13 thuộc mỗi phần.](img/lec-01/he-qua-cac-phan-deck.svg)
 
@@ -1089,32 +1204,7 @@ Sơ đồ trên nối mỗi hệ quả với một phần của học phần.
 
 Các phần nới dần giả thiết: phần II biết mô hình, phần III bỏ mô hình nhưng giữ bảng giá trị, phần IV bỏ bảng, phần V tối ưu chính sách trực tiếp, phần VI học lại mô hình, phần VII bỏ khung một tác tử, một phần thưởng cho sẵn.
 
-**Câu hỏi tự kiểm tra.**
-
-1. Mục tiêu "đến đích nhanh nhất mà xác suất va chạm không vượt một ngưỡng cho trước" thuộc loại nào ở mục 6.3: phần thưởng đặt sai hay giả thuyết gặp khó? Vì sao?
-2. Một tác tử chơi cờ vua được thưởng $+1$ mỗi khi chiếu tướng và thua phần lớn các ván. Đây là trường hợp nào ở mục 6.3?
-3. DQN (Tình huống 01.3) thay bảng giá trị bằng một mạng nơ-ron. Hệ quả nào dẫn tới việc này, và phần nào của học phần xử lý nó?
-
-::: solution Lời giải câu hỏi tự kiểm tra
-1. Giả thuyết gặp khó. Đây là một ràng buộc an toàn: thứ tự ưu tiên của mục tiêu đảo chiều khi trộn hai chính sách với cùng một chính sách thứ ba, nên vi phạm tiên đề độc lập (Bowling và cộng sự 2023, §7.2).
-2. Phần thưởng đặt sai, như Ví dụ 01.13: mục tiêu "thắng ván" viết được bằng phần thưởng $+1$ thắng, $-1$ thua, nhưng phần thưởng chiếu tướng thưởng một cách đạt chứ không thưởng điều cần đạt.
-3. Hệ quả H4: số trạng thái quá lớn để lưu một giá trị cho mỗi trạng thái. Phần IV, Xấp xỉ hàm.
-:::
-
-Các định nghĩa của chương chỉ dùng cho lượt có nhiều nhất $L$ chuyển và chưa nói thế nào là chính sách tốt nhất, hai câu hỏi của hệ quả H1.
-
-<!-- note-topic-id: lec-01-topic-15 -->
-## Tình huống áp dụng và ứng dụng
-
-::: application Tình huống 01.6 (Bay lượn theo cột khí nóng)
-**Bài toán.** Một tàu lượn mô phỏng trong luồng khí nóng hỗn loạn cần học cách lượn lên cao, như chim bay theo cột khí nóng (Reddy và cộng sự 2016).
-
-**Mô hình hóa và giả thiết.** Tác tử là bộ điều khiển góc nghiêng và góc tấn của tàu lượn; môi trường là luồng khí và chuyển động của tàu. Phần thưởng đơn giản nhất ghi đúng mục tiêu: cuối mỗi lượt thưởng theo độ cao thu được, phạt lớn nếu chạm đất, mọi bước khác $0$.
-
-**Kết quả.** Với lượt có độ dài thực tế, việc học không thành công với phần thưởng đó. Phần thưởng học tốt nhất là, ở mỗi bước, một tổ hợp tuyến tính của vận tốc và gia tốc gió thẳng đứng ở bước trước (Sutton và Barto 2018, §16.8, tr. 455).
-
-**Giới hạn.** Trường hợp này không thuộc hai loại của mục 6.3: phần thưởng đơn giản đúng mục tiêu và giả thuyết vẫn đúng, nhưng phần thưởng đến quá trễ trên lượt dài, đúng khó khăn gán công của hệ quả H3.
-:::
+Các định nghĩa của chương chỉ dùng cho phiên có nhiều nhất $L$ bước và chưa nói thế nào là chính sách tốt nhất, hai câu hỏi của hệ quả H1.
 
 ## Tóm tắt chương
 
@@ -1124,17 +1214,19 @@ Các định nghĩa của chương chỉ dùng cho lượt có nhiều nhất $L
 - Chính sách $\pi(a\mid s)$ là phân phối trên $\mathcal A(s)$; chính sách tất định $s\mapsto\pi(s)\in\mathcal A(s)$ ứng với $\pi(a\mid s)=1$ khi $a=\pi(s)$; ở $q$, $\pi_u(6\mid q)=\tfrac12$, $\pi_d(q)=6$ (Định nghĩa 01.11, 01.12).
 - Giá trị $v_\pi(s)=\mathbb E_\pi[G_t\mid S_t=s]$ gắn với chính sách: $v_{\pi_u}(q)=\tfrac12$, $v_{\pi_w}(q)=v_{\pi_d}(q)=1$; với mã hóa $(1,0,0)$, giá trị là xác suất thắng (Định nghĩa 01.13).
 - Mô hình dự báo $(S_{t+1},R_{t+1})$ từ $(S_t,A_t)$; với luật và $\sigma$, kỳ vọng sau nước 1, 4, 6, 9 ở $p$ là $\tfrac23,\tfrac13,\tfrac23,1$; với $\hat\sigma$ sai, cả bốn bằng $1$ (Định nghĩa 01.15).
-- TD-Gammon, AlphaGo, DQN, hệ thống quảng cáo và InstructGPT đều mô tả được bằng tác tử, môi trường, hành động và phần thưởng (mục 5).
 - Giả thuyết phần thưởng quy mục tiêu về kỳ vọng của tổng một tín hiệu vô hướng; ở $p'$, đổi $(1,0,0)$ sang $(1,0,-1)$ đổi nước đứng đầu từ ô 6 sang ô 4. Thưởng ăn quân là phần thưởng đặt sai; ràng buộc an toàn là mục tiêu giả thuyết không biểu diễn được. Bảy hệ quả H1–H7 ứng với bảy phần của học phần (Nhận xét 01.17, 01.18).
+- Tám hệ thống, từ TD-Gammon, AlphaGo, DQN và quảng cáo tới robot bốn chân, xe tự hành, InstructGPT và DeepSeek-R1-Zero, đều mô tả được bằng tác tử, môi trường, hành động và phần thưởng (mục 5.3).
 
 **Câu hỏi ôn cuối chương.**
 
 1. Người chơi O đổi cách chơi: từ nay O luôn đánh nước thắng ngay khi có. Kỳ vọng của lợi tức sau bốn nước ở $p$, khi X tiếp theo $\pi_w$, đổi thế nào? Đại lượng nào của X phải đổi theo: chính sách, giá trị hay mô hình?
 2. Khẳng định sau sai ở đâu: giá trị của thế cờ sau nước thắng bằng $1$ vì X vừa nhận phần thưởng $1$.
+3. DQN (Tình huống 01.3) thay bảng giá trị bằng một mạng nơ-ron. Hệ quả nào dẫn tới việc này, và phần nào của học phần xử lý nó?
 
 ::: solution Lời giải câu hỏi ôn cuối chương
 1. Sau nước 1, 4 hoặc 6, O đánh ô 9 và thắng, nên ba kỳ vọng thành $0$; nước 9 vẫn cho $1$ (Nhận xét 01.1). Môi trường đổi, nên mô hình của X phải đổi, và giá trị dưới $\pi_w$ đổi theo. $\pi_w$ không dùng $\sigma$ nên không đổi; nước có kỳ vọng lớn nhất vẫn là ô 9.
-2. Phần thưởng $1$ là $R_{t+1}$ của chuyển cuối, nằm trong $G_t$ của thế cờ trước nước thắng. Thế cờ sau nước thắng là trạng thái kết thúc, có $G_T=0$ và giá trị $0$ (Định nghĩa 01.10, 01.13).
+2. Phần thưởng $1$ là $R_{t+1}$ của bước cuối, nằm trong $G_t$ của thế cờ trước nước thắng. Thế cờ sau nước thắng là trạng thái kết thúc, có $G_T=0$ và giá trị $0$ (Định nghĩa 01.10, 01.13).
+3. Hệ quả H4: số trạng thái quá lớn để lưu một giá trị cho mỗi trạng thái. Phần IV, Xấp xỉ hàm.
 :::
 
 ## Bài tập củng cố
@@ -1144,9 +1236,9 @@ Các định nghĩa của chương chỉ dùng cho lượt có nhiều nhất $L
 ::: exercise Bài tập 01.10 (Thế cờ $p''$)
 Thế cờ $p''$: X ở ô 3, 4 và 9; O ở ô 1, 5 và 7; các ô 2, 6, 8 trống. Ván này X đi trước. Phần thưởng của X theo Định nghĩa 01.10.
 
-- (a) Xác định tác tử, môi trường, ai đến phiên, và tập hành động hợp lệ $\mathcal A(p'')$.
+- (a) Xác định tác tử, môi trường, đến lượt ai đi, và tập hành động hợp lệ $\mathcal A(p'')$.
 - (b) Một chương trình cho X chọn ô 5. Chương trình đó sai ở đâu?
-- (c) X đánh ô 6. Xác định $R_{t+1}$, lượt có kết thúc không, và giá trị của trạng thái ngay sau nước đó dưới mọi chính sách $\pi$ của X.
+- (c) X đánh ô 6. Xác định $R_{t+1}$, ván có kết thúc không, và giá trị của trạng thái ngay sau nước đó dưới mọi chính sách $\pi$ của X.
 :::
 
 ::: hint
@@ -1154,11 +1246,11 @@ Kiểm tra cột 3–6–9 sau khi X đánh ô 6.
 :::
 
 ::: solution
-**Câu (a).** Tác tử là X; môi trường gồm bàn cờ, luật chơi và O. X đi trước và hai bên cùng có ba quân, nên bây giờ đến phiên X. Chưa ai thắng: mỗi đường đã đầy (1–5–9, 3–5–7, 1–4–7) có cả X lẫn O. Tập hành động hợp lệ là $\mathcal A(p'')=\{2,6,8\}$.
+**Câu (a).** Tác tử là X; môi trường gồm bàn cờ, luật chơi và O. X đi trước và hai bên cùng có ba quân, nên bây giờ đến lượt X đi. Chưa ai thắng: mỗi đường đã đầy (1–5–9, 3–5–7, 1–4–7) có cả X lẫn O. Tập hành động hợp lệ là $\mathcal A(p'')=\{2,6,8\}$.
 
 **Câu (b).** Ô 5 đã có quân O, nên $5\notin\mathcal A(p'')$; quy tắc đặt xác suất lên một hành động không hợp lệ, nên không phải chính sách (Định nghĩa 01.11).
 
-**Câu (c).** Sau khi X đánh ô 6, X có ô 3, 6, 9 trên cột 3–6–9, nên X thắng: $R_{t+1}=1$ và lượt kết thúc. Thế cờ đó là trạng thái kết thúc (Định nghĩa 01.10), nên giá trị của nó bằng $0$ dưới mọi $\pi$ (Định nghĩa 01.13).
+**Câu (c).** Sau khi X đánh ô 6, X có ô 3, 6, 9 trên cột 3–6–9, nên X thắng: $R_{t+1}=1$ và ván kết thúc. Thế cờ đó là trạng thái kết thúc (Định nghĩa 01.10), nên giá trị của nó bằng $0$ dưới mọi $\pi$ (Định nghĩa 01.13).
 :::
 
 ### Mức tính toán hoặc chứng minh
@@ -1175,9 +1267,9 @@ Dùng $G_T=0$ và $G_t=R_{t+1}+G_{t+1}$, tính từ cuối về đầu.
 :::
 
 ::: solution
-**Câu (a).** X không thắng ở chuyển nào, nên $(R_1,R_2,R_3,R_4)=(0,0,0,0)$, và $G_4=G_3=G_2=G_1=G_0=0$.
+**Câu (a).** X không thắng ở bước nào, nên $(R_1,R_2,R_3,R_4)=(0,0,0,0)$, và $G_4=G_3=G_2=G_1=G_0=0$.
 
-**Câu (b).** Từ góc nhìn của O, O là tác tử và X thuộc môi trường. Phần thưởng của O bằng $1$ ở chuyển O thắng và $0$ ở các chuyển khác, nên lợi tức của O từ đầu ván là $1$.
+**Câu (b).** Từ góc nhìn của O, O là tác tử và X thuộc môi trường. Phần thưởng của O bằng $1$ ở bước O thắng và $0$ ở các bước khác, nên lợi tức của O từ đầu ván là $1$.
 :::
 
 ### Mức vận dụng
@@ -1229,26 +1321,26 @@ Chính sách cho phân phối trên hành động; hàm giá trị cho một s�
 
 ### Định lý phần thưởng Markov
 
-Phát biểu tường minh của giả thuyết phần thưởng do Michael Littman gợi ý (Sutton và Barto 2018, ghi chú thư mục của §3.2, tr. 70). Bowling, Martin, Abel và Dabney (2023) biến giả thuyết thành một phát biểu chứng minh được. Đối tượng của họ là một quan hệ sở thích trên các phân phối xác suất của lịch sử: với hai phân phối $\mu$, $\nu$ của diễn biến, người thiết kế thích $\mu$ hơn $\nu$, thích $\nu$ hơn $\mu$, hay coi hai bên như nhau. Bài nêu bốn giả thiết về cách đọc phát biểu của Sutton và Barto: mục tiêu là một quan hệ sở thích trên các phân phối của lịch sử hữu hạn; một chính sách hơn chính sách khác khi phân phối lịch sử nó tạo ra được ưu tiên từ một độ dài nào đó trở đi; "kỳ vọng của tổng tích lũy" là kỳ vọng của tổng phần thưởng nhân với hệ số chiết khấu phụ thuộc chuyển, có thể bằng $1$; và "hiểu thỏa đáng" nghĩa là với mỗi mục tiêu có một phần thưởng xếp các chính sách đúng như mục tiêu.
+Phát biểu tường minh của giả thuyết phần thưởng do Michael Littman gợi ý (Sutton và Barto 2018, ghi chú thư mục của §3.2, tr. 70). Bowling, Martin, Abel và Dabney (2023) biến giả thuyết thành một phát biểu chứng minh được. Đối tượng của họ là một quan hệ sở thích trên các phân phối xác suất của lịch sử: với hai phân phối $\mu$, $\nu$ của diễn biến, người thiết kế thích $\mu$ hơn $\nu$, thích $\nu$ hơn $\mu$, hay coi hai bên như nhau. Bài nêu bốn giả thiết về cách đọc phát biểu của Sutton và Barto: mục tiêu là một quan hệ sở thích trên các phân phối của lịch sử hữu hạn; một chính sách hơn chính sách khác khi phân phối lịch sử nó tạo ra được ưu tiên từ một độ dài nào đó trở đi; "kỳ vọng của tổng tích lũy" là kỳ vọng của tổng phần thưởng nhân với hệ số chiết khấu phụ thuộc bước, có thể bằng $1$; và "hiểu thỏa đáng" nghĩa là với mỗi mục tiêu có một phần thưởng xếp các chính sách đúng như mục tiêu.
 
 Năm tiên đề trên quan hệ sở thích gồm:
 
 - **đầy đủ** (completeness): hai phân phối bất kỳ so sánh được;
 - **bắc cầu** (transitivity): thích $\mu$ hơn $\nu$ và thích $\nu$ hơn $\rho$ thì thích $\mu$ hơn $\rho$;
-- **độc lập** (independence) và **liên tục** (continuity), như ở mục 6.3;
-- **bàng quan theo thời gian γ** (temporal γ-indifference), tiên đề ràng buộc sở thích giữa các lịch sử bắt đầu bằng cùng một chuyển.
+- **độc lập** (independence) và **liên tục** (continuity), như ở mục 5.4;
+- **bàng quan theo thời gian γ** (temporal γ-indifference), tiên đề ràng buộc sở thích giữa các lịch sử bắt đầu bằng cùng một bước.
 
 Bốn tiên đề đầu là các tiên đề của von Neumann và Morgenstern; chúng đúng khi và chỉ khi sở thích là so sánh kỳ vọng của một hàm số $u$ trên lịch sử, gọi là hàm lợi ích (utility).
 
-**Phát biểu** (Bowling và cộng sự 2023, Định lý 4.1). Dưới bốn giả thiết của bài, một quan hệ sở thích trên các phân phối của lịch sử thỏa năm tiên đề khi và chỉ khi tồn tại một hàm lợi ích $u$ trên lịch sử, bằng $0$ trên lịch sử rỗng, một hàm phần thưởng $r$ trên chuyển và một hệ số chiết khấu phụ thuộc chuyển $\gamma(\tau)\in[0,1]$ sao cho sở thích là so sánh kỳ vọng của $u$, và với mọi chuyển $\tau$ ghép trước một lịch sử $h$,
+**Phát biểu** (Bowling và cộng sự 2023, Định lý 4.1). Dưới bốn giả thiết của bài, một quan hệ sở thích trên các phân phối của lịch sử thỏa năm tiên đề khi và chỉ khi tồn tại một hàm lợi ích $u$ trên lịch sử, bằng $0$ trên lịch sử rỗng, một hàm phần thưởng $r$ trên các bước và một hệ số chiết khấu phụ thuộc bước $\gamma(\tau)\in[0,1]$ sao cho sở thích là so sánh kỳ vọng của $u$, và với mọi bước $\tau$ ghép trước một lịch sử $h$,
 
 $$
 u(\tau\cdot h)=r(\tau)+\gamma(\tau)\,u(h).
 $$
 
-Hàm $r$ chỉ phụ thuộc chuyển vừa xảy ra, như phần thưởng của Định nghĩa 01.7. Hệ số $\gamma(\tau)$ nhân giá trị của phần lịch sử sau chuyển $\tau$, nên phần thưởng càng về sau càng có thể bị giảm trọng số; khai triển hệ thức dọc một lượt cho tổng các phần thưởng, mỗi phần thưởng nhân với tích các hệ số của những chuyển trước nó. Khi mọi $\gamma(\tau)=1$ và lượt hữu hạn, $u$ là lợi tức $G_0$ của Định nghĩa 01.8, đúng cách đo của chương này.
+Hàm $r$ chỉ phụ thuộc bước vừa xảy ra, như phần thưởng của Định nghĩa 01.7. Hệ số $\gamma(\tau)$ nhân giá trị của phần lịch sử sau bước $\tau$, nên phần thưởng càng về sau càng có thể bị giảm trọng số; khai triển hệ thức dọc một phiên cho tổng các phần thưởng, mỗi phần thưởng nhân với tích các hệ số của những bước trước nó. Khi mọi $\gamma(\tau)=1$ và phiên hữu hạn, $u$ là lợi tức $G_0$ của Định nghĩa 01.8, đúng cách đo của chương này.
 
-Định lý cho một cách kiểm các trường hợp của mục 6.3. Mục tiêu phạt theo phương sai vi phạm tiên đề thứ năm. Bài báo dựng một bài toán có ràng buộc với hai hành động $\text{trái}$, $\text{phải}$ chọn hai lần: chính sách $\pi_1$ chọn $\text{phải}$ rồi tung đồng xu giữa $\text{trái}$ và $\text{phải}$, chính sách $\pi_2$ luôn chọn $\text{trái}$, và $\pi_1$ được ưu tiên hơn $\pi_2$; trộn cả hai với cùng chính sách $\pi_3$ luôn chọn $\text{phải}$ thì thứ tự đảo, trái tiên đề độc lập. Một ví dụ tương tự vi phạm tiên đề liên tục. Với nhiều mục tiêu, bỏ tiên đề liên tục cho phép một lợi ích nhiều chiều; phần thưởng nhiều chiều biểu diễn được nhiều sở thích hơn, nhưng phải trả giá bằng việc vi phạm ít nhất một tiên đề.
+Định lý cho một cách kiểm các trường hợp của mục 5.4. Mục tiêu phạt theo phương sai vi phạm tiên đề thứ năm. Bài báo dựng một bài toán có ràng buộc với hai hành động $\text{trái}$, $\text{phải}$ chọn hai lần: chính sách $\pi_1$ chọn $\text{phải}$ rồi tung đồng xu giữa $\text{trái}$ và $\text{phải}$, chính sách $\pi_2$ luôn chọn $\text{trái}$, và $\pi_1$ được ưu tiên hơn $\pi_2$; trộn cả hai với cùng chính sách $\pi_3$ luôn chọn $\text{phải}$ thì thứ tự đảo, trái tiên đề độc lập. Một ví dụ tương tự vi phạm tiên đề liên tục. Với nhiều mục tiêu, bỏ tiên đề liên tục cho phép một lợi ích nhiều chiều; phần thưởng nhiều chiều biểu diễn được nhiều sở thích hơn, nhưng phải trả giá bằng việc vi phạm ít nhất một tiên đề.
 
 ### Một giả thuyết khác: "phần thưởng là đủ"
 
@@ -1256,23 +1348,26 @@ Silver, Singh, Precup và Sutton (2021) phát biểu một giả thuyết rộng
 
 ### Chính sách tất định tốt nhất trong Tic-tac-toe
 
-Khi $\sigma$ cố định, bài toán quan sát đầy đủ và lượt dài nhiều nhất $L=5$ nước. Đi ngược từ các thế cờ kết thúc, ở mỗi thế cờ chọn một nước có kỳ vọng của lợi tức sau nước lớn nhất; các lựa chọn đó ghép thành một chính sách tất định tốt nhất đồng thời ở mọi thế cờ. Khi O là đối thủ xấu nhất cho X, Tic-tac-toe là trò chơi hữu hạn có thông tin đầy đủ: O thấy nước của X rồi mới đi, nên tung đồng xu không làm X được nhiều hơn trong trường hợp xấu nhất, và cũng có một chính sách tất định tốt nhất. Dưới $\sigma$, từ bàn trống với X đi trước, $v_{\pi_d}=\tfrac{59}{64}$, còn chính sách tốt nhất cho $\tfrac{191}{192}$. Khi O là đối thủ xấu nhất, $\pi_d$ cũng không tốt nhất: từ bàn trống, một đối thủ biết quy tắc của $\pi_d$ thắng X qua ván X 1, O 2, X 3, O 7, X 4, O 8, X 5, O 9, vì nước O 8 tạo hai đe dọa ở ô 5 và ô 9 mà $\pi_d$ chỉ chặn ô 5.
+Khi $\sigma$ cố định, bài toán quan sát đầy đủ và ván dài nhiều nhất $L=5$ nước. Đi ngược từ các thế cờ kết thúc, ở mỗi thế cờ chọn một nước có kỳ vọng của lợi tức sau nước lớn nhất; các lựa chọn đó ghép thành một chính sách tất định tốt nhất đồng thời ở mọi thế cờ. Khi O là đối thủ xấu nhất cho X, Tic-tac-toe là trò chơi hữu hạn có thông tin đầy đủ: O thấy nước của X rồi mới đi, nên tung đồng xu không làm X được nhiều hơn trong trường hợp xấu nhất, và cũng có một chính sách tất định tốt nhất. Dưới $\sigma$, từ bàn trống với X đi trước, $v_{\pi_d}=\tfrac{59}{64}$, còn chính sách tốt nhất cho $\tfrac{191}{192}$. Khi O là đối thủ xấu nhất, $\pi_d$ cũng không tốt nhất: từ bàn trống, một đối thủ biết quy tắc của $\pi_d$ thắng X qua ván X 1, O 2, X 3, O 7, X 4, O 8, X 5, O 9, vì nước O 8 tạo hai đe dọa ở ô 5 và ô 9 mà $\pi_d$ chỉ chặn ô 5.
 
 ### Chính sách trên lịch sử khi quan sát một phần
 
-Định nghĩa 01.11 gán phân phối cho từng trạng thái. Khi robot của Ví dụ 01.2 biết mình bắt đầu ở ô 1, lịch sử phân biệt được ô 1 và ô 3 dù quan sát như nhau: ở ô 1 đầu lượt, $H_0=(\text{sạch})$; ở ô 3 sau hai lần $\text{phải}$ từ ô 1, lịch sử chứa hai hành động $\text{phải}$. Khi tác tử không quan sát được trạng thái, một quy tắc tác tử thực hiện được chỉ dùng được dữ liệu nó có, tức lịch sử $H_t$ của Định nghĩa 01.3. Chính sách trên lịch sử gán cho mỗi lịch sử $h$ một phân phối $\pi(\cdot\mid h)$ trên tập hành động hợp lệ, và giá trị của $h$ dưới $\pi$ là $v_\pi(h)=\mathbb E_\pi[G_t\mid H_t=h]$.
+Định nghĩa 01.11 gán phân phối cho từng trạng thái. Khi robot của Ví dụ 01.2 biết mình bắt đầu ở ô 1, lịch sử phân biệt được ô 1 và ô 3 dù quan sát như nhau: ở ô 1 đầu phiên, $H_0=(\text{sạch})$; ở ô 3 sau hai lần $\text{phải}$ từ ô 1, lịch sử chứa hai hành động $\text{phải}$. Khi tác tử không quan sát được trạng thái, một quy tắc tác tử thực hiện được chỉ dùng được dữ liệu nó có, tức lịch sử $H_t$ của Định nghĩa 01.3. Chính sách trên lịch sử gán cho mỗi lịch sử $h$ một phân phối $\pi(\cdot\mid h)$ trên tập hành động hợp lệ, và giá trị của $h$ dưới $\pi$ là $v_\pi(h)=\mathbb E_\pi[G_t\mid H_t=h]$.
 
 Với robot bắt đầu ở ô 1, quy tắc "ba lần đầu chọn $\text{phải}$, lần thứ tư chọn $\text{hút}$" là một chính sách trên lịch sử: nó đếm số hành động trong $H_t$. Nó cho lợi tức $1$ như quy tắc "thấy $\text{sạch}$ thì $\text{phải}$, thấy $\text{bẩn}$ thì $\text{hút}$". Nếu robot bắt đầu ở ô 2 mà vẫn dùng quy tắc đếm, lần $\text{phải}$ thứ ba bị chặn ở cuối dãy, rồi robot hút ở ô 4: vẫn được rác nhưng tốn thêm một lần di chuyển. Với chi phí $c=0{,}1$ cho mỗi lần chọn $\text{phải}$, kể cả lần bị chặn, và $L=4$, lợi tức từ ô 2 dưới quy tắc đếm là $1-0{,}3=0{,}7$, còn dưới quy tắc dựa vào quan sát là $1-0{,}2=0{,}8$. Khi tác tử quan sát đầy đủ, như X trong Tic-tac-toe, lịch sử không thêm thông tin về trạng thái hiện tại.
 
 ## Hướng dẫn đọc thêm và tài liệu tham khảo
 
-- Sutton, R. S. và Barto, A. G. (2018), *Reinforcement Learning: An Introduction*, ấn bản 2, MIT Press: §1.1–1.5 (tr. 1–13) cho mục 1–2 và Tic-tac-toe; Chương 2 (tr. 25) cho phản hồi đánh giá; §3.1–3.2 (tr. 47–54) và ghi chú tr. 70 cho ranh giới tác tử–môi trường và giả thuyết phần thưởng; §8.1 (tr. 159–161) cho mô hình phân phối và mô hình mẫu; §16.1, §16.5–16.8 cho mục 5 và Tình huống 01.6; Bài tập 1.1 về tự chơi.
+- Sutton, R. S. và Barto, A. G. (2018), *Reinforcement Learning: An Introduction*, ấn bản 2, MIT Press: §1.1–1.5 (tr. 1–13) cho mục 1–2 và Tic-tac-toe; Chương 2 (tr. 25) cho phản hồi đánh giá; §3.1–3.2 (tr. 47–54) và ghi chú tr. 70 cho ranh giới tác tử–môi trường và giả thuyết phần thưởng; §8.1 (tr. 159–161) cho mô hình phân phối và mô hình mẫu; §16.1, §16.5–16.8 cho mục 5.4 và Tình huống 01.9; §17.4 cho định hình phần thưởng; Bài tập 1.1 về tự chơi.
 - Bài giảng gốc (2025–2026), *Reinforcement Learning and Planning*, bài 1, Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội.
 - Tesauro, G. (1995), "Temporal difference learning and TD-Gammon", *Communications of the ACM* 38(3), tr. 58–68.
 - Mnih, V. và cộng sự (2015), "Human-level control through deep reinforcement learning", *Nature* 518(7540), tr. 529–533.
 - Silver, D. và cộng sự (2016), "Mastering the game of Go with deep neural networks and tree search", *Nature* 529(7587), tr. 484–489.
 - Theocharous, G., Thomas, P. S. và Ghavamzadeh, M. (2015), "Personalized ad recommendation systems for life-time value optimization with guarantees", *Proceedings of IJCAI 2015*, tr. 1806–1811.
 - Ouyang, L. và cộng sự (2022), "Training language models to follow instructions with human feedback", *Advances in Neural Information Processing Systems* 35, arXiv:2203.02155, §3.5.
+- Hwangbo, J. và cộng sự (2019), "Learning agile and dynamic motor skills for legged robots", *Science Robotics* 4(26), eaau5872.
+- Kendall, A. và cộng sự (2019), "Learning to drive in a day", *Proceedings of the IEEE International Conference on Robotics and Automation (ICRA) 2019*, arXiv:1807.00412.
+- DeepSeek-AI (2025), "DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning", arXiv:2501.12948, §2.2.
 - Reddy, G., Celani, A., Sejnowski, T. J. và Vergassola, M. (2016), "Learning to soar in turbulent environments", *Proceedings of the National Academy of Sciences* 113(33), tr. E4877–E4884.
 - Clark, J. và Amodei, D. (2016), "Faulty reward functions in the wild", blog OpenAI, 21/12/2016, https://openai.com/index/faulty-reward-functions/.
 - Skalse, J., Howe, N. H. R., Krasheninnikov, D. và Krueger, D. (2022), "Defining and characterizing reward hacking", *Advances in Neural Information Processing Systems* 35, arXiv:2209.13085.

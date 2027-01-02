@@ -4,11 +4,11 @@ Tệp gồm bốn bài, Bài tập 01.14–01.17, đánh số tiếp theo mườ
 
 | Mạch | Mở phần | Bài tập |
 | --- | --- | --- |
-| 2. Tác tử, môi trường và tín hiệu học | [Mở phần](lecture-01-gioi-thieu-hoc-tang-cuong.html#/2/1) | ghi chú: 01.1, 01.2 |
+| 2. Tác tử và Môi trường | [Mở phần](lecture-01-gioi-thieu-hoc-tang-cuong.html#/2/1) | ghi chú: 01.1, 01.2 |
 | 3. Phần thưởng và lợi tức | [Mở phần](lecture-01-gioi-thieu-hoc-tang-cuong.html#/3/1) | ghi chú: 01.3, 01.4, 01.11 |
 | 4. Chính sách, hàm giá trị và mô hình | [Mở phần](lecture-01-gioi-thieu-hoc-tang-cuong.html#/4/1) | 01.14, 01.15, 01.16; ghi chú: 01.5, 01.6, 01.7, 01.8, 01.10 |
-| 5. Ứng dụng của Học tăng cường | [Mở phần](lecture-01-gioi-thieu-hoc-tang-cuong.html#/5/1) | ghi chú: 01.12, 01.13 |
-| 6. Giả thuyết phần thưởng và các phần của học phần | [Mở phần](lecture-01-gioi-thieu-hoc-tang-cuong.html#/6/1) | 01.17; ghi chú: 01.9 |
+| 5. Giả thuyết phần thưởng và ứng dụng của Học tăng cường | [Mở phần](lecture-01-gioi-thieu-hoc-tang-cuong.html#/5/1) | ghi chú: 01.9, 01.12, 01.13 |
+| 6. Tổng kết | [Mở phần](lecture-01-gioi-thieu-hoc-tang-cuong.html#/6/1) | 01.17 |
 
 ## Hướng dẫn và ký hiệu
 
@@ -18,20 +18,20 @@ Ký hiệu, quy ước và số hiệu theo ghi chú bài giảng Bài 01. Số 
 
 - Bàn $3\times3$, ô đánh số 1 đến 9 theo hàng, từ trái sang phải và từ trên xuống dưới; nước $a$ là nước đánh ô $a$.
 - Tám đường thẳng hàng: ba hàng 1–2–3, 4–5–6, 7–8–9; ba cột 1–4–7, 2–5–8, 3–6–9; hai đường chéo 1–5–9, 3–5–7.
-- Thế cờ $p$ (Ví dụ 01.1): X ở ô 3, 5; O ở ô 2, 7, 8; các ô 1, 4, 6, 9 trống; đến phiên X. O đe dọa đường 7–8–9 ở ô 9.
-- Thế cờ sau nước đi (afterstate) $\tilde s$ là thế cờ ngay sau nước của X, đến phiên O (Định nghĩa 01.10). $\tilde s_a$ là thế cờ sau nước đi khi X đánh ô $a$ từ $p$; chẳng hạn $\tilde s_1$ có X ở ô 1, 3, 5, O ở ô 2, 7, 8 và các ô 4, 6, 9 trống.
+- Thế cờ $p$ (Ví dụ 01.1): X ở ô 3, 5; O ở ô 2, 7, 8; các ô 1, 4, 6, 9 trống; đến lượt X đi. O đe dọa đường 7–8–9 ở ô 9.
+- Thế cờ sau nước đi (afterstate) $\tilde s$ là thế cờ ngay sau nước của X, đến lượt O đi (Định nghĩa 01.10). $\tilde s_a$ là thế cờ sau nước đi khi X đánh ô $a$ từ $p$; chẳng hạn $\tilde s_1$ có X ở ô 1, 3, 5, O ở ô 2, 7, 8 và các ô 4, 6, 9 trống.
 
 **Bài toán Tic-tac-toe** (Định nghĩa 01.10).
 
 - Tác tử là người chơi X; môi trường gồm bàn cờ, luật chơi và người chơi O.
 - O chọn nước theo một quy tắc ngẫu nhiên cố định $\sigma(\cdot\mid\tilde s)$ trên các ô trống của $\tilde s$; khi đề không nói khác, $\sigma$ chọn đều. Ký hiệu $\hat\sigma$ giữ nghĩa của ghi chú: giả thiết sai "O luôn đánh ô trống có số nhỏ nhất" (Ví dụ 01.10).
-- Phần thưởng của X là $1$ ở chuyển X thắng và $0$ ở mọi chuyển khác, nên lợi tức của một ván bằng $1$ khi X thắng và $0$ khi hòa hoặc thua. Với một chính sách $\pi$ của X, giá trị $v_\pi(s)$ của một thế cờ $s$ đến phiên X là kỳ vọng của lợi tức, tức xác suất X thắng từ $s$ khi X theo $\pi$ (Định nghĩa 01.13, mục 4.2).
+- Phần thưởng của X là $1$ ở bước X thắng và $0$ ở mọi bước khác, nên lợi tức của một ván bằng $1$ khi X thắng và $0$ khi hòa hoặc thua. Với một chính sách $\pi$ của X, giá trị $v_\pi(s)$ của một thế cờ $s$ đến lượt X đi là kỳ vọng của lợi tức, tức xác suất X thắng từ $s$ khi X theo $\pi$ (Định nghĩa 01.13, mục 4.2).
 
-**Xác suất thắng khi X chơi tốt nhất.** Khi cách chơi của O đã biết, đây là xác suất thắng lớn nhất X đạt được từ một thế cờ, đến phiên X hay đến phiên O. Nó tính bằng phép liệt kê cây trò chơi của mục 1.2, thêm một bước lấy lớn nhất ở nút của X, đi từ lá lên:
+**Xác suất thắng khi X chơi tốt nhất.** Khi cách chơi của O đã biết, đây là xác suất thắng lớn nhất X đạt được từ một thế cờ, khi đến lượt X đi hay đến lượt O đi. Nó tính bằng phép liệt kê cây trò chơi của mục 1.2, thêm một bước lấy lớn nhất ở nút của X, đi từ lá lên:
 
 - lá nhận số $1$ nếu X thắng, $0$ nếu không;
-- nút đến phiên O nhận trung bình các số của nút con, theo xác suất O đánh mỗi ô;
-- nút đến phiên X nhận số lớn nhất trong các số của nút con.
+- nút đến lượt O đi nhận trung bình các số của nút con, theo xác suất O đánh mỗi ô;
+- nút đến lượt X đi nhận số lớn nhất trong các số của nút con.
 
 Phép tính dùng luật chơi và cách chơi của O làm mô hình của môi trường, nên là lập kế hoạch (Định nghĩa 01.15). Sau nước 1, 4, 6, 9 ở $p$:
 
@@ -42,20 +42,20 @@ Phép tính dùng luật chơi và cách chơi của O làm mô hình của môi
 
 - **Bảng ước lượng.** X giữ một bảng, mỗi thế cờ sau nước đi một số: ước lượng hiện tại của xác suất X thắng từ thế cờ đó. Bảng thuộc tác tử, vì X tự ghi và tự sửa nó (mục 2.2).
 - **Khởi tạo.** Ước lượng bằng $1$ ở thế cờ X có ba quân thẳng hàng, $0$ ở thế cờ bàn đầy mà X không thắng, $0{,}5$ ở mọi thế cờ khác.
-- **Chọn nước.** Ở mỗi phiên, X tra bảng ở thế cờ sau mỗi nước hợp lệ. Phần lớn các phiên, X đánh nước có ước lượng lớn nhất, gọi là nước tham lam (greedy move). Thỉnh thoảng X thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò (exploratory move), để đi tới những thế cờ có thể không bao giờ gặp nếu chỉ đánh nước tham lam.
+- **Chọn nước.** Ở mỗi lượt đi, X tra bảng ở thế cờ sau mỗi nước hợp lệ. Ở phần lớn các lượt đi, X đánh nước có ước lượng lớn nhất, gọi là nước tham lam (greedy move). Thỉnh thoảng X thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò (exploratory move), để đi tới những thế cờ có thể không bao giờ gặp nếu chỉ đánh nước tham lam.
 - **Sửa bảng.** Sau mỗi ván, X sửa bảng theo kết quả của ván: ước lượng của các thế cờ X đã đi qua trong ván tăng sau ván thắng và giảm sau ván thua hoặc hòa (với X, hòa xấu như thua). Thế cờ không đi qua giữ nguyên ước lượng, nên thế cờ chưa từng gặp giữ giá trị ban đầu.
 - **Bài toán như đã phát biểu** (tr. 8). O là một người chơi không hoàn hảo, đôi khi đi sai và để X thắng; với X, hòa và thua xấu như nhau. X cần tìm ra chỗ sai trong cách chơi của O và làm lớn xác suất thắng.
 
 ## Mức vận dụng vào bài toán Học tăng cường
 
-### Bài tập 01.14. Chơi luôn tham lam
+### Bài tập 01.14. Tham lam và thăm dò
 
-**Mức độ:** vận dụng; mục tiêu học tập 4. Trùng trang chiếu [Bài tập 01.14: chơi luôn tham lam](lecture-01-gioi-thieu-hoc-tang-cuong.html#/4/16).
+**Mức độ:** vận dụng; mục tiêu học tập 4. Trùng trang chiếu [Bài tập: tham lam và thăm dò](lecture-01-gioi-thieu-hoc-tang-cuong.html#/4/16).
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 1.3, §1.5, trang 12–13.
 
-::: exercise Bài tập 01.14 (Chơi luôn tham lam)
-Người chơi Học tăng cường X của Tic-tac-toe giữ một bảng ước lượng xác suất thắng cho mỗi thế cờ ngay sau nước của mình, khởi tạo bằng $1$ ở thế cờ X đã có ba quân thẳng hàng, $0$ ở thế cờ bàn đầy mà X không thắng và $0{,}5$ ở mọi thế cờ khác. Người chơi không tham lam phần lớn các phiên đánh nước có ước lượng lớn nhất và thỉnh thoảng thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò. Sau mỗi ván, X sửa bảng theo kết quả của ván: ước lượng của các thế cờ X đã đi qua trong ván tăng sau ván thắng và giảm sau ván thua hoặc hòa; thế cờ chưa từng gặp giữ nguyên giá trị ban đầu. Đối thủ O chơi theo một quy tắc cố định.
+::: exercise Bài tập 01.14 (Tham lam và thăm dò)
+Người chơi Học tăng cường X của Tic-tac-toe giữ một bảng ước lượng xác suất thắng cho mỗi thế cờ ngay sau nước của mình, khởi tạo bằng $1$ ở thế cờ X đã có ba quân thẳng hàng, $0$ ở thế cờ bàn đầy mà X không thắng và $0{,}5$ ở mọi thế cờ khác. Ở phần lớn các lượt đi, người chơi không tham lam đánh nước có ước lượng lớn nhất và thỉnh thoảng thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò. Sau mỗi ván, X sửa bảng theo kết quả của ván: ước lượng của các thế cờ X đã đi qua trong ván tăng sau ván thắng và giảm sau ván thua hoặc hòa; thế cờ chưa từng gặp giữ nguyên giá trị ban đầu. Đối thủ O chơi theo một quy tắc cố định.
 
 Giả sử người chơi Học tăng cường tham lam (greedy), tức luôn đánh nước dẫn tới thế cờ mà nó đánh giá tốt nhất.
 
@@ -64,11 +64,11 @@ Giả sử người chơi Học tăng cường tham lam (greedy), tức luôn đ
 :::
 
 ::: hint Gợi ý Bài tập 01.14
-Ước lượng của một thế cờ chỉ được sửa khi ván đi qua thế cờ đó. Ở thế cờ $p$ (X ở ô 3, 5; O ở ô 2, 7, 8; đến phiên X), so ước lượng của $\tilde s_1$ với ước lượng $0{,}5$ của $\tilde s_9$ sau mỗi ván thắng và mỗi ván thua bắt đầu bằng nước 1.
+Ước lượng của một thế cờ chỉ được sửa khi ván đi qua thế cờ đó. Ở thế cờ $p$ (X ở ô 3, 5; O ở ô 2, 7, 8; đến lượt X đi), so ước lượng của $\tilde s_1$ với ước lượng $0{,}5$ của $\tilde s_9$ sau mỗi ván thắng và mỗi ván thua bắt đầu bằng nước 1.
 :::
 
 ::: solution Lời giải Bài tập 01.14
-Lời giải dùng thế cờ $p$: X ở ô 3, 5; O ở ô 2, 7, 8; các ô 1, 4, 6, 9 trống; đến phiên X. Mọi ván bắt đầu từ $p$, O chọn đều, và khi nhiều nước cùng ước lượng, X chọn ô số nhỏ nhất (quy tắc phá hòa). Xác suất thắng khi X chơi tốt nhất sau nước 1, 4, 6, 9 là $\tfrac23,\tfrac13,\tfrac23,1$.
+Lời giải dùng thế cờ $p$: X ở ô 3, 5; O ở ô 2, 7, 8; các ô 1, 4, 6, 9 trống; đến lượt X đi. Mọi ván bắt đầu từ $p$, O chọn đều, và khi nhiều nước cùng ước lượng, X chọn ô số nhỏ nhất (quy tắc phá hòa). Xác suất thắng khi X chơi tốt nhất sau nước 1, 4, 6, 9 là $\tfrac23,\tfrac13,\tfrac23,1$.
 
 **Câu (a).** Có thể cả hai.
 
@@ -84,7 +84,7 @@ Kẹt không chắc chắn xảy ra. Những ván thua sau nước 1 có thể l
 
 Người chơi không tham lam có lúc đánh ô 9 bằng một nước thăm dò. Sau ô 9, mọi nước trả lời của O để lại cho X một nước thắng; khi X đánh nước đó, ván thắng, ước lượng của $\tilde s_9$ tăng lên trên $0{,}5$, và ô 9 có thể trở thành nước tham lam.
 
-**Tốt hơn.** Khi bảng đã xếp đúng thứ tự các nước, người chơi tham lam đánh nước tốt nhất ở mọi phiên, còn người chơi không tham lam vẫn có lúc đánh nước thăm dò. Ở $p$, khi ô 9 đã đứng đầu bảng, mỗi nước thăm dò là ô 1, 4 hoặc 6, với xác suất thắng khi X chơi tốt nhất về sau là $\tfrac23$, $\tfrac13$, $\tfrac23$, đều nhỏ hơn $1$. Ở những ván đó, người chơi tham lam thắng nhiều hơn.
+**Tốt hơn.** Khi bảng đã xếp đúng thứ tự các nước, người chơi tham lam đánh nước tốt nhất ở mọi lượt đi, còn người chơi không tham lam vẫn có lúc đánh nước thăm dò. Ở $p$, khi ô 9 đã đứng đầu bảng, mỗi nước thăm dò là ô 1, 4 hoặc 6, với xác suất thắng khi X chơi tốt nhất về sau là $\tfrac23$, $\tfrac13$, $\tfrac23$, đều nhỏ hơn $1$. Ở những ván đó, người chơi tham lam thắng nhiều hơn.
 
 **Câu (b).** Các vấn đề có thể xảy ra:
 
@@ -108,7 +108,7 @@ Với một bảng cố định, người chơi tham lam theo một chính sách
 **Nguồn:** Sutton và Barto (2018), Bài tập 1.1, §1.5, trang 12.
 
 ::: exercise Bài tập 01.15 (Tự chơi)
-Người chơi Học tăng cường của Tic-tac-toe giữ một bảng ước lượng xác suất thắng cho mỗi thế cờ ngay sau nước của mình, khởi tạo bằng $1$ ở thế cờ nó có ba quân thẳng hàng, $0$ ở thế cờ bàn đầy mà nó không thắng và $0{,}5$ ở mọi thế cờ khác. Phần lớn các phiên, nó đánh nước có ước lượng lớn nhất; thỉnh thoảng nó thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò. Sau mỗi ván, nó sửa bảng theo kết quả của ván: ước lượng của các thế cờ nó đã đi qua trong ván tăng sau ván thắng và giảm sau ván thua hoặc hòa; thế cờ chưa từng gặp giữ nguyên giá trị ban đầu.
+Người chơi Học tăng cường của Tic-tac-toe giữ một bảng ước lượng xác suất thắng cho mỗi thế cờ ngay sau nước của mình, khởi tạo bằng $1$ ở thế cờ nó có ba quân thẳng hàng, $0$ ở thế cờ bàn đầy mà nó không thắng và $0{,}5$ ở mọi thế cờ khác. Ở phần lớn các lượt đi, nó đánh nước có ước lượng lớn nhất; thỉnh thoảng nó thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò. Sau mỗi ván, nó sửa bảng theo kết quả của ván: ước lượng của các thế cờ nó đã đi qua trong ván tăng sau ván thắng và giảm sau ván thua hoặc hòa; thế cờ chưa từng gặp giữ nguyên giá trị ban đầu.
 
 Giả sử, thay vì chơi với một đối thủ cố định chọn nước theo một quy tắc ngẫu nhiên không đổi (random opponent), thuật toán Học tăng cường trên chơi với chính nó, cả hai bên cùng học. Cách học này gọi là tự chơi (self-play).
 
@@ -135,7 +135,7 @@ Tự chơi là trường hợp của hệ quả H7 (Nhận xét 01.18): các tá
 
 **Câu (b).** Có thể khác. Chính sách học được là chính sách tốt trước một đối thủ cụ thể. Trước một đối thủ không hoàn hảo, nước tốt có thể dựa vào chính các nước sai của đối thủ đó: người chơi của §1.5 học được cách giăng bẫy nhiều nước trước một đối thủ thiển cận (Sutton và Barto 2018, tr. 11). Khi tự chơi, đối thủ cũng học để thắng, nên những nước chỉ tốt nhờ nước sai của đối thủ không còn tốt.
 
-Xét thế cờ $r$: O ở ô 4, 5; X ở ô 8; các ô 1, 2, 3, 6, 7, 9 trống; đến phiên X. O đe dọa đường 4–5–6 ở ô 6, còn X chưa có nước thắng ngay. Ta so nước 9 với nước chặn ô 6 trước hai đối thủ, tính xác suất thắng khi X chơi tốt nhất về sau, từ lá lên như ở mục "Hướng dẫn và ký hiệu". Ở mỗi nút đến phiên O, xác suất của các ô trống theo cách chơi của đối thủ đang xét.
+Xét thế cờ $r$: O ở ô 4, 5; X ở ô 8; các ô 1, 2, 3, 6, 7, 9 trống; đến lượt X đi. O đe dọa đường 4–5–6 ở ô 6, còn X chưa có nước thắng ngay. Ta so nước 9 với nước chặn ô 6 trước hai đối thủ, tính xác suất thắng khi X chơi tốt nhất về sau, từ lá lên như ở mục "Hướng dẫn và ký hiệu". Ở mỗi nút đến lượt O đi, xác suất của các ô trống theo cách chơi của đối thủ đang xét.
 
 **O chọn đều, nước 9.** Sau nước 9, X đe dọa đường 7–8–9 ở ô 7, và còn năm ô trống 1, 2, 3, 6, 7, mỗi ô với xác suất $\tfrac15$:
 
@@ -176,7 +176,7 @@ Trước O chọn đều, nước 9 tốt hơn nước chặn ô 6, nên ngườ
 **Nguồn:** Sutton và Barto (2018), Bài tập 1.2, §1.5, trang 12.
 
 ::: exercise Bài tập 01.16 (Đối xứng)
-Bàn Tic-tac-toe $3\times3$ có ô đánh số 1 đến 9 theo hàng, từ trái sang phải và từ trên xuống dưới. Người chơi Học tăng cường X của Tic-tac-toe giữ một bảng ước lượng xác suất thắng cho mỗi thế cờ ngay sau nước của mình, khởi tạo bằng $1$ ở thế cờ X đã có ba quân thẳng hàng, $0$ ở thế cờ bàn đầy mà X không thắng và $0{,}5$ ở mọi thế cờ khác. Phần lớn các phiên, X đánh nước có ước lượng lớn nhất, thỉnh thoảng thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò. Sau mỗi ván, X sửa bảng theo kết quả của ván: ước lượng của các thế cờ X đã đi qua trong ván tăng sau ván thắng và giảm sau ván thua hoặc hòa; thế cờ chưa từng gặp giữ nguyên giá trị ban đầu.
+Bàn Tic-tac-toe $3\times3$ có ô đánh số 1 đến 9 theo hàng, từ trái sang phải và từ trên xuống dưới. Người chơi Học tăng cường X của Tic-tac-toe giữ một bảng ước lượng xác suất thắng cho mỗi thế cờ ngay sau nước của mình, khởi tạo bằng $1$ ở thế cờ X đã có ba quân thẳng hàng, $0$ ở thế cờ bàn đầy mà X không thắng và $0{,}5$ ở mọi thế cờ khác. Ở phần lớn các lượt đi, X đánh nước có ước lượng lớn nhất, thỉnh thoảng thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò. Sau mỗi ván, X sửa bảng theo kết quả của ván: ước lượng của các thế cờ X đã đi qua trong ván tăng sau ván thắng và giảm sau ván thua hoặc hòa; thế cờ chưa từng gặp giữ nguyên giá trị ban đầu.
 
 Bàn cờ có tám phép đối xứng (symmetry): bốn phép quay quanh tâm, $0^\circ$, $90^\circ$, $180^\circ$, $270^\circ$, và bốn phép lật qua hàng giữa, cột giữa và hai đường chéo. Phép quay $180^\circ$ đưa ô $i$ tới ô $10-i$.
 
@@ -211,7 +211,7 @@ Nhiều thế cờ Tic-tac-toe trông khác nhau nhưng thực chất là một,
 
 **Câu (d).** Không nhất thiết. Xét đối thủ $\sigma_{\min}$: O luôn đánh ô trống có số nhỏ nhất, ở đây là cách chơi thật của O.
 
-- Thế cờ $\tilde s_1$: X ở ô 1, 3, 5; O ở ô 2, 7, 8; các ô 4, 6, 9 trống; đến phiên O. O đánh ô 4, X đánh ô 9 và thắng bằng đường 1–5–9. Xác suất thắng khi X chơi tốt nhất bằng $1$.
+- Thế cờ $\tilde s_1$: X ở ô 1, 3, 5; O ở ô 2, 7, 8; các ô 4, 6, 9 trống; đến lượt O đi. O đánh ô 4, X đánh ô 9 và thắng bằng đường 1–5–9. Xác suất thắng khi X chơi tốt nhất bằng $1$.
 - Ảnh $w$ của $\tilde s_1$ qua phép quay $180^\circ$: X ở ô 9, 7, 5; O ở ô 8, 3, 2; các ô 6, 4, 1 trống. O đánh ô 1 và thắng bằng đường 1–2–3. Xác suất thắng khi X chơi tốt nhất bằng $0$.
 
 Trước $\sigma_{\min}$, hai thế cờ đối xứng $\tilde s_1$ và $w$ có xác suất thắng $1$ và $0$.
@@ -224,12 +224,12 @@ Trước $\sigma_{\min}$, hai thế cờ đối xứng $\tilde s_1$ và $w$ có 
 
 ### Bài tập 01.17. Các cải tiến khác
 
-**Mức độ:** vận dụng; mục tiêu học tập 9. Trùng trang chiếu [Bài tập 01.17: cải tiến người chơi X học bảng](lecture-01-gioi-thieu-hoc-tang-cuong.html#/6/12).
+**Mức độ:** vận dụng; mục tiêu học tập 9.
 
 **Nguồn:** Sutton và Barto (2018), Bài tập 1.5, §1.5, trang 13.
 
 ::: exercise Bài tập 01.17 (Các cải tiến khác)
-Người chơi Học tăng cường X của Tic-tac-toe giữ một bảng ước lượng xác suất thắng cho mỗi thế cờ ngay sau nước của mình, khởi tạo bằng $1$ ở thế cờ X đã có ba quân thẳng hàng, $0$ ở thế cờ bàn đầy mà X không thắng và $0{,}5$ ở mọi thế cờ khác. Phần lớn các phiên, X đánh nước có ước lượng lớn nhất; thỉnh thoảng X thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò. Sau mỗi ván, X sửa bảng theo kết quả của ván: ước lượng của các thế cờ X đã đi qua trong ván tăng sau ván thắng và giảm sau ván thua hoặc hòa; thế cờ chưa từng gặp giữ nguyên giá trị ban đầu.
+Người chơi Học tăng cường X của Tic-tac-toe giữ một bảng ước lượng xác suất thắng cho mỗi thế cờ ngay sau nước của mình, khởi tạo bằng $1$ ở thế cờ X đã có ba quân thẳng hàng, $0$ ở thế cờ bàn đầy mà X không thắng và $0{,}5$ ở mọi thế cờ khác. Ở phần lớn các lượt đi, X đánh nước có ước lượng lớn nhất; thỉnh thoảng X thử một nước không được ước lượng tốt nhất, gọi là nước thăm dò. Sau mỗi ván, X sửa bảng theo kết quả của ván: ước lượng của các thế cờ X đã đi qua trong ván tăng sau ván thắng và giảm sau ván thua hoặc hòa; thế cờ chưa từng gặp giữ nguyên giá trị ban đầu.
 
 Bài toán như đã phát biểu: X chơi với một đối thủ O không hoàn hảo, chơi theo một quy tắc cố định mà X không biết và đôi khi đi sai để X thắng; với X, hòa và thua xấu như nhau; X cần làm lớn xác suất thắng.
 
