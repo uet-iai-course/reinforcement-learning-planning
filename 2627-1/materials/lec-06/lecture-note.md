@@ -156,7 +156,7 @@ Mốc này cho giá trị $2$ ở Mát; các phương pháp của chương đư�
 
 Các hệ thống dưới đây học chính sách điều khiển từ tương tác bằng các cập nhật của chương này; không hệ thống nào dùng mô hình của môi trường để chọn hành động.
 
-- **Bay lượn theo cột khí nóng.** Nhắc lại Tình huống 01.6. Reddy và cộng sự (2016) học cách điều khiển góc nghiêng cánh và góc tấn của tàu lượn bằng Sarsa một bước, trên các ô thô, mỗi chiều ba khoảng (Sutton và Barto 2018, §16.8, tr. 453–457).
+- **Bay lượn theo cột khí nóng.** Nhắc lại Tình huống 01.9. Reddy và cộng sự (2016) học cách điều khiển góc nghiêng cánh và góc tấn của tàu lượn bằng Sarsa một bước, trên các ô thô, mỗi chiều ba khoảng (Sutton và Barto 2018, §16.8, tr. 453–457).
 - **Bộ điều khiển bộ nhớ DRAM.** Ipek và cộng sự (2008) dùng Sarsa để chọn lệnh cho bộ điều khiển bộ nhớ trong mô phỏng, với giá trị hành động lưu bằng mã hóa ô xếp (tile coding), một dạng xấp xỉ tuyến tính (Sutton và Barto 2018, §16.4, tr. 432–436).
 - **DQN trên trò chơi Atari.** Nhắc lại Tình huống 01.3. DQN học bằng mục tiêu của Q-learning với mạng nơ-ron thay cho bảng, và chọn hành động theo chính sách ε-tham lam (Mnih và cộng sự 2015; Sutton và Barto 2018, §16.5, tr. 436–441).
 - **Lunar Lander rời rạc hóa.** Notebook thực hành chạy Sarsa và Q-learning trên bảng $2\,187$ ô, bốn hành động.
