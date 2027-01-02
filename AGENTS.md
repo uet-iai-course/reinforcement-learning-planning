@@ -98,7 +98,7 @@ Mỗi bài dùng cấu trúc sau:
 
 ## Tham số trang chiếu của học phần
 
-Bộ trang chiếu mới hoặc dựng lại của học phần theo các nguyên tắc NT1–NT28 trong `NGUYEN-TAC-TRANG-CHIEU.md` ở gốc repo. Tệp đó là bản chép giống hệt của `shared/docs/nguyen-tac-trang-chieu.md` trong workspace, không sửa trong repo; nó thắng các quy định về trang chiếu trong tệp này khi mâu thuẫn, trừ các tham số dưới đây. Các bộ trang chiếu đã có (Bài 01–12; deck 01–10 đã sửa ngày 2026-11-13 theo quy định cũ của tệp này) giữ quy định cũ cho tới đợt sửa có ghi nhật ký theo yêu cầu người dùng.
+Bộ trang chiếu mới hoặc dựng lại của học phần theo các nguyên tắc NT1–NT34 trong `NGUYEN-TAC-TRANG-CHIEU.md` ở gốc repo. Tệp đó là bản chép giống hệt của `shared/docs/nguyen-tac-trang-chieu.md` trong workspace, không sửa trong repo; nó thắng các quy định về trang chiếu trong tệp này khi mâu thuẫn, trừ các tham số dưới đây. Các bộ trang chiếu đã có (Bài 01–12; deck 01–10 đã sửa ngày 2026-11-13 theo quy định cũ của tệp này) giữ quy định cũ cho tới đợt sửa có ghi nhật ký theo yêu cầu người dùng.
 
 | Mã | Tham số | Giá trị của học phần | Căn cứ |
 |---|---|---|---|
@@ -262,15 +262,15 @@ Mặt trang chiếu là văn bản toán học ngắn gồm tiêu đề, vài d�
 
 ### Mật độ chữ
 
-Âm tiết được đếm bằng số từ tách theo khoảng trắng, không tính tiêu đề, công thức KaTeX, ô số của bảng, nhãn trong hình và ghi chú diễn giả.
+Số đếm theo NT17 (sửa 2026-12-20), lấy từ `deck_lint.py`: số từ tách theo khoảng trắng ngoài KaTeX, cộng một cho mỗi công thức nội dòng, cộng mọi âm tiết của nhãn hình dài hơn 5 âm tiết; không tính tiêu đề, công thức hiển thị, ô số của bảng và ghi chú diễn giả.
 
-- Mỗi trang nội dung nhắm tới không quá 40 âm tiết chữ; trần cứng 60 âm tiết. Trang mục tiêu, nội dung, tổng kết và bảng so sánh có trần 80 âm tiết.
-- Không quá sáu dòng nội dung, không tính tiêu đề; mỗi gạch đầu dòng, câu, dòng nhãn hoặc khối công thức hiển thị tính là một dòng.
-- Mỗi dòng chữ không quá 20 âm tiết. Câu dài hơn được tách, rút thành mệnh đề, hoặc chuyển sang ghi chú.
-- Không quá ba khối công thức hiển thị; một hệ `aligned` tính là một khối. Giả mã dài hơn tám dòng tách sang trang riêng.
+- Mỗi trang nội dung nhắm tới số đếm không quá 30; trần cứng 40; trang có hình nhắm 20, trần 30; trung vị cả deck không quá 30. Trang mục tiêu, nội dung, tổng kết, bảng so sánh và tài liệu tham khảo có trần 60.
+- Không quá tám dòng nội dung, không tính tiêu đề; mỗi gạch đầu dòng, câu, dòng nhãn hoặc khối công thức hiển thị tính là một dòng.
+- Mỗi đoạn hay mục danh sách có số đếm không quá 20, kể cả công thức nội dòng; danh sách không quá bốn mục. Câu dài hơn được tách hoặc chuyển sang ghi chú.
+- Không quá hai khối công thức hiển thị (TB12); một hệ `aligned` tính là một khối. Giả mã dài hơn tám dòng tách sang trang riêng.
 - Mỗi trang có nhiều nhất một khung nhấn chứa câu văn (`.question-box`, `.panel` hoặc tương đương); khung không chứa quá hai câu.
 - Không dùng lớp hay thuộc tính thu nhỏ chữ để đạt các trần trên. Trang vượt trần phải được tách hoặc chuyển phần diễn giải sang ghi chú, và storyboard ghi quyết định `tách` hoặc `sửa`.
-- Trang được phép vượt trần chỉ khi có ngoại lệ ghi trong `storyboard.md` kèm lý do. Tác tử rà soát xếp trang vượt trần không có ngoại lệ ở mức `trung bình`, trang vượt quá 1,5 lần trần ở mức `nghiêm trọng`.
+- Không ngoại lệ vượt trần. Trang vượt trần trước hết vẽ thành hình hoặc bảng và xóa phần chữ hình đã chở (NT30). Tác tử rà soát xếp trang vượt trần ở mức `nghiêm trọng`, trang vượt quá 1,5 lần trần ở mức `chặn bàn giao`.
 
 ### Câu trên mặt trang
 

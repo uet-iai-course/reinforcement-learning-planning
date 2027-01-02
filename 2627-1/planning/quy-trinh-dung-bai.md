@@ -91,7 +91,7 @@ Commit phần trong repo (`docs:` cho viewer và CSS); phần dưới `tools/` k
 | G2 Ghi chú | 1:00–4:30 | (a) người viết ghi chú theo từng phần khoảng 150 dòng, `no-ai-slop` Edit; (b) người vẽ hình SVG của ghi chú; (c) người viết mã: hàm `python fold` trong scratchpad, `assert` khớp lượt chạy tay; rồi `note_checks.py`, năm vai rà trên một bản đóng băng, biên tập viên, kiểm lại phần đổi, kiểm trên viewer | (a), (b), (c) song song; năm vai rà song song | không còn lỗi `chặn bàn giao` hay `nghiêm trọng`; độ dài trong trần; viewer 0 lỗi | ghi chú, SVG |
 | G3 Bài tập | 4:30–5:30 | người viết `exercises.md` (BT-RL-1–9); hai vai rà (độ chính xác, sinh viên); sửa | song song với G4 (khác tệp) | không còn lỗi `nghiêm trọng`; mỗi mục tiêu có bài | `exercises.md` |
 | G4 Storyboard | 4:30–6:30 | người viết storyboard; cổng NT của Claude; chấm độc lập toàn bài rồi từng mạch; phân loại; người viết sửa | các mạch chấm song song (≤ 2) | luật dừng mục 4 | storyboard |
-| G5 Deck | 6:30–11:00 | (a) người viết HTML theo mạch; (b) người vẽ SVG của deck; (c) kiểm máy (`deck_lint.py`, `footer_check.py`, `formula_overflow.py`, `order_check.py`, kiểm trình duyệt); (d) vai độ chính xác; (e) chấm độc lập từng mạch; (f) biên tập viên, lượt sửa gọn | (a) song song với (b); (d) song song với (e); mạch k được chấm trong khi biên tập viên sửa mạch đã chấm trước | luật dừng mục 4 cho mỗi mạch | mỗi chu kỳ (hai vòng) |
+| G5 Deck | 6:30–11:00 | (a) người viết HTML theo mạch; (b) người vẽ SVG của deck; (c) kiểm máy (`deck_lint.py`, `footer_check.py`, `formula_overflow.py`, `order_check.py`, `mach1_lint.py --url` cho mạch 1 theo NT-RL-24, `area_check.py --course rl-plan <URL>` cho mật độ theo NT-RL-25, `khainiem_lint.py --url <URL>` cho trang khái niệm theo NT-RL-27 và NT-RL-26 (sau khi tác giả sửa xong Bài 01), kiểm trình duyệt); (d) vai độ chính xác; (e) chấm độc lập từng mạch; (f) biên tập viên, lượt sửa gọn; (g) lượt người đọc sau lượt sửa cuối của mạch (mục 4) | (a) song song với (b); (d) song song với (e); mạch k được chấm trong khi biên tập viên sửa mạch đã chấm trước | luật dừng mục 4 cho mỗi mạch | mỗi chu kỳ (hai vòng) |
 | G6 Đóng bài | 11:00–12:00 | `index.html`; sửa chỗ dẫn chéo ở bài khác theo bảng số hiệu; dòng "Trùng trang chiếu" và liên kết `#/N/1` của `exercises.md`; kiểm cuối ở 1600×900, 390×844 và bản in của ghi chú; `de-xuat-tac-gia-<ngày>.md`; nhật ký | — | mọi kiểm cuối đạt | bàn giao |
 
 Giờ dư của G1–G4 dồn sang G5. Nếu G2 vượt hộp, rút G4 về tối thiểu một vòng chấm toàn bài và một vòng cho mỗi mạch, vẫn giữ cổng NT.
@@ -106,6 +106,7 @@ Giờ dư của G1–G4 dồn sang G5. Nếu G2 vượt hộp, rút G4 về tố
 - **Đạt:** mọi tiêu chí bắt buộc ≥ 9 (miễn trừ của mạch mở đầu giữ). Phần đạt thì commit và push, không chấm thêm.
 - **Số vòng:** tối đa hai vòng mỗi phần (storyboard toàn bài, mỗi mạch storyboard, mỗi mạch deck), theo `../CLAUDE.md` mục "Review rounds" (người dùng 2026-12-31; thay luật đứng điểm và "tối đa 8 vòng"). Lượt sửa sau vòng 1 chọn theo tiêu chí thấp nhất: thay chữ bằng hình (NT30), tách trang trong trần, viết lại trang mở mạch, đổi số hoặc dàn bảng của ví dụ chung, chuyển chi tiết sang ghi chú diễn giả hoặc Phụ lục, sửa ghi chú theo NT3 (tự quyết, ghi vào `de-xuat-tac-gia-*.md`). Lỗi toán, thuật toán, số liệu và phát hiện `chặn bàn giao`, `nghiêm trọng` vẫn sửa hết sau vòng 2.
 - **Dừng mà chưa đạt:** sau vòng 2, chốt bản sau lượt sửa cuối, commit và push; ghi điểm còn thiếu và lý do vào `review-log.md`, các mục đã bác bỏ và mục cần tác giả vào `de-xuat-tac-gia-*.md`; báo tác giả. Không tự mở vòng ba.
+- **Lượt người đọc** (tác giả 2027-01-02; NT17 và §3 của `NGUYEN-TAC-TRANG-CHIEU.md`, `../CLAUDE.md` mục "Reader pass"): sau lượt sửa cuối của mạch (đạt, hoặc sau vòng 2), trước commit, một tác tử riêng (Opus 5.5, effort `high`, `no-ai-slop` Edit) đọc từng trang như sinh viên đọc to và chỉ viết lại câu: câu đủ hoặc mục danh sách có động từ, đối tượng gọi đủ tên ("hành động nhanh", "trạng thái Nóng"), không chuỗi dấu chấm phẩy (`SEMI2`), xét từng cảnh báo `NOVERB`; giữ mọi con số, ký hiệu, điều kiện; mỗi trang một ý chính, ý phụ sang ghi chú diễn giả thay vì nén câu. Sau đó rà độ chính xác trên trang đổi và kiểm máy. Không tính là một vòng, không chấm lại.
 - **Thứ tự ưu tiên** khi các mạch cùng chờ chấm: mạch điểm thấp nhất trước; mạch đã đạt không chấm lại, trừ khi lượt sửa của mạch khác đụng tới trang của nó.
 
 ## 5. Bản giao việc
@@ -122,10 +123,12 @@ Mỗi bản giao việc ghi: vai; đầu vào (đường dẫn); đầu ra (đư
 | Người viết mã | `lecNN/code/*.py` (scratchpad), khối `python fold` do người viết ghi chú chèn | GC-RL-20 bước 7, GC29 |
 | Năm vai rà ghi chú | báo cáo trong scratchpad | theo vai (`../CLAUDE.md` mục "Sub-agents") |
 | Người viết bài tập | `exercises.md` | BT1–BT13, BT-RL-1–9 |
-| Người viết storyboard | `storyboard.md` | NT-RL-14, NT-RL-15, TB1–TB33, NT34 |
-| Người viết HTML deck | `lecture-NN-<slug>.html` | NT1–NT34, NT-RL-7–16, TB1–TB33 |
+| Người viết storyboard | `storyboard.md` | NT-RL-14, NT-RL-15, NT-RL-24 (mạch 1), TB1–TB33, NT34 |
+| Người viết HTML deck | `lecture-NN-<slug>.html` | NT1–NT34, NT-RL-7–16, NT-RL-20–24, TB1–TB33 |
 | Vai độ chính xác | báo cáo | mọi số, công thức, listing, điều kiện hội tụ; nhận định "A tốt hơn B" phải tính lại |
 | Biên tập viên | các tệp được giao | chỉ các mục đã được chấp nhận |
+
+Mọi bản giao việc có viết chữ cho storyboard hay deck (người viết storyboard, người viết HTML, biên tập viên, lượt rút chữ, lượt người đọc) dẫn `planning/mau-trang-chieu-tac-gia.md` (các trang tác giả sửa tay, tác giả 2027-01-02) và nêu mục trang cùng loại với trang được giao; viết theo bản sau của mẫu.
 
 ## 6. Tự quyết của điều phối viên
 
