@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Ba kế hoạch của xe</title>
+<desc id="d">Vị trí x_t theo t bằng 0, 1, 2 của ba kế hoạch trên mô hình. Kế hoạch (0; 0): 2; 2; 2, J bằng 8, nét chấm. Kế hoạch (−0,8; −0,4) sau một bước hạ gradient: 2; 1,2; 0,8, J bằng 2,88, nét đứt. Kế hoạch tối ưu (−1,2; −0,4): 2; 0,8; 0,4, J bằng 2,40, nét liền.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<line x1="72" y1="300" x2="302" y2="300" stroke="#1d2433" stroke-width="2"/>
+<line x1="72" y1="300" x2="72" y2="24" stroke="#1d2433" stroke-width="2"/>
+<line x1="72.0" y1="300" x2="72.0" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="72.0" y="332" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">0</text>
+<line x1="182.0" y1="300" x2="182.0" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="182.0" y="332" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">1</text>
+<line x1="292.0" y1="300" x2="292.0" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="292.0" y="332" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">2</text>
+<line x1="64" y1="300.0" x2="72" y2="300.0" stroke="#1d2433" stroke-width="2"/>
+<text x="60" y="307.0" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0</text>
+<line x1="64" y1="238.63636363636363" x2="72" y2="238.63636363636363" stroke="#1d2433" stroke-width="2"/>
+<text x="60" y="245.63636363636363" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,5</text>
+<line x1="64" y1="177.27272727272728" x2="72" y2="177.27272727272728" stroke="#1d2433" stroke-width="2"/>
+<text x="60" y="184.27272727272728" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">1</text>
+<line x1="64" y1="115.90909090909093" x2="72" y2="115.90909090909093" stroke="#1d2433" stroke-width="2"/>
+<text x="60" y="122.90909090909093" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">1,5</text>
+<line x1="64" y1="54.54545454545456" x2="72" y2="54.54545454545456" stroke="#1d2433" stroke-width="2"/>
+<text x="60" y="61.54545454545456" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">2</text>
+<text x="182.0" y="364" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">bước t</text>
+<text x="22" y="165.0" font-size="21" text-anchor="middle" transform="rotate(-90 22 165.0)">vị trí x</text>
+<polyline points="72.0,54.5 182.0,54.5 292.0,54.5" fill="none" stroke="#6B7280" stroke-width="3.5" stroke-dasharray="2 6"/>
+<circle cx="72.0" cy="54.5" r="6" fill="#6B7280"/>
+<circle cx="182.0" cy="54.5" r="6" fill="#6B7280"/>
+<circle cx="292.0" cy="54.5" r="6" fill="#6B7280"/>
+<text x="308.0" y="50.54545454545456" font-size="21" text-anchor="start" font-weight="normal" fill="#6B7280">(0; 0)</text>
+<text x="308.0" y="76.54545454545456" font-size="21" text-anchor="start" font-weight="normal" fill="#6B7280">J = 8</text>
+<polyline points="72.0,54.5 182.0,152.7 292.0,201.8" fill="none" stroke="#B5541B" stroke-width="3.5" stroke-dasharray="10 6"/>
+<rect x="66.0" y="48.5" width="12" height="12" fill="#B5541B"/>
+<rect x="176.0" y="146.7" width="12" height="12" fill="#B5541B"/>
+<rect x="286.0" y="195.8" width="12" height="12" fill="#B5541B"/>
+<text x="308.0" y="197.8181818181818" font-size="21" text-anchor="start" font-weight="normal" fill="#B5541B">(−0,8; −0,4)</text>
+<text x="308.0" y="223.8181818181818" font-size="21" text-anchor="start" font-weight="normal" fill="#B5541B">J = 2,88</text>
+<polyline points="72.0,54.5 182.0,201.8 292.0,250.9" fill="none" stroke="#2F3E7A" stroke-width="3.5"/>
+<circle cx="72.0" cy="54.5" r="6" fill="#2F3E7A"/>
+<circle cx="182.0" cy="201.8" r="6" fill="#2F3E7A"/>
+<circle cx="292.0" cy="250.9" r="6" fill="#2F3E7A"/>
+<text x="308.0" y="246.9090909090909" font-size="21" text-anchor="start" font-weight="bold" fill="#2F3E7A">(−1,2; −0,4)</text>
+<text x="308.0" y="272.9090909090909" font-size="21" text-anchor="start" font-weight="bold" fill="#2F3E7A">J = 2,40, tối ưu</text>
+</svg>

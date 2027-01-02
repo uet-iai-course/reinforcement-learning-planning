@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Hai giới hạn: môi trường và mô hình</title>
+<desc id="d">Hai hàng. Hàng trên: khối môi trường (p, r), mũi tên Q-learning với mẫu thật, tới khối giá trị tối ưu của môi trường, tại A bằng 0,6604. Hàng dưới: khối mô hình (p mũ, r mũ), mũi tên Q-planning với mẫu từ mô hình, tới khối giá trị tối ưu của mô hình, tại A bằng 0,729 với mô hình luôn đi đúng. Giữa hai khối kết quả: mũi tên hai chiều nét đứt, khác nhau khi p mũ khác p.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<rect x="8" y="30" width="170" height="92" rx="8" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="93" y="70" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">môi trường</text>
+<text x="93" y="100" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">(p, r)</text>
+<text x="259" y="56" font-size="21" text-anchor="middle" font-weight="bold" fill="#2F3E7A">Q-learning</text>
+<text x="259" y="82" font-size="20" text-anchor="middle" font-weight="normal" fill="#2F3E7A">mẫu thật</text>
+<line x1="184.0" y1="98.0" x2="334.0" y2="98.0" stroke="#2F3E7A" stroke-width="3.5" marker-end="url(#ar)"/>
+<rect x="342" y="22" width="290" height="108" rx="8" fill="#EEF1F8" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="487" y="54" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">giá trị tối ưu</text>
+<text x="487" y="82" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">của môi trường</text>
+<text x="487" y="114" font-size="22" text-anchor="middle" font-weight="bold" fill="#2F3E7A">A: 0,6604</text>
+<rect x="8" y="248" width="170" height="92" rx="8" fill="#F7EFE6" stroke="#B5541B" stroke-width="2.5"/>
+<text x="93" y="288" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">mô hình</text>
+<text x="93" y="318" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">(p̂, r̂)</text>
+<text x="259" y="274" font-size="21" text-anchor="middle" font-weight="bold" fill="#B5541B">Q-planning</text>
+<text x="259" y="300" font-size="20" text-anchor="middle" font-weight="normal" fill="#B5541B">mẫu từ mô hình</text>
+<line x1="184.0" y1="316.0" x2="334.0" y2="316.0" stroke="#B5541B" stroke-width="3.5" marker-end="url(#ao)" stroke-dasharray="9 6"/>
+<rect x="342" y="232" width="290" height="140" rx="8" fill="#F7EFE6" stroke="#B5541B" stroke-width="2.5"/>
+<text x="487" y="264" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">giá trị tối ưu</text>
+<text x="487" y="292" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">của mô hình</text>
+<text x="487" y="324" font-size="22" text-anchor="middle" font-weight="bold" fill="#B5541B">A: 0,729</text>
+<text x="487" y="354" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">(mô hình luôn đi đúng)</text>
+<line x1="487.0" y1="136.0" x2="487.0" y2="226.0" stroke="#1d2433" stroke-width="2.5" marker-end="url(#ak)" marker-start="url(#aks)" stroke-dasharray="7 5"/>
+<text x="474" y="188" font-size="21" text-anchor="end" font-weight="normal" fill="#1d2433">khác nhau khi p̂ khác p</text>
+</svg>

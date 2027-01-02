@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 356" width="480" height="356" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Cấu trúc chương: bốn cách dùng mô hình</title>
+<desc id="d">Dòng chính: mô hình, kinh nghiệm mô phỏng, cập nhật, giá trị, chính sách. Vòng phía trên: chính sách cho hành động trong môi trường; kinh nghiệm thật đi vào học mô hình và, qua học trực tiếp, vào giá trị. Bốn khối phía dưới: hành động số thực (hạ gradient, điều khiển dự báo), nối thẳng từ kinh nghiệm mô phỏng; hành động rời rạc (rollout, cây Monte Carlo); lập kế hoạch nền (Q-planning, Dyna-Q); tùy chọn (lặp giá trị với tùy chọn). Ba khối sau nối từ khối cập nhật. Hai khối đầu là lập kế hoạch tại thời điểm quyết định.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<rect x="300" y="6" width="170" height="36" rx="8" fill="#EEF1F8" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="385" y="30" font-size="18" text-anchor="middle" font-weight="normal" fill="#1d2433">môi trường</text>
+<line x1="300" y1="24" x2="40.0" y2="24" stroke="#2F3E7A" stroke-width="2.5"/>
+<line x1="40.0" y1="24" x2="40.0" y2="90" stroke="#2F3E7A" stroke-width="2.5"/>
+<polygon points="35.0,82 40.0,91 45.0,82" fill="#2F3E7A"/>
+<text x="292" y="50" font-size="17" text-anchor="end" font-weight="bold" fill="#2F3E7A">kinh nghiệm thật</text>
+<text x="48.0" y="66" font-size="17" text-anchor="start" font-weight="normal" fill="#1d2433">học mô hình</text>
+<line x1="338.0" y1="42" x2="338.0" y2="90" stroke="#2F3E7A" stroke-width="2.5"/>
+<polygon points="333.0,82 338.0,91 343.0,82" fill="#2F3E7A"/>
+<text x="332.0" y="80" font-size="17" text-anchor="end" font-weight="normal" fill="#1d2433">học trực tiếp</text>
+<line x1="455" y1="92" x2="455" y2="46" stroke="#2F3E7A" stroke-width="2.5" stroke-dasharray="5 4"/>
+<polygon points="450,52 455,43 460,52" fill="#2F3E7A"/>
+<text x="346.0" y="80" font-size="17" text-anchor="start" font-weight="normal" fill="#1d2433">hành động</text>
+<rect x="3" y="92" width="74" height="52" rx="6" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="40.0" y="124.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">mô hình</text>
+<rect x="91" y="92" width="112" height="52" rx="6" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="147.0" y="113" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">kinh nghiệm</text>
+<text x="147.0" y="133" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">mô phỏng</text>
+<rect x="217" y="92" width="76" height="52" rx="6" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="255.0" y="124.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">cập nhật</text>
+<rect x="307" y="92" width="62" height="52" rx="6" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="338.0" y="124.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">giá trị</text>
+<rect x="383" y="92" width="94" height="52" rx="6" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="430.0" y="124.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">chính sách</text>
+<line x1="78" y1="118.0" x2="88" y2="118.0" stroke="#2F3E7A" stroke-width="2.5"/>
+<polygon points="81,113.0 90,118.0 81,123.0" fill="#2F3E7A"/>
+<line x1="204" y1="118.0" x2="214" y2="118.0" stroke="#2F3E7A" stroke-width="2.5"/>
+<polygon points="207,113.0 216,118.0 207,123.0" fill="#2F3E7A"/>
+<line x1="294" y1="118.0" x2="304" y2="118.0" stroke="#2F3E7A" stroke-width="2.5"/>
+<polygon points="297,113.0 306,118.0 297,123.0" fill="#2F3E7A"/>
+<line x1="370" y1="118.0" x2="380" y2="118.0" stroke="#2F3E7A" stroke-width="2.5"/>
+<polygon points="373,113.0 382,118.0 373,123.0" fill="#2F3E7A"/>
+<line x1="147.0" y1="144" x2="58.5" y2="182" stroke="#B5541B" stroke-width="2.5" stroke-dasharray="8 5"/>
+<rect x="2" y="182" width="113" height="128" rx="6" fill="#FFFFFF" stroke="#B5541B" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="58.5" y="205" font-size="17" text-anchor="middle" font-weight="bold" fill="#B5541B">hành động</text>
+<text x="58.5" y="226" font-size="17" text-anchor="middle" font-weight="bold" fill="#B5541B">số thực</text>
+<text x="58.5" y="254" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">hạ gradient,</text>
+<text x="58.5" y="275" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">điều khiển</text>
+<text x="58.5" y="296" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">dự báo</text>
+<line x1="255.0" y1="144" x2="179.5" y2="182" stroke="#B5541B" stroke-width="2.5" stroke-dasharray="8 5"/>
+<rect x="123" y="182" width="113" height="128" rx="6" fill="#FFFFFF" stroke="#B5541B" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="179.5" y="205" font-size="17" text-anchor="middle" font-weight="bold" fill="#B5541B">hành động</text>
+<text x="179.5" y="226" font-size="17" text-anchor="middle" font-weight="bold" fill="#B5541B">rời rạc</text>
+<text x="179.5" y="254" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">rollout,</text>
+<text x="179.5" y="275" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">cây Monte</text>
+<text x="179.5" y="296" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">Carlo</text>
+<line x1="255.0" y1="144" x2="300.5" y2="182" stroke="#2F3E7A" stroke-width="2.5"/>
+<rect x="244" y="182" width="113" height="128" rx="6" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="300.5" y="205" font-size="17" text-anchor="middle" font-weight="bold" fill="#2F3E7A">lập kế hoạch</text>
+<text x="300.5" y="226" font-size="17" text-anchor="middle" font-weight="bold" fill="#2F3E7A">nền</text>
+<text x="300.5" y="254" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">Q-planning,</text>
+<text x="300.5" y="275" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">Dyna-Q</text>
+<line x1="255.0" y1="144" x2="421.5" y2="182" stroke="#2E7D4F" stroke-width="2.5" stroke-dasharray="2 4"/>
+<rect x="365" y="182" width="113" height="128" rx="6" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="2.5" stroke-dasharray="2 4"/>
+<text x="421.5" y="205" font-size="17" text-anchor="middle" font-weight="bold" fill="#2E7D4F">tùy chọn</text>
+<text x="421.5" y="254" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">lặp giá trị</text>
+<text x="421.5" y="275" font-size="17" text-anchor="middle" font-weight="normal" fill="#1d2433">với tùy chọn</text>
+<path d="M 2 316 L 2 324 L 236 324 L 236 316" stroke="#B5541B" stroke-width="2" fill="none"/>
+<text x="119.0" y="348" font-size="18" text-anchor="middle" font-weight="bold" fill="#B5541B">tại thời điểm quyết định</text>
+</svg>

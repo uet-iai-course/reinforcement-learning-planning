@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Lập kế hoạch nền và lập kế hoạch tại thời điểm quyết định</title>
+<desc id="d">Hai khung. Trái, lập kế hoạch nền: mê cung hai phòng, tác tử là chấm đậm ở F; dấu cập nhật ở các cặp đã thử tại A, B, F, K; cập nhật nhiều ô, kể cả A, B. Phải, tại thời điểm quyết định: cây gốc F với bốn cạnh phải, xuống, lên, trái; mỗi cạnh nối một đường mô phỏng nét đứt; chỉ tính cho hành động tại F.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<text x="250" y="30" font-size="23" text-anchor="middle" font-weight="bold" fill="#2F3E7A">lập kế hoạch nền</text>
+<rect x="30" y="52" width="110" height="96" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="38" y="78" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">A</text>
+<rect x="140" y="52" width="110" height="96" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="148" y="78" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">B</text>
+<rect x="250" y="52" width="110" height="96" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="258" y="78" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">C</text>
+<rect x="360" y="52" width="110" height="96" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="368" y="78" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">D</text>
+<rect x="30" y="148" width="110" height="96" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="38" y="174" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">E</text>
+<rect x="140" y="148" width="110" height="96" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="148" y="174" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">F</text>
+<rect x="250" y="148" width="110" height="96" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="258" y="174" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">K</text>
+<rect x="360" y="148" width="110" height="96" rx="0" fill="#DCE3F3" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="368" y="174" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">Z</text>
+<rect x="30" y="52" width="440" height="192" fill="none" stroke="#1d2433" stroke-width="4"/>
+<line x1="250" y1="52" x2="250" y2="148" stroke="#1d2433" stroke-width="8"/>
+<line x1="250" y1="158" x2="250" y2="234" stroke="#B5541B" stroke-width="4" stroke-dasharray="8 6"/>
+<circle cx="115.0" cy="82.0" r="11" fill="#2F3E7A"/>
+<circle cx="225.0" cy="82.0" r="11" fill="#2F3E7A"/>
+<circle cx="225.0" cy="178.0" r="11" fill="#2F3E7A"/>
+<circle cx="335.0" cy="178.0" r="11" fill="#2F3E7A"/>
+<circle cx="189.0" cy="212.0" r="17" fill="#B5541B" stroke="#1d2433" stroke-width="2.5"/>
+<circle cx="44" cy="278" r="10" fill="#2F3E7A"/>
+<text x="62" y="285" font-size="21" text-anchor="start" font-weight="normal" fill="#1d2433">cặp được cập nhật</text>
+<circle cx="290" cy="278" r="14" fill="#B5541B" stroke="#1d2433" stroke-width="2.5"/>
+<text x="312" y="285" font-size="21" text-anchor="start" font-weight="normal" fill="#1d2433">tác tử ở F</text>
+<text x="250" y="324" font-size="22" text-anchor="middle" font-weight="bold" fill="#2F3E7A">cập nhật nhiều ô, kể cả A, B</text>
+<line x1="520" y1="14" x2="520" y2="318" stroke="#8A94AD" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="860" y="30" font-size="23" text-anchor="middle" font-weight="bold" fill="#B5541B">tại thời điểm quyết định</text>
+<circle cx="600" cy="168" r="26" fill="#F7EFE6" stroke="#B5541B" stroke-width="3"/>
+<text x="600" y="176" font-size="24" text-anchor="middle" font-weight="bold" fill="#B5541B">F</text>
+<line x1="624" y1="150.72" x2="724" y2="72" stroke="#B5541B" stroke-width="3"/>
+<circle cx="732" cy="72" r="8" fill="#B5541B"/>
+<line x1="685.0" y1="50.0" x2="719.0" y2="50.0" stroke="#B5541B" stroke-width="3.5" marker-end="url(#ao)"/>
+<polyline points="742.0,72.0 788.0,84.0 834.0,60.0 880.0,84.0 926.0,60.0 972.0,84.0 1018.0,60.0 1064.0,84.0 1110.0,60.0" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="624" y1="162.24" x2="724" y2="136" stroke="#B5541B" stroke-width="3"/>
+<circle cx="732" cy="136" r="8" fill="#B5541B"/>
+<line x1="702.0" y1="97.0" x2="702.0" y2="131.0" stroke="#B5541B" stroke-width="3.5" marker-end="url(#ao)"/>
+<polyline points="742.0,136.0 788.0,148.0 834.0,124.0 880.0,148.0 926.0,124.0 972.0,148.0 1018.0,124.0 1064.0,148.0 1110.0,124.0" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="624" y1="173.76" x2="724" y2="200" stroke="#B5541B" stroke-width="3"/>
+<circle cx="732" cy="200" r="8" fill="#B5541B"/>
+<line x1="702.0" y1="239.0" x2="702.0" y2="205.0" stroke="#B5541B" stroke-width="3.5" marker-end="url(#ao)"/>
+<polyline points="742.0,200.0 788.0,212.0 834.0,188.0 880.0,212.0 926.0,188.0 972.0,212.0 1018.0,188.0 1064.0,212.0 1110.0,188.0" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="624" y1="185.28" x2="724" y2="264" stroke="#B5541B" stroke-width="3"/>
+<circle cx="732" cy="264" r="8" fill="#B5541B"/>
+<line x1="719.0" y1="286.0" x2="685.0" y2="286.0" stroke="#B5541B" stroke-width="3.5" marker-end="url(#ao)"/>
+<polyline points="742.0,264.0 788.0,276.0 834.0,252.0 880.0,276.0 926.0,252.0 972.0,276.0 1018.0,252.0 1064.0,276.0 1110.0,252.0" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="1190" y="112" font-size="21" text-anchor="end" font-weight="normal" fill="#2E7D4F">mô phỏng trên mô hình</text>
+<text x="860" y="318" font-size="22" text-anchor="middle" font-weight="bold" fill="#B5541B">chỉ tính cho hành động tại F</text>
+</svg>

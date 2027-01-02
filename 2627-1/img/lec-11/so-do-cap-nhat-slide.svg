@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Sơ đồ cập nhật kỳ vọng và cập nhật mẫu</title>
+<desc id="d">Hai sơ đồ cập nhật ngược tại cặp (A, phải). Mỗi sơ đồ có nút gốc đặc (A, phải) và hai cạnh xác suất 0,5 xuống hai nút rỗng: B với max Q bằng 0,6; A với max Q bằng 0,4. Trái, cập nhật kỳ vọng: hai cạnh đậm, hai lần đánh giá, mục tiêu 0,45. Phải, cập nhật mẫu: một cạnh đậm tới B, cạnh tới A mờ nét đứt, một lần đánh giá, mục tiêu 0,54 hoặc 0,36.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<text x="160" y="30" font-size="22" text-anchor="middle" font-weight="bold" fill="#2F3E7A">cập nhật kỳ vọng</text>
+<circle cx="160.0" cy="78.0" r="13" fill="#1d2433"/>
+<text x="182" y="85" font-size="20" text-anchor="start" font-weight="normal" fill="#1d2433">(A,→)</text>
+<line x1="160" y1="91" x2="82" y2="182" stroke="#1d2433" stroke-width="5"/>
+<text x="103.0" y="140" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,5</text>
+<circle cx="82" cy="200" r="18" fill="#FFFFFF" stroke="#1d2433" stroke-width="3"/>
+<text x="82" y="207" font-size="20" text-anchor="middle" font-weight="bold" fill="#1d2433">B</text>
+<text x="82" y="248" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">max Q = 0,6</text>
+<line x1="160" y1="91" x2="238" y2="182" stroke="#1d2433" stroke-width="5"/>
+<text x="217.0" y="140" font-size="20" text-anchor="start" font-weight="normal" fill="#1d2433">0,5</text>
+<circle cx="238" cy="200" r="18" fill="#FFFFFF" stroke="#1d2433" stroke-width="3"/>
+<text x="238" y="207" font-size="20" text-anchor="middle" font-weight="bold" fill="#1d2433">A</text>
+<text x="238" y="248" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">max Q = 0,4</text>
+<text x="160" y="304" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">2 lần đánh giá</text>
+<text x="160" y="334" font-size="21" text-anchor="middle" font-weight="bold" fill="#2F3E7A">mục tiêu 0,45</text>
+<text x="480" y="30" font-size="22" text-anchor="middle" font-weight="bold" fill="#B5541B">cập nhật mẫu</text>
+<circle cx="480.0" cy="78.0" r="13" fill="#1d2433"/>
+<text x="502" y="85" font-size="20" text-anchor="start" font-weight="normal" fill="#1d2433">(A,→)</text>
+<line x1="480" y1="91" x2="402" y2="182" stroke="#1d2433" stroke-width="5"/>
+<text x="423.0" y="140" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,5</text>
+<circle cx="402" cy="200" r="18" fill="#FFFFFF" stroke="#1d2433" stroke-width="3"/>
+<text x="402" y="207" font-size="20" text-anchor="middle" font-weight="bold" fill="#1d2433">B</text>
+<text x="402" y="248" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">max Q = 0,6</text>
+<line x1="480" y1="91" x2="558" y2="182" stroke="#6B7280" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="537.0" y="140" font-size="20" text-anchor="start" font-weight="normal" fill="#6B7280">0,5</text>
+<circle cx="558" cy="200" r="18" fill="#FFFFFF" stroke="#6B7280" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="558" y="207" font-size="20" text-anchor="middle" font-weight="bold" fill="#6B7280">A</text>
+<text x="558" y="248" font-size="20" text-anchor="middle" font-weight="normal" fill="#6B7280">max Q = 0,4</text>
+<text x="480" y="304" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">1 lần đánh giá</text>
+<text x="480" y="334" font-size="21" text-anchor="middle" font-weight="bold" fill="#B5541B">mục tiêu 0,54 hoặc 0,36</text>
+<line x1="320" y1="14" x2="320" y2="360" stroke="#8A94AD" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg>

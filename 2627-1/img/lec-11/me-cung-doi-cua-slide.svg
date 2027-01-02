@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" width="560" height="460" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Mê cung đổi cửa</title>
+<desc id="d">Mê cung hai phòng sau khi đổi. Cạnh F–K là tường dày có dấu chéo: cửa đóng. Cạnh B–C nét chấm: tường mở. Mũi tên nét đứt màu cam từ F sang K, có dấu chéo: mô hình cũ ghi sang K, lạc quan; tác tử thử và sửa được. Mũi tên xám nét chấm từ B sang C: mô hình cũ ghi đụng tường, bi quan; tác tử không thử. Đường mới chấm màu xanh lá A, B, C, D, Z, dài 4.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<rect x="40" y="52" width="120" height="112" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="48" y="78" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">A</text>
+<rect x="160" y="52" width="120" height="112" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="168" y="78" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">B</text>
+<rect x="280" y="52" width="120" height="112" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="288" y="78" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">C</text>
+<rect x="400" y="52" width="120" height="112" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="408" y="78" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">D</text>
+<rect x="40" y="164" width="120" height="112" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="48" y="190" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">E</text>
+<rect x="160" y="164" width="120" height="112" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="168" y="190" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">F</text>
+<rect x="280" y="164" width="120" height="112" rx="0" fill="#FFFFFF" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="288" y="190" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">K</text>
+<rect x="400" y="164" width="120" height="112" rx="0" fill="#DCE3F3" stroke="#8A94AD" stroke-width="1.5"/>
+<text x="408" y="190" font-size="22" text-anchor="start" font-weight="bold" fill="#2F3E7A">Z</text>
+<rect x="40" y="52" width="480" height="224" fill="none" stroke="#1d2433" stroke-width="4"/>
+<rect x="275" y="54" width="10" height="108" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2.5"/>
+<line x1="280" y1="54" x2="280" y2="162" stroke="#6B7280" stroke-width="3" stroke-dasharray="2 6"/>
+<text x="280" y="38" font-size="21" text-anchor="middle" font-weight="bold" fill="#1d2433">tường mở</text>
+<line x1="280" y1="164" x2="280" y2="276" stroke="#1d2433" stroke-width="9"/>
+<text x="280" y="306" font-size="21" text-anchor="middle" font-weight="bold" fill="#1d2433">cửa đóng</text>
+<line x1="230.0" y1="234.0" x2="330.0" y2="234.0" stroke="#B5541B" stroke-width="3.5" marker-end="url(#ao)" stroke-dasharray="9 6"/>
+<line x1="269" y1="223.0" x2="291" y2="245.0" stroke="#B5541B" stroke-width="4.5"/>
+<line x1="269" y1="245.0" x2="291" y2="223.0" stroke="#B5541B" stroke-width="4.5"/>
+<line x1="230.0" y1="88.0" x2="330.0" y2="88.0" stroke="#6B7280" stroke-width="3.5" marker-end="url(#ax)" stroke-dasharray="2 6"/>
+<polyline points="100.0,132.0 460.0,132.0 460.0,190.0" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-dasharray="3 5"/>
+<line x1="460.0" y1="180.0" x2="460.0" y2="192.0" stroke="#2E7D4F" stroke-width="3" marker-end="url(#ag)"/>
+<line x1="14.0" y1="345.0" x2="62.0" y2="345.0" stroke="#B5541B" stroke-width="3.5" marker-end="url(#ao)" stroke-dasharray="9 6"/>
+<line x1="30" y1="337" x2="46" y2="353" stroke="#B5541B" stroke-width="3.5"/>
+<line x1="30" y1="353" x2="46" y2="337" stroke="#B5541B" stroke-width="3.5"/>
+<text x="74" y="352" font-size="20" text-anchor="start" font-weight="normal" fill="#1d2433">mô hình cũ: sang K (lạc quan) → thử, sửa được</text>
+<line x1="14.0" y1="381.0" x2="62.0" y2="381.0" stroke="#6B7280" stroke-width="3.5" marker-end="url(#ax)" stroke-dasharray="2 6"/>
+<text x="74" y="388" font-size="20" text-anchor="start" font-weight="normal" fill="#1d2433">mô hình cũ: đụng tường (bi quan) → không thử</text>
+<polyline points="14.0,417.0 62.0,417.0" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-dasharray="3 5"/>
+<text x="74" y="424" font-size="20" text-anchor="start" font-weight="normal" fill="#1d2433">đường mới A → B → C → D → Z, dài 4</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" width="560" height="410" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Bài toán cắt ở độ sâu D của UCT</title>
+<desc id="d">Cây gốc F, độ sâu tăng từ trái sang phải; các tầng độ sâu 1, 2, 3 đến D là các dải dọc. Cạnh trong cây nét liền, đoạn mô phỏng ngoài cây nét chấm, tất cả dừng ở vạch dọc độ sâu D. Bên trái vạch: bài toán cắt, giá trị tối ưu v mũ D sao. Bên phải vạch: dải tô vân là phần lợi tức sau bước D bị cắt, không quá gamma mũ D, bằng 0,1216 khi D bằng 20.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<rect x="79" y="46" width="78" height="244" rx="0" fill="#EEF1F8" stroke="none" stroke-width="2.5"/>
+<text x="118" y="34" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">1</text>
+<text x="196" y="34" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">2</text>
+<rect x="235" y="46" width="78" height="244" rx="0" fill="#EEF1F8" stroke="none" stroke-width="2.5"/>
+<text x="274" y="34" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">3</text>
+<text x="352" y="34" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">…</text>
+<text x="20" y="34" font-size="21" text-anchor="start" font-weight="normal" fill="#6B7280">độ sâu</text>
+<text x="420" y="34" font-size="22" text-anchor="middle" font-weight="bold" fill="#1d2433">D</text>
+<rect x="420" y="46" width="112" height="244" rx="0" fill="url(#vanx)" stroke="#6B7280" stroke-width="1.5"/>
+<line x1="420" y1="42" x2="420" y2="294" stroke="#1d2433" stroke-width="4"/>
+<line x1="40" y1="175" x2="118" y2="90" stroke="#2F3E7A" stroke-width="3"/>
+<line x1="40" y1="175" x2="118" y2="175" stroke="#2F3E7A" stroke-width="3"/>
+<line x1="40" y1="175" x2="118" y2="260" stroke="#2F3E7A" stroke-width="3"/>
+<line x1="118" y1="90" x2="196" y2="70" stroke="#2F3E7A" stroke-width="3"/>
+<line x1="118" y1="90" x2="196" y2="115" stroke="#2F3E7A" stroke-width="3"/>
+<line x1="118" y1="175" x2="196" y2="175" stroke="#2F3E7A" stroke-width="3"/>
+<line x1="196" y1="175" x2="274" y2="150" stroke="#2F3E7A" stroke-width="3"/>
+<circle cx="118" cy="90" r="8" fill="#2F3E7A"/>
+<circle cx="118" cy="175" r="8" fill="#2F3E7A"/>
+<circle cx="118" cy="260" r="8" fill="#2F3E7A"/>
+<circle cx="196" cy="70" r="8" fill="#2F3E7A"/>
+<circle cx="196" cy="115" r="8" fill="#2F3E7A"/>
+<circle cx="196" cy="175" r="8" fill="#2F3E7A"/>
+<circle cx="274" cy="150" r="8" fill="#2F3E7A"/>
+<circle cx="40" cy="175" r="20" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="3"/>
+<text x="40" y="182" font-size="21" text-anchor="middle" font-weight="bold" fill="#2F3E7A">F</text>
+<polyline points="204.0,70.0 231.0,78.0 258.0,62.0 285.0,78.0 312.0,62.0 339.0,78.0 366.0,62.0 393.0,78.0 418.0,62.0" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-dasharray="2 5"/>
+<polyline points="204.0,115.0 231.0,123.0 258.0,107.0 285.0,123.0 312.0,107.0 339.0,123.0 366.0,107.0 393.0,123.0 418.0,107.0" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-dasharray="2 5"/>
+<polyline points="282.0,150.0 309.6,158.0 337.2,142.0 364.8,158.0 392.4,142.0 418.0,158.0" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-dasharray="2 5"/>
+<polyline points="126.0,260.0 152.7,268.0 179.5,252.0 206.2,268.0 232.9,252.0 259.6,268.0 286.4,252.0 313.1,268.0 339.8,252.0 366.5,268.0 393.3,252.0 418.0,268.0" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-dasharray="2 5"/>
+<path d="M 20 302 L 20 312 L 416 312 L 416 302" stroke="#2F3E7A" stroke-width="2" fill="none"/>
+<text x="18" y="338" font-size="21" text-anchor="start" fill="#2F3E7A">bài toán cắt: giá trị tối ưu v<tspan font-size="18" dy="-9">D</tspan><tspan font-size="18" dx="-13" dy="16">*</tspan></text>
+<path d="M 424 302 L 424 312 L 528 312 L 528 302" stroke="#6B7280" stroke-width="2" fill="none"/>
+<text x="552" y="376" font-size="22" text-anchor="end" font-weight="normal" fill="#1d2433"><tspan>phần bị cắt: không quá γ</tspan><tspan font-size="18.7" dy="-8.4">D</tspan></text>
+<text x="552" y="404" font-size="21" text-anchor="end" font-weight="normal" fill="#1d2433">γ²⁰ = 0,1216 khi D = 20</text>
+</svg>

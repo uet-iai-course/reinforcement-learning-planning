@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 236" width="1260" height="236" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Lượt thứ nhất của Dyna-Q theo bước thật</title>
+<desc id="d">Dòng thời gian năm bước thật: 1 A sang A, trượt; 2 A sang B; 3 B sang F; 4 F sang K; 5 K sang Z, phần thưởng cộng 1. Dưới bước 1 đến 4: ba ô nhạt (d), (e), (f) hai lần, mọi mục tiêu bằng 0. Dưới bước 5: các ô đậm theo thứ tự (d) cập nhật trực tiếp cặp (K, phải); (e) ghi mô hình (K, phải) cho (+1, Z); (f) lập kế hoạch cặp (F, phải); (f) lập kế hoạch cặp (K, phải).</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<rect x="6" y="6" width="138" height="70" rx="8" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="75.0" y="34" font-size="20" text-anchor="middle" font-weight="bold" fill="#1d2433">bước thật 1</text>
+<text x="75.0" y="63" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">A → A, trượt</text>
+<line x1="145.0" y1="41.0" x2="159.0" y2="41.0" stroke="#1d2433" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="6" y="98" width="38" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="25.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(d)</text>
+<rect x="47" y="98" width="38" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="66.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(e)</text>
+<rect x="88" y="98" width="56" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="116.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(f)×2</text>
+<rect x="160" y="6" width="138" height="70" rx="8" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="229.0" y="34" font-size="20" text-anchor="middle" font-weight="bold" fill="#1d2433">bước thật 2</text>
+<text x="229.0" y="63" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">A → B</text>
+<line x1="299.0" y1="41.0" x2="313.0" y2="41.0" stroke="#1d2433" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="160" y="98" width="38" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="179.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(d)</text>
+<rect x="201" y="98" width="38" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="220.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(e)</text>
+<rect x="242" y="98" width="56" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="270.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(f)×2</text>
+<rect x="314" y="6" width="138" height="70" rx="8" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="383.0" y="34" font-size="20" text-anchor="middle" font-weight="bold" fill="#1d2433">bước thật 3</text>
+<text x="383.0" y="63" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">B → F</text>
+<line x1="453.0" y1="41.0" x2="467.0" y2="41.0" stroke="#1d2433" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="314" y="98" width="38" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="333.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(d)</text>
+<rect x="355" y="98" width="38" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="374.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(e)</text>
+<rect x="396" y="98" width="56" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="424.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(f)×2</text>
+<rect x="468" y="6" width="138" height="70" rx="8" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="2.5"/>
+<text x="537.0" y="34" font-size="20" text-anchor="middle" font-weight="bold" fill="#1d2433">bước thật 4</text>
+<text x="537.0" y="63" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">F → K</text>
+<line x1="607.0" y1="41.0" x2="621.0" y2="41.0" stroke="#1d2433" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="468" y="98" width="38" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="487.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(d)</text>
+<rect x="509" y="98" width="38" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="528.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(e)</text>
+<rect x="550" y="98" width="56" height="34" rx="4" fill="#EEF1F8" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="578.0" y="122" font-size="19" text-anchor="middle" font-weight="normal" fill="#1d2433">(f)×2</text>
+<rect x="622" y="6" width="632" height="70" rx="8" fill="#FFFFFF" stroke="#2F3E7A" stroke-width="3.5"/>
+<text x="938.0" y="34" font-size="20" text-anchor="middle" font-weight="bold" fill="#1d2433">bước thật 5</text>
+<text x="938.0" y="63" font-size="20" text-anchor="middle" font-weight="bold" fill="#2F3E7A">K → Z, +1</text>
+<path d="M 8 146 L 8 156 L 606 156 L 606 146" stroke="#6B7280" stroke-width="2" fill="none"/>
+<text x="307.0" y="186" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">mọi mục tiêu bằng 0</text>
+<line x1="938.0" y1="77.0" x2="938.0" y2="92.0" stroke="#1d2433" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="622" y="96" width="140" height="64" rx="6" fill="#2F3E7A" stroke="#2F3E7A" stroke-width="2"/>
+<text x="692.0" y="122" font-size="19" text-anchor="middle" font-weight="bold" fill="#FFFFFF">(d) trực tiếp</text>
+<text x="692.0" y="149" font-size="19" text-anchor="middle" font-weight="normal" fill="#FFFFFF">(K,→)</text>
+<line x1="763.0" y1="128.0" x2="779.7" y2="128.0" stroke="#1d2433" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="780.6666666666666" y="96" width="172" height="64" rx="6" fill="#2F3E7A" stroke="#2F3E7A" stroke-width="2"/>
+<text x="866.6666666666666" y="122" font-size="19" text-anchor="middle" font-weight="bold" fill="#FFFFFF">(e) ghi mô hình</text>
+<text x="866.6666666666666" y="149" font-size="19" text-anchor="middle" font-weight="normal" fill="#FFFFFF">(K,→) ↦ (+1, Z)</text>
+<line x1="953.7" y1="128.0" x2="970.3" y2="128.0" stroke="#1d2433" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="971.3333333333333" y="96" width="132" height="64" rx="6" fill="#B5541B" stroke="#B5541B" stroke-width="2"/>
+<text x="1037.3333333333333" y="122" font-size="19" text-anchor="middle" font-weight="bold" fill="#FFFFFF">(f) kế hoạch</text>
+<text x="1037.3333333333333" y="149" font-size="19" text-anchor="middle" font-weight="normal" fill="#FFFFFF">(F,→)</text>
+<line x1="1104.3" y1="128.0" x2="1121.0" y2="128.0" stroke="#1d2433" stroke-width="2" marker-end="url(#ak)"/>
+<rect x="1122.0" y="96" width="132" height="64" rx="6" fill="#B5541B" stroke="#B5541B" stroke-width="2"/>
+<text x="1188.0" y="122" font-size="19" text-anchor="middle" font-weight="bold" fill="#FFFFFF">(f) kế hoạch</text>
+<text x="1188.0" y="149" font-size="19" text-anchor="middle" font-weight="normal" fill="#FFFFFF">(K,→)</text>
+<text x="938.0" y="194" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">cập nhật của bước thứ năm, theo thứ tự</text>
+<text x="622" y="226" font-size="19" text-anchor="start" font-weight="normal" fill="#6B7280">(d) học trực tiếp · (e) học mô hình · (f) lập kế hoạch</text>
+</svg>

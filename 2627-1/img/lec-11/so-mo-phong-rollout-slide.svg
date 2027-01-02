@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" width="540" height="380" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Số mô phỏng của rollout</title>
+<desc id="d">Đồ thị chặn exp(−m Δ²) theo m từ 0 đến 120, với Δ bằng 0,2072; trục tung từ 0 đến 1. Đường ngang nét đứt tại 0,05. Vạch dọc nét chấm tại m bằng 69,8. Chấm tại m bằng 70, chặn bằng 0,0496.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<line x1="80" y1="300" x2="516" y2="300" stroke="#1d2433" stroke-width="2"/>
+<line x1="80" y1="300" x2="80" y2="24" stroke="#1d2433" stroke-width="2"/>
+<line x1="80.0" y1="300" x2="80.0" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="80.0" y="330" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">0</text>
+<line x1="151.66666666666666" y1="300" x2="151.66666666666666" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="151.66666666666666" y="330" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">20</text>
+<line x1="223.33333333333331" y1="300" x2="223.33333333333331" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="223.33333333333331" y="330" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">40</text>
+<line x1="295.0" y1="300" x2="295.0" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="295.0" y="330" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">60</text>
+<line x1="366.66666666666663" y1="300" x2="366.66666666666663" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="366.66666666666663" y="330" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">80</text>
+<line x1="438.33333333333337" y1="300" x2="438.33333333333337" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="438.33333333333337" y="330" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">100</text>
+<line x1="510.0" y1="300" x2="510.0" y2="308" stroke="#1d2433" stroke-width="2"/>
+<text x="510.0" y="330" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">120</text>
+<line x1="72" y1="300" x2="80" y2="300" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="307" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0</text>
+<line x1="72" y1="232.5" x2="80" y2="232.5" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="239.5" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,25</text>
+<line x1="72" y1="165.0" x2="80" y2="165.0" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="172.0" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,5</text>
+<line x1="72" y1="97.5" x2="80" y2="97.5" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="104.5" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,75</text>
+<line x1="72" y1="30" x2="80" y2="30" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="37" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">1</text>
+<text x="295.0" y="364" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">số mô phỏng m cho mỗi hành động</text>
+<text x="22" y="165.0" font-size="20" text-anchor="middle" transform="rotate(-90 22 165.0)">chặn xác suất xếp sai</text>
+<polyline points="80.0,30.0 83.6,41.3 87.2,52.2 90.8,62.6 94.3,72.6 97.9,82.1 101.5,91.3 105.1,100.1 108.7,108.5 112.2,116.5 115.8,124.2 119.4,131.6 123.0,138.7 126.6,145.4 130.2,151.9 133.8,158.2 137.3,164.1 140.9,169.8 144.5,175.3 148.1,180.5 151.7,185.5 155.2,190.4 158.8,195.0 162.4,199.4 166.0,203.6 169.6,207.7 173.2,211.5 176.8,215.2 180.3,218.8 183.9,222.2 187.5,225.5 191.1,228.6 194.7,231.6 198.2,234.5 201.8,237.2 205.4,239.9 209.0,242.4 212.6,244.8 216.2,247.1 219.8,249.4 223.3,251.5 226.9,253.5 230.5,255.5 234.1,257.3 237.7,259.1 241.2,260.9 244.8,262.5 248.4,264.1 252.0,265.6 255.6,267.0 259.2,268.4 262.8,269.7 266.3,271.0 269.9,272.2 273.5,273.4 277.1,274.5 280.7,275.6 284.2,276.6 287.8,277.6 291.4,278.5 295.0,279.4 298.6,280.3 302.2,281.1 305.8,281.9 309.3,282.7 312.9,283.4 316.5,284.1 320.1,284.8 323.7,285.4 327.2,286.0 330.8,286.6 334.4,287.2 338.0,287.7 341.6,288.2 345.2,288.7 348.8,289.2 352.3,289.6 355.9,290.1 359.5,290.5 363.1,290.9 366.7,291.3 370.2,291.6 373.8,292.0 377.4,292.3 381.0,292.7 384.6,293.0 388.2,293.3 391.8,293.5 395.3,293.8 398.9,294.1 402.5,294.3 406.1,294.6 409.7,294.8 413.2,295.0 416.8,295.2 420.4,295.4 424.0,295.6 427.6,295.8 431.2,296.0 434.8,296.1 438.3,296.3 441.9,296.5 445.5,296.6 449.1,296.8 452.7,296.9 456.2,297.0 459.8,297.1 463.4,297.3 467.0,297.4 470.6,297.5 474.2,297.6 477.8,297.7 481.3,297.8 484.9,297.9 488.5,298.0 492.1,298.1 495.7,298.1 499.2,298.2 502.8,298.3 506.4,298.4 510.0,298.4" fill="none" stroke="#2F3E7A" stroke-width="3.5"/>
+<text x="166.0" y="132.6" font-size="21" text-anchor="start" font-weight="bold" fill="#2F3E7A">exp(−mΔ²), Δ = 0,2072</text>
+<line x1="80" y1="286.5" x2="510" y2="286.5" stroke="#B5541B" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="510" y="274.5" font-size="20" text-anchor="end" font-weight="normal" fill="#B5541B">mức 0,05</text>
+<line x1="330.14692844095276" y1="300" x2="330.14692844095276" y2="186.60000000000002" stroke="#6B7280" stroke-width="2.5" stroke-dasharray="2 5"/>
+<text x="322.14692844095276" y="202.8" font-size="20" text-anchor="end" font-weight="normal" fill="#6B7280">m ≥ 69,8</text>
+<circle cx="330.8" cy="286.6" r="7" fill="#B5541B" stroke="#1d2433" stroke-width="2"/>
+<text x="342.83333333333337" y="246.0" font-size="21" text-anchor="start" font-weight="bold" fill="#1d2433">m = 70: 0,0496</text>
+<line x1="336.83333333333337" y1="278.61051931069824" x2="356.83333333333337" y2="254.0" stroke="#1d2433" stroke-width="1.5"/>
+</svg>

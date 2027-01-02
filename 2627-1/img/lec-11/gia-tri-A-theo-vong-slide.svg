@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 430" width="540" height="430" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Giá trị tại A theo vòng lặp</title>
+<desc id="d">Trục hoành: vòng lặp k từ 0 đến 6. Trục tung: giá trị tại A từ 0 đến 0,8. Lặp giá trị một bước, chấm tròn nét liền: 0; 0; 0; 0; 0,2986; 0,5136; 0,6103. Lặp giá trị với tùy chọn, chấm vuông nét đứt: 0; 0; 0,6604; 0,6604; 0,6604; 0,6604; 0,6604. Đường ngang chấm: giá trị tối ưu v*(A) bằng 0,6604.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<line x1="80" y1="290" x2="516" y2="290" stroke="#1d2433" stroke-width="2"/>
+<line x1="80" y1="290" x2="80" y2="34" stroke="#1d2433" stroke-width="2"/>
+<line x1="80.0" y1="290" x2="80.0" y2="298" stroke="#1d2433" stroke-width="2"/>
+<text x="80.0" y="322" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">0</text>
+<line x1="151.66666666666666" y1="290" x2="151.66666666666666" y2="298" stroke="#1d2433" stroke-width="2"/>
+<text x="151.66666666666666" y="322" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">1</text>
+<line x1="223.33333333333331" y1="290" x2="223.33333333333331" y2="298" stroke="#1d2433" stroke-width="2"/>
+<text x="223.33333333333331" y="322" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">2</text>
+<line x1="295.0" y1="290" x2="295.0" y2="298" stroke="#1d2433" stroke-width="2"/>
+<text x="295.0" y="322" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">3</text>
+<line x1="366.66666666666663" y1="290" x2="366.66666666666663" y2="298" stroke="#1d2433" stroke-width="2"/>
+<text x="366.66666666666663" y="322" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">4</text>
+<line x1="438.33333333333337" y1="290" x2="438.33333333333337" y2="298" stroke="#1d2433" stroke-width="2"/>
+<text x="438.33333333333337" y="322" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">5</text>
+<line x1="510.0" y1="290" x2="510.0" y2="298" stroke="#1d2433" stroke-width="2"/>
+<text x="510.0" y="322" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">6</text>
+<line x1="72" y1="290.0" x2="80" y2="290.0" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="297.0" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0</text>
+<line x1="72" y1="227.5" x2="80" y2="227.5" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="234.5" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,2</text>
+<line x1="72" y1="165.0" x2="80" y2="165.0" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="172.0" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,4</text>
+<line x1="72" y1="102.50000000000003" x2="80" y2="102.50000000000003" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="109.50000000000003" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,6</text>
+<line x1="72" y1="40.0" x2="80" y2="40.0" stroke="#1d2433" stroke-width="2"/>
+<text x="68" y="47.0" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,8</text>
+<text x="295.0" y="354" font-size="21" text-anchor="middle" font-weight="normal" fill="#1d2433">vòng lặp k</text>
+<text x="22" y="165.0" font-size="21" text-anchor="middle" transform="rotate(-90 22 165.0)">giá trị tại A</text>
+<line x1="80" y1="83.61311873155574" x2="510" y2="83.61311873155574" stroke="#6B7280" stroke-width="2.5" stroke-dasharray="2 5"/>
+<text x="88" y="71.61311873155574" font-size="21" text-anchor="start" font-weight="bold" fill="#6B7280">v*(A) = 0,6604</text>
+<polyline points="80.0,290.0 151.7,290.0 223.3,290.0 295.0,290.0 366.7,196.7 438.3,129.5 510.0,99.3" fill="none" stroke="#2F3E7A" stroke-width="3.5"/>
+<circle cx="80.0" cy="290.0" r="7" fill="#2F3E7A"/>
+<circle cx="151.7" cy="290.0" r="7" fill="#2F3E7A"/>
+<circle cx="223.3" cy="290.0" r="7" fill="#2F3E7A"/>
+<circle cx="295.0" cy="290.0" r="7" fill="#2F3E7A"/>
+<circle cx="366.7" cy="196.7" r="7" fill="#2F3E7A"/>
+<circle cx="438.3" cy="129.5" r="7" fill="#2F3E7A"/>
+<circle cx="510.0" cy="99.3" r="7" fill="#2F3E7A"/>
+<polyline points="80.0,290.0 151.7,290.0 223.3,83.6 295.0,83.6 366.7,83.6 438.3,83.6 510.0,83.6" fill="none" stroke="#B5541B" stroke-width="3.5" stroke-dasharray="10 6"/>
+<rect x="73.0" y="283.0" width="14" height="14" fill="#B5541B"/>
+<rect x="144.7" y="283.0" width="14" height="14" fill="#B5541B"/>
+<rect x="216.3" y="76.6" width="14" height="14" fill="#B5541B"/>
+<rect x="288.0" y="76.6" width="14" height="14" fill="#B5541B"/>
+<rect x="359.7" y="76.6" width="14" height="14" fill="#B5541B"/>
+<rect x="431.3" y="76.6" width="14" height="14" fill="#B5541B"/>
+<rect x="503.0" y="76.6" width="14" height="14" fill="#B5541B"/>
+<text x="233.33333333333331" y="113.61311873155574" font-size="21" text-anchor="start" font-weight="bold" fill="#B5541B">0,6604</text>
+<line x1="508.0" y1="107.27027199999992" x2="500.0" y2="131.27027199999992" stroke="#2F3E7A" stroke-width="1.5"/>
+<text x="514.0" y="153.27027199999992" font-size="21" text-anchor="end" font-weight="bold" fill="#2F3E7A">0,6103</text>
+<text x="354.66666666666663" y="200.688" font-size="20" text-anchor="end" font-weight="normal" fill="#2F3E7A">0,2986</text>
+<text x="426.33333333333337" y="133.50335999999996" font-size="20" text-anchor="end" font-weight="normal" fill="#2F3E7A">0,5136</text>
+<line x1="20" y1="383" x2="68" y2="383" stroke="#2F3E7A" stroke-width="3.5"/>
+<circle cx="44.0" cy="383.0" r="7" fill="#2F3E7A"/>
+<text x="80" y="390" font-size="21" text-anchor="start" font-weight="normal" fill="#1d2433">lặp giá trị một bước</text>
+<line x1="20" y1="415" x2="68" y2="415" stroke="#B5541B" stroke-width="3.5" stroke-dasharray="10 6"/>
+<rect x="37.0" y="408.0" width="14" height="14" fill="#B5541B"/>
+<text x="80" y="422" font-size="21" text-anchor="start" font-weight="normal" fill="#1d2433">lặp giá trị với tùy chọn</text>
+</svg>

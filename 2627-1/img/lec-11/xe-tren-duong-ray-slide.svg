@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 440" width="540" height="440" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Vòng hở và điều khiển dự báo</title>
+<desc id="d">Trục hoành: bước t từ 0 đến 3. Trục tung: vị trí x từ 0 đến 2. Bốn quỹ đạo từ x bằng 2: kế hoạch trên mô hình 2; 0,8; 0,4; vòng hở trên hệ thật 2; 1,2; 1,04; điều khiển dự báo, mô hình đúng 2; 0,8; 0,32; 0,128; điều khiển dự báo trên hệ thật 2; 1,2; 0,72; 0,432.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<line x1="76" y1="240" x2="482" y2="240" stroke="#1d2433" stroke-width="2.5"/>
+<line x1="76" y1="240" x2="76" y2="24" stroke="#1d2433" stroke-width="2"/>
+<line x1="76.0" y1="240" x2="76.0" y2="248" stroke="#1d2433" stroke-width="2"/>
+<text x="76.0" y="272" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">0</text>
+<line x1="209.33333333333331" y1="240" x2="209.33333333333331" y2="248" stroke="#1d2433" stroke-width="2"/>
+<text x="209.33333333333331" y="272" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">1</text>
+<line x1="342.66666666666663" y1="240" x2="342.66666666666663" y2="248" stroke="#1d2433" stroke-width="2"/>
+<text x="342.66666666666663" y="272" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">2</text>
+<line x1="476.0" y1="240" x2="476.0" y2="248" stroke="#1d2433" stroke-width="2"/>
+<text x="476.0" y="272" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">3</text>
+<line x1="68" y1="240.0" x2="76" y2="240.0" stroke="#1d2433" stroke-width="2"/>
+<text x="64" y="248.0" font-size="22" text-anchor="end" font-weight="normal" fill="#1d2433">0</text>
+<line x1="68" y1="135.0" x2="76" y2="135.0" stroke="#1d2433" stroke-width="2"/>
+<text x="64" y="143.0" font-size="22" text-anchor="end" font-weight="normal" fill="#1d2433">1</text>
+<line x1="68" y1="30.0" x2="76" y2="30.0" stroke="#1d2433" stroke-width="2"/>
+<text x="64" y="38.0" font-size="22" text-anchor="end" font-weight="normal" fill="#1d2433">2</text>
+<text x="276.0" y="304" font-size="22" text-anchor="middle" font-weight="normal" fill="#1d2433">bước t</text>
+<text x="24" y="135.0" font-size="22" text-anchor="middle" transform="rotate(-90 24 135.0)">vị trí x</text>
+<polyline points="76.0,30.0 209.3,156.0 342.7,198.0" fill="none" stroke="#2F3E7A" stroke-width="3.5"/>
+<circle cx="76.0" cy="30.0" r="6.5" fill="#2F3E7A"/>
+<circle cx="209.3" cy="156.0" r="6.5" fill="#2F3E7A"/>
+<circle cx="342.7" cy="198.0" r="6.5" fill="#2F3E7A"/>
+<line x1="16" y1="329" x2="64" y2="329" stroke="#2F3E7A" stroke-width="3.5"/>
+<circle cx="40.0" cy="329.0" r="6.5" fill="#2F3E7A"/>
+<text x="76" y="336" font-size="22" text-anchor="start" font-weight="normal" fill="#1d2433">kế hoạch trên mô hình</text>
+<polyline points="76.0,30.0 209.3,114.0 342.7,130.8" fill="none" stroke="#B5541B" stroke-width="3.5" stroke-dasharray="10 6"/>
+<rect x="69.5" y="23.5" width="13.0" height="13.0" fill="#B5541B"/>
+<rect x="202.8" y="107.5" width="13.0" height="13.0" fill="#B5541B"/>
+<rect x="336.2" y="124.3" width="13.0" height="13.0" fill="#B5541B"/>
+<line x1="16" y1="359" x2="64" y2="359" stroke="#B5541B" stroke-width="3.5" stroke-dasharray="10 6"/>
+<rect x="33.5" y="352.5" width="13.0" height="13.0" fill="#B5541B"/>
+<text x="76" y="366" font-size="22" text-anchor="start" font-weight="normal" fill="#1d2433">vòng hở trên hệ thật</text>
+<polyline points="76.0,30.0 209.3,156.0 342.7,206.4 476.0,226.6" fill="none" stroke="#2E7D4F" stroke-width="3.5" stroke-dasharray="3 5"/>
+<circle cx="76.0" cy="30.0" r="6.5" fill="#2E7D4F"/>
+<circle cx="209.3" cy="156.0" r="6.5" fill="#2E7D4F"/>
+<circle cx="342.7" cy="206.4" r="6.5" fill="#2E7D4F"/>
+<circle cx="476.0" cy="226.6" r="6.5" fill="#2E7D4F"/>
+<line x1="16" y1="389" x2="64" y2="389" stroke="#2E7D4F" stroke-width="3.5" stroke-dasharray="3 5"/>
+<circle cx="40.0" cy="389.0" r="6.5" fill="#2E7D4F"/>
+<text x="76" y="396" font-size="22" text-anchor="start" font-weight="normal" fill="#1d2433">điều khiển dự báo, mô hình đúng</text>
+<polyline points="76.0,30.0 209.3,114.0 342.7,164.4 476.0,194.6" fill="none" stroke="#6B7280" stroke-width="3.5" stroke-dasharray="12 4 3 4"/>
+<rect x="69.5" y="23.5" width="13.0" height="13.0" fill="#6B7280"/>
+<rect x="202.8" y="107.5" width="13.0" height="13.0" fill="#6B7280"/>
+<rect x="336.2" y="157.9" width="13.0" height="13.0" fill="#6B7280"/>
+<rect x="469.5" y="188.1" width="13.0" height="13.0" fill="#6B7280"/>
+<line x1="16" y1="419" x2="64" y2="419" stroke="#6B7280" stroke-width="3.5" stroke-dasharray="12 4 3 4"/>
+<rect x="33.5" y="412.5" width="13.0" height="13.0" fill="#6B7280"/>
+<text x="76" y="426" font-size="22" text-anchor="start" font-weight="normal" fill="#1d2433">điều khiển dự báo trên hệ thật</text>
+</svg>

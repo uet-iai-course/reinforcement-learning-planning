@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" width="560" height="410" role="img" aria-labelledby="t d" font-family="'Source Sans 3','Source Sans Pro','Noto Sans',Arial,sans-serif" fill="#1d2433">
+<title id="t">Hai loại bất định tại (F, phải)</title>
+<desc id="d">Đồ thị tại cặp (F, phải) với p bằng 0,8. Trục hoành: số lần thử C, thang log, từ 1 đến 50. Trục tung: độ lệch chuẩn từ 0 đến 0,45. Đường ngang liền tại 0,4: độ lệch chuẩn của một lần chuyển, căn của p(1 − p), bất định ngẫu nhiên, không đổi theo C. Đường cong nét đứt 0,4 chia căn C: độ lệch chuẩn của p mũ, bất định nhận thức. Ba điểm: C bằng 2 cho 0,2828; C bằng 5 cho 0,1789; C bằng 50 cho 0,0566.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="ao" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ars" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2F3E7A"/></marker><marker id="aos" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#B5541B"/></marker><marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ags" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#2E7D4F"/></marker><marker id="ax" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="axs" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#6B7280"/></marker><marker id="ak" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><marker id="aks" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 Z" fill="#1d2433"/></marker><pattern id="van" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2F3E7A" stroke-width="3.5"/></pattern><pattern id="vano" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#B5541B" stroke-width="3.5"/></pattern><pattern id="vanx" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="10" stroke="#6B7280" stroke-width="3.5"/></pattern></defs>
+<line x1="76" y1="330" x2="538" y2="330" stroke="#1d2433" stroke-width="2"/>
+<line x1="76" y1="330" x2="76" y2="54" stroke="#1d2433" stroke-width="2"/>
+<line x1="76.0" y1="330" x2="76.0" y2="338" stroke="#1d2433" stroke-width="2"/>
+<text x="76.0" y="360" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">1</text>
+<line x1="156.7958219818144" y1="330" x2="156.7958219818144" y2="338" stroke="#1d2433" stroke-width="2"/>
+<text x="156.7958219818144" y="360" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">2</text>
+<line x1="263.6020890090928" y1="330" x2="263.6020890090928" y2="338" stroke="#1d2433" stroke-width="2"/>
+<text x="263.6020890090928" y="360" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">5</text>
+<line x1="344.39791099090723" y1="330" x2="344.39791099090723" y2="338" stroke="#1d2433" stroke-width="2"/>
+<text x="344.39791099090723" y="360" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">10</text>
+<line x1="425.19373297272165" y1="330" x2="425.19373297272165" y2="338" stroke="#1d2433" stroke-width="2"/>
+<text x="425.19373297272165" y="360" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">20</text>
+<line x1="532.0" y1="330" x2="532.0" y2="338" stroke="#1d2433" stroke-width="2"/>
+<text x="532.0" y="360" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">50</text>
+<line x1="68" y1="330.0" x2="76" y2="330.0" stroke="#1d2433" stroke-width="2"/>
+<text x="64" y="337.0" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0</text>
+<line x1="68" y1="270.0" x2="76" y2="270.0" stroke="#1d2433" stroke-width="2"/>
+<text x="64" y="277.0" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,1</text>
+<line x1="68" y1="210.0" x2="76" y2="210.0" stroke="#1d2433" stroke-width="2"/>
+<text x="64" y="217.0" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,2</text>
+<line x1="68" y1="150.0" x2="76" y2="150.0" stroke="#1d2433" stroke-width="2"/>
+<text x="64" y="157.0" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,3</text>
+<line x1="68" y1="89.99999999999997" x2="76" y2="89.99999999999997" stroke="#1d2433" stroke-width="2"/>
+<text x="64" y="96.99999999999997" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">0,4</text>
+<text x="304.0" y="394" font-size="20" text-anchor="middle" font-weight="normal" fill="#1d2433">số lần thử C (thang log)</text>
+<text x="22" y="195.0" font-size="20" text-anchor="middle" transform="rotate(-90 22 195.0)">độ lệch chuẩn</text>
+<line x1="76" y1="90.0" x2="532" y2="90.0" stroke="#2F3E7A" stroke-width="3.5"/>
+<text x="532" y="52.0" font-size="21" text-anchor="end" font-weight="bold" fill="#2F3E7A">bất định ngẫu nhiên</text>
+<text x="532" y="78.0" font-size="20" text-anchor="end" font-weight="normal" fill="#2F3E7A">một lần chuyển: √(p(1−p)) = 0,4</text>
+<polyline points="76.0,90.0 80.6,94.6 85.1,99.2 89.7,103.7 94.2,108.1 98.8,112.4 103.4,116.6 107.9,120.7 112.5,124.8 117.0,128.7 121.6,132.6 126.2,136.5 130.7,140.2 135.3,143.9 139.8,147.5 144.4,151.0 149.0,154.5 153.5,157.9 158.1,161.2 162.6,164.5 167.2,167.7 171.8,170.8 176.3,173.9 180.9,177.0 185.4,179.9 190.0,182.8 194.6,185.7 199.1,188.5 203.7,191.2 208.2,193.9 212.8,196.5 217.4,199.1 221.9,201.7 226.5,204.1 231.0,206.6 235.6,209.0 240.2,211.3 244.7,213.6 249.3,215.9 253.8,218.1 258.4,220.2 263.0,222.4 267.5,224.5 272.1,226.5 276.6,228.5 281.2,230.5 285.8,232.4 290.3,234.3 294.9,236.1 299.4,238.0 304.0,239.7 308.6,241.5 313.1,243.2 317.7,244.9 322.2,246.5 326.8,248.2 331.4,249.7 335.9,251.3 340.5,252.8 345.0,254.3 349.6,255.8 354.2,257.2 358.7,258.6 363.3,260.0 367.8,261.4 372.4,262.7 377.0,264.0 381.5,265.3 386.1,266.5 390.6,267.8 395.2,269.0 399.8,270.1 404.3,271.3 408.9,272.4 413.4,273.6 418.0,274.7 422.6,275.7 427.1,276.8 431.7,277.8 436.2,278.8 440.8,279.8 445.4,280.8 449.9,281.7 454.5,282.7 459.0,283.6 463.6,284.5 468.2,285.4 472.7,286.2 477.3,287.1 481.8,287.9 486.4,288.7 491.0,289.5 495.5,290.3 500.1,291.1 504.6,291.8 509.2,292.6 513.8,293.3 518.3,294.0 522.9,294.7 527.4,295.4 532.0,296.1" fill="none" stroke="#B5541B" stroke-width="3.5" stroke-dasharray="10 6"/>
+<text x="532" y="144.0" font-size="21" text-anchor="end" font-weight="bold" fill="#B5541B">bất định nhận thức</text>
+<text x="532" y="170.0" font-size="20" text-anchor="end" font-weight="normal" fill="#B5541B">ước lượng p̂: 0,4/√C</text>
+<circle cx="156.8" cy="160.3" r="7" fill="#B5541B"/>
+<text x="168.7958219818144" y="144.29437251522864" font-size="20" text-anchor="start" font-weight="normal" fill="#1d2433">C = 2: 0,2828</text>
+<circle cx="263.6" cy="222.7" r="7" fill="#B5541B"/>
+<text x="275.6020890090928" y="206.66873708001012" font-size="20" text-anchor="start" font-weight="normal" fill="#1d2433">C = 5: 0,1789</text>
+<circle cx="532.0" cy="296.1" r="7" fill="#B5541B"/>
+<text x="526.0" y="254.05887450304573" font-size="20" text-anchor="end" font-weight="normal" fill="#1d2433">C = 50: 0,0566</text>
+</svg>
